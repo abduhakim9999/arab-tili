@@ -18,10 +18,10 @@ Yagona manba — o'zbekcha tarjima yozilishi va dars matnini tekshirish qoidalar
   - ortiqcha tinish belgisi: «намозхонада, намоз ўқияпти».
 - Tarjima arabchadan ma'no jihatidan uzoqlashgan joy (grammatik xato emas) — alohida «ma'no farqi» deb ko'rsatiladi.
 - Tuzatishlar `yangi-dars` 3-qadamida alohida ro'yxatda beriladi; **hujjat tarjimasi foydalanuvchi roziligisiz o'zgarmaydi**.
-- Dars hujjatida tarjima bo'lmasa — tarjima kitob lug'atidagi misol-tarjimalar asosida qilinadi va foydalanuvchiga aytiladi (31.10.2026; konspekt 1-bo'lim).
+- Dars hujjatida tarjima bo'lmasa — tarjima kitob lug'atidagi misol-tarjimalar asosida qilinadi va foydalanuvchiga aytiladi (31.10.2026; grammatika fayli 1-bo'lim).
 
 ## 3. Arabcha matn harakati — lug'atga qarab (26.11.2026, foydalanuvchi: 90-darsda «битолатун (ишсизлик) бўлиши керак»)
-- Harakat avvalo dars ovoziga, keyin sahifa rasmiga qarab qo'yiladi (PDF matni buzilgan bo'ladi; konspekt 1-bo'lim).
+- Harakat avvalo dars ovoziga, keyin sahifa rasmiga qarab qo'yiladi (PDF matni buzilgan bo'ladi; grammatika fayli 1-bo'lim).
 - Hujjatda harakat yo'q bo'lsa yoki ovozda aniq eshitilmasa — so'z harakati mashhur lug'atdan tekshiriladi (Lisonul-arab, as-Sihoh, al-Mu'jam al-vasit); zamonaviy keng tarqalgan o'qilishga tayanilmaydi.
 - Ma'no harakatga qarab o'zgarsa (بِطَالَةٌ — ishsizlik, بَطَالَةٌ — botirlik) — lug'atdagisi qo'yiladi; ovoz yoki hujjat bilan farq qilsa — `yangi-dars` 3-qadamida aytiladi.
 - Ovozda ikki xil o'qilishi mumkin bo'lgan so'zni (majhul/ma'lum, tanvin, g'ayri munsarif) bepul fonema tekshiruvi bilan solishtirish mumkin: `listen/ctcscore.py` (nomzod talaffuzlar CTC bo'yicha; 99-darsda ishlatildi). Vaqf qilingan so'z oxiri ovozdan bilinmaydi — grammatikaga qarab qo'yiladi.

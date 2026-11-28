@@ -16,3 +16,5 @@ re:docs/texnik\.md. 5–6-bo'limidagi joriy ovozlar	06-ovozlar «Жорий ов
 Lug'atdagi fe'l ma'nosi o'sha fe'l shaklida yoziladi	lugat.md 3: fe'l ma'nosi «-моқ» bilan (testda moziy «-ди»)
 re:yopiq «📖 Қўшимча маълумот» bo'limida	konspekt 8: umumiy qoida — «Қоидалар» kartasida
 re:Umumiy qoidalar eslatmaga yozilmaydi — 📖	konspekt 1: umumiy qoida — «Қоидалар» kartasida
+kitob-konspekti.md	claude/grammatika.md — 28.11.2026 dan nomi o'zgardi (repoda havola — docs/grammatika.md)
+re:(?<![-\w])[Kk]onspekt	grammatika fayli (`claude/grammatika.md`) — 28.11.2026 dan nomi o'zgardi

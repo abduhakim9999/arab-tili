@@ -6,7 +6,7 @@
 > **Manba (repoda):** `src/video/kana47/` (47-dars; `main` da — 21.11.2026), `src/video/kana46/` (46-dars; yangi video shu qolipdan olinadi), `src/video/kana0/` (kirish), `src/video/kana1/` (1-video; matnlar `prep.py` `TXT`), `src/video/kana02/` (48-dars qoralamasi — 4-bo'lim), `src/video/kana2/` (eski 2-video: sahna va ovoz ombori — 5-bo'lim). Texnikasi — `docs/texnik.md` 21.
 > **Mavzular hisobi (23.11.2026 dan):** repo `docs/mavzular-hisobi.md` — «Татбиқ» sahifalari va videolar birga, dars bo'yicha (oldingi 1a-bo'lim o'sha yerga ko'chirildi).
 
-Manba tartibi: avval o'zimizning grammatika kitobi («Tatbiq kitobi», `src/manba/grammatika/kitob-1-53.md`), keyin konspekt (claude.ai `claude/kitob-konspekti.md`), kitobda yo'q joylar — mashhur nahv/sarf kitoblaridan (Ibn Molik «Alfiya», Ibn Aqil sharhi, Ibn Hishom «Qatrun-nado», «Sharhush-Shofiya», Suyutiy «Al-Itqon»).
+Manba tartibi: avval o'zimizning grammatika kitobi («Tatbiq kitobi», `src/manba/grammatika/kitob-1-53.md`), keyin grammatika fayli (claude.ai `claude/grammatika.md`), kitobda yo'q joylar — mashhur nahv/sarf kitoblaridan (Ibn Molik «Alfiya», Ibn Aqil sharhi, Ibn Hishom «Qatrun-nado», «Sharhush-Shofiya», Suyutiy «Al-Itqon»).
 
 ---
 

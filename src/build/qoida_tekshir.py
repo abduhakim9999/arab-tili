@@ -6,13 +6,13 @@
 Ro'yxat — docs/qoidalar/eskirgan.txt (eski ibora<TAB>to'g'ri joy; «re:» — regex).
 Qidiradi: docs/**/*.md (tarix.md dan tashqari), CLAUDE.md, src/build/README.md, sessiyadagi skill nusxalari
 (/root/.claude/skills/synced/*/{yangi-dars,joyla}/SKILL.md) va argumentdagi fayllar (masalan konspekt nusxasi).
-Tarix yozuvi — qatorda «eskirgan», «bekor», «endi», «ilgari», «olib tashlandi», «o'rniga» bo'lsa yoki qator «- 2026-11-28:» kabi sana bilan boshlansa — sanalmaydi.
+Tarix yozuvi — qatorda «eskirgan», «bekor», «endi», «ilgari», «olib tashlandi», «o'rniga», «eski nom», «gacha nomi», «nomi o'zgardi», «eski nusxa» bo'lsa yoki qator «- 2026-11-28:» kabi sana bilan boshlansa — sanalmaydi.
 Topilsa — chiqish kodi 1.
 """
 import glob, os, re, sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
-TARIX = re.compile(r"eskirgan|bekor|\bendi\b|ilgari|olib tashlandi|o'rniga|→", re.I)
+TARIX = re.compile(r"eskirgan|bekor|\bendi\b|ilgari|olib tashlandi|o'rniga|eski nom|gacha nomi|nomi o'zgardi|eski nusxa", re.I)   # «→» sanalmaydi: qoida matnida ham ishlatiladi (28.11.2026)
 SANA = re.compile(r'^\s*-\s*20\d\d-\d\d-\d\d:')   # «Yangilanishlar» tarix qatori (- 2026-11-28: …)
 
 

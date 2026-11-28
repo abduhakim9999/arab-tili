@@ -1,6 +1,6 @@
 # Техник маълумот (сайт, эшитиш, овозлар, бот) — ягона манба
 
-Грамматика — `docs/kitob-konspekti.md`. Кириш ва харита — `CLAUDE.md`. Янги дарс қадамлари — `yangi-dars` скилли. claude.ai лойиҳасидаги `claude/texnik-eslatma.md` — фақат қисқа ҳавола.
+Грамматика — `docs/grammatika.md`. Кириш ва харита — `CLAUDE.md`. Янги дарс қадамлари — `yangi-dars` скилли. claude.ai лойиҳасидаги `claude/texnik-eslatma.md` — фақат қисқа ҳавола.
 
 **24.11.2026 dan bu fayl — faqat mundarija.** Avval bitta 286 KB fayl edi (har sessiyada to'liq o'qilardi). Endi har bo'lim alohida faylda: kerak bo'lgan bo'limni o'qing. Kod va hujjatlardagi «`docs/texnik.md` N» havolasi — shu jadvaldagi N-bo'lim fayli.
 

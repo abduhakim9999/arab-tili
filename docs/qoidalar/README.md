@@ -6,7 +6,7 @@ Har qoida **bitta joyda** turadi; boshqa joyda faqat havola. Yangi qaror shu jad
 
 | Tur | Nima haqida | Joyi |
 |---|---|---|
-| **Grammatika** | tarkib qoliplari, atamalar, kitobda yo'q mavzular, izoh (tarkib) yozish uslubi | claude.ai loyihasi `claude/kitob-konspekti.md` — asl nusxa (24.11.2026 qarori; repoda faqat havola `docs/kitob-konspekti.md`) |
+| **Grammatika** | tarkib qoliplari, atamalar, kitobda yo'q mavzular, izoh (tarkib) yozish uslubi | claude.ai loyihasi `claude/grammatika.md` (28.11.2026 gacha eski nom → `kitob-konspekti.md`) — asl nusxa (24.11.2026 qarori; repoda faqat havola `docs/grammatika.md`) |
 | **Tarjima va matn** | o'zbekcha matn imlosi (Саид-чи, бор-ку), hujjat tarjimasini tekshirish, arabcha harakat lug'atga qarab | `docs/qoidalar/tarjima.md` (28.11.2026) |
 | **Lug'at** | so'z yozuvi (birlik/jam/muannas, fe'l shakllari, boshqaruv), ma'no, misol, belgilar va ranglar | `docs/qoidalar/lugat.md` |
 | **Tarkib ko'rinishi** | so'z ranglari, ramka, bosganda chiqadiganlar, «Қоидалар» qutisi | `docs/tarkib-korinishi.md` |
@@ -21,11 +21,11 @@ Har qoida **bitta joyda** turadi; boshqa joyda faqat havola. Yangi qaror shu jad
 | **Texnika** | sayt, yig'ish, ma'lumot fayllari, joylash | `docs/texnik.md` → `docs/texnik/NN-….md` |
 
 ## Qaror yozish tartibi (28.11.2026)
-28.11.2026, foydalanuvchi: «nimaga bunday bo'lyapti, buni to'g'rilash kerak. Yengillik qilingan narsalar qolib ketmasin. Keyinchalik ham to'g'ri bo'ladigan bo'lishi kerak». Sabab: bir qoida bir nechta joyda nusxa bo'lib turgan (skill, konspekt, xotira, texnik fayllar) — o'zgarganda bittasi yangilanib, qolganlari eski qolgan.
+28.11.2026, foydalanuvchi: «nimaga bunday bo'lyapti, buni to'g'rilash kerak. Yengillik qilingan narsalar qolib ketmasin. Keyinchalik ham to'g'ri bo'ladigan bo'lishi kerak». Sabab: bir qoida bir nechta joyda nusxa bo'lib turgan (skill, grammatika fayli, xotira, texnik fayllar) — o'zgarganda bittasi yangilanib, qolganlari eski qolgan.
 
 Har yangi qaror yoki qoida o'zgarsa — shu ishning o'zida:
 1. **Bitta joyga** — yuqoridagi jadvaldagi o'z faylига (sana va foydalanuvchi so'zi bilan). Boshqa joylarda nusxa emas, faqat havola.
-2. **Eski gapni topib to'g'rilash** — eski qoidaning iborasi `docs/qoidalar/eskirgan.txt` ga yoziladi (eski ibora → to'g'ri joy), keyin tekshiruv: `python3 src/build/qoida_tekshir.py [konspekt nusxasi]`. U repo hujjatlari, `CLAUDE.md` va sessiyadagi skill nusxalarini (`yangi-dars`, `joyla`) qidiradi; konspektni `project_read` bilan olib, faylini argument qilib beriladi. «TOPILDI» qolmasin (tarix yozuvlari — «eskirgan», «bekor», «endi», «ilgari» so'zli qatorlar — sanalmaydi).
+2. **Eski gapni topib to'g'rilash** — eski qoidaning iborasi `docs/qoidalar/eskirgan.txt` ga yoziladi (eski ibora → to'g'ri joy), keyin tekshiruv: `python3 src/build/qoida_tekshir.py [grammatika fayli nusxasi]`. U repo hujjatlari, `CLAUDE.md` va sessiyadagi skill nusxalarini (`yangi-dars`, `joyla`) qidiradi; grammatika faylini `project_read` bilan olib, faylini argument qilib beriladi. «TOPILDI» qolmasin (tarix yozuvlari — «eskirgan», «bekor», «endi», «ilgari», «eski nom» kabi so'zli yoki «- 2026-…:» sanali qatorlar — sanalmaydi).
 3. **Hamma ko'rinishda** — qaror ekranga oid bo'lsa, u ko'rinadigan hamma joy tekshiriladi («Луғат» yorlig'i, takror, so'z oynasi, ruscha) va foydalanuvchiga hammasi ko'rsatiladi; bittasida qilib qolganini «keyin» deb qoldirilmaydi (26.11 dagi ikki maf'ul qarori faqat takrorda qilingan edi).
 4. **Xotira va loyiha ko'rsatmasi** — skript ularni ko'rmaydi: xotiradagi `preferences.md` qatorlari qo'lda solishtiriladi; claude.ai loyiha ko'rsatmasini faqat foydalanuvchi o'zgartiradi — kerak bo'lsa matni taklif qilinadi.
 

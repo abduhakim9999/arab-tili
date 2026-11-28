@@ -1,5 +1,5 @@
 {
-"_izoh": "Qoida kartalari (QT kalitlari) guruhi va konspekt bo'limi — qo'lda yuritiladi. g: guruh kaliti (_guruh), kb: docs/kitob-konspekti.md bo'limi. _tartib: qoida matni qaysi darsdan olinishi (oldingisi ustun).",
+"_izoh": "Qoida kartalari (QT kalitlari) guruhi va grammatika fayli bo'limi — qo'lda yuritiladi. g: guruh kaliti (_guruh), kb: docs/grammatika.md bo'limi. _tartib: qoida matni qaysi darsdan olinishi (oldingisi ustun).",
 "_tartib": [96, 9, 8, 95, 7, 6, 94, 5, 4, 3, 2, 1, 93, 74, 73, 72, 71, 70, 92, 91],
 "_guruh": {"raf": "Раф ўринлари", "nasb": "Насб ўринлари", "jar": "Жар ўринлари", "jazm": "Жазм", "nosix": "كَانَ ва إِنَّ", "tobe": "Тобеълар", "alomat": "Эъроб аломатлари", "mabniy": "Мабний сўзлар", "harf": "Ҳарфлар", "boshqa": "Бошқа"},
 "MUBXAB": {"g": "raf", "kb": "4.4"},

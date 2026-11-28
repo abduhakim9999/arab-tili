@@ -97,8 +97,8 @@ def _bolak(L, t):
 
 def tahlil_holat(d, q):
     """(so'z, holatlar to'plami) — dars tahlilida shu so'z qaysi holatda; aniqlanmasa (so'z, set())."""
-    e = irb(d).get(q['k'])
-    tw = q['gap'][q['w']][0]
+    e = irb(d).get(q['k'].split('~')[0])          # «qator-so'z~n» — shu so'zga yana savol (28.11.2026)
+    tw = q.get('p') or q['gap'][q['w']][0]          # p — so'zning belgilangan qismi (وَالِدِ | ي)
     if not e:
         return tw, None
     t = re.sub(r'[^ء-ي]', '', plain(tw))
@@ -190,14 +190,23 @@ def main():
             if not q.get('iz'):
                 yoz(d, 'DIQQAT', '%s (%s): javobdan keyin izoh yo\'q' % (q['k'], q['t']))
             # «Ҳолати?» — javob dars tahliliga zid bo'lmasin (28.11.2026)
-            if q['t'] == 'h' and 0 <= q['to'] < len(q['o']) and q['o'][q['to']] in dict(HOL_AR):
+            # 28.11.2026: javob «Насб, тақдирий фатҳа» / «Жар ўринда» / «Эъробдан ўрни йўқ» shaklida ham bo'ladi — boshidagi holat olinadi
+            jv = q['o'][q['to']] if 0 <= q['to'] < len(q['o']) else ''
+            hj = next((h for h, _ in HOL_AR if jv == h or jv.startswith(h + ' ') or jv.startswith(h + ',')), None)
+            if q['t'] == 'h' and 'ўрни йўқ' in jv:
+                tw, hs = tahlil_holat(d, q)
+                e = irb(d).get(q['k'].split('~')[0]) or {}
+                b = _bolak(e.get('k', []), re.sub(r'[^ء-ي]', '', plain(tw)))
+                if not b or 'ўрин йўқ' not in b[1]:
+                    yoz(d, 'XATO', '%s (h): TAHLIL — javob «%s», dars tahlilida %s «%s»' % (q['k'], jv, tw, b[1] if b else '—'))
+            if q['t'] == 'h' and hj:
                 tw, hs = tahlil_holat(d, q)
                 if hs is None:
                     yoz(d, 'DIQQAT', '%s (h): TAHLIL — dars tahlilida bu kalit yo\'q, holatni o\'zing solishtir' % q['k'])
                 elif not hs:
                     yoz(d, 'DIQQAT', '%s (h): TAHLIL — %s holati tahlildan aniqlanmadi, o\'zing solishtir' % (q['k'], tw))
-                elif q['o'][q['to']] not in hs:
-                    yoz(d, 'XATO', '%s (h): TAHLIL — javob «%s», dars tahlilida %s «%s»' % (q['k'], q['o'][q['to']], tw, '/'.join(sorted(hs))))
+                elif hj not in hs:
+                    yoz(d, 'XATO', '%s (h): TAHLIL — javob «%s», dars tahlilida %s «%s»' % (q['k'], jv, tw, '/'.join(sorted(hs))))
         bir = collections.defaultdict(list)
         for q in L:
             G, w = q['gap'], q['w']

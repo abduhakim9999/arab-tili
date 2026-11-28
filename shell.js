@@ -462,8 +462,10 @@
       var mm = el.textContent.match(/(\d+)\s*\/\s*(\d+)/);
       if (!mm) return;
       el.setAttribute('data-a', '1');
-      var a = +mm[1], n = +mm[2];
-      natija80(el, a, n);
+      var a = +mm[1], n = +mm[2], as = el.getAttribute('data-asos');
+      /* kirishli dars (28.11.2026, savol.js): dars natijasi — «Асосий» qavatdan (data-asos «to'g'ri/jami»; «-» — hali tugamagan) */
+      if (as) { var ma = as.match(/^(\d+)\/(\d+)$/); if (ma) natija80(el, +ma[1], +ma[2]); }
+      else natija80(el, a, n);
       if (RM || !a) return;
       var t0 = 0, dur = Math.min(1400, 350 + a * 45);
       function step(ts) {
@@ -527,7 +529,7 @@
     window.qshow = function () { t0 = Date.now(); return s0.apply(this, arguments); };
     window.qans = function (b) {
       var q = window.QZ && window.QZ[window.qi], yangi = !!q && q.ch == null, r = q0.apply(this, arguments);
-      if (yangi && q.ch != null) Ball.yoz('xd' + dn + ':' + q.l + '-' + q.w, !!q.ok, Date.now() - t0, b);
+      if (yangi && q.ch != null) Ball.yoz('xd' + dn + ':' + (q.k || q.l + '-' + q.w), !!q.ok, Date.now() - t0, b);   /* q.k — «qator-so'z~n» (bir so'zga bir necha savol, 28.11.2026) */
       return r;
     };
   })();

@@ -65,5 +65,7 @@
 "TAALA": {"g": "boshqa", "kb": "7"},
 "WAHD": {"g": "boshqa"},
 "QASAM": {"g": "harf", "kb": "7"},
-"ITIRAZ": {"g": "boshqa", "kb": "7"}
+"ITIRAZ": {"g": "boshqa", "kb": "7"},
+"QAD": {"g": "harf", "kb": "7"},
+"NAIB": {"g": "raf", "kb": "4.3"}
 }

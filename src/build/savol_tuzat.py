@@ -65,6 +65,9 @@ KOD = [
                'QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});if(window.QTX)QZ=QTX.plan(QZ);qi=0;qsc=0;if(!QZ.length){qres();return}qshow();'),
     ('qshow', 'function qshow(){\n  var q=QZ[qi]',
               'function qshow(){\n  if(window.QTX&&QZ[qi].t){QTX.show();return}\n  var q=QZ[qi]'),
+    # 28.11.2026: kirishli darsda harakat savoli kartasida ham 3 bo'lim chizig'i (QTX.nav)
+    ('qshow-kir', '\'<div class="qbox">\'+nv+\'<div class="qsv">',
+                  '\'<div class="qbox">\'+(window.QTX&&QTX.kirmi&&QTX.kirmi()?QTX.nav():nv)+\'<div class="qsv">'),
     ('qans', 'function qans(b){\n  var q=QZ[qi];',
              'function qans(b){\n  if(window.QTX&&QZ[qi].t){QTX.ans(b);return}\n  var q=QZ[qi];'),
     # 28.11.2026: kirishli darsda (QTUR._kir) izoh to'g'ri javobda ham o'qiladi — harakat savoli ham o'zi o'tmaydi

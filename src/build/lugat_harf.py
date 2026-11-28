@@ -11,7 +11,7 @@ import json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 B = os.path.join(ROOT, 'src', 'build')
-DARSLAR = list(range(1, 13)) + list(range(70, 75)) + list(range(90, 99))
+DARSLAR = list(range(1, 13)) + list(range(70, 75)) + list(range(90, 100))
 M = {k: v for k, v in json.load(open(os.path.join(B, 'harf_manolar.json'), encoding='utf-8')).items() if not k.startswith('_')}
 TAXALLUS = {'وَ ...': ('وَ..', 3)}                      # ҳол вови — alohida yozuv, umumiy kartaning 4-ma'nosi
 HM = {(98, '34'): 1, (71, '1546'): 1, (91, '2113.71'): 4}                                   # (dars, kn): ma'no raqami — avtomat topilmasa yoki xato bo'lsa («демак (натижа)»)

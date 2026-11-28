@@ -10,3 +10,4 @@ cd $R; cp $S/out2/99.html 99.html
 python3 src/build/savol_tuzat.py 99 | tail -1
 node src/build/qt.js | tail -1
 python3 src/build/t3tekshir.py 99 | tail -3
+cd $R/src/build/scratchpad/listen && R=$R python3 uzt96.py 99 --fin | tail -1

@@ -1007,7 +1007,7 @@ document.addEventListener('click', function (e) {
     '#p2 .g.la .exs{margin:6px 0 0 40px;padding-top:4px}' +
     '#p2 .g.la .la-mt{font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--mu);margin:0 0 6px 2px}' +
     '#p2 .g.la .eb{display:block;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--bd) 70%,var(--bg));border:0}#p2 .g.la .eb.la-yo{display:none}' +
-    '#p2 .g.la .eb .ar2{font-size:21px;line-height:1.6;text-align:right}#p2 .g.la .eb .ex{margin:2px 0 0;font-size:14px}' +
+    '#p2 .g.la .eb .ar2{font-size:21px;line-height:1.6;text-align:right}#p2 .g.la .eb .ex{margin:2px 0 0;font-size:14px}#p2 .g.la .eb .la-ss{margin:3px 0 0;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     /* jar harfi (27.11.2026): tepadagi «(فِي ..)», ma'nodagi «(...да)», misolda harf va o'zbekcha qo'shimcha — bitta to'q sariq rangda */
     '#p2 .g.la{--jr:#c0570f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p2 .g.la{--jr:#f2a35e}}:root[data-theme="dark"] #p2 .g.la{--jr:#f2a35e}' +
     '#p2 .g.la .la-p.jr,#p2 .g.la .la-ju{color:var(--jr)}' +
@@ -1064,6 +1064,10 @@ document.addEventListener('click', function (e) {
         ebs.forEach(function (e) { if (e !== bir) e.classList.add('la-yo'); });
         var exs = g.querySelector('.exs');
         if (exs && !exs.querySelector('.la-mt')) exs.insertAdjacentHTML('afterbegin', '<div class="la-mt">' + (matnda(bir) ? 'МАТНДА' : 'МИСОЛ') + '</div>');
+        /* 29.11.2026 (foydalanuvchi: «ustoz tarjima qilgan-ku, demak so'zma-so'z ma'nosini yozib qo'yishlik yaxshi»; docs/qoidalar/lugat.md 4):
+           erkin tarjimada so'zning o'rnini bosgan so'z yashil, ostida kichik kulrang «сўзма-сўз: …» (VOC 5-qismi "ss" — misollar tartibida) */
+        var ssk = e && e.ss && e.ss[ebs.indexOf(bir)];
+        if (ssk && !bir.querySelector('.la-ss')) bir.insertAdjacentHTML('beforeend', '<div class="la-ss">' + (RU ? 'дословно: ' : 'сўзма-сўз: ') + ssk + '</div>');
       }
       ebs.forEach(function (eb) {
         var a2 = eb.querySelector('.ar2');               /* belgisiz (kitob) misolda so'z o'zi topiladi; «{^…}» (jar harfi) bunga xalal bermaydi */

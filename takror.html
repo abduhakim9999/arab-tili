@@ -135,6 +135,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-gx::before{content:'';display:block;width:44px;height:2px;border-radius:1px;background:currentColor;opacity:.14;margin:0 auto 14px}
 .tq-gx .tq-gp{margin-top:0;font-size:22px;line-height:1.85}
 .tq-gx .tq-gt{margin-top:0;font-size:15.5px;line-height:1.5;color:var(--tx)}
+.tq-ss{display:block;margin-top:3px;font-size:12.5px;line-height:1.4;color:var(--mu)}   /* «сўзма-сўз: …» (29.11.2026, lugat.md 4) */
 .tq-gx .tq-gp+.tq-gt{margin-top:6px;padding-top:8px;border-top:1px solid var(--bd)}
 .tq-gx .tq-gd{margin-top:8px;font-size:11.5px;letter-spacing:.02em}
 .tq-gx.tq-gu .tq-gp{font-size:19px;line-height:1.8}
@@ -1357,11 +1358,18 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function gapS(r) {
     var g = r.g, e;
     if (!g) return null;
-    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: e[1], a: e[0] } : null; }
+    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: e[1], a: e[0], ss: (r.ss || [])[g.k] } : null; }
     return { w: g.a, i: g.i, tr: g.tr, a: g.a.join(' ') };
   }
   /* 21.11.2026 (foydalanuvchi: «matndagi gapning tarjimasi gapning tagida bo'lsin»): gap bloki — gap, tagida tarjimasi, keyin «N-дарс»
      (26.11.2026 dan — soz() — gap paneli ikki qatlamli, arabchasi va tarjimasi bir joyda). trHtml — tarjima (variantlarga bo'lingan bo'lsa — qatorlab) */
+  /* 29.11.2026 (docs/qoidalar/lugat.md 4): erkin tarjimali misol (`ss`) — ildiz bo'yicha qidirilmaydi (99-dars تَبْلُغُ da ikkinchi yarmidagi «етиши»
+     belgilanardi), «Луғат»dagi yashil so'z (`ss.m`) aynan belgilanadi, ostida «сўзма-сўз: …» */
+  function trSS(r, tr, ss, p) {
+    var M = '\u2063', i = ss.m ? tr.indexOf(ss.m) : -1;
+    var t = i < 0 ? trHtml(r, tr, p) : M + esc(tr.slice(0, i)) + M + '<span class="tq-th">' + M + esc(ss.m) + M + '</span>' + M + esc(tr.slice(i + ss.m.length)) + M;
+    return t + '<span class="tq-ss">сўзма-сўз: ' + esc(ss.s) + '</span>';
+  }
   function trHtml(r, tr, p) {
     var q = trQism(r, tr);
     return q ? '<span class="tq-tv">' + q.map(function (x) { return '<span>' + trBelgi(r, x, p) + '</span>'; }).join('') + '</span>' : trBelgi(r, tr, p);
@@ -1398,7 +1406,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var sorov = { a: Takror.manosiz(n) ? 'Вазифаси?' : fe ? 'Матндаги маъноси?' : 'Маъноси?', u: 'Арабчаси?', o: 'Эшитинг' }[t];   /* «маъносиз» harf — vazifasi so'raladi (19.11.2026) */
     /* fe'lning harfi (21.11, 23.11.2026): shakllar tagidagi belgi, gapdagi harf va ma'nodagi «..га» bir rangda; «Арабчаси?» savolida — belgisiz */
     var si = sila(r), p = si && si.p, q = t === 'u' ? 0 : p;
-    var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + trHtml(r, s.tr, q) + '</div>' : '';
+    var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + (s.ss ? trSS(r, s.tr, s.ss, q) : trHtml(r, s.tr, q)) + '</div>' : '';
     /* 26.11.2026 (foydalanuvchi: «fe'lning uch shakli berilgandan keyin -моқ bilan qo'yilishi kerak. Masdar ma'nosi»): fe'l kartasida ma'no — «-моқ»
        (uz; ruschada — infinitiv), 18.11 dagi o'tgan zamon (mz) o'rniga; gap tarjimasidagi belgi mz bo'yicha qoladi */
     var so = sozQator(r) + silaB(p), ma = manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;

@@ -90,22 +90,25 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - `{^…}` — jar harfi va tarjimadagi unga mos qo'shimcha (to'q sariq). Masalan: `{بَارَكَ} اللَّهُ {^فِي}كَ` — `Аллоҳ сиз{^га} {барака берсин}`.
   - Belgisiz (kitob) misolda so'zni kod o'zi topib yashil qiladi. Qavsdagi boshqaruv qidirilmaydi.
   - Jar harfi misolda bo'lmasa, to'q sariq rang yo'q.
-- **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan, lug'atdagi «етмоқ» ga o'xshamaydi). Mexanik (so'z o'rni yoki tartibi bo'yicha) belgilanmaydi:
-  - tarjimadan aynan shu so'zning ma'nosini beradigan qism topiladi (so'z + uning qo'shimchasi);
-  - gapda so'z bir necha marta kelsa — misolga ma'nosi tarjimada aniq ko'ringani olinadi;
-  - erkin tarjimada so'zning jufti yo'q yoki lug'at ma'nosiga o'xshamaydigan so'z bilan berilgan bo'lsa — belgi taxminan qo'yilmaydi, foydalanuvchiga ko'rsatiladi (tarjimani so'zga yaqinlashtirish — uning qarori, chunki tarjima dars hujjatidan).
+- **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan, lug'atdagi «етмоқ» ga o'xshamaydi, takror kartasi esa ildiz bo'yicha ikkinchi yarmidagi «етиши»ni — boshqa fe'lning tarjimasini — belgilardi). Mexanik (so'z o'rni, tartibi yoki ildizi bo'yicha) belgilanmaydi. Tartib:
+  1. Tarjimada so'zning aniq jufti bo'lsa — o'sha belgilanadi (so'z + uning qo'shimchasi). Gapda so'z bir necha marta kelsa — har biri o'z tarjimasiga.
+  2. Ustoz erkin tarjima qilgan bo'lsa — tarjimadagi o'rnini bosgan so'z yashil, misol ostida kichik kulrang «сўзма-сўз: …» (ruschasi «дословно: …»). Masalan, تَبْلُغُ: «…юз доллар {бўлса}…» + «сўзма-сўз: етади».
+  3. So'z tarjimada umuman tushib qolgan bo'lsa — yashil yo'q, faqat «сўзма-сўз: …».
+  4. **Tarjima o'zgartirilmaydi** (foydalanuvchi: «buni ustoz tarjima qilgan-ku, demak so'zma-so'z ma'nosini yozib qo'yishlik yaxshi»). Boshqa so'zning tarjimasi (ma'nosi yaqin bo'lsa ham, masalan تَصِلُ ning «етиши»si) belgilanmaydi.
+  - Izoh faqat kerakli joyda — aniq jufti bor so'zda yozilmaydi.
+  - Bir xil ko'rinish hamma joyda: «Луғат» yorlig'i va takror kartasi (karta `ss` bo'lsa ildiz bo'yicha qidirmaydi, «Луғат»dagi yashil so'zni aniq belgilaydi).
 
 ## 5. Ranglar
 | Rang | Nima |
 |---|---|
 | yashil | so'z va tarjimadagi ma'nosi (misolda) |
 | to'q sariq | jar harfi: tepadagi `(فِي ..)`, ma'nodagi «(...да)», misoldagi harf va qo'shimcha — bitta rang, bir-biriga bog'lanadi |
-| kulrang, kichik | `ج`, `مؤ.`, ma'no raqami, boshqa ma'nolar, «МАТНДА» sarlavhasi, «икки мафъулли», «музаккар»/«муаннас» yorlig'i |
+| kulrang, kichik | `ج`, `مؤ.`, ma'no raqami, boshqa ma'nolar, «МАТНДА» sarlavhasi, «икки мафъулли», «музаккар»/«муаннас» yorlig'i, «сўзма-сўз: …» |
 
 Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
 
 ## 6. Qayerda turadi
-- **Ma'lumot:** `N.html` dagi `VOC` — `[kn, yozuv, [ma'nolar], [[arabcha, tarjima]…], {y, w, ay, asl, mq…}]`. Undan `src/build/ajrat.py` `data/lugat.json` ni yasaydi.
+- **Ma'lumot:** `N.html` dagi `VOC` — `[kn, yozuv, [ma'nolar], [[arabcha, tarjima]…], {y, w, ay, asl, mq, ss…}]` (`ss` — «сўзма-сўз» ro'yxati, misollar tartibida; manbada — `vocNN.py` `ss=[…]`). Undan `src/build/ajrat.py` `data/lugat.json` ni yasaydi.
 - **Ko'rinish:** `shell.js` — `tuz()` (ma'no, ج/مؤ., misol tanlash, «МАТНДА»), `bosh()` (qavs), `belgi()` (`{…}`, `{^…}`), `matnda()`, `topib()`. Kod ikkala til uchun bitta.
 - **Manba:** yangi darslar — `src/build/scratchpad/aNN/vocNN.py`; kitob lug'ati darslari — `lq/kNN.py` (`SILA`), `lq/bNN.txt`.
 - **Bir martalik tuzatish (27.11.2026):** `src/build/lugat_jar.py`.

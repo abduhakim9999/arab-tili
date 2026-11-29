@@ -4,6 +4,7 @@ Har dars fayli (scratchpad/aNN/vocNN.py) V ro'yxatini beradi va run(N, V) ni cha
   (yozuv, [matndagi ma'no], o'rinlar [(qator, so'z[, qism])], qo'shimcha)
 qo'shimcha: y — boshqa ma'no(lar) («;» bilan), ay / asl — eski yozuv (id yoki «DARS:bosh shakl», masalan «95:عَرَفَ»),
   mz — fe'lning «-ди» ma'nosi, uzm — tarjimada yashil qism ({…} bilan), exw — misol nechanchi o'rindan, ex — tayyor misol.
+  ss — erkin tarjimali misolda «сўзма-сўз: …» ro'yxati, misollar tartibida (29.11.2026; docs/qoidalar/lugat.md 4) — VOC 5-qismiga o'tadi.
 Ishlatish: python3 src/build/scratchpad/aNN/vocNN.py  → N.html VOC; keyin ajrat.py; keyin vocNN.py --mz; yana ajrat.py."""
 import json, re, os, sys
 

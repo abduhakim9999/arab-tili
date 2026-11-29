@@ -109,18 +109,25 @@ def main():
         ol(pg, 'dq1', {'box': '.qbox', 'qo': '.qo', 'ok': '.qo button[data-x="%d"]' % k}, 1000)
         pg.click('.qo button[data-x="%d"]' % k)
         ol(pg, 'dq2', {'box': '.qbox', 'qo': '.qo', 'ok': '.qo button.ok'}, 300)
-        jami = pg.evaluate('QZ.length')
-        for i in range(1, jami):
-            pg.wait_for_timeout(1200)
-            if pg.evaluate('qi') < i: pg.click('#qb .pr')                           # to'g'ri javobdan keyin o'zi o'tmagan bo'lsa — «Кейинги»
-            pg.wait_for_function('qi === %d && QZ[qi].ch == null' % i, timeout=5000)
+        # 30.11.2026: kirishli dars — «Асосий» savollari to'g'ri yechiladi; «Асосий тугади ✓» kartasi (.qkd, .qsc, .q80) va «+100»
+        for _ in range(80):
             pg.wait_for_timeout(900)                                                # 0,7 s dan tez javob ball bermaydi
+            if pg.query_selector('.qkd'): break
+            if pg.query_selector('#qb:not(.hide) .pr'): pg.click('#qb .pr'); continue
             pg.click('#p3 [data-x="%d"]' % pg.evaluate(TOGRI))
-        pg.wait_for_timeout(1300)
-        if not pg.query_selector('.qsc'): pg.click('#qb .pr')
-        pg.wait_for_selector('.qsc'); pg.evaluate('scrollTo(0,0)')
-        assert pg.evaluate('qsc') == jami, 'dars savollari: %s / %s' % (pg.evaluate('qsc'), jami)
-        ol(pg, 'dres', {'box': '.qbox', 'sc': '.qsc', 'q80': '.q80'}, 1500)          # «+100» uchib bo'lgach
+        pg.wait_for_selector('.qkd'); pg.evaluate('scrollTo(0,0)')
+        ol(pg, 'dres', {'box': '.qbox', 'sc': '.qsc', 'q80': '.q80', 'kd': '.qkd'}, 1500)          # «+100» uchib bo'lgach
+        # 30.11.2026: «Боб якуни» varag'i (bosh sahifa) — «+200 / +500» sahnasi
+        pg.goto(U + 'yol.html'); pg.wait_for_selector('.q-nav'); pg.wait_for_timeout(1500)
+        pg.evaluate("(() => { const h = document.getElementById('sh'); if (h) h.hidden = true; })()")   # o'zi ochilgan varaq («Бугунги машқ») yopiladi
+        pg.evaluate("document.querySelector('.y-li[data-i^=y]').scrollIntoView({block:'center'})"); pg.wait_for_timeout(500)
+        pg.click('.y-li[data-i^=y]'); pg.wait_for_timeout(1000)
+        assert pg.evaluate("""() => { const sh = document.getElementById('sh'); if (!sh) return false;
+            let e = [...sh.querySelectorAll('*')].filter(x => /80%/.test(x.textContent) && x.getBoundingClientRect().width > 0).pop(); if (!e) return false;
+            e.setAttribute('data-qol', 'yq');
+            while (e.parentElement && e.parentElement !== sh && e.getBoundingClientRect().height < 250) e = e.parentElement;
+            e.setAttribute('data-qol2', 'ys'); return true; }"""), 'Боб якуни varag`i topilmadi'
+        ol(pg, 'yak', {'ys': '[data-qol2=ys]', 'yq': '[data-qol=yq]'}, 300)
         pg.context.close()
 
         # ---- «Эшитиш»

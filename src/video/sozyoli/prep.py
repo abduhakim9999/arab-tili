@@ -19,7 +19,7 @@ TXT = {
  # S1 — to'rt pog'ona
  'k1': "So'z qanday yodlanadi? |Har bir so'z |to'rt pog'onadan o'tadi: |«bilmayman», |«o'rganyapman», |«bilaman» |va «mustahkam».",
  # S2 — darsdan lug'atga
- 'k2': "Avval darsni o'qing, |keyin uning «E'rob»ini ishlang. |Sakson foiz olsangiz, |darsdagi so'zlar o'zi |«Lug'at»ga tushadi — |«o'rganyapman» pog'onasiga.",   # 27.11.2026: dars yorlig'i «Машқ» → «Эъроб», so'zlar faqat 80% dan keyin tushadi
+ 'k2': "Avval darsni o'qing, |keyin uning «E'rob» bo'limidagi savollarni ishlang. |«Asosiy» savollarning hammasini yechib bo'lsangiz, |darsdagi so'zlar o'zi |«Lug'at»ga tushadi va |«o'rganyapman» pog'onasidan joy oladi.",   # 30.11.2026: 80% o'rniga «Асосий» hammasi (savol.js kirishli dars) dan keyin tushadi
  # S3 — «Ўрганиш»: uch xil kunda to'g'ri -> биламан
  'k3a': "Har kuni «Bugungi mashq»ni ishlang. |Bugun to'g'ri topdingiz — bir. |Ertaga yana to'g'ri — ikki. |Uchinchi kun ham to'g'ri — |so'z «bilaman» pog'onasiga ko'tariladi.",
  'k3b': "Kunlar ketma-ket bo'lishi shart emas. |Bir kunda necha marta topsangiz ham — |bir kun sanaladi.",

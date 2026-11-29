@@ -124,7 +124,7 @@ svg.ln{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visibl
   </div>
   <div class="h" id="lpw" style="position:absolute;top:740px;left:110px;right:110px">
     <div style="height:26px;border-radius:13px;background:rgba(255,255,255,.18);overflow:hidden"><div id="lp" style="height:100%;width:0;background:#7BE3AE;border-radius:13px"></div></div>
-    <div style="margin-top:22px;text-align:center"><span class="chip g" id="lpc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Эъроб · 80%</span></div>
+    <div style="margin-top:22px;text-align:center"><span class="chip g" id="lpc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Эъроб · Асосий</span></div>
   </div>
   <div class="wch ar h" id="w0">دَرْسٌ</div><div class="wch ar h" id="w1">سَلَامٌ</div><div class="wch ar h" id="w2">وَاحِدٌ</div><div class="wch ar h" id="w3">أَوَّلٌ</div>
   <div class="note h" id="lug" style="top:770px"><span class="chip o">«Луғат»га — ўрганяпман</span></div>
@@ -321,7 +321,7 @@ function build() {
   const hiTab = (id, tt) => to(id, { backgroundColor: '#1f8f5c', color: '#fff' }, tt, .3), loTab = (id, tt) => to(id, { backgroundColor: '#EEF3EF', color: '#66776e' }, tt, .3);
   hiTab('#tb1', c[0] + .1); pulse('#tb1', c[0] + .1, 1.08, .5); M.to('#tb2', { backgroundColor: '#1f8f5c', color: '#fff', duration: .25, yoyo: true, repeat: 1 }, c[0] + .9);
   loTab('#tb1', c[1] - .1); hiTab('#tb3', c[1]); pulse('#tb3', c[1], 1.1, .5); sfx('tick', c[1]);
-  show('#lpw', c[1] + .4, .3); to('#lp', { width: '80%', ease: 'power1.inOut' }, c[1] + .5, 1.6);
+  show('#lpw', c[1] + .4, .3); to('#lp', { width: '100%', ease: 'power1.inOut' }, c[1] + .5, 1.6);   /* 30.11.2026: «Асосий» hammasi */
   M.fromTo('#lpc', { autoAlpha: 0, scale: .5 }, { autoAlpha: 1, scale: 1, duration: .5, ease: 'back.out(2)', immediateRender: false }, c[2]); sfx('chime', c[2], .8);
   /* so'zlar kartadan chiqadi (qatorda), keyin «ўрганяпман» pog'onasiga tushadi */
   const [ox, oy] = page(1), XS = [165, 405, 645, 885], WY = 860;

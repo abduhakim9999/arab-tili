@@ -20,16 +20,19 @@ TXT = {
  # S1 — savol
  'k1': "Reytingda yuqoriga qanday chiqiladi? |Javob oddiy: |qancha ko'p shug'ullansangiz — |shuncha ko'p ball.",
  # S2 — to'g'ri javob 10
- 'k2a': "Har bir to'g'ri javob — o'n ball: |«Mashq»da ham, |darsdagi «E'rob»da ham, |«Sarf»da ham. |To'g'ri topsangiz, ekranda «plyus o'n» uchadi.",
- 'k2b': "Xato qilsangiz, ball ayrilmaydi. |Lekin bitta savol kuniga faqat bir marta ball beradi.",   # 26.11.2026: «Faqat bitta savol…» ikki xil tushunilardi
+ 'k2a': "Har bir yangi savolga birinchi marta to'g'ri javob bersangiz, |o'n ball olasiz. |Bu darsdagi «E'rob»da ham, |«Bob yakuni»da ham, |«Sarf»da ham shunday. |«Mashq»dagi so'z kartalari ham har to'g'ri javobga o'n ball beradi.",   # 30.11.2026: 28.11 dagi qoida — yangi savol 10
+ 'k2b': "Avval yechgan savolingizni keyingi kunlarda yana yechsangiz, |endi uch ball beriladi, |chunki asosiy ball yangi narsani o'rganganingiz uchun beriladi. |Хато qilsangiz, ball ayrilmaydi. |Bitta savol esa kuniga faqat bir marta ball beradi.",   # 30.11.2026: takror savol — 3
  # S3 — so'z «биламан» +50
  'k3': "So'zni uch kun to'g'ri topsangiz, |u «bilaman» pog'onasiga ko'tariladi. |Mukofoti — yana ellik ball.",
  # S4 — dars 80% +100
- 'k4': "Darsning «E'rob»idan |birinchi marta sakson foiz oldingizmi? |Yuz ball sizniki.",
+ 'k4': "Darsning «E'rob» bo'limidagi |«Asosiy» savollarning hammasini yechib, |darsni birinchi marta o'tsangiz, |sizga yana yuz ball qo'shiladi.",   # 30.11.2026: 80% o'rniga «Асосий» hammasi
+ # S4b — «Боб якуни» +200, «Китоб якуни» +500 (30.11.2026)
+ 'k4b': "Bobning hamma darslarini o'tganingizdan keyin |«Bob yakuni» imtihoni ochiladi. |Uni birinchi marta sakson foiz bilan topshirsangiz, |ikki yuz ball olasiz. |Butun kitobni yakunlovchi «Kitob yakuni» imtihoni esa |besh yuz ball beradi.",
  # S5 — tinglash
  'k5': "Tinglash ham hisobda: |har besh daqiqa tinglash — |o'n ball, |kuniga ikki yuz ballgacha.",
  # S6 — olov (kunlik 200)
  'k6a': "«Mashq» sahifasining tepasida |bugungi ballingiz turadi. |U ikki yuzga yetsa — |olov yonadi |va yana ellik ball qo'shiladi.",
+ 'k6c': "Faqat bir shart bor: |shu ikki yuzning kamida yuztasi |savollarga bergan javoblaringizdan kelishi kerak. |Faqat tinglashning o'zi bilan olov yonmaydi.",   # 30.11.2026: olov sharti — 100 tasi javoblardan
  'k6b': "Bu olov gulxanga o'xshaydi: |har kuni o'tin tashlab tursangiz — yonaveradi, |bir kun qoldirsangiz — o'chadi. |O'tini — kuniga ikki yuz ball.",
  # S7 — Рейтинг · Ҳафта
  'k7': "Yig'ilgan ballar «Reyting»dagi |«Hafta» ro'yxatida ko'rinadi. |Har dushanba hisob noldan boshlanadi — |har hafta birinchi bo'lish imkoni bor. |Pastda o'z o'rningiz |va keyingi o'ringacha necha ball qolgani turadi.",
@@ -43,8 +46,9 @@ SEQ = [
  ('S2', [('lead', 0.5), 'k2a', ('gap', 0.5), 'k2b', ('gap', 0.8)]),
  ('S3', [('lead', 0.5), 'k3', ('gap', 0.9)]),
  ('S4', [('lead', 0.5), 'k4', ('gap', 0.9)]),
+ ('S4b', [('lead', 0.5), 'k4b', ('gap', 0.9)]),
  ('S5', [('lead', 0.5), 'k5', ('gap', 0.9)]),
- ('S6', [('lead', 0.5), 'k6a', ('gap', 0.6), 'k6b', ('gap', 0.9)]),
+ ('S6', [('lead', 0.5), 'k6a', ('gap', 0.6), 'k6c', ('gap', 0.6), 'k6b', ('gap', 0.9)]),
  ('S7', [('lead', 0.5), 'k7', ('gap', 0.9)]),
  ('S8', [('lead', 0.5), 'k8', ('gap', 0.9)]),
  ('S9', [('lead', 0.5), 'k9', ('gap', 2.2)]),

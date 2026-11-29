@@ -200,6 +200,7 @@ mark{background:rgba(234,88,12,.25);color:inherit;border-radius:4px;padding:0 3p
 <div id="p3" class="hide"></div>
 </div>
 <div id="sh" onclick="cl(event)"><div class="sheet" id="sb"></div></div>
+<script src="savol.js"></script>
 <script>
 var D=[
 ["",`الدَّرْسُ|R|[[Исм]]. Сарлавҳа: мубтадо|дарс/الثَّامِنُ|R|[[Исм (сон)]]. Сифат|саккизинчи/وَالتِّسْعُونَ~(98)|R|[[و — атф ҳарфи + исм (сон)]]. Маътуф|ва тўқсонинчи`],
@@ -515,11 +516,12 @@ function qhk(ir){var h=ir.mid.replace(/[^ً-ِ]/g,"");return h.charAt(h.length-1
 var QZ=[],qi=0,qsc=0,qmis=[],qdone=false,qmode="m";
 var QV={R:["ُ","ٌ","замма"],N:["َ","ً","фатҳа"],J:["ِ","ٍ","касра"],Z:["ْ","","сукун"]};
 /* qiyin joylar: kalit -> [ta'sir qilgan so'z, sababi] */
-var TRK={"3-1": ["3-0", "جَوَائِزُ — هَذِهِ нинг хабари, шунинг учун раф қилинган (ғайри мунсариф — танвинсиз)."], "5-5": ["5-2", "جَائِزَةِ — олдинги جَائِزَةِ га маътуф, шунинг учун жар қилинган."], "5-7": ["5-6", "النَّبَوِيَّةِ — السِّيرَةِ нинг сифати, шунинг учун жар қилинган."], "6-7": ["6-6", "جَوَائِزِ — عَلَى сабаб жар қилинган (ғайри мунсариф бўлса ҳам, музоф бўлгани учун касра олади)."], "7-1": ["7-0", "الْمُنَافَسَةُ — كَانَتْ нинг исми, шунинг учун раф қилинган."], "7-2": ["7-0", "شَدِيدَةً — كَانَتْ нинг хабари, шунинг учун насб қилинган."], "7-3": ["7-0", "جِدًّا — маҳзуф феълнинг мафъулун мутлақи, шунинг учун насб қилинган."], "8-3": ["8-2", "حُسَامٌ — صَدِيقُ дан бадал, صَدِيقُ эса фоил, шунинг учун раф қилинган."], "12-6": ["12-4", "خَيْراً — جَزَى нинг иккинчи мафъулун биҳи, шунинг учун насб қилинган."], "13-2": ["13-1", "جَائِزَةً — نُعْطِي нинг иккинчи мафъулун биҳи, шунинг учун насб қилинган."], "13-3": ["13-1", "أَيْضاً — маҳзуф феълнинг (آضَ) мафъулун мутлақи, шунинг учун насб қилинган."], "14-12": ["14-11", "آخَرَ — شَيْئاً нинг сифати, шунинг учун насб қилинган (ғайри мунсариф — танвинсиз)."], "16-3": ["16-2", "الدُّعَاءَ — الْعَفْوَ га маътуф, шунинг учун насб қилинган."]};
+var TRK={"3-1": ["3-0", "جَوَائِزُ — هَذِهِ нинг хабари, шунинг учун раф қилинган, ғайри мунсариф бўлгани учун танвин олмайди."], "5-5": ["5-2", "جَائِزَةِ — олдинги جَائِزَةِ га маътуф, шунинг учун жар қилинган."], "5-7": ["5-6", "النَّبَوِيَّةِ — السِّيرَةِ нинг сифати, шунинг учун жар қилинган."], "6-7": ["6-6", "جَوَائِزِ — عَلَى сабаб жар қилинган (ғайри мунсариф бўлса ҳам, музоф бўлгани учун касра олади)."], "7-1": ["7-0", "الْمُنَافَسَةُ — كَانَتْ нинг исми, шунинг учун раф қилинган."], "7-2": ["7-0", "شَدِيدَةً — كَانَتْ нинг хабари, шунинг учун насб қилинган."], "7-3": ["7-0", "جِدًّا — маҳзуф феълнинг мафъулун мутлақи, шунинг учун насб қилинган."], "8-3": ["8-2", "حُسَامٌ — صَدِيقُ дан бадал, صَدِيقُ эса фоил, шунинг учун раф қилинган."], "12-6": ["12-4", "خَيْراً — جَزَى нинг иккинчи мафъулун биҳи, шунинг учун насб қилинган."], "13-2": ["13-1", "جَائِزَةً — نُعْطِي нинг иккинчи мафъулун биҳи, шунинг учун насб қилинган."], "13-3": ["13-1", "أَيْضاً — маҳзуф феълнинг (آضَ) мафъулун мутлақи, шунинг учун насб қилинган."], "14-12": ["14-11", "آخَرَ — شَيْئاً нинг сифати, шунинг учун насб қилинган, ғайри мунсариф бўлгани учун танвин олмайди."], "16-3": ["16-2", "الدُّعَاءَ — الْعَفْوَ га маътуф, шунинг учун насб қилинган."]};
 var ANS={};
 function qlast(o){var hk=o.e[1].replace(/[^ً-ِ]/g,"");return hk.charAt(hk.length-1)}
 /* ---- mashq: so'z oxiri harakatini topish (bitta umumiy mashq) ---- */
-var QUR={"7-3": 1, "12-6": 1, "13-3": 1};
+var QUR={"7-3": 1, "12-6": 1, "13-3": 1, "5-5": 1, "6-7": 1, "7-1": 1, "16-3": 1};
+var QTUR={"3-1": {"t": "v", "s": "Белгиланган сўз нима учун танвинсиз?", "o": ["Музоф", "Ғайри мунсариф", "ال"], "j": "Ғайри мунсариф", "iz": "جَوَائِزُ — هَذِهِ нинг хабари, раф; ғайри мунсариф (мунтаҳал жумуъ) бўлгани учун танвин олмайди.", "bq": 3, "qv": 1}, "13-2": {"t": "v", "s": "Белгиланган сўз нима учун насб?", "o": ["Иккинчи мафъулун биҳ", "Ҳол", "Тамйиз"], "j": "Иккинчи мафъулун биҳ", "iz": "جَائِزَةً — نُعْطِي нинг иккинчи мафъулун биҳи: биринчиси — كَ («сенга»), иккинчиси — جَائِزَةً («мукофот»).", "bq": 3, "qv": 1, "z": "jz"}, "15-3": {"t": "h", "s": "Белгиланган сўзнинг ҳолати қандай?", "o": ["Раф ўринда", "Насб ўринда", "Жар ўринда"], "j": "Насб ўринда", "iz": "مَا — исм мавсул («нимаики»), نُعْطِي нинг иккинчи мафъулун биҳи: сукунга мабний, насб ўринда; силаси — تُرِيدُ (تُرِيدُهُ).", "bq": 2, "qv": 1, "z": "jz"}, "2-6": {"t": "s", "s": "Белгиланган сўз қайси сўздан бадал? Ўша сўзни босинг", "j": "2-5", "iz": "الْأَشْيَاءُ — هَذِهِ дан бадал: هَذِهِ — хабар (раф ўринда), бадал унга эргашиб раф.", "qv": 2}, "8-3": {"t": "v", "s": "Белгиланган сўз нима учун раф?", "o": ["Фоил", "Бадал", "Мубтадо"], "j": "Бадал", "iz": "حُسَامٌ — صَدِيقُكَ дан бадал (атоқли от): мубдалун минҳ — فَعَلَ нинг фоили, раф; бадал ҳам раф.", "qv": 2}, "5-7": {"t": "s", "s": "Белгиланган сўз қайси сўзнинг сифати? Ўша сўзни босинг", "j": "5-6", "iz": "النَّبَوِيَّةِ — السِّيرَةِ нинг сифати («Пайғамбар сийрати»): иккови ҳам ال ли (маърифа). Олдидаги جَائِزَةِ — музоф, ال сиз; маърифа сифат унга бўлмайди.", "qv": 2}, "14-12": {"t": "x", "iz": "Тўғриси آخَرَ — ғайри мунсариф: танвин олмайди; شَيْئاً нинг сифати, насб (фатҳа).", "x": "آخَراً", "qv": 2}, "3-3": {"t": "v", "s": "Белгиланган ҳарф қандай маъно беради?", "o": ["Сабаб («чунки»)", "Натижа («натижада»)", "Ҳол («… ҳолда»)"], "j": "Сабаб («чунки»)", "iz": "فَالْجَوَائِزُ كَثِيرَةٌ — «чунки мукофотлар кўп»: فَ — истиъноф ҳарфи, олдинги гапнинг (سَاعِدُونِي) сабабини билдиради. Эъробдан ўрни йўқ.", "p": "فَ", "qv": 3}, "_kir": {"qv": {}}};
 function qsh(A){for(var a=A.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=A[a];A[a]=A[b];A[b]=t}return A}
 var QOV={"3-1": [{"w": "جَوَائِزٌ", "c": "R", "lb": "танвинли замма"}, {"w": "جَوَائِزُ", "c": "R", "lb": "замма"}, {"w": "جَوَائِزَ", "c": "N", "lb": "фатҳа"}], "5-5": [{"w": "وَجَائِزَةُ", "c": "R", "lb": "замма"}, {"w": "وَجَائِزَةَ", "c": "N", "lb": "фатҳа"}, {"w": "وَجَائِزَةِ", "c": "J", "lb": "касра"}], "5-7": [{"w": "النَّبَوِيَّةُ", "c": "R", "lb": "замма"}, {"w": "النَّبَوِيَّةَ", "c": "N", "lb": "фатҳа"}, {"w": "النَّبَوِيَّةِ", "c": "J", "lb": "касра"}], "6-7": [{"w": "جَوَائِزُ", "c": "R", "lb": "замма"}, {"w": "جَوَائِزَ", "c": "N", "lb": "фатҳа"}, {"w": "جَوَائِزِ", "c": "J", "lb": "касра"}], "7-1": [{"w": "الْمُنَافَسَةُ", "c": "R", "lb": "замма"}, {"w": "الْمُنَافَسَةَ", "c": "N", "lb": "фатҳа"}, {"w": "الْمُنَافَسَةِ", "c": "J", "lb": "касра"}], "7-2": [{"w": "شَدِيدَةٌ", "c": "R", "lb": "танвинли замма"}, {"w": "شَدِيدَةً", "c": "N", "lb": "танвинли фатҳа"}, {"w": "شَدِيدَةٍ", "c": "J", "lb": "танвинли касра"}], "7-3": [{"w": "جِدٌّ", "c": "R", "lb": "танвинли замма"}, {"w": "جِدًّا", "c": "N", "lb": "танвинли фатҳа"}, {"w": "جِدٍّ", "c": "J", "lb": "танвинли касра"}], "8-3": [{"w": "حُسَامٌ", "c": "R", "lb": "танвинли замма"}, {"w": "حُسَاماً", "c": "N", "lb": "танвинли фатҳа"}, {"w": "حُسَامٍ", "c": "J", "lb": "танвинли касра"}], "12-6": [{"w": "خَيْرٌ", "c": "R", "lb": "танвинли замма"}, {"w": "خَيْراً", "c": "N", "lb": "танвинли фатҳа"}, {"w": "خَيْرٍ", "c": "J", "lb": "танвинли касра"}], "13-2": [{"w": "جَائِزَةٌ", "c": "R", "lb": "танвинли замма"}, {"w": "جَائِزَةً", "c": "N", "lb": "танвинли фатҳа"}, {"w": "جَائِزَةٍ", "c": "J", "lb": "танвинли касра"}], "13-3": [{"w": "أَيْضٌ", "c": "R", "lb": "танвинли замма"}, {"w": "أَيْضاً", "c": "N", "lb": "танвинли фатҳа"}, {"w": "أَيْضٍ", "c": "J", "lb": "танвинли касра"}], "14-12": [{"w": "آخَراً", "c": "N", "lb": "танвинли фатҳа"}, {"w": "آخَرَ", "c": "N", "lb": "фатҳа"}, {"w": "آخَرٍ", "c": "J", "lb": "танвинли касра"}], "16-3": [{"w": "وَالدُّعَاءُ", "c": "R", "lb": "замма"}, {"w": "وَالدُّعَاءَ", "c": "N", "lb": "фатҳа"}, {"w": "وَالدُّعَاءِ", "c": "J", "lb": "касра"}]};
 function qends(k){
@@ -544,7 +546,7 @@ function qpool(){
   return P;
 }
 function qstart(){
-  clearTimeout(qtm);QZ=qsh(qpool());QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});qi=0;qsc=0;qshow();
+  clearTimeout(qtm);QZ=qsh(qpool());QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});if(window.QTX)QZ=QTX.plan(QZ);qi=0;qsc=0;if(!QZ.length){qres();return}qshow();
 }
 function qline(l,tw,cls){
   var h="";D[l][1].split("/").forEach(function(w,j){var x=info(w);
@@ -552,27 +554,30 @@ function qline(l,tw,cls){
   return '<div class="qs'+(cls?" "+cls:"")+'">'+h+'</div>';
 }
 function qshow(){
+  if(window.QTX&&QZ[qi].t){QTX.show();return}
   var q=QZ[qi],k=q.l+"-"+q.w,am=TRK[k],ctx="";
   if(am){var al=+am[0].split("-")[0];if(al!=q.l)ctx=qline(al,-1,"qc")}
   var tr=TR[q.l].map(function(t){return t[0]}).join(" ");
   var ops="";q.o.forEach(function(x,i){ops+='<button data-x="'+i+'" onclick="qans(this)"><b>'+x.w+'</b><span>'+(x.lb||QV[x.c][2])+'</span></button>'});
   var nv='<div class="qnv"><button onclick="qgo(-1)"'+(qi==0?' disabled':'')+'>‹</button><span class="qhd"><span>Савол '+(qi+1)+' / '+QZ.length+''+'</span><span>Тўғри: '+qsc+'</span></span><button onclick="qgo(1)">›</button></div>';
-  document.getElementById("p3").innerHTML='<div class="qbox">'+nv+'<div class="qsv">Белгиланган сўз қандай ўқилади?</div>'+
+  document.getElementById("p3").innerHTML='<div class="qbox">'+(window.QTX&&QTX.kirmi&&QTX.kirmi()?QTX.nav():nv)+'<div class="qsv">Белгиланган сўз қандай ўқилади?</div>'+
    ctx+qline(q.l,q.w)+'<div class="qtr">'+tr+'</div>'+
    '<div class="qo">'+ops+'</div><div class="qf" id="qf"></div>'+
    '<div class="qb hide" id="qb"><button class="pr" onclick="qgo(1)">'+(qi==QZ.length-1?'Натижа':'Кейинги')+'</button></div></div>';
   if(q.ch!=null)qfb(q);
 }
 function qans(b){
+  if(window.QTX&&QZ[qi].t){QTX.ans(b);return}
   var q=QZ[qi];if(q.ch!=null)return;
   var k=q.l+"-"+q.w,o=get(k),i=+b.getAttribute("data-x");
   q.ch=i;q.ok=q.o[i].w==o.v;if(q.ok)qsc++;
   document.querySelector(".qhd span:last-child").textContent="Тўғри: "+qsc;
   qfb(q);
-  if(q.ok){var me=q;clearTimeout(qtm);qtm=setTimeout(function(){if(QZ[qi]===me&&document.getElementById("qf"))qgo(1)},1000)}
+  if(q.ok&&!(window.QTX&&QTX.kirmi&&QTX.kirmi())){var me=q;clearTimeout(qtm);qtm=setTimeout(function(){if(QZ[qi]===me&&document.getElementById("qf"))qgo(1)},1000)}
 }
 var qtm=null;
 function qfb(q){
+  if(window.QTX&&q.t){QTX.fb(q);return}
   var k=q.l+"-"+q.w,o=get(k),am=TRK[k],ok=q.ok;
   document.querySelectorAll(".qo button").forEach(function(x){var j=+x.getAttribute("data-x");if(q.o[j].w==o.v)x.classList.add("ok");else if(j==q.ch)x.classList.add("no")});
   var t=document.querySelector('.qs [data-q="'+k+'"]');if(t)t.textContent=o.v;
@@ -593,9 +598,10 @@ function qgo(d){
 }
 function qnext(){qgo(1)}
 function qres(){
+  if(window.QTX&&QTX.kirmi&&QTX.kirmi()){QTX.res();return}
   var qmis=QZ.filter(function(q){return !q.ok});
   var h='<div class="qbox"><div class="qhd"><span>Натижа</span></div><div class="qsc">'+qsc+' / '+QZ.length+'</div>';
-  if(qmis.length){h+='<div class="qq">Хато қилинган сўзлар:</div>';qmis.forEach(function(q){var k=q.l+"-"+q.w,o=get(k),am=TRK[k];h+='<div class="g"><div class="hd"><span class="ar vw">'+o.v+'</span><div class="mn"><div>'+(am?arw(am[1]):mainLine(k))+'</div></div></div></div>'})}
+  if(qmis.length){h+='<div class="qq">Хато қилинган сўзлар:</div>';qmis.forEach(function(q){var k=q.l+"-"+q.w,o=get(k),am=TRK[k];h+='<div class="g"><div class="hd"><span class="ar vw">'+o.v+'</span><div class="mn"><div>'+(q.t&&window.QTX?arw(QTX.iz(q)):(am?arw(am[1]):mainLine(k)))+'</div></div></div></div>'})}
   h+='<div class="qb"><button onclick="qi=QZ.length-1;qshow()">‹ Саволларга қайтиш</button><button class="pr" onclick="qstart()">Қайтадан</button></div></div>';
   document.getElementById("p3").innerHTML=h;
 }
@@ -638,7 +644,7 @@ if(au){
   /* audio */
   if(au){var la=0;au.addEventListener("timeupdate",function(){var n=Date.now();if(n-la>2000){la=n;S.at=Math.round(au.currentTime*10)/10;sv()}});au.addEventListener("pause",function(){S.at=Math.round(au.currentTime*10)/10;sv()})}
   /* mashq */
-  function saveQ(){S.q={o:QZ.map(function(q){return [q.l,q.w]}),ch:QZ.map(function(q){return q.ch}),qi:qi};sv()}
+  function saveQ(){S.q={o:QZ.map(function(q){return q.t?[q.l,q.w,q.t,q.k]:[q.l,q.w]}),ch:QZ.map(function(q){return q.ch}),qi:qi};if(window.QTX&&QTX.kir)S.q.k=QTX.kir(QZ);sv()}
   var _qshow=qshow;qshow=function(){_qshow();S.qr=0;saveQ()};
   var _qans=qans;qans=function(b){_qans(b);saveQ()};
   var _qres=qres;qres=function(){_qres();S.qr=1;saveQ()};
@@ -648,10 +654,11 @@ if(au){
     if(S.show)tog();
     if(S.bol)bol();
     if(S.htr)ttr();
-    if(S.q&&S.q.o&&S.q.o.length){
+    if(window.QTX&&QTX.kirYuk)QTX.kirYuk(S.q&&S.q.k);if(S.q&&S.q.o&&S.q.o.length){
       var Z=[],okAll=true;
-      S.q.o.forEach(function(x,i){var k=x[0]+"-"+x[1],o=TRK[k]&&!QUR[k]?qends(k):null;if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],o:o,ch:(c==null?null:c),ok:c!=null&&o[c]&&o[c].w==get(k).v})});
-      if(okAll&&Z.length){QZ=Z;qi=Math.min(S.q.qi||0,Z.length-1);qsc=Z.filter(function(q){return q.ok}).length;if(S.qr)_qres();else _qshow()}
+      S.q.o.forEach(function(x,i){var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(x[3]||k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,k:x[3],o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});
+      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;
+      if(okAll&&Z.length){QZ=Z;qi=Math.min(S.q.qi||0,Z.length-1);qsc=Z.filter(function(q){return q.ok}).length;if(S.qr)_qres();else if(!(window.QTX&&QTX.tanlov&&QTX.tanlov()))_qshow()}
     }
     
     if(au&&S.at>0){var st=function(){try{progSeek=true;au.currentTime=S.at}catch(e){}};if(au.readyState>=1)st();else au.addEventListener("loadedmetadata",st,{once:true})}

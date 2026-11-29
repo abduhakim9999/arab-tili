@@ -19,3 +19,4 @@ re:Umumiy qoidalar eslatmaga yozilmaydi — 📖	konspekt 1: umumiy qoida — «
 kitob-konspekti.md	claude/grammatika.md — 28.11.2026 dan nomi o'zgardi (repoda havola — docs/grammatika.md)
 re:(?<![-\w])[Kk]onspekt	grammatika fayli (`claude/grammatika.md`) — 28.11.2026 dan nomi o'zgardi
 re:«Боб якуни»[^.;\n]{0,4}hamma qavat yechilgach	23-savollar.md «Ochilishi»: «Боб якуни» bob darslari o'tilgach, «Мустаҳкамлаш»/«Чуқур» — maslahat (29.11.2026)
+R.y[bob] = {b, s, t}	23-savollar «Боб якуни»: R.y[kalit] = {b, s, t, n, tg, dr, x, h} — to'liq natija saqlanadi (29.11.2026)

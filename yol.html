@@ -343,6 +343,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-nt .st{display:flex;justify-content:center;gap:4px;margin-top:10px}.y-nt .st svg{width:26px;height:26px}
 .y-yx .ar{font-size:21px}.y-yx .t{background:var(--tint);color:var(--ac);border-radius:6px;padding:0 4px}
 .y-sp a{color:var(--ac);font-weight:600}.y-yx em{font-style:normal;font-size:12.5px;color:var(--mu)}
+/* imtihon: «Бошидан бошлаш» tasdig'i, saqlangan natija — sana, urinishlar, tuzatilgan xatolar (29.11.2026) */
+.y-b.y-ha,.y-b.y-ha svg{border-color:var(--y-no);color:var(--y-no)}
+.y-sp.y-bo{margin:8px 4px 0;font-size:13.5px;text-align:center}
+.y-nt .y-sana{margin-top:8px;font-size:13px}
+.y-ur{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.y-ur span{display:flex;flex-direction:column;align-items:center;min-width:50px;padding:6px 8px;border:1px solid var(--bd);border-radius:12px;background:var(--cd)}
+.y-ur b{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}.y-ur .ok b{color:var(--y-ok)}
+.y-ur small{font-size:11.5px;color:var(--mu)}.y-ur i{font-style:normal;font-size:13px;color:var(--mu)}
+.y-tz,.y-tzb{display:inline-flex;align-items:center;gap:3px;margin-left:8px;color:var(--y-ok);text-transform:none;letter-spacing:0;font-weight:700}
+.y-tzb{font-size:12.5px}.y-tz svg,.y-tzb svg{width:13px;height:13px}
+.y-sp.y-sq{margin:4px 10px 14px;font-size:13px;text-align:center}
 .y-yx .no{color:var(--y-no)}.y-yx .ok{color:var(--y-ok)}.y-yx .iz{color:var(--mu);font-size:13.5px}
 </style>
 </head>
@@ -415,6 +426,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     oyin: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
     uy: sv('<path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>'),
     takror: sv('<path d="M4 12a8 8 0 0 1 13.7-5.7L20 8.5M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.7L4 15.5M4 20v-4.5h4.5"/>'),
+    nat: sv('<path d="M5 20v-8M12 20V5M19 20v-11"/>', 2.6),
     kitob: sv('<path d="M12 6c-2-1.5-4.5-2-8-2v14c3.5 0 6 .5 8 2 2-1.5 4.5-2 8-2V4c-3.5 0-6 .5-8 2zM12 6v14"/>'),
     tish: sv('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>', 2)
   };
@@ -1229,13 +1241,14 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
      docs/texnik/23-savollar.md). Bobning HAMMA grammatika savoli (dars «Эъроб»idagi: harakat + turli), aralash; xato darhol izoh bilan;
      oxirida foiz, darslar bo'yicha natija, xatolar. YAK% — qabul (★). Ochilishi: bob darslari o'tilgan va «Хатолар устида ишлаш» — dars va
      oldingi imtihon xatolari to'g'ri topilgan. Vaqt qulfi yo'q. So'z savoli yo'q (so'zlar «Машқ»da).
-     R.y[bob] = {b, s, t}; R.xd[dars] = {g: urinish izi, x: ['s12', 't380']} (yigish); R.xb[bob] = imtihon xatolari; davom — KY + '-yak'. ==== */
+     R.y[bob] = {b, s, t, n, tg, dr, x, h} (to'liq natija — yakNatija, 29.11.2026); R.xd[dars] = {g: urinish izi, x: ['s12', 't380']} (yigish); R.xb[bob] = imtihon xatolari; davom — KY + '-yak'. ==== */
   var YAK = 80, TURN = { h: 'Ҳолати?', v: 'Нима учун?', s: 'Боғланиш', f: 'Топинг', b: 'Бўш жой', x: 'Хатони топ' };
   /* 26.11.2026 (4-tekshiruv; foydalanuvchi: «avval birinchi kitobni hammasini qilib olamiz», «bob mashqida o'sha bobdagi hamma savollar, faqat
      aralashtirilgan», «kitob testida kitobdagi hamma mashqlar aralashtirib»): «Боб якуни» — YAKK dagi kitoblarning hamma boblarida (1-bob sinovi
      YAKB o'rniga); «Китоб якуни» — kalit 'K' + kitob raqami: kitobdagi HAMMA «Эъроб» savoli aralash. Ochilishi — kitobning hamma «Боб якуни»
-     qabul qilingan va xatolar (dars, bob va kitob imtihonlari) tuzatilgan. Hamma kitobga — YAKK ga raqamini qo'shish. */
-  var YAKK = { 1: 1 };
+     qabul qilingan va xatolar (dars, bob va kitob imtihonlari) tuzatilgan. Hamma kitobga — YAKK ga raqamini qo'shish.
+     29.11.2026: 2-kitob qo'shildi (70–74, 90–99 «Эъроб» bo'limli yo'lga o'tgach; `tayyor-erob-2kitob`). */
+  var YAKK = { 1: 1, 2: 1 };
   function kitobi(kl) { var x = null; (TUZ || []).forEach(function (k) { if ('K' + k.n === kl || k.b.some(function (b) { return b.k === kl; })) x = k; }); return x; }
   function yakBor(kl) { var k = kitobi(kl); return !!(k && YAKK[k.n]); }
   function yakTop(kl) {                                /* bob — bobTop; kitob — hamma boblarining darslari bitta ro'yxatda */
@@ -1326,13 +1339,27 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
         h += '<p>Маслаҳат: дарслардаги «Мустаҳкамлаш» ва «Чуқур» саволларини ҳам ечсангиз, имтиҳон осонроқ бўлади.</p>';
       if (y.x) h += '<p>' + (y.r && y.r.s < YAK ? 'Имтиҳондаги' : 'Дарслардаги') + ' ' + y.x + ' та хатони аввал тўғри топинг — кейин имтиҳон очилади.</p>' +
         '<button class="y-b y-b1" data-yx="' + kl + '">' + IC.takror + 'Хатолар устида ишлаш · ' + y.x + '</button>';
-      else h += '<button class="y-b y-b1" data-yk="' + kl + '">' + (sv ? IC.oyin + 'Давом эттириш · ' + (sv.i + 1) + ' / ' + sv.s.length : y.r ? IC.takror + 'Қайта топшириш' : IC.oyin + 'Бошлаш') + '</button>';
+      else {
+        h += '<button class="y-b y-b1" data-yk="' + kl + '">' + (sv ? IC.oyin + 'Давом эттириш · ' + (sv.i + 1) + ' / ' + sv.s.length : y.r ? IC.takror + 'Қайта топшириш' : IC.oyin + 'Бошлаш') + '</button>';
+        /* 29.11.2026 (foydalanuvchi: «yana boshidan boshlamoqchi bo'lsa … hozir hech nima yo'q», 2-usul — kirishda tanlov): yarim qolgan imtihon —
+           «Бошидан бошлаш»; adashib bosilmasin — ikki bosqich (1-bosish ogohlantiradi, 2-si boshlaydi) */
+        if (sv) h += '<button class="y-b" data-yb="' + kl + '">' + IC.takror + '<span>Бошидан бошлаш</span></button><p class="y-sp y-bo" hidden>Ҳозирги ' + sv.i + ' та жавоб ўчади ва натижага кирмайди.</p>';
+      }
+      /* 29.11.2026 (foydalanuvchi: «oxirida statistika va xato topilgan so'zlar … chiqib ketgandan keyin yo'q bo'lib qolyapti … saqlanadigan qilsa»): saqlangan natija */
+      if (y.r && y.r.n) h += '<button class="y-b" data-yn="' + kl + '">' + IC.nat + '<span class="t">Охирги натижани кўриш<small>' + sana(y.r.t) + '</small></span></button>';
     }
     ochVaraq(h);
     var ib = sb.querySelector('.y-ib,.y-hb');
     if (ib) ib.onclick = function () { var x = document.getElementById('yid'), och = x.hidden; x.hidden = !och; ib.setAttribute('aria-expanded', String(och)); };
     [].forEach.call(sb.querySelectorAll('[data-yx]'), function (x) { x.onclick = function () { yop(); yakBosh(kl, 'x'); }; });
     [].forEach.call(sb.querySelectorAll('[data-yk]'), function (x) { x.onclick = function () { yop(); yakBosh(kl, 'y'); }; });
+    [].forEach.call(sb.querySelectorAll('[data-yn]'), function (x) { x.onclick = function () { yop(); yakKor(kl); }; });
+    [].forEach.call(sb.querySelectorAll('[data-yb]'), function (x) {
+      x.onclick = function () {
+        if (!x.classList.contains('y-ha')) { x.classList.add('y-ha'); x.querySelector('span').textContent = 'Ҳа, бошидан бошлаш'; sb.querySelector('.y-bo').hidden = false; return; }
+        LS(KY + '-yak', null); yop(); yakBosh(kl, 'y');
+      };
+    });
   }
   function yakBosh(kl, rejim) {
     if (window.Kirish && Kirish.kerak()) { Kirish.oyna(true); return; }   /* natija — Telegram orqali kirgach */
@@ -1428,6 +1455,57 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     document.getElementById('kn').onclick = yakSavol;
     if (ok) tmq = setTimeout(yakSavol, 1500);
   }
+  /* 29.11.2026 (foydalanuvchi: «oxirida statistika va xato topilgan so'zlar chiqyapti … bosib chiqib ketgandan keyin yo'q bo'lib qolyapti … saqlanadigan
+     qilsa», «o'zing o'ylab … qil»): natija sahifasi saqlangan R.y[kalit] dan chiziladi — imtihon tugaganda ham (eski = false), varaqdagi «Охирги
+     натижани кўриш»da ham (eski = true: sana, tuzatilgan xatolar ✓). Urinishlar (r.h) — oxirgi 5 ta, o'sish ko'rinsin. */
+  function sana(t, q) { var d = new Date(t || 0), z = function (x) { return (x < 10 ? '0' : '') + x; }; return z(d.getDate()) + '.' + z(d.getMonth() + 1) + (q ? '' : '.' + d.getFullYear()); }
+  function yakNatijaH(kl, r, eski) {
+    var b = yakTop(kl), p = r.s, ok = p >= YAK, xs = r.x || [], m = qmap(), qol = {}, tz = 0, h;
+    if (eski && !ok) { yakXato(kl).forEach(function (k) { qol[k] = 1; }); xs.forEach(function (x) { if (!qol[x[0]]) tz++; }); }   /* yiqilgan imtihon xatolari R.xb da; tuzatilgani chiqib ketgan */
+    h = '<div class="y-in"><div class="y-top"><button id="yq" aria-label="' + (eski ? 'Орқага' : 'Йўлга қайтиш') + '">‹</button><div><small>' + yakNom(kl) + '</small><h1>' + (eski ? 'Охирги натижа' : 'Натижа') + '</h1></div></div>' +
+      '<section class="y-c y-nt ' + (ok ? 'ok' : 'no') + '"><div class="bg">' + p + '%</div><h2>' + (ok ? 'Қабул қилинди' : 'Ҳали қабул қилинмади') + '</h2><p>' +
+      r.tg + ' / ' + r.n + ' тўғри · қабул — ' + YAK + '%</p>' + (ok ? '<div class="st">' + yulduz(p) + '</div>' : '<p>Хатоларни тўғри топсангиз, имтиҳонни қайта топширасиз.</p>') +
+      (eski ? '<p class="y-sana">' + sana(r.t) + '</p>' : '') + '</section>';
+    if ((r.h || []).length > 1) h += '<section class="y-c"><div class="y-h">Уринишлар</div><div class="y-ur">' + r.h.map(function (x, i) {
+      return (i ? '<i aria-hidden="true">→</i>' : '') + '<span' + (x[0] >= YAK ? ' class="ok"' : '') + '><b>' + x[0] + '%</b><small>' + sana(x[1], true) + '</small></span>'; }).join('') + '</div></section>';
+    var zaif = null, zp = 101;
+    h += '<section class="y-c"><div class="y-h">Дарслар бўйича</div>';
+    b.d.forEach(function (d) {
+      var x = (r.dr || {})[d.n]; if (!x) return;
+      var pp = Math.round(x[1] * 100 / x[0]); if (pp < zp) { zp = pp; zaif = d; }
+      h += '<div class="y-dr' + (pp < YAK ? ' zf' : '') + '"><span>' + d.n + '-дарс</span><i><b style="width:' + pp + '%"></b></i><span>' + x[1] + '/' + x[0] + '</span></div>';
+    });
+    if (zaif && zp < YAK) h += '<p class="y-sp">' + zaif.n + '-дарс заифроқ — <a href="' + sahifa(zaif) + '">Қайта ўтиш</a></p>';
+    h += '</section>';
+    if (xs.length) {   /* harakat savolida ham «t» bor (harakat kodi) — turi kalitdan: 's…' harakat, 't…' turli */
+      h += '<section class="y-c"><div class="y-h">Хатолар (' + xs.length + ')' + (tz ? '<span class="y-tz">' + IC.ok + 'Тузатилди: ' + tz + '</span>' : '') + '</div>';
+      xs.forEach(function (x) {
+        var q = m[x[0]]; if (!q) return;
+        var tu = x[0][0] === 't' ? q.t : '', tj = tu && tu !== 'x' ? q.o[q.to] : q.gap[q.w][0], ar = !tu || !!TAPT[tu] || (/[؀-ۿ]/.test(tj) && !/[Ѐ-ӿ]/.test(tj));
+        h += '<div class="y-yx"><em>' + q.d + '-дарс · ' + (tu ? TURN[tu] : 'Ҳаракати?') + '</em>' + (eski && !ok && !qol[x[0]] ? '<b class="y-tzb">' + IC.ok + 'Тузатилди</b>' : '') +
+          '<div class="ar" lang="ar">' + qatorT(q.gap, q.w, null, true) + '</div>' +
+          '<span class="no">Сиз: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(x[1]) + '</bdi>' : mix(x[1])) + '</span> · <span class="ok">Тўғриси: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(tj) + '</bdi>' : mix(tj)) + '</span>' +
+          '<div class="iz">' + mix(q.sabab || q.iz || '') + '</div></div>';
+      });
+      h += '</section>';
+    }
+    if (!eski) h += '<p class="y-sp y-sq">Бу натижа сақланади — имтиҳон қаторини боссангиз, қайта кўрасиз.</p>';
+    return h + '</div>';
+  }
+  /* varaqdagi «Охирги натижани кўриш» — saqlangan natija; orqaga — o'sha varaqqa */
+  function yakKor(kl) {
+    var r = (R.y || {})[kl]; if (!r || !r.n) return;
+    IM = { yak: 'k', kalit: kl };                     /* qayta chizilib ketmasin (visibilitychange — !IM) */
+    document.body.classList.add('y-ses');
+    app.innerHTML = yakNatijaH(kl, r, true);
+    var q = r.s < YAK ? yakXato(kl).length : 0, ort = function () { IM = null; xarita(); yakVaraq(kl); };
+    tugma(q ? '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="y-b" id="yq2">Орқага</button><button class="y-b y-b1" id="yn">Хатоларни тузатиш · ' + q + '</button></div>' :
+      '<button class="y-b" id="yq2">Орқага</button>');
+    var yn = document.getElementById('yn'); if (yn) yn.onclick = function () { yakBosh(kl, 'x'); };
+    document.getElementById('yq').onclick = ort;
+    document.getElementById('yq2').onclick = ort;
+    window.scrollTo(0, 0);
+  }
   function yakNatija() {
     var kl = IM.kalit, b = yakTop(kl), h;
     if (IM.yak === 'x') {
@@ -1441,40 +1519,18 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
       document.getElementById('yn').onclick = function () { yakBosh(kl, qol ? 'x' : 'y'); };
     } else {
       LS(KY + '-yak', null);
-      var p = IM.n ? Math.round(IM.tog * 100 / IM.n) : 0, ok = p >= YAK;
+      var p = IM.n ? Math.round(IM.tog * 100 / IM.n) : 0, ok = p >= YAK, hoz = Date.now();
       R.y = R.y || {}; var r = R.y[kl] || {}, avval = +r.b || 0;
-      R.y[kl] = { b: Math.max(r.b || 0, p), s: p, t: Date.now() };
+      /* natija to'liq saqlanadi (29.11.2026; yakNatijaH): n, tg — savol/to'g'ri; dr — darslar bo'yicha; x — [[savol, javob]]; h — oxirgi 5 urinish [[foiz, vaqt]] */
+      R.y[kl] = { b: Math.max(r.b || 0, p), s: p, t: hoz, n: IM.n, tg: IM.tog, dr: IM.dr, x: IM.xato,
+        h: (r.h || (r.s != null ? [[r.s, r.t || 0]] : [])).concat([[p, hoz]]).slice(-5) };
       R.xb = R.xb || {}; R.xb[kl] = ok ? [] : IM.xato.map(function (x) { return x[0]; });
       if (ok) {                                         /* imtihon hamma savolni qayta tekshirdi; kitob — boblar imtihonlari xatolarini ham */
         b.d.forEach(function (d) { if (R.xd && R.xd[d.n]) R.xd[d.n].x = []; });
         if (b.kitob) b.b.forEach(function (x) { if (R.xb[x.k]) R.xb[x.k] = []; });
       }
       yoz();
-      h = '<div class="y-in"><div class="y-top"><button id="yq" aria-label="Йўлга қайтиш">‹</button><div><small>' + yakNom(kl) + '</small><h1>Натижа</h1></div></div>' +
-        '<section class="y-c y-nt ' + (ok ? 'ok' : 'no') + '"><div class="bg">' + p + '%</div><h2>' + (ok ? 'Қабул қилинди' : 'Ҳали қабул қилинмади') + '</h2><p>' +
-        IM.tog + ' / ' + IM.n + ' тўғри · қабул — ' + YAK + '%</p>' + (ok ? '<div class="st">' + yulduz(p) + '</div>' : '<p>Хатоларни тўғри топсангиз, имтиҳонни қайта топширасиз.</p>') + '</section>';
-      var zaif = null, zp = 101;
-      h += '<section class="y-c"><div class="y-h">Дарслар бўйича</div>';
-      b.d.forEach(function (d) {
-        var x = IM.dr[d.n]; if (!x) return;
-        var pp = Math.round(x[1] * 100 / x[0]); if (pp < zp) { zp = pp; zaif = d; }
-        h += '<div class="y-dr' + (pp < YAK ? ' zf' : '') + '"><span>' + d.n + '-дарс</span><i><b style="width:' + pp + '%"></b></i><span>' + x[1] + '/' + x[0] + '</span></div>';
-      });
-      if (zaif && zp < YAK) h += '<p class="y-sp">' + zaif.n + '-дарс заифроқ — <a href="' + sahifa(zaif) + '">Қайта ўтиш</a></p>';
-      h += '</section>';
-      if (IM.xato.length) {
-        var m = qmap();   /* harakat savolida ham «t» bor (harakat kodi) — turi kalitdan: 's…' harakat, 't…' turli */
-        h += '<section class="y-c"><div class="y-h">Хатолар (' + IM.xato.length + ')</div>';
-        IM.xato.forEach(function (x) {
-          var q = m[x[0]]; if (!q) return;
-          var tu = x[0][0] === 't' ? q.t : '', tj = tu && tu !== 'x' ? q.o[q.to] : q.gap[q.w][0], ar = !tu || !!TAPT[tu] || (/[\u0600-\u06FF]/.test(tj) && !/[\u0400-\u04FF]/.test(tj));
-          h += '<div class="y-yx"><em>' + q.d + '-дарс · ' + (tu ? TURN[tu] : 'Ҳаракати?') + '</em><div class="ar" lang="ar">' + qatorT(q.gap, q.w, null, true) + '</div>' +
-            '<span class="no">Сиз: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(x[1]) + '</bdi>' : mix(x[1])) + '</span> · <span class="ok">Тўғриси: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(tj) + '</bdi>' : mix(tj)) + '</span>' +
-            '<div class="iz">' + mix(q.sabab || q.iz || '') + '</div></div>';
-        });
-        h += '</section>';
-      }
-      app.innerHTML = h + '</div>';
+      app.innerHTML = yakNatijaH(kl, R.y[kl], false);
       /* BALL (28.11.2026, foydalanuvchi: «Боб якуни» +200, «Китоб якуни» +500 — birinchi marta qabul bo'lganda; takror.js REY, server — api/_rey.js yakOt) */
       if (ok && avval < YAK && window.Ball && Ball.bonus) setTimeout(function () {
         try { Ball.bonus('xy' + kl, b.kitob ? 500 : 200, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}

@@ -1234,8 +1234,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
   /* 26.11.2026 (4-tekshiruv; foydalanuvchi: «avval birinchi kitobni hammasini qilib olamiz», «bob mashqida o'sha bobdagi hamma savollar, faqat
      aralashtirilgan», «kitob testida kitobdagi hamma mashqlar aralashtirib»): «Боб якуни» — YAKK dagi kitoblarning hamma boblarida (1-bob sinovi
      YAKB o'rniga); «Китоб якуни» — kalit 'K' + kitob raqami: kitobdagi HAMMA «Эъроб» savoli aralash. Ochilishi — kitobning hamma «Боб якуни»
-     qabul qilingan va xatolar (dars, bob va kitob imtihonlari) tuzatilgan. Hamma kitobga — YAKK ga raqamini qo'shish. */
-  var YAKK = { 1: 1 };
+     qabul qilingan va xatolar (dars, bob va kitob imtihonlari) tuzatilgan. Hamma kitobga — YAKK ga raqamini qo'shish.
+     29.11.2026: 2-kitob qo'shildi (70–74, 90–99 «Эъроб» bo'limli yo'lga o'tgach; `tayyor-erob-2kitob`). */
+  var YAKK = { 1: 1, 2: 1 };
   function kitobi(kl) { var x = null; (TUZ || []).forEach(function (k) { if ('K' + k.n === kl || k.b.some(function (b) { return b.k === kl; })) x = k; }); return x; }
   function yakBor(kl) { var k = kitobi(kl); return !!(k && YAKK[k.n]); }
   function yakTop(kl) {                                /* bob — bobTop; kitob — hamma boblarining darslari bitta ro'yxatda */

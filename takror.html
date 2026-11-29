@@ -1357,11 +1357,26 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function gapS(r) {
     var g = r.g, e;
     if (!g) return null;
-    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: e[1], a: e[0] } : null; }
+    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: e[1], a: e[0], xm: (r.xm || [])[g.k] } : null; }
     return { w: g.a, i: g.i, tr: g.tr, a: g.a.join(' ') };
   }
   /* 21.11.2026 (foydalanuvchi: «matndagi gapning tarjimasi gapning tagida bo'lsin»): gap bloki — gap, tagida tarjimasi, keyin «N-дарс»
      (26.11.2026 dan — soz() — gap paneli ikki qatlamli, arabchasi va tarjimasi bir joyda). trHtml — tarjima (variantlarga bo'lingan bo'lsa — qatorlab) */
+  /* 29.11.2026 (docs/qoidalar/lugat.md 4, foydalanuvchi: «har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»): Claude tahlil qilgan misolda
+     (`xm`) karta ildiz bo'yicha qidirmaydi — «Луғат»dagi yashil (`g`) va jar qo'shimchasi (`j`, fe'l harfi ko'rsatilsa) aynan belgilanadi; `[]` — so'z
+     tarjimada yo'q, belgisiz. Bo'lak topilmasa (masalan ruscha tarjima) — avvalgidek trHtml (99-darsda تَبْلُغُ uchun ikkinchi yarmidagi «етиши» belgilanardi). */
+  function trAniq(r, tr, xm, p) {
+    var M = '\u2063', o = '', k = 0, ok = true;
+    tr = tr.split(M).join('');
+    xm.forEach(function (x) {
+      var i = tr.indexOf(x[0], k);
+      if (i < 0 || !x[0]) { ok = false; return; }
+      var c = x[1] === 'j' ? (p ? 'tq-ph' : '') : 'tq-th';
+      o += M + esc(tr.slice(k, i)) + M + (c ? '<span class="' + c + '">' + M + esc(x[0]) + M + '</span>' : M + esc(x[0]) + M);
+      k = i + x[0].length;
+    });
+    return ok ? o + M + esc(tr.slice(k)) + M : trHtml(r, tr, p);
+  }
   function trHtml(r, tr, p) {
     var q = trQism(r, tr);
     return q ? '<span class="tq-tv">' + q.map(function (x) { return '<span>' + trBelgi(r, x, p) + '</span>'; }).join('') + '</span>' : trBelgi(r, tr, p);
@@ -1398,7 +1413,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var sorov = { a: Takror.manosiz(n) ? 'Вазифаси?' : fe ? 'Матндаги маъноси?' : 'Маъноси?', u: 'Арабчаси?', o: 'Эшитинг' }[t];   /* «маъносиз» harf — vazifasi so'raladi (19.11.2026) */
     /* fe'lning harfi (21.11, 23.11.2026): shakllar tagidagi belgi, gapdagi harf va ma'nodagi «..га» bir rangda; «Арабчаси?» savolida — belgisiz */
     var si = sila(r), p = si && si.p, q = t === 'u' ? 0 : p;
-    var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + trHtml(r, s.tr, q) + '</div>' : '';
+    var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + (s.xm ? trAniq(r, s.tr, s.xm, q) : trHtml(r, s.tr, q)) + '</div>' : '';
     /* 26.11.2026 (foydalanuvchi: «fe'lning uch shakli berilgandan keyin -моқ bilan qo'yilishi kerak. Masdar ma'nosi»): fe'l kartasida ma'no — «-моқ»
        (uz; ruschada — infinitiv), 18.11 dagi o'tgan zamon (mz) o'rniga; gap tarjimasidagi belgi mz bo'yicha qoladi */
     var so = sozQator(r) + silaB(p), ma = manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;

@@ -1279,11 +1279,17 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     for (var z in (R.xb || {})) R.xb[z] = (R.xb[z] || []).filter(function (x) { return x !== k; });
     yoz();
   }
+  /* 29.11.2026 (foydalanuvchi: «Mustahkam va Chuqur ham deyilyapti, asosiyni o'tsa bo'ldi degandikku?» → taklif → «qil»):
+     imtihon bob darslari o'tilgach ochiladi (kirishli darsda o'tish = «Асосий» hammasi yechilgan, xatolari tuzatilgan);
+     «Мустаҳкамлаш» / «Чуқур» — qulf emas, varaqda maslahat (kir). Avval 28.11.2026 dan: hamma qavat yechilgach.
+     Bir marta ochilgan imtihon qaytib qulflanmaydi: natijasi (R.y) yoki yarim qolgani bor bo'lsa — dars/bob sharti tekshirilmaydi */
   function yakHolat(kl) {
     var t = yakTop(kl), dars = t.d.every(function (d) { return P.d[d.n] && P.d[d.n].ot; }),
         bob = !t.kitob || t.b.every(function (b) { var r = (R.y || {})[b.k]; return !!(r && r.b >= YAK); }),
-        kir = t.d.every(function (d) { return KIR.indexOf(d.n) < 0 || !!KQ[d.n]; });   /* kirishli dars: hamma qavat yechilgach (28.11.2026) */
-    return { tayyor: dars && bob && kir, dars: dars, bob: bob, kir: kir, x: yakXato(kl).length, r: (R.y || {})[kl] || null, n: yakSavollar(kl).length };
+        kir = t.d.every(function (d) { return KIR.indexOf(d.n) < 0 || !!KQ[d.n]; }),
+        r = (R.y || {})[kl] || null, och = !!r || !!yakSaqlangan(kl);
+    if (och) dars = bob = true;
+    return { tayyor: dars && bob, dars: dars, bob: bob, kir: kir, x: yakXato(kl).length, r: r, n: yakSavollar(kl).length };
   }
   function yakQator(kl) {
     if (!yakBor(kl)) return '';
@@ -1291,7 +1297,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     if (!y.n) return '';
     if (!y.dars) { m = (t.kitob ? 'Китоб' : 'Боб') + ' дарслари ўтилгач очилади'; qf = ' qf'; }
     else if (!y.bob) { m = 'Ҳамма «Боб якуни» қабул қилингач очилади'; qf = ' qf'; }
-    else if (!y.kir) { m = 'Дарсларнинг ҳамма «Эъроб» саволлари ечилгач очилади'; qf = ' qf'; }
     else if (y.x) m = 'Аввал ' + y.x + ' та хатони тузатинг';
     else m = y.n + ' савол · ' + YAK + '% — қабул';
     return '<button class="y-li' + qf + '" data-i="y' + kl + '"><span class="ic q">' + (t.kitob ? IC.kubok : IC.qalqon) + '</span><span class="k"><span class="t"><b>' + yakNom(kl) + '</b>' +
@@ -1316,10 +1321,13 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     if (!y.dars) h += '<p>Аввал ' + (b.kitob ? 'китобдаги' : 'бобдаги') + ' ҳамма дарсларни ўтинг: ' + (kHamma ? 'ҳар бирининг «Эъроб»идаги «Асосий» саволларини ҳаммасини ечинг.' :
       kBiri ? 'ҳар бирининг «Эъроб»ида «Асосий» ҳаммаси ёки ' + OTISH + '%.' : 'ҳар бирининг «Эъроб»ида ' + OTISH + '%.') + '</p>';
     else if (!y.bob) h += '<p>Аввал ҳамма «Боб якуни»ни топширинг: ҳар бирида ' + YAK + '%.</p>';
-    else if (!y.kir) h += '<p>Аввал дарсларнинг «Эъроб» саволларини охиригача ечинг — «Мустаҳкамлаш» ва «Чуқур» ҳам. Кейин имтиҳон очилади.</p>';
-    else if (y.x) h += '<p>' + (y.r && y.r.s < YAK ? 'Имтиҳондаги' : 'Дарслардаги') + ' ' + y.x + ' та хатони аввал тўғри топинг — кейин имтиҳон очилади.</p>' +
-      '<button class="y-b y-b1" data-yx="' + kl + '">' + IC.takror + 'Хатолар устида ишлаш · ' + y.x + '</button>';
-    else h += '<button class="y-b y-b1" data-yk="' + kl + '">' + (sv ? IC.oyin + 'Давом эттириш · ' + (sv.i + 1) + ' / ' + sv.s.length : y.r ? IC.takror + 'Қайта топшириш' : IC.oyin + 'Бошлаш') + '</button>';
+    else {
+      if (!y.kir && !(y.r && y.r.b >= YAK))   /* «Мустаҳкамлаш» / «Чуқур» — qulf emas, maslahat (29.11.2026) */
+        h += '<p>Маслаҳат: дарслардаги «Мустаҳкамлаш» ва «Чуқур» саволларини ҳам ечсангиз, имтиҳон осонроқ бўлади.</p>';
+      if (y.x) h += '<p>' + (y.r && y.r.s < YAK ? 'Имтиҳондаги' : 'Дарслардаги') + ' ' + y.x + ' та хатони аввал тўғри топинг — кейин имтиҳон очилади.</p>' +
+        '<button class="y-b y-b1" data-yx="' + kl + '">' + IC.takror + 'Хатолар устида ишлаш · ' + y.x + '</button>';
+      else h += '<button class="y-b y-b1" data-yk="' + kl + '">' + (sv ? IC.oyin + 'Давом эттириш · ' + (sv.i + 1) + ' / ' + sv.s.length : y.r ? IC.takror + 'Қайта топшириш' : IC.oyin + 'Бошлаш') + '</button>';
+    }
     ochVaraq(h);
     var ib = sb.querySelector('.y-ib,.y-hb');
     if (ib) ib.onclick = function () { var x = document.getElementById('yid'), och = x.hidden; x.hidden = !och; ib.setAttribute('aria-expanded', String(och)); };

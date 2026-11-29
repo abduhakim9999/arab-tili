@@ -102,7 +102,7 @@ Foydalanuvchi: 9-dars «Боб якуни» skrinshoti — butun وَالِدِ�
    - doim bitta harakatni bosgan o'quvchi ham, doim bir xil o'rindagi tugmani (1-, 2-, 3-) bosgan o'quvchi ham o'tish chegarasiga (80%) yetmasin (`savol_tekshir.py` ikkalasini ham hisoblaydi);
    - darsning yangi grammatika mavzusiga ko'proq savol;
    - kamida 5 savol; kam qolsa — boshqa tur bilan to'ldiriladi, to'ldirish uchun ma'nosiz savol qo'shilmaydi.
-6. **Izoh (`TRK` sababi):** qisqa, grammatika faylidagi atamalar bilan; dars matnidagi tahlilga zid bo'lmaydi; bir xil holatga hamma darsda bir xil izoh.
+6. **Izoh (`TRK` sababi):** qisqa, grammatika faylidagi atamalar va uslub bilan (bitta uzluksiz gap — grammatika fayli 8, 29.11.2026); dars matnidagi tahlilga zid bo'lmaydi; bir xil holatga hamma darsda bir xil izoh.
 7. **Shubhali joy:** ixtilofli masalada dars hujjatidagi qoladi; aniq bo'lmasa — foydalanuvchidan so'raladi.
 8. **Tekshiruv:** avval dastur, keyin har savol o'qib chiqiladi (quyida).
 

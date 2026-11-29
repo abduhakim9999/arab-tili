@@ -34,24 +34,185 @@
       }
     },
     "tur": {
-      "3-2": {
-        "t": "h",
-        "j": "Раф",
-        "iz": "مَا — сукунга мабний; мубтадо: раф ўринда. Мабний сўзнинг охири ўзгармайди.",
-        "sabab": "Birinchi mabniy so'z: harakat savoli bo'lmaydi, holat — o'rni bo'yicha."
+      "3-0": {
+        "t": "v",
+        "s": "Белгиланган сўз нечта сўздан иборат?",
+        "o": [
+          "Битта",
+          "Иккита",
+          "Учта"
+        ],
+        "j": "Иккита",
+        "iz": "اِسْمِ («исм») ва ي («менинг») — икки сўз, ҳар бирининг эъроби алоҳида.",
+        "bq": 2,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): muttasil zamir zanjiri 1 (to'liq zanjir — tushuncha birinchi kelgan dars, qoida 4): avval nechta so'z."
       },
-      "5-0": {
+      "3-0~2": {
         "t": "h",
-        "j": "Раф",
-        "iz": "كَيْفَ — фатҳага мабний; хабар муқаддам: раф ўринда. Бу фатҳа насб белгиси эмас.",
-        "sabab": "Tuzoq: fatha ko'rinadi, holat — raf. Harakat ≠ holat."
+        "p": "اِسْمِ",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Жар, зоҳирий касра",
+          "Раф, тақдирий замма",
+          "Насб, тақдирий фатҳа"
+        ],
+        "j": "Раф, тақдирий замма",
+        "iz": "اِسْمِ — музоф бўлиб мубтадо, шунинг учун раф. Замма кўринмайди: ўрни ي га мос касра билан банд (тақдирий). Кўринган касра — ي учун.",
+        "bq": 2,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2: faqat اِسْمِ (qoida 1); holat va alomat bitta kartada (qoida 3); tuzoq — ko'ringan kasra. Tahlil: «музоф бўлиб мубтадо, раф … тақдирий замма». To'plam 9-dars وَالِدِ dagidek."
+      },
+      "3-0~3": {
+        "t": "h",
+        "p": "ي",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
+        "iz": "ي — муттасил замир бўлиб музофун илайҳ, шунинг учун жар ўринда. Мабний сўз ўзгармайди: жар фақат ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 3: faqat ي — muzofun ilayh, jar o'rinda (tahlil); mabniy — «ўринда» (qoida 2)."
+      },
+      "3-0~4": {
+        "t": "v",
+        "p": "ي",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Сукунга",
+        "iz": "ي — сукунга мабний. Матнда сукун белгиси ёзилмайди (мадд ҳарфи), лекин у сукунли.",
+        "bq": 3,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 4: «Нимага мабний?» — ي ning sukuni yozilmaydi (madd harfi), o'quvchi bilmaydi (foydalanuvchi, 28.11.2026)."
+      },
+      "3-0~5": {
+        "t": "v",
+        "p": "ي",
+        "s": "Белгиланган сўз нима учун мабний?",
+        "o": [
+          "Ҳарфдек бир-икки ҳарфдан тузилган",
+          "Ҳарф маъносини беради",
+          "Феъл ўрнида ишлайди",
+          "Силасиз маъно бермайди"
+        ],
+        "j": "Ҳарфдек бир-икки ҳарфдан тузилган",
+        "iz": "ي — муттасил замир. Замирлар ҳарфга шаклан ўхшайди (кўпи бир-икки ҳарфдан тузилган), шунинг учун мабний.",
+        "bq": 3,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 5: «Нима учун мабний?» — 4 sabab doim shu tartibda (qoida 4; grammatika 7: zamir — shaklan o'xshash)."
+      },
+      "3-2": {
+        "t": "v",
+        "s": "Белгиланган сўз қандай сўз?",
+        "o": [
+          "Исм ишора",
+          "Исм истифҳом",
+          "Мунфасил замир"
+        ],
+        "j": "Исм истифҳом",
+        "iz": "مَا («нима?») — исм истифҳом: сўроқ маъносидаги исм. Ҳарф эмас — гапда вазифа олади (бу ерда мубтадо).",
+        "bq": 2,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 1 (mabniy ism: «Қандай сўз?» → «Нимага мабний?» → «Нима учун мабний?» → o'rni; qoida 4). «Қандай сўз?» to'plami 1-bobda bir xil tartibda (Исм ишора | Исм истифҳом | Мунфасил замир); ma'nosi izohda (foydalanuvchi: «ma'ni ko'rsatib»)."
+      },
+      "3-2~2": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Сукунга",
+        "iz": "مَا — сукунга мабний: охири ҳеч қачон ўзгармайди.",
+        "bq": 3,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 2."
+      },
+      "3-2~3": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун мабний?",
+        "o": [
+          "Ҳарфдек бир-икки ҳарфдан тузилган",
+          "Ҳарф маъносини беради",
+          "Феъл ўрнида ишлайди",
+          "Силасиз маъно бермайди"
+        ],
+        "j": "Ҳарф маъносини беради",
+        "iz": "مَا — исм истифҳом. Сўроқ маъноси асли ҳарф (أَ، هَلْ) билан ифодаланади; مَا шу маънони бергани учун мабний.",
+        "bq": 3,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 3: grammatika 7 — istifhom harf (أَ، هَلْ) ma'nosini beradi."
+      },
+      "3-2~4": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "مَا — исм истифҳом бўлиб мубтадо, шунинг учун раф ўринда. Охири ўзгармайди: раф фақат ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 4: gapdagi o'rni; mabniy — «ўринда» (qoida 2). Avval: Birinchi mabniy so'z: harakat savoli bo'lmaydi, holat — o'rni bo'yicha."
       },
       "3-3": {
         "t": "s",
-        "sabab": "اسْمُكَ — مَا ning xabari (TRK): xabarni mubtado raf qiladi. Gapda اِسْمِي ham mubtado (boshqa gap) — o'quvchi qaysi gapga tegishlisini ajratadi."
+        "p": "اسْمُ",
+        "iz": "اسْمُ — مَا нинг хабари, шунинг учун раф қилинган.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat اسْمُ belgilanadi (avval butun اسْمُكَ — كَ jar; 23-savollar.md ro'yxati). Izohda كَ aytilmaydi — 3-3~2 javobi. Avval: اسْمُكَ — مَا ning xabari (TRK): xabarni mubtado raf qiladi. Gapda اِسْمِي ham mubtado (boshqa gap) — o'quvchi qaysi gapga tegishlisini ajratadi."
+      },
+      "3-3~2": {
+        "t": "h",
+        "p": "كَ",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
+        "iz": "كَ — муттасил замир бўлиб музофун илайҳ, шунинг учун жар ўринда. Фатҳаси — бино ҳаракати, насб белгиси эмас.",
+        "bq": 2,
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): كَ — muttasil zamir takrori (Мустаҳкамлаш): fatha ko'rinadi, holat jar o'rinda — tuzoq «Насб ўринда»."
+      },
+      "5-0": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "كَيْفَ — фатҳага мабний; хабар муқаддам: раф ўринда. Бу фатҳа насб белгиси эмас.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): variantlar «… ўринда» (qoida 2). Avval: Tuzoq: fatha ko'rinadi, holat — raf. Harakat ≠ holat."
       },
       "5-1": {
         "t": "v",
+        "p": "حَالُ",
         "s": "Белгиланган сўз нима учун раф?",
         "o": [
           "Мубтадо",
@@ -59,18 +220,9 @@
           "Фоил"
         ],
         "j": "Мубтадо",
-        "sabab": "Gap boshida كَيْفَ (xabar muqaddam) turgani uchun o'quvchi حَالُكَ ni xabar deb o'ylaydi — aynan shu tuzoq. Foil — gapda fe'l yo'q."
-      },
-      "7-2": {
-        "t": "v",
-        "s": "Белгиланган сўз нима учун жар?",
-        "o": [
-          "Музофун илайҳ бўлгани учун",
-          "Хабар бўлгани учун",
-          "Жар ҳарфидан кейин келгани учун"
-        ],
-        "j": "Жар ҳарфидан кейин келгани учун",
-        "sabab": "Qolip (26.11.2026): 6-qatordagi savol 7-qatorga ko'chdi (aynan shu so'z) — 6-qator «Бўш жой» uchun bo'sh qoldi."
+        "iz": "حَالُ — мубтадо муаххар (хабари كَيْفَ олдинда), шунинг учун раф қилинган.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat حَالُ (avval butun حَالُكَ). Avval: Gap boshida كَيْفَ (xabar muqaddam) turgani uchun o'quvchi حَالُكَ ni xabar deb o'ylaydi — aynan shu tuzoq. Foil — gapda fe'l yo'q."
       },
       "6-5": {
         "t": "b",
@@ -81,8 +233,54 @@
         ],
         "j": "أَنْتَ",
         "iz": "حَالُكَ даги كَ — эркакка; таъкид ҳам унга мос: أَنْتَ. Аёлга — حَالُكِ أَنْتِ (2-дарс).",
-        "sabab": "Qolip (26.11.2026): 5-bosqich: zamir moslashuvi (Tatbiq 15 «нуқталар ўрнига мос замир»); ishora — حَالُكَ dagi كَ; tarjima jinsni ochmaydi."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): o'zgarmadi (Мустаҳкамлаш). Avval: Qolip (26.11.2026): 5-bosqich: zamir moslashuvi (Tatbiq 15 «нуқталар ўрнига мос замир»); ishora — حَالُكَ dagi كَ; tarjima jinsni ochmaydi."
+      },
+      "0-0": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "Мубтадо",
+          "Хабар",
+          "Фоил"
+        ],
+        "j": "Хабар",
+        "iz": "حِوَارٌ — маҳзуф мубтадо (هَذَا) нинг хабари: «(Бу —) суҳбат», шунинг учун раф қилинган.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: mubtado mahzuf — sarlavha (har darsda bor, faqat shu yerda so'raladi)."
+      },
+      "7-0": {
+        "t": "h",
+        "p": "خَيْرٍ",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Жар, зоҳирий касра",
+          "Раф, тақдирий замма",
+          "Насб, тақдирий фатҳа"
+        ],
+        "j": "Раф, тақдирий замма",
+        "iz": "خَيْرٍ — маҳзуф мубтадо (أَنَا) нинг хабари, шунинг учун раф. Замма кўринмайди: ўрни зоида بِ пайдо қилган касра билан банд (тақдирий).",
+        "bq": 2,
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: qism — faqat خَيْرٍ (بِ — zoida harf); holat va alomat (qoida 3): ko'ringan kasra tuzoq, raf taqdiriy (tahlil). 6-qatorda «Бўш жой» bor — 7-qatorga (qoida 5)."
+      },
+      "7-2": {
+        "t": "v",
+        "p": "لَّهِ",
+        "s": "Белгиланган сўз нима учун жар?",
+        "o": [
+          "Жар ҳарфидан кейин келгани учун",
+          "Музофун илайҳ бўлгани учун",
+          "Хабар бўлгани учун"
+        ],
+        "j": "Жар ҳарфидан кейин келгани учун",
+        "iz": "اللَّهِ — لِ жар ҳарфидан кейин келгани учун жар қилинган.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat لَّهِ (لِ — harf; avval butun لِلَّهِ). «нима учун жар?» to'plami 1-kitobda bir tartibda. Avval: Qolip (26.11.2026): 6-qatordagi savol 7-qatorga ko'chdi (aynan shu so'z) — 6-qator «Бўш жой» uchun bo'sh qoldi."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "2": {
@@ -118,17 +316,19 @@
       }
     },
     "tur": {
-      "2-1": {
+      "3-3": {
         "t": "v",
-        "s": "Белгиланган сўз нима учун раф?",
+        "p": "كِ",
+        "s": "Белгиланган сўз нимага мабний?",
         "o": [
-          "Мубтадо",
-          "Хабар",
-          "Фоил"
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
         ],
-        "j": "Мубтадо",
-        "iz": "السَّلَامُ — мубтадо муаххар: хабари (وَعَلَيْكُمُ) олдинга ўтган, лекин у барибир мубтадо, шунинг учун раф.",
-        "sabab": "So'z gap oxirida — o'quvchi xabar deb o'ylaydi; tartib o'zgarsa ham vazifa o'zgarmasligini o'rgatadi (1-darsda so'ralmadi)."
+        "j": "Касрага",
+        "iz": "كِ — аёлга қаратилган муттасил замир, касрага мабний. Эркакка — كَ (фатҳага мабний, 1-дарс).",
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): كِ — darsning yangi zamiri: kasraga mabniy (1-darsdagi كَ — fatha). Muttasil zamirdan 1 karta (qoida 4)."
       },
       "4-1": {
         "t": "v",
@@ -140,7 +340,35 @@
         ],
         "j": "Ғайри мунсариф бўлгани учун",
         "iz": "خَدِيجَةُ — аёл исми (атоқли от ва муаннас): ғайри мунсариф, танвин олмайди. Раф — اِسْمِي нинг хабари.",
-        "sabab": "Darsning yangi qoidasi: ayol ismi tanvin olmaydi. Chalg'ituvchilar — tanvinsizlikning boshqa sabablari, bu so'zda yo'q."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning yangi qoidasi. Avval: Darsning yangi qoidasi: ayol ismi tanvin olmaydi. Chalg'ituvchilar — tanvinsizlikning boshqa sabablari, bu so'zda yo'q."
+      },
+      "5-1": {
+        "t": "v",
+        "s": "Агар бу савол эркакка берилса, белгиланган сўз қандай бўлади?",
+        "o": [
+          "حَالُهُ",
+          "حَالُكَ",
+          "حَالُكِ"
+        ],
+        "j": "حَالُكَ",
+        "iz": "Эркакка — كَ (حَالُكَ, 1-дарс), аёлга — كِ (حَالُكِ). Учинчи шахсга — هُ (حَالُهُ).",
+        "bq": 5,
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning mavzusi (erkak/ayol zamiri); butun shakl so'raladi (qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «… бўлса, қандай бўлади?» (Tatbiq 16, muttasil zamir): parallel darslar farqi."
+      },
+      "2-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "Мубтадо",
+          "Хабар",
+          "Фоил"
+        ],
+        "j": "Мубтадо",
+        "iz": "السَّلَامُ — мубтадо муаххар: хабари (وَعَلَيْكُمُ) олдинга ўтган, лекин у барибир мубтадо, шунинг учун раф.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: So'z gap oxirida — o'quvchi xabar deb o'ylaydi; tartib o'zgarsa ham vazifa o'zgarmasligini o'rgatadi (1-darsda so'ralmadi)."
       },
       "5-0": {
         "t": "v",
@@ -152,34 +380,48 @@
         ],
         "j": "Мабний бўлгани учун",
         "iz": "كَيْفَ — фатҳага мабний: охири ҳеч қачон ўзгармайди. Ўрни — хабар муқаддам (раф ўринда), фатҳаси насб белгиси эмас.",
-        "sabab": "1-darsda «Ҳолати?» so'ralgan; bu yerda boshqa savol — sababi (mabniy). Takror emas, chuqurlashtirish. | 26.11.2026 (2-tekshiruv): to'g'ri javob 1-tugmada edi (2-dars: doim 1-tugma 80% — o'tib ketardi). «Нима учун фатҳа?» uchun bir xil tartib: Насб | Ғайри мунсариф | Мабний (4-dars مِصْرَ bilan bir xil)."
-      },
-      "6-5": {
-        "t": "h",
-        "j": "Жар",
-        "iz": "أَنْتِ — كِ дан таъкид (уни кучайтиради). Таъкид ўзи кучайтирган сўзга эргашади: كِ — музофун илайҳ, жар ўринда, шунинг учун أَنْتِ ҳам жар ўринда. Шакли раф замири бўлса ҳам, бу ерда раф эмас; касраси — мабний ҳаракат.",
-        "sabab": "Qolip (26.11.2026): 2-bosqich: shakli raf zamiri, holati jar — tuzoq. 1-darsda shu joy «Бўш жой» (boshqa tur). | 28.11.2026: avval javob «Раф» edi («حَالُكِ нинг таъкиди») — XATO, dars tahliliga zid (6-5: «كِ дан таъкид, жар ўринда»). Ajralgan raf zamiri ulangan zamirni ta'kidlaydi va uning o'rnini oladi (Alfiya, tavkid bobi; misol: مَرَرْتُ بِكَ أَنْتَ). Foydalanuvchining ustozi «Жар»ni bosgan — tasdiqlandi → «Жар». Shundan keyin savol_tekshir.py ga TAHLIL tekshiruvi qo'shildi."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: 1-darsda «Ҳолати?» so'ralgan; bu yerda boshqa savol — sababi (mabniy). Takror emas, chuqurlashtirish. | 26.11.2026 (2-tekshiruv): to'g'ri javob 1-tugmada edi (2-dars: doim 1-tugma 80% — o'tib ketardi). «Нима учун фатҳа?» uchun bir xil tartib: Насб | Ғайри мунсариф | Мабний (4-dars مِصْرَ bilan bir xil)."
       },
       "6-4": {
         "t": "s",
-        "j": "6-3",
+        "p": "حَالُ",
         "s": "Белгиланган сўзнинг хабарини топинг",
-        "iz": "حَالُكِ — мубтадо муаххар; хабари — كَيْفَ (хабари муқаддам). بِخَيْرٍ — бошқа гапнинг хабари.",
-        "sabab": "Qolip (26.11.2026): 4-bosqich «Жуфтини топ»: mubtado → xabar; tuzoq — بِخَيْرٍ (u ham xabar, boshqa gapning)."
+        "j": "6-3",
+        "iz": "حَالُ — мубтадо муаххар; хабари — كَيْفَ (хабари муқаддам). بِخَيْرٍ — бошқа гапнинг хабари.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat حَالُ (avval butun حَالُكِ; 23-savollar.md ro'yxati). Avval: Qolip (26.11.2026): 4-bosqich «Жуфтини топ»: mubtado → xabar; tuzoq — بِخَيْرٍ (u ham xabar, boshqa gapning)."
       },
-      "5-1": {
-        "t": "v",
-        "bq": 5,
-        "s": "Агар бу савол эркакка берилса, белгиланган сўз қандай бўлади?",
+      "6-5": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
         "o": [
-          "حَالُهُ",
-          "حَالُكَ",
-          "حَالُكِ"
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
         ],
-        "j": "حَالُكَ",
-        "iz": "Эркакка — كَ (حَالُكَ, 1-дарс), аёлга — كِ (حَالُكِ). Учинчи шахсга — هُ (حَالُهُ).",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «… бўлса, қандай бўлади?» (Tatbiq 16, muttasil zamir): parallel darslar farqi."
+        "j": "Жар ўринда",
+        "iz": "أَنْتِ — كِ дан таъкид (уни кучайтиради). Таъкид ўзи кучайтирган сўзга эргашади: كِ — музофун илайҳ, жар ўринда, шунинг учун أَنْتِ ҳам жар ўринда. Шакли раф замири бўлса ҳам, бу ерда раф эмас; касраси — мабний ҳаракат.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): variantlar «… ўринда» (qoida 2). Avval: Qolip (26.11.2026): 2-bosqich: shakli raf zamiri, holati jar — tuzoq. 1-darsda shu joy «Бўш жой» (boshqa tur). | 28.11.2026: avval javob «Раф» edi («حَالُكِ нинг таъкиди») — XATO, dars tahliliga zid (6-5: «كِ дан таъкид, жар ўринда»). Ajralgan raf zamiri ulangan zamirni ta'kidlaydi va uning o'rnini oladi (Alfiya, tavkid bobi; misol: مَرَرْتُ بِكَ أَنْتَ). Foydalanuvchining ustozi «Жар»ni bosgan — tasdiqlandi → «Жар». Shundan keyin savol_tekshir.py ga TAHLIL tekshiruvi qo'shildi."
+      },
+      "1-1": {
+        "t": "v",
+        "p": "كُمْ",
+        "s": "Белгиланган сўз нима учун жар ўринда?",
+        "o": [
+          "Жар ҳарфидан кейин келгани учун",
+          "Музофун илайҳ бўлгани учун",
+          "Хабар бўлгани учун"
+        ],
+        "j": "Жар ҳарфидан кейин келгани учун",
+        "iz": "كُمْ — عَلَى жар ҳарфидан кейин келгани учун жар ўринда. اِسْمِي даги ي эса музофун илайҳ бўлгани учун жар ўринда.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: qism — faqat كُمْ; jar o'rinda jar harfi sabab (1-darsdagi ي — muzofun ilayh sabab). Yodlangan ibora — «Нима учун?» turida so'raladi (Tartib 2)."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "3": {
@@ -229,18 +471,108 @@
       "1-0": "Салом — 1–2-дарсларда.",
       "2-1": "2-дарсда сўралган.",
       "6-2": "5-2 (بَاكِسْتَانِيٌّ — хабар) билан бир хил.",
-      "8-1": "8-0 (أَهْلاً) билан бир хил сабаб."
+      "8-1": "8-0 (أَهْلاً) билан бир хил сабаб.",
+      "7-1": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): تُرْكِيٌّ harakat savoli chiqarildi: shu qatorda 7-4 (تُرْكِيَا) turli savoli bor — u gapni to'liq harakat bilan ko'rsatadi (qoida 5); oddiy xabar (5-2 bilan bir xil)."
     },
     "tur": {
       "3-1": {
         "t": "h",
-        "j": "Жар",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
         "iz": "أَيْنَ — фатҳага мабний; مِنْ дан кейин келгани учун жар ўринда. Бу фатҳа насб белгиси эмас.",
-        "sabab": "Mabniy so'z jar o'rnida — fatha ko'rinadi, holat jar: harakat ≠ holat."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): variantlar «… ўринда» (qoida 2); Асосий — ism istifhom jar harfidan keyin (yangi). Avval: Mabniy so'z jar o'rnida — fatha ko'rinadi, holat jar: harakat ≠ holat."
+      },
+      "7-0": {
+        "t": "v",
+        "s": "Белгиланган сўз қандай сўз?",
+        "o": [
+          "Исм ишора",
+          "Исм истифҳом",
+          "Мунфасил замир"
+        ],
+        "j": "Мунфасил замир",
+        "iz": "أَنَا («мен») — мунфасил (алоҳида турадиган) замир. Муттасил замир эса сўзга уланади (اِسْمِي даги ي).",
+        "bq": 2,
+        "qv": 1,
+        "z": "a",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): munfasil zamir zanjiri 1 — mubtado bo'lib birinchi kelgan dars (1-darsda أَنْتَ faqat ta'kid). 4-qatorda emas — u yerda harakat savoli بَاكِسْتَانَ (qoida 5: turli savol harakatni ochib qo'yadi)."
+      },
+      "7-0~2": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Сукунга",
+        "iz": "أَنَا — сукунга мабний: охири ҳеч қачон ўзгармайди.",
+        "bq": 3,
+        "qv": 1,
+        "z": "a",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): munfasil zamir zanjiri 2."
+      },
+      "7-0~3": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун мабний?",
+        "o": [
+          "Ҳарфдек бир-икки ҳарфдан тузилган",
+          "Ҳарф маъносини беради",
+          "Феъл ўрнида ишлайди",
+          "Силасиз маъно бермайди"
+        ],
+        "j": "Ҳарфдек бир-икки ҳарфдан тузилган",
+        "iz": "أَنَا — замир. Замирларнинг кўпи ҳарфдек бир-икки ҳарфдан тузилган (ي، كَ); қолганлари ҳам уларга эргашиб мабний.",
+        "bq": 3,
+        "qv": 1,
+        "z": "a",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): munfasil zamir zanjiri 3: grammatika 7 — zamirlarning ko'pi bir-ikki harfli, qolganlari ularga ergashgan."
+      },
+      "7-0~4": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "أَنَا — мунфасил замир бўлиб мубтадо, шунинг учун раф ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "a",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): munfasil zamir zanjiri 4: gapdagi o'rni."
       },
       "5-2": {
         "t": "s",
-        "sabab": "Nomzodlar هَلْ va أَنْتَ: savol harfi hech narsani raf qilmaydi — xabarni mubtado (أَنْتَ) raf qiladi."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Nomzodlar هَلْ va أَنْتَ: savol harfi hech narsani raf qilmaydi — xabarni mubtado (أَنْتَ) raf qiladi."
+      },
+      "6-4": {
+        "t": "x",
+        "x": "جِنْسِيَّتَكَ",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: xabar fatha bilan yozilgan — xabar raf; 6-qator boshqa savolsiz. 7-4 (مِنْ → تُرْكِيَا) chiqarildi: 7-qatorda harakat savoli (تُرْكِيٌّ) bor, javob qo'shni so'z — kam o'ylatadi."
+      },
+      "7-4": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Насб, тақдирий фатҳа",
+          "Жар, тақдирий касра",
+          "Жар, тақдирий фатҳа"
+        ],
+        "j": "Жар, тақдирий фатҳа",
+        "iz": "تُرْكِيَا — مِنْ сабаб жар. Ғайри мунсариф бўлгани учун жарда касра ўрнига фатҳа олади; охири алиф бўлгани учун бу фатҳа ҳам кўринмайди (тақдирий).",
+        "bq": 2,
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: g'ayri munsarif jarda fatha, alif bilan tugagani uchun u ham taqdiriy (tahlil: «касра ўрнига келган тақдирий фатҳа»). Tuzoqlar — «Насб» (fatha) va «тақдирий касра» (oddiy jar). Shu sabab 7-1 harakat savoli chiqarildi."
       },
       "8-0": {
         "t": "v",
@@ -251,13 +583,12 @@
           "Музофун илайҳ бўлгани учун"
         ],
         "j": "Мафъулун биҳ бўлгани учун",
-        "sabab": "Ibora yodlangan — harakat so'ralmaydi; lekin fe'lsiz gapda nima uchun nasb — haqiqiy o'ylash (yashirin fe'l). | 26.11.2026 (2-tekshiruv): «Маҳзуф феълнинг мафъули» boshqalardan ancha uzun va aniqroq edi — taxmin bilan topilardi; «Музоф» hech qachon holat sababi emas — zaif chalg'ituvchi. Endi teng uzunlikda; yashirin fe'l izohda aytiladi."
-      },
-      "6-4": {
-        "t": "x",
-        "x": "جِنْسِيَّتَكَ",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: xabar fatha bilan yozilgan — xabar raf; 6-qator boshqa savolsiz. 7-4 (مِنْ → تُرْكِيَا) chiqarildi: 7-qatorda harakat savoli (تُرْكِيٌّ) bor, javob qo'shni so'z — kam o'ylatadi."
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур (yashirin fe'l). Avval: Ibora yodlangan — harakat so'ralmaydi; lekin fe'lsiz gapda nima uchun nasb — haqiqiy o'ylash (yashirin fe'l). | 26.11.2026 (2-tekshiruv): «Маҳзуф феълнинг мафъули» boshqalardan ancha uzun va aniqroq edi — taxmin bilan topilardi; «Музоф» hech qachon holat sababi emas — zaif chalg'ituvchi. Endi teng uzunlikda; yashirin fe'l izohda aytiladi."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "4": {
@@ -313,10 +644,34 @@
     },
     "tur": {
       "3-2": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Касрага",
+        "iz": "أَنْتِ — аёлга қаратилган мунфасил замир, касрага мабний. Эркакка — أَنْتَ (фатҳага мабний, 3-дарс).",
+        "bq": 2,
+        "qv": 1,
+        "z": "t",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): أَنْتِ zanjiri 1 (munfasil zamirdan 2 karta, qoida 4): kasraga mabniy — 3-darsdagi أَنْتَ (fatha) ning muannasi."
+      },
+      "3-2~2": {
         "t": "h",
-        "j": "Раф",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
         "iz": "أَنْتِ — касрага мабний; мубтадо муаххар: раф ўринда. Бу касра жар белгиси эмас.",
-        "sabab": "Kasra ko'rinadi, holat — raf (3-darsdagi أَيْنَ ning teskarisi)."
+        "bq": 2,
+        "qv": 1,
+        "z": "t",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): أَنْتِ zanjiri 2: variantlar «… ўринда» (qoida 2). Avval: Kasra ko'rinadi, holat — raf (3-darsdagi أَيْنَ ning teskarisi)."
       },
       "4-2": {
         "t": "v",
@@ -327,17 +682,38 @@
           "Мабний бўлгани учун"
         ],
         "j": "Ғайри мунсариф бўлгани учун",
-        "sabab": "3-darsda بَاكِسْتَانَ harakati so'ralgan; bu yerda sababi. «Насб» — eng ko'p uchraydigan xato fikr. | 26.11.2026 (2-tekshiruv): to'g'ri javob 1-tugmada edi; «Нима учун фатҳа?» uchun bir xil tartib (2-dars كَيْفَ bilan)."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning yangi qoidasi (g'ayri munsarif jarda). Avval: 3-darsda بَاكِسْتَانَ harakati so'ralgan; bu yerda sababi. «Насб» — eng ko'p uchraydigan xato fikr. | 26.11.2026 (2-tekshiruv): to'g'ri javob 1-tugmada edi; «Нима учун фатҳа?» uchun bir xil tartib (2-dars كَيْفَ bilan)."
       },
       "6-4": {
         "t": "s",
-        "sabab": "جِنْسِيَّتُكِ — مَا ning xabari (TRK). 3-darsda shu so'z harakat savoli bo'lgan — bu yerda boshqa tur."
+        "p": "جِنْسِيَّتُ",
+        "iz": "جِنْسِيَّةُ — مَا нинг хабари, шунинг учун раф қилинган.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat جِنْسِيَّتُ (avval butun جِنْسِيَّتُكِ; 23-savollar.md ro'yxati). Avval: جِنْسِيَّتُكِ — مَا ning xabari (TRK). 3-darsda shu so'z harakat savoli bo'lgan — bu yerda boshqa tur."
       },
       "7-1": {
         "t": "x",
         "x": "سُورِيَّةً",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: xabar tanvinli fatha bilan — xato. 7-4 «Ҳолати?» chiqarildi (7-qator boshqa savolsiz bo'lishi kerak). «Бўш жой» (سُورِيٌّ / سُورِيَّةٌ) qo'yilmadi — gapda jinsni ko'rsatuvchi so'z yo'q, gapiruvchi savolda ko'rinmaydi."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: xabar tanvinli fatha bilan — xato. 7-4 «Ҳолати?» chiqarildi (7-qator boshqa savolsiz bo'lishi kerak). «Бўш жой» (سُورِيٌّ / سُورِيَّةٌ) qo'yilmadi — gapda jinsni ko'rsatuvchi so'z yo'q, gapiruvchi savolda ko'rinmaydi."
+      },
+      "3-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Фатҳага",
+        "iz": "أَيْنَ — фатҳага мабний: مِنْ дан кейин ҳам фатҳаси ўзгармайди — жар фақат ўринда.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: 3-darsda أَيْنَ ning holati so'ralgan; bu yerda boshqa yo'nalish — nimaga mabniy (tuzoq «Касрага»: مِنْ dan keyin)."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "5": {
@@ -359,28 +735,88 @@
     },
     "tur": {
       "3-0": {
-        "t": "h",
-        "j": "Раф",
-        "iz": "هَذَا — сукунга мабний; мубтадо: раф ўринда.",
-        "sabab": "Birinchi ism ishora: mabniy, holat o'rni bo'yicha."
-      },
-      "7-1": {
         "t": "v",
-        "s": "Белгиланган сўз нима учун жар?",
+        "s": "Белгиланган сўз қандай сўз?",
         "o": [
-          "Жар ҳарфидан кейин келгани учун",
-          "Музофун илайҳ бўлгани учун",
-          "Мубтадо бўлгани учун"
+          "Исм ишора",
+          "Исм истифҳом",
+          "Мунфасил замир"
         ],
-        "j": "Музофун илайҳ бўлгани учун",
-        "iz": "السَّلَامَةِ — مَعَ нинг музофун илайҳи, шунинг учун жар. مَعَ — жар ҳарфи эмас, зарф (исм).",
-        "sabab": "Ko'p o'quvchi مَعَ ni jar harfi deb o'ylaydi — aynan shu farqni o'rgatadi. | 26.11.2026 (2-tekshiruv): to'g'ri javob 1-tugmada edi — 2-o'ringa."
+        "j": "Исм ишора",
+        "iz": "هَذَا («бу») — исм ишора: яқиндаги нарсага ишора қилади.",
+        "bq": 2,
+        "qv": 1,
+        "z": "h",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism ishora zanjiri 1 — tushuncha birinchi kelgan dars (to'liq zanjir; 23-savollar.md dagi «1-dars» — ism ishora matnda birinchi 5-darsda)."
+      },
+      "3-0~2": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Сукунга",
+        "iz": "هَذَا — сукунга мабний: охири ҳеч қачон ўзгармайди.",
+        "bq": 3,
+        "qv": 1,
+        "z": "h",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism ishora zanjiri 2."
+      },
+      "3-0~3": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун мабний?",
+        "o": [
+          "Ҳарфдек бир-икки ҳарфдан тузилган",
+          "Ҳарф маъносини беради",
+          "Феъл ўрнида ишлайди",
+          "Силасиз маъно бермайди"
+        ],
+        "j": "Ҳарф маъносини беради",
+        "iz": "هَذَا — исм ишора. Ишора маъноси асли ҳарф билан ифодаланадиган маъно, шунинг учун исм ишора мабний (сукунга).",
+        "bq": 3,
+        "qv": 1,
+        "z": "h",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism ishora zanjiri 3: grammatika 7 — ishora ma'nosi asli harf bilan ifodalanadi (9-dars 9-0 izohi bilan bir xil)."
+      },
+      "3-0~4": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "هَذَا — исм ишора бўлиб мубтадо, шунинг учун раф ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "h",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism ishora zanjiri 4: gapdagi o'rni; variantlar «… ўринда». Avval: Birinchi ism ishora: mabniy, holat o'rni bo'yicha."
+      },
+      "3-1~2": {
+        "t": "h",
+        "p": "أَخِ",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Жар, зоҳирий касра",
+          "Раф, тақдирий замма",
+          "Насб, тақдирий фатҳа"
+        ],
+        "j": "Раф, тақдирий замма",
+        "iz": "أَخِ — музоф бўлиб хабар, шунинг учун раф. أَخٌ беш исмдан бири, лекин ي га музоф бўлгани учун ҳарф билан эъроб қилинмайди: замма ўрни ي га мос касра билан банд (тақдирий).",
+        "bq": 2,
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat أَخِ; holat va alomat (qoida 3) — besh ism, lekin ي ga muzof: harf bilan emas, taqdiriy zamma (tahlil). Tuzoq — ko'ringan kasra."
       },
       "3-1": {
         "t": "s",
+        "p": "أَخِ",
         "j": "3-0",
-        "iz": "أَخِي — هَذَا нинг хабари, шунинг учун раф. ي олмоши қўшилгани учун раф аломати кўринмайди (тақдирий).",
-        "sabab": "Qolip (26.11.2026): 4-bosqich: mubtado → xabar (هَذَا → أَخِي); tuzoq — هُوَ (u ham mubtado, boshqa gapda)."
+        "iz": "أَخِ — هَذَا нинг хабари, шунинг учун раф қилинган.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat أَخِ (avval butun أَخِي; 23-savollar.md ro'yxati); izohda alomat aytilmaydi — 3-1~2 javobi. Avval: Qolip (26.11.2026): 4-bosqich: mubtado → xabar (هَذَا → أَخِي); tuzoq — هُوَ (u ham mubtado, boshqa gapda)."
       },
       "5-2": {
         "t": "b",
@@ -391,8 +827,38 @@
         ],
         "j": "هُوَ",
         "iz": "صَدِيقِي ва مُهَنْدِسٌ — музаккар, шунинг учун 3-шахс музаккар замир هُوَ. Муаннасга — هِيَ (6-дарс).",
-        "sabab": "Qolip (26.11.2026): 5-bosqich (Tatbiq 15: 3-шахс замирнинг жинсига мосини қўйинг). 5-qator boshqa savolsiz; صَدِيقِي «Нима учун раф?» chiqarildi. 3-3 (مُدَرِّسٌ) — yana harakat savoli (1-bosqich)."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Qolip (26.11.2026): 5-bosqich (Tatbiq 15: 3-шахс замирнинг жинсига мосини қўйинг). 5-qator boshqa savolsiz; صَدِيقِي «Нима учун раф?» chiqarildi. 3-3 (مُدَرِّسٌ) — yana harakat savoli (1-bosqich)."
+      },
+      "7-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун жар?",
+        "o": [
+          "Жар ҳарфидан кейин келгани учун",
+          "Музофун илайҳ бўлгани учун",
+          "Хабар бўлгани учун"
+        ],
+        "j": "Музофун илайҳ бўлгани учун",
+        "iz": "السَّلَامَةِ — مَعَ нинг музофун илайҳи, шунинг учун жар. مَعَ — жар ҳарфи эмас, зарф (исм).",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): «нима учун жар?» to'plami 1-kitobda bir tartibda (3-variant «Мубтадо» → «Хабар»). Avval: Ko'p o'quvchi مَعَ ni jar harfi deb o'ylaydi — aynan shu farqni o'rgatadi. | 26.11.2026 (2-tekshiruv): to'g'ri javob 1-tugmada edi — 2-o'ringa."
+      },
+      "3-2": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Фатҳага",
+        "iz": "هُوَ — фатҳага мабний: охиридаги фатҳа насб белгиси эмас. Бу ерда мубтадо, раф ўринда.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: هُوَ — fathaga mabniy (6-darsdagi هِيَ — «нима учун фатҳа билан?»; bu yerda boshqa yo'nalish)."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "6": {
@@ -435,16 +901,35 @@
       }
     },
     "tur": {
-      "7-1": {
-        "t": "h",
-        "j": "Жар",
-        "sabab": "5-darsda «Нима учун жар?»; bu yerda holat — kasra → jar bog'lanishi (darsdagi yagona raf bo'lmagan javob)."
+      "5-0": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Касрага",
+        "iz": "هَذِهِ — муаннас учун исм ишора, касрага мабний. Музаккарга — هَذَا (сукунга мабний, 5-дарс).",
+        "bq": 2,
+        "qv": 1,
+        "z": "h",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism ishora (muannas) zanjiri 1: kasraga mabniy — 5-darsdagi هَذَا (sukun) ning muannasi (2 karta, qoida 4). 3-qatorda «Бўш жой» — 5-qatorga (qoida 5)."
       },
-      "5-1": {
-        "t": "s",
-        "j": "5-0",
-        "iz": "صَدِيقَتِي — هَذِهِ нинг хабари, шунинг учун раф. Аломати ي олмоши туфайли кўринмайди (тақдирий).",
-        "sabab": "Qolip (26.11.2026): 4-bosqich: mubtado → xabar; tuzoq — هِيَ."
+      "5-0~2": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "هَذِهِ — исм ишора бўлиб мубтадо, шунинг учун раф ўринда. Касраси — бино ҳаракати, жар белгиси эмас.",
+        "bq": 2,
+        "qv": 1,
+        "z": "h",
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2: kasra ko'rinadi, holat raf o'rinda — tuzoq «Жар ўринда»."
       },
       "5-2": {
         "t": "v",
@@ -456,7 +941,16 @@
         ],
         "j": "Мабний бўлгани учун",
         "iz": "هِيَ — фатҳага мабний; мубтадо: раф ўринда. Бу фатҳа насб белгиси эмас.",
-        "sabab": "Qolip (26.11.2026): 3-bosqich: هِيَ fatha — nasb emas, mabniy. «фатҳа билан?» to'plami tartibi."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning yangi zamiri هِيَ. Avval: Qolip (26.11.2026): 3-bosqich: هِيَ fatha — nasb emas, mabniy. «фатҳа билан?» to'plami tartibi."
+      },
+      "5-1": {
+        "t": "s",
+        "p": "صَدِيقَتِ",
+        "j": "5-0",
+        "iz": "صَدِيقَةُ — هَذِهِ нинг хабари, шунинг учун раф қилинган.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat صَدِيقَتِ (avval butun صَدِيقَتِي; 23-savollar.md ro'yxati); izohda alomat aytilmaydi. Avval: Qolip (26.11.2026): 4-bosqich: mubtado → xabar; tuzoq — هِيَ."
       },
       "3-0": {
         "t": "b",
@@ -467,8 +961,32 @@
         ],
         "j": "هَذِهِ",
         "iz": "أُخْتِي — муаннас, шунинг учун ишора ҳам муаннас: هَذِهِ. Музаккарга — هَذَا (5-дарс: هَذَا أَخِي).",
-        "sabab": "Qolip (26.11.2026): 5-bosqich (Tatbiq 13: нуқталар ўрнига мос исм ишора). 5-darsdagi «Бўш жой» — zamir, bu — ishora (boshqa namuna)."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Qolip (26.11.2026): 5-bosqich (Tatbiq 13: нуқталар ўрнига мос исм ишора). 5-darsdagi «Бўш жой» — zamir, bu — ishora (boshqa namuna)."
+      },
+      "7-1": {
+        "t": "h",
+        "j": "Жар",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (mu'rab — Раф/Насб/Жар). Avval: 5-darsda «Нима учун жар?»; bu yerda holat — kasra → jar bog'lanishi (darsdagi yagona raf bo'lmagan javob)."
+      },
+      "4-1": {
+        "t": "v",
+        "p": "سَهْلاً",
+        "s": "Белгиланган сўз нима учун насб?",
+        "o": [
+          "Хабар бўлгани учун",
+          "Мафъулун биҳ бўлгани учун",
+          "Музофун илайҳ бўлгани учун"
+        ],
+        "j": "Мафъулун биҳ бўлгани учун",
+        "iz": "سَهْلاً — маҳзуф феъл бўлмиш وَطِئْتَ (босдинг) нинг мафъулун биҳи, шунинг учун насб қилинган: «(текис жойга) қадам босдинг».",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: qism — faqat سَهْلاً; o'z yashirin fe'li bor (وَطِئْتَ; tahlil), 3-darsdagi أَهْلاً ning jufti. Yodlangan ibora — «Нима учун?» turida (Tartib 2)."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "7": {
@@ -520,22 +1038,6 @@
       }
     },
     "tur": {
-      "3-0": {
-        "t": "h",
-        "j": "Раф",
-        "iz": "هَذِهِ — мубтадо, раф ўринда. Касрага мабний: охири ҳеч қачон ўзгармайди, бу касра жар белгиси эмас.",
-        "sabab": "Harakati (kasra) holatini ko'rsatmaydigan mabniy so'z — o'quvchi kasrani ko'rib «жар» deb adashadi; harakat savoli bo'la olmaydi, holat savoli — aynan shu tuzoq."
-      },
-      "3-2": {
-        "t": "h",
-        "j": "Жар",
-        "iz": "أُسْرَتِي — صُورَةُ нинг музофун илайҳи, шунинг учун жар. ي олмоши қўшилгани учун жар аломати кўринмайди (тақдирий).",
-        "sabab": "Oxiri ko'rinmaydigan so'z — holat vazifasidan topiladi; darsdagi yagona raf bo'lmagan javob."
-      },
-      "4-2": {
-        "t": "s",
-        "sabab": "اللَّهُ ni raf qilgan so'z — fe'l شَاءَ: fe'l → foil bog'lanishini ko'rish. Ibora yodlangan bo'lsa ham bu savol o'ylatadi (harakat savoli o'ylatmas edi)."
-      },
       "5-2": {
         "t": "v",
         "s": "Белгиланган сўз нима учун раф?",
@@ -546,23 +1048,41 @@
           "Сифат"
         ],
         "j": "Бадал",
-        "sabab": "Chalg'ituvchilar aniq noto'g'ri: mubtado — هَذَا, gapda fe'l yo'q (foil emas), atoqli ot sifat bo'lmaydi. «Хабар» va «Атфи баён» qo'yilmadi — ba'zi kitoblarda shunday tahlil ham bor."
+        "iz": "",
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning yangi mavzusi: badal (atoqli ot). Avval: Chalg'ituvchilar aniq noto'g'ri: mubtado — هَذَا, gapda fe'l yo'q (foil emas), atoqli ot sifat bo'lmaydi. «Хабар» va «Атфи баён» qo'yilmadi — ba'zi kitoblarda shunday tahlil ham bor."
       },
-      "5-4": {
-        "t": "s",
-        "sabab": "مُهَنْدِسٌ ni raf qilgan so'z — mubtado هُوَ (dars tahlilidagi bog'lanish, TRK). Gapda هَذَا ham mubtado — o'quvchi qaysi gapga tegishli ekanini ajratadi."
+      "6-0": {
+        "t": "v",
+        "p": "مَنْ",
+        "s": "Белгиланган сўз қандай сўз?",
+        "o": [
+          "Исм ишора",
+          "Исм истифҳом",
+          "Мунфасил замир"
+        ],
+        "j": "Исм истифҳом",
+        "iz": "مَنْ («ким?») — исм истифҳом: одам ҳақида сўрайди. Нарса ҳақида — مَا (1-дарс).",
+        "bq": 2,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): مَنْ — darsda yangi ism istifhom (odam haqida): ism istifhomdan 1–2 karta, boshqa so'zda (qoida 4). Qism — faqat مَنْ (وَ — istinof harfi). Holati/vazifasi so'ralmaydi: مَنْ هَذَا da ixtilof bor (grammatika 7)."
       },
-      "9-2": {
-        "t": "h",
-        "j": "Раф",
-        "iz": "عِيسَى — أَخِي дан бадал, шунинг учун раф. Охири алиф (ى) бўлгани учун замма кўринмайди (тақдирий).",
-        "sabab": "Oxiri hech qachon ko'rinmaydigan so'z (alif maqsura) — harakat savoli bo'lmaydi, holat savoli bo'ladi."
-      },
-      "11-2": {
-        "t": "x",
-        "x": "عَبْلَةٌ",
-        "iz": "عَبْلَةُ — аёл исми (атоқли от ва муаннас): ғайри мунсариф, танвин олмайди. Раф — أُخْتِي дан бадал.",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: 7-2 da o'rganilgan qoidani qo'llash — ғайри мунсариф ismga tanvin (rostdan qilinadigan xato); 9 so'zli gap."
+      "6-0~2": {
+        "t": "v",
+        "p": "مَنْ",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Сукунга",
+        "iz": "مَنْ — сукунга мабний: охири ҳеч қачон ўзгармайди.",
+        "bq": 3,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2."
       },
       "7-2": {
         "t": "v",
@@ -573,8 +1093,65 @@
           "ال билан келгани учун"
         ],
         "j": "Ғайри мунсариф бўлгани учун",
-        "sabab": "Qolip (26.11.2026): 3-bosqich: ayol ismi — ғайри мунсариф (avval harakat savoli edi; qoida «Нима учун?» da, qo'llash — 11-2 «Хатони топ»)."
+        "iz": "",
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — ayol ismi badal (g'ayri munsarif). Avval: Qolip (26.11.2026): 3-bosqich: ayol ismi — ғайри мунсариф (avval harakat savoli edi; qoida «Нима учун?» da, qo'llash — 11-2 «Хатони топ»)."
+      },
+      "9-2": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Жар, тақдирий касра",
+          "Раф, тақдирий замма",
+          "Насб, тақдирий фатҳа"
+        ],
+        "j": "Раф, тақдирий замма",
+        "iz": "عِيسَى — أَخِي дан бадал, шунинг учун раф. Охири алиф (ى) бўлгани учун замма кўринмайди (тақдирий).",
+        "bq": 2,
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): holat va alomat bitta kartada (qoida 3): alif maqsura — taqdiriy zamma (tahlil: «аломати тақдирий замма, … таъаззур»). To'plam 9-dars 7-2 الْمُصَلَّى dagidek. Avval: Oxiri hech qachon ko'rinmaydigan so'z (alif maqsura) — harakat savoli bo'lmaydi, holat savoli bo'ladi."
+      },
+      "3-2": {
+        "t": "h",
+        "p": "أُسْرَتِ",
+        "j": "Жар",
+        "iz": "أُسْرَةِ — صُورَةُ нинг музофун илайҳи, шунинг учун жар қилинган, аломати ي олдидаги касра.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat أُسْرَتِ (23-savollar.md ro'yxati). Faqat holat so'raladi: alomati (ي oldidagi kasra — zohiriymi, taqdiriymi) ixtilofli. Izoh tahlilga moslandi (avval «тақдирий» deyilgan edi, tahlilda — «ي олдидаги касра»). Avval: Oxiri ko'rinmaydigan so'z — holat vazifasidan topiladi; darsdagi yagona raf bo'lmagan javob."
+      },
+      "4-2": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: اللَّهُ ni raf qilgan so'z — fe'l شَاءَ: fe'l → foil bog'lanishini ko'rish. Ibora yodlangan bo'lsa ham bu savol o'ylatadi (harakat savoli o'ylatmas edi)."
+      },
+      "5-4": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: مُهَنْدِسٌ ni raf qilgan so'z — mubtado هُوَ (dars tahlilidagi bog'lanish, TRK). Gapda هَذَا ham mubtado — o'quvchi qaysi gapga tegishli ekanini ajratadi."
+      },
+      "11-2": {
+        "t": "x",
+        "x": "عَبْلَةٌ",
+        "iz": "عَبْلَةُ — аёл исми (атоқли от ва муаннас): ғайри мунсариф, танвин олмайди. Раф — أُخْتِي дан бадал.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: 7-2 da o'rganilgan qoidani qo'llash — ғайри мунсариф ismga tanvin (rostdan qilinadigan xato); 9 so'zli gap."
+      },
+      "4-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Фатҳага",
+        "iz": "شَاءَ — мозий феъли, фатҳага мабний: мозий феъл доим мабний бўлади.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: kitobdagi birinchi fe'l — mozi fe'l fathaga mabniy (tahlil). مَا ning turi so'ralmaydi (ism mavsul / shartiya — ixtilof, grammatika 7)."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "8": {
@@ -665,9 +1242,38 @@
       }
     },
     "tur": {
-      "2-5": {
-        "t": "s",
-        "sabab": "الرَّسُولِ ni jar qilgan — muzof أُسْرَةُ (TRK): jar harfi yo'q joyda jar sababi."
+      "6-1": {
+        "t": "v",
+        "p": "هُ",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага",
+          "Заммага"
+        ],
+        "j": "Заммага",
+        "iz": "هُ — муттасил замир («унинг»), заммага мабний: охири ҳеч қачон ўзгармайди.",
+        "bq": 2,
+        "qv": 1,
+        "z": "hu",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): هُ — darsning yangi zamiri (zammaga mabniy, muzofun ilayh): muttasil zamirdan 2 karta (qoida 4). To'plamga «Заммага» qo'shildi (javob shu). 4-qatorda emas — u yerda harakat savoli عَبْدُ (qoida 5)."
+      },
+      "6-1~2": {
+        "t": "h",
+        "p": "هُ",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
+        "iz": "هُ — جَدُّ нинг музофун илайҳи, шунинг учун жар ўринда. Заммаси — бино ҳаракати, раф белгиси эмас.",
+        "bq": 2,
+        "qv": 1,
+        "z": "hu",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2: zamma ko'rinadi, holat jar o'rinda — tuzoq «Раф ўринда»."
       },
       "7-2": {
         "t": "v",
@@ -679,7 +1285,26 @@
         ],
         "j": "ال билан келгани учун",
         "iz": "الْعَبَّاسُ — ال билан келгани учун танвин олмайди (у ғайри мунсариф эмас). Раф — عَمُّهُ дан бадал.",
-        "sabab": "Tanvinsizlikning yana bir sababi — ال; ғайри мунсариф ismlar orasida ajratish. | 26.11.2026 (2-tekshiruv): «Нима учун танвинсиз?» savollarining hammasida bir xil tartib (2, 7, 8-dars): Музоф | Ғайри мунсариф | ال; bu yerda to'g'ri javob 1-tugmada edi."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning yangi narsasi: tanvinsizlikning boshqa sababi (ال). Avval: Tanvinsizlikning yana bir sababi — ال; ғайри мунсариф ismlar orasida ajratish. | 26.11.2026 (2-tekshiruv): «Нима учун танвинсиз?» savollarining hammasida bir xil tartib (2, 7, 8-dars): Музоф | Ғайри мунсариф | ال; bu yerda to'g'ri javob 1-tugmada edi."
+      },
+      "2-5": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: الرَّسُولِ ni jar qilgan — muzof أُسْرَةُ (TRK): jar harfi yo'q joyda jar sababi."
+      },
+      "6-3": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун жар?",
+        "o": [
+          "Жар ҳарфидан кейин келгани учун",
+          "Музофун илайҳ бўлгани учун",
+          "Хабар бўлгани учун"
+        ],
+        "j": "Музофун илайҳ бўлгани учун",
+        "iz": "الْمُطَّلِبِ — عَبْدُ нинг музофун илайҳи, шунинг учун жар қилинган.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш: jar harfi yo'q joyda jar sababi — muzofun ilayh (tuzoq — jar harfi). «нима учун жар?» to'plami 1-kitobda bir tartibda."
       },
       "8-2": {
         "t": "v",
@@ -691,19 +1316,40 @@
         ],
         "j": "Ғайри мунсариф бўлгани учун",
         "iz": "حَمْزَةُ — эркак исми, лекин охирида ة бор: атоқли от + муаннаслик белгиси — ғайри мунсариф, танвин олмайди. Раф — عَمُّهُ дан бадал.",
-        "sabab": "Erkak ismi bo'lsa ham ғайри мунсариф (ة) — kutilmagan holat, o'ylatadi."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Erkak ismi bo'lsa ham ғайри мунсариф (ة) — kutilmagan holat, o'ylatadi."
       },
       "12-2": {
         "t": "f",
         "s": "Гапдаги бадални топинг",
         "iz": "رُقَيَّةُ — ابْنَتُهُ дан бадал, шунинг учун раф. زَيْنَبُ эса бадал эмас — هَذِهِ нинг хабари.",
-        "sabab": "Qolip (26.11.2026): 2-bosqich «топинг»: gapda badal bitta; tuzoq — زَيْنَبُ (u ham ism, zammali, lekin xabar)."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Qolip (26.11.2026): 2-bosqich «топинг»: gapda badal bitta; tuzoq — زَيْنَبُ (u ham ism, zammali, lekin xabar)."
       },
       "9-2": {
         "t": "x",
         "x": "صَفِيَّةٌ",
         "iz": "Тўғриси صَفِيَّةُ — аёл исми (атоқли от ва муаннас): ғайри мунсариф, танвин олмайди. Раф — عَمَّتُهُ дан бадал.",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: 10 so'zli gap; ғайри мунсариф ismga tanvin."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: 10 so'zli gap; ғайри мунсариф ismga tanvin."
+      },
+      "3-0": {
+        "t": "v",
+        "s": "Белгиланган феълнинг маъноси қандай?",
+        "o": [
+          "Ўтган замон: «шарафли қилди»",
+          "Дуо: «шарафли қилсин»",
+          "Буйруқ: «шарафли қил»"
+        ],
+        "j": "Дуо: «шарафли қилсин»",
+        "iz": "صَلَّى — шакли мозий (ўтган замон), маъноси дуо: «шарафли қилсин». Охири алиф бўлгани учун фатҳаси кўринмайди (тақдирий фатҳага мабний).",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: duo fe'li — shakli mozi, ma'nosi duo (tahlil: «шакли мозий …, маъноси дуо»). Yodlangan ibora — harakat emas, ma'no-grammatika so'raladi."
+      }
+    },
+    "kir": {
+      "qv": {
+        "10-2": 2
       }
     }
   },
@@ -1103,6 +1749,32 @@
       }
     },
     "tur": {
+      "3-0": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Насб ўринда",
+        "iz": "أَيْنَ — фатҳага мабний; бу ерда зарф (қаерда?), насб ўринда. 3-дарсда مِنْ дан кейин — жар ўринда эди.",
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — أَيْنَ zarf (nasb o'rinda; 3-darsda jar o'rinda edi); variantlar «… ўринда» (qoida 2). Avval: Qolip (26.11.2026): 2-bosqich: mabniy so'z, o'rni zarf — 3-darsdagi jar o'rni bilan farq."
+      },
+      "3-1": {
+        "t": "v",
+        "s": "Белгиланган феълнинг фоили қайси?",
+        "o": [
+          "Яширин замир (أَنَا)",
+          "Яширин замир (أَنْتَ)",
+          "Фоили йўқ"
+        ],
+        "j": "Яширин замир (أَنْتَ)",
+        "iz": "تَسْكُنُ нинг фоили — тагидаги яширин (мустатир) замир أَنْتَ: «(сен) яшайсан». Бошидаги ت шуни кўрсатади.",
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — kitobdagi birinchi muzori fe'l: fo'il — yashirin zamir (tahlil: «тагида вожиб ҳолдаги أَنْتَ мустатир замир … фоил»). Variantlar to'plami 1-kitobda bir xil (أَنَا | أَنْتَ | yo'q)."
+      },
       "6-1": {
         "t": "v",
         "s": "Белгиланган феъл нима учун раф?",
@@ -1113,7 +1785,13 @@
         ],
         "j": "Насб ёки жазм қилувчи йўқлиги учун",
         "iz": "تَسْكُنُ — феъли музориъ: уни насб ёки жазм қилувчи сўз йўқ, шунинг учун раф. هَلْ — истифҳом ҳарфи, эъробга таъсир қилмайди.",
-        "sabab": "4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Darsning asosiy mavzusi — muzori' rafi (MUDRAF). Tuzoqlar: هَلْ ni ta'sir qiluvchi deb o'ylash va «fe'l doim raf». 4-dars تُرِيدُ («Ҳолати?») dan boshqa tur — sababi so'raladi."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — muzori fe'l nima uchun raf. Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Darsning asosiy mavzusi — muzori' rafi (MUDRAF). Tuzoqlar: هَلْ ni ta'sir qiluvchi deb o'ylash va «fe'l doim raf». 4-dars تُرِيدُ («Ҳолати?») dan boshqa tur — sababi so'raladi."
+      },
+      "4-3": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Qolip (26.11.2026): 4-bosqich: tuzoq — فِي (o'quvchi jar harfi deb o'ylaydi), jar qilgan — muzof حَيِّ."
       },
       "9-1": {
         "t": "v",
@@ -1126,7 +1804,42 @@
         ],
         "j": "Музоф бўлгани учун",
         "iz": "رَقْمُ — музоф (شَقَّتِكَ га), шунинг учун танвин олмайди; ўзи — مَا нинг хабари, раф.",
-        "sabab": "4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): «танвинсиз?» savollarida javob ko'pincha Ғайри мунсариф edi (2, 7, 8-darslar) — muzof sababi ham so'ralsin. Avval harakat savoli edi, tanvinli tuzoq yo'q edi."
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): «танвинсиз?» savollarida javob ko'pincha Ғайри мунсариф edi (2, 7, 8-darslar) — muzof sababi ham so'ralsin. Avval harakat savoli edi, tanvinli tuzoq yo'q edi."
+      },
+      "10-3": {
+        "t": "v",
+        "p": "بَيْتِ",
+        "s": "Белгиланган сўз нима учун жар?",
+        "o": [
+          "Жар ҳарфидан кейин келгани учун",
+          "Музофун илайҳ бўлгани учун",
+          "Хабар бўлгани учун"
+        ],
+        "j": "Музофун илайҳ бўлгани учун",
+        "iz": "بَيْتِ — رَقْمُ нинг музофун илайҳи, шунинг учун жар қилинган (6-қаторда بَيْتٍ — فِي сабаб жар).",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш: qism — faqat بَيْتِ; jar sababi muzofun ilayh (6-3 بَيْتٍ — jar harfidan keyin; bir so'zning ikki xil jari)."
+      },
+      "8-3": {
+        "t": "x",
+        "x": "شَقَّةِ",
+        "iz": "Тўғриси شَقَّةٍ — فِي сабаб жар; накра (музоф эмас), шунинг учун танвинли. Музоф бўлса — танвинсиз (حَيِّ الْمَطَارِ).",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: dars mavzusi — tanvin bor-yo'qligi (بَيْتٍ / حَيِّ)."
+      },
+      "4-6": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "أَنْتَ — تَسْكُنُ даги яширин замирдан таъкид. Яширин замир фоил — раф, таъкид унга эргашади: раф ўринда (1-дарсда كَ дан таъкид — жар ўринда эди).",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: yashirin zamirga ta'kid — raf o'rinda (1-darsda كَ dan ta'kid — jar o'rinda). Variantlar «… ўринда»."
       },
       "10-0": {
         "t": "v",
@@ -1138,27 +1851,17 @@
         ],
         "j": "Хабар",
         "iz": "خَمْسَةٌ — хабар; мубтадоси маҳзуф: (رَقْمُ شَقَّتِي) خَمْسَةٌ. Жавобда савол сўзлари такрорланмайди.",
-        "sabab": "4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Yolg'iz so'z — o'quvchi uni mubtado deb o'ylaydi; mahzuf mubtadoni o'rgatadi. Harakat savoli (doim танвинли замма) kam o'ylatardi."
-      },
-      "3-0": {
-        "t": "h",
-        "j": "Насб",
-        "iz": "أَيْنَ — фатҳага мабний; бу ерда зарф (қаерда?), насб ўринда. 3-дарсда مِنْ дан кейин — жар ўринда эди.",
-        "sabab": "Qolip (26.11.2026): 2-bosqich: mabniy so'z, o'rni zarf — 3-darsdagi jar o'rni bilan farq."
-      },
-      "4-3": {
-        "t": "s",
-        "sabab": "Qolip (26.11.2026): 4-bosqich: tuzoq — فِي (o'quvchi jar harfi deb o'ylaydi), jar qilgan — muzof حَيِّ."
-      },
-      "8-3": {
-        "t": "x",
-        "x": "شَقَّةِ",
-        "iz": "Тўғриси شَقَّةٍ — فِي сабаб жар; накра (музоф эмас), шунинг учун танвинли. Музоф бўлса — танвинсиз (حَيِّ الْمَطَارِ).",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: dars mavzusi — tanvin bor-yo'qligi (بَيْتٍ / حَيِّ)."
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: javobda mubtado mahzuf. Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Yolg'iz so'z — o'quvchi uni mubtado deb o'ylaydi; mahzuf mubtadoni o'rgatadi. Harakat savoli (doim танвинли замма) kam o'ylatardi."
       }
     },
     "qur": {
       "11-0": "4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): تِسْعَةٌ — 10-0 خَمْسَةٌ bilan bir xil (mahzuf mubtadoning xabari) — dars ichida takror."
+    },
+    "kir": {
+      "qv": {
+        "6-3": 2
+      }
     }
   },
   "11": {
@@ -1315,6 +2018,53 @@
       }
     },
     "tur": {
+      "4-0": {
+        "t": "v",
+        "s": "Белгиланган сўз нечта сўздан иборат?",
+        "o": [
+          "Битта",
+          "Иккита",
+          "Учта"
+        ],
+        "j": "Иккита",
+        "iz": "لَدَى («ҳузурида, -да») ва نَا («биз») — икки сўз. Олмош уланганда لَدَى нинг алифи ي га айланади.",
+        "bq": 2,
+        "qv": 1,
+        "z": "l",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): لَدَيْنَا — darsning yangi so'zi (zarf + zamir): qismli so'z zanjiri (qoida 4)."
+      },
+      "4-0~2": {
+        "t": "h",
+        "p": "لَدَيْ",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Насб ўринда",
+        "iz": "لَدَى — музоф бўлиб зарф макон, сукунга мабний, насб ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "l",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2: faqat لَدَيْ — mabniy zarf, nasb o'rinda (tahlil)."
+      },
+      "4-0~3": {
+        "t": "h",
+        "p": "نَا",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
+        "iz": "نَا — муттасил замир бўлиб музофун илайҳ, шунинг учун жар ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "l",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 3: faqat نَا — muzofun ilayh, jar o'rinda."
+      },
       "4-1": {
         "t": "v",
         "s": "Белгиланган сўз нима учун раф?",
@@ -1325,7 +2075,8 @@
         ],
         "j": "Мубтадо",
         "iz": "شَقَّةٌ — мубтадо муаххар: хабари (لَدَيْنَا) олдинга ўтган. Накра мубтадо бўлса, хабар олдинга ўтади.",
-        "sabab": "4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Ikkinchi turgan nakra so'z — o'quvchi uni xabar deb o'ylaydi. 2-dars السَّلَامُ dan yangi nozik joy: nakra mubtado — xabar oldinga o'tishi vojib (MUBXAB 4)."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — nakira mubtado (xabari oldinda). Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Ikkinchi turgan nakra so'z — o'quvchi uni xabar deb o'ylaydi. 2-dars السَّلَامُ dan yangi nozik joy: nakra mubtado — xabar oldinga o'tishi vojib (MUBXAB 4)."
       },
       "5-1": {
         "t": "v",
@@ -1337,21 +2088,84 @@
         ],
         "j": "Тамйиз бўлгани учун",
         "iz": "غُرْفَةً — сўроқ كَمْ нинг тамйизи: бирлик ва насб бўлади.",
-        "sabab": "4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Darsning yangi mavzusi — كَمْ tamyizi (TAMYIZ). Chalg'ituvchilar: mafʼul (oldingi gap أُرِيدُ شَقَّةً) va zarf — ikkalasi ham nasb sababi. Avval harakat savoli edi."
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — كَمْ ning tamyizi. Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Darsning yangi mavzusi — كَمْ tamyizi (TAMYIZ). Chalg'ituvchilar: mafʼul (oldingi gap أُرِيدُ شَقَّةً) va zarf — ikkalasi ham nasb sababi. Avval harakat savoli edi."
+      },
+      "10-0": {
+        "t": "v",
+        "s": "Белгиланган сўз нимага мабний?",
+        "o": [
+          "Сукунга",
+          "Фатҳага",
+          "Касрага"
+        ],
+        "j": "Сукунга",
+        "iz": "تَفَضَّلْ — амр феъли, сукунга мабний: амр феъли доим мабний.",
+        "bq": 2,
+        "qv": 1,
+        "z": "t",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — kitobdagi birinchi amr fe'li: nimaga mabniy (tahlil: «амр феъли, сукунга мабний»)."
+      },
+      "10-0~2": {
+        "t": "v",
+        "s": "Белгиланган феълнинг фоили қайси?",
+        "o": [
+          "Яширин замир (أَنَا)",
+          "Яширин замир (أَنْتَ)",
+          "Фоили йўқ"
+        ],
+        "j": "Яширин замир (أَنْتَ)",
+        "iz": "تَفَضَّلْ нинг фоили — тагидаги яширин замир أَنْتَ: «(сен) марҳамат қил».",
+        "bq": 3,
+        "qv": 1,
+        "z": "t",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2: amr fe'lining fo'ili — yashirin أَنْتَ (tahlil)."
+      },
+      "6-3": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (son + sanalgan narsa). Avval: Qolip (26.11.2026): 4-bosqich: tuzoq — فِي; jar qilgan — muzof خَمْسُ."
       },
       "8-3": {
         "t": "f",
         "s": "Гапдаги сифатни топинг",
-        "sabab": "Qolip (26.11.2026): 2-bosqich «топинг»: sifat bitta; tuzoq — الدَّوْرِ (u ham jar)."
+        "iz": "",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Qolip (26.11.2026): 2-bosqich «топинг»: sifat bitta; tuzoq — الدَّوْرِ (u ham jar)."
       },
-      "6-3": {
+      "11-2": {
         "t": "s",
-        "sabab": "Qolip (26.11.2026): 4-bosqich: tuzoq — فِي; jar qilgan — muzof خَمْسُ."
+        "s": "Белгиланган сўз қайси сўзнинг сифати? Ўша сўзни босинг",
+        "j": "11-1",
+        "iz": "جَمِيلَةٌ — شَقَّةٌ нинг сифати: мавсуфига эргашиб раф, танвинли ва муаннас.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш: «Жуфтини топ» (sifat → mavsuf; 70-dars matni); tuzoq — هَذِهِ (8-3 da sifatning o'zi topiladi — boshqa yo'nalish)."
       },
       "3-1": {
         "t": "x",
         "x": "شَقَّةٌ",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: maf'ul raf bilan — xato (9-1 harakat savolida o'rganiladi)."
+        "iz": "",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: maf'ul raf bilan — xato (9-1 harakat savolida o'rganiladi)."
+      },
+      "10-2": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг эъробдаги ўрни қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Эъробдан ўрни йўқ"
+        ],
+        "j": "Эъробдан ўрни йўқ",
+        "iz": "هِيَ — ажратиш (фасл) замири, фатҳага мабний, эъробдан унга ўрин йўқ: кейинги сўз (الشَّقَّةُ) сифат эмас, хабар эканини кўрсатади.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: fasl zamiri takrori (9-dars هُوَ; bu yerda هِيَ) — o'rni yo'q."
+      }
+    },
+    "kir": {
+      "qv": {
+        "6-2": 2,
+        "9-1": 2
       }
     }
   },
@@ -1383,6 +2197,86 @@
       }
     },
     "tur": {
+      "4-0": {
+        "t": "s",
+        "s": "Белгиланган сўз қайси сўзнинг мафъулун биҳи? Ўша сўзни босинг",
+        "j": "4-1",
+        "iz": "مَاذَا — تُرِيدُ нинг олдинга ўтган мафъулун биҳи: савол сўзи гап бошида туради.",
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): مَاذَا zanjiri 1 — darsning yangi narsasi: oldinga o'tgan maf'ul (fe'l → maf'ul; tahlil: «تُرِيدُ нинг олдинга ўтган мафъулун биҳи»). Holat keyingi kartada."
+      },
+      "4-0~2": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Насб ўринда",
+        "iz": "مَاذَا — сукунга мабний; мафъулун биҳ бўлгани учун насб ўринда.",
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 2: mabniy — «Насб ўринда» (qoida 2). Avval: Mabniy savol so'zi nasb o'rnida — sukun ko'rinadi, holat nasb."
+      },
+      "5-2": {
+        "t": "v",
+        "p": "سِتَارَةً",
+        "s": "Белгиланган сўз нима учун насб?",
+        "o": [
+          "Маътуф бўлгани учун",
+          "Хабар бўлгани учун",
+          "Музофун илайҳ бўлгани учун"
+        ],
+        "j": "Маътуф бўлгани учун",
+        "iz": "",
+        "qv": 1,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat سِتَارَةً (وَ — harf; 23-savollar.md ro'yxati). Асосий — darsning yangi narsasi: ma'tuf. Avval: Ma'tuf o'zi mafʼul emas — oldingi so'zga ergashadi: buni harakat savoli o'rgatmaydi."
+      },
+      "4-1": {
+        "t": "h",
+        "s": "Белгиланган феълнинг ҳолати қандай?",
+        "o": [
+          "Раф",
+          "Насб",
+          "Жазм"
+        ],
+        "j": "Раф",
+        "iz": "تُرِيدُ — феъли музориъ: уни насб ёки жазм қилувчи сўз йўқ, шунинг учун раф (замма).",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: Fe'lning holati (raf / nasb / jazm) — darsda birinchi marta; fe'l uchun variantlar boshqa."
+      },
+      "3-2": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: الْأَثَاثِ ni jar qilgan — muzof بَعْضَ (TRK), fe'l emas: nomzodlar أُرِيدُ va بَعْضَ."
+      },
+      "5-1": {
+        "t": "s",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш. Avval: سَرِيراً ni nasb qilgan — fe'l أُرِيدُ (TRK). Nomzodlar أُرِيدُ va وَسِتَارَةً."
+      },
+      "9-0": {
+        "t": "v",
+        "s": "Белгиланган феълнинг фоили қайси?",
+        "o": [
+          "Яширин замир (أَنَا)",
+          "Яширин замир (أَنْتَ)",
+          "Фоили йўқ"
+        ],
+        "j": "Яширин замир (أَنَا)",
+        "iz": "أُرِيدُ нинг фоили — тагидаги яширин замир أَنَا: «(мен) истайман». Бошидаги أ шуни кўрсатади.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш: fo'il — yashirin أَنَا (10-darsda أَنْتَ); to'plam bir xil."
+      },
+      "11-2": {
+        "t": "x",
+        "x": "وَمِرْآةٌ",
+        "iz": "Тўғриси وَمِرْآةً — سَخَّاناً га маътуф, шунинг учун у ҳам насб.",
+        "qv": 2,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Мустаҳкамлаш (butun shakl — qoida 1). Avval: Qolip (26.11.2026): 5-bosqich «Хатони топ»: 5-2 da o'rganilgan ma'tuf qoidasini qo'llash; 6 so'zli qator."
+      },
       "2-2": {
         "t": "v",
         "s": "Белгиланган сўз нима учун насб?",
@@ -1393,50 +2287,21 @@
         ],
         "j": "Мафъулун биҳ бўлгани учун",
         "iz": "أَيَّ — маҳзуф феълнинг мафъулун биҳи, шунинг учун насб. Савол сўзлари ичида أَيّ — мўъраб: ҳаракати ўзгаради.",
-        "sabab": "Savol so'zlari odatda mabniy (مَاذَا) — أَيّ mu'rab: farqni o'rgatadi. | 26.11.2026 (2-tekshiruv): «Маҳзуф феълнинг мафъули» eng uzun va aniq variant edi (3-dars أَهْلاً bilan bir xil ishora) va 1-tugmada; endi teng uzunlikda, 3-o'rinda."
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур (foydalanuvchi qarori: nasb, grammatika 7). Avval: Savol so'zlari odatda mabniy (مَاذَا) — أَيّ mu'rab: farqni o'rgatadi. | 26.11.2026 (2-tekshiruv): «Маҳзуф феълнинг мафъули» eng uzun va aniq variant edi (3-dars أَهْلاً bilan bir xil ishora) va 1-tugmada; endi teng uzunlikda, 3-o'rinda."
       },
-      "3-2": {
+      "7-2": {
         "t": "s",
-        "sabab": "الْأَثَاثِ ni jar qilgan — muzof بَعْضَ (TRK), fe'l emas: nomzodlar أُرِيدُ va بَعْضَ."
-      },
-      "4-0": {
-        "t": "h",
-        "j": "Насб",
-        "iz": "مَاذَا — сукунга мабний; تُرِيدُ нинг мафъули: насб ўринда.",
-        "sabab": "Mabniy savol so'zi nasb o'rnida — sukun ko'rinadi, holat nasb."
-      },
-      "4-1": {
-        "t": "h",
-        "o": [
-          "Раф",
-          "Насб",
-          "Жазм"
-        ],
-        "j": "Раф",
-        "iz": "تُرِيدُ — феъли музориъ: уни насб ёки жазм қилувчи сўз йўқ, шунинг учун раф (замма).",
-        "sabab": "Fe'lning holati (raf / nasb / jazm) — darsda birinchi marta; fe'l uchun variantlar boshqa."
-      },
-      "5-1": {
-        "t": "s",
-        "sabab": "سَرِيراً ni nasb qilgan — fe'l أُرِيدُ (TRK). Nomzodlar أُرِيدُ va وَسِتَارَةً."
-      },
-      "5-2": {
-        "t": "v",
-        "s": "Белгиланган сўз нима учун насб?",
-        "o": [
-          "Маътуф бўлгани учун",
-          "Хабар бўлгани учун",
-          "Музофун илайҳ бўлгани учун"
-        ],
-        "j": "Маътуф бўлгани учун",
-        "sabab": "Ma'tuf o'zi mafʼul emas — oldingi so'zga ergashadi: buni harakat savoli o'rgatmaydi."
-      },
-      "11-2": {
-        "t": "x",
-        "x": "وَمِرْآةٌ",
-        "iz": "Тўғриси وَمِرْآةً — سَخَّاناً га маътуф, шунинг учун у ҳам насб.",
-        "sabab": "Qolip (26.11.2026): 5-bosqich «Хатони топ»: 5-2 da o'rganilgan ma'tuf qoidasini qo'llash; 6 so'zli qator."
+        "p": "سَجَّادَةً",
+        "s": "Белгиланган сўз қайси сўзга маътуф? Ўша сўзни босинг",
+        "j": "7-1",
+        "iz": "سَجَّادَةً — وَ орқали أَرِيكَةً га маътуф, шунинг учун у ҳам насб.",
+        "qv": 3,
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: «Жуфтини топ» (ma'tuf → ma'tuf alayh); qism — faqat سَجَّادَةً (وَ — harf); tuzoq — أُرِيدُ."
       }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "70": {
@@ -1816,11 +2681,168 @@
   },
   "99": {
     "tur": {
+      "6-3": {
+        "t": "v",
+        "s": "Белгиланган феъл қандай феъл?",
+        "o": [
+          "Маълум музорий",
+          "Мажҳул музорий",
+          "Мажҳул мозий"
+        ],
+        "j": "Мажҳул музорий",
+        "iz": "تُقَدَّمُ — мажҳул музорий: фоили айтилмаган. Мажҳул музорийда бош ҳарф замма, охиридан олдингиси фатҳа. 5-қатордаги تُقَدِّمُهَا — маълум (د касра билан), фоили — بِلَادُكَ.",
+        "bq": 2,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): darsning yangi mavzusi — majhul fe'l (NAIB kartasi 1). Zanjir m 1: avval fe'lni tanish; tuzoq — 5-qatordagi ma'lumi bilan bir xil yozilishi. Tahlil: «мажҳул музорий феъли»."
+      },
       "6-5": {
         "t": "f",
         "s": "Гапдаги ноиби фоилни топинг",
-        "iz": "هَذِهِ — мажҳул феъл تُقَدَّمُ нинг ноиби фоили (касрага мабний, раф ўринда). الْجَوَائِزُ ҳам раф, лекин у هَذِهِ дан бадал.",
-        "sabab": "Qolip 2-bosqich «топинг»: darsning yangi mavzusi — majhul fe'l va noibi fo'il; gapda noibi fo'il bitta, tuzoq — rafli الْجَوَائِزُ (badal)."
+        "iz": "هَذِهِ — мажҳул феъл تُقَدَّمُ нинг ноиби фоили: фоил айтилмагани учун унинг ўрнини олган. Ундан кейинги الْجَوَائِزُ — бадал (هَذِهِ га эргашган).",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir m 2; izohda holat aytilmaydi — u 17-1 da so'raladi. Avval: Qolip 2-bosqich «топинг»: darsning yangi mavzusi — majhul fe'l va noibi fo'il; gapda noibi fo'il bitta, tuzoq — rafli الْجَوَائِزُ (badal).",
+        "qv": 1,
+        "z": "m"
+      },
+      "17-1": {
+        "t": "h",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "هَذِهِ — وَتُمْنَحُ нинг ноиби фоили. Ноиби фоил фоил каби раф бўлади; هَذِهِ касрага мабний — шакли ўзгармайди, раф ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "z": "m",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir m 3: noibi fo'ilning ikkinchi joyi boshqa yo'nalishda (qolip 2) — holat; mabniy — «… ўринда» (qoida 2). Tahlil: «ноиби фоил, касрага мабний, раф ўринда»."
+      },
+      "18-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "Мубтадо",
+          "Хабар",
+          "Фоил",
+          "Ноиби фоил"
+        ],
+        "j": "Ноиби фоил",
+        "iz": "لِجَانٌ — мажҳул феъл وَتُكَوَّنُ нинг ноиби фоили: фоил айтилмагани учун унинг ўрнини олиб, раф қилинган.",
+        "bq": 3,
+        "qv": 1,
+        "z": "l",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): noibi fo'ilning uchinchi joyi — sabab (avval harakat savoli edi; QOV qoldi, ishlatilmaydi). Rol to'plami — Мубтадо | Хабар | Фоил + Ноиби фоил; tuzoq — Фоил."
+      },
+      "18-1~2": {
+        "t": "v",
+        "bq": 5,
+        "s": "Агар гап маълум феъл билан айтилса (وَتُكَوِّنُ الْمُؤَسَّسَةُ …), белгиланган сўз қандай бўлади?",
+        "o": [
+          "لِجَانٌ",
+          "لِجَاناً",
+          "لِجَانٍ"
+        ],
+        "j": "لِجَاناً",
+        "iz": "Маълум феълда фоил бор (الْمُؤَسَّسَةُ), لِجَان эса мафъулун биҳ бўлиб насб қилинади: لِجَاناً. 22-қаторда худди шундай: وَتُكَوِّنُ كُلُّ مُؤَسَّسَةٍ … لِجَاناً. Мажҳулда у ноиби фоил — раф: وَتُكَوَّنُ لِجَانٌ.",
+        "qv": 1,
+        "z": "l",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir l 2, qolip 5 «… қўйилса»: «Татбиқ»dagi «мажҳулга айлантиринг» yo'nalishining teskarisi; darsda ikkala shakl bor (18 va 22). Variantlar harakat tartibida."
+      },
+      "12-0": {
+        "t": "v",
+        "p": "قَدْ",
+        "s": "Белгиланган сўз бу гапда қандай маъно беради?",
+        "o": [
+          "Баъзан, гоҳо (тақлил)",
+          "Аниқ, дарҳақиқат (таҳқиқ)",
+          "Ҳали … эмас (нафий)"
+        ],
+        "j": "Баъзан, гоҳо (тақлил)",
+        "iz": "قَدْ музорий феъл (تَبْلُغُ) билан кўпинча «баъзан, гоҳо» маъносини беради. Мозий билан келса — «аниқ, дарҳақиқат»: قَدْ حَصَلَ.",
+        "bq": 2,
+        "qv": 1,
+        "z": "q",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): darsning yangi qoidasi — قَدْ (QAD kartasi). Qismli so'z فَقَدْ — faqat قَدْ belgilanadi (qoida 1). Tahlil: «тақлил ҳарфи (музорий феъл билан: «баъзан»)»."
+      },
+      "12-1": {
+        "t": "v",
+        "s": "Белгиланган феъл нима учун раф?",
+        "o": [
+          "Уни насб ёки жазм қилувчи сўз йўқлиги учун",
+          "قَدْ уни раф қилгани учун",
+          "فَ уни раф қилгани учун"
+        ],
+        "j": "Уни насб ёки жазм қилувчи сўз йўқлиги учун",
+        "iz": "تَبْلُغُ — музорий феъли. قَدْ — ҳарф, феълга амал қилмайди; музорийни насб ёки жазм қилувчи сўз йўқ, шунинг учун раф.",
+        "bq": 3,
+        "qv": 1,
+        "z": "q",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir q 2: QAD kartasi 1 — qad amal qilmaydi; tuzoq — «قَدْ раф қилди». Variant to'plami 13-dars 6-2 dagidek (to'g'risi birinchi)."
+      },
+      "19-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "Мубтадо",
+          "Хабар",
+          "Фоил"
+        ],
+        "j": "Мубтадо",
+        "iz": "الْجَوَائِزُ — أَمَّا дан кейинги мубтадо, шунинг учун раф; хабари — فَتَمْنَحُهَا … жумласи. Феъл кейин келгани учун фоил эмас.",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir a 1. Avval: Qolip 3-bosqich: darsning yangi mavzusi — أَمَّا … فَـ; o'quvchi keyingi fe'l sabab «Фоил» deb adashadi.",
+        "qv": 1,
+        "z": "a"
+      },
+      "19-3": {
+        "t": "v",
+        "p": "فَ",
+        "bq": 4,
+        "s": "Белгиланган ҳарф нима учун келган?",
+        "o": [
+          "أَمَّا нинг жавобига киради",
+          "Атф ҳарфи («ва»)",
+          "Сабаб ҳарфи («чунки»)"
+        ],
+        "j": "أَمَّا нинг жавобига киради",
+        "iz": "فَ — жавоб фоси: أَمَّا дан кейинги мубтадонинг хабарига (жавобга) доим فَ киради. Ҳарф, фатҳага мабний, эъробдан ўрни йўқ.",
+        "qv": 1,
+        "z": "a",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir a 2: أَمَّا … فَـ bog'lanishi (qolip 4). Qismli فَتَمْنَحُهَا — faqat فَ (qoida 1). Tahlil: «жавоб фоси (أَمَّا нинг жавобига киради)»."
+      },
+      "13-4": {
+        "t": "f",
+        "s": "Гапдаги фоилни топинг",
+        "iz": "دِرْعٌ — يَصْحَبُ нинг фоили (кейинга ўтган), шунинг учун раф. Феъл дан кейинги الْمُكَافَأَةَ — олдинга ўтган мафъулун биҳ.",
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — darsning yangi joyi (fo'il muaxxar). Avval: Qolip 2-bosqich «топинг»: darsning yangi joyi — maf'ul muqaddam, fo'il muaxxar; tuzoq — fe'ldan keyingi الْمُكَافَأَةَ.",
+        "qv": 1
+      },
+      "5-3": {
+        "t": "h",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
+        "iz": "الَّتِي — الْجَوَائِزِ нинг сифати; мабний бўлгани учун шакли ўзгармайди, эргашган сўзи каби жар ўринда. 6-қаторда худди шу الَّتِي — раф ўринда (الْمَجَالَاتُ нинг сифати).",
+        "bq": 2,
+        "qv": 2,
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): tobe' mabniy — holat ergashgan so'zdan (qoida 4); «… ўринда» (qoida 2). Tuzoq — Раф ўринда. Tahlil: «сифат, сукунга мабний, жар ўринда»."
+      },
+      "5-4": {
+        "t": "h",
+        "p": "هَا",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Насб ўринда",
+        "iz": "هَا — تُقَدِّمُ нинг мафъулун биҳи (الَّتِي га қайтади), сукунга мабний, насб ўринда. Феъл маълум: фоили — بِلَادُكَ.",
+        "bq": 2,
+        "qv": 2,
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): qismli تُقَدِّمُهَا — faqat هَا (qoida 1); ma'lum fe'lning maf'uli — 6-qatordagi majhul bilan qiyos. Tahlil: «мафъулун биҳ, сукунга мабний, насб ўринда»."
       },
       "7-6": {
         "t": "v",
@@ -1833,44 +2855,90 @@
         ],
         "j": "عَلَى الْجَوَائِزِ",
         "iz": "Ғайри мунсариф исм жарда фатҳа олади (عَلَى جَوَائِزَ), лекин ال кирса, касра олади: عَلَى الْجَوَائِزِ (дарсда: مِنْ تِلْكَ الْجَوَائِزِ).",
-        "sabab": "Qolip 5-bosqich «… қўшилса»: g'ayri munsarif jarda — ال bilan kasra; darsda ikkala shakl bor (7-6 va 9-3). Variantlar harakat tartibida."
+        "sabab": "Qolip 5-bosqich «… қўшилса»: g'ayri munsarif jarda — ال bilan kasra; darsda ikkala shakl bor (7-6 va 9-3). Variantlar harakat tartibida.",
+        "qv": 2
       },
       "10-3": {
         "t": "h",
         "j": "Жар",
         "iz": "الْمُبْدِعِينَ — الْأَشْخَاصِ нинг сифати, унга эргашиб жар қилинган; жамъ музаккар солим бўлгани учун жар аломати — касра ўрнига ي.",
-        "sabab": "Qolip 2-bosqich «Ҳолати?»: jam'i muzakkar solim — oxiri ي (harakat holatni ko'rsatmaydi); tobe' — holat ergashgan so'zdan (الْأَشْخَاصِ — جَرّ)."
+        "sabab": "Qolip 2-bosqich «Ҳолати?»: jam'i muzakkar solim — oxiri ي (harakat holatni ko'rsatmaydi); tobe' — holat ergashgan so'zdan (الْأَشْخَاصِ — جَرّ).",
+        "qv": 2
       },
       "12-2": {
         "t": "h",
         "j": "Насб",
         "iz": "مِئَاتِ — تَبْلُغُ нинг мафъулун биҳи, насб қилинган; жамъ муаннас солим бўлгани учун насб аломати — фатҳа ўрнига касра.",
-        "sabab": "Qolip 2-bosqich «Ҳолати?»: jam'i muannas solim nasbi — kasra ko'rinadi, holat nasb."
-      },
-      "13-4": {
-        "t": "f",
-        "s": "Гапдаги фоилни топинг",
-        "iz": "دِرْعٌ — يَصْحَبُ нинг фоили (кейинга ўтган), шунинг учун раф. Феъл дан кейинги الْمُكَافَأَةَ — олдинга ўтган мафъулун биҳ.",
-        "sabab": "Qolip 2-bosqich «топинг»: darsning yangi joyi — maf'ul muqaddam, fo'il muaxxar; tuzoq — fe'ldan keyingi الْمُكَافَأَةَ."
+        "sabab": "Qolip 2-bosqich «Ҳолати?»: jam'i muannas solim nasbi — kasra ko'rinadi, holat nasb.",
+        "qv": 2
       },
       "14-4": {
         "t": "h",
         "j": "Жар",
         "iz": "جَوَائِزَ — قِسْمَيْنِ дан бадал (батафсил бадал), унга эргашиб жар қилинган; ғайри мунсариф бўлгани учун жар аломати — касра ўрнига фатҳа.",
-        "sabab": "Qolip 2-bosqich «Ҳолати?»: g'ayri munsarif jarri — fatha ko'rinadi; tobe' (badal) — holat قِسْمَيْنِ dan (jar)."
+        "sabab": "Qolip 2-bosqich «Ҳолати?»: g'ayri munsarif jarri — fatha ko'rinadi; tobe' (badal) — holat قِسْمَيْنِ dan (jar).",
+        "qv": 2
       },
       "15-5": {
         "t": "x",
         "x": "الدَّوْلَةَ",
         "iz": "Тўғриси الدَّوْلَةُ — تَمْنَحُ нинг фоили, шунинг учун раф. Феълга уланган هَا — мафъулун биҳ.",
-        "sabab": "Qolip 5-bosqich «Хатони топ»: 13 so'zli gap; fe'lga maf'ul olmosh ulangan, keyin fo'il — fo'ilga fatha qo'yish rostdan qilinadigan xato."
+        "sabab": "Qolip 5-bosqich «Хатони топ»: 13 so'zli gap; fe'lga maf'ul olmosh ulangan, keyin fo'il — fo'ilga fatha qo'yish rostdan qilinadigan xato.",
+        "qv": 2
       },
       "16-4": {
         "t": "s",
         "j": "16-2",
         "s": "Белгиланган сўз қайси сўзнинг сифати? Ўша сўзни босинг",
         "iz": "التَّقْدِيرِيَّةُ — جَوَائِزُ нинг сифати, унга эргашиб раф. Ёнидаги الدَّوْلَةِ — музофун илайҳ, жар.",
-        "sabab": "Qolip 4-bosqich «Жуфтини топ»: sifat mavsufidan muzofun ilayh bilan ajralgan; tuzoq — yonidagi muannas الدَّوْلَةِ."
+        "sabab": "Qolip 4-bosqich «Жуфтини топ»: sifat mavsufidan muzofun ilayh bilan ajralgan; tuzoq — yonidagi muannas الدَّوْلَةِ.",
+        "qv": 2
+      },
+      "21-3": {
+        "t": "b",
+        "o": [
+          "الْعَالَمِيُّ",
+          "الْعَالَمِيَّةُ",
+          "الْعَالَمِيَّةِ"
+        ],
+        "j": "الْعَالَمِيَّةُ",
+        "iz": "جَوَائِزُ — одам бўлмаган нарсалар жамъи; унинг сифати муфрад муаннас бўлади ва унга эргашиб раф (نُوبِلَ га эмас).",
+        "sabab": "Qolip 5-bosqich «Бўш жой»: moslashuv — jins (odam bo'lmagan jam' → muannas) va holat (mavsufga ergashadi, yonidagi نُوبِلَ ga emas). Tarjima javobni ochmaydi.",
+        "qv": 2
+      },
+      "22-1": {
+        "t": "s",
+        "iz": "كُلُّ — تُكَوِّنُ нинг фоили, шунинг учун раф. Феъл муаннас: كُلُّ муаннас مُؤَسَّسَةٍ га музоф. Кейинги وَتَضَعُ нинг фоили — яширин هِيَ.",
+        "sabab": "Qolip 4-bosqich «Сабабчини топ»: gapda ikki fe'l — tuzoq تَضَعُ; fe'l muannasligi fo'ilga emas, muzofun ilayhga qaraydi (yangi joy).",
+        "qv": 2
+      },
+      "4-5": {
+        "t": "h",
+        "o": [
+          "Раф, аломати зоҳирий замма",
+          "Жар ўринда, заммага мабний",
+          "Насб ўринда, заммага мабний"
+        ],
+        "j": "Жар ўринда, заммага мабний",
+        "iz": "قَبْلُ — зарф замон. Музофун илайҳи ҳазф қилиниб, маъноси ниятда қолгани учун (مِنْ قَبْلِ ذَلِكَ) заммага мабний; مِنْ сабаб жар ўринда. Кўринган замма — раф аломати эмас.",
+        "bq": 2,
+        "qv": 3,
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy: ko'ringan zamma tuzoq (Раф); mabniylik sababi — muzofun ilayh hazfi (tahlil). Holat va alomat bitta kartada (qoida 3), 9-dars 8-3 dagidek."
+      },
+      "16-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун мабний?",
+        "o": [
+          "Ҳарфдек бир-икки ҳарфдан тузилган",
+          "Ҳарф маъносини беради",
+          "Феъл ўрнида ишлайди",
+          "Силасиз маъно бермайди"
+        ],
+        "j": "Ҳарф маъносини беради",
+        "iz": "ذَلِكَ — исм ишора. Ишора маъноси асли ҳарф билан ифодаланадиган маъно, шунинг учун исм ишора мабний (фатҳага); бу ерда مِنْ сабаб жар ўринда.",
+        "bq": 3,
+        "qv": 3,
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): takror: ism ishora mabniyligi (9-dars 9-0 — هَذَا; bu yerda boshqa so'z). Variantlar doim shu tartibda (qoida 4)."
       },
       "17-8": {
         "t": "v",
@@ -1882,35 +2950,28 @@
         ],
         "j": "Зарф",
         "iz": "كُلَّ — замонга (سَنَةٍ) музоф бўлиб, зарф замон ўрнида турибди (ноиби зарф), шунинг учун насб; мажҳул феъл تُمْنَحُ мафъул олмайди.",
-        "sabab": "Qolip 3-bosqich: كُلَّ — zarfga muzof bo'lgani uchun zarf o'rnida; tuzoq — «Мафъулун биҳ». Rol tartibi — Мафъулун биҳ | Зарф | Ҳол."
+        "sabab": "Qolip 3-bosqich: كُلَّ — zarfga muzof bo'lgani uchun zarf o'rnida; tuzoq — «Мафъулун биҳ». Rol tartibi — Мафъулун биҳ | Зарф | Ҳол.",
+        "qv": 3
       },
-      "19-1": {
-        "t": "v",
-        "s": "Белгиланган сўз нима учун раф?",
+      "18-5": {
+        "t": "h",
         "o": [
-          "Мубтадо",
-          "Хабар",
-          "Фоил"
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
         ],
-        "j": "Мубтадо",
-        "iz": "الْجَوَائِزُ — أَمَّا дан кейинги мубтадо, шунинг учун раф; хабари — فَتَمْنَحُهَا … жумласи. Феъл кейин келгани учун фоил эмас.",
-        "sabab": "Qolip 3-bosqich: darsning yangi mavzusi — أَمَّا … فَـ; o'quvchi keyingi fe'l sabab «Фоил» deb adashadi."
-      },
-      "21-3": {
-        "t": "b",
-        "o": [
-          "الْعَالَمِيُّ",
-          "الْعَالَمِيَّةُ",
-          "الْعَالَمِيَّةِ"
-        ],
-        "j": "الْعَالَمِيَّةُ",
-        "iz": "جَوَائِزُ — одам бўлмаган нарсалар жамъи; унинг сифати муфрад муаннас бўлади ва унга эргашиб раф (نُوبِلَ га эмас).",
-        "sabab": "Qolip 5-bosqich «Бўш жой»: moslashuv — jins (odam bo'lmagan jam' → muannas) va holat (mavsufga ergashadi, yonidagi نُوبِلَ ga emas). Tarjima javobni ochmaydi."
-      },
-      "22-1": {
-        "t": "s",
-        "iz": "كُلُّ — تُكَوِّنُ нинг фоили, шунинг учун раф. Феъл муаннас: كُلُّ муаннас مُؤَسَّسَةٍ га музоф. Кейинги وَتَضَعُ нинг фоили — яширин هِيَ.",
-        "sabab": "Qolip 4-bosqich «Сабабчини топ»: gapda ikki fe'l — tuzoq تَضَعُ; fe'l muannasligi fo'ilga emas, muzofun ilayhga qaraydi (yangi joy)."
+        "j": "Насб ўринда",
+        "iz": "مَنَحَ — икки мафъулли феъл. Мажҳул бўлганда биринчи мафъул (يُمْنَحُونَ даги و) ноиби фоил бўлади, иккинчиси — تِلْكَ — насблигича қолади: сукунга мабний, насб ўринда.",
+        "bq": 2,
+        "qv": 3,
+        "sabab": "29.11.2026 (99-dars bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy (NAIB kartasi 2): majhulda ikkinchi maf'ul; tuzoq — Раф ўринда (noibi fo'il deb). Tahlil: «иккинчи мафъулун биҳ, сукунга мабний, насб ўринда»."
+      }
+    },
+    "kir": {
+      "qv": {
+        "8-5": 2,
+        "11-4": 2,
+        "20-4": 2
       }
     }
   },

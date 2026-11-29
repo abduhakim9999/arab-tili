@@ -29,7 +29,8 @@
   var QAV = ['Асосий', 'Мустаҳкамлаш', 'Чуқур'];
   var QAM = ['дарснинг янги мавзуси', 'сабаб ва боғланиш', 'нозик жойлар ва такрор'];   /* bo'lim ma'nosi (29.11.2026) */
   var QRANG = [['#16a34a', 'rgba(22,163,74,.18)'], ['#2563eb', 'rgba(37,99,235,.16)'], ['#7c3aed', 'rgba(124,58,237,.16)']];   /* bo'lim ranglari */
-  var H = {}, TK = 0;                         /* H — javoblar tarixi; TK — «Такрорлаш» (hammasi aralash) */
+  var H = {}, TK = 0, BOSH = 0;   /* BOSH — «Бошидан бошлаш» (hammasi tartib bilan, tarix o'chmaydi) */
+  var _H0 = 0;                         /* H — javoblar tarixi; TK — «Такрорлаш» (hammasi aralash) */
   function T() { return window.QTUR || {}; }
   function bz(k) { return String(k).split('~')[0]; }
   function kk(q) { return q.k || (q.l + '-' + q.w); }
@@ -48,7 +49,13 @@
       '.qs .qw.ok{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}.qs .qw.no{background:rgba(220,38,38,.18);border-bottom-color:#dc2626}' +
       '.qs .qbl{display:inline-block;min-width:3.2em;border-bottom:2px dashed var(--ac);border-radius:0}.qs .qbl.ok{min-width:0;border:0;color:#16a34a}' +
       '.qs .qt.qp{padding:0;border-radius:4px}' +
-      '.qkz{flex:1;min-width:0;display:flex;gap:7px;justify-content:center}.qkr .qkz{margin:14px 0 6px}.qnv.qkn{gap:6px}.qnv.qkn button{width:32px;flex:none}' +
+      '.qkz{flex:1;min-width:0;display:flex;gap:0;justify-content:center}.qkb b{padding:0 3px}' +
+      '.qkb .qkt,.qkb .qkf{border-radius:0}.qkb:first-child .qkt,.qkb:first-child .qkf{border-radius:5px 0 0 5px}.qkb:last-child .qkt{border-radius:0 5px 5px 0}' +
+      '.qkb:last-child .qkf{border-radius:0 5px 5px 0}.qkb:first-child:last-child .qkt,.qkb:first-child:last-child .qkf{border-radius:5px}.qkb+.qkb .qkt{border-left:2px solid var(--cd,#fff)}' +
+      '.qkm{position:relative}.qkc{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:16px;line-height:1;color:var(--mu,#8a877c);padding:4px 6px;cursor:pointer}' +
+      '.qkl{display:flex;justify-content:center;gap:18px;margin:10px 0 2px;font-size:14px}.qkl a,.qkl button{color:var(--ac);background:none;border:0;font:inherit;padding:4px;cursor:pointer;text-decoration:none}' +
+      '.qkv0{text-align:center;padding:6px 0 4px}.qkv0 .qsv{margin:16px 0 14px}' +
+      '.qkr .qkz{margin:14px 0 6px}.qnv.qkn{gap:6px}.qnv.qkn button{width:32px;flex:none}' +
       '.qkb{flex:var(--n) 1 0;min-width:58px;display:flex;flex-direction:column;gap:5px}.qkb b{font-size:11px;letter-spacing:-.2px;font-weight:600;color:var(--mu,#8a877c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
       '.qkb.on b,.qkb.ok b{color:var(--r)}.qkt{position:relative;display:block;height:10px;border-radius:5px;background:var(--rt)}' +
       '.qkf{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--r);transition:width .35s}' +
@@ -144,6 +151,8 @@
     var B = bank(Z);
     if (!kirmi()) return B;
     if (TK) { TK = 0; return aralash(guruh(B)); }
+    if (BOSH) { BOSH = 0; var G = guruh(B).map(function (g, i) { return [qv(g[0]), i, g]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+      return [].concat.apply([], G.map(function (x) { return x[2]; })); }
     return navbat(B);
   }
   function hovuz() { return bank(qpool().map(function (p) { return { l: p.l, w: p.w }; })); }
@@ -266,9 +275,10 @@
   function nav() {
     var q = QZ[qi];
     return '<div class="qnv qkn"><button onclick="qgo(-1)"' + (qi == 0 ? ' disabled' : '') + '>‹</button><div class="qkz" id="qkz">' + zol(hovuz(), q ? hk(q) : '', q ? qv(q) : 0) +
-      '</div><button onclick="qgo(1)">›</button><span class="qhd" hidden><span></span><span></span></span></div>' +
+      '</div><button onclick="qgo(1)">›</button><span class="qhd" style="display:none"><span></span><span></span></span></div>' +
       (q ? '<div class="qkm">' + (qaytami(qi) ? '<b style="color:#dc2626">Хатолар</b> — <span>қайта ечиш</span>' :
-        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') + '</div>' : '');
+        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') +
+        '<button class="qkc" onclick="tab(1)" aria-label="Чиқиш" title="Чиқиш">✕</button></div>' : '');
   }
   /* shu yo'lda oldinroq chiqqan savol qayta chiqyaptimi (xatolar oxirida qayta so'raladi) */
   function qaytami(i) {
@@ -307,13 +317,42 @@
     h += '<div class="qkr"><div class="qkz">' + zol(B, '', 0, 1) + '</div></div>';
     var yoq = B.filter(function (q) { return H[hk(q)] == null; }).length, xato = B.filter(function (q) { return H[hk(q)] === 0; }).length;
     if (!yoq && !xato) h += '<div class="qkd">Ҳаммаси ечилди</div>';
-    h += '<div class="qb">' + (QZ.length ? '<button onclick="qi=QZ.length-1;qshow()">‹ Саволларга қайтиш</button>' : '') +
-      (yoq ? '<button class="pr" onclick="qstart()">Давом этиш</button>' :
-       xato ? '<button class="pr" onclick="qstart()">Хатоларни қайта ечиш (' + xato + ' та)</button>' :
-       '<button class="pr" onclick="QTX.takror()">Такрорлаш</button>') + '</div></div>';
+    /* tugmalar (29.11.2026): asosiy amal + dars o'tilgan bo'lsa «Кейинги дарс →»; pastda «Бош саҳифа» va «‹ Саволларга қайтиш» */
+    var ma = asos.match(/^(\d+)\/(\d+)$/), otdi = !!ma && +ma[1] * 100 >= 80 * +ma[2];
+    var amal = yoq ? '<button class="pr" onclick="qstart()">Давом этиш</button>' :
+      xato ? '<button class="pr" onclick="qstart()">Хатоларни қайта ечиш (' + xato + ' та)</button>' :
+      '<button' + (otdi ? '' : ' class="pr"') + ' onclick="QTX.takror()">Такрорлаш</button>';
+    var kd = '<button class="qkn2' + (!yoq && !xato ? ' pr' : '') + '" style="display:none" onclick="location.href=this.getAttribute(\'data-u\')">Кейинги дарс →</button>';
+    h += '<div class="qb">' + amal + (otdi ? kd : '') + '</div>' +
+      '<div class="qkl"><a href="' + uy() + '">Бош саҳифа</a>' + (QZ.length ? '<button onclick="qi=QZ.length-1;qshow()">‹ Саволларга қайтиш</button>' : '') + '</div></div>';
     document.getElementById('p3').innerHTML = h;
+    if (otdi) keyingi(function (u) { var a = document.querySelector('#p3 .qkn2'); if (a && u) { a.setAttribute('data-u', u); a.style.display = ''; } });
   }
   function takror() { TK = 1; qstart(); }
+  /* bosh sahifa — sahifadagi «./…» havolasi (darslar xaritasi); keyingi dars — data/darslar.json tartibida, shu tilda bo'lsa */
+  function uy() { var a = document.querySelector('a[href^="./"]'); return a ? a.getAttribute('href') : './'; }
+  function keyingi(cb) {
+    var m = location.pathname.match(/(ru)?(\d+)\.html$/), ru = m && m[1] ? 'ru' : '', n = m ? +m[2] : 0;
+    fetch('data/darslar.json').then(function (r) { return r.json(); }).then(function (d) {
+      var s = d.s || [], i = s.map(function (x) { return x.n; }).indexOf(n), x = s[i + 1];
+      if (!x || i < 0) return cb(null);
+      if (ru && x.n > 12) return cb(null);   /* ruscha faqat 1-kitob (1–12) */
+      cb(ru + x.sahifa);
+    }).catch(function () { cb(null); });
+  }
+  /* kirishda tanlov (29.11.2026): yo'l yarim qolgan bo'lsa — «Давом этиш — N-савол» yoki «Бошидан бошлаш» (sahifa tiklashda chaqiradi) */
+  function tanlov() {
+    if (!kirmi() || !QZ.length) return false;
+    var u = -1; for (var i = 0; i < QZ.length; i++) if (QZ[i].ch == null) { u = i; break; }
+    if (u <= 0) return false;
+    document.getElementById('p3').innerHTML = '<div class="qbox qkv0"><div class="qkr"><div class="qkz">' + zol(hovuz(), '', 0, 1) + '</div></div>' +
+      '<div class="qsv">Давом эттирасизми ёки бошидан бошлайсизми?</div><div class="qb"><button onclick="QTX.boshdan()">Бошидан бошлаш</button>' +
+      '<button class="pr" onclick="QTX.davom()">Давом этиш — ' + (u + 1) + '-савол</button></div>' +
+      '<div class="qkl"><a href="' + uy() + '">Бош саҳифа</a></div></div>';
+    return true;
+  }
+  function davom() { for (var i = 0; i < QZ.length; i++) if (QZ[i].ch == null) { qi = i; break; } qshow(); }
+  function boshdan() { BOSH = 1; qstart(); }
   window.QTX = { plan: plan, ops: ops, mos: mos, show: show, ans: ans, fb: fb, iz: iz, savol: savol, bq: bq, qv: qv, TUR: TUR,
-                 kir: kir, kirYuk: kirYuk, kirmi: kirmi, res: res, takror: takror, nav: nav };
+                 kir: kir, kirYuk: kirYuk, kirmi: kirmi, res: res, takror: takror, nav: nav, tanlov: tanlov, davom: davom, boshdan: boshdan };
 })();

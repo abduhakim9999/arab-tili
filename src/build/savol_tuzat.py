@@ -86,6 +86,9 @@ KOD = [
     ('tiklash', ('var k=x[0]+"-"+x[1],o=TRK[k]&&!QUR[k]?qends(k):null;if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],o:o,ch:(c==null?null:c),ok:c!=null&&o[c]&&o[c].w==get(k).v})});\n      if(okAll&&Z.length){',
                  'var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});\n      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;\n      if(okAll&&Z.length){'),
                 'var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(x[3]||k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,k:x[3],o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});\n      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;\n      if(okAll&&Z.length){'),
+    # 29.11.2026: kirishli darsda yo'l yarim qolgan bo'lsa — avval tanlov («Давом этиш — N-савол» / «Бошидан бошлаш»)
+    ('tiklash-tanlov', 'if(S.qr)_qres();else _qshow()}',
+                       'if(S.qr)_qres();else if(!(window.QTX&&QTX.tanlov&&QTX.tanlov()))_qshow()}'),
     ('tiklash-kir', 'if(S.q&&S.q.o&&S.q.o.length){',
                     'if(window.QTX&&QTX.kirYuk)QTX.kirYuk(S.q&&S.q.k);if(S.q&&S.q.o&&S.q.o.length){'),
 ]

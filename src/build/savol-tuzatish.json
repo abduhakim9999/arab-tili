@@ -5310,5 +5310,212 @@
     "kir": {
       "qv": {}
     }
+  },
+  "93": {
+    "tur": {
+      "1-0": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "Мубтадо",
+          "Хабар",
+          "Фоил"
+        ],
+        "j": "Мубтадо",
+        "iz": "عَمَلٌ — мубтадо: накра бўлса ҳам мубтадо бўла олади, чунки умумий ҳукм (мақол) маъносида — «(ҳар қандай) иш тиланчиликдан яхши». Хабари — خَيْرٌ.",
+        "bq": 3,
+        "qv": 1,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): darsning mavzusi — nakira mubtado (sarlavha-maqol); tuzoq — «Хабар». Tahlil: «накра бўлса ҳам мубтадо бўлди, чунки умумий ҳукм». Avval harakat savoli (QOV)."
+      },
+      "11-1": {
+        "t": "s",
+        "j": "11-0",
+        "s": "Белгиланган сўзни насб қилган сўзни гапдан босинг",
+        "iz": "نَبِيَّ — إِنَّ нинг исми, шунинг учун насб; хабари — كَانَ يَأْكُلُ … жумласи.",
+        "bq": 4,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): إِنَّ (91-dars) — bog'lanish; zanjir i 1 (TRK: 11-0); tuzoq — كَانَ."
+      },
+      "11-3": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун насб?",
+        "o": [
+          "إِنَّ нинг исми",
+          "Бадал",
+          "Мафъулун биҳ"
+        ],
+        "j": "Бадал",
+        "iz": "دَاوُدَ — نَبِيَّ дан бадал: мубдалун минҳ (إِنَّ нинг исми) насб бўлгани учун у ҳам насб. Ғайри мунсариф — танвинсиз.",
+        "bq": 3,
+        "qv": 1,
+        "z": "i",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir i 2: badal (tobe' — holat ergashgan so'zdan, qoida 4); tuzoq — «إِنَّ нинг исми». Tahlil: «نَبِيَّ дан бадал, насб»."
+      },
+      "8-8": {
+        "t": "s",
+        "j": "8-7",
+        "s": "Белгиланган сўз қайси сўздан бадал? Ўша сўзни босинг",
+        "iz": "النِّعْمَةَ — هَذِهِ дан бадал: هَذِهِ — يَعْرِفُ нинг мафъулун биҳи (насб ўринда), бадал унга эргашиб насб.",
+        "bq": 4,
+        "qv": 1,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): «Жуфтини топ» — badal → mubdal minh (mabniy). Avval harakat savoli (QOV)."
+      },
+      "17-5": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Насб ўринда",
+        "iz": "شَيْءَ — жинсни инкор қилувчи لَا нинг исми: накра ва музоф эмас — фатҳага мабний, насб ўринда.",
+        "qv": 2,
+        "z": "lj",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): lo nofiya lil-jins takrori (72-dars zanjiri). Zanjir lj 1. Tahlil: «لَا нинг исми, фатҳага мабний, насб ўринда»."
+      },
+      "17-6": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "لَا нинг хабари",
+          "Мубтадо",
+          "Сифат"
+        ],
+        "j": "لَا нинг хабари",
+        "iz": "غَيْرُ — жинсни инкор қилувчи لَا нинг хабари, раф: لَا شَيْءَ غَيْرُ هَذَا — «бундан бошқа ҳеч нарса йўқ». لَا исмини насб, хабарини раф қилади.",
+        "qv": 2,
+        "z": "lj",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir lj 2: لَا xabari (72-darsda mahzuf edi — bu yerda ochiq). Tahlil: «музоф бўлиб لَا нинг хабари»."
+      },
+      "19-2": {
+        "t": "h",
+        "p": "يَدَيْ",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Раф, ا билан",
+          "Насб, ي билан",
+          "Жар, ي билан"
+        ],
+        "j": "Жар, ي билан",
+        "iz": "يَدَيْ — мусанно, بَيْنَ нинг музофун илайҳи: жар, аломати ي. Музоф бўлгани учун ن тушган: يَدَيْنِ → يَدَيْهِ.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): muthanna izofada (ن tushishi). Qismli يَدَيْهِ — faqat يَدَيْ. Tahlil: «аломати ي, чунки у таъния (ن музоф бўлгани учун тушган)»."
+      },
+      "13-1": {
+        "t": "v",
+        "p": "يَبِيعَ",
+        "s": "Белгиланган феъл нима учун насб?",
+        "o": [
+          "يَأْخُذَ га маътуф бўлгани учун",
+          "Олдида فَ келгани учун",
+          "Мозий феъли бўлгани учун"
+        ],
+        "j": "يَأْخُذَ га маътуф бўлгани учун",
+        "iz": "يَبِيعَ — فَ орқали أَنْ يَأْخُذَ даги يَأْخُذَ га маътуф, шунинг учун у каби насб (фатҳа). فَ бу ерда — атф ҳарфи.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): ma'tuf fe'l (nasbli fe'lga ergashadi); qismli فَيَبِيعَ — faqat يَبِيعَ; tuzoq — «فَ». Tahlil: «يَبِيعَ: يَأْخُذَ га маътуф … насб»."
+      },
+      "9-5": {
+        "t": "x",
+        "x": "يُحِبُّوا",
+        "iz": "Тўғриси يُحِبُّونَ — нафий لَا амал қилмайди, ن собит (раф). Наҳй لَا бўлганда эса жазм: لَا تُحِبُّوا.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): qolip 5 «Хатони топ» (hadisdan tashqari uzun gap); xato — nafiy لَا ni nahy deb o'ylash (73-dars). Qatorda boshqa savol yo'q."
+      },
+      "6-3": {
+        "t": "b",
+        "o": [
+          "الَّذِي",
+          "الَّتِي",
+          "الَّذِينَ"
+        ],
+        "j": "الَّذِي",
+        "iz": "Мавсуф — الْإِنْسَانِ (бирлик, музаккар), силадаги феъл ҳам يُحِبُّ: шунинг учун الَّذِي. Муаннасга — الَّتِي, кўпликка — الَّذِينَ.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): qo'llash (qolip 5, «Бўш жой»): ism mavsul moslashuvi; ishora gapda (الْإِنْسَانِ، يُحِبُّ). Qatorda boshqa savol yo'q (6-6 chiqarildi)."
+      },
+      "13-4": {
+        "t": "v",
+        "s": "Белгиланган хабарнинг мубтадоси қайси?",
+        "o": [
+          "أَنْ يَأْخُذَ … (масдар ўрнида)",
+          "أَحَدُكُمْ",
+          "النَّاسَ"
+        ],
+        "j": "أَنْ يَأْخُذَ … (масдар ўрнида)",
+        "iz": "لَأَنْ يَأْخُذَ … — масдар ўрнида (أَخْذُ أَحَدِكُمْ — «бирингизнинг олиши»), мубтадо; хабари — خَيْرٌ. Бошидаги لَ — ибтидо ломи.",
+        "qv": 3,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy — masdar mu'avval mubtado (71-darsda fo'il). Tahlil: «мубтадо (أَنْ يَأْخُذَ … — масдар) нинг хабари». Avval harakat savoli (QOV)."
+      },
+      "19-7": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "o": [
+          "Раф, ا билан",
+          "Насб, ي билан",
+          "Насб ўринда (мабний)"
+        ],
+        "j": "Насб, ي билан",
+        "iz": "هَذَيْنِ — икки нарсага ишора: бошқа исм ишоралардан фарқли, мусанно каби ҳарф билан эъроб қилинади — рафда هَذَانِ, насб ва жарда هَذَيْنِ. Бу ерда يَشْتَرِي нинг мафъули — насб.",
+        "qv": 3,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy — ism ishora muthanna mu'rab; tuzoq — «мабний» (boshqa ishoralar kabi). Tahlil: «исм ишора бўлиб мафъулун биҳ, насб қилинган, аломати ي, чунки у таъния»."
+      },
+      "8-10": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Раф ўринда",
+        "iz": "مَنْ — исм мавсул («кимки»), يَعْرِفُ нинг фоили: сукунга мабний, раф ўринда. إِلَّا бу ерда ҳаср ҳарфи: «…ни фақат йўқотган киши билади».",
+        "qv": 3,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy — hasr (نَفْي + إِلَّا) dan keyingi fo'il; tuzoq — «Насб ўринда» (istisno deb o'ylash). Tahlil: «исм мавсул бўлиб фоил, сукунга мабний, раф ўринда»."
+      }
+    },
+    "qur": {
+      "1-1": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "1-3": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "3-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "4-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "6-6": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "7-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "8-0": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "8-1": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "8-13": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "9-3": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "9-13": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "10-1": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "10-5": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "10-6": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "10-8": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "12-3": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "12-4": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "12-8": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "13-8": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "14-1": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "14-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "14-8": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "15-7": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "16-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "20-1": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "22-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "23-7": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "23-8": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "24-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "25-2": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "26-4": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "27-9": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "28-6": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "28-9": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "29-6": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi.",
+      "29-11": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): 2-kitob bo'limli «Эъроб»: oddiy harakat savoli yoki boshqa savolli qatorda (javob ko'rinadi); hadis so'zlari — kerakli joyi boshqa yo'nalishda so'raldi."
+    },
+    "kir": {
+      "qv": {}
+    }
   }
 }

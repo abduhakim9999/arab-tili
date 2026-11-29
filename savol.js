@@ -56,7 +56,7 @@
       '.qkz{flex:1;min-width:0;display:flex;gap:0;justify-content:center}.qkb b{padding:0 3px}' +
       '.qkb .qkt,.qkb .qkf{border-radius:0}.qkb:first-child .qkt,.qkb:first-child .qkf{border-radius:5px 0 0 5px}.qkb:last-child .qkt{border-radius:0 5px 5px 0}' +
       '.qkb:last-child .qkf{border-radius:0 5px 5px 0}.qkb:first-child:last-child .qkt,.qkb:first-child:last-child .qkf{border-radius:5px}.qkb+.qkb .qkt{border-left:2px solid var(--cd,#fff)}' +
-      '.qkm{position:relative}.qkc{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:none;font:inherit;font-size:16px;line-height:1;color:var(--mu,#8a877c);padding:4px 6px;cursor:pointer}' +
+      '.qnv.qkn button.qkc{font-size:17px;color:var(--mu,#8a877c)}' +
       '.qkl{display:flex;justify-content:center;gap:18px;margin:10px 0 2px;font-size:14px}.qkl a,.qkl button{color:var(--ac);background:none;border:0;font:inherit;padding:4px;cursor:pointer;text-decoration:none}' +
       '.qkv0{text-align:center;padding:6px 0 4px}.qkv0 .qsv{margin:16px 0 14px}' +
       '.qkr .qkz{margin:14px 0 6px}.qnv.qkn{gap:6px}.qnv.qkn button{width:32px;flex:none}' +
@@ -281,14 +281,14 @@
         (tam ? ' ✓' : san ? ' ' + y + '/' + n : '') + '</b><span class="qkt"><span class="qkf" style="width:' + (j * 100 / n).toFixed(1) + '%"></span>' + bel + '</span></div>';
     }).join('');
   }
-  /* kirishli darsda savol kartasining tepasi: «Савол N / M · Тўғри» o'rnida — 3 bo'lim chizig'i (sahifa qans uchun .qhd yashirin turadi) */
+  /* kirishli darsda savol kartasining tepasi: «Савол N / M · Тўғри» o'rnida — 3 bo'lim chizig'i (sahifa qans uchun .qhd yashirin turadi).
+     29.11.2026 (foydalanuvchi: «X bosishga noqulay joyda, eng tepa o'ng taraf yaxshi» → «qil»): ✕ — o'ng tepada, › o'rnida (› «Кейинги» bilan bir xil edi) */
   function nav() {
     var q = QZ[qi];
     return '<div class="qnv qkn"><button onclick="qgo(-1)"' + (qi == 0 ? ' disabled' : '') + '>‹</button><div class="qkz" id="qkz">' + zol(hovuz(), q ? hk(q) : '', q ? qv(q) : 0) +
-      '</div><button onclick="qgo(1)">›</button><span class="qhd" style="display:none"><span></span><span></span></span></div>' +
+      '</div><button class="qkc" onclick="tab(1)" aria-label="Чиқиш" title="Чиқиш">✕</button><span class="qhd" style="display:none"><span></span><span></span></span></div>' +
       (q ? '<div class="qkm">' + (qaytami(qi) ? '<b style="color:#dc2626">Хатолар</b> — <span>қайта ечиш</span>' :
-        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') +
-        '<button class="qkc" onclick="tab(1)" aria-label="Чиқиш" title="Чиқиш">✕</button></div>' : '');
+        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') + '</div>' : '');
   }
   /* shu yo'lda oldinroq chiqqan savol qayta chiqyaptimi (xatolar oxirida qayta so'raladi) */
   function qaytami(i) {

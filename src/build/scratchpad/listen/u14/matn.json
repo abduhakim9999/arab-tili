@@ -1,0 +1,103 @@
+{
+ "raqam_uz": "Oʻn toʻrtinchi dars.",
+ "gaplar_uz": {
+  "1": "Bugun dam olish kuni.",
+  "2": "Bugun ish kuni. Ey Toha, sen nima ish qilasan?",
+  "3": "Men mehmonxonani supuraman.",
+  "4": "Fotima, sen-chi, nima ish qilasan?",
+  "5": "Men yotoqxonani supuraman.",
+  "6": "Ahmad, sen-chi, nima ish qilasan?",
+  "7": "Men kiyimlarni yuvaman.",
+  "8": "Latifa, sen-chi, nima ish qilasan?",
+  "9": "Men kiyimlarni dazmollayman.",
+  "10": "Men tarelkalarni yuvaman.",
+  "11": "Men esa Qurʼon oʻqiyman."
+ },
+ "lugat": [
+  {
+   "i": 0,
+   "ar": "أَرْبَعَةَ عَشَرَ، أَرْبَعَ عَشْرَةَ",
+   "uz": "Oʻn toʻrt."
+  },
+  {
+   "i": 1,
+   "ar": "رَابِعَ عَشَرَ، رَابِعَةَ عَشْرَةَ",
+   "uz": "Oʻn toʻrtinchi."
+  },
+  {
+   "i": 2,
+   "ar": "عُطْلَتُنْ، عُطَلُنْ",
+   "uz": "Dam olish, taʼtil."
+  },
+  {
+   "i": 3,
+   "ar": "أَيُّنْ",
+   "uz": "Qanday."
+  },
+  {
+   "i": 4,
+   "ar": "هَذَا",
+   "uz": "Bugun."
+  },
+  {
+   "i": 5,
+   "ar": "عَمَلُنْ، أَعْمَالُنْ",
+   "uz": "Ish, ishlash."
+  },
+  {
+   "i": 6,
+   "ar": "طَهَ",
+   "uz": "Toha, sura nomi, erkak ismi."
+  },
+  {
+   "i": 7,
+   "ar": "كَنَسَ، يَكْنُسُ، اُكْنُسْ، كَنْسُنْ",
+   "uz": "Supurmoq."
+  },
+  {
+   "i": 8,
+   "ar": "مَلْبَسُنْ، مَلَابِسُ",
+   "uz": "Kiyim."
+  },
+  {
+   "i": 9,
+   "ar": "غَسَلَ، يَغْسِلُ، اِغْسِلْ، غَسْلُنْ",
+   "uz": "Yuvmoq."
+  },
+  {
+   "i": 10,
+   "ar": "لَطِيفَةُ",
+   "uz": "Latifa, ayol ismi."
+  },
+  {
+   "i": 11,
+   "ar": "كَوَى، يَكْوِي، اِكْوِ، كَيُّنْ",
+   "uz": "Dazmollamoq, dazmol qilmoq."
+  },
+  {
+   "i": 12,
+   "ar": "طَبَقُنْ، أَطْبَاقُنْ",
+   "uz": "Tarelka, likopcha."
+  },
+  {
+   "i": 13,
+   "ar": "تَمَامُنْ",
+   "uz": "Roppa-rosa, toʻliq."
+  },
+  {
+   "i": 14,
+   "ar": "قَشْقَدَرْيَا",
+   "uz": "Qashqadaryo viloyati."
+  },
+  {
+   "i": 15,
+   "ar": "قَشْقَدَرْيَوِيُّنْ، قَشْقَدَرْيَوِيُّونَ",
+   "uz": "Qashqadaryolik, qashqadaryocha."
+  },
+  {
+   "i": 16,
+   "ar": "قَشْقَدَرْيَوِيَّتُنْ، قَشْقَدَرْيَوِيَّاتُنْ",
+   "uz": "Qashqadaryolik, qashqadaryocha."
+  }
+ ]
+}

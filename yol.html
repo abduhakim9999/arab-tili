@@ -372,6 +372,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     k1b1: { r: '#E07A1F', kr: 'bob1', uz: 'Саломлашиш ва танишиш' },
     k1b2: { r: '#C9561C', kr: 'k-hovli', uz: 'Оила' },
     k1b3: { r: '#D9822B', kr: 'k-uy', uz: 'Уй-жой' },
+    k1b4: { r: '#D69A2D', kr: 'k-kundalik', uz: 'Кундалик ҳаёт' },
     k2b1: { r: '#5FA332', kr: 'k-tog', uz: 'Соғлиқни сақлаш' },
     k2b2: { r: '#2FA06A', kr: 'k-daryo', uz: 'Дам олиш' },
     k2b6: { r: '#7F9C2C', kr: 'k-shahar', uz: 'Касблар' },
@@ -482,8 +483,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
       var qt = {}; (QTU[d.n] || []).forEach(function (q) { qt[q.k + q.t] = q; });   /* turli savol: sahifa [qator, so'z, tur] saqlaydi */
       var jami = 0, tog = 0, tola = true, xx = [], xe = [], eski = false;
       /* 28.11.2026 (kirishli dars, docs/texnik/23-savollar.md «Zanjir, qism va kirishlar»): savollar bir necha kirishda chiqadi;
-         javoblar tarixi S.q.k ({«kalit:tur»: 1/0}). Dars natijasi — «Асосий» (1-qavat) savollaridan (foydalanuvchi: «Асосий» 80% bo'lsa
-         dars o'tiladi); xatolar — hamma qavatdan; KQ[dars] — hamma savol yechilganmi («Боб якуни» shundan keyin ochiladi) */
+         javoblar tarixi S.q.k ({«kalit:tur»: 1/0}). Dars natijasi — «Асосий» (1-qavat) savollaridan (28.11: «Асосий» 80%;
+         29.11.2026 dan — «Асосий»нинг hammasi yechilsa); xatolar — hamma qavatdan; KQ[dars] — hamma savol yechilganmi («Боб якуни» shundan keyin ochiladi) */
       if (KIR.indexOf(d.n) >= 0) {
         var Hk = S.q.k || {}, bank = (Q[d.n] || []).map(function (q) { return [q, q.k + ':r', 's']; })
           .concat((QTU[d.n] || []).map(function (q) { return [q, q.k + ':' + q.t, 't']; }));
@@ -492,8 +493,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
           var h = Hk[b[1]];
           if (h === 0) { if (b[2] === 's') xx.push(b[0].id); xe.push(b[2] + b[0].id); }
           if ((b[0].qv || 1) !== 1) return;
-          if (h == null) { tola = false; return; }
-          jami++; if (h === 1) tog++;
+          /* 29.11.2026 (foydalanuvchi: «Asosiy to'liq o'tiladigan qilsakchi?» → «qil»): dars — «Асосий»нинг hammasi yechilgach (100%);
+             xatosi to'g'rilanmagan «Асосий» savoli bo'lsa — hali tugamagan */
+          if (h !== 1) { tola = false; return; }
+          jami++; tog++;
         });
       } else
       S.q.o.forEach(function (x, i) {

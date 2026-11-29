@@ -471,8 +471,12 @@ def main():
                 r['ay'] = t0['ay']; t0 = BY[t0['ay']]
             r['asl'] = t0.get('asl') or t0['id']
         elif BY[r['asl']].get('asl') or BY[r['asl']].get('ay'):
-            print("TO'XTA: %d-dars lug'at %s: asl bosh yozuv emas (id %s)" % (r['d'], r['kn'], r['asl']))
-            sys.exit(2)
+            # 29.11.2026 (13-dars): oldingi kitobga yangi dars qo'shilsa, bosh yozuv o'sha darsga o'tadi (bosh_id — dars tartibida
+            # birinchisi) — eski asl endi bosh emas: bosh yozuvga ko'chiriladi
+            t1 = BY[r['asl']]
+            yangi = t1.get('asl') or BY[t1['ay']].get('asl') or t1['ay']
+            print("eslatma: %d-dars lug'at %s: asl %s → %s (bosh yozuv)" % (r['d'], r['kn'], r['asl'], yangi))
+            r['asl'] = yangi
     yoz('lugat.json', '{"v":1,"s":[', lug, ']}')
     KIR = [n for n in sorted(sah) if sah[n].get('kir')]   # kirishli darslar (28.11.2026; savol.js QTUR._kir)
     yoz('mashq.json', '{"v":1,"kir":%s,"s":[' % json.dumps(KIR), msh, '],"t":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in msht) + '\n]}')

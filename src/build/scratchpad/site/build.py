@@ -4,7 +4,7 @@ import tarkib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT') or '/mnt/user-data/outputs/arab-tili'
-VER = '353'
+VER = '354'
 ZO = json.load(open(os.path.join(HERE, 'zo_patch.json'), encoding='utf-8'))
 
 LESSONS = [
@@ -21,6 +21,8 @@ LESSONS = [
     (10, '/mnt/user-data/outputs/lesson10/index.html', 'Аҳмад ва Ҳассон', 'أَحْمَدُ وَحَسَّانُ', 'dars10-holat', 5),
     (11, '/mnt/user-data/outputs/lesson11/index.html', 'Ижарага олувчи ва ижарага берувчи', 'الْمُسْتَأْجِرُ وَالْمُؤَجِّرُ', 'dars11-holat', 7),
     (12, '/mnt/user-data/outputs/lesson12/index.html', 'Харидор ва сотувчи', 'الْمُشْتَرِي وَالْبَائِعُ', 'dars12-holat', 6),
+    (13, '/mnt/user-data/outputs/lesson13/index.html', 'Ториқ ва Тоҳир', 'طَارِقٌ وَطَاهِرٌ', 'dars13-holat', 10),
+    (14, '/mnt/user-data/outputs/lesson14/index.html', 'Дам олиш куни', 'يَوْمُ الْعُطْلَةِ', 'dars14-holat', 9),
     (70, '/mnt/user-data/outputs/lesson70/index.html', 'Асалда шифо бор', 'فِي الْعَسَلِ شِفَاءٌ', 'dars70-holat', 22),
     (71, '/mnt/user-data/outputs/lesson71/index.html', 'Зайнаб ва Марям дугонадир', 'زَيْنَبُ وَمَرْيَمُ صَدِيقَتَانِ', 'dars71-holat', 26),
     (72, '/mnt/user-data/outputs/lesson72/index.html', 'Врач ҳузурида', 'عِنْدَ الطَّبِيبِ', 'dars72-holat', 14),
@@ -38,36 +40,38 @@ LESSONS = [
     (99, '/mnt/user-data/outputs/lesson99/index.html', 'Мукофотларнинг турлари', 'أَنْوَاعُ الْجَوَائِزِ', 'dars99-holat', 17),
 ]
 
-LISTEN = [1, 6, 7, 8, 9, 10, 11, 12, 74, 90, 93, 94, 95, 96, 97, 98, 99]
+LISTEN = [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 74, 90, 93, 94, 95, 96, 97, 98, 99]
 HDRD = '/tmp/claude-0/-home-claude/d13da55d-9a5a-5fc0-96fe-93eeb8284943/scratchpad/hdr'
 HCFG = json.load(open(HDRD + '/hcfg.json'))
 DROP0 = {70, 74, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99}
-TITLE = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 70: 1, 71: 0, 72: 0, 73: 0, 74: 1, 90: 1, 91: 1, 92: 1, 93: 1, 94: 1, 95: 1, 96: 1, 97: 1, 98: 1, 99: 1}  # mavzu qatori  # 0-qatori «الدرس …» — sarlavha bilan takrorlanmasin
+TITLE = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0, 8: 0, 9: 0, 10: 0, 11: 0, 12: 0, 13: 0, 14: 0, 70: 1, 71: 0, 72: 0, 73: 0, 74: 1, 90: 1, 91: 1, 92: 1, 93: 1, 94: 1, 95: 1, 96: 1, 97: 1, 98: 1, 99: 1}  # mavzu qatori  # 0-qatori «الدرس …» — sarlavha bilan takrorlanmasin
 U1 = ('الْوَحْدَةُ الْأُولَى: التَّحِيَّةُ وَالتَّعَارُفُ', '1-боб: Саломлашиш ва танишиш')
 U12 = ('الْوَحْدَةُ الثَّانِيَةُ: الْأُسْرَةُ', '2-боб: Оила')
 U13 = ('الْوَحْدَةُ الثَّالِثَةُ: السَّكَنُ', '3-боб: Уй-жой')
+U14 = ('الْوَحْدَةُ الرَّابِعَةُ: الْحَيَاةُ الْيَوْمِيَّةُ', '4-боб: Кундалик ҳаёт')
 U21 = ('الْوَحْدَةُ الْأُولَى: الْعِنَايَةُ بِالصِّحَّةِ', '1-боб: Соғлиққа эътибор')
 U22 = ('الْوَحْدَةُ الثَّانِيَةُ: التَّرْوِيحُ عَنِ النَّفْسِ', '2-боб: Ўзига дам бериш')
 U26 = ('الْوَحْدَةُ السَّادِسَةُ: الْمِهَنُ', '6-боб: Касблар')
 U27 = ('الْوَحْدَةُ السَّابِعَةُ: اللُّغَةُ الْعَرَبِيَّةُ', '7-боб: Араб тили')
 U28 = ('الْوَحْدَةُ الثَّامِنَةُ: الْجَوَائِزُ', '8-боб: Мукофотлар')
 # Dars boshi: bismillah, keyin dars raqami va mavzu. Ваҳда nomi faqat ваҳданинг 1-darsida (SHOWU) yoziladi.
-SHOWU = {1, 7, 10, 70, 74, 90, 94, 98}
+SHOWU = {1, 7, 10, 13, 70, 74, 90, 94, 98}
 TKNEW = {l[0] for l in LESSONS}  # Таркиб: yangi ko'rinish (tarkib2.js) — hamma darslarda
 TK3_ESKI = set()  # eski Таркибда qoladigan darslar — bo'sh: hamma darslar, yangilari ham, tarkib3.js da (19.11.2026, foydalanuvchi). Oldin: TK3 = {97} — Таркиб: fiqhdagi yangi ko'rinish (tarkib3.js, docs/tarkib-korinishi.md 12) — sinov, faqat shu darslarda
-TOPIC = {1: 'topic_hiwar.mp3', 2: 'topic_hiwar.mp3', 3: 'topic_hiwar.mp3', 4: 'topic_hiwar.mp3', 5: 'topic_hiwar.mp3', 6: 'topic_hiwar.mp3', 7: 'topic_hiwar.mp3', 8: 'topic_hiwar.mp3', 9: 'topic_hiwar.mp3', 10: 'topic_hiwar.mp3', 11: 'topic_hiwar.mp3', 12: 'topic_hiwar.mp3'}  # МАВЗУ (حِوَارْ) ovozi — ElevenLabs Mehdi VO, vaqf bilan; sarlavhadan keyin qo'shiladi  # Таркиб'нинг янги кўриниши (tarkib2.js) — синов
+TOPIC = {1: 'topic_hiwar.mp3', 2: 'topic_hiwar.mp3', 3: 'topic_hiwar.mp3', 4: 'topic_hiwar.mp3', 5: 'topic_hiwar.mp3', 6: 'topic_hiwar.mp3', 7: 'topic_hiwar.mp3', 8: 'topic_hiwar.mp3', 9: 'topic_hiwar.mp3', 10: 'topic_hiwar.mp3', 11: 'topic_hiwar.mp3', 12: 'topic_hiwar.mp3', 13: 'topic_hiwar.mp3', 14: 'topic_hiwar.mp3'}  # МАВЗУ (حِوَارْ) ovozi — ElevenLabs Mehdi VO, vaqf bilan; sarlavhadan keyin qo'shiladi  # Таркиб'нинг янги кўриниши (tarkib2.js) — синов
 LN = {3: 'اَلدَّرْسُ الثَّالِثُ', 4: 'اَلدَّرْسُ الرَّابِعُ', 5: 'اَلدَّرْسُ الْخَامِسُ', 6: 'اَلدَّرْسُ السَّادِسُ'}  # 3–4-darslar: raqam ElevenLabs (Mehdi) bilan qo'shilgan (hdr/mk_hnum.py); h3/h4 dagi eski «الْحِوَارُ» (cf[2]…) kesiladi, mavzu — matndagi حِوَارٌ
-HDR = {3: (('الْحِوَارُ', 'Суҳбат'), ''), 4: (('الْحِوَارُ', 'Суҳбат'), ''), 5: (('الْحِوَارُ', 'Суҳбат'), ''), 6: (('الْحِوَارُ', 'Суҳбат'), ''), 1: (U1, 'اَلدَّرْسُ الْأَوَّلُ'), 7: (U12, 'اَلدَّرْسُ السَّابِعُ'), 8: (U12, 'اَلدَّرْسُ الثَّامِنُ'), 9: (U12, 'اَلدَّرْسُ التَّاسِعُ'), 10: (U13, 'اَلدَّرْسُ الْعَاشِرُ'), 11: (U13, 'اَلدَّرْسُ الْحَادِيَ عَشَرَ'), 12: (U13, 'اَلدَّرْسُ الثَّانِيَ عَشَرَ'), 2: (U1, 'اَلدَّرْسُ الثَّانِي'), 70: (U21, 'اَلدَّرْسُ السَّبْعُونَ'), 71: (U21, 'اَلدَّرْسُ الْحَادِي وَالسَّبْعُونَ'),
+HDR = {3: (('الْحِوَارُ', 'Суҳбат'), ''), 4: (('الْحِوَارُ', 'Суҳбат'), ''), 5: (('الْحِوَارُ', 'Суҳбат'), ''), 6: (('الْحِوَارُ', 'Суҳбат'), ''), 1: (U1, 'اَلدَّرْسُ الْأَوَّلُ'), 7: (U12, 'اَلدَّرْسُ السَّابِعُ'), 8: (U12, 'اَلدَّرْسُ الثَّامِنُ'), 9: (U12, 'اَلدَّرْسُ التَّاسِعُ'), 10: (U13, 'اَلدَّرْسُ الْعَاشِرُ'), 11: (U13, 'اَلدَّرْسُ الْحَادِيَ عَشَرَ'), 12: (U13, 'اَلدَّرْسُ الثَّانِيَ عَشَرَ'), 13: (U14, 'اَلدَّرْسُ الثَّالِثَ عَشَرَ'), 14: (U14, 'اَلدَّرْسُ الرَّابِعَ عَشَرَ'), 2: (U1, 'اَلدَّرْسُ الثَّانِي'), 70: (U21, 'اَلدَّرْسُ السَّبْعُونَ'), 71: (U21, 'اَلدَّرْسُ الْحَادِي وَالسَّبْعُونَ'),
        72: (U21, 'اَلدَّرْسُ الثَّانِي وَالسَّبْعُونَ'), 73: (U21, 'اَلدَّرْسُ الثَّالِثُ وَالسَّبْعُونَ'),
        74: (U22, 'اَلدَّرْسُ الرَّابِعُ وَالسَّبْعُونَ'),
        90: (U26, 'اَلدَّرْسُ التِّسْعُونَ'), 91: (U26, 'اَلدَّرْسُ الْحَادِي وَالتِّسْعُونَ'), 92: (U26, 'اَلدَّرْسُ الثَّانِي وَالتِّسْعُونَ'),
        93: (U26, 'اَلدَّرْسُ الثَّالِثُ وَالتِّسْعُونَ'), 94: (U27, 'اَلدَّرْسُ الرَّابِعُ وَالتِّسْعُونَ'), 95: (U27, 'اَلدَّرْسُ الْخَامِسُ وَالتِّسْعُونَ'), 96: (U27, 'اَلدَّرْسُ السَّادِسُ وَالتِّسْعُونَ'), 97: (U27, 'اَلدَّرْسُ السَّابِعُ وَالتِّسْعُونَ'), 98: (U28, 'اَلدَّرْسُ الثَّامِنُ وَالتِّسْعُونَ'), 99: (U28, 'اَلدَّرْسُ التَّاسِعُ وَالتِّسْعُونَ')}
 
-UNIT = {1: 'k1b1', 2: 'k1b1', 3: 'k1b1', 4: 'k1b1', 5: 'k1b1', 6: 'k1b1', 7: 'k1b2', 8: 'k1b2', 9: 'k1b2', 10: 'k1b3', 11: 'k1b3', 12: 'k1b3', 70: 'k2b1', 71: 'k2b1', 72: 'k2b1', 73: 'k2b1', 74: 'k2b2', 90: 'k2b6', 91: 'k2b6', 92: 'k2b6', 93: 'k2b6', 94: 'k2b7', 95: 'k2b7', 96: 'k2b7', 97: 'k2b7', 98: 'k2b8', 99: 'k2b8'}
+UNIT = {1: 'k1b1', 2: 'k1b1', 3: 'k1b1', 4: 'k1b1', 5: 'k1b1', 6: 'k1b1', 7: 'k1b2', 8: 'k1b2', 9: 'k1b2', 10: 'k1b3', 11: 'k1b3', 12: 'k1b3', 13: 'k1b4', 14: 'k1b4', 70: 'k2b1', 71: 'k2b1', 72: 'k2b1', 73: 'k2b1', 74: 'k2b2', 90: 'k2b6', 91: 'k2b6', 92: 'k2b6', 93: 'k2b6', 94: 'k2b7', 95: 'k2b7', 96: 'k2b7', 97: 'k2b7', 98: 'k2b8', 99: 'k2b8'}
 # kalit: [yorliq, arabcha nomi, kitob, belgi foni]
 UNITS = {'k1b1': ['1-БОБ', 'التَّحِيَّةُ وَالتَّعَارُفُ', '1-КИТОБ', '#E3F2EA', '1', 'الْكِتَابُ الْأَوَّلُ'],
          'k1b2': ['2-БОБ', 'الْأُسْرَةُ', '1-КИТОБ', '#F4ECE0', '1', 'الْكِتَابُ الْأَوَّلُ'],
          'k1b3': ['3-БОБ', 'السَّكَنُ', '1-КИТОБ', '#E6EEF4', '1', 'الْكِتَابُ الْأَوَّلُ'],
+         'k1b4': ['4-БОБ', 'الْحَيَاةُ الْيَوْمِيَّةُ', '1-КИТОБ', '#F5EAF2', '1', 'الْكِتَابُ الْأَوَّلُ'],
          'k2b1': ['1-БОБ', 'الْعِنَايَةُ بِالصِّحَّةِ', '2-КИТОБ', '#FDE8E4', '2', 'الْكِتَابُ الثَّانِي'],
          'k2b2': ['2-БОБ', 'التَّرْوِيحُ عَنِ النَّفْسِ', '2-КИТОБ', '#E4EEF8', '2', 'الْكِتَابُ الثَّانِي'],
          'k2b6': ['6-БОБ', 'الْمِهَنُ', '2-КИТОБ', '#F3EBDD', '2', 'الْكِتَابُ الثَّانِي'],
@@ -95,6 +99,16 @@ for num, src, uz, ar, key, nq in LESSONS:
     s = s.replace('<div class="qmn">📘 белгилидан бошқалари — Ҳужжатда йўқ, умумий наҳв китобларидан</div>', '')
     s = s.replace('<div class="qmn">Ҳужжатда йўқ — умумий наҳв китобларидан</div>', '')
     s = s.replace('📘 Бизнинг китобда (65-дарс) — саҳифада шу:', '✅ Саҳифада шу:')
+    # 29.11.2026 (99-dars eski kartada chiqdi): harakat savoli kartasi — 26.11.2026 dagi ko'rinish (savol tepada «Белгиланган сўз қандай
+    # ўқилади?», «Савол N / M» tagida «Тўғри: N»; docs/texnik/23-savollar.md «Savol ko'rinishi»). outputs/lessonNN qoliplari eski — shu yerda yangilanadi.
+    for x, y in (("<span>Савол '+(qi+1)+' / '+QZ.length+''+'</span><button onclick=\"qgo(1)\">›</button></div>';",
+                  "<span class=\"qhd\"><span>Савол '+(qi+1)+' / '+QZ.length+''+'</span><span>Тўғри: '+qsc+'</span></span><button onclick=\"qgo(1)\">›</button></div>';"),
+                 ("nv+'<div class=\"qhd\"><span></span><span>Тўғри: '+qsc+'</span></div>'+",
+                  "nv+'<div class=\"qsv\">Белгиланган сўз қандай ўқилади?</div>'+"),
+                 (".qhd{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:8px}",
+                  ".qhd{display:flex;flex-direction:column;align-items:center;line-height:1.3}.qhd span:last-child{font-size:12.5px;color:var(--mu)}"
+                  ".qsv{font-size:19px;font-weight:700;line-height:1.4;color:var(--tx);margin:6px 0 10px}")):
+        s = s.replace(x, y)
     a = s.find('<!DOCTYPE html>')
     b = s.find('</body>\n</html>', a)
     assert a > 0 and b > a

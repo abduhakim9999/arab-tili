@@ -1,0 +1,129 @@
+{
+ "raqam_uz": "Oʻn uchinchi dars.",
+ "gaplar_uz": {
+  "1": "Qachon uygʻonasan?",
+  "2": "Bomdodda uygʻonaman.",
+  "3": "Bomdod namozini qayerda oʻqiysan?",
+  "4": "Bomdod namozini masjidda oʻqiyman.",
+  "5": "Namozdan keyin uxlaysanmi?",
+  "6": "Yoʻq, namozdan keyin uxlamayman.",
+  "7": "Namozdan keyin nima qilasan?",
+  "8": "Qurʼon oʻqiyman.",
+  "9": "Maktabga-chi, qachon borasan?",
+  "10": "Soat yetti da boraman.",
+  "11": "Mashinada borasanmi?",
+  "12": "Yoʻq, avtobusda boraman."
+ },
+ "lugat": [
+  {
+   "i": 0,
+   "ar": "ثَلَاثَةَ عَشَرَ، ثَلَاثَ عَشْرَةَ",
+   "uz": "Oʻn uch."
+  },
+  {
+   "i": 1,
+   "ar": "ثَالِثَ عَشَرَ، ثَالِثَةَ عَشْرَةَ",
+   "uz": "Oʻn uchinchi."
+  },
+  {
+   "i": 2,
+   "ar": "طَارِقُنْ، طَارِقُونَ",
+   "uz": "Toriq, erkak ismi."
+  },
+  {
+   "i": 3,
+   "ar": "طَاهِرُنْ، طَاهِرُونَ",
+   "uz": "Tohir, erkak ismi."
+  },
+  {
+   "i": 4,
+   "ar": "مَتَى؟",
+   "uz": "Qachon?"
+  },
+  {
+   "i": 5,
+   "ar": "اِسْتَيْقَظَ، يَسْتَيْقِظُ، اِسْتَيْقِظْ، اِسْتِيقَاظُنْ",
+   "uz": "Uygʻonmoq."
+  },
+  {
+   "i": 6,
+   "ar": "صَلَاتُنْ، صَلَوَاتُنْ",
+   "uz": "Namoz."
+  },
+  {
+   "i": 8,
+   "ar": "فَجْرُنْ",
+   "uz": "Bomdod vaqti."
+  },
+  {
+   "i": 9,
+   "ar": "ظُهْرُنْ",
+   "uz": "Peshin vaqti."
+  },
+  {
+   "i": 10,
+   "ar": "عَصْرُنْ",
+   "uz": "Asr vaqti."
+  },
+  {
+   "i": 11,
+   "ar": "مَغْرِبُنْ",
+   "uz": "Shom vaqti."
+  },
+  {
+   "i": 12,
+   "ar": "عِشَاءُنْ",
+   "uz": "Xufton vaqti."
+  },
+  {
+   "i": 13,
+   "ar": "نَامَ، يَنَامُ، نَمْ، نَوْمُنْ",
+   "uz": "Uxlamoq."
+  },
+  {
+   "i": 17,
+   "ar": "فَعَلَ، يَفْعَلُ، اِفْعَلْ، فَعْلُنْ",
+   "uz": "Qilmoq, ish qilmoq."
+  },
+  {
+   "i": 18,
+   "ar": "ذَهَبَ، يَذْهَبُ، اِذْهَبْ، ذَهَابُنْ",
+   "uz": "Ketmoq, bormoq."
+  },
+  {
+   "i": 20,
+   "ar": "مَدْرَسَتُنْ، مَدَارِسُ",
+   "uz": "Maktab, madrasa."
+  },
+  {
+   "i": 21,
+   "ar": "سَاعَتُنْ، سَاعَاتُنْ",
+   "uz": "Soat."
+  },
+  {
+   "i": 22,
+   "ar": "سَيَّارَتُنْ، سَيَّارَاتُنْ",
+   "uz": "Mashina, yengil mashina."
+  },
+  {
+   "i": 24,
+   "ar": "حَافِلَتُنْ، حَافِلَاتُنْ، حَوَافِلُ",
+   "uz": "Avtobus."
+  },
+  {
+   "i": 25,
+   "ar": "نَوَائِي",
+   "uz": "Navoiy viloyati."
+  },
+  {
+   "i": 26,
+   "ar": "نَوَائِيُّنْ، نَوَائِيُّونَ",
+   "uz": "Navoiylik, navoiycha."
+  },
+  {
+   "i": 27,
+   "ar": "نَوَائِيَّتُنْ، نَوَائِيَّاتُنْ",
+   "uz": "Navoiylik, navoiycha."
+  }
+ ]
+}

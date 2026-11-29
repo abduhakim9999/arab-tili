@@ -17,6 +17,7 @@ tayyor-chegarasiz f0da2b33cc3e59228914cea20cf5e23931ae3be5
 tayyor-chi-yuklama be1ac1bd83fa895fff3c55949e548373ca0b52b8
 tayyor-dars-11-12 1df77d2f81fa44121e3362400cc40a1245534acc
 tayyor-dars-otdi a936f0473315f2de39a7a50132025285686d1049
+tayyor-erob-13-14 9805db83c1370f19d31a17893ff53f67b2e4aaae
 tayyor-erob-qolip 811d79926f76450d8af406be64b15308f0c9bb74
 tayyor-erob-zanjir 41b6ee7c146ee81701370ed73e7f5b56495ca239
 tayyor-feel-moziy f94d4bbf06bff9b123801d837bbe7c58c3df445d

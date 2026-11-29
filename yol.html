@@ -1311,8 +1311,12 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     h = varaqBosh('<span class="y-md ex">' + (b.kitob ? IC.kubok : IC.qalqon) + '</span>', y.n + ' САВОЛ · ' + YAK + '% — ҚАБУЛ' + (y.r && y.r.b >= YAK ? yorliq('ok', IC.ok + 'Қабул қилинди', iz) : ''),
       yakNom(kl), esc(b.nom), iz);
     if (y.r) h += varaqNatija(y.r);
-    if (!y.dars) h += '<p>Аввал ' + (b.kitob ? 'китобдаги' : 'бобдаги') + ' ҳамма дарсларни ўтинг: ҳар бирининг «Эъроб»ида ' + OTISH + '%.</p>';
+    /* 29.11.2026 (foydalanuvchi: 4-bob varag'i skrinshoti — «Bu ham qolib ketgan eski usulda»): kirishli darsda o'tish — «Асосий» hammasi (savol.js), 80% emas */
+    var kHamma = b.d.every(function (d) { return KIR.indexOf(d.n) >= 0; }), kBiri = b.d.some(function (d) { return KIR.indexOf(d.n) >= 0; });
+    if (!y.dars) h += '<p>Аввал ' + (b.kitob ? 'китобдаги' : 'бобдаги') + ' ҳамма дарсларни ўтинг: ' + (kHamma ? 'ҳар бирининг «Эъроб»идаги «Асосий» саволларини ҳаммасини ечинг.' :
+      kBiri ? 'ҳар бирининг «Эъроб»ида «Асосий» ҳаммаси ёки ' + OTISH + '%.' : 'ҳар бирининг «Эъроб»ида ' + OTISH + '%.') + '</p>';
     else if (!y.bob) h += '<p>Аввал ҳамма «Боб якуни»ни топширинг: ҳар бирида ' + YAK + '%.</p>';
+    else if (!y.kir) h += '<p>Аввал дарсларнинг «Эъроб» саволларини охиригача ечинг — «Мустаҳкамлаш» ва «Чуқур» ҳам. Кейин имтиҳон очилади.</p>';
     else if (y.x) h += '<p>' + (y.r && y.r.s < YAK ? 'Имтиҳондаги' : 'Дарслардаги') + ' ' + y.x + ' та хатони аввал тўғри топинг — кейин имтиҳон очилади.</p>' +
       '<button class="y-b y-b1" data-yx="' + kl + '">' + IC.takror + 'Хатолар устида ишлаш · ' + y.x + '</button>';
     else h += '<button class="y-b y-b1" data-yk="' + kl + '">' + (sv ? IC.oyin + 'Давом эттириш · ' + (sv.i + 1) + ' / ' + sv.s.length : y.r ? IC.takror + 'Қайта топшириш' : IC.oyin + 'Бошлаш') + '</button>';

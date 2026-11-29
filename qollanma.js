@@ -35,13 +35,13 @@
   var SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
   var PLAY = '<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>';
   var CSS =
-    '.qs{position:fixed;inset:0;z-index:2147482000;display:flex;justify-content:center;background:radial-gradient(130% 70% at 50% 0%,#0f4231 0%,#072a1f 52%,#041911 100%);color:#f4eeda;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:0;transition:opacity .28s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}' +
-    '.qs.on{opacity:1}.qs *{box-sizing:border-box}' +
-    '.qs button{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}' +
+    '.qsl{position:fixed;inset:0;z-index:2147482000;display:flex;justify-content:center;background:radial-gradient(130% 70% at 50% 0%,#0f4231 0%,#072a1f 52%,#041911 100%);color:#f4eeda;font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;opacity:0;transition:opacity .28s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:manipulation}' +
+    '.qsl.on{opacity:1}.qsl *{box-sizing:border-box}' +
+    '.qsl button{font:inherit;cursor:pointer;-webkit-appearance:none;appearance:none}' +
     '.qs-in{width:100%;max-width:520px;height:100%;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top,0px)) 0 calc(12px + env(safe-area-inset-bottom,0px));transform:translateY(16px);transition:transform .36s cubic-bezier(.2,.8,.2,1)}' +
-    '.qs.on .qs-in{transform:none}' +
+    '.qsl.on .qs-in{transform:none}' +
     /* 23.11.2026 (foydalanuvchi: «ekran to'liq ochiladigan emas — oyna bo'lib, bo'sh joyni bosib chiqib ketsa bo'ladi»): o.varaq — pastdan chiqadigan oyna (takror.html) */
-    '.qs.qs-va{background:rgba(0,0,0,.5);align-items:flex-end}' +
+    '.qsl.qs-va{background:rgba(0,0,0,.5);align-items:flex-end}' +
     '.qs-va .qs-in{height:84%;border-radius:22px 22px 0 0;padding-top:0;background:radial-gradient(130% 70% at 50% 0%,#0f4231 0%,#072a1f 52%,#041911 100%);transform:translateY(100%)}' +
     '.qs-tut{flex-shrink:0;height:20px;display:flex;align-items:center;justify-content:center;touch-action:none;cursor:grab}' +
     '.qs-tut::before{content:"";width:40px;height:4px;border-radius:2px;background:rgba(255,255,255,.35)}' +
@@ -155,7 +155,7 @@
     '.qs-cb{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#f4eeda;font-size:26px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 3px}' +
     '.qs-cb.pp{width:56px;height:56px;background:#f6dc94;color:#12382a;padding:0;box-shadow:0 4px 0 #c9a85c}' +
     '.qs-cb:active,.qs-hb:active{transform:scale(.94)}' +
-    '@media (prefers-reduced-motion:reduce){.qs,.qs *{transition:none!important;animation:none!important}}';
+    '@media (prefers-reduced-motion:reduce){.qsl,.qsl *{transition:none!important;animation:none!important}}';
 
   function uslub() {
     if (document.getElementById('qs-css')) return;
@@ -202,7 +202,7 @@
     var KN = M.keyingi && MV[M.keyingi] ? MV[M.keyingi].nom : '';
     var OV = !RU && !!AU && Q.some(function (q) { return q.o; }), jim = ovozYoq();
     var el = document.createElement('div');
-    el.className = o.varaq ? 'qs qs-va' : 'qs'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', M.nom); el.setAttribute('data-ru-yoq', '');
+    el.className = o.varaq ? 'qsl qs-va' : 'qsl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-modal', 'true'); el.setAttribute('aria-label', M.nom); el.setAttribute('data-ru-yoq', '');
     for (i = 0; i < n; i++) seg += '<i><b></b></i>';
     el.innerHTML = '<div class="qs-in">' + (o.varaq ? '<div class="qs-tut"></div>' : '') + '<div class="qs-pr">' + seg + '</div>' +
       '<div class="qs-hd"><b>' + M.nom + '</b><span></span>' + (o.temaTugma ? '<button class="qs-hb" data-q="tema" aria-label="' + X.tema + '">◐</button>' : '') +

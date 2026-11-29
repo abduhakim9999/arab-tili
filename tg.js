@@ -129,7 +129,7 @@
      kalitlarining o'zgargan vaqti (baza.js birlashtirishda yangisini tanlaydi; ro'yxat — baza.js GEN bilan bir xil) va «baza-oz» (yuborilmagan
      o'zgarish bor). Hamma sahifada — baza.js yo'q sahifada (dars, Сарф, Феъллар) ham. baza.js serverdan yozganda (BAZA_ICHKI) belgilanmaydi. */
   try {
-    var GEN = /^(dars\d+-holat|sarf-holat|fl200_(best|mist|t)|sozlama|sozlama-q|til|dars-uz|dars-tezlik|izoh-til|tinglash-(opt|mode|dars)|fe-pref|fe-tour|takror-qol|reyting-qol|oxirgi-dars)$/;
+    var GEN = /^(dars\d+-holat|sarf-holat|fl200_(best|mist|t)|sozlama|sozlama-q|til|dars-uz|dars-tezlik|izoh-til|tinglash-(opt|mode|dars)|fe-pref|fe-tour|takror-qol|reyting-qol|erob-qol|oxirgi-dars)$/;
     var s0 = Storage.prototype.setItem, r0 = Storage.prototype.removeItem;
     var belgi = function (st, k) {
       if (window.BAZA_ICHKI || !GEN.test(k)) return;
@@ -402,7 +402,7 @@
      Yangi oyna qo'shilsa — shu ro'yxatga (tepadagi oyna birinchi). docs/texnik.md 1. */
   var ESC = function () { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true })); };
   var OYNA = [
-    ['.qs', function () { if (window.Qollanma) Qollanma.yop(); }, 1],
+    ['.qsl', function () { if (window.Qollanma) Qollanma.yop(); }, 1],
     ['#vo', function (e) { e.querySelector('.vo-x').click(); }],                                     /* yo'riqnoma videosi (Vid.och, shu faylning oxirida) */
     ['.tour', function (e) { var x = e.querySelector('.tx'); if (x) x.click(); else e.remove(); }],   /* dars turi */
     ['#sh.on', function (e) { e.classList.remove('on'); }],                                              /* dars: so'z / izoh oynasi */
@@ -1034,7 +1034,7 @@
     var x = R[k];
     if (!x || !x.kq || L(x.kq) || !bor(k) || navigator.webdriver) return;
     setTimeout(function () {
-      if (L(x.kq) || document.documentElement.classList.contains('kq-yopiq') || document.getElementById('kr-d') || document.querySelector('.qs') || document.getElementById('vo')) return;
+      if (L(x.kq) || document.documentElement.classList.contains('kq-yopiq') || document.getElementById('kr-d') || document.querySelector('.qsl') || document.getElementById('vo')) return;
       och(k, { avto: true });
     }, kut || 700);
   }

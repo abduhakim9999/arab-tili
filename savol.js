@@ -12,8 +12,9 @@
      kalit «qator-so'z~n» — shu so'zga yana savol (bir so'zga bir necha savol, har biri boshqa narsani so'raydi);
      p — so'zning faqat shu qismi belgilanadi (وَالِدِي → «ي»); qv — qavat 1 «Асосий», 2 «Мустаҳкамлаш», 3 «Чуқур»;
      z — zanjir nomi (bir xil z li savollar ketma-ket, bir kirishda chiqadi).
-     `QTUR._kir` bo'lsa (savol-tuzatish.json → "kir"): dars savollari — bank, har kirishda 10–12 tasi (avval oldingi xatolar,
-     keyin hali chiqmaganlar qavat tartibida); javoblar tarixi S.q.k da ({«kalit:tur»: 1/0}); izoh to'g'ri javobda ham, o'zi o'tmaydi.
+     `QTUR._kir` bo'lsa (savol-tuzatish.json → "kir"): dars savollari — bitta yo'l (29.11.2026, foydalanuvchi tanlovi «B»):
+     bo'limlar ketma-ket (Асосий → Мустаҳкамлаш → Чуқур), oxirida shu yo'lda xato qilinganlar bir marta qayta; istalgan joyda
+     to'xtab, keyin davom etadi; tepada bitta 3 rangli chiziq; javoblar tarixi S.q.k da ({«kalit:tur»: 1/0}); izoh to'g'ri javobda ham, o'zi o'tmaydi.
      _kir.qv — harakat savollarining qavati («qator-so'z»: 1–3).
    Dars «Эъроб»ida savollar bosqich tartibida chiqadi (26.11.2026, qolip — docs/texnik/23-savollar.md).
    Har savol qo'lda, alohida o'ylab yoziladi — bu fayl faqat ko'rsatadi va baholaydi.
@@ -27,7 +28,7 @@
   var HN = { R: 'раф', N: 'насб', J: 'жар', Z: 'жазм' };
   var QAV = ['Асосий', 'Мустаҳкамлаш', 'Чуқур'];
   var QAM = ['дарснинг янги мавзуси', 'сабаб ва боғланиш', 'нозик жойлар ва такрор'];   /* bo'lim ma'nosi (29.11.2026) */
-  var KM = 12, KN = 10;                       /* kirish: 10–12 savol */
+  var QRANG = [['#16a34a', 'rgba(22,163,74,.18)'], ['#2563eb', 'rgba(37,99,235,.16)'], ['#7c3aed', 'rgba(124,58,237,.16)']];   /* bo'lim ranglari */
   var H = {}, TK = 0;                         /* H — javoblar tarixi; TK — «Такрорлаш» (hammasi aralash) */
   function T() { return window.QTUR || {}; }
   function bz(k) { return String(k).split('~')[0]; }
@@ -48,13 +49,12 @@
       '.qs .qbl{display:inline-block;min-width:3.2em;border-bottom:2px dashed var(--ac);border-radius:0}.qs .qbl.ok{min-width:0;border:0;color:#16a34a}' +
       '.qs .qt.qp{padding:0;border-radius:4px}' +
       '.qkz{flex:1;min-width:0;display:flex;gap:7px;justify-content:center}.qkr .qkz{margin:14px 0 6px}.qnv.qkn{gap:6px}.qnv.qkn button{width:32px;flex:none}' +
-      '.qkb{flex:var(--n) 1 0;min-width:58px;display:flex;flex-direction:column;gap:4px}.qkb b{font-size:11px;letter-spacing:-.2px;font-weight:600;color:var(--mu,#8a877c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
-      '.qkb.on b{color:#c76a1c}.qkb.ok b{color:#16a34a}.qkb span{display:flex;gap:2px}' +
-      '.qkb i{flex:1;max-width:14px;min-width:3px;height:9px;border-radius:3px;background:var(--bd)}.qkb i.ok{background:#16a34a}.qkb i.no{background:#dc2626}' +
-      '.qkb i.hz{box-shadow:0 0 0 2px #e8893a}.qkb i.hz:not(.ok):not(.no){background:var(--cd,#fff)}.qkb i[data-i]{cursor:pointer}' +
+      '.qkb{flex:var(--n) 1 0;min-width:58px;display:flex;flex-direction:column;gap:5px}.qkb b{font-size:11px;letter-spacing:-.2px;font-weight:600;color:var(--mu,#8a877c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.qkb.on b,.qkb.ok b{color:var(--r)}.qkt{position:relative;display:block;height:10px;border-radius:5px;background:var(--rt)}' +
+      '.qkf{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--r);transition:width .35s}' +
+      '.qkx{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;border-radius:2px;background:#dc2626}' +
+      '.qkh{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cd,#fff);box-shadow:0 0 0 2px #e8893a}' +
       '.qkm{text-align:center;font-size:12px;color:var(--mu,#8a877c);margin:-2px 0 8px}.qkm b{color:#c76a1c;font-weight:600}' +
-      '.qkk{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;font-size:13px;color:var(--mu,#8a877c);margin:2px 0 10px}' +
-      '.qkk span{padding:2px 9px;border-radius:10px;border:1px solid var(--bd);color:var(--tx)}.qkk span.no{border-color:#dc2626;color:#dc2626}' +
       '.qktb{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#16a34a;color:#fff;font-weight:600;font-size:15px;' +
       'padding:9px 18px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:qktb 2.6s ease forwards;pointer-events:none;white-space:nowrap}' +
       '@keyframes qktb{0%{opacity:0;transform:translate(-50%,-12px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}' +
@@ -129,17 +129,12 @@
     });
     return G;
   }
-  /* kirish: avval oldingi xatolar, keyin hali chiqmaganlar (qavat tartibida; zanjir bo'linmaydi), 10–12 ta */
-  function kirish(B) {
-    var X = B.filter(function (q) { return H[hk(q)] === 0; }).slice(0, KM), out = X.slice(), yangi = [];
-    var U = guruh(B.filter(function (q) { return H[hk(q)] == null; }));
-    U = U.map(function (g, i) { return [qv(g[0]), i, g]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
-    for (var i = 0; i < U.length; i++) {
-      var g = U[i][2];
-      if (out.length >= KN && out.length + g.length > KM) break;
-      out = out.concat(g); yangi = yangi.concat(g);
-    }
-    return X.concat(B.filter(function (q) { return yangi.indexOf(q) >= 0; }));
+  /* bitta yo'l (29.11.2026): hali chiqmaganlar — bo'lim tartibida (Асосий → Мустаҳкамлаш → Чуқур; bo'lim ichida bank tartibi,
+     zanjir bo'linmaydi), keyin oldingi xatolar */
+  function navbat(B) {
+    var U = guruh(B.filter(function (q) { return H[hk(q)] == null; }))
+      .map(function (g, i) { return [qv(g[0]), i, g]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; });
+    return [].concat.apply([], U.map(function (x) { return x[2]; })).concat(B.filter(function (q) { return H[hk(q)] === 0; }));
   }
   function aralash(G) {
     for (var a = G.length - 1; a > 0; a--) { var b = Math.floor(Math.random() * (a + 1)), x = G[a]; G[a] = G[b]; G[b] = x; }
@@ -149,7 +144,7 @@
     var B = bank(Z);
     if (!kirmi()) return B;
     if (TK) { TK = 0; return aralash(guruh(B)); }
-    return kirish(B);
+    return navbat(B);
   }
   function hovuz() { return bank(qpool().map(function (p) { return { l: p.l, w: p.w }; })); }
   /* tiklashda: saqlangan savollar to'plami hozirgi reja bilan bir xilmi (yangi savol qo'shilgan / tur o'zgargan bo'lsa — qaytadan);
@@ -251,16 +246,20 @@
     document.getElementById('qf').innerHTML = h;
     document.getElementById('qb').classList.remove('hide');
   }
-  /* 3 bo'lim chizig'i (28.11.2026, foydalanuvchi: «mashq ichida 3 ta bo'lim borligini bildirib turadigan ko'rinish»): har savol — katak
-     (yashil — to'g'ri, qizil — xato, keyingi kirishda qaytadi; ramka — hozirgisi); hozirgi bo'lim nomi to'q sariq, tugagani ✓ yashil */
+  /* 3 bo'lim chizig'i (28.11.2026; 29.11.2026 dan — bitta chiziq, foydalanuvchi: «tepada bir chiziq bo'ladi va uchta bo'lim chiziq bilan
+     yoki rang bilan ajralib turadi, bir chiziq to'laveradi, qaysi bo'lim to'lgani ko'rinib turadi»): bo'lim — o'z rangida, javob bergan sari
+     to'ladi; xato — qizil belgi; hozirgi savol — doiracha; hozirgi bo'lim nomi o'z rangida, tugagani ✓ */
   function zol(B, cur, cq, san) {   /* san — sonni ham yozish (natija oynasi; kartada joy tor — faqat nom) */
-    var ix = {}; (QZ || []).forEach(function (q, i) { ix[hk(q)] = i; });   /* shu kirishdagi katak bosilsa — o'sha savolga (29.11.2026) */
     return QAV.map(function (nom, i) {
-      var Q = B.filter(function (q) { return qv(q) === i + 1; });
-      if (!Q.length) return '';
-      var y = Q.filter(function (q) { return H[hk(q)] === 1; }).length, tam = y === Q.length;
-      return '<div class="qkb' + (tam ? ' ok' : cq === i + 1 ? ' on' : '') + '" style="--n:' + Q.length + '"><b>' + nom + (tam ? ' ✓' : san ? ' ' + y + '/' + Q.length : '') + '</b><span>' +
-        Q.map(function (q) { var k = hk(q), h = H[k]; return '<i class="' + (h === 1 ? 'ok' : h === 0 ? 'no' : '') + (k === cur ? ' hz' : '') + '"' + (k in ix ? ' data-i="' + ix[k] + '" onclick="qi=' + ix[k] + ';qshow()"' : '') + '></i>'; }).join('') + '</span></div>';
+      var Q = B.filter(function (q) { return qv(q) === i + 1; }), n = Q.length;
+      if (!n) return '';
+      var y = Q.filter(function (q) { return H[hk(q)] === 1; }).length, j = Q.filter(function (q) { return H[hk(q)] != null; }).length, tam = y === n;
+      var bel = Q.map(function (q, k) {
+        var x = ((k + 0.5) * 100 / n).toFixed(1) + '%';
+        return (H[hk(q)] === 0 ? '<i class="qkx" style="left:' + x + '"></i>' : '') + (hk(q) === cur ? '<i class="qkh" style="left:' + x + '"></i>' : '');
+      }).join('');
+      return '<div class="qkb' + (tam ? ' ok' : cq === i + 1 ? ' on' : '') + '" style="--n:' + n + ';--r:' + QRANG[i][0] + ';--rt:' + QRANG[i][1] + '"><b>' + nom +
+        (tam ? ' ✓' : san ? ' ' + y + '/' + n : '') + '</b><span class="qkt"><span class="qkf" style="width:' + (j * 100 / n).toFixed(1) + '%"></span>' + bel + '</span></div>';
     }).join('');
   }
   /* kirishli darsda savol kartasining tepasi: «Савол N / M · Тўғри» o'rnida — 3 bo'lim chizig'i (sahifa qans uchun .qhd yashirin turadi) */
@@ -268,17 +267,36 @@
     var q = QZ[qi];
     return '<div class="qnv qkn"><button onclick="qgo(-1)"' + (qi == 0 ? ' disabled' : '') + '>‹</button><div class="qkz" id="qkz">' + zol(hovuz(), q ? hk(q) : '', q ? qv(q) : 0) +
       '</div><button onclick="qgo(1)">›</button><span class="qhd" hidden><span></span><span></span></span></div>' +
-      (q ? '<div class="qkm"><b>' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span></div>' : '');
+      (q ? '<div class="qkm">' + (qaytami(qi) ? '<b style="color:#dc2626">Хатолар</b> — <span>қайта ечиш</span>' :
+        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') + '</div>' : '');
+  }
+  /* shu yo'lda oldinroq chiqqan savol qayta chiqyaptimi (xatolar oxirida qayta so'raladi) */
+  function qaytami(i) {
+    var k = QZ[i] ? hk(QZ[i]) : '';
+    for (var j = 0; j < i; j++) if (hk(QZ[j]) === k) return true;
+    return false;
   }
   function yangila() { var e = document.getElementById('qkz'), q = QZ[qi]; if (e && q && kirmi()) e.innerHTML = zol(hovuz(), hk(q), qv(q)); }
-  /* kirishli dars natijasi: shu kirish, xatolar, qavatlar holati, «Давом этиш (N та)» yoki «Ҳаммаси ечилди» + «Такрорлаш» */
+  /* kirishli dars natijasi (bitta yo'l, 29.11.2026): javobsiz savol qolgan bo'lsa (qayta yuklash) — o'sha savolga; shu yo'lda xato
+     bo'lsa — oxiriga bir marta qayta qo'shiladi; keyin natija: xatolar, chiziq (son bilan), «Ҳаммаси ечилди» + «Такрорлаш» yoki
+     «Хатоларни қайта ечиш (N та)» */
   function res() {
     kir(QZ);
-    var B = hovuz(), mis = QZ.filter(function (q) { return q.ch != null && !q.ok; }), sc = QZ.filter(function (q) { return q.ok; }).length;
+    for (var u = 0; u < QZ.length; u++) if (QZ[u].ch == null) { qi = u; qshow(); return; }
+    var bor = {}, qaytgan = QZ.some(function (q) { var k = hk(q); if (bor[k]) return true; bor[k] = 1; return false; });
+    var X = QZ.filter(function (q) { return q.ch != null && !q.ok; });
+    if (!qaytgan && X.length) {
+      var st = QZ.length;
+      X.forEach(function (q) { QZ.push({ l: q.l, w: q.w, t: q.t, k: q.k, o: q.t ? (ops(kk(q), q.t) || q.o) : q.o, ch: null, ok: false }); });
+      qi = st; qshow(); return;
+    }
+    var B = hovuz(), so = {}; QZ.forEach(function (q) { so[hk(q)] = q; });   /* har savolning oxirgi javobi */
+    var mis = Object.keys(so).map(function (k) { return so[k]; }).filter(function (q) { return !q.ok; }),
+        sc = Object.keys(so).filter(function (k) { return so[k].ok; }).length, jami = Object.keys(so).length;
     /* dars natijasi (shell.js natija80, yol.html yigish) — «Асосий» qavatdan: data-asos «to'g'ri/jami», hali tugamagan bo'lsa «-» */
     var A = B.filter(function (q) { return qv(q) === 1; }), asos = A.every(function (q) { return H[hk(q)] != null; }) ?
         A.filter(function (q) { return H[hk(q)] === 1; }).length + '/' + A.length : '-';
-    var h = '<div class="qbox"><div class="qhd"><span>Натижа</span></div>' + (QZ.length ? '<div class="qsc" data-asos="' + asos + '">' + sc + ' / ' + QZ.length + '</div>' : '');
+    var h = '<div class="qbox"><div class="qhd"><span>Натижа</span></div>' + (jami ? '<div class="qsc" data-asos="' + asos + '">' + sc + ' / ' + jami + '</div>' : '');
     if (mis.length) {
       h += '<div class="qq">Хато қилинган сўзлар:</div>';
       mis.forEach(function (q) {
@@ -287,17 +305,12 @@
       });
     }
     h += '<div class="qkr"><div class="qkz">' + zol(B, '', 0, 1) + '</div></div>';
-    var K = kirish(B), n = K.length;
-    if (!n) h += '<div class="qkd">Ҳаммаси ечилди</div>';
-    else {   /* keyingi kirishda nima bor (29.11.2026) */
-      var xt = K.filter(function (q) { return H[hk(q)] === 0; }).length;
-      h += '<div class="qkk"><b>Кейинги киришда:</b>' + (xt ? '<span class="no">Хатолар ' + xt + '</span>' : '') + QAV.map(function (nom, i) {
-        var c = K.filter(function (q) { return H[hk(q)] == null && qv(q) === i + 1; }).length;
-        return c ? '<span>' + nom + ' ' + c + '</span>' : '';
-      }).join('') + '</div>';
-    }
+    var yoq = B.filter(function (q) { return H[hk(q)] == null; }).length, xato = B.filter(function (q) { return H[hk(q)] === 0; }).length;
+    if (!yoq && !xato) h += '<div class="qkd">Ҳаммаси ечилди</div>';
     h += '<div class="qb">' + (QZ.length ? '<button onclick="qi=QZ.length-1;qshow()">‹ Саволларга қайтиш</button>' : '') +
-      (n ? '<button class="pr" onclick="qstart()">Давом этиш (' + n + ' та)</button>' : '<button class="pr" onclick="QTX.takror()">Такрорлаш</button>') + '</div></div>';
+      (yoq ? '<button class="pr" onclick="qstart()">Давом этиш</button>' :
+       xato ? '<button class="pr" onclick="qstart()">Хатоларни қайта ечиш (' + xato + ' та)</button>' :
+       '<button class="pr" onclick="QTX.takror()">Такрорлаш</button>') + '</div></div>';
     document.getElementById('p3').innerHTML = h;
   }
   function takror() { TK = 1; qstart(); }

@@ -314,13 +314,12 @@ def main():
             if ex:                                      # 19.11.2026: misoldagi belgilar ({…} so'z, {^…} jar harfi — 27.11.2026, […] «...» o'rni) — faqat sahifada, ma'lumotga belgisiz
                 r['x'] = [[re.sub(r'\{\^?|[}\[\]]', '', t) if isinstance(t, str) else t for t in e] for e in ex]
                 r['_xb'] = [e[0] if e and isinstance(e[0], str) else '' for e in ex]   # {…} o'rni — karta belgisi uchun (qavs_joy), ma'lumotga yozilmaydi
-                if e4.get('ss'):                        # 29.11.2026: erkin tarjima — «сўзма-сўз: …» (s) va tarjimadagi o'rnini bosgan so'z (m; karta shuni belgilaydi), misollar tartibida
-                    ss = []
-                    for k, e in enumerate(ex):
-                        t = e4['ss'][k] if k < len(e4['ss']) else ''
-                        mm = re.search(r'\{(?!\^)([^}]*)\}', e[1]) if t and len(e) > 1 and isinstance(e[1], str) else None
-                        ss.append({'s': t, 'm': mm.group(1) if mm else ''} if t else None)
-                    r['ss'] = ss
+                # 29.11.2026 (lugat.md 4 — «Луғат» va karta bir xil): Claude tahlil qilgan misol (arabchada {…}) — tarjimadagi belgilar aynan kartaga:
+                # [[matn, 'g'|'j'], …] (g — yashil {…}, j — jar qo'shimchasi {^…}); [] — so'z tarjimada yo'q (4-holat); None — belgisiz (kitob) misol
+                xm = [[[m.group(2), 'j' if m.group(1) else 'g'] for m in re.finditer(r'\{(\^?)([^{}]*)\}', e[1])]
+                      if len(e) > 1 and isinstance(e[0], str) and isinstance(e[1], str) and re.search(r'\{(?!\^)', e[0]) else None for e in ex]
+                if any(x is not None for x in xm):
+                    r['xm'] = xm
             vi = len(lug) - voc0                      # Eshitish Луғат yo'lagida tartib = lug'at tartibi
             if str(vi) in vl and vi in vseg:
                 if plain(vl[str(vi)][0]).split()[0].strip('.؟،') != plain(asl).split()[0].strip('.؟،'):

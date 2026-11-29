@@ -81,7 +81,7 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - «МИСОЛ» — misol kitobdan olingan va matnda yo'q bo'lsa.
   - Ruschasi: «В ТЕКСТЕ», «ПРИМЕР».
 - Arabcha doim tepada, tarjima doim ostida turadi. Ular yonma-yon qo'yilmaydi.
-- Ma'lumotda bir nechta misol bo'lishi mumkin (kitob lug'ati, takror kartasi ularni ishlatadi). Ko'rinishda baribir bittasi chiqadi. Tanlash tartibi:
+- Ma'lumotda bir nechta misol bo'lishi mumkin (kitob lug'ati, takror kartasi ularni ishlatadi). Ko'rinishda baribir bittasi chiqadi. Tanlash tartibi — **tahlil qilingan (yashil belgili) misollar orasidan** (29.11.2026: kitob misollari orasida so'zning o'zi yo'q dialog gapi chiqib qolardi — 11 جَمِيلَةٌ, 14 تَمَامٌ, 70 قَدْ va b.), belgilisi bo'lmasa — hammasidan:
   1. jar harfi belgilangan misol;
   2. bo'lmasa, dars matnidagi misol;
   3. bo'lmasa, birinchi misol.
@@ -90,26 +90,26 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - `{^…}` — jar harfi va tarjimadagi unga mos qo'shimcha (to'q sariq). Masalan: `{بَارَكَ} اللَّهُ {^فِي}كَ` — `Аллоҳ сиз{^га} {барака берсин}`.
   - Belgisiz (kitob) misolda so'zni kod o'zi topib yashil qiladi. Qavsdagi boshqaruv qidirilmaydi.
   - Jar harfi misolda bo'lmasa, to'q sariq rang yo'q.
-- **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan, lug'atdagi «етмоқ» ga o'xshamaydi, takror kartasi esa ildiz bo'yicha ikkinchi yarmidagi «етиши»ni — boshqa fe'lning tarjimasini — belgilardi). Mexanik (so'z o'rni, tartibi yoki ildizi bo'yicha) belgilanmaydi. Tartib:
-  1. Tarjimada so'zning aniq jufti bo'lsa — o'sha belgilanadi (so'z + uning qo'shimchasi). Gapda so'z bir necha marta kelsa — har biri o'z tarjimasiga.
-  2. Ustoz erkin tarjima qilgan bo'lsa — tarjimadagi o'rnini bosgan so'z yashil, misol ostida kichik qator: **arabcha so'z (gapdagidek yashil) — «сўзма-сўз: …»** (ruschasi «дословно: …»). Masalan: «…юз доллар {бўлса}…» + «تَبْلُغُ — сўзма-сўз: етади». Qator arabcha so'z bilan boshlanadi (o'sha kuni, foydalanuvchi: «so'zma-so'z tagiga tushib qolgan — qaysi so'zni aytayotganini qayerdan biladi?», «kelajakda ham … yaxshiroq yo'l»): har yozuv bitta so'z haqida — qator ko'pi bilan bitta, gapda bunday so'z bir nechta bo'lsa ham adashmaydi.
-  3. So'z tarjimada umuman tushib qolgan bo'lsa — tarjimada yashil yo'q, qator: «arabcha so'z — сўзма-сўз: … (таржимада йўқ)».
-  - Takror kartasida (o'zbekcha tomoni faqat o'zbekcha) — «сўзма-сўз: …» arabcha so'zsiz; karta bitta so'z haqida, so'z tepada turadi.
-  4. **Tarjima o'zgartirilmaydi** (foydalanuvchi: «buni ustoz tarjima qilgan-ku, demak so'zma-so'z ma'nosini yozib qo'yishlik yaxshi»). Boshqa so'zning tarjimasi (ma'nosi yaqin bo'lsa ham, masalan تَصِلُ ning «етиши»si) belgilanmaydi.
-  - Izoh faqat kerakli joyda — aniq jufti bor so'zda yozilmaydi.
-  - Bir xil ko'rinish hamma joyda: «Луғат» yorlig'i va takror kartasi (karta `ss` bo'lsa ildiz bo'yicha qidirmaydi, «Луғат»dagi yashil so'zni aniq belgilaydi).
+- **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan edi, takror kartasi esa ildiz bo'yicha ikkinchi yarmidagi «етиши»ni — boshqa fe'l (تَصِلُ) tarjimasini — belgilardi). Mexanik (so'z o'rni, tartibi yoki ildizi bo'yicha) belgilanmaydi. Yashil — **shu so'z ustoz tarjimasining qayerida berilgani**. To'rt holat:
+  1. **Tarjimada aynan o'sha so'z bor** — o'sha belgilanadi (so'z + uning qo'shimchasi). Gapda so'z bir necha marta kelsa — har biri o'z tarjimasiga.
+  2. **Ma'no bir xil, ustoz gapni boshqacha tuzgan** — o'rnini bosgan so'z belgilanadi: تَبْلُغُ → «…юз доллар {бўлса}…». Lug'aviy ma'no («етмоқ») tepada turibdi — o'quvchi ikkalasini birga ko'radi.
+  3. **Ko'chma ma'no** (so'z matnda boshqa ma'noda) — yozuvning 1-ma'nosi matndagi ma'no, tarjimada o'sha belgilanadi; lug'aviy ma'no pastda kichik kulrang (3-bo'lim). Masalan, 99-dars اِبْنٌ: «(юрт) фарзанди — фуқаро», pastda «ўғил», tarjimada «{фуқаро}ларига».
+  4. **So'z tarjimada umuman yo'q** — tarjimada belgi yo'q, faqat arabcha so'z yashil.
+  - **Tarjima o'zgartirilmaydi** (foydalanuvchi: «buni ustoz tarjima qilgan-ku»). Boshqa so'zning tarjimasi (ma'nosi yaqin bo'lsa ham) belgilanmaydi.
+  - **Qo'shimcha izoh qatori yo'q** (o'sha kuni sinab ko'rilgan «сўзма-сўз: …» qatori olib tashlandi — foydalanuvchi: «matnni ko'rib, pastdagi ma'noda qaysi joyda kelyapganini bilayotgan odamni chalg'itadi»); bosganda chiqadigan oyna ham yo'q — lug'aviy ma'no yozuvning o'zida.
+  - **Bir xil hamma joyda:** «Луғат» yorlig'i va takror kartasi bitta belgidan oladi — karta tahlil qilingan misolda (arabchada `{…}` bor) tarjimadagi `{…}` / `{^…}` ni aynan belgilaydi, ildiz bo'yicha qidirmaydi (`takror.html trAniq`, `data/lugat.json` `xm`).
 
 ## 5. Ranglar
 | Rang | Nima |
 |---|---|
 | yashil | so'z va tarjimadagi ma'nosi (misolda) |
 | to'q sariq | jar harfi: tepadagi `(فِي ..)`, ma'nodagi «(...да)», misoldagi harf va qo'shimcha — bitta rang, bir-biriga bog'lanadi |
-| kulrang, kichik | `ج`, `مؤ.`, ma'no raqami, boshqa ma'nolar, «МАТНДА» sarlavhasi, «икки мафъулли», «музаккар»/«муаннас» yorlig'i, «сўзма-сўз: …» |
+| kulrang, kichik | `ج`, `مؤ.`, ma'no raqami, boshqa ma'nolar, «МАТНДА» sarlavhasi, «икки мафъулли», «музаккар»/«муаннас» yorlig'i |
 
 Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
 
 ## 6. Qayerda turadi
-- **Ma'lumot:** `N.html` dagi `VOC` — `[kn, yozuv, [ma'nolar], [[arabcha, tarjima]…], {y, w, ay, asl, mq, ss…}]` (`ss` — «сўзма-сўз» ro'yxati, misollar tartibida; manbada — `vocNN.py` `ss=[…]`). Undan `src/build/ajrat.py` `data/lugat.json` ni yasaydi.
+- **Ma'lumot:** `N.html` dagi `VOC` — `[kn, yozuv, [ma'nolar], [[arabcha, tarjima]…], {y, w, ay, asl, mq…}]`. Undan `src/build/ajrat.py` `data/lugat.json` ni yasaydi.
 - **Ko'rinish:** `shell.js` — `tuz()` (ma'no, ج/مؤ., misol tanlash, «МАТНДА»), `bosh()` (qavs), `belgi()` (`{…}`, `{^…}`), `matnda()`, `topib()`. Kod ikkala til uchun bitta.
 - **Manba:** yangi darslar — `src/build/scratchpad/aNN/vocNN.py`; kitob lug'ati darslari — `lq/kNN.py` (`SILA`), `lq/bNN.txt`.
 - **Bir martalik tuzatish (27.11.2026):** `src/build/lugat_jar.py`.
@@ -123,11 +123,12 @@ Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
   - Gap 14 so'zdan uzun bo'lsa, vergulgacha qisqartiriladi. Tarjima `TR` dan olinadi.
   - Ruscha darsda tarjima `src/ru/dNN.json` dan olinadi.
   - Kitob misollari o'chirilmaydi.
-- Diqqat: `kitob_hamma.py` yoki `vocNN.py` qayta ishga tushirilsa, keyin `lugat_jar.py`, `lugat_misol.py`, `lugat_harf.py` va `lugat_yangi_mano.py` ham ishga tushiriladi. Hammasi qayta ishlatilsa hech narsani buzmaydi. Sabab: `ay` bilan bog'langan qator yozuvni bog'langan so'zdan oladi.
+- **Yashil belgilar (29.11.2026):** `src/build/lugat-belgi.json` — Claude tahlili natijasi (yozuv raqami, misolning belgisiz arabchasi, belgilangan arabcha va tarjima), `src/build/lugat_belgi.py` qo'llaydi (N.html va outputs). Tarjima matnini o'zgartirmaydi — faqat belgilar; belgisiz matn mos kelmasa tegmaydi.
+- Diqqat: `kitob_hamma.py` yoki `vocNN.py` qayta ishga tushirilsa, keyin `lugat_jar.py`, `lugat_misol.py`, `lugat_harf.py`, `lugat_yangi_mano.py` va oxirida `lugat_belgi.py` ham ishga tushiriladi. Hammasi qayta ishlatilsa hech narsani buzmaydi. Sabab: `ay` bilan bog'langan qator yozuvni bog'langan so'zdan oladi.
 
 ## 6a. Yangi dars lug'ati — qadamlar (`yangi-dars` skilli shu yerga havola qiladi)
 1. `src/build/scratchpad/dNN/vocNN.py` — shu fayldagi 1–4-bo'limlar bo'yicha: hamma so'z, birlik/ko'plik/muannas bitta qatorda, fe'l 4 shakl, boshqaruv faqat matndagi jar harfi bilan, ikki maf'ul — `(هُ هُ)`, matndagi ma'no birinchi, misol matndan; jar harfli misolda `{^…}`.
-2. Sahifa yig'ilgach: `python3 src/build/lugat_jar.py`, `python3 src/build/lugat_misol.py`, `python3 src/build/lugat_harf.py` (yangi ma'no chiqsa — `HM` va `KARTA` ga qator, 3a), kerak bo'lsa `src/build/lugat_yangi_mano.py` (8). Hammasi qayta ishga tushirilsa ham buzilmaydi.
+2. Sahifa yig'ilgach: `python3 src/build/lugat_jar.py`, `python3 src/build/lugat_misol.py` (`DARSLAR` ga yangi dars raqami qo'shiladi), `python3 src/build/lugat_harf.py` (yangi ma'no chiqsa — `HM` va `KARTA` ga qator, 3a), kerak bo'lsa `src/build/lugat_yangi_mano.py` (8), oxirida `python3 src/build/lugat_belgi.py`. Hammasi qayta ishga tushirilsa ham buzilmaydi.
 3. `python3 src/build/ajrat.py` → `python3 src/build/tekshir_data.py` (xatosiz).
 4. Pastdagi 7-bo'lim tekshiruvi.
 
@@ -135,8 +136,18 @@ Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
 1. Jar belgisi bor har fe'lni ko'rib chiqish: harf misolda bormi? Yo'q bo'lsa, dars matnida bormi? Matnda ham yo'q bo'lsa, belgi qo'yilmaydi.
 2. Misol matndan olinganmi? «МИСОЛ» chiqadigan yozuvlar ro'yxati: `node` + Playwright bilan sahifadagi `.la-mt` sanaladi. Namuna skriptlar — `src/build/scratchpad/lt/`.
 3. Jar harfli misolda `{^…}` ikkala tomonda ham bormi: arabchada harf, tarjimada qo'shimcha.
+4. **Har yozuvning yashil belgisi tahlil qilinganmi** (4-bo'lim, to'rt holat): ko'rinadigan misolda arabcha so'z `{…}` bilan, tarjimada uning o'rni `{…}` bilan (yoki 4-holat — tarjimada yo'q). Yangi dars lug'atida `vocNN.py` `uzm` bilan qo'yiladi; har biri qo'lda o'ylab tekshiriladi — tarjimaning ЎЗ moslashi (`TR`) yordamchi, lekin hal qiluvchi emas.
 
-## 8. Holat va qolgan ish (27.11.2026 oxiri)
+## 8. Holat va qolgan ish
+**29.11.2026 tekshiruvi** (foydalanuvchi: «hamma darslarni lug'atini bir xil qilish kerak … eski versiyada qolib ketganlari bor»): 29 dars, 1932 yozuv.
+- 1708 yozuvda ko'rinadigan misol tahlil qilingan: arabchada so'z yashil, tarjimada uning o'rni yashil (13 tasi 4-holat — tarjimada yo'q: zoida بِ، مَا, olmosh qo'shimchalari).
+- Tuzatilgani: 246 yozuvda misol belgisiz edi (kitob darslari 1–14, 70–74, 91, 93) — belgi qo'yildi; 10 yozuvda tarjimada belgi yo'q edi — qo'yildi; 93 ta shubhali belgi qayta ko'rildi: 34 tasi tuzatildi (masalan, jar harfida butun so'z o'rniga qo'shimcha — «семизлик{ка}»; zoida بِ ga «яхшиман», وَ (шу сабаб) ga «тўғри эмас» belgilangan edi), 59 tasi to'g'ri chiqdi; 9 yozuvda ko'rinadigan misolda so'zning o'zi yo'q edi (kitob dialogi) — so'z bor misol tanlandi; 13, 14-darslarda 8 so'zga matndan misol qo'shildi (`lugat_misol.py` `DARSLAR` da 13, 14 yo'q edi).
+- Takror kartasi endi «Луғат»dagi belgini aynan oladi (`xm`), 1708 yozuvda.
+- Misolsiz: 224 (bog'lovchi harflar 3a va matnda uchramaydigan so'zlar — sonlar, nisbalar).
+- **Qolgan ish:** ruscha darslar (1–14) tarjimasida yashil belgi yo'q — arabchasi belgili, ruschasi belgisiz; foydalanuvchi so'rasa — `src/ru/dNN.json` misol tarjimalariga.
+- Amr ishlatilmaydigan fe'llar uch shakl bilan qoldi (حَدَثَ – يَحْدُثُ – حُدُوثٌ; وَجَبَ – يَجِبُ – وُجُوبٌ) — katta lug'atlarda ham shunday.
+
+**27.11.2026 oxiri:**
 - **Misollar:**
   - 1520 yozuvda misol dars matnidan;
   - 86 bog'lovchi harf misolsiz (3a);

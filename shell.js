@@ -1007,7 +1007,7 @@ document.addEventListener('click', function (e) {
     '#p2 .g.la .exs{margin:6px 0 0 40px;padding-top:4px}' +
     '#p2 .g.la .la-mt{font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--mu);margin:0 0 6px 2px}' +
     '#p2 .g.la .eb{display:block;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--bd) 70%,var(--bg));border:0}#p2 .g.la .eb.la-yo{display:none}' +
-    '#p2 .g.la .eb .ar2{font-size:21px;line-height:1.6;text-align:right}#p2 .g.la .eb .ex{margin:2px 0 0;font-size:14px}#p2 .g.la .eb .la-ss{margin:6px 0 0;font-size:13.5px;line-height:1.5;color:var(--mu)}#p2 .g.la .eb .la-ssa{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:19px;line-height:1.3;padding:0 3px}' +
+    '#p2 .g.la .eb .ar2{font-size:21px;line-height:1.6;text-align:right}#p2 .g.la .eb .ex{margin:2px 0 0;font-size:14px}' +
     /* jar harfi (27.11.2026): tepadagi «(فِي ..)», ma'nodagi «(...да)», misolda harf va o'zbekcha qo'shimcha — bitta to'q sariq rangda */
     '#p2 .g.la{--jr:#c0570f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p2 .g.la{--jr:#f2a35e}}:root[data-theme="dark"] #p2 .g.la{--jr:#f2a35e}' +
     '#p2 .g.la .la-p.jr,#p2 .g.la .la-ju{color:var(--jr)}' +
@@ -1059,21 +1059,14 @@ document.addEventListener('click', function (e) {
       var q = VOC[hamma.indexOf(g)] || [];
       var ebs = [].slice.call(g.querySelectorAll('.eb')), bir = null;
       if (ebs.length) {                                /* bitta misol (27.11.2026): dars matnidagisi (jar belgilisi oldin) → jar belgilisi → birinchisi */
-        var jrb = function (e) { return /\{\^/.test(e.textContent); }, mt = ebs.filter(matnda);
-        bir = mt.filter(jrb)[0] || mt[0] || ebs.filter(jrb)[0] || ebs[0];
+        /* 29.11.2026 (lugat.md 4): tahlil qilingan (yashil belgili) misol ustun — kitob misollari orasida so'zning o'zi yo'q gap chiqib qolmasin
+           (11 جَمِيلَةٌ, 14 تَمَامٌ, 70 قَدْ … da dialogning boshqa gapi ko'rinardi) */
+        var bel = function (e) { return /\{(?!\^)/.test(e.textContent); }, eb2 = ebs.filter(bel).length ? ebs.filter(bel) : ebs;
+        var jrb = function (e) { return /\{\^/.test(e.textContent); }, mt = eb2.filter(matnda);
+        bir = mt.filter(jrb)[0] || mt[0] || eb2.filter(jrb)[0] || eb2[0];
         ebs.forEach(function (e) { if (e !== bir) e.classList.add('la-yo'); });
         var exs = g.querySelector('.exs');
         if (exs && !exs.querySelector('.la-mt')) exs.insertAdjacentHTML('afterbegin', '<div class="la-mt">' + (matnda(bir) ? 'МАТНДА' : 'МИСОЛ') + '</div>');
-        /* 29.11.2026 (foydalanuvchi: «ustoz tarjima qilgan-ku, demak so'zma-so'z ma'nosini yozib qo'yishlik yaxshi»; docs/qoidalar/lugat.md 4):
-           erkin tarjimada so'zning o'rnini bosgan so'z yashil, ostida kichik kulrang «сўзма-сўз: …» (VOC 5-qismi "ss" — misollar tartibida) */
-        /* o'sha kuni (foydalanuvchi: «so'zma-so'z tagiga tushib qolgan — qaysi so'zni aytayotganini qayerdan biladi?», «kelajakda … yaxshiroq yo'l»):
-           qator arabcha so'z bilan boshlanadi (gapdagidek yashil) — har holatda bog'lanadi; tarjimada jufti yo'q bo'lsa «(таржимада йўқ)» */
-        var ki = ebs.indexOf(bir), ssk = e && e.ss && e.ss[ki], mx = (q[3] || [])[ki] || [];
-        if (ssk && !bir.querySelector('.la-ss')) {
-          var sa = /\{(?!\^)([^}]*)\}/.exec(mx[0] || ''), yoq = !/\{(?!\^)[^}]*\}/.test(mx[1] || '');
-          bir.insertAdjacentHTML('beforeend', '<div class="la-ss">' + (sa ? '<bdi class="la-g la-ssa" lang="ar" dir="rtl">' + sa[1] + '</bdi> — ' : '') +
-            (RU ? 'дословно: ' : 'сўзма-сўз: ') + ssk + (yoq ? (RU ? ' (в переводе нет)' : ' (таржимада йўқ)') : '') + '</div>');
-        }
       }
       ebs.forEach(function (eb) {
         var a2 = eb.querySelector('.ar2');               /* belgisiz (kitob) misolda so'z o'zi topiladi; «{^…}» (jar harfi) bunga xalal bermaydi */

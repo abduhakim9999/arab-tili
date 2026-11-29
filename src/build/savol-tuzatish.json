@@ -4754,8 +4754,113 @@
   },
   "96": {
     "qur": {
-      "8-8": "«كُلِّيَّةِ — جَامِعَةِ дан бадал» 5-7 bilan bir xil.",
-      "13-0": "عَفْواً — ёдланган ибора."
+      "13-0": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): yodlangan ibora (عَفْواً).",
+      "6-3": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): mahzuf mavsuf sifati — 6-qatorda «Бўш жой».",
+      "7-9": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): أَنْ nasbi — takror; 7-qatorda boshqa savollar.",
+      "10-8": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): oddiy harakat savoli.",
+      "12-13": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): أَنْ nasbi — takror.",
+      "12-15": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): badal — 10-6 da so'raldi; 12-qatorda كَانَ zanjiri."
+    },
+    "tur": {
+      "5-7": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун жар?",
+        "o": [
+          "Жар ҳарфидан кейин келгани учун",
+          "Музофун илайҳ бўлгани учун",
+          "Бадал бўлгани учун"
+        ],
+        "j": "Бадал бўлгани учун",
+        "iz": "كُلِّيَّةِ — جَامِعَةِ дан бадал (бадали баъз: бутуннинг бир қисми — университетнинг факултети), шунинг учун у каби жар.",
+        "bq": 3,
+        "qv": 1,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): darsning mavzusi — badali ba'z (grammatika fayli 7, 96-dars), darsda 2 joy (5, 8); to'plam 91-dars 11-0. Tuzoq — «Музофун илайҳ». Avval harakat savoli (QOV). 8-8 (xuddi shu badal) — harakat savoli bo'lib qaytdi (O'qish bosqichi; avvalgi «5-7 bilan bir xil» sababi endi yo'q — 5-7 «Нима учун?» turida)."
+      },
+      "7-14": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "أَنَّ нинг хабари",
+          "Мубтадо",
+          "Фоил"
+        ],
+        "j": "أَنَّ нинг хабари",
+        "iz": "لُغَةُ — أَنَّ нинг хабари, раф; исми — هَا (араб тили). لِأَنَّهَا — «чунки у …».",
+        "bq": 3,
+        "qv": 1,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): أَنَّ (لِأَنَّ) xabari; tuzoq — «Мубтадо». Avval harakat savoli (QOV)."
+      },
+      "12-0": {
+        "t": "v",
+        "p": "أَكُونُ",
+        "s": "Белгиланган феъл қандай феъл?",
+        "o": [
+          "كَانَ нинг музориси (ноқис)",
+          "Тўлиқ феъл",
+          "Мажҳул феъл"
+        ],
+        "j": "كَانَ нинг музориси (ноқис)",
+        "iz": "أَكُونُ — كَانَ нинг музориси (سَ — келаси замон): исми — яширин أَنَا, хабари — مُدَرِّساً.",
+        "bq": 2,
+        "qv": 1,
+        "z": "k",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): كَانَ muzorisi (71-dars تَكُونَ). Zanjir k 1; qismli سَأَكُونُ — faqat أَكُونُ. Izohda xabar nasbi aytilmaydi — 12-1 da."
+      },
+      "12-1": {
+        "t": "s",
+        "j": "12-0",
+        "s": "Белгиланган сўзни насб қилган сўзни гапдан босинг",
+        "iz": "مُدَرِّساً — أَكُونُ нинг хабари, шунинг учун насб («ўқитувчи бўламан»).",
+        "bq": 4,
+        "qv": 1,
+        "z": "k",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir k 2: bog'lanish (TRK: 12-0); tuzoq — keyingi أَنْ, أَعْرِفَ. Avval harakat savoli (QOV)."
+      },
+      "10-6": {
+        "t": "s",
+        "j": "10-3",
+        "s": "Белгиланган сўз қайси сўздан бадал? Ўша сўзни босинг",
+        "iz": "النَّحْوِ — عُلُومِ дан бадал (батафсил бадал: «илмлар»ни санаб беради), шунинг учун жар; الصَّرْفِ, الْبَلَاغَةِ — унга маътуф.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): «Жуфтини топ» — batafsil badal; tuzoq — yonidagi اللُّغَةِ, الْعَرَبِيَّةِ (jar). Avval harakat savoli (QOV)."
+      },
+      "6-0": {
+        "t": "b",
+        "o": [
+          "وَلَكِنَّكَ",
+          "وَلَكِنَّكِ",
+          "وَلَكِنَّهُ"
+        ],
+        "j": "وَلَكِنَّكَ",
+        "iz": "Феъл تَعْرِفُ — «сен (эркак) биласан»: шунинг учун لَكِنَّ нинг исми — كَ. Аёлга — وَلَكِنَّكِ تَعْرِفِينَ, учинчи шахсга — وَلَكِنَّهُ يَعْرِفُ.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): qo'llash (qolip 5, «Бўш жой»): لَكِنَّ ismi — zamir mosligi; ishora gapda (تَعْرِفُ). Qatorda boshqa savol yo'q (6-3 chiqarildi)."
+      },
+      "7-19": {
+        "t": "f",
+        "s": "Гапдаги ноиби фоилни топинг",
+        "iz": "الْقُرْآنُ — мажҳул феъл يُفْهَمُ нинг ноиби фоили: фоил айтилмагани учун унинг ўрнини олган, раф.",
+        "qv": 3,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy — majhul + noibi fo'il (to'liq mavzu 99-darsda; to'plam 99-dars 6-5); gapda noibi fo'il bitta. Avval harakat savoli (QOV)."
+      },
+      "4-1": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Жар ўринда",
+        "iz": "أَيْنَ — исм истифҳом, фатҳага мабний: إِلَى дан кейин келгани учун жар ўринда («қаерга?»).",
+        "qv": 3,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): nozik joy — إِلَى أَيْنَ (grammatika fayli 7, 96-dars): odatda أَيْنَ zarf (nasb o'rinda); tuzoq — «Насб ўринда»."
+      }
+    },
+    "kir": {
+      "qv": {
+        "8-8": 2
+      }
     }
   },
   "97": {

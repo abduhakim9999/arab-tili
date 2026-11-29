@@ -1367,8 +1367,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      belgilanardi), «Луғат»dagi yashil so'z (`ss.m`) aynan belgilanadi, ostida «сўзма-сўз: …» */
   function trSS(r, tr, ss, p) {
     var M = '\u2063', i = ss.m ? tr.indexOf(ss.m) : -1;
-    var t = i < 0 ? trHtml(r, tr, p) : M + esc(tr.slice(0, i)) + M + '<span class="tq-th">' + M + esc(ss.m) + M + '</span>' + M + esc(tr.slice(i + ss.m.length)) + M;
-    return t + '<span class="tq-ss">сўзма-сўз: ' + esc(ss.s) + '</span>';
+    var t = !ss.m ? M + esc(tr) + M : i < 0 ? trHtml(r, tr, p) : M + esc(tr.slice(0, i)) + M + '<span class="tq-th">' + M + esc(ss.m) + M + '</span>' + M + esc(tr.slice(i + ss.m.length)) + M;
+    return t + '<span class="tq-ss">сўзма-сўз: ' + esc(ss.s) + (ss.m ? '' : ' (таржимада йўқ)') + '</span>';   /* jufti yo'q — belgisiz (o'zak bo'yicha boshqa so'z belgilanmasin) */
   }
   function trHtml(r, tr, p) {
     var q = trQism(r, tr);

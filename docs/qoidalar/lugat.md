@@ -92,8 +92,9 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - Jar harfi misolda bo'lmasa, to'q sariq rang yo'q.
 - **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan, lug'atdagi «етмоқ» ga o'xshamaydi, takror kartasi esa ildiz bo'yicha ikkinchi yarmidagi «етиши»ni — boshqa fe'lning tarjimasini — belgilardi). Mexanik (so'z o'rni, tartibi yoki ildizi bo'yicha) belgilanmaydi. Tartib:
   1. Tarjimada so'zning aniq jufti bo'lsa — o'sha belgilanadi (so'z + uning qo'shimchasi). Gapda so'z bir necha marta kelsa — har biri o'z tarjimasiga.
-  2. Ustoz erkin tarjima qilgan bo'lsa — tarjimadagi o'rnini bosgan so'z yashil, misol ostida kichik kulrang «сўзма-сўз: …» (ruschasi «дословно: …»). Masalan, تَبْلُغُ: «…юз доллар {бўлса}…» + «сўзма-сўз: етади».
-  3. So'z tarjimada umuman tushib qolgan bo'lsa — yashil yo'q, faqat «сўзма-сўз: …».
+  2. Ustoz erkin tarjima qilgan bo'lsa — tarjimadagi o'rnini bosgan so'z yashil, misol ostida kichik qator: **arabcha so'z (gapdagidek yashil) — «сўзма-сўз: …»** (ruschasi «дословно: …»). Masalan: «…юз доллар {бўлса}…» + «تَبْلُغُ — сўзма-сўз: етади». Qator arabcha so'z bilan boshlanadi (o'sha kuni, foydalanuvchi: «so'zma-so'z tagiga tushib qolgan — qaysi so'zni aytayotganini qayerdan biladi?», «kelajakda ham … yaxshiroq yo'l»): har yozuv bitta so'z haqida — qator ko'pi bilan bitta, gapda bunday so'z bir nechta bo'lsa ham adashmaydi.
+  3. So'z tarjimada umuman tushib qolgan bo'lsa — tarjimada yashil yo'q, qator: «arabcha so'z — сўзма-сўз: … (таржимада йўқ)».
+  - Takror kartasida (o'zbekcha tomoni faqat o'zbekcha) — «сўзма-сўз: …» arabcha so'zsiz; karta bitta so'z haqida, so'z tepada turadi.
   4. **Tarjima o'zgartirilmaydi** (foydalanuvchi: «buni ustoz tarjima qilgan-ku, demak so'zma-so'z ma'nosini yozib qo'yishlik yaxshi»). Boshqa so'zning tarjimasi (ma'nosi yaqin bo'lsa ham, masalan تَصِلُ ning «етиши»si) belgilanmaydi.
   - Izoh faqat kerakli joyda — aniq jufti bor so'zda yozilmaydi.
   - Bir xil ko'rinish hamma joyda: «Луғат» yorlig'i va takror kartasi (karta `ss` bo'lsa ildiz bo'yicha qidirmaydi, «Луғат»dagi yashil so'zni aniq belgilaydi).

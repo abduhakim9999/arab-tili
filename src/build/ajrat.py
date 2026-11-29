@@ -118,20 +118,25 @@ JS = """() => {
             tr: ((typeof TR !== 'undefined' && TR[i]) || []).map(function(t){return t[0]}).join(' ')};
   });
   var TU = (typeof QTUR !== 'undefined' && window.QTX) ? QTUR : {};
-  var q = qpool().filter(function(p){ return !TU[p.l + '-' + p.w]; }).map(function(p){
+  /* 28.11.2026: kalit «qator-so'z~n» — shu so'zga yana savol; «_kir» — kirishli dars (savol.js) */
+  var KL = Object.keys(TU).filter(function(k){ return k.charAt(0) !== '_'; }), AS = {};
+  KL.forEach(function(k){ AS[k.split('~')[0]] = 1; });
+  var q = qpool().filter(function(p){ return !AS[p.l + '-' + p.w]; }).map(function(p){
     var k = p.l + '-' + p.w, o = get(k), ops = qends(k);
     return {k: k, l: p.l, w: p.w, v: o.v,
             ops: ops.map(function(x){return [x.w, x.c, x.lb || QV[x.c][2]]}),
-            am: TRK[k] || null, qm: (typeof QMP !== 'undefined' && QMP[k]) || []};
+            am: TRK[k] || null, qm: (typeof QMP !== 'undefined' && QMP[k]) || [],
+            qv: window.QTX && QTX.qv ? QTX.qv({l: p.l, w: p.w}) : 1};
   });
   /* yangi savol turlari (savol.js, 26.11.2026): sahifaning o'z QTX.ops bilan — variant tartibi sahifadagidek */
-  var t = Object.keys(TU).map(function(k){
-    var p = k.split('-'), d = TU[k], o = QTX.ops(k, d.t) || [];
-    return {k: k, l: +p[0], w: +p[1], t: d.t, s: QTX.savol({l: +p[0], w: +p[1], t: d.t}),
+  var t = KL.map(function(k){
+    var b = k.split('~')[0], p = b.split('-'), d = TU[k], o = QTX.ops(k, d.t) || [], qq = {k: k, l: +p[0], w: +p[1], t: d.t};
+    return {k: k, l: +p[0], w: +p[1], t: d.t, s: QTX.savol(qq),
             o: o.map(function(x){ return x.w; }), ok: o.map(function(x){ return x.k || ''; }),
-            to: o.map(function(x){ return !!x.ok; }).indexOf(true), iz: QTX.iz({l: +p[0], w: +p[1]}), v: get(k).v, x: d.x || '', bq: QTX.bq ? QTX.bq({l: +p[0], w: +p[1], t: d.t}) : 0};
+            to: o.map(function(x){ return !!x.ok; }).indexOf(true), iz: QTX.iz(qq), v: get(b).v, x: d.x || '', bq: QTX.bq ? QTX.bq(qq) : 0,
+            p: d.p || '', qv: QTX.qv ? QTX.qv(qq) : 1};
   });
-  return {lines: lines, q: q, t: t};
+  return {lines: lines, q: q, t: t, kir: !!TU._kir};
 }"""
 
 
@@ -362,6 +367,8 @@ def main():
                     r['oldgap'] = lines[hl]['w']       # hukm bergan so'z boshqa qatorda
             if q['qm']:
                 r['q'] = q['qm']
+            if P.get('kir'):                      # kirishli dars (28.11.2026): qavat — yol.html dars natijasi «Асосий» bo'yicha
+                r['qv'] = q.get('qv') or 1
             msh.append(r)
             nq += 1
         # --- yangi savol turlari (savol.js; docs/texnik/23-savollar.md): «t» ro'yxati — yol.html dars natijasini shu bilan baholaydi
@@ -369,6 +376,8 @@ def main():
             ln = lines[q['l']]
             lp = ' '.join(plain(w[0]) for w in ln['w'])
             key = 'T|%d|%s|%d|%s' % (n, lp, q['w'], q['t'])
+            if '~' in q['k']:                       # bir so'zga bir necha savol (28.11.2026)
+                key += '|' + q['k'].split('~')[1]
             qid = idber('q', key)
             seen_q.add(key)
             if q['to'] < 0 or (len(set(q['o'])) < len(q['o']) and q['t'] not in ('s', 'f', 'x')):
@@ -383,6 +392,10 @@ def main():
                 r['bq'] = q['bq']                   # qolip bosqichi turdagidan boshqa bo'lsa (masalan, «… қўйилса» — v, 5)
             if q['iz']:
                 r['iz'] = q['iz']
+            if q.get('p'):                          # so'zning faqat shu qismi belgilanadi (28.11.2026)
+                r['p'] = q['p']
+            if P.get('kir'):
+                r['qv'] = q.get('qv') or 1
             if ln['sp']:
                 r['sp'] = ln['sp']
             if ln['tr']:
@@ -461,7 +474,8 @@ def main():
             print("TO'XTA: %d-dars lug'at %s: asl bosh yozuv emas (id %s)" % (r['d'], r['kn'], r['asl']))
             sys.exit(2)
     yoz('lugat.json', '{"v":1,"s":[', lug, ']}')
-    yoz('mashq.json', '{"v":1,"s":[', msh, '],"t":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in msht) + '\n]}')
+    KIR = [n for n in sorted(sah) if sah[n].get('kir')]   # kirishli darslar (28.11.2026; savol.js QTUR._kir)
+    yoz('mashq.json', '{"v":1,"kir":%s,"s":[' % json.dumps(KIR), msh, '],"t":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in msht) + '\n]}')
     yoz('qoida.json', '{"v":1,"guruh":%s,"s":[' % json.dumps(GUR['_guruh'], ensure_ascii=False), qrows, ']}')
     yoz('darslar.json', '{"v":1,"s":[', drs, ']}')
     with open(lock_p, 'w', encoding='utf-8') as f:

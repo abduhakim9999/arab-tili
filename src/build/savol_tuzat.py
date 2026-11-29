@@ -60,20 +60,37 @@ def yop(s, i):
 # Yangi savol turlari (savol.js) uchun sahifa kodidagi ilgaklar. «Машқ» kodi 26 darsda bir xil (26.11.2026 tekshirildi),
 # shuning uchun aniq matn almashtiriladi; topilmasa — to'xtaydi (sahifa kodi o'zgargan: ilgakni qo'lda moslang).
 KOD = [
-    ('qstart', 'QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});qi=0;',
-               'QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});if(window.QTX)QZ=QTX.plan(QZ);qi=0;'),
+    ('qstart', ('QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});qi=0;qsc=0;qshow();',
+                'QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});if(window.QTX)QZ=QTX.plan(QZ);qi=0;qsc=0;qshow();'),
+               'QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});if(window.QTX)QZ=QTX.plan(QZ);qi=0;qsc=0;if(!QZ.length){qres();return}qshow();'),
     ('qshow', 'function qshow(){\n  var q=QZ[qi]',
               'function qshow(){\n  if(window.QTX&&QZ[qi].t){QTX.show();return}\n  var q=QZ[qi]'),
+    # 28.11.2026: kirishli darsda harakat savoli kartasida ham 3 bo'lim chizig'i (QTX.nav)
+    ('qshow-kir', '\'<div class="qbox">\'+nv+\'<div class="qsv">',
+                  '\'<div class="qbox">\'+(window.QTX&&QTX.kirmi&&QTX.kirmi()?QTX.nav():nv)+\'<div class="qsv">'),
     ('qans', 'function qans(b){\n  var q=QZ[qi];',
              'function qans(b){\n  if(window.QTX&&QZ[qi].t){QTX.ans(b);return}\n  var q=QZ[qi];'),
+    # 28.11.2026: kirishli darsda (QTUR._kir) izoh to'g'ri javobda ham o'qiladi — harakat savoli ham o'zi o'tmaydi
+    ('qans-kir', 'if(q.ok){var me=q;clearTimeout(qtm);qtm=setTimeout(function(){if(QZ[qi]===me&&document.getElementById("qf"))qgo(1)},1000)}',
+                 'if(q.ok&&!(window.QTX&&QTX.kirmi&&QTX.kirmi())){var me=q;clearTimeout(qtm);qtm=setTimeout(function(){if(QZ[qi]===me&&document.getElementById("qf"))qgo(1)},1000)}'),
     ('qfb', 'function qfb(q){\n  var k=',
             'function qfb(q){\n  if(window.QTX&&q.t){QTX.fb(q);return}\n  var k='),
     ('qres', "'+(am?arw(am[1]):mainLine(k))+'",
              "'+(q.t&&window.QTX?arw(QTX.iz(q)):(am?arw(am[1]):mainLine(k)))+'"),
-    ('saveQ', 'S.q={o:QZ.map(function(q){return [q.l,q.w]}),',
-              'S.q={o:QZ.map(function(q){return q.t?[q.l,q.w,q.t]:[q.l,q.w]}),'),
-    ('tiklash', 'var k=x[0]+"-"+x[1],o=TRK[k]&&!QUR[k]?qends(k):null;if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],o:o,ch:(c==null?null:c),ok:c!=null&&o[c]&&o[c].w==get(k).v})});\n      if(okAll&&Z.length){',
-                'var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});\n      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;\n      if(okAll&&Z.length){'),
+    ('qres-kir', 'function qres(){\n  var qmis',
+                 'function qres(){\n  if(window.QTX&&QTX.kirmi&&QTX.kirmi()){QTX.res();return}\n  var qmis'),
+    ('saveQ', ('S.q={o:QZ.map(function(q){return [q.l,q.w]}),',
+               'S.q={o:QZ.map(function(q){return q.t?[q.l,q.w,q.t]:[q.l,q.w]}),'),
+              'S.q={o:QZ.map(function(q){return q.t?[q.l,q.w,q.t,q.k]:[q.l,q.w]}),'),
+    ('saveQ-kir', 'qi:qi};sv()}', 'qi:qi};if(window.QTX&&QTX.kir)S.q.k=QTX.kir(QZ);sv()}'),
+    ('tiklash', ('var k=x[0]+"-"+x[1],o=TRK[k]&&!QUR[k]?qends(k):null;if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],o:o,ch:(c==null?null:c),ok:c!=null&&o[c]&&o[c].w==get(k).v})});\n      if(okAll&&Z.length){',
+                 'var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});\n      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;\n      if(okAll&&Z.length){'),
+                'var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(x[3]||k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,k:x[3],o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});\n      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;\n      if(okAll&&Z.length){'),
+    # 29.11.2026: kirishli darsda yo'l yarim qolgan bo'lsa — avval tanlov («Давом этиш — N-савол» / «Бошидан бошлаш»)
+    ('tiklash-tanlov', 'if(S.qr)_qres();else _qshow()}',
+                       'if(S.qr)_qres();else if(!(window.QTX&&QTX.tanlov&&QTX.tanlov()))_qshow()}'),
+    ('tiklash-kir', 'if(S.q&&S.q.o&&S.q.o.length){',
+                    'if(window.QTX&&QTX.kirYuk)QTX.kirYuk(S.q&&S.q.k);if(S.q&&S.q.o&&S.q.o.length){'),
 ]
 
 
@@ -81,10 +98,14 @@ def kod(s, ish):
     for nom, eski, yangi in KOD:
         if yangi in s:
             continue
-        if s.count(eski) != 1:
-            raise SystemExit('ilgak «%s»: sahifa kodida %d marta topildi (1 bo\'lishi kerak)' % (nom, s.count(eski)))
-        s = s.replace(eski, yangi)
-        ish.append('kod ' + nom)
+        # eski — matn yoki (asl, oldingi ilgak, …): ilgak yangilansa oldingi ko'rinishi ham qabul qilinadi (28.11.2026)
+        for e in (eski if isinstance(eski, tuple) else (eski,)):
+            if s.count(e) == 1:
+                s = s.replace(e, yangi)
+                ish.append('kod ' + nom)
+                break
+        else:
+            raise SystemExit('ilgak «%s»: sahifa kodida topilmadi yoki 1 tadan ko\'p (1 bo\'lishi kerak)' % nom)
     if '<script src="savol.js"></script>' not in s:
         i = s.index('var D=[')
         j = s.rindex('<script>', 0, i)
@@ -105,7 +126,9 @@ def qolla(n, t, tekshir):
             e = s.index(';', b) + 1
             s = s[:e] + '\nvar QTUR={};' + s[e:]
         a, b, obj = joy(s, 'QTUR')
-        yangi = {k: {x: v[x] for x in ('t', 's', 'o', 'j', 'iz', 'x', 'bq') if x in v} for k, v in t['tur'].items()}
+        yangi = {k: {x: v[x] for x in ('t', 's', 'o', 'j', 'iz', 'x', 'bq', 'p', 'qv', 'z') if x in v} for k, v in t['tur'].items()}
+        if t.get('kir'):                       # kirishli dars (28.11.2026): bank + 10–12 lik kirishlar (savol.js QTUR._kir)
+            yangi['_kir'] = t['kir'] if isinstance(t['kir'], dict) else 1
         if obj != yangi:
             s = s[:a] + json.dumps(yangi, ensure_ascii=False) + s[b:]
             ish.append('QTUR %d' % len(yangi))

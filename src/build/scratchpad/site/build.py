@@ -40,7 +40,7 @@ LESSONS = [
     (99, '/mnt/user-data/outputs/lesson99/index.html', 'Мукофотларнинг турлари', 'أَنْوَاعُ الْجَوَائِزِ', 'dars99-holat', 17),
 ]
 
-LISTEN = [1, 6, 7, 8, 9, 10, 11, 12, 13, 14, 74, 90, 93, 94, 95, 96, 97, 98, 99]
+LISTEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 74, 90, 93, 94, 95, 96, 97, 98, 99]
 HDRD = '/tmp/claude-0/-home-claude/d13da55d-9a5a-5fc0-96fe-93eeb8284943/scratchpad/hdr'
 HCFG = json.load(open(HDRD + '/hcfg.json'))
 DROP0 = {70, 74, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99}

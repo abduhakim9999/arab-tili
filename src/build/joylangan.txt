@@ -17,7 +17,7 @@ tayyor-chi-yuklama be1ac1bd83fa895fff3c55949e548373ca0b52b8
 tayyor-dars-11-12 1df77d2f81fa44121e3362400cc40a1245534acc
 tayyor-dars-otdi a936f0473315f2de39a7a50132025285686d1049
 tayyor-erob-qolip 811d79926f76450d8af406be64b15308f0c9bb74
-tayyor-erob-zanjir c589182559cf9bf06bf83c0e3a261dfe5daf8732
+tayyor-erob-zanjir 28925e4d05fef4f5ce031ba30b1a0651b805baa1
 tayyor-feel-moziy f94d4bbf06bff9b123801d837bbe7c58c3df445d
 tayyor-fel-karta 643934dabaa23305faf4fc116d40f680b4696b15
 tayyor-fel-karta 643934dabaa23305faf4fc116d40f680b4696b15

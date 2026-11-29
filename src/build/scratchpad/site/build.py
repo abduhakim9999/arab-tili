@@ -95,6 +95,16 @@ for num, src, uz, ar, key, nq in LESSONS:
     s = s.replace('<div class="qmn">📘 белгилидан бошқалари — Ҳужжатда йўқ, умумий наҳв китобларидан</div>', '')
     s = s.replace('<div class="qmn">Ҳужжатда йўқ — умумий наҳв китобларидан</div>', '')
     s = s.replace('📘 Бизнинг китобда (65-дарс) — саҳифада шу:', '✅ Саҳифада шу:')
+    # 29.11.2026 (99-dars eski kartada chiqdi): harakat savoli kartasi — 26.11.2026 dagi ko'rinish (savol tepada «Белгиланган сўз қандай
+    # ўқилади?», «Савол N / M» tagida «Тўғри: N»; docs/texnik/23-savollar.md «Savol ko'rinishi»). outputs/lessonNN qoliplari eski — shu yerda yangilanadi.
+    for x, y in (("<span>Савол '+(qi+1)+' / '+QZ.length+''+'</span><button onclick=\"qgo(1)\">›</button></div>';",
+                  "<span class=\"qhd\"><span>Савол '+(qi+1)+' / '+QZ.length+''+'</span><span>Тўғри: '+qsc+'</span></span><button onclick=\"qgo(1)\">›</button></div>';"),
+                 ("nv+'<div class=\"qhd\"><span></span><span>Тўғри: '+qsc+'</span></div>'+",
+                  "nv+'<div class=\"qsv\">Белгиланган сўз қандай ўқилади?</div>'+"),
+                 (".qhd{display:flex;justify-content:space-between;font-size:13px;color:var(--mu);margin-bottom:8px}",
+                  ".qhd{display:flex;flex-direction:column;align-items:center;line-height:1.3}.qhd span:last-child{font-size:12.5px;color:var(--mu)}"
+                  ".qsv{font-size:19px;font-weight:700;line-height:1.4;color:var(--tx);margin:6px 0 10px}")):
+        s = s.replace(x, y)
     a = s.find('<!DOCTYPE html>')
     b = s.find('</body>\n</html>', a)
     assert a > 0 and b > a

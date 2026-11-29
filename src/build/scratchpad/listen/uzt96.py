@@ -19,7 +19,10 @@ SAY = {8: {2: 'Ha, bu shajara. Bu paygʻambarning, sollallohu alayhi va sallam, 
        11: {5: 'Oʻsha kvartirada nechta xona bor?', 6: 'Oʻsha kvartirada besh ta xona bor.', 7: 'Oʻsha kvartira qaysi qavatda?',
             8: 'Oʻsha kvartira beshin chi qavatda.', 9: 'Oʻsha kvartirani koʻrmoqchiman.', 10: 'Marhamat, koʻring! Mana bu oʻsha kvartira.'},
        13: {10: 'Soat yetti da boraman.'},
+       3: {6: 'Ha, men pokistonlikman. Oʻzingning millatingchi nima?'},
        12: {11: 'Menga kotyol, suv isitgich, va oyna, koʻzgu, kerak. Mebellarni koʻrishni istayman.', 12: 'Marhamat, koʻring!'}}.get(N, {})
+NOV = {3: {6: [6]}}.get(N, {})   # 3-dars 6-qator: «(ёки. фуқаролигинг(из) қаер)» ichma-ich qavs — «қаер)?» shell.js da so'z bo'lib sanaladi, ovozda yo'q
+R0 = {2, 3, 4, 5, 6, 7}   # mavzu (0-qator) dars audiosidan kesilgan — line_bounds ga 0-qator ham kiradi (mk0607.py, 29.11.2026)
 SKIP = {90: {6: [0]}, 99: {10: [6, 7]}, 8: {2: [5, 6, 7, 8]}, 97: {29: [4], 30: [1]}, 98: {5: [5, 6, 7]},
         11: {5: [0], 6: [0], 7: [0], 8: [0], 9: [0], 10: [1, 3]}, 12: {11: [2, 3, 6], 12: [1]}}.get(N, {})   # 90: «(Ўзингга)» ovozda o'qiladi, sahifada qavsda; qavsdagi (с.а.в.) — ovozda o'qiladi, sahifada qavsda: so'z ro'yxatiga kirmaydi; 97: «6-тил», «200 млн.дан» — ovozda ikki so'z, ekranda bitta
 def txt(li):
@@ -37,7 +40,7 @@ page = open(R + '/%d.html' % N, encoding='utf-8').read()
 TM = json.JSONDecoder().raw_decode(page[page.find('TM=[[') + 3:])[0]
 seg = {}
 for li, wi, a, t3, b in TM:
-    if li == 0: continue
+    if li == 0 and N not in R0: continue
     x = seg.setdefault(li, [a, b]); x[0] = min(x[0], a); x[1] = max(x[1], b)
 AUD = R + '/' + [f for f in os.listdir(R) if re.match(r'a%d-[0-9a-f]{8}\.mp3$' % N, f)][0]
 e = subprocess.run(['ffmpeg', '-hide_banner', '-i', AUD, '-af', 'silencedetect=noise=-36dB:d=0.12', '-f', 'null', '-'], capture_output=True, text=True).stderr
@@ -56,6 +59,7 @@ for li, (a, b) in UZ.items():
     pt = re.sub(r'\s*\([^)]*\)', '', J['l'][str(li)][1]).split(); nt = len(pt)
     for k, t in enumerate(pt):   # «–» (tire) ekranda alohida so'z, ovozda yo'q — oldingi so'z oxiri bilan (11-dars, 22.11.2026)
         if t in ('–', '—') and len(ws) < nt and k > 0: ws.insert(k, {'start': ws[k - 1]['end'], 'end': ws[k - 1]['end']})
+    for k in NOV.get(li, []): ws.insert(k, {'start': ws[k - 1]['end'], 'end': ws[k - 1]['end']})   # ekranda bor, ovozda yo'q so'z
     assert len(ws) == nt, (li, len(ws), nt)
     w[str(li)] = [[round(a + x['start'], 2) for x in ws], round(a + ws[-1]['end'], 2)]
 U = {'f': LF, 'o': o, 'h': h, 'w': w}

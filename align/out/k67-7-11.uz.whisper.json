@@ -1,0 +1,47 @@
+[
+{
+"text": "Bu",
+"start": 0.0,
+"end": 0.1
+},
+{
+"text": "otam",
+"start": 0.1,
+"end": 0.64
+},
+{
+"text": "abla,",
+"start": 0.64,
+"end": 0.88
+},
+{
+"text": "u",
+"start": 1.04,
+"end": 1.46
+},
+{
+"text": "muallima,",
+"start": 1.46,
+"end": 2.14
+},
+{
+"text": "bu",
+"start": 2.22,
+"end": 2.68
+},
+{
+"text": "buvam,",
+"start": 2.68,
+"end": 3.18
+},
+{
+"text": "bu",
+"start": 3.28,
+"end": 3.68
+},
+{
+"text": "esabuvam.",
+"start": 3.68,
+"end": 4.48
+}
+]

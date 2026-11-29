@@ -15,6 +15,9 @@ def forms(ar):
     if '..' in ar or '…' in ar: return None
     return [p.strip() for p in re.split(r'\s+(?:ج|مؤ\.)\s+|\s+–\s+|،\s*', ar) if p.strip()]
 FIX = {'طَهَ': '/tˤaːhaː/'}   # yozuvda طَهَ, o'qilishi طَاهَا
+# 29.11.2026: o'zbekcha nom (Qashqadaryo) — bo'g'insiz IPA'da ي («j») «dʒ» o'qilgan; bo'g'in nuqtasi + urg'u bilan to'g'ri (texnik/05)
+FIX.update({'قَشْقَدَرْيَوِيٌّ': '/qaʃ.qa.dar.ja.ˈwij.jun/', 'قَشْقَدَرْيَوِيُّونَ': '/qaʃ.qa.dar.ja.wij.ˈjuː.na/',
+            'قَشْقَدَرْيَوِيَّةٌ': '/qaʃ.qa.dar.ja.ˈwij.ja.tun/', 'قَشْقَدَرْيَوِيَّاتٌ': '/qaʃ.qa.dar.ja.wij.ˈjaː.tun/'})
 # oldingi darslardagi shakllar -> klip
 IDX = {}
 F12 = json.load(open(H + '/forms1112.json', encoding='utf-8'))

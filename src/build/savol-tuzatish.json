@@ -5001,7 +5001,110 @@
     "qur": {
       "7-3": "جِدًّا — ёдланган сўз, ҳаракати доим бир хил; «Нима учун?» турида сўралади.",
       "12-6": "جَزَاكُمَا اللَّهُ خَيْراً — ёдланган ибора.",
-      "13-3": "أَيْضاً — ёдланган сўз, ҳаракати доим бир хил."
+      "13-3": "أَيْضاً — ёдланган сўз, ҳаракати доим бир хил.",
+      "5-5": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): oddiy ma'tuf; 5-qatorda «Жуфтини топ».",
+      "6-7": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): g'ayri munsarif muzof kasrasi — 97-darsda (26-8) so'raldi.",
+      "7-1": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): oddiy harakat savoli.",
+      "16-3": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): oddiy harakat savoli."
+    },
+    "tur": {
+      "3-1": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун танвинсиз?",
+        "o": [
+          "Музоф",
+          "Ғайри мунсариф",
+          "ال"
+        ],
+        "j": "Ғайри мунсариф",
+        "iz": "جَوَائِزُ — هَذِهِ нинг хабари, раф; ғайри мунсариф (мунтаҳал жумуъ) бўлгани учун танвин олмайди.",
+        "bq": 3,
+        "qv": 1,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): darsning so'zi — جَوَائِز (g'ayri munsarif, darsda 3 joy); to'plam 1-kitob «танвинсиз?» (97-dars 9-2 da javob «Музоф»). Avval harakat savoli (QOV)."
+      },
+      "13-2": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун насб?",
+        "o": [
+          "Иккинчи мафъулун биҳ",
+          "Ҳол",
+          "Тамйиз"
+        ],
+        "j": "Иккинчи мафъулун биҳ",
+        "iz": "جَائِزَةً — نُعْطِي нинг иккинчи мафъулун биҳи: биринчиси — كَ («сенга»), иккинчиси — جَائِزَةً («мукофот»).",
+        "bq": 3,
+        "qv": 1,
+        "z": "jz",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): ikki maf'ulli أَعْطَى (grammatika fayli 7, 98-dars). Zanjir jz 1 (95-dars 15-7 to'plami); tuzoq — «Ҳол». Avval harakat savoli (QOV)."
+      },
+      "15-3": {
+        "t": "h",
+        "s": "Белгиланган сўзнинг ҳолати қандай?",
+        "o": [
+          "Раф ўринда",
+          "Насб ўринда",
+          "Жар ўринда"
+        ],
+        "j": "Насб ўринда",
+        "iz": "مَا — исм мавсул («нимаики»), نُعْطِي нинг иккинчи мафъулун биҳи: сукунга мабний, насб ўринда; силаси — تُرِيدُ (تُرِيدُهُ).",
+        "bq": 2,
+        "qv": 1,
+        "z": "jz",
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir jz 2: ism mavsul ikkinchi maf'ul (grammatika fayli 7, 98-dars) — «… ўринда». Tahlil: «исм мавсул бўлиб иккинчи мафъулун биҳ, сукунга мабний, насб ўринда»."
+      },
+      "2-6": {
+        "t": "s",
+        "j": "2-5",
+        "s": "Белгиланган сўз қайси сўздан бадал? Ўша сўзни босинг",
+        "iz": "الْأَشْيَاءُ — هَذِهِ дан бадал: هَذِهِ — хабар (раф ўринда), бадал унга эргашиб раф.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): «Жуфтини топ» — badal → mabniy xabar; tuzoq — مَا."
+      },
+      "8-3": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф?",
+        "o": [
+          "Фоил",
+          "Бадал",
+          "Мубтадо"
+        ],
+        "j": "Бадал",
+        "iz": "حُسَامٌ — صَدِيقُكَ дан бадал (атоқли от): мубдалун минҳ — فَعَلَ нинг фоили, раф; бадал ҳам раф.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): atoqli ot badal (grammatika fayli 7); tuzoq — «Фоил» (fe'ldan keyin). Avval harakat savoli (QOV)."
+      },
+      "5-7": {
+        "t": "s",
+        "j": "5-6",
+        "s": "Белгиланган сўз қайси сўзнинг сифати? Ўша сўзни босинг",
+        "iz": "النَّبَوِيَّةِ — السِّيرَةِ нинг сифати («Пайғамбар сийрати»): иккови ҳам ال ли (маърифа). Олдидаги جَائِزَةِ — музоф, ال сиз; маърифа сифат унга бўлмайди.",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): «Жуфтини топ»: ikkala ism muannas va jar — tuzoq جَائِزَةِ; farq — ma'rifa/nakira. Avval harakat savoli (QOV). 5-5 chiqarildi."
+      },
+      "14-12": {
+        "t": "x",
+        "x": "آخَراً",
+        "iz": "Тўғриси آخَرَ — ғайри мунсариф: танвин олмайди; شَيْئاً нинг сифати, насб (фатҳа).",
+        "qv": 2,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): qolip 5 «Хатони топ» (uzun gap, oyat/hadis emas); xato — g'ayri munsarifga tanvin (rostdan qilinadigan xato). Qatorda boshqa savol yo'q."
+      },
+      "3-3": {
+        "t": "v",
+        "p": "فَ",
+        "s": "Белгиланган ҳарф қандай маъно беради?",
+        "o": [
+          "Сабаб («чунки»)",
+          "Натижа («натижада»)",
+          "Ҳол («… ҳолда»)"
+        ],
+        "j": "Сабаб («чунки»)",
+        "iz": "فَالْجَوَائِزُ كَثِيرَةٌ — «чунки мукофотлар кўп»: فَ — истиъноф ҳарфи, олдинги гапнинг (سَاعِدُونِي) сабабини билдиради. Эъробдан ўрни йўқ.",
+        "qv": 3,
+        "sabab": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): istinof فَـ «chunki» (grammatika fayli 7, 98-dars); to'plam 71-dars فَ zanjiri. Qismli — faqat فَ. Tahlil: «истиъноф ҳарфи (олдинги гапнинг сабабини билдиради: «чунки»)»."
+      }
+    },
+    "kir": {
+      "qv": {}
     }
   },
   "99": {

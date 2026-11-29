@@ -167,12 +167,12 @@
           yop: 'Ёпиш', old: 'Олдинги', keyi: 'Кейинги', tox: 'Тўхтатиш', dav: 'Давом этиш', tema: 'Кундузги / тунги', ok: '✓ Билдим', no: '✕ Билмадим',
           lv: ['билмайман', 'ўрганяпман', 'биламан', 'мустаҳкам'], nok: function (k) { return k + ' тўғри топсангиз — <b>биламан</b>'; },   /* 27.11.2026: «кетма-кет» shart emas */
           ov0: 'Овозни ўчириш', ov1: 'Овозни ёқиш', nno: 'Сўз <b>ўрганяпман</b>да қолади, ҳисоб бошидан',
-          dars: '📖 1-дарс', mashq: 'Эъроб', qy: 'кўп хато', kun: function (i) { return i + '-кун'; }, otdi: '📅 <b>0</b> кун ўтди', soz: ['дарс', 'исм', 'бир'],
+          dars: '📖 1-дарс', mashq: 'Эъроб', asos: 'Асосий ✓', qy: 'кўп хато', kun: function (i) { return i + '-кун'; }, otdi: '📅 <b>0</b> кун ўтди', soz: ['дарс', 'исм', 'бир'],
           kunlar: function (n) { return n + ' кун'; } },
     ru: { yuk: 'Загрузка…', xato: 'Картинки не загрузились. Проверьте интернет и откройте снова.', tamom: 'Готово ✓', key: 'Дальше: ', tush: 'Понятно', qayta: '↻ Посмотреть снова',
           yop: 'Закрыть', old: 'Назад', keyi: 'Далее', tox: 'Пауза', dav: 'Продолжить', tema: 'Светлая / тёмная', ok: '✓ Помню', no: '✕ Не помню',
           lv: ['не знаю', 'учу', 'знаю', 'прочно'], nok: function (k) { return k + ' правильно — <b>знаю</b>'; }, ov0: 'Выключить звук', ov1: 'Включить звук', nno: 'Слово остаётся на <b>учу</b>, счёт заново',
-          dars: '📖 Урок 1', mashq: 'Иъраб', qy: 'много ошибок', kun: function (i) { return 'День ' + i; }, otdi: '📅 прошло дней: <b>0</b>', soz: ['урок', 'имя', 'один'],
+          dars: '📖 Урок 1', mashq: 'Иъраб', asos: 'Основной ✓', qy: 'много ошибок', kun: function (i) { return 'День ' + i; }, otdi: '📅 прошло дней: <b>0</b>', soz: ['урок', 'имя', 'один'],
           kunlar: function (n) { var d = n % 10, h = n % 100; return n + ' ' + (d === 1 && h !== 11 ? 'день' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'дня' : 'дней'); } }
   };
   function tema() {
@@ -305,7 +305,7 @@
       b.style.setProperty('--k', typeof x === 'number' ? KR[x] : '#d9d3c4');
     }
     function dHolat(h) {                               /* ls — дарс картаси, pr — «Машқ» чизиғи %, dn — тугади, dy — ✓ кунлар (-1 — йўқ), mo — ўтган кун (-1 — йўқ), on — ёниқ поғона */
-      dl.classList.toggle('x', !h.ls); dl.classList.toggle('dn', !!h.dn); dls.textContent = h.dn ? X.mashq + ' · 80% ✓' : X.mashq; dpb.style.width = (h.pr || 0) + '%';
+      dl.classList.toggle('x', !h.ls); dl.classList.toggle('dn', !!h.dn); dls.textContent = h.dn ? X.mashq + ' · ' + X.asos : X.mashq;   /* 30.11.2026: 80% o'rniga «Асосий» hammasi */ dpb.style.width = (h.pr || 0) + '%';
       dk.classList.toggle('qs-dx', !(h.dy >= 0)); for (var j = 0; j < ND; j++) dk.children[j].classList.toggle('ok', j < h.dy);
       dm.classList.toggle('qs-dx', !(h.mo >= 0)); if (h.mo >= 0) dmb.textContent = h.mo;
       for (j = 0; j < 4; j++) dp[j].classList.toggle('on', j === h.on);
@@ -326,8 +326,8 @@
       FZ = {}; dKunlar();
       if (ch === 'tush') {
         dTez(function () { dHolat({ ls: 1, pr: 0, dy: -1, mo: -1, on: -1 }); for (var j = 0; j < 3; j++) { dJoy(j, 'ls'); dBar(j, 0, 'y'); } });
-        FZ.p80 = function () { dpb.style.width = '80%'; at(1400, function () { dHolat({ ls: 1, pr: 80, dn: 1, dy: -1, mo: -1, on: -1 }); }); };
-        FZ.tush = function () { dHolat({ ls: 1, pr: 80, dn: 1, dy: -1, mo: -1, on: 1 }); [0, 1, 2].forEach(function (j) { at(j * 340, function () { dw[j].classList.add('tu'); dJoy(j, 1, j); }); }); };
+        FZ.p80 = function () { dpb.style.width = '100%'; at(1400, function () { dHolat({ ls: 1, pr: 100, dn: 1, dy: -1, mo: -1, on: -1 }); }); };
+        FZ.tush = function () { dHolat({ ls: 1, pr: 100, dn: 1, dy: -1, mo: -1, on: 1 }); [0, 1, 2].forEach(function (j) { at(j * 340, function () { dw[j].classList.add('tu'); dJoy(j, 1, j); }); }); };
         if (!zarbli) { at(350, FZ.p80); at(2150, FZ.tush); }
         return 5400;
       }

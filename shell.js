@@ -990,7 +990,7 @@ document.addEventListener('click', function (e) {
   var NOM = { 'مؤ.': RU ? 'жен.' : 'муаннас', 'ج': RU ? 'мн.ч.' : 'кўплиги' };
   var css = document.createElement('style');
   css.textContent =
-    '#p2 .g.la{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:10px 4px 12px 0}' +
+    '#p2 .g.la{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:14px 4px 20px 0;border-bottom:2px solid color-mix(in srgb,var(--mu) 30%,var(--bd))}' +
     '#p2 .g.la .hd,#p2 .g.la .hd.lg{display:flex;flex-direction:row;direction:ltr;align-items:flex-start;gap:8px}' +
     '#p2 .g.la .bm,#p2 .g.la .la-sp{order:0;width:44px;height:44px;flex:none;margin:-4px -4px 0 -8px}' +
     '#p2 .g.la .mn{order:1;flex:1;min-width:34%;text-align:left;padding-top:6px;font-size:15.5px;line-height:1.5}' +
@@ -1001,10 +1001,12 @@ document.addEventListener('click', function (e) {
     '#p2 .g.la .la-c{display:inline-flex;align-items:center;gap:6px;padding:2px 10px;border-radius:10px;background:color-mix(in srgb,var(--mu) 11%,transparent);font-size:12.5px;color:var(--mu)}' +
     '#p2 .g.la .la-c bdi{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:19px;line-height:1.5;color:var(--tx)}' +
     /* 27.11.2026 (foydalanuvchi: «so'zning o'zi, tarjimasi alohida, matndagisi bilan matndagi tarjimasi alohida — qorishib ketmasin»; docs/qoidalar/lugat.md):
-       misol chiziq ostida, «МАТНДА» sarlavhali qutida; arabcha doim tepada, tarjima ostida; bitta misol */
-    '#p2 .g.la .exs{margin:10px 0 0 40px;padding-top:8px;border-top:1px solid var(--bd)}' +
+       misol chiziq ostida, «МАТНДА» sarlavhali qutida; arabcha doim tepada, tarjima ostida; bitta misol
+       29.11.2026 SINOV (foydalanuvchi: «oq fon emas … to'qroq jigarrang», «e'tibor so'z va ma'nosida bo'lishi kerak», «boshqa so'zga o'tadigan chiziq ajralib tursin»):
+       misol qutisi och-jigarrang (oq emas), «МАТНДА» ustidagi chiziq yo'q, so'zlar orasida qalinroq chiziq */
+    '#p2 .g.la .exs{margin:6px 0 0 40px;padding-top:4px}' +
     '#p2 .g.la .la-mt{font-size:11px;letter-spacing:.08em;font-weight:600;color:var(--mu);margin:0 0 6px 2px}' +
-    '#p2 .g.la .eb{display:block;padding:8px 12px;border-radius:12px;background:var(--cd);border:1px solid color-mix(in srgb,var(--bd) 60%,transparent)}#p2 .g.la .eb.la-yo{display:none}' +
+    '#p2 .g.la .eb{display:block;padding:8px 12px;border-radius:12px;background:color-mix(in srgb,var(--bd) 70%,var(--bg));border:0}#p2 .g.la .eb.la-yo{display:none}' +
     '#p2 .g.la .eb .ar2{font-size:21px;line-height:1.6;text-align:right}#p2 .g.la .eb .ex{margin:2px 0 0;font-size:14px}' +
     /* jar harfi (27.11.2026): tepadagi «(فِي ..)», ma'nodagi «(...да)», misolda harf va o'zbekcha qo'shimcha — bitta to'q sariq rangda */
     '#p2 .g.la{--jr:#c0570f}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p2 .g.la{--jr:#f2a35e}}:root[data-theme="dark"] #p2 .g.la{--jr:#f2a35e}' +

@@ -90,6 +90,10 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - `{^…}` — jar harfi va tarjimadagi unga mos qo'shimcha (to'q sariq). Masalan: `{بَارَكَ} اللَّهُ {^فِي}كَ` — `Аллоҳ сиз{^га} {барака берсин}`.
   - Belgisiz (kitob) misolda so'zni kod o'zi topib yashil qiladi. Qavsdagi boshqaruv qidirilmaydi.
   - Jar harfi misolda bo'lmasa, to'q sariq rang yo'q.
+- **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan, lug'atdagi «етмоқ» ga o'xshamaydi). Mexanik (so'z o'rni yoki tartibi bo'yicha) belgilanmaydi:
+  - tarjimadan aynan shu so'zning ma'nosini beradigan qism topiladi (so'z + uning qo'shimchasi);
+  - gapda so'z bir necha marta kelsa — misolga ma'nosi tarjimada aniq ko'ringani olinadi;
+  - erkin tarjimada so'zning jufti yo'q yoki lug'at ma'nosiga o'xshamaydigan so'z bilan berilgan bo'lsa — belgi taxminan qo'yilmaydi, foydalanuvchiga ko'rsatiladi (tarjimani so'zga yaqinlashtirish — uning qarori, chunki tarjima dars hujjatidan).
 
 ## 5. Ranglar
 | Rang | Nima |

@@ -251,6 +251,24 @@ def main():
                 if not tanla or d in tanla:
                     yoz(d, 'DIQQAT', '%s: %s-darsdagi savol bilan bir xil (%s — %s)' % (kk, ds[0], k[0], k[2]))
 
+    # 30.11.2026: to'liq zanjir — tushuncha birinchi kelgan darsda (src/build/tushunchalar.json; 23-savollar.md «Zanjir…» 4)
+    tsf = os.path.join(ROOT, 'src', 'build', 'tushunchalar.json')
+    dlf = os.path.join(ROOT, 'data', 'darslar.json')
+    if os.path.exists(tsf) and os.path.exists(dlf):
+        tartib = [x['n'] for x in json.load(open(dlf, encoding='utf-8'))['s']]
+        for t in json.load(open(tsf, encoding='utf-8'))['royxat']:
+            rx = re.compile(t['rx'])
+            bir = next((n for n in tartib
+                        if any(rx.search(p[1].lower()) for e in irb(n).values() for p in e.get('k', []) if len(p) > 1)), None)
+            if tanla and bir not in tanla and t['dars'] not in tanla:
+                continue
+            if bir != t['dars']:
+                yoz(t['dars'], 'DIQQAT', 'tushuncha «%s»: tushunchalar.json da %s-dars, tahlilda birinchi — %s-dars'
+                    % (t['nom'], t['dars'], bir))
+            tur = T.get(str(bir), {}).get('tur', {})
+            if bir and not any(q.get('z') and rx.search((q.get('iz', '') + ' ' + str(q.get('j', ''))).lower()) for q in tur.values()):
+                yoz(bir, 'DIQQAT', 'tushuncha «%s» shu darsda birinchi, lekin to\'liq zanjiri (tur.z) yo\'q' % t['nom'])
+
     jami = collections.Counter()
     for d in sorted(natija):
         print('— %s-dars (%d savol%s)' % (d, len(dars.get(d, [])) + len(turli.get(d, [])), ', shundan %d turli' % len(turli[d]) if turli.get(d) else ''))

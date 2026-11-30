@@ -25,6 +25,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .n-sg button{min-width:44px;height:44px;padding:0 11px;border-radius:11px;border:0;background:none;color:var(--mu);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .n-sg button[aria-pressed="true"]{background:var(--cd);box-shadow:0 1px 3px rgba(20,30,25,.2);color:var(--ac);font-weight:700}
 @media (max-width:350px){.n-sg button{padding:0 8px;font-size:13px}}
+/* 30.11.2026: «Яна» кўрсатмаси ⓘ — сарлавҳанинг ўнг четида; охиригача кўрилмагунча сариқ нуқта (docs/texnik/20-yoriqnoma.md) */
+.n-hi{position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:0;background:none;color:rgba(255,255,255,.8);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.n-hi::after{content:"";position:absolute;inset:-4px}.n-hi svg{width:21px;height:21px}.n-hi:active{opacity:.6}
+.n-hi i{position:absolute;top:5px;right:4px;width:8px;height:8px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 2px rgba(0,0,0,.28)}
 .n-ak{cursor:default}.n-ak:active{transform:none;box-shadow:inset 0 -3px 0 var(--bd)}
 .n-av{border-radius:50%;font-size:20px;font-weight:800}.n-av svg{width:24px;height:24px}
 .n-tgr{cursor:pointer;text-align:left}.n-tgr .q-ib{background:#229ED9;color:#fff}.n-tgr .q-ib svg{width:22px;height:22px}
@@ -51,7 +55,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 </style>
 </head>
 <body>
-<header class="q-hd"><div class="q-hr"><div><h1>Яна</h1></div></div></header>
+<header class="q-hd"><div class="q-hr"><div><h1>Яна</h1></div><button class="n-hi" id="yhi" type="button" aria-label="Қандай ишлатилади — кўрсатма"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg></button></div></header>
 <main class="q-w">
   <!-- Аккаунт (14.11.2026, foydalanuvchi): kichik qator (katta karta emas), eng birinchi, keyin Тил, keyin Созламалар; «Ҳисоб» emas «Аккаунт»; ortiqcha so'z yo'q — faqat o'zi yozadigan ism (telefon + server, keyin reytingda ko'rinadi) -->
   <h2 class="q-h">АККАУНТ</h2>
@@ -170,6 +174,36 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   }).catch(function () {});
 
   if (window.Qobiq) Qobiq.nav('yana');
+
+  /* «Яна» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг олтинчиси; матн кўрсатилгач → «Qil»):
+     сарлавҳадаги ⓘ — qollanma.js «yana» мавзуси пастдан чиқадиган ойнада («Созламалар»ни ҳам тушунтиради — у ерда алоҳида ⓘ йўқ).
+     Биринчи киришда бир марта ўзи очилади; кириш коди / кириш ойнаси очиқ бўлса — улар ёпилгач; Telegram'да тасдиқлаш кутилаётган
+     пайтда (ulashKutmoqda) — йўқ, кейинги киришда. «yana-qol»: йўқ — очилмаган, '1' — очилган, '2' — охиригача кўрилган (сариқ нуқта
+     йўқолади; аккаунтга ҳам — tg.js/baza.js GEN, бирлаштиришда каттаси). Русча режимда — русча ёзув билан, овозсиз. */
+  var YQ = 'yana-qol', hi = $('yhi');
+  function yqL() { try { return localStorage.getItem(YQ); } catch (e) { return '2'; } }
+  function yqS(v) { try { localStorage.setItem(YQ, v); } catch (e) {} }
+  function yqOch() {
+    if (yqL() !== '2') yqS('1');
+    var o = { varaq: true, tugadi: function () { yqS('2'); var n = hi.querySelector('i'); if (n) n.remove(); } };
+    if (window.Qollanma) { Qollanma.och('yana', o); return; }
+    var s = document.createElement('script'); s.src = 'qollanma.js'; s.onload = function () { Qollanma.och('yana', o); }; document.head.appendChild(s);
+  }
+  function yqBir(n) {
+    if (yqL() || navigator.webdriver) return;
+    if (document.documentElement.classList.contains('kq-yopiq') || document.getElementById('kr-d')) {   /* кириш коди / кириш ойнаси — ёпилгач очилади (5 дақиқагача кутади) */
+      if (n < 430) setTimeout(function () { yqBir(n + 1); }, 700);
+      return;
+    }
+    if (BZ && BZ.ulashKutmoqda && BZ.ulashKutmoqda()) return;                        /* Telegram'да тасдиқлаш кутилмоқда — халақит бермайди */
+    if (document.querySelector('.qsl') || document.getElementById('vo')) return;   /* бошқа кўрсатма ёки видео очиқ — кейинги киришда */
+    yqOch();
+  }
+  if (hi) {
+    hi.onclick = yqOch;
+    if (yqL() !== '2') hi.appendChild(document.createElement('i'));
+    setTimeout(function () { yqBir(0); }, 900);
+  }
 })();
 </script>
 </body>

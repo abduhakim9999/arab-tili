@@ -16,7 +16,7 @@ elementlarning umumiy to'rtburchagi; 2) MAVZU ga qadamlar yoziladi (maydonlar �
 --til         — faqat bitta til (sukut: ikkalasi)
 --ish DIR     — xom rasmlar va koordinatalar papkasi (sukut: /tmp/qollanma-ish; repoga kirmaydi)
 --faqat-yig   — ilovani qayta bosib chiqmasdan, --ish dagi tayyor rasmlardan qayta yig'adi (faqat MAVZU matni o'zgarganda)
---ssenariy N  — faqat bitta ssenariy qayta bosib chiqiladi (asosiy | matn | bosh | esh); qolgan ekranlar --ish dagi tayyorlaridan (30.11.2026)
+--ssenariy N  — faqat bitta ssenariy qayta bosib chiqiladi (asosiy | matn | bosh | esh | dlug); qolgan ekranlar --ish dagi tayyorlaridan (30.11.2026)
 --ovoz-matn   — ovozi yo'q qadamlar (nom va ElevenLabs matni, JSON) — 27.11.2026
 --ovoz-qosh D — D/<nom>.mp3 (ElevenLabs xom fayli) → qol/ovoz/<nom> (jimlik olinadi, balandlik tenglanadi); keyin --ovoz-vaqt, --faqat-yig
 --ovoz-vaqt   — zarb so'zlarining ovozdagi vaqti → src/build/qollanma-vaqt.json (torch, transformers, librosa)
@@ -396,6 +396,51 @@ MAVZU = [
          "Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
        b=[('«Grammatika»', dict(s='eshg', t='es')), ('bal ham', dict(s='esh', t='st')), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
  ])),
+ # 30.11.2026 (6 ta joyning to'rtinchisi — darsning «Луғат» yorlig'i; yorliq ochib ko'rilgach matn ko'rsatildi → «Qil»). «Машқ»dagi «Луғат»
+ # ko'rsatmasidan (`lugat`) boshqa: bu yerda so'z shakllari, misol qutisi, «шу дарсда», «билмайман» belgisi, guruhlar, qidiruv. Ekranlar — ssenariy_dlug().
+ ('dlug', dict(nom='Дарс луғати', nomr='Словарь урока', qadam=[
+  dict(s='dl', t='rows', a='look',
+       c='Чапда — маъноси, ўнгда — арабчаси; ёнида кичик ёзувда — кўплиги ёки муаннас шакли',
+       r='Слева — значение, справа — арабское слово; рядом мелко — множественное число или женский род',
+       v="Darsning «Lug'at» yorlig'ida shu darsdagi hamma so'z turibdi. Chapda ma'nosi, o'ngda arabchasi. "
+         "Arabcha so'z yonida kichik qilib uning ko'pligi yoki muannas shakli yozilgan.",
+       b=[("Chapda ma'nosi", dict(t='mn3', f='r3')), ("o'ngda arabchasi", dict(t='ar3', f='r3')), ("ko'pligi", dict(t='j3', f='r3')),
+          ('muannas shakli', dict(t='j1', f='r1'))]),
+  dict(s='dlf', t='fw', f='row', a='look',
+       c='Феъл — тўрт шаклда: ўтган замон, ҳозирги замон, буйруқ, масдар. Феъл билан келадиган ҳарф — тўқ сариқ',
+       r='Глагол — в четырёх формах: прошедшее, настоящее, повелительное, масдар. Предлог при глаголе — оранжевым',
+       v="Fe'llar to'rt shaklda beriladi: o'tgan zamon, hozirgi zamon, buyruq va masdar. Fe'l qaysi harf bilan kelishi to'q sariq rangda ko'rsatiladi.",
+       b=[('qaysi harf', dict(t='jr', f='row'))]),
+  dict(s='dlm', t='eb', f='row', a='look',
+       c='Сўз тагида — мисол. «Матнда» — шу дарс матнидан. Сўз ва унинг таржимадаги маъноси — яшил',
+       r='Под словом — пример. «В тексте» — из текста этого урока. Само слово выделено зелёным',
+       v="Ko'p so'zning tagida misol bor. «Matnda» degani — misol shu dars matnidan olingan. So'zning o'zi ham, tarjimadagi ma'nosi ham yashil rangda belgilangan.",
+       b=[('«Matnda»', dict(t='mt', f='row')), ("So'zning o'zi", dict(t='ga', f='row')), ('tarjimadagi', dict(t='gt', f='row'))]),
+  dict(s='dlh', t='row', a='look',
+       c='Бир неча маъноли сўз — рақамлаб ёзилган; шу дарсдагиси «шу дарсда» деб белгиланган',
+       r='У слова несколько значений — они пронумерованы; значение из этого урока помечено «в этом уроке»',
+       v="Ba'zi so'zlarning bir necha ma'nosi bor. Ular raqamlab yozilgan, shu darsda ishlatilgani esa «shu darsda» deb belgilangan.",
+       b=[('shu darsda ishlatilgani', dict(t='hm', f='row'))]),
+  dict(s='dl', t='bm3', f='r3', a='look',
+       c='Чапдаги белги — «билмайман»: босинг — сўз «билмайман» поғонасига ўтади ва «Машқ»да бошидан ўрганилади',
+       r='Значок слева — «не знаю»: нажмите — слово перейдёт на ступень «не знаю» и в «Упражнении» учится заново',
+       v="Chapdagi belgi — «bilmayman» belgisi. So'zni unutgan bo'lsangiz, uni bosing: belgi qizaradi va so'z «bilmayman» pog'onasiga o'tadi, "
+         "«Mashq»da u boshidan o'rganiladi. Qayta bossangiz, belgi olinadi.",
+       b=[('uni bosing', dict(t='bm3', f='r3', a='tap', go='dlb1')), ('belgi qizaradi', dict(s='dlb1', t='bm3', f='r3')), ('Qayta bossangiz', dict(s='dlb1', t='bm3', f='r3', a='tap', go='dl'))]),
+  dict(s='dlg', t='lgh', a='look',
+       c='Тепада — «Ўрганиладиган сўзлар», пастда ёпиқ «Аввал ўрганилган» — биладиган сўзларингиз; босилса очилади',
+       r='Сверху — слова для изучения, внизу закрыт раздел уже изученных слов; нажмите — откроется',
+       v="Keyingi darslarda ro'yxat ikkiga bo'linadi. Tepada «O'rganiladigan so'zlar» — siz uchun yangilari. "
+         "Pastda yopiq turgan «Avval o'rganilgan» bo'limida siz allaqachon biladigan so'zlar turadi. Uni bossangiz, ochiladi.",
+       b=[('Pastda yopiq', dict(s='dlg2', t='lgo')), ('Uni bossangiz', dict(s='dlg2', t='lgo', a='tap', go='dlg3'))]),
+  dict(s='dl', t='lq', a='look',
+       c='Қидирув — ўзбекча ёки арабча. Дарс ўтилгач сўзлар «Машқ»га ўзи тушади. Бу кўрсатма — қидирув ёнидаги ⓘ',
+       r='Поиск — по-русски или по-арабски. После урока слова попадут в «Упражнение». Показ — ⓘ у поиска',
+       v="Tepadagi qidiruvga o'zbekcha yoki arabcha yozib, kerakli so'zni tez topasiz. Dars so'zlari darsni o'tganingizdan keyin «Mashq»ga o'zi tushadi. "
+         "Bu ko'rsatmani qayta ko'rish uchun qidiruv yonidagi «i» belgisini bosing.",
+       b=[("kerakli so'zni", dict(s='dlq', t='lq')), ('tez topasiz', dict(s='dlq', t='r')), ("Dars so'zlari", dict(s='dl', t='rows')),
+          ('qidiruv yonidagi', dict(s='dl', t='li', z=1.6))]),
+ ])),
 ]
 
 # ---------------------------------------------------------------- ilovani bosib chiqish
@@ -418,11 +463,12 @@ def kirish():
     return "try{localStorage.setItem('kirish-ok','%s')}catch(e){}" % m.group(1) if m else ''
 
 
-def sahifa(br, tema, til, yol='{"d":{"1":{"b":90}}}'):
+def sahifa(br, tema, til, yol='{"d":{"1":{"b":90}}}', ls=None):
     ctx = br.new_context(viewport={'width': W, 'height': H}, device_scale_factor=2, color_scheme=tema)
     # 1-dars o'tilgan (80%+): 25.11.2026 dan dars so'zlari va savollari «Машқ»ga faqat shundan keyin tushadi — aks holda «Сўз охири?» chiqmaydi
     yk = ('ru-' if til == 'ru' else '') + 'yol'
-    ctx.add_init_script(BOSH + kirish() + "try{if(!localStorage.getItem('%s'))localStorage.setItem('%s','%s')}catch(e){}" % (yk, yk, yol) + ("try{localStorage.setItem('til','ru')}catch(e){}" if til == 'ru' else ''))
+    ctx.add_init_script(BOSH + kirish() + "try{if(!localStorage.getItem('%s'))localStorage.setItem('%s','%s')}catch(e){}" % (yk, yk, yol) + ("try{localStorage.setItem('til','ru')}catch(e){}" if til == 'ru' else '') +
+                        ''.join("try{localStorage.setItem(%s,%s)}catch(e){}" % (json.dumps(('ru-' if til == 'ru' else '') + k), json.dumps(v)) for k, v in (ls or {}).items()))
     ctx.route('**/api/**', lambda r: r.abort())
     return ctx.new_page()
 
@@ -746,7 +792,73 @@ def ssenariy_esh(br, U, tema, ish, til):
     return R
 
 
-SSEN = {'asosiy': lambda *a: ssenariy(*a), 'matn': lambda *a: ssenariy_matn(*a), 'bosh': lambda *a: ssenariy_bosh(*a), 'esh': lambda *a: ssenariy_esh(*a)}
+# 30.11.2026: «Дарс луғати» ko'rsatmasi (`dlug`) — darsning «Луғат» yorlig'i (shell.js). 1-dars: 1-so'z (muannas shakli), 3-so'z (ko'pligi, misol,
+# «билмайман» belgisi), «МАТНДА» qutili birinchi so'z, «шу дарсда» belgili so'z, qidiruv; 10-dars: fe'l to'rt shaklda + to'q sariq harf (سَكَنَ … فِي);
+# 2-dars — alohida kontekstda, 1-dars so'zlari «биламан» qilib (soz.a): «Ўрганиладиган сўзлар» / «Аввал ўрганилган».
+def ssenariy_dlug(br, U, tema, ish, til):
+    R = {}; xato = []; pref = TIL[til]['pref']; ru = til == 'ru'
+    D = lambda n: U + ('ru%d.html' % n if ru else '%d.html' % n)
+    G = lambda i: '#p2 .g[data-vi="%d"]' % i
+
+    def ol(pg, nom, nishon, kut=500):
+        pg.wait_for_timeout(kut)
+        pg.screenshot(path=os.path.join(ish, '%s%s-%s.png' % (pref, tema, nom)))
+        R[nom] = {n: pg.evaluate(RECT, q) for n, q in nishon.items()}
+        yoq = [n for n, v in R[nom].items() if not v]
+        assert not yoq, '%s: ekran «%s»: nishon topilmadi: %s' % (til, nom, yoq)
+
+    def och(pg, n):
+        pg.goto(D(n)); pg.wait_for_selector('#t3'); pg.wait_for_timeout(2000)
+        if pg.query_selector('.tsk'): pg.click('.tsk'); pg.wait_for_timeout(300)
+        pg.click('#t2'); pg.wait_for_selector('#p2 .g.la[data-vi] .bm'); pg.wait_for_timeout(1200)
+
+    def markaz(pg, q): pg.evaluate("(q) => document.querySelector(q).scrollIntoView({block: 'center'})", q); pg.wait_for_timeout(350)
+
+    pg = sahifa(br, tema, til); pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
+    och(pg, 1); pg.evaluate('scrollTo(0,0)')
+    K = {'lq': '#p2 .lq .lqb', 'li': '#p2 .lq .lqi', 'rows': '*%s, %s, %s' % (G(0), G(1), G(2)), 'r1': G(0), 'r3': G(2), 'mn3': G(2) + ' .mn', 'ar3': G(2) + ' .vw',
+         'j1': G(0) + ' .la-j', 'j3': G(2) + ' .la-j', 'bm3': G(2) + ' .bm'}
+    ol(pg, 'dl', K)
+    pg.click(G(2) + ' .bm'); assert pg.get_attribute(G(2) + ' .bm', 'aria-pressed') == 'true'
+    ol(pg, 'dlb1', {'bm3': G(2) + ' .bm', 'r3': G(2)}, 400)
+    pg.click(G(2) + ' .bm'); pg.wait_for_timeout(200)
+    # «МАТНДА» qutisi: yozuvi 3-so'znikidan («МИСОЛ») boshqa bo'lgan birinchi so'z; «шу дарсда» — .la-hmt li so'z
+    assert pg.evaluate("""(q) => { const m = (document.querySelector(q + ' .la-mt') || {}).textContent;
+        const g = [...document.querySelectorAll('#p2 .g.la')].find(e => { const t = e.querySelector('.la-mt'); return t && t.textContent !== m && e.querySelector('.eb:not(.la-yo) .ar2 .la-g'); });
+        const h = document.querySelector('#p2 .g.la .la-hmt'); if (!g || !h) return false;
+        g.setAttribute('data-qol', 'mt'); h.closest('.g').setAttribute('data-qol', 'hm'); return true; }""", G(2)), 'dlug: «МАТНДА» yoki «шу дарсда» topilmadi'
+    M = '#p2 [data-qol=mt]'; markaz(pg, M)
+    gt = M + ' .eb:not(.la-yo) .ex .la-g'              # ruscha tarjimada yashil belgi yo'q (src/ru/dNN.json) — tarjima qatorining o'zi
+    ol(pg, 'dlm', {'row': M, 'mt': M + ' .la-mt', 'eb': M + ' .eb:not(.la-yo)', 'ga': M + ' .eb:not(.la-yo) .ar2 .la-g', 'gt': gt if pg.query_selector(gt) else M + ' .eb:not(.la-yo) .ex'})
+    Hq = '#p2 [data-qol=hm]'; markaz(pg, Hq)
+    ol(pg, 'dlh', {'row': Hq, 'hm': Hq + ' .la-hm'})
+    pg.evaluate('scrollTo(0,0)'); pg.fill('#p2 .lq input', 'урок' if ru else 'дарс'); pg.wait_for_timeout(500)
+    assert pg.evaluate("document.querySelectorAll('#p2 .g.la:not(.lqh)').length") >= 1, 'dlug: qidiruv hech narsa topmadi'
+    assert pg.evaluate("(q) => !document.querySelector(q).classList.contains('lqh')", G(2)), 'dlug: qidiruvda 3-so`z chiqmadi'
+    ol(pg, 'dlq', {'lq': '#p2 .lq .lqb', 'r': G(2)})
+    pg.fill('#p2 .lq input', ''); pg.wait_for_timeout(300)
+    och(pg, 10)                                           # fe'l: to'rt shakl va fe'l bilan keladigan harf (to'q sariq)
+    assert pg.evaluate("""() => { const p = document.querySelector('#p2 .g.la .la-p.jr'); if (!p) return false; p.closest('.g').setAttribute('data-qol', 'fe'); return true; }"""), 'dlug: 10-darsda harfli fe`l topilmadi'
+    F = '#p2 [data-qol=fe]'; markaz(pg, F)
+    ol(pg, 'dlf', {'row': F, 'fw': F + ' .vw', 'jr': '*%s .la-p.jr, %s .la-ju' % (F, F)})
+    pg.context.close()
+    # 2-dars: 1-dars so'zlari «биламан» — ro'yxat ikkiga bo'linadi
+    bil = [r['id'] for r in json.load(open('data/lugat.json', encoding='utf-8'))['s'] if r['d'] == 1 and r.get('tk')]
+    pg = sahifa(br, tema, til, ls={'soz': json.dumps({'v': 1, 'b': {}, 'k': {}, 's': {}, 'a': {str(i): 1 for i in bil}})})
+    pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
+    och(pg, 2); pg.wait_for_selector('#p2 .lgo'); pg.evaluate('scrollTo(0,0)')
+    ol(pg, 'dlg', {'lgh': '#p2 .lgh'})
+    markaz(pg, '#p2 .lgo')
+    ol(pg, 'dlg2', {'lgo': '#p2 .lgo-t'})
+    pg.click('#p2 .lgo-t'); pg.wait_for_timeout(400)
+    ol(pg, 'dlg3', {'lgo': '#p2 .lgo-t'})
+    pg.context.close()
+    assert not xato, '%s: sahifa xatosi (dlug): %s' % (til, xato)
+    return R
+
+
+SSEN = {'asosiy': lambda *a: ssenariy(*a), 'matn': lambda *a: ssenariy_matn(*a), 'bosh': lambda *a: ssenariy_bosh(*a), 'esh': lambda *a: ssenariy_esh(*a),
+        'dlug': lambda *a: ssenariy_dlug(*a)}
 SSEN_UZ = ('esh',)                                        # faqat o'zbekcha ssenariylar (bo'limning ruschasi yo'q)
 
 
@@ -773,6 +885,7 @@ def bosib_chiq(ish, tillar, faqat=None):
             R = {t: ssenariy(br, U, t, ish, til) for t in TEMALAR}
             for t in TEMALAR: R[t].update(ssenariy_matn(br, U, t, ish, til))   # 30.11.2026: «Дарс матни»
             for t in TEMALAR: R[t].update(ssenariy_bosh(br, U, t, ish, til))   # 30.11.2026: «Бош саҳифа»
+            for t in TEMALAR: R[t].update(ssenariy_dlug(br, U, t, ish, til))   # 30.11.2026: «Дарс луғати»
             if til == 'uz':
                 for t in TEMALAR: R[t].update(ssenariy_esh(br, U, t, ish, til))   # 30.11.2026: «Эшитиш» (faqat o'zbekcha)
             if R['light'] != R['dark']: print('DIQQAT (%s): yorug` va tungi ko`rinishda koordinatalar farq qiladi — yorug`i olindi' % til)

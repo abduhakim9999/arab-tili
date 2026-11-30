@@ -918,10 +918,37 @@ document.addEventListener('click', function (e) {
       chiz();
     }).catch(function () { yuk = false; });
   }
+  /* «Дарс луғати» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг тўртинчиси; матн кўрсатилгач → «Qil»):
+     қидирув қаторининг ўнг четида ⓘ — qollanma.js «dlug» мавзуси пастдан чиқадиган ойнада; «Луғат» ёрлиғи биринчи марта очилганда бир марта
+     ўзи очилади (кириш коди / кириш ойнаси очиқ бўлса — улар ёпилгач), кейин ⓘ билан. «dlug-qol»: йўқ — очилмаган, '1' — очилган,
+     '2' — охиригача кўрилган (сариқ нуқта йўқолади; аккаунтга ҳам — tg.js/baza.js GEN, бирлаштиришда каттаси). docs/texnik/20-yoriqnoma.md */
+  var DQ = 'dlug-qol', lqb = p2.querySelector('.lq .lqb');
+  function dqL() { try { return localStorage.getItem(DQ); } catch (e) { return '2'; } }
+  function dqS(v) { try { localStorage.setItem(DQ, v); } catch (e) {} }
+  function dqOch() {
+    if (dqL() !== '2') dqS('1');
+    if (!window.TIL && document.documentElement.lang === 'ru') window.TIL = 'ru';   /* ruscha dars sahifasi (ruN.html) — ruscha mavzu va rasmlar */
+    var o = { varaq: true, tugadi: function () { dqS('2'); var n = p2.querySelector('.lqi i'); if (n) n.parentNode.removeChild(n); } };
+    if (window.Qollanma) { window.Qollanma.och('dlug', o); return; }
+    var s = document.createElement('script'); s.src = 'qollanma.js'; s.onload = function () { window.Qollanma.och('dlug', o); }; document.head.appendChild(s);
+  }
+  if (lqb) {
+    var ib = document.createElement('button');
+    ib.type = 'button'; ib.className = 'lqi'; ib.setAttribute('aria-label', 'Қандай ишлатилади — кўрсатма');
+    ib.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg>' + (dqL() !== '2' ? '<i></i>' : '');
+    ib.addEventListener('click', function (e) { e.stopPropagation(); dqOch(); });
+    lqb.parentNode.insertBefore(ib, lqb.nextSibling); lqb.parentNode.classList.add('lqr');
+  }
+  function dqBir(n) {
+    if (dqL() || navigator.webdriver || !lqb) return;
+    if (document.documentElement.classList.contains('kq-yopiq') || document.getElementById('kr-d')) { if (n < 430) setTimeout(function () { dqBir(n + 1); }, 700); return; }
+    if (p2.classList.contains('hide') || document.querySelector('.qsl') || document.getElementById('vo')) return;   /* «Луғат» очиқ бўлсагина; бошқа кўрсатма устига эмас */
+    dqOch();
+  }
   var gl0 = window.gl, tab0 = window.tab;
   if (typeof gl0 === 'function') window.gl = function () { gl0.apply(this, arguments); chiz(); };
-  if (typeof tab0 === 'function') window.tab = function (n) { tab0.apply(this, arguments); if (n == 2) yukla(); };
-  if (!p2.classList.contains('hide')) yukla();
+  if (typeof tab0 === 'function') window.tab = function (n) { tab0.apply(this, arguments); if (n == 2) { yukla(); setTimeout(function () { dqBir(0); }, 900); } };
+  if (!p2.classList.contains('hide')) { yukla(); setTimeout(function () { dqBir(0); }, 900); }
   document.addEventListener('visibilitychange', function () { if (!document.hidden) chiz(); });
 })();
 

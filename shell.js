@@ -562,7 +562,7 @@
   var bt = { h: $('#tg'), t: $('#tt'), b: $('#bl') };
   if (!bt.h || !bt.t || !bt.b || !$('.tabs')) return;
   var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var PK = 'fe-pref', TK = 'fe-tour';
+  var PK = 'fe-pref';
   function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   function on(b) { return b.classList.contains('on') ? 1 : 0; }
@@ -580,92 +580,35 @@
     });
   });
 
-  /* 2) Тур */
-  var STEPS = [
-    ['#tg', 'Ҳаракат', 'Босинг — ҳарфлардаги ҳаракатлар (фатҳа, замма, касра) ёқилади ёки ўчади.'],
-    ['#tt', 'Таржима', 'Ҳар гапнинг ўзбекча таржимасини кўрсатади ёки яширади.'],
-    ['#bl', 'Таркиб', 'Сўзлар ранги ва гап тузилишини кўрсатади.'],
-    ['.pbar', 'Овоз', 'Дарсни тинглаш: ▶ тугмаси билан бошланади ва тўхтайди; чизиқ орқали жойини суриш мумкин.'],
-    ['.dh .q', 'Йўриқнома', 'Тугмалар, қўл ҳаракатлари ва Таркиб белгилари шу ерда. Бу турни ҳам шу ердан қайта очасиз.']
-  ];
-  var ov = null, sp, cd, si = 0;
-
-  function target(i) {
-    var el = $(STEPS[i][0]);
-    if (!el) return null;
-    var r = el.getBoundingClientRect();
-    return (r.width && r.height) ? el : null;
-  }
-  function place() {
-    if (!ov) return;
-    var el = target(si);
-    if (!el) { go(1); return; }
-    var r = el.getBoundingClientRect(), vw = window.innerWidth, vh = window.innerHeight, pd = 6;
-    sp.style.left = (r.left - pd) + 'px'; sp.style.top = (r.top - pd) + 'px';
-    sp.style.width = (r.width + pd * 2) + 'px'; sp.style.height = (r.height + pd * 2) + 'px';
-    var cw = cd.offsetWidth, ch = cd.offsetHeight;
-    var x = Math.min(Math.max(16, r.left + r.width / 2 - cw / 2), vw - cw - 16);
-    var y = (r.bottom + pd + 12 + ch < vh) ? r.bottom + pd + 12 : Math.max(12, r.top - pd - 12 - ch);
-    cd.style.left = x + 'px'; cd.style.top = y + 'px';
-  }
-  function show() {
-    var s = STEPS[si], last = true, j;
-    for (j = si + 1; j < STEPS.length; j++) if (target(j)) { last = false; break; }
-    var vis = [], pos = 0;
-    STEPS.forEach(function (x, k) { if (target(k)) { vis.push(k); if (k <= si) pos = vis.length; } });
-    $('.tn', cd).textContent = pos + ' / ' + vis.length;
-    $('.th', cd).textContent = s[1];
-    $('.tp', cd).textContent = s[2];
-    $('.tnx', cd).textContent = last ? 'Тайёр' : 'Кейинги';
-    var el = target(si);
-    if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
-    place();
-  }
-  function go(d) {
-    var n = si + d;
-    while (n >= 0 && n < STEPS.length && !target(n)) n += d;
-    if (n < 0) return;
-    if (n >= STEPS.length) { close(); return; }
-    si = n; show();
-  }
-  function onKey(e) { if (e.key === 'Escape') close(); }
-  function close() {
-    if (!ov) return;
-    ov.remove(); ov = null;
-    document.removeEventListener('keydown', onKey);
-    window.removeEventListener('resize', place);
-    lsSet(TK, '1');
-  }
-  function open() {
-    if (ov) return;
-    if (typeof window.tab === 'function') window.tab(1);
+  /* 2) Йўриқнома — «Дарс матни» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ўз овозли кўрсатмаси, матн кўрсатилгач → «Qil»).
+     Эски 5 қадамли тур (fe-tour) ўрнида: qollanma.js «matn» мавзуси пастдан чиқадиган ойнада; биринчи киришда бир марта ўзи очилади,
+     кейин «?» ичидаги «▶ Кўрсатма» билан. «matn-qol»: йўқ — очилмаган, '1' — очилган, '2' — охиригача кўрилган (аккаунтга ҳам —
+     tg.js/baza.js GEN, бирлаштиришда каттаси). Алоҳида ⓘ йўқ: «?» ёнма-ён, ранглар йўлакчасида ўз ⓘ си бор. docs/texnik/20-yoriqnoma.md */
+  var MQ = 'matn-qol';
+  function mqOch() {
+    if (lsGet(MQ) !== '2') lsSet(MQ, '1');
     var hp = $('.hpop'), q = $('.dh .q');
     if (hp) hp.classList.remove('on');
     if (q) q.classList.remove('on');
-    ov = document.createElement('div');
-    ov.className = 'tour';
-    ov.innerHTML = '<div class="tsp"></div><div class="tcd" role="dialog"><button type="button" class="tx" aria-label="Ёпиш">✕</button><div class="tn"></div><b class="th"></b><p class="tp"></p>' +
-      '<div class="tb"><button type="button" class="tsk">Ўтказиб юбориш</button><button type="button" class="tnx"></button></div></div>';
-    document.body.appendChild(ov);
-    sp = $('.tsp', ov); cd = $('.tcd', ov);
-    $('.tsk', ov).addEventListener('click', close);
-    $('.tx', ov).addEventListener('click', close);
-    lsSet(TK, '1'); /* бир марта: очилиши биланоқ эслаб қолинади (ёпилмай чиқиб кетса ҳам қайта чиқмайди) */
-    $('.tnx', ov).addEventListener('click', function () { go(1); });
-    document.addEventListener('keydown', onKey);
-    window.addEventListener('resize', place);
-    si = -1; go(1);
+    if (typeof window.tab === 'function') window.tab(1);
+    if (!window.TIL && document.documentElement.lang === 'ru') window.TIL = 'ru';   /* ruscha dars sahifasi (ruN.html) — ruscha mavzu va rasmlar */
+    var o = { varaq: true, tugadi: function () { lsSet(MQ, '2'); } };
+    if (window.Qollanma) { window.Qollanma.och('matn', o); return; }
+    var s = document.createElement('script'); s.src = 'qollanma.js'; s.onload = function () { window.Qollanma.och('matn', o); }; document.head.appendChild(s);
   }
-
-  /* «?» ичидан қайта очиш */
   var hp0 = $('.hpop');
   if (hp0) {
     var rb = document.createElement('button');
-    rb.type = 'button'; rb.className = 'tourbtn'; rb.textContent = '🧭 Турни қайта кўриш';
-    rb.addEventListener('click', function (e) { e.stopPropagation(); open(); });
-    hp0.appendChild(rb);
+    rb.type = 'button'; rb.className = 'mqbtn'; rb.setAttribute('data-matn-qol', ''); rb.textContent = '▶ Кўрсатма';   /* «?» ичида энг тепада */
+    rb.addEventListener('click', function (e) { e.stopPropagation(); mqOch(); });
+    hp0.insertBefore(rb, hp0.firstChild);
   }
-  if (!lsGet(TK)) setTimeout(open, 700);
+  if (!lsGet(MQ) && !navigator.webdriver) setTimeout(function () {
+    var d = document.documentElement;
+    if (lsGet(MQ) || d.classList.contains('kq-yopiq') || document.getElementById('kr-d') || document.querySelector('.qsl') || document.getElementById('vo')) return;
+    var p1 = document.getElementById('p1'); if (p1 && p1.classList.contains('hide')) return;   /* «Матн» очиқ бўлсагина */
+    mqOch();
+  }, 900);
 })();
 
 /* --- Ҳаракат/Таржима/Таркиб пастда, плеер устида --- */
@@ -757,14 +700,16 @@
     row('↔️', 'суринг — шу ердан давом') +
     row('🤏', 'икки бармоқ — ҳарф катта-кичик') +
     '</ul>' + (tk ? '<b class="gh">Таркиб белгилари</b><ul>' +
-    row('<i class="ga">→</i>', 'стрелка боғланган сўзга қарайди (мутааллиқ)') +
-    row('<i class="gc"></i>', 'чети чизиқли карта — шибҳи жумла') +
+    /* 30.11.2026: эскирган қаторлар (доимий стрелка, шибҳи жумла картаси, изофа ёйи — tarkib2) ҳозирги кўринишга мосланди (docs/tarkib-korinishi.md) */
+    row('<i class="ga">▢</i>', 'босилганда: бўлак рамкада, боғланган сўзга чизиқ ва номи') +
     row('<i class="gd">كَائِنٌ</i>', 'пунктир рамка — яширин (маҳзуф) сўз, айтилмайди') +
-    row('<i class="gu" style="text-decoration:none;border-bottom:2px solid var(--cm);border-radius:0 0 8px 8px;padding-bottom:3px">فَرْضُ الْوُضُوءِ</i>', 'изофа — музоф рангидаги ёй; музофун илайҳ рангсиз') +
+    row('<i class="gd" style="border:0"><span style="color:var(--cm)">فَرْضُ</span> <span style="color:var(--nj)">الْوُضُوءِ</span></i>', 'изофа — музофун илайҳ жар рангида') +
+    row('<i class="ga">▤</i>', '«Қоидалар» — шу гапдаги қоидалар, босилса сўзлари рамкада') +
     row('<i class="gd" style="border:0"><span style="color:var(--cf)">أَنْزَلْ</span><span style="color:var(--co)">نَا</span><span style="color:var(--cb)">هُ</span></i>', 'қўшилган замир — ўз вазифаси рангида') +
     row('<i class="gs">исмийя</i>', 'гап тури: исмийя ёки феълийя') +
     '</ul>' : '') + '<a href="yoriqnoma.html" style="display:block;margin-top:10px;font-weight:700;color:var(--ac);text-decoration:none">📖 Тўлиқ йўриқнома →</a></div>';
   hp.insertAdjacentHTML('afterbegin', h);
+  var mb = hp.querySelector('.mqbtn'); if (mb) hp.insertBefore(mb, hp.firstChild);   /* 30.11.2026: «▶ Кўрсатма» — энг тепада */
 })();
 
 /* --- Таркиб ва Ҳаракат ҳар доим ЁПИҚ очилади (31.10.2026, фойдаланувчи қарори); керак бўлса тугма билан ёқилади.

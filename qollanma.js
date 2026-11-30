@@ -1,7 +1,7 @@
 /* Йўриқнома (qollanma.js) — «ҳикоя» кўринишидаги йўл кўрсаткич.
    Ҳақиқий экран расми аввал бутун кўринади, камера керакли жойга яқинлашади, бармоқ босади, кейин босилгандан сўнг очиладиган экран кўрсатилади.
    Маълумот: Qollanma.qosh(калит, { nom, keyingi, ekran: { экран: { нишон: [x, y, w, h] } }, qadam: [...] }) — координата 0..1 (расм ва координатани src/build/qollanma.py олади).
-   Қадам: s — экран; t — нишон (ёки рўйхат); z — яқинлик (кичик жой учун); a — 'tap' | 'look'; f — камера қарайдиган жой (бўлмаса t); go — босилгандан кейинги экран;
+   Қадам: s — экран; t — нишон (ёки рўйхат); z — яқинлик (кичик жой учун); a — 'tap' | 'look' | 'hold' (30.11.2026: босиб туриш — бармоқ узоқ босади); f — камера қарайдиган жой (бўлмаса t); go — босилгандан кейинги экран;
           n — 'ok' | 'no' (поғона картаси); c — изоҳ («…» ичи ажратиб кўрсатилади, {B} — «биламан» учун кунлар сони, {M} / {M2} — «мустаҳкам» учун 1- ва 2-текширувгача кун).
    Чизма қадами (экран расмисиз): ch — 'tush' (дарс сўзлари «ўрганяпман»га тушади) | 'bildi' ({B} кун → «биламан») | 'must' ({M} кун ✓, яна {M2} кун ✓ → «мустаҳкам») | 'xato' («биламан» ✕ → «ўрганяпман» 2/3).
    Очиш: Qollanma.och(калит, { bildi: 3, must: 7, must2: 21 }) — мавзулар ва расмлар биринчи очилганда юкланади: ўзбекча — qol/mavzu.js, qol/<тема>-<экран>.webp;
@@ -73,6 +73,11 @@
     '.qs-hand svg{display:block;width:100%;height:100%;transform-origin:42% 4%}' +
     '.qs-hand.bos svg{animation:qs-bs .38s ease-in-out}' +
     '@keyframes qs-bs{45%{transform:scale(.8)}}' +
+    /* 30.11.2026: «босиб туриш» (a: 'hold') — бармоқ пастда туради, ҳалқа секин кенгаяди */
+    '.qs-hand.ush svg{animation:qs-us 1.25s ease-in-out}' +
+    '@keyframes qs-us{14%,84%{transform:scale(.8)}}' +
+    '.qs-rp.us{animation:qs-ru 1.25s ease-out}' +
+    '@keyframes qs-ru{0%{opacity:.95;transform:scale(.3)}75%{opacity:.75;transform:scale(1.9)}100%{opacity:0;transform:scale(2.4)}}' +
     '.qs-ts{position:absolute;z-index:6;left:50%;top:12px;width:min(336px,calc(100% - 20px));padding:10px 12px 11px;border-radius:16px;background:#fffdf6;color:#1c1f1d;box-shadow:0 10px 30px rgba(0,0,0,.45);opacity:0;transform:translate(-50%,-14px) scale(.96);transition:opacity .22s,transform .42s cubic-bezier(.3,1.5,.5,1);pointer-events:none}' +
     '.qs-ts.on{opacity:1;transform:translate(-50%,0)}' +
     /* 27.11.2026: zarb effektlari — chiziqchalar kartasi (pastda), so'z o'qilishi belgisi, chizmadagi so'z chiziqchalari */
@@ -280,6 +285,11 @@
       rp.style.left = u * 100 + '%'; rp.style.top = v * 100 + '%'; qayta(rp, 'go');
       joy(ring, a, 3); ring.className = 'qs-r'; qayta(ring, 'fl');
     }
+    function ush(a, u, v) {                            /* 30.11.2026: босиб туриш */
+      qayta(hand, 'ush');
+      rp.style.left = u * 100 + '%'; rp.style.top = v * 100 + '%'; rp.classList.remove('go'); qayta(rp, 'us');
+      joy(ring, a, 3); ring.className = 'qs-r'; at(RM ? 0 : 700, function () { qayta(ring, 'fl'); });
+    }
     function natija(tur) {
       var L = X.lv;
       ts.className = 'qs-ts';
@@ -377,13 +387,19 @@
       var e = z.s || ekr, yangi = e !== ekr;
       if (yangi) ekran(e);
       var a = rect(e, z.t), f = z.f ? rect(e, z.f) : a, K = yaqin(f, z.z), u = a[0] + a[2] / 2, v = a[1] + a[3] * .45;
-      var sur = !yangi && z.a !== 'tap' && ring.classList.contains('on');   /* shu ekranda halqa yangi joyga suzib o'tadi */
+      var sur = !yangi && z.a !== 'tap' && z.a !== 'hold' && ring.classList.contains('on');   /* shu ekranda halqa yangi joyga suzib o'tadi */
       if (!sur) ring.className = 'qs-r';
       kam(K); yq = true;
       if (z.a === 'tap') {
         qol([u * sw * K.z + K.x, v * ih * K.z + K.y]);
         at(820, function () { bos(a, u, v); if (z.fx) effekt(z.fx, a); });
         if (z.go) at(1160, function () { ekran(z.go); kam(butun()); yq = false; qolYoq(); });
+        return;
+      }
+      if (z.a === 'hold') {
+        qol([u * sw * K.z + K.x, v * ih * K.z + K.y]);
+        at(820, function () { ush(a, u, v); });
+        if (z.go) at(2120, function () { ekran(z.go); kam(butun()); yq = false; qolYoq(); });
         return;
       }
       qolYoq();
@@ -396,7 +412,7 @@
     /* zarb harakati qancha davom etadi — keyingisi undan oldin boshlanmaydi (ovozsiz/ruschada vaqtlar zich bo'lganda ham bir-birini bosmaydi) */
     function zarbUzun(z) {
       return z.fx === 'ch1' ? 2700 : z.ch === 'kun' ? ND * 620 + 400 : z.ch === 'm1' || z.ch === 'm2' || z.ch === 'x3' ? 1800 : z.ch === 'p80' ? 1500 :
-        z.ch === 'tush' || z.ch === 'x1' ? 1200 : z.a === 'tap' ? (z.go ? 1500 : 1100) : 650;
+        z.ch === 'tush' || z.ch === 'x1' ? 1200 : z.a === 'tap' ? (z.go ? 1500 : 1100) : z.a === 'hold' ? (z.go ? 2500 : 2000) : 650;
     }
     function zarbQoy(s, dur, tayyor) {                 /* tayyor — qadamning o'z harakati tugaydigan vaqt (zarb undan oldin boshlanmaydi) */
       if (!s.b) return dur;
@@ -448,12 +464,13 @@
       var yangi = ekran(s.s) || !yq;
       if (yangi) { kam(butun()); yq = false; qolYoq(); }
       var t0 = RM ? 0 : yangi ? 650 : 280, K = yaqin(f, s.z), u = a[0] + a[2] / 2, v = a[1] + a[3] * .45;
-      at(t0, function () { kam(K); yq = true; if (s.a === 'tap') qol([u * sw * K.z + K.x, v * ih * K.z + K.y]); else qolYoq(); });
+      at(t0, function () { kam(K); yq = true; if (s.a === 'tap' || s.a === 'hold') qol([u * sw * K.z + K.x, v * ih * K.z + K.y]); else qolYoq(); });
       var tayyor;
       if (s.a === 'look') { at(t0 + 540, function () { joyTez(ring, a, 4); ring.classList.add('on'); }); dur = t0 + 2900; tayyor = t0 + 1000; }
       else {
-        var tb = t0 + 920;
-        at(tb, function () { bos(a, u, v); });
+        var tb = t0 + 920, us = s.a === 'hold';
+        at(tb, function () { (us ? ush : bos)(a, u, v); });
+        if (us) tb += 960;                               /* 30.11.2026: босиб туриш — кейинги экран бармоқ қўйиб юборилгач */
         if (s.n) { at(tb + 300, function () { natija(s.n); }); dur = tb + 3100; tayyor = tb + 900; }
         else if (s.go) { at(tb + 340, function () { ekran(s.go); kam(butun()); yq = false; qolYoq(); }); dur = tb + 340 + 800 + 1000; tayyor = tb + 1200; }
         else { dur = tb + 1500; tayyor = tb + 600; }

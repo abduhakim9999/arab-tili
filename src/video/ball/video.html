@@ -39,7 +39,20 @@ i{font-style:normal}
 .halo{position:absolute;z-index:51}
 #fg{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(18,40,30,.5);border:2.5px solid #fff;box-sizing:border-box;box-shadow:0 3px 9px rgba(0,0,0,.35);z-index:60}
 #fgr{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px solid #F4D27A;box-sizing:border-box;z-index:60}
-.fly{position:absolute;left:0;top:0;font:800 32px/1 "Inter Variable",sans-serif;color:#f59e0b;text-shadow:0 1px 2px rgba(0,0,0,.25),0 0 6px rgba(255,255,255,.9);white-space:nowrap;z-index:61}
+.mc{position:relative;background:rgba(255,255,255,.1);border:3px solid rgba(255,255,255,.22);border-radius:40px;padding:34px 40px 30px;box-sizing:border-box}
+.mh{display:flex;justify-content:space-between;align-items:center;font-size:46px;font-weight:800;margin-bottom:24px}
+.mf{font-size:84px;line-height:1;filter:grayscale(1) brightness(.7);display:inline-block;transform-origin:50% 80%}
+.mx{position:absolute;right:26px;top:22px;width:54px;height:54px;border-radius:50%;background:#d0453b;color:#fff;font-size:38px;font-weight:800;line-height:54px;text-align:center}
+.mb{position:relative;height:64px;border-radius:32px;background:rgba(0,0,0,.3);overflow:hidden;display:flex}
+.mb i{display:block;height:100%;width:0}
+.mb .ma{background:linear-gradient(90deg,#f4d27a,#f59e0b)}
+.mb .mt2{background:linear-gradient(90deg,#3fb7a6,#2b9c8c)}
+.mb u{position:absolute;left:50%;top:0;bottom:0;width:5px;margin-left:-2px;background:#fff;opacity:.95}
+.ml{display:flex;justify-content:space-between;align-items:center;margin-top:16px;font-size:36px;font-weight:700}
+.ml .la{color:var(--gold)}.ml .lt{color:#7fe0d2}.ml .lm{color:#fff;font-size:32px;opacity:.95;display:inline-block}
+.fly{position:absolute;left:0;top:0;display:flex;align-items:center;gap:5px;padding:4px 12px 4px 4px;border-radius:999px;background:linear-gradient(180deg,#fffbe8,#ffe7a0);color:#9a5b00;font:800 19px/1 "Inter Variable",sans-serif;box-shadow:0 6px 18px rgba(160,110,0,.3),0 0 0 1.5px rgba(227,150,0,.6);white-space:nowrap;z-index:61}
+.fly svg{width:27px;height:27px;display:block}
+.fly.t{background:linear-gradient(180deg,#f0fbf5,#c9eedb);color:#11683f;box-shadow:0 6px 18px rgba(17,104,63,.25),0 0 0 1.5px rgba(47,160,100,.55)}
 /* zinapoya (S3) */
 #stairs{position:absolute;left:60px;top:760px;width:960px;height:600px;z-index:3}
 .stp{position:absolute;bottom:0;width:228px;border-radius:30px 30px 10px 10px;transform-origin:50% 100%;box-sizing:border-box;padding-top:20px;text-align:center;font-size:34px;font-weight:800;color:#fff;letter-spacing:-.3px}
@@ -73,7 +86,7 @@ i{font-style:normal}
   <img class="h" id="i_rey" src="ekran/rey.jpg"><img class="h" id="i_reys" src="ekran/reys.jpg">
   <img class="h" id="i_karta1" src="ekran/karta1.jpg"><img class="h" id="i_karta2" src="ekran/karta2.jpg"><img class="h" id="i_karta3" src="ekran/karta3.jpg">
   <img class="h" id="i_dq1" src="ekran/dq1.jpg"><img class="h" id="i_dq2" src="ekran/dq2.jpg"><img class="h" id="i_dres" src="ekran/dres.jpg">
-  <img class="h" id="i_esh" src="ekran/esh.jpg"><img class="h" id="i_yak" src="ekran/yak.jpg"><img class="h" id="i_mq150" src="ekran/mq150.jpg"><img class="h" id="i_mq200" src="ekran/mq200.jpg">
+  <img class="h" id="i_esh" src="ekran/esh.jpg"><img class="h" id="i_yak" src="ekran/yak.jpg"><img class="h" id="i_dpop" src="ekran/dpop.jpg"><img class="h" id="i_ybob" src="ekran/ybob.jpg"><img class="h" id="i_yq1" src="ekran/yq1.jpg"><img class="h" id="i_ynat" src="ekran/ynat.jpg"><img class="h" id="i_ypop" src="ekran/ypop.jpg"><img class="h" id="i_ykit" src="ekran/ykit.jpg"><img class="h" id="i_dx1" src="ekran/dx1.jpg"><img class="h" id="i_dx2" src="ekran/dx2.jpg"><img class="h" id="i_mq150" src="ekran/mq150.jpg"><img class="h" id="i_mq200" src="ekran/mq200.jpg">
   <div id="fg" class="h"></div><div id="fgr" class="h"></div>
 </div></div>
 
@@ -93,14 +106,16 @@ i{font-style:normal}
 <!-- S2 -->
 <div class="big h" id="p10" style="top:860px;font-size:230px;color:#f59e0b;text-shadow:0 6px 0 rgba(0,0,0,.25),0 0 40px rgba(255,255,255,.55)">+10</div>
 <div class="big h" id="p100" style="top:1270px;font-size:190px;color:#f59e0b;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 40px rgba(255,255,255,.7)">+100</div>
-<div class="note h" id="x0" style="top:710px"><span class="chip y" style="font-size:50px">такрор савол — 3 балл</span></div>
-<div class="note h" id="x1" style="top:840px"><span class="chip b" style="font-size:46px">хато жавоб — балл айрилмайди</span></div>
-<div class="note h" id="x2" style="top:970px"><span class="chip y" style="font-size:46px">бир савол — кунига бир марта</span></div>
+<div class="note h" id="xd" style="top:1572px"><span class="chip k" style="font-size:46px">🗓 эртаси куни · ўша савол</span></div>
+<div class="note h" id="x0" style="top:1572px"><span class="chip y" style="font-size:48px">такрор савол — 3 балл</span></div>
+<div class="note h" id="xn" style="top:1680px"><span class="chip on" style="font-size:44px">янги савол — 10 балл</span></div>
+<div class="note h" id="x1" style="top:1680px"><span class="chip b" style="font-size:46px">хато жавоб — балл айрилмайди</span></div>
+<div class="note h" id="x2" style="top:1788px"><span class="chip y" style="font-size:46px">бир савол — кунига бир марта</span></div>
 
 <!-- S4b: «Боб якуни» +200, «Китоб якуни» +500 (30.11.2026) -->
 <div class="big h" id="p200" style="top:790px;font-size:200px;color:#f59e0b;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 40px rgba(255,255,255,.7)">+200</div>
 <div class="note h" id="kt" style="top:1150px"><span class="chip y" style="font-size:58px;padding:10px 40px">«Китоб якуни»</span></div>
-<div class="big h" id="p500" style="top:1270px;font-size:200px;color:#f59e0b;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 40px rgba(255,255,255,.7)">+500</div>
+<div class="big h" id="p500" style="top:820px;font-size:200px;color:#f59e0b;text-shadow:0 6px 0 rgba(0,0,0,.18),0 0 40px rgba(255,255,255,.7)">+500</div>
 
 <!-- S3: zinapoya va kunlar -->
 <div id="days3" style="position:absolute;left:90px;top:430px;width:900px;height:210px;z-index:4">
@@ -129,6 +144,15 @@ i{font-style:normal}
 <!-- S6: olov -->
 <div class="note h" id="o100" style="top:930px"><span class="chip y" style="font-size:40px">200 дан камида 100 таси — жавоблардан</span></div>
 <div class="note h" id="o0" style="top:1050px"><span class="chip k" style="font-size:40px">фақат тинглаш билан — олов ёнмайди</span></div>
+<div class="h" id="mt" style="position:absolute;left:80px;right:80px;top:620px;z-index:6">
+ <div class="mc" id="m1"><div class="mh"><span>Жавоблар + тинглаш</span><b class="mf" id="m1f">🔥</b></div>
+  <div class="mb"><i class="ma" id="m1a"></i><i class="mt2" id="m1b"></i><u id="m1u"></u></div>
+  <div class="ml"><span class="la">жавоблар · <b id="m1na">0</b></span><span class="lm" id="m1m">▲ 100</span><span class="lt">тинглаш · <b id="m1nb">0</b></span></div></div>
+ <div class="note h" id="mq" style="position:relative;margin-top:30px"><span class="chip y" style="font-size:44px">200 дан камида 100 таси — жавоблардан</span></div>
+ <div class="mc h" id="m2" style="margin-top:34px"><div class="mh"><span>Фақат тинглаш</span><b class="mf" id="m2f" style="margin-right:70px">🔥</b></div><div class="mx h" id="m2x">✕</div>
+  <div class="mb"><i class="ma"></i><i class="mt2" id="m2b"></i><u></u></div>
+  <div class="ml"><span class="la">жавоблар · 0</span><span class="lm">▲ 100</span><span class="lt">тинглаш · <b id="m2nb">0</b></span></div></div>
+</div>
 <div class="note h" id="o50" style="top:930px"><span class="chip y" style="font-size:64px;padding:10px 40px">яна +50 балл</span></div>
 <div class="h" id="fl" style="position:absolute;left:400px;top:500px;width:280px;height:280px;z-index:6;transform-origin:50% 90%">
   <svg viewBox="0 0 100 100" width="280" height="280"><defs><linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A1A"/><stop offset="1" stop-color="#FFC233"/></linearGradient></defs>
@@ -151,15 +175,15 @@ i{font-style:normal}
 <div class="note h" id="ot" style="top:1220px"><span class="chip y" style="font-size:50px">ўтини — кунига 200 балл</span></div>
 
 <!-- S9: xulosa -->
-<div class="sr h" id="r1" style="top:300px;height:104px"><span>Янги савол</span><em>10</em></div>
-<div class="sr h" id="r2" style="top:418px;height:104px"><span>Такрор савол</span><em>3</em></div>
-<div class="sr h" id="r3" style="top:536px;height:104px"><span>Сўз «биламан» бўлса</span><em>+50</em></div>
-<div class="sr h" id="r4" style="top:654px;height:104px"><span>Дарс ўтилса</span><em>+100</em></div>
-<div class="sr h" id="r5" style="top:772px;height:104px"><span>Боб / китоб якуни</span><em>+200 / +500</em></div>
-<div class="sr h" id="r6" style="top:890px;height:104px"><span>5 дақиқа тинглаш</span><em>10</em></div>
-<div class="sr h" id="r7" style="top:1008px;height:104px;border-color:rgba(244,210,122,.75);background:rgba(244,210,122,.14)"><span>Кунига 200 балл 🔥</span><em>+50</em></div>
-<div class="big h" id="f3" style="top:1150px;font-size:68px;color:#fff;line-height:1.25">Ҳар куни озгина —<br><span style="color:var(--gold)">олов ўчмайди</span></div>
-<div class="note h" id="f4" style="top:1360px"><span class="ar" style="font-size:92px;color:var(--gold)">نُورُ الطَّالِبِ</span><div style="font-size:32px;font-weight:700;color:var(--mut);margin-top:2px">Машқ · Рейтинг</div></div>
+<div class="sr h" id="r1" style="top:400px;height:100px"><span>Янги савол</span><em>10</em></div>
+<div class="sr h" id="r2" style="top:512px;height:100px"><span>Такрор савол</span><em>3</em></div>
+<div class="sr h" id="r3" style="top:624px;height:100px"><span>Сўз «биламан» бўлса</span><em>+50</em></div>
+<div class="sr h" id="r4" style="top:736px;height:100px"><span>Дарс ўтилса</span><em>+100</em></div>
+<div class="sr h" id="r5" style="top:848px;height:100px"><span>Боб / китоб якуни</span><em>+200 / +500</em></div>
+<div class="sr h" id="r6" style="top:960px;height:100px"><span>5 дақиқа тинглаш</span><em>10</em></div>
+<div class="sr h" id="r7" style="top:1072px;height:100px;border-color:rgba(244,210,122,.75);background:rgba(244,210,122,.14)"><span>Кунига 200 балл 🔥</span><em>+50</em></div>
+<div class="big h" id="f3" style="top:1220px;font-size:68px;color:#fff;line-height:1.25">Ҳар куни озгина —<br><span style="color:var(--gold)">олов ўчмайди</span></div>
+<div class="note h" id="f4" style="top:1430px"><span class="ar" style="font-size:92px;color:var(--gold)">نُورُ الطَّالِبِ</span><div style="font-size:32px;font-weight:700;color:var(--mut);margin-top:2px">Машқ · Рейтинг</div></div>
 
 <div id="ttl"><span class="h" id="T1">Балл қандай йиғилади?</span><span class="h" id="T2">Янги савол — 10 балл</span><span class="h" id="T3">Сўз «биламан» бўлса — яна 50</span><span class="h" id="T4">Дарс ўтилди — 100 балл</span><span class="h" id="T4b">Боб якуни — 200, китоб — 500</span><span class="h" id="T5">Тинглаш — ҳар 5 дақиқада 10</span><span class="h" id="T6">Олов — кунига 200 балл</span><span class="h" id="T7">Рейтинг · Ҳафта</span><span class="h" id="T8">Рейтинг · Сўзлар</span><span class="h" id="T9">Хулоса</span></div>
 <div id="seg"></div>
@@ -229,8 +253,9 @@ function tapD(p, t, from) {                                                    /
   M.fromTo('#fgr', { x, y, scale: .6, autoAlpha: .95 }, { x, y, scale: 2.5, autoAlpha: 0, duration: .55, ease: 'power2.out', immediateRender: false }, t);
   M.to('#fg', { autoAlpha: 0, duration: .15 }, t + .3); sfx('tick', t, 1.2);
 }
+const TANGA = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11.2" fill="#f2a900"/><circle cx="12" cy="12" r="9" fill="#ffd34d" stroke="#e39600" stroke-width="1.1"/><path d="M12 6.4l1.65 3.35 3.7.54-2.68 2.6.63 3.68L12 14.85l-3.3 1.72.63-3.68-2.68-2.6 3.7-.54z" fill="#e08c00"/></svg>';
 function fly(n, x, y, t, k = 1) {                                              // ilovadagi «+10» uchishi (tg.js .ball-uch): pastdan chiqib, yuqoriga so'nadi
-  const d = document.createElement('div'); d.className = 'fly h'; d.textContent = '+' + n; $('#dev').appendChild(d);
+  const d = document.createElement('div'); d.className = 'fly h' + (n < 10 ? ' t' : ''); d.innerHTML = TANGA + '<span>+' + n + '</span>'; $('#dev').appendChild(d);   // 2-nusxa: ilovaning yangi nishoni ko'rinishida (tg.js .bu-p; takror — yashil .bu-t)
   gsap.set(d, { xPercent: -50, yPercent: -100, transformOrigin: '50% 100%' });
   M.fromTo(d, { x, y: y + 12, autoAlpha: 0, scale: .5 * k }, { x, y: y - 10, autoAlpha: 1, scale: 1.18 * k, duration: .22, ease: 'power2.out', immediateRender: false }, t);
   M.to(d, { scale: k, duration: .15 }, t + .22);
@@ -257,7 +282,7 @@ function build() {
   if (TL.draft && TL.draft.length) { gsap.set('#wm', { autoAlpha: 1 });
     TL.subs.forEach(([s, e, x]) => { const d = document.createElement('div'); d.className = 'sb'; d.textContent = x; $('#sub').appendChild(d); M.set(d, { autoAlpha: 1 }, s); M.set(d, { autoAlpha: 0 }, e - .02); }); }
   ['#c0', '#c1', '#c2', '#c3', '#c4'].forEach(e => gsap.set(e, { xPercent: -50 }));
-  gsap.set('#fl', { filter: 'grayscale(0) brightness(1)' });                    // boshlang'ich qiymat aniq bo'lmasa, o'chish payti qora bo'lib qoladi
+  gsap.set('#fl', { filter: 'grayscale(0) brightness(1)' }); gsap.set(['#m1f', '#m2f'], { filter: 'grayscale(1) brightness(.7)' });                    // boshlang'ich qiymat aniq bo'lmasa, o'chish payti qora bo'lib qoladi
   let c, t;
 
   /* ================= S1: savol ================= */
@@ -281,11 +306,20 @@ function build() {
   M.to('#vp', { autoAlpha: 1, scale: 1, duration: .4, ease: 'power2.out' }, c[5] - .35); hi('#h5', c[5] - .05);   // «Машқ» so'z kartasi
   tapD(ctr(E.karta1.ko), c[5] + .6); scr('karta2', c[5] + .7, .2);
   tapD(ctr(E.karta2.j1), c[5] + 1.6); fly(10, ctr(E.karta2.j1)[0], E.karta2.j1[1] + 4, c[5] + 1.65); scr('karta3', c[5] + 1.9, .25);
-  c = C.k2b.c; dim(c[0] - .2, .1);
-  pop('#x0', c[1] + .05, .5, .6); pop('#x1', c[3] + .1, .5, .6); pop('#x2', c[4] + .1, .5, .6);
+  /* 2-nusxa (30.11.2026, «do better video»): matnli yorliqlar o'rniga ilovaning o'zi — ertasiga o'sha savol «+3», xato javob — ball ayrilmaydi; yozuvlar ekran ostida */
+  c = C.k2b.c; hide(['#h1', '#h2', '#h3', '#h5'], c[0] - .3, .25);
+  cutTo('dq1', [0, 0, 390, 500], c[0] + .1); pop('#xd', c[0] + .5, .45, .5);
+  tapD(ctr(E.dq1.ok), c[1] - .25); scr('dq2', c[1] - .15, .2); fly(3, ctr(E.dq1.ok)[0], E.dq1.ok[1] + 6, c[1] + .3, 1.2);
+  swapc('#xd', '#x0', c[1] + .85); pulse('#x0', c[1] + 1.3, 1.06, .4);
+  pop('#xn', c[2] + .2, .45, .5);
+  sink('#xn', c[3] - .4, .25, -20); M.to('#vp', { autoAlpha: 0, duration: .18, ease: 'power1.in' }, c[3] - .42);
+  scr('dx1', c[3] - .22, .01); cam(E.dx1.box, c[3] - .2, .01, 30, 2.3); M.to('#vp', { autoAlpha: 1, duration: .25 }, c[3] - .18);
+  tapD(ctr(E.dx1.no), c[3] + .5); scr('dx2', c[3] + .6, .2); cam(E.dx2.box, c[3] + .62, .6, 30, 2.3); sfx('thud', c[3] + .6, .6);
+  halo(E.dx2.res, c[3] + 1.25, 10, 1); pop('#x1', c[3] + 1.1, .45, .6);
+  pop('#x2', c[4] + .2, .45, .6);
 
   /* ================= S3: so'z «биламан» — +50 ================= */
-  t = S('S3'); sink(['#x0', '#x1', '#x2'], t - .3, .28, -40); hide(['#h1', '#h2', '#h3', '#h5'], t - .3, .25); M.to('#vp', { autoAlpha: 0, duration: .25 }, t - .3);
+  t = S('S3'); sink(['#x0', '#x1', '#x2', '#xd', '#xn'], t - .3, .28, 30); hide(['#h1', '#h2', '#h3', '#h5'], t - .3, .25); M.to('#vp', { autoAlpha: 0, duration: .25 }, t - .3);
   c = C.k3.c; title('#T3', t + .1);
   ['#P0', '#P1', '#P2', '#P3'].forEach((p, i) => M.fromTo(p, { autoAlpha: 0, scaleY: 0 }, { autoAlpha: 1, scaleY: 1, duration: .5, ease: 'back.out(1.6)', immediateRender: false }, t + .1 + i * .07));
   const tk = mkTok('دَرْسٌ'); M.set(tk, { x: SX(1), y: SY(1) - 8 }, t + .1);
@@ -297,23 +331,31 @@ function build() {
   /* ================= S4: dars o'tildi — +100 (30.11.2026: «Асосий» hammasi) ================= */
   t = S('S4'); M.to(['#stairs', '#days3', '#p50'], { autoAlpha: 0, y: '-=40', duration: .28, ease: 'power2.in' }, t - .3);
   c = C.k4.c; title('#T4', t + .1);
-  cutTo('dres', [0, 40, 390, 360], t);
+  cutTo('dres', [0, 40, 390, 330], t);
   spot(E.dres.kd, c[1] - .05, c[2] - .1, 10, 4); pop('#h4', c[1], .45, .5);
-  spot(E.dres.q80, c[2] + .05, c[3] - .1, 10, 4);
-  fly(100, ctr(E.dres.sc)[0], E.dres.sc[1] + 6, c[3] + .1, 1.25); halo(E.dres.box, c[3] + .1, 16, 2);
-  pop('#p100', c[3] + .5, .5, 0);
+  spot(E.dres.q80, c[2] + .05, c[3] - .3, 10, 4);
+  /* 2-nusxa: ilovaning o'z tabrigi («+100 Дарс ўтилди!», tg.js katta()) — olish.py `dpop`; avval skrinshotdagi tabrik ustiga yana «+100» uchardi */
+  cam([0, 130, 390, 420], c[3] - .25, .6); scr('dpop', c[3] - .05, .3); sfx('chime', c[3], .9); halo(E.dpop.pop, c[3] + .35, 22, 2);
 
   /* ================= S4b: «Боб якуни» +200, «Китоб якуни» +500 (30.11.2026) ================= */
   t = S('S4b'); hide(['#h4', '#p100'], t - .3, .25);
   c = C.k4b.c; title('#T4b', t + .1);
-  cutTo('yak', E.yak.ys, t, 30, 2.4);
-  spot(E.yak.ys, c[1] - .1, c[2] - .1, 18, 2);
-  spot(E.yak.yq, c[2] + .05, c[3] - .2, 8, 4); pop('#h6', c[2] + .1, .45, .5);
-  dim(c[3] - .1, .14); pop('#p200', c[3] + .1, .5, 0); sfx('chime', c[3] + .1, .7);
-  pop('#kt', c[4] + .1, .45, .5); pop('#p500', c[5] + .05, .55, 0); sfx('chime', c[5] + .05, .8); pulse('#p500', c[5] + 1.0, 1.08, .6);
+  /* 2-nusxa: haqiqiy yo'l — bob darslari ✓ → «Боб якуни» qatori → varaq → «Бошлаш» → savol → natija «Қабул қилинди» → ilovaning «+200» tabrigi;
+     «Китоб якуни» — bosh sahifadagi qatori va «+500» */
+  const YL = E.ybob.yli;
+  cutTo('ybob', [0, YL[1] - 330, 390, 420], t); M.to('#dev', { y: '-=40', duration: 2.6, ease: 'sine.inOut' }, t + .3);
+  spot(YL, c[1] - .05, c[1] + 1.2, 14, 3); tapD(ctr(YL), c[1] + 1.3); scr('yak', c[1] + 1.4, .25); cam(E.yak.ys, c[1] + 1.42, .6, 30, 2.3);
+  spot(E.yak.yq, c[2] + .05, c[2] + 1.45, 8, 4); pop('#h6', c[2] + .1, .45, .5);
+  tapD(ctr(E.yak.yb), c[2] + 1.7); scr('yq1', c[2] + 1.8, .2); cam(E.yq1.k, c[2] + 1.82, .5, 30, 2.3);
+  scr('ynat', c[3] - .4, .25); cam([0, 50, 390, 500], c[3] - .4, .5);
+  scr('ypop', c[3] + .1, .3); sfx('chime', c[3] + .12, .9); halo(E.ypop.pop, c[3] + .5, 22, 2);
+  hide('#h6', c[4] - .35, .25);
+  const KL = E.ykit.yli;
+  cutTo('ykit', [0, KL[1] - 250, 390, 420], c[4] + .75); spot(KL, c[4] + 1.4, c[5] - .15, 14, 3);
+  dim(c[5] - .1, .16); pop('#p500', c[5] + .05, .55, 0); sfx('chime', c[5] + .05, .8); pulse('#p500', c[5] + 1.0, 1.08, .6);
 
   /* ================= S5: tinglash ================= */
-  t = S('S5'); hide(['#h6', '#p200', '#kt', '#p500'], t - .3, .25);
+  t = S('S5'); hide(['#h6', '#p500'], t - .3, .25);
   c = C.k5.c; title('#T5', t + .1);
   cutTo('esh', null, t);
   spot(E.esh.play, c[0] + .2, c[1] - .3, 40, 4);                                // ▶ tugmasi (olish.py: #bpl)
@@ -333,9 +375,20 @@ function build() {
   scr('mq200', c[2] + .55, .5);                                                 // 200 ga yetdi — olov yondi
   halo(SR, c[3] + .05, 14, 2); sfx('shimmer', c[3] + .05, .8);
   dim(c[4] - .05, .18); pop('#o50', c[4] + .1, .5, 0); sfx('chime', c[4] + .1, .7);
-  c = C.k6c.c; hide('#o50', c[0] - .35, .25);                                   // 30.11.2026: olov sharti — 100 tasi javoblardan
-  pop('#o100', c[1] + .05, .5, .6); pop('#o0', c[3] + .05, .5, .6);
-  c = C.k6b.c; hide(['#o100', '#o0'], c[0] - .45, .25); M.to('#vp', { autoAlpha: 0, duration: .35, ease: 'power2.in' }, c[0] - .3);
+  /* 30.11.2026: olov sharti — 100 tasi javoblardan. 2-nusxa: ikki yozuv o'rniga o'lchagich — 200 ball ikki bo'lakdan (javoblar / tinglash),
+     o'rtada «100» chizig'i: javoblar 100 dan o'tsa — olov yonadi; faqat tinglash bilan to'lsa — yonmaydi */
+  c = C.k6c.c; hide('#o50', c[0] - .35, .25); M.to('#vp', { autoAlpha: 0, duration: .35, ease: 'power2.in' }, c[0] - .3);
+  rise('#mt', c[0] + .05, .5, 40);
+  const cnt = (id, n, tt, d) => { const o = { v: 0 }; M.to(o, { v: n, duration: d, ease: 'power1.out', onUpdate: () => { $(id).textContent = Math.round(o.v / 10) * 10; } }, tt); };
+  pop('#mq', c[1], .45, .5); M.fromTo('#m1u', { scaleX: 1 }, { scaleX: 3, duration: .25, yoyo: true, repeat: 3, ease: 'sine.inOut', immediateRender: false }, c[1] + .1); pulse('#m1m', c[1] + .1, 1.3, .5);
+  to('#m1a', { width: '60%', ease: 'power1.out' }, c[2] - .5, 1.3); cnt('#m1na', 120, c[2] - .5, 1.3); sfx('tick', c[2] - .5, .8);
+  to('#m1b', { width: '40%', ease: 'power1.out' }, c[2] + 1.0, .8); cnt('#m1nb', 80, c[2] + 1.0, .8);
+  M.to('#m1f', { filter: 'grayscale(0) brightness(1)', duration: .3, ease: 'power1.out' }, c[2] + 1.85); M.to('#m1f', { scale: 1.25, duration: .45, ease: 'back.out(3)' }, c[2] + 1.85); sfx('shimmer', c[2] + 1.85, .8);   // filtr — sakrashsiz (manfiy grayscale yaroqsiz)
+  to('#m1', { borderColor: 'rgba(244,210,122,.9)', backgroundColor: 'rgba(244,210,122,.14)' }, c[2] + 1.85, .35);
+  rise('#m2', c[3] - .1, .45, 30); to('#m2b', { width: '100%', ease: 'power1.out' }, c[3] + .35, 1.2); cnt('#m2nb', 200, c[3] + .35, 1.2);
+  pop('#m2x', c[3] + 1.7, .4, 0); sfx('thud', c[3] + 1.7, .8); to('#m2', { borderColor: 'rgba(208,69,59,.85)', backgroundColor: 'rgba(208,69,59,.16)' }, c[3] + 1.7, .3);
+  M.fromTo('#m2', { x: 0 }, { x: 12, duration: .07, yoyo: true, repeat: 5, ease: 'sine.inOut', immediateRender: false }, c[3] + 1.7);
+  c = C.k6b.c; sink('#mt', c[0] - .45, .3, -30);
   pop('#fl', c[0] + .05, .6, 0); pop('#c0', c[0] + .5, .4, 0); rise('#dcs', c[1] - .5, .45, 30);
   let pc = '#c0';
   [1, 2, 3].forEach(k => { const tt = c[1] + .25 + (k - 1) * .8, e = '#e' + k;

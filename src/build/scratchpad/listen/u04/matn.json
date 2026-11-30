@@ -1,0 +1,84 @@
+{
+ "lugat": [
+  {
+   "i": 0,
+   "ar": "أَرْبَعٌ أَرْبَعَةٌ",
+   "uz": "Toʻrt, toʻrtta."
+  },
+  {
+   "i": 1,
+   "ar": "رَابِعٌ رَابِعَةٌ",
+   "uz": "Toʻrtinchi."
+  },
+  {
+   "i": 2,
+   "ar": "مِصْرُ",
+   "uz": "Misr davlati."
+  },
+  {
+   "i": 3,
+   "ar": "مِصْرِيٌّ مِصْرِيُّونَ",
+   "uz": "Misrlik, misrcha."
+  },
+  {
+   "i": 4,
+   "ar": "مِصْرِيَّةٌ مِصْرِيَّاتٌ",
+   "uz": "Misrlik, misrcha."
+  },
+  {
+   "i": 5,
+   "ar": "سُورِيَا",
+   "uz": "Suriya davlati."
+  },
+  {
+   "i": 6,
+   "ar": "سُورِيٌّ سُورِيُّونَ",
+   "uz": "Suriyalik, suriyacha."
+  },
+  {
+   "i": 7,
+   "ar": "سُورِيَّةٌ سُورِيَّاتٌ",
+   "uz": "Suriyalik, suriyacha."
+  },
+  {
+   "i": 8,
+   "ar": "مَرْيَمُ",
+   "uz": "Maryam, ayol ismi."
+  },
+  {
+   "i": 9,
+   "ar": "زَيْنَبُ",
+   "uz": "Zaynab, ayol ismi."
+  },
+  {
+   "i": 10,
+   "ar": "أُوزْبَكِسْتَانُ",
+   "uz": "Oʻzbekiston davlati."
+  },
+  {
+   "i": 11,
+   "ar": "أُوزْبَكِيٌّ أُوزْبَكِيُّونَ أُوزْبَكٌ",
+   "uz": "Oʻzbek, oʻzbekcha."
+  },
+  {
+   "i": 12,
+   "ar": "أُوزْبَكِيَّةٌ أُوزْبَكِيَّاتٌ",
+   "uz": "Oʻzbek, oʻzbekcha."
+  },
+  {
+   "i": 13,
+   "ar": "طَشْقَنْدُ",
+   "uz": "Toshkent shahri."
+  },
+  {
+   "i": 14,
+   "ar": "طَشْقَنْدِيٌّ طَشْقَنْدِيُّونَ",
+   "uz": "Toshkentlik, toshkentcha."
+  },
+  {
+   "i": 15,
+   "ar": "طَشْقَنْدِيَّةٌ طَشْقَنْدِيَّاتٌ",
+   "uz": "Toshkentlik, toshkentcha."
+  }
+ ]
+}

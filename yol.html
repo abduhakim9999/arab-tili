@@ -221,6 +221,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-bb .r{display:flex;align-items:center;justify-content:center;gap:6px;max-width:100%;min-width:0}
 .y-bb .r svg{width:18px;height:18px;flex-shrink:0;opacity:.9;transition:transform .28s cubic-bezier(.2,.9,.25,1)}
 .y-bb.och .r svg{transform:rotate(180deg)}
+/* 30.11.2026: «Бош саҳифа» кўрсатмаси ⓘ — боб тасмасининг ўнг четида. Тасманинг ўзи тугма, шунинг учун ⓘ унинг ичида эмас:
+   тасма олдидаги 0 баландликли ёпишқоқ қаторда (тасма билан бирга тепада қотади); матн ⓘ остига кирмаслиги учун .m ён томонидан 32px */
+.y-bb .m{padding:0 32px;box-sizing:border-box}
+.y-biw{position:sticky;top:0;z-index:7;height:0;max-width:560px;margin:0 auto;pointer-events:none}
+.y-bi{position:absolute;right:4px;top:calc(env(safe-area-inset-top,0px) + 8px);width:36px;height:36px;padding:0;border:0;background:none;color:rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.y-bi::after{content:"";position:absolute;inset:-4px}
+.y-bi svg{width:21px;height:21px}
+.y-bi:active{opacity:.6}
+.y-bi i{position:absolute;top:5px;right:4px;width:8px;height:8px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 2px rgba(0,0,0,.28)}
 .y-dd{position:fixed;left:0;right:0;bottom:0;z-index:25;background:rgba(0,0,0,0);transition:background .24s}
 .y-dd[hidden]{display:none}
 .y-dd.on{background:rgba(0,0,0,.4)}
@@ -436,6 +445,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
       D.forEach(function (d) { if (d.lv) LV[d.n] = d.lv; });
       a[3].s.forEach(function (r) { if (r.tk) (LG[r.d] = LG[r.d] || []).push(r); });   /* «Такрорлаш»dagi kabi: atoqli ot, harf, olmosh kirmaydi */
       tuzilma(); sozOl(); yigish(); kitobTanla(); xarita(true);
+      setTimeout(function () { bqBir(0); }, 900);   /* «Бош саҳифа» ko'rsatmasi — birinchi kirishda bir marta (30.11.2026) */
     }).catch(function () {
       app.innerHTML = '<div class="y-er">Маълумот юкланмади. Интернетни текширинг.<br><button class="y-b" id="qy">Қайта уриниш</button></div>';
       document.getElementById('qy').onclick = yukla;
@@ -601,8 +611,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
     /* tepa tasma yo'q (14.11, foydalanuvchi): kitob tanlash — pastdagi «Бош саҳифа» tugmasi (kitobOyna). 22.11.2026 (foydalanuvchi): xarita olib tashlandi — faqat ro'yxat */
     document.documentElement.style.setProperty('--y-hd', (KR[k.n] || KR[1]).hd);
     html += (SINOV ? '<header class="y-hd"><div class="y-sn"><span>🧪 Синов</span><button id="s0">Тозалаш</button></div></header>' : '') +
-      /* bob tasmasi: tepada qotib turadi; ‹ › — bobdan bobga */
-      '<button class="y-bb" id="bb" aria-haspopup="true" aria-expanded="false" aria-controls="bd" aria-label="Боблар рўйхати"><span class="m"><small id="bbs"></small><span class="r"><b id="bbn"></b>' + IC.past + '</span></span></button>';
+      /* bob tasmasi: tepada qotib turadi; ‹ › — bobdan bobga. Oldida — «Бош саҳифа» ko'rsatmasi ⓘ (bqTugma, 30.11.2026) */
+      bqTugma() + '<button class="y-bb" id="bb" aria-haspopup="true" aria-expanded="false" aria-controls="bd" aria-label="Боблар рўйхати"><span class="m"><small id="bbs"></small><span class="r"><b id="bbn"></b>' + IC.past + '</span></span></button>';
     BB = k.b.map(function (b) { return { raq: b.raq, uz: (MV[b.k] || {}).uz || '', nom: b.nom, d: H.b[b.k].d, n: b.d.length, r: bobRang(b, k), ot: H.b[b.k].ot, kr: (MV[b.k] || {}).kr }; });
     k.b.forEach(function (b) { html += royxatHtml(b, k, H); });
     app.innerHTML = html;
@@ -1490,6 +1500,32 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
   /* dars yoki sozlamalardan qaytganda natija va sozlamani qayta o'qish */
   window.addEventListener('pageshow', function (e) { if (e.persisted && D && !IM) { sozOl(); yigish(); xarita(); } });
   document.addEventListener('visibilitychange', function () { if (!document.hidden && D && !IM && sh.hidden) { sozOl(); yigish(); xarita(); } });
+
+  /* «Бош саҳифа» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жой, иккинчиси; матн кўрсатилгач → «Qil»):
+     боб тасмасининг ўнг четидаги ⓘ — qollanma.js «bosh» мавзуси пастдан чиқадиган ойнада; биринчи киришда бир марта ўзи очилади
+     (кириш коди ёки кириш ойнаси очиқ бўлса — улар ёпилгач), кейин ⓘ билан. «bosh-qol»: йўқ — очилмаган, '1' — очилган, '2' — охиригача
+     кўрилган (ⓘ ёнидаги сариқ нуқта йўқолади; аккаунтга ҳам — tg.js/baza.js GEN, бирлаштиришда каттаси). docs/texnik/20-yoriqnoma.md */
+  var BQ = 'bosh-qol';
+  function bqTugma() {
+    return '<div class="y-biw"><button class="y-bi" type="button" data-bosh-qol aria-label="Қандай ишлатилади — кўрсатма">' + IC.info + (L(BQ) !== '2' ? '<i></i>' : '') + '</button></div>';
+  }
+  function bqOch() {
+    if (L(BQ) !== '2') LS(BQ, '1');
+    if (!bd.hidden) bobYop();
+    var o = { varaq: true, tugadi: function () { LS(BQ, '2'); [].forEach.call(document.querySelectorAll('.y-bi i'), function (n) { n.remove(); }); } };
+    if (window.Qollanma) { Qollanma.och('bosh', o); return; }
+    var s = document.createElement('script'); s.src = 'qollanma.js'; s.onload = function () { Qollanma.och('bosh', o); }; document.head.appendChild(s);
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bosh-qol]'); if (b) { e.preventDefault(); bqOch(); } });
+  function bqBir(n) {
+    if (L(BQ) || navigator.webdriver || IM || !document.querySelector('[data-bosh-qol]')) return;
+    if (document.documentElement.classList.contains('kq-yopiq') || document.getElementById('kr-d')) {   /* кириш коди / кириш ойнаси — ёпилгач очилади (5 дақиқагача кутади) */
+      if (n < 430) setTimeout(function () { bqBir(n + 1); }, 700);
+      return;
+    }
+    if (!sh.hidden || !bd.hidden || document.querySelector('.qsl') || document.getElementById('vo')) return;   /* бошқа ойна очиқ — кейинги киришда */
+    bqOch();
+  }
 
   yukla();
 })();

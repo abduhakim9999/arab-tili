@@ -75,11 +75,11 @@
           "Жар ўринда"
         ],
         "j": "Жар ўринда",
-        "iz": "ي — муттасил замир бўлиб музофун илайҳ, шунинг учун жар ўринда, мабний бўлгани учун шакли ўзгармайди.",
+        "iz": "ي — муттасил замир бўлиб музофун илайҳ, шунинг учун жар ўринда, замирларнинг ҳаммаси мабний бўлгани учун шакли ўзгармайди.",
         "bq": 2,
         "qv": 1,
         "z": "i",
-        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 3: faqat ي — muzofun ilayh, jar o'rinda (tahlil); mabniy — «ўринда» (qoida 2)."
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 3: faqat ي — muzofun ilayh, jar o'rinda (tahlil); mabniy — «ўринда» (qoida 2). | 30.11.2026 (foydalanuvchi 1-dars skrinshoti: «Harflik nima uchun mabni deyilyapti? … Arablardan eshitilganiga ko'ra mabni bo'laveradi», «Harf ma'nosi emas-da bu … u mustaqil ma'noni anglata oladi» → «Qil»; 23-savollar.md «Zanjir…» 4): «Нима учун мабний?» kartasi chiqarildi — mabniylik sababi dars tahlilida yo'q (qoida 4), مَا ikki harfli bo'lgani uchun ikki javob to'g'ri chiqardi. Guruh gapi shu izohga o'tdi."
       },
       "3-0~4": {
         "t": "v",
@@ -97,23 +97,6 @@
         "z": "i",
         "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 4: «Нимага мабний?» — ي ning sukuni yozilmaydi (madd harfi), o'quvchi bilmaydi (foydalanuvchi, 28.11.2026)."
       },
-      "3-0~5": {
-        "t": "v",
-        "p": "ي",
-        "s": "Белгиланган сўз нима учун мабний?",
-        "o": [
-          "Ҳарфдек бир-икки ҳарфдан тузилган",
-          "Ҳарф маъносини беради",
-          "Феъл ўрнида ишлайди",
-          "Силасиз маъно бермайди"
-        ],
-        "j": "Ҳарфдек бир-икки ҳарфдан тузилган",
-        "iz": "ي — муттасил замир, замирларнинг кўпи ҳарфдек бир-икки ҳарфдан тузилгани учун ҳаммаси мабний бўлади.",
-        "bq": 3,
-        "qv": 1,
-        "z": "i",
-        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): zanjir 5: «Нима учун мабний?» — 4 sabab doim shu tartibda (qoida 4; grammatika 7: zamir — shaklan o'xshash)."
-      },
       "3-2": {
         "t": "v",
         "s": "Белгиланган сўз қандай сўз?",
@@ -123,11 +106,11 @@
           "Мунфасил замир"
         ],
         "j": "Исм истифҳом",
-        "iz": "مَا («нима?») — сўроқ маъносидаги исм (исм истифҳом), ҳарф бўлмагани учун гапда вазифа олади, бу ерда мубтадо.",
+        "iz": "مَا («нима?») — сўроқ маъносидаги исм (исм истифҳом), ҳарф бўлмагани учун гапда вазифа олади, бу ерда мубтадо, исм истифҳомлар эса (أَيٌّ дан бошқаси) мабний бўлади.",
         "bq": 2,
         "qv": 1,
         "z": "m",
-        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 1 (mabniy ism: «Қандай сўз?» → «Нимага мабний?» → «Нима учун мабний?» → o'rni; qoida 4). «Қандай сўз?» to'plami 1-bobda bir xil tartibda (Исм ишора | Исм истифҳом | Мунфасил замир); ma'nosi izohda (foydalanuvchi: «ma'ni ko'rsatib»)."
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 1 (mabniy ism: «Қандай сўз?» → «Нимага мабний?» → «Нима учун мабний?» → o'rni; qoida 4). «Қандай сўз?» to'plami 1-bobda bir xil tartibda (Исм ишора | Исм истифҳом | Мунфасил замир); ma'nosi izohda (foydalanuvchi: «ma'ni ko'rsatib»). | 30.11.2026 (foydalanuvchi 1-dars skrinshoti: «Harflik nima uchun mabni deyilyapti? … Arablardan eshitilganiga ko'ra mabni bo'laveradi», «Harf ma'nosi emas-da bu … u mustaqil ma'noni anglata oladi» → «Qil»; 23-savollar.md «Zanjir…» 4): «Нима учун мабний?» kartasi chiqarildi — mabniylik sababi dars tahlilida yo'q (qoida 4), مَا ikki harfli bo'lgani uchun ikki javob to'g'ri chiqardi. Guruh gapi shu izohga o'tdi."
       },
       "3-2~2": {
         "t": "v",
@@ -143,22 +126,6 @@
         "qv": 1,
         "z": "m",
         "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 2."
-      },
-      "3-2~3": {
-        "t": "v",
-        "s": "Белгиланган сўз нима учун мабний?",
-        "o": [
-          "Ҳарфдек бир-икки ҳарфдан тузилган",
-          "Ҳарф маъносини беради",
-          "Феъл ўрнида ишлайди",
-          "Силасиз маъно бермайди"
-        ],
-        "j": "Ҳарф маъносини беради",
-        "iz": "مَا — исм истифҳом, асли ҳарф (أَ، هَلْ) билан ифодаланадиган сўроқ маъносини бергани учун мабний.",
-        "bq": 3,
-        "qv": 1,
-        "z": "m",
-        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): ism istifhom zanjiri 3: grammatika 7 — istifhom harf (أَ، هَلْ) ma'nosini beradi."
       },
       "3-2~4": {
         "t": "h",

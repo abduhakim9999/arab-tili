@@ -8,6 +8,7 @@
 - Videolar: YouTube (Shorts, 9:16, ≤3:00) ga foydalanuvchi yuklaydi; ID kelguncha saytda mp4 (`qoidalar.html` `V`).
 
 ## 2. «Эшитиш» pleyeri (musiqa ilovasi uslubida) — HALI BOSHLANMAGAN
+- **Pleyer qilinganda (30.11.2026):** «Эшитиш» yo'riqnomasi (`esh`, Farruh ovozi — `docs/texnik/20-yoriqnoma.md`) hozirgi `tinglash.html` ko'rinishiga yozilgan — pleyer bilan birga qayta yoziladi (matn, ekranlar, ovoz ≈1300 kredit); ⓘ va `esh-qol` belgisi yangi sahifaga ko'chiriladi. Foydalanuvchi buni bilib «hozir qil» degan.
 - «Эшитиш» kartasi «Грамматика»dan olinadi.
 - **Mini-pleyer:** pastki menyu ustida, hamma bo'limda: dars nomi, rejim va vaqt, ▶/⏸, ⏭.
 - **To'liq pleyer:** mini-pleyer bosilganda pastdan ochiladi.

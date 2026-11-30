@@ -16,7 +16,7 @@ elementlarning umumiy to'rtburchagi; 2) MAVZU ga qadamlar yoziladi (maydonlar �
 --til         — faqat bitta til (sukut: ikkalasi)
 --ish DIR     — xom rasmlar va koordinatalar papkasi (sukut: /tmp/qollanma-ish; repoga kirmaydi)
 --faqat-yig   — ilovani qayta bosib chiqmasdan, --ish dagi tayyor rasmlardan qayta yig'adi (faqat MAVZU matni o'zgarganda)
---ssenariy N  — faqat bitta ssenariy qayta bosib chiqiladi (asosiy | matn | bosh); qolgan ekranlar --ish dagi tayyorlaridan (30.11.2026)
+--ssenariy N  — faqat bitta ssenariy qayta bosib chiqiladi (asosiy | matn | bosh | esh); qolgan ekranlar --ish dagi tayyorlaridan (30.11.2026)
 --ovoz-matn   — ovozi yo'q qadamlar (nom va ElevenLabs matni, JSON) — 27.11.2026
 --ovoz-qosh D — D/<nom>.mp3 (ElevenLabs xom fayli) → qol/ovoz/<nom> (jimlik olinadi, balandlik tenglanadi); keyin --ovoz-vaqt, --faqat-yig
 --ovoz-vaqt   — zarb so'zlarining ovozdagi vaqti → src/build/qollanma-vaqt.json (torch, transformers, librosa)
@@ -352,6 +352,50 @@ MAVZU = [
        b=[('«Mashq»', dict(t='nmashq', f='nav')), ('«Reyting»', dict(t='nrey', f='nav')), ('«Grammatika»', dict(t='ngram', f='nav')),
           ('«Yana»', dict(t='nyana', f='nav')), ('tepadagi «i»', dict(t='bi', z=1.6))]),
  ])),
+ # 30.11.2026 (6 ta joyning uchinchisi — «Эшитиш», tinglash.html; bo'lim ochib ko'rilgach matn ko'rsatildi → «Qil»). til='uz': bo'limning o'zi
+ # ruschalanmagan (sahifada window.TIL yo'q) — ruscha mavzu fayliga kirmaydi, ruscha ekranlar olinmaydi. Ovozda «bal» (bitta l): Farruh lotincha
+ # «ball»ni «boll» deb o'qigan (26.11.2026, docs/ball-video.md). Ekranlar — ssenariy_esh(); «Эшитиш» pleyerga aylantirilsa — qayta yoziladi.
+ ('esh', dict(nom='Эшитиш', til='uz', qadam=[
+  dict(s='esh', t='st', a='look',
+       c='Дарс гапма-гап ўқилади: аввал арабчаси, кейин ўзбекча таржимаси. Ўқилаётган гап экранда туради',
+       v="«Eshitish» — darslarni quloq bilan o'rganadigan joy. Bu yerda dars gapma-gap o'qiladi: avval arabchasi, keyin o'zbekcha tarjimasi. "
+         "O'qilayotgan gap ekranda yozilib turadi.",
+       b=[("o'qiladi: avval", dict(t='sa', f='st')), ("o'zbekcha tarjimasi", dict(s='eshuz', t='su', f='st')), ('ekranda', dict(s='eshuz', t='st'))]),
+  dict(s='esh', t='ls', a='look',
+       c='Тепадаги қатордан дарсни танланг — қатор ён томонга сурилади',
+       v="Tepadagi qatordan darsni tanlang. Qator yon tomonga suriladi, tayyor darslarning hammasi shu yerda.",
+       b=[('yon tomonga', dict(s='eshls', t='ls')), ('tayyor darslarning', dict(s='eshls', t='lc', f='ls', a='tap', go='eshd'))]),
+  dict(s='esh', t='md', a='look', z=1.3,
+       c='«Матн» — дарснинг ўзи, «Луғат» — сўзлар ва маъноси, «Таркиб» — ҳар гапнинг грамматик таҳлили',
+       v="Har darsda uchtagacha yo'lak bor. «Matn» — darsning o'zi. «Lug'at» — dars so'zlari va ma'nosi. «Tarkib» esa har gapning grammatik tahlilini o'qib beradi. "
+         "Ba'zi darslarda hamma yo'lak hali tayyor emas.",
+       b=[('«Matn»', dict(t='mdl', f='md', z=1.3)), ("«Lug'at»", dict(t='mdv', f='md', z=1.3, a='tap', go='eshv')), ("so'zlari va ma'nosi", dict(s='eshv', t='st')),
+          ('«Tarkib»', dict(s='eshv', t='mdt', f='md', z=1.3, a='tap', go='esht')), ('grammatik tahlilini', dict(s='esht', t='st'))]),
+  dict(s='esh', t='bpl', f='ctl', a='look',
+       c='Катта тугма — бошлаш ва тўхтатиш; ёнидагилари — олдинги ва кейинги гап; чизиқ — дарснинг исталган жойи',
+       v="Katta tugma o'qishni boshlaydi va to'xtatadi. Yonidagi tugmalar oldingi va keyingi gapga o'tkazadi. Chiziqni surib, darsning istalgan joyiga o'tasiz.",
+       b=[('oldingi', dict(t='bp', f='ctl')), ('keyingi gapga', dict(t='bn', f='ctl')), ('Chiziqni surib', dict(t='rg', f='ctl'))]),
+  dict(s='esh', t='st', a='look',
+       c='Овоз телефон экрани ўчганда ҳам давом этади — йўлда ҳам тинглайверасиз',
+       v="Ovoz telefon ekrani o'chganda ham davom etadi. Yo'lda yoki ish bilan band bo'lganingizda ham tinglayverasiz.",
+       b=[('tinglayverasiz', dict(t='bpl', f='ctl'))]),
+  dict(s='esh', t='bg', z=1.5, a='tap', go='eshs',
+       c='Созламалар: «Таржима»ни ўчириш, ҳар гапни 2–3 марта такрорлаш, тезлик',
+       v="O'ng tepadagi tugma sozlamalarni ochadi. «Tarjima»ni o'chirsangiz, faqat arabchasi o'qiladi. Har gapni ikki yoki uch marta takrorlatishingiz mumkin. "
+         "Tezlikni ham sekinroq yoki tezroq qilasiz.",
+       b=[('«Tarjima»ni', dict(s='eshs', t='otr', f='opts', a='tap', go='eshs2')), ('ikki yoki uch', dict(s='eshs2', t='orep', f='opts')),
+          ('Tezlikni', dict(s='eshs2', t='osp', f='opts'))]),
+  dict(s='eshs', t='oloop', f='opts', a='look',
+       c='«Дарсни қайта-қайта» — дарс айланаверади; «Кейинги дарсга ўтиш» — кейингиси ўзи бошланади',
+       v="«Darsni qayta-qayta» yoqilsa, shu dars to'xtamay aylanaveradi. «Keyingi darsga o'tish» yoqilsa, dars tugagach keyingisi o'zi boshlanadi. "
+         "Ikkalasidan faqat bittasi yoqiladi.",
+       b=[('«Keyingi darsga', dict(t='onext', f='opts')), ('faqat bittasi', dict(t='o2', f='opts'))]),
+  dict(s='mbosh', t='lq', z=1.6, a='look',
+       c='Очилиши: дарсдаги 🎧 ёки «Грамматика». Тинглаш учун балл бор. Бу кўрсатма — тепадаги ⓘ',
+       v="Bu bo'lim ikki joydan ochiladi: dars sahifasi tepasidagi quloqchin belgisidan va «Grammatika» bo'limidan. Tinglagan vaqtingiz uchun bal ham qo'shiladi. "
+         "Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
+       b=[('«Grammatika»', dict(s='eshg', t='es')), ('bal ham', dict(s='esh', t='st')), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
+ ])),
 ]
 
 # ---------------------------------------------------------------- ilovani bosib chiqish
@@ -644,7 +688,66 @@ def ssenariy_bosh(br, U, tema, ish, til):
     return R
 
 
-SSEN = {'asosiy': lambda *a: ssenariy(*a), 'matn': lambda *a: ssenariy_matn(*a), 'bosh': lambda *a: ssenariy_bosh(*a)}
+# 30.11.2026: «Эшитиш» ko'rsatmasi (`esh`) — tinglash.html, faqat o'zbekcha. O'qish holati qo'lda qo'yiladi (avtomat brauzerda audio kerakli
+# joyda to'xtamaydi): show(j) — gap va tarjima, chiziq va vaqt — hisoblab, tugma belgisi — «to'xtatish». 1-dars: Матн 1-gap, Луғат 3-so'z,
+# Таркиб — birinchi so'z e'robi; qatorda 10-dars bosiladi; sozlamalar varag'i — «Таржима» yoqiq va o'chiq.
+HOLAT = """([k, v, ijro]) => { let j = -1; M.forEach((x, i) => { if (j < 0 && x[1] === k && String(x[0]) === String(v)) j = i; });
+  if (j < 0) return false; shown = -2; show(j);
+  const t = M[j][2] + 0.4, d = A.duration || M[M.length - 1][3];
+  $('rg').value = Math.round(t * 1000 / d); $('tc').textContent = fmt(t); $('td').textContent = fmt(d);
+  $('ipl').innerHTML = ijro ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>'; return true; }"""
+
+
+def ssenariy_esh(br, U, tema, ish, til):
+    pg = sahifa(br, tema, til); R = {}; xato = []; pref = TIL[til]['pref']
+    pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
+
+    def ol(nom, nishon, kut=500):
+        pg.wait_for_timeout(kut)
+        pg.screenshot(path=os.path.join(ish, '%s%s-%s.png' % (pref, tema, nom)))
+        R[nom] = {n: pg.evaluate(RECT, q) for n, q in nishon.items()}
+        yoq = [n for n, v in R[nom].items() if not v]
+        assert not yoq, '%s: ekran «%s»: nishon topilmadi: %s' % (til, nom, yoq)
+
+    def holat(k, v, ijro=True): assert pg.evaluate(HOLAT, [k, v, ijro]), 'Эшитиш: bo`lak topilmadi: %s %s' % (k, v)
+
+    pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_selector('#ls .lc'); pg.wait_for_timeout(1500)
+    try: pg.wait_for_function('A.readyState >= 1', timeout=8000)
+    except Exception: pass
+    assert pg.evaluate("cm()") == 'l', 'Эшитиш: Матн yo`lagi emas'
+    K = {'st': '#st', 'sa': '#sa', 'su': '#su', 'ls': '#ls', 'md': '#md', 'mdl': '#md [data-v=l]', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]',
+         'ctl': '*.pg, .ctl', 'bpl': '#bpl', 'bp': '#bp', 'bn': '#bn', 'rg': '.pg', 'bg': '#bg', 'bi': '#bi'}
+    holat('ar', 1); ol('esh', K)
+    holat('uz', 1); ol('eshuz', {'st': '#st', 'su': '#su'})
+    holat('ar', 1)
+    pg.evaluate("document.querySelector('#ls .lc[data-i=\"9\"]').scrollIntoView({inline: 'center', block: 'nearest'})")
+    ol('eshls', {'ls': '#ls', 'lc': '#ls .lc[data-i="9"]'})
+    pg.click('#ls .lc[data-i="9"]'); pg.wait_for_timeout(500); pg.evaluate('A.pause()')   # 10-dars ochildi (ovoz boshlanadi — to'xtatiladi)
+    ol('eshd', {'st': '#st', 'lc': '#ls .lc.on'}, 600)
+    pg.evaluate("load(0, false); document.getElementById('ls').scrollLeft = 0"); pg.wait_for_timeout(600)
+    pg.click('#md [data-v=v]'); pg.wait_for_timeout(500); holat('ar', 2)
+    ol('eshv', {'st': '#st', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]', 'md': '#md'})
+    pg.click('#md [data-v=t]'); pg.wait_for_timeout(500); holat('ar', '1-0.0')
+    ol('esht', {'st': '#st', 'mdt': '#md [data-v=t]', 'md': '#md'})
+    pg.click('#md [data-v=l]'); pg.wait_for_timeout(500); holat('ar', 1)
+    pg.click('#bg')
+    O = {'opts': '#opts', 'otr': '#opts .op:nth-of-type(2)', 'orep': '#opts .op:nth-of-type(3)', 'osp': '#opts .op:nth-of-type(4)',
+         'oloop': '#opts .op:nth-of-type(5)', 'onext': '#opts .op:nth-of-type(6)', 'o2': '*#opts .op:nth-of-type(5), #opts .op:nth-of-type(6)'}
+    ol('eshs', O, 700)
+    pg.click('#oTr'); holat('ar', 1)                      # «Таржима» o'chiq — kartada tarjima yo'q
+    assert pg.evaluate("document.getElementById('su').textContent") == '', 'Эшитиш: tarjima o`chmadi'
+    ol('eshs2', O, 500)
+    pg.click('#oTr'); pg.click('#oc'); pg.wait_for_timeout(300)
+    pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('.g-es'); pg.wait_for_timeout(1200)
+    pg.evaluate("document.querySelector('.g-es').scrollIntoView({block: 'center'})")
+    ol('eshg', {'es': '.g-es'})
+    pg.context.close()
+    assert not xato, '%s: sahifa xatosi (esh): %s' % (til, xato)
+    return R
+
+
+SSEN = {'asosiy': lambda *a: ssenariy(*a), 'matn': lambda *a: ssenariy_matn(*a), 'bosh': lambda *a: ssenariy_bosh(*a), 'esh': lambda *a: ssenariy_esh(*a)}
+SSEN_UZ = ('esh',)                                        # faqat o'zbekcha ssenariylar (bo'limning ruschasi yo'q)
 
 
 def bosib_chiq(ish, tillar, faqat=None):
@@ -662,6 +765,7 @@ def bosib_chiq(ish, tillar, faqat=None):
         for til in tillar:
             rp = os.path.join(ish, 'rects-%s.json' % til)
             if faqat:                                     # --ssenariy NOM: faqat shu ssenariy; qolgan ekranlar --ish dagi tayyor rasm va koordinatalardan
+                if til != 'uz' and faqat in SSEN_UZ: continue
                 R = {t: json.load(open(rp)) for t in TEMALAR}
                 for t in TEMALAR: R[t].update(SSEN[faqat](br, U, t, ish, til))
                 if any(R['light'][e] != R['dark'][e] for e in R['light']): print('DIQQAT (%s): yorug` va tungi ko`rinishda koordinatalar farq qiladi — yorug`i olindi' % til)
@@ -669,6 +773,8 @@ def bosib_chiq(ish, tillar, faqat=None):
             R = {t: ssenariy(br, U, t, ish, til) for t in TEMALAR}
             for t in TEMALAR: R[t].update(ssenariy_matn(br, U, t, ish, til))   # 30.11.2026: «Дарс матни»
             for t in TEMALAR: R[t].update(ssenariy_bosh(br, U, t, ish, til))   # 30.11.2026: «Бош саҳифа»
+            if til == 'uz':
+                for t in TEMALAR: R[t].update(ssenariy_esh(br, U, t, ish, til))   # 30.11.2026: «Эшитиш» (faqat o'zbekcha)
             if R['light'] != R['dark']: print('DIQQAT (%s): yorug` va tungi ko`rinishda koordinatalar farq qiladi — yorug`i olindi' % til)
             json.dump(R['light'], open(os.path.join(ish, 'rects-%s.json' % til), 'w'), ensure_ascii=False, indent=1)
         br.close()
@@ -759,6 +865,7 @@ def yig(ish, til):
     R = json.load(open(os.path.join(ish, 'rects-%s.json' % til)))
     kerak = set(); qator = ["/* src/build/qollanma.py yasaydi — qo'lda o'zgartirilmaydi (docs/texnik.md 20) */"]
     for kalit, M in MAVZU:
+        if ru and M.get('til') == 'uz': continue          # bo'limning ruschasi yo'q («Эшитиш») — ruscha mavzu fayliga kirmaydi
         ek = {}; Q = []
         for q in M['qadam']:
             q2 = {k: v for k, v in q.items() if k not in ('r', 'v', 'b')}
@@ -785,8 +892,8 @@ def yig(ish, til):
                         ek.setdefault(e, {})[x] = R[e][x]; kerak.add(e)
                 if z.get('go'): ek.setdefault(z['go'], {}); kerak.add(z['go'])
                 ekr = z.get('go') or e
-        M2 = {k: v for k, v in M.items() if k not in ('nomr', 'qadam')}
-        M2.update(nom=M['nomr'] if ru else M['nom'], qadam=Q, ekran=ek)
+        M2 = {k: v for k, v in M.items() if k not in ('nomr', 'qadam', 'til')}
+        M2.update(nom=M.get('nomr', M['nom']) if ru else M['nom'], qadam=Q, ekran=ek)
         qator.append("Qollanma.qosh('%s', %s);" % (kalit, json.dumps(M2, ensure_ascii=False, separators=(',', ':'))))
     os.makedirs('qol', exist_ok=True)
     eski = re.compile(r'^ru-(light|dark)-.*\.webp$') if ru else re.compile(r'^(light|dark)-.*\.webp$')
@@ -802,7 +909,7 @@ def yig(ish, til):
         for f in os.listdir(OVOZ) if os.path.isdir(OVOZ) else []:
             if f.endswith('.mp3') and f not in OVOZ_KERAK: os.remove(os.path.join(OVOZ, f)); print('eski ovoz o`chirildi:', f)
         if OVOZ_YOQ: print('DIQQAT: %d qadamning ovozi yo`q (o`ynatkich ovozsiz o`tadi) — --ovoz-matn' % len(OVOZ_YOQ))
-    print('qol/ (%s): %d rasm, %d KB; mavzular: %s' % (til, len(kerak) * len(TEMALAR), jami // 1024, ', '.join(k for k, _ in MAVZU)))
+    print('qol/ (%s): %d rasm, %d KB; mavzular: %s' % (til, len(kerak) * len(TEMALAR), jami // 1024, ', '.join(k for k, M in MAVZU if not (ru and M.get('til') == 'uz'))))
 
 
 if __name__ == '__main__':

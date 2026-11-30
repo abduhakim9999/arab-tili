@@ -38,6 +38,10 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 .cb{width:52px;height:52px;border-radius:26px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .cb.big{width:76px;height:76px;border-radius:38px;background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 6px 18px rgba(15,122,79,.3)}
 .gear{margin-left:auto;width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
+/* 30.11.2026: «Эшитиш» кўрсатмаси ⓘ — созламалар тугмасининг чап ёнида; охиригача кўрилмагунча сариқ нуқта (docs/texnik/20-yoriqnoma.md) */
+.gear.inf{position:relative;border:0;background:none;color:var(--mu)}
+.gear.inf+.gear{margin-left:0}
+.gear.inf i{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 2px var(--bg,#fff)}
 .shb{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .shb.on{opacity:1;pointer-events:auto}
 .opts{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:520px;margin:0 auto;background:var(--cd);border-radius:22px 22px 0 0;padding:6px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
@@ -61,7 +65,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 </head>
 <body>
 <div class="lw">
-  <div class="lh"><a href="./" id="bk" aria-label="Орқага">‹</a><b>🎧 Тинглаш</b><button class="gear" id="bg" aria-label="Созламалар"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+  <div class="lh"><a href="./" id="bk" aria-label="Орқага">‹</a><b>🎧 Тинглаш</b><button class="gear inf" id="bi" type="button" aria-label="Қандай ишлатилади — кўрсатма"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg><i></i></button><button class="gear" id="bg" aria-label="Созламалар"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
   <div class="ls" id="ls"></div>
   <div class="seg md" id="md"><button data-v="l">Матн</button><button data-v="v">Луғат</button><button data-v="t">Таркиб</button></div>
   <div class="stage" id="st"><div class="st-t"><span id="stt"></span><i id="stn"></i></div><div class="sp" id="sp"></div><div class="st-ar" id="sa"></div><div class="st-uz" id="su"></div></div>
@@ -153,6 +157,25 @@ $('bg').onclick=function(){sheet(true)};$('oc').onclick=$('shb').onclick=functio
 ui();load(li,false);
 (function(){var s=(location.search.match(/[?&]s=(\d+)/)||[])[1];if(s==null||cm()!=='l')return;var j=-1;M.forEach(function(x,i){if(j<0&&x[1]==='ar'&&String(x[0])===s)j=i});if(j<0)return;
   var go=function(){A.currentTime=M[j][2];curAr=j;show(j);A.play().catch(function(){})};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();if(q)$('bk').href=q+'.html';if(LIST.length<2)$('ls').style.display='none';
+/* «Эшитиш» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг учинчиси; матн кўрсатилгач → «Qil»):
+   сарлавҳадаги ⓘ — qollanma.js «esh» мавзуси пастдан чиқадиган ойнада; очилганда дарс овози тўхтайди (икки овоз устма-уст тушмасин).
+   Биринчи киришда бир марта ўзи очилади — фақат дарс овози ўйнамаётган бўлса (дарсдан ?s= билан келинганда овоз дарров бошланади — кейинги
+   киришда); кириш коди / кириш ойнаси очиқ бўлса — улар ёпилгач. «esh-qol»: йўқ — очилмаган, '1' — очилган, '2' — охиригача кўрилган
+   (сариқ нуқта йўқолади; аккаунтга ҳам — tg.js/baza.js GEN, бирлаштиришда каттаси). */
+(function(){var K='esh-qol',b=$('bi');if(!b)return;
+  function g(){try{return localStorage.getItem(K)}catch(e){return '2'}}
+  function s(v){try{localStorage.setItem(K,v)}catch(e){}}
+  function nq(){var n=b.querySelector('i');if(n&&g()==='2')n.remove()}
+  function och(){if(g()!=='2')s('1');if(!A.paused)A.pause();sheet(false);
+    var o={varaq:true,tugadi:function(){s('2');nq()}};
+    if(window.Qollanma){Qollanma.och('esh',o);return}
+    var x=document.createElement('script');x.src='qollanma.js';x.onload=function(){Qollanma.och('esh',o)};document.head.appendChild(x)}
+  b.onclick=och;nq();
+  function bir(n){if(g()||navigator.webdriver)return;
+    if(document.documentElement.classList.contains('kq-yopiq')||document.getElementById('kr-d')){if(n<430)setTimeout(function(){bir(n+1)},700);return}
+    if(!A.paused||/[?&]s=\d/.test(location.search)||$('opts').classList.contains('on')||document.querySelector('.qsl')||document.getElementById('vo'))return;
+    och()}
+  setTimeout(function(){bir(0)},900)})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});
 </script>
 </body>

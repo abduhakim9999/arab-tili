@@ -108,19 +108,85 @@ def main():
         k = pg.evaluate(TOGRI)
         ol(pg, 'dq1', {'box': '.qbox', 'qo': '.qo', 'ok': '.qo button[data-x="%d"]' % k}, 1000)
         pg.click('.qo button[data-x="%d"]' % k)
-        ol(pg, 'dq2', {'box': '.qbox', 'qo': '.qo', 'ok': '.qo button.ok'}, 300)
-        jami = pg.evaluate('QZ.length')
-        for i in range(1, jami):
-            pg.wait_for_timeout(1200)
-            if pg.evaluate('qi') < i: pg.click('#qb .pr')                           # to'g'ri javobdan keyin o'zi o'tmagan bo'lsa — «Кейинги»
-            pg.wait_for_function('qi === %d && QZ[qi].ch == null' % i, timeout=5000)
-            pg.wait_for_timeout(900)                                                # 0,7 s dan tez javob ball bermaydi
-            pg.click('#p3 [data-x="%d"]' % pg.evaluate(TOGRI))
-        pg.wait_for_timeout(1300)
-        if not pg.query_selector('.qsc'): pg.click('#qb .pr')
-        pg.wait_for_selector('.qsc'); pg.evaluate('scrollTo(0,0)')
-        assert pg.evaluate('qsc') == jami, 'dars savollari: %s / %s' % (pg.evaluate('qsc'), jami)
-        ol(pg, 'dres', {'box': '.qbox', 'sc': '.qsc', 'q80': '.q80'}, 1500)          # «+100» uchib bo'lgach
+        pg.wait_for_selector('.bu', state='detached')                              # ilovaning «+10» nishoni ketgach — videoda u o'zi chiziladi (video.html fly()); 2-nusxa: avval ikkalasi ustma-ust edi
+        ol(pg, 'dq2', {'box': '.qbox', 'qo': '.qo', 'ok': '.qo button.ok'}, 150)
+        # 30.11.2026: kirishli dars — «Асосий» savollari to'g'ri yechiladi; «Асосий тугади ✓» kartasi (.qkd, .qsc, .q80).
+        # 2-nusxa (30.11.2026, foydalanuvchi: «do better video»): ilovaning o'z tabrigi («+100 Дарс ўтилди!», tg.js katta() — .bt-k) alohida
+        # ekran (`dpop`), toza karta (`dres`) — tabrik ketgach; keyin bobning qolgan darslari o'tiladi va «Боб якуни» haqiqatan ochiladi
+        def asosiy(tez=False):
+            for _ in range(160):
+                pg.wait_for_timeout(250 if tez else 900)                            # 0,7 s dan tez javob ball bermaydi (1-darsda ball kerak)
+                if pg.query_selector('.qkd'): return
+                if pg.query_selector('#qb:not(.hide) .pr'): pg.click('#qb .pr'); continue
+                pg.click('#p3 [data-x="%d"]' % pg.evaluate(TOGRI))
+            raise AssertionError('«Асосий» tugamadi')
+        asosiy()
+        pg.wait_for_selector('.bt-k'); pg.evaluate('scrollTo(0,0)')
+        ol(pg, 'dpop', {'pop': '.bt-k', 'kd': '.qkd'}, 1100)                        # son sanab bo'lgach (0,7 s)
+        pg.wait_for_selector('.bt', state='detached'); pg.evaluate('scrollTo(0,0)')
+        ol(pg, 'dres', {'box': '.qbox', 'sc': '.qsc', 'q80': '.q80', 'kd': '.qkd'}, 300)
+
+        def uyga():
+            pg.goto(U + 'yol.html'); pg.wait_for_selector('.q-nav'); pg.wait_for_timeout(1300)
+            pg.evaluate("(() => { const h = document.getElementById('sh'); if (h) h.hidden = true; })()")   # o'zi ochilgan varaq («Бугунги машқ») yopiladi
+        YLI = '.y-li[data-i^=y]'
+        for n in range(2, 9):                                                       # bobning qolgan darslari — «Боб якуни» ochilguncha
+            uyga()
+            if not pg.evaluate("/ўтилгач/.test(document.querySelector('%s').textContent)" % YLI): break
+            pg.goto(U + '%d.html' % n); pg.wait_for_selector('#t3'); pg.wait_for_timeout(1500)
+            if pg.query_selector('.tsk'): pg.click('.tsk'); pg.wait_for_timeout(300)
+            pg.click('#t3'); pg.wait_for_selector('#p3 [data-x]'); asosiy(True)
+            print('dars', n, 'o`tildi', flush=True)
+        else: raise AssertionError('«Боб якуни» ochilmadi')
+        pg.evaluate("document.querySelector('%s').scrollIntoView({block:'center'})" % YLI)
+        ol(pg, 'ybob', {'yli': YLI}, 600)
+        VARAQ = """(re) => { const sh = document.getElementById('sh'); if (!sh) return false;
+            let e = [...sh.querySelectorAll('*')].filter(x => /80%/.test(x.textContent) && x.getBoundingClientRect().width > 0).pop(); if (!e) return false;
+            e.setAttribute('data-qol', 'yq');
+            while (e.parentElement && e.parentElement !== sh && e.getBoundingClientRect().height < 250) e = e.parentElement;
+            e.setAttribute('data-qol2', 'ys');
+            const b = [...sh.querySelectorAll('button')].filter(x => new RegExp(re).test(x.textContent) && x.getBoundingClientRect().width > 0).pop(); if (!b) return false;
+            b.setAttribute('data-qol3', 'yb'); return true; }"""
+        pg.click(YLI); pg.wait_for_timeout(1000)
+        assert pg.evaluate(VARAQ, 'ошлаш'), 'Боб якуни varag`i (ochiq) topilmadi'
+        ol(pg, 'yak', {'ys': '[data-qol2=ys]', 'yq': '[data-qol=yq]', 'yb': '[data-qol3=yb]'}, 300)
+        pg.click('[data-qol3=yb]'); pg.wait_for_selector('.y-o button, .y-g [data-n]'); pg.evaluate('scrollTo(0,0)')
+        ol(pg, 'yq1', {'k': '.y-k'}, 500)
+        # imtihonning 62 savoli videoga kerak emas: birinchi savolga javob berilib, saqlangan holat oxirgi savolga suriladi (namoyish holati —
+        # jurnal(), xulosa kabi), oxirgi savol va natija esa ilovaning o'zida o'tadi: «Қабул қилинди» va haqiqiy «+200» tabrigi
+        pg.click('.y-o button, .y-g [data-n]'); pg.wait_for_timeout(500)
+        N = pg.evaluate("""() => { const k = Object.keys(localStorage).find(x => /-yak$/.test(x)); if (!k) return 0;
+            const x = JSON.parse(localStorage.getItem(k)), N = x.s.length; x.i = N - 1; x.n = N - 1; x.tog = N - 4; x.xato = []; x.dr = {};
+            localStorage.setItem(k, JSON.stringify(x)); return N; }""")
+        assert N > 10, 'saqlangan imtihon topilmadi'
+        uyga(); pg.evaluate("document.querySelector('%s').scrollIntoView({block:'center'})" % YLI); pg.click(YLI); pg.wait_for_timeout(1000)
+        assert pg.evaluate(VARAQ, 'Давом|ошлаш'), 'davom tugmasi topilmadi'
+        pg.click('[data-qol3=yb]'); pg.wait_for_selector('.y-o button, .y-g [data-n]')
+        pg.click('.y-o button, .y-g [data-n]'); pg.wait_for_selector('#kn'); pg.click('#kn')
+        pg.wait_for_selector('.y-nt'); pg.evaluate('scrollTo(0,0)')
+        pg.evaluate("document.querySelectorAll('.y-in > section.y-c:not(.y-nt)').forEach(e => e.remove())")   # «Дарслар бўйича» — holat surilgani uchun to'liq emas (faqat oxirgi savol), videoda ko'rsatilmaydi
+        ol(pg, 'ynat', {'nt': '.y-nt'}, 120)                                        # tabrikdan oldin (yol.html: 450 ms)
+        pg.wait_for_selector('.bt-k')
+        ol(pg, 'ypop', {'pop': '.bt-k', 'nt': '.y-nt'}, 1100)
+        pg.wait_for_selector('.bt', state='detached')
+        uyga()                                                                      # «Китоб якуни» qatori (hali yopiq — qayerdaligi ko'rsatiladi)
+        assert pg.evaluate("""() => { const e = [...document.querySelectorAll('.y-li[data-i^=y]')].filter(x => /китоб якуни/i.test(x.textContent)).pop();
+            if (!e) return false; e.setAttribute('data-qol', 'ykit'); e.scrollIntoView({block: 'center'}); return true; }"""), '«Китоб якуни» qatori topilmadi'
+        ol(pg, 'ykit', {'yli': '[data-qol=ykit]'}, 600)
+        pg.context.close()
+
+        # ---- xato javob (ball ayrilmaydi) — alohida toza holatda, dars natijasiga ta'sir qilmasin
+        pg = sahifa()
+        pg.goto(U + '1.html'); pg.wait_for_selector('#t3'); pg.wait_for_timeout(2500)
+        if pg.query_selector('.tsk'): pg.click('.tsk'); pg.wait_for_timeout(500)
+        pg.click('#t3'); pg.wait_for_selector('#p3 [data-x]'); pg.evaluate('scrollTo(0,0)')
+        for _ in range(40):
+            if not pg.evaluate('!!QZ[0].t'): break
+            pg.evaluate('qstart()'); pg.wait_for_timeout(150)
+        k = pg.evaluate(TOGRI); x = 0 if k else 1
+        ol(pg, 'dx1', {'box': '.qbox', 'no': '.qo button[data-x="%d"]' % x}, 1000)
+        pg.click('.qo button[data-x="%d"]' % x)
+        ol(pg, 'dx2', {'box': '.qbox', 'no': '.qo button[data-x="%d"]' % x, 'ok': '.qo button[data-x="%d"]' % k, 'res': '#qf'}, 400)
         pg.context.close()
 
         # ---- «Эшитиш»

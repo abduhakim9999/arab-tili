@@ -1,4 +1,36 @@
 {
+ "erob-117fdf61.mp3": {
+  "Shundan keyin": 9550
+ },
+ "erob-57dec37d.mp3": {
+  "butun": 7670,
+  "«Izoh» tugmasini": 5650,
+  "«Keyingi»ni": 10370
+ },
+ "erob-7307ec8f.mp3": {
+  "Agar darslarda": 11770,
+  "Unda bobdagi": 5330
+ },
+ "erob-83ae6739.mp3": {
+  "Qaytib kirganingizda": 6530
+ },
+ "erob-b900fff2.mp3": {
+  "Pastdagi tugma": 8570,
+  "birinchi urinishda": 5310
+ },
+ "erob-b9fd44d8.mp3": {
+  "Tashvishlanmang": 3270,
+  "to'g'ri javobni": 1468
+ },
+ "erob-db30e6d3.mp3": {
+  "Har javob": 17430,
+  "«Asosiy» savollar": 4010,
+  "«Chuqur»": 13950,
+  "«Mustahkamlash»": 8810
+ },
+ "erob-f3624378.mp3": {
+  "javobingizni": 4310
+ },
  "lugat-20bd99eb.mp3": {
   "So'zni bossangiz": 4810,
   "tagida": 2810
@@ -30,6 +62,60 @@
  "lugat-ede9670f.mp3": {
   "Yana bir": 4850
  },
+ "matn-00f1a6b3.mp3": {
+  "Birortasini": 9670,
+  "Qutini bossangiz": 4734,
+  "gap turi": 2830,
+  "o'sha so'zlar": 11810,
+  "qoidasi": 13610
+ },
+ "matn-01994d41.mp3": {
+  "bitta gapniki": 8650,
+  "harakatlarni yoqadi": 3430,
+  "«Harakat»": 2090,
+  "«Tarjima» hamma": 6310,
+  "«Tarkib» esa": 13010
+ },
+ "matn-2dfe396f.mp3": {
+  "Ovoz": 8870,
+  "boshqa joyga": 9910,
+  "katta tugmani": 5290,
+  "o'qilayotgan gapga": 12765,
+  "qaytaradi": 14350,
+  "tarjimadagi": 2390
+ },
+ "matn-413c2f2b.mp3": {
+  "bosib turing": 10330,
+  "o'zingiz": 6610,
+  "qisqa eslatma": 4930,
+  "savol belgisida": 3710
+ },
+ "matn-5d88f1fe.mp3": {
+  "Katta tugma": 2230,
+  "kichik uchburchak": 13110,
+  "yonidagilari": 4370,
+  "«O'Z» yoqilsa": 7710
+ },
+ "matn-89969878.mp3": {
+  "Yon tomondagi": 8130,
+  "to'liq e'robi": 3910
+ },
+ "matn-a8e85940.mp3": {
+  "Ranglar holatiga": 3090,
+  "rangga kiradi": 1790,
+  "to'liq": 13630,
+  "uni bossangiz": 11890
+ },
+ "matn-bb5d158a.mp3": {
+  "Har gap": 2690,
+  "tagida tarjimasi": 5790,
+  "tepada arabchasi": 4550
+ },
+ "matn-f668b03c.mp3": {
+  "bo'sh joyga": 11190,
+  "bog'langan so'z": 3290,
+  "nomlari": 5950
+ },
  "soz-3e1aa7aa.mp3": {
   "matnini": 4070,
   "ovozini": 5310
@@ -44,6 +130,10 @@
   "yigirma": 5050,
   "«mustahkam»": 11190
  },
+ "soz-70b60d5a.mp3": {
+  "uning so'zlari": 8190,
+  "«Asosiy»": 2310
+ },
  "soz-b371b426.mp3": {
   "Kunlar ketma-ket": 6350,
   "uch kun": 2850,
@@ -51,10 +141,6 @@
  },
  "soz-bbc5c303.mp3": {
   "Kerakli": 5210
- },
- "soz-e33cf14f.mp3": {
-  "dars so'zlari": 2430,
-  "sakson": 650
  },
  "takror-21503d57.mp3": {
   "to'g'ri ma'no": 3610

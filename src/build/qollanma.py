@@ -54,7 +54,7 @@ MAVZU = [
   dict(ch='tush',
        c='«Эъроб»да «Асосий» саволларнинг ҳаммасини ечсангиз, дарс сўзлари ўзи «ўрганяпман» поғонасига тушади',
        r='Решите все вопросы «Основного» в «Иърабе» — слова урока сами попадут на ступень «учу»',
-       v="«E'rob»dagi «Asosiy» savollarning hammasini yechsangiz, dars o'tiladi va uning so'zlari o'zi «o'rganyapman» pog'onasiga tushadi. Endi ularni yodlash vaqti.",
+       v="Darsning «E'rob» bo'limida avval «Asosiy» savollar keladi. Ularning hammasini to'g'ri yechsangiz, dars o'tilgan hisoblanadi va uning so'zlari o'zi «o'rganyapman» pog'onasiga tushadi. Endi ularni yodlash vaqti.",
        b=[('«Asosiy»', dict(ch='p80')), ("uning so'zlari", dict(ch='tush'))]),   # 30.11.2026: 80% o'rniga «Асосий» hammasi (ch 'p80' nomi qoldi — chiziq 100% gacha to'ladi)
   dict(ch='bildi',
        c='Ҳар куни «Бугунги машқ»ни ишланг. Сўзни {B} кун тўғри топсангиз — «биламан»га кўтарилади',
@@ -167,6 +167,134 @@ MAVZU = [
        v="«Bilaman»da esa ikki guruh bor: yetti kunlik va yigirma bir kunlik tekshiruvdagilar. Har so'z tepasida u qachon so'ralishi yozib qo'yilgan.",
        b=[('ikki guruh', dict(s='lugatg', t='sg', f=['sg', 'row'])), ("Har so'z tepasida", dict(s='lugatg', t='kd', f=['sg', 'row']))]),
  ])),
+ # 30.11.2026 (foydalanuvchi: yo'riqnomalarni yangi o'zgarishlarga moslash → «Hammasini qil», matnlar ko'rsatilib → «Qil»): dars «Эъроб»i —
+ # bo'limli yo'l (savol.js kirishli dars) va «Боб якуни». Ekranlar — 1-dars (ssenariy() oxiridagi «Эъроб» qismi), «Боб якуни» — bosh sahifa.
+ ('erob', dict(nom='Эъроб', nomr='Иъраб', qadam=[
+  dict(s='dars', t='tmashq', f='tabs', a='tap', go='dmashq',
+       c='«Эъроб» — дарснинг грамматика саволлари',
+       r='«Иъраб» — грамматические вопросы урока',
+       v="Endi darsning «E'rob» bo'limi bilan tanishamiz. Bu yerda darsdagi grammatikani savollar orqali mustahkamlaysiz."),
+  dict(s='dmashq', t='qkz', a='look',
+       c='Тепадаги чизиқ — уч бўлим: «Асосий», «Мустаҳкамлаш», «Чуқур»',
+       r='Полоса сверху — три раздела: «Основной», «Закрепление», «Глубже»',
+       v="Tepadagi chiziqqa qarang, u uch qismdan iborat. Avval «Asosiy» savollar keladi, ular darsning yangi mavzusini o'rgatadi. "
+         "Keyin «Mustahkamlash» keladi, unda sabab va bog'lanishlarni ishlaysiz. Oxirgi «Chuqur» bo'limida nozik joylar va takror bor. "
+         "Har javob bilan chiziq asta-sekin to'lib boradi.",
+       b=[('«Asosiy» savollar', dict(t='asos', f='qkz')), ('«Mustahkamlash»', dict(t='must', f='qkz')),
+          ('«Chuqur»', dict(t='chuq', f='qkz')), ('Har javob', dict(t='qkm', f='qkz'))]),
+  dict(s='dmashq', t='qt', f='qs', a='look',
+       c='Белгиланган сўзга қаранг ва жавобни босинг',
+       r='Посмотрите на выделенное слово и выберите ответ',
+       v="Gapdagi belgilangan so'zga yaxshilab qarang, keyin to'g'ri deb bilgan javobingizni bosing.",
+       b=[('javobingizni', dict(t='to', f='qo', a='tap', go='e2'))]),
+  dict(s='e2', t='qam', a='look',
+       c='Жавобдан кейин — сабаби. «Изоҳ» — сўзнинг тўлиқ эъроби',
+       r='После ответа — причина. «Пояснение» — полный иъраб слова',
+       v="Javob berganingizdan keyin pastda uning sababi yoziladi. To'liqroq bilmoqchi bo'lsangiz, «Izoh» tugmasini bosing, "
+         "so'zning butun e'robi ochiladi. O'qib bo'lgach, «Keyingi»ni bosib davom etasiz.",
+       b=[('«Izoh» tugmasini', dict(t='qex', a='tap', go='e3')), ('butun', dict(s='e3', t='iz')), ('«Keyingi»ni', dict(s='e3', t='kei'))]),
+  dict(s='exato', t='res', f='qf', a='look',
+       c='Хато бўлса — тўғриси кўрсатилади; «Асосий»даги хато савол яна сўралади',
+       r='Ошибка — покажут верный ответ; ошибку из «Основного» спросят снова',
+       v="Хато qilsangiz, ilova to'g'ri javobni ko'rsatadi. Tashvishlanmang: «Asosiy»dagi xato savol «Mustahkamlash»dan oldin sizga yana beriladi, "
+         "to'g'ri topmaguningizcha.",
+       b=[("to'g'ri javobni", dict(t='ok', f='qf')), ('Tashvishlanmang', dict(t='asos', f='qkz'))]),
+  dict(s='easos', t='kd', a='look',
+       c='«Асосий тугади ✓» — дарс ўтилди, сўзлари «Машқ»га тушди',
+       r='«Основной пройден ✓» — урок пройден, слова попали в «Упражнение»',
+       v="«Asosiy» savollarning hammasini yechib bo'lsangiz, «Asosiy tugadi» degan karta chiqadi. Bu dars o'tildi, uning so'zlari esa "
+         "«Mashq»ga tushdi degani. Shundan keyin «Mustahkamlash» va «Chuqur» savollarini davom ettirasiz.",
+       b=[('Shundan keyin', dict(t='dv'))]),
+  dict(s='dmashq', t='qkc', z=1.6, a='look',
+       c='✕ — истаган пайтда чиқасиз. Қайта кирсангиз: «Давом этиш» ёки «Бошидан бошлаш»',
+       r='✕ — выйти в любой момент. При возврате: продолжить или начать сначала',
+       v="Savollarni bir o'tirishda tugatish shart emas. Tepadagi yopish tugmasi bilan istagan paytda chiqishingiz mumkin. "
+         "Qaytib kirganingizda ilova so'raydi: to'xtagan joyingizdan davom etasizmi yoki boshidan boshlaysizmi.",
+       b=[('Qaytib kirganingizda', dict(s='edavom', t='qb', f='qbox'))]),
+  dict(s='enat', t='sc', a='look',
+       c='Охирида — натижа ва «Кейинги дарс →»',
+       r='В конце — итог и «Следующий урок →»',
+       v="Hamma savollar tugagach, natija chiqadi: nechta savolni to'g'ri topganingiz va birinchi urinishda qanchasi to'g'ri bo'lgani ko'rinadi. "
+         "Pastdagi tugma sizni keyingi darsga olib o'tadi.",
+       b=[('birinchi urinishda', dict(t='k1')), ('Pastdagi tugma', dict(t='kd', f='qb'))]),
+  dict(s='ybosh', t='yli', a='tap', go='yak',
+       c='Бобнинг ҳамма дарслари ўтилгач — «Боб якуни»: ҳамма саволлар аралаш, 80% — қабул',
+       r='Когда пройдены все уроки главы — «Итог главы»: все вопросы вперемешку, 80% — зачёт',
+       v="Bobning hamma darslarini o'tganingizdan keyin «Bob yakuni» imtihoni ochiladi. Unda bobdagi barcha savollar aralash holda keladi, "
+         "sakson foiz olsangiz, imtihon qabul qilinadi. Agar darslarda xato javoblaringiz qolgan bo'lsa, avval ularni to'g'rilab olasiz, keyin imtihon ochiladi.",
+       b=[('Unda bobdagi', dict(s='yak', t='ys')), ('Agar darslarda', dict(s='yak', t='ys'))]),
+ ])),
+ # 30.11.2026 (foydalanuvchi: har bo'limga ⓘ va o'z ovozli ko'rsatmasi, 6 ta joy, birinchisi — dars matni; matn ko'rsatilib → «Qil»):
+ # dars sahifasining «Матн» yorlig'i — 1-dars (ssenariy_matn()). Eski 5 qadamli tur o'rniga: birinchi kirishda bir marta, keyin «?» → «▶ Кўрсатма».
+ ('matn', dict(nom='Дарс матни', nomr='Текст урока', qadam=[
+  dict(s='mbosh', t='t1', a='look',
+       c='Ҳар гап — алоҳида картада: тепада арабчаси, тагида таржимаси',
+       r='Каждая фраза — на отдельной карточке: сверху арабский текст, ниже перевод',
+       v="«Matn» bo'limida darsning o'zi turibdi. Har gap alohida kartada: tepada arabchasi, tagida tarjimasi.",
+       b=[('Har gap', dict(s='m0', t='kart')), ('tepada arabchasi', dict(t='ar4', f='kart')), ('tagida tarjimasi', dict(t='tr4', f='kart'))]),
+  dict(s='m0', t='tgl', a='look',
+       c='«Ҳаракат», «Таржима», «Таркиб» тугмалари. Битта гап таржимаси — хира ёзувни босинг',
+       r='Кнопки «Огласовки», «Перевод», «Разбор». Перевод одной фразы — нажмите на размытый текст',
+       v="Pastda uchta tugma bor. «Harakat» harflardagi harakatlarni yoqadi yoki o'chiradi. «Tarjima» hamma tarjimalarni ochadi; "
+         "bitta gapniki kerak bo'lsa, o'sha xira yozuvning o'zini bosing. «Tarkib» esa so'zlarni grammatikasiga qarab ranglaydi.",
+       b=[('«Harakat»', dict(t='tg', f='tgk', a='tap', go='mh')), ('harakatlarni yoqadi', dict(s='mh', t='ar4', f='kart')),
+          ('«Tarjima» hamma', dict(s='mh', t='tt', f='tgk', a='tap', go='mht')), ('bitta gapniki', dict(s='mh', t='tr4', f='kart', a='tap', go='mhr')),
+          ('«Tarkib» esa', dict(s='mhr', t='bl', f='tgk'))]),
+  dict(s='mhr', t='pbar', a='look',
+       c='Катта ▶ — бутун дарс, ёнидагилари — олдинги ва кейинги гап, «ЎЗ» — ўзбекча таржима ҳам. Картадаги ▶ — фақат шу гап',
+       r='Большая ▶ — весь урок, рядом — предыдущая и следующая фраза. ▶ на карточке — только эта фраза',
+       v="Eng pastda dars ovozi. Katta tugma butun darsni o'qiydi, yonidagilari oldingi va keyingi gapga o'tkazadi. "
+         "«O'Z» yoqilsa, har gapdan keyin o'zbekcha tarjimasi ham o'qiladi. Gap kartasidagi kichik uchburchak esa faqat shu gapni o'qib beradi.",
+       b=[('Katta tugma', dict(t='pb', f='pbar')), ('yonidagilari', dict(t='pq', f='pbar')), ("«O'Z» yoqilsa", dict(t='uz', f='pbar')),
+          ('kichik uchburchak', dict(t='pl4', f='plk4'))]),
+  dict(s='mhr', t='w4', f='kart', a='tap', go='mw',
+       c='Сўзни босинг — ўқиш шу сўздан бошланади. «Ҳозирги жой» — ўқилаётган гапга қайтаради',
+       r='Нажмите слово — чтение начнётся с него. «Текущее место» вернёт к читаемой фразе',
+       v="So'zni bossangiz, u belgilanadi, tarjimadagi mos so'z ham yonadi. Endi katta tugmani bossangiz, o'qish shu so'zdan boshlanadi. "
+         "Ovoz o'qiyotganda boshqa joyga ketib qolsangiz, «Hozirgi joy» tugmasi sizni o'qilayotgan gapga qaytaradi.",
+       b=[('tarjimadagi', dict(s='mw', t='tsw', f='kart')), ('katta tugmani', dict(s='mw', t='pb', f='pbar', a='tap')),
+          ('Ovoz', dict(s='mnb0', t='plw', f='plk')), ('boshqa joyga', dict(s='mnb', t='nb')),
+          ("o'qilayotgan gapga", dict(s='mnb', t='nb', a='tap', go='mnb0')), ('qaytaradi', dict(s='mnb0', t='plw', f='plk'))]),
+  dict(s='mhr', t='bl', f='tgk', a='tap', go='mk',
+       c='«Таркиб» — ранглар ҳолатга қараб: раф, насб, жар, феъл. Тепадаги йўлакча — белгилар рўйхати',
+       r='«Разбор» — цвета по состоянию: раф, насб, джарр, глагол. Полоса сверху — список обозначений',
+       v="«Tarkib»ni yoqsangiz, so'zlar rangga kiradi. Ranglar holatiga qarab guruhlangan: raf, nasb, jar va fe'l. "
+         "Qaysi rang nimani bildirishini tepadagi yo'lakcha aytadi, uni bossangiz to'liq ro'yxat ochiladi.",
+       b=[('rangga kiradi', dict(s='mk', t='ws34', f='ws34')), ('Ranglar holatiga', dict(s='mk', t='lg')),
+          ('uni bossangiz', dict(s='mk', t='lg', a='tap', go='mlg')), ("to'liq", dict(s='mlg', t='sh'))]),
+  dict(s='mk', t='w4', f='kart', a='tap', go='mkw',
+       c='Сўзни босинг — бўлак рамкада, боғлангани ва номлари кўринади. Бўш жой — белги олиб ташланади',
+       r='Нажмите слово — часть в рамке, видна связанная часть и названия. Пустое место — снять выделение',
+       v="Endi so'zni bossangiz, u ramkaga olinadi, unga bog'langan so'z ham belgilanadi, tagida esa nomlari chiqadi: mana, mubtado va xabar. "
+         "Belgini olib tashlash uchun bo'sh joyga bosing.",
+       b=[("bog'langan so'z", dict(s='mkw', t='fr', f='kart')), ('nomlari', dict(s='mkw', t='lab', f='kart')),
+          ("bo'sh joyga", dict(s='mkw', t='bosh', f='kart', a='tap', go='mk'))]),
+  dict(s='mk', t='w4b', f='kart', a='hold', go='mzo',
+       c='Босиб туринг — сўз ойнаси: тўлиқ эъроб, ‹ › — қўшни сўзлар',
+       r='Удерживайте слово — окно слова: полный иъраб, ‹ › — соседние слова',
+       v="So'zni bosib tursangiz, so'z oynasi ochiladi. Unda so'zning to'liq e'robi bor: vazifasi, hukmi va alomati. "
+         "Yon tomondagi tugmalar bilan qo'shni so'zlarga o'tasiz.",
+       b=[("to'liq e'robi", dict(s='mzo', t='ztk')), ('Yon tomondagi', dict(s='mzo', t='znv', f='zw'))]),
+  dict(s='mk', t='hz', f='kart3', z=1.25, a='look',
+       c='Пунктир рамка — айтилмаган (маҳзуф) сўз, ўқилмайди',
+       r='Пунктирная рамка — опущенное (махзуф) слово, не произносится',
+       v="Punktir ramkadagi kichik so'z gapda aytilmagan, lekin ma'noda bor. U o'qilmaydi, gap tuzilishini tushunishga yordam beradi."),
+  dict(s='mk', t='nq4', f='kart', a='look',
+       c='«Қоидалар» — шу гапдаги грамматика мавзулари; ёнида гап тури',
+       r='«Правила» — грамматические темы этой фразы; рядом тип предложения',
+       v="Har gap tagida «Qoidalar» bor, yonida gap turi: ismiyya yoki fe'liyya. Qutini bossangiz, shu gapdagi grammatika mavzulari ochiladi. "
+         "Birortasini tanlasangiz, gapdagi o'sha so'zlar ramkaga olinadi va qoidasi ko'rinadi.",
+       b=[('gap turi', dict(t='fgt4', f='kart')), ('Qutini bossangiz', dict(t='nq4', f='kart', a='tap', go='mq1')),
+          ('Birortasini', dict(s='mq1', t='r1', f='nqb4', a='tap', go='mq2')), ("o'sha so'zlar", dict(s='mq2', t='ws4', f='q2k')),
+          ('qoidasi', dict(s='mq2', t='nqk', f='q2k'))]),
+  dict(s='mbosh', t='lq', a='look', z=1.6,
+       c='Тепада: 🎧 — «Эшитиш», «?» — қисқа эслатма ва шу кўрсатма',
+       r='Сверху «?» — краткая справка и этот показ',
+       v="Tepadagi quloqchin belgisi darsni «Eshitish»da ochadi, savol belgisida esa qisqa eslatma bor. "
+         "Endi o'zingiz sinab ko'ring: «Tarkib»ni yoqing va bitta so'zni bosib turing.",
+       b=[('savol belgisida', dict(t='q', z=1.6, a='tap', go='mpop')), ('qisqa eslatma', dict(s='mpop', t='hp')),
+          ("o'zingiz", dict(s='mk', t='bl', f='tgk')), ('bosib turing', dict(s='mk', t='w4b', f='kart', a='hold'))]),
+ ])),
 ]
 
 # ---------------------------------------------------------------- ilovani bosib chiqish
@@ -207,6 +335,31 @@ def bos(pg, q, kut=2500):
     """Bosadi; karta almashayotgan paytda (element «not stable» / DOMdan chiqdi) — o'tkazib yuboradi, sikl keyin qayta urinadi."""
     try: pg.click(q, timeout=kut); return True
     except Exception: return False
+
+
+# 30.11.2026: «Эъроб» savoliga javob — to'g'risi (harakat savolida — so'zning o'z harakati, turli savolda — o.ok) yoki atay xato;
+# belgi berilsa — bosilmaydi, faqat data-qol=<belgi> qo'yiladi (nishon uchun)
+JAVOB = """(t) => { const q = QZ[qi]; if (!q || q.ch != null) return null;
+  let i; if (q.t) i = q.o.findIndex(x => x.ok); else { const v = get(q.l + '-' + q.w).v; i = q.o.findIndex(x => x.w == v); }
+  const j = t ? i : q.o.findIndex((x, k) => k != i);
+  const b = document.querySelector('.qo button[data-x="' + j + '"]') || document.querySelector('.qs [data-x="' + j + '"]');
+  if (!b) return null; b.setAttribute('data-qol-j', '1'); return true; }"""
+
+
+def javob(pg, togri, belgi=None):
+    assert pg.evaluate(JAVOB, togri), '«Эъроб»: javob tugmasi topilmadi'
+    if belgi: pg.evaluate("(b) => { const e = document.querySelector('[data-qol-j]'); e.removeAttribute('data-qol-j'); e.setAttribute('data-qol', b); }", belgi); return
+    pg.click('[data-qol-j]'); pg.wait_for_timeout(350)
+
+
+def oxirigacha(pg, tugash):
+    """«Эъроб» savollarini to'g'ri yechib boradi — `tugash` selektori chiqquncha."""
+    for _ in range(120):
+        if pg.query_selector(tugash): return
+        b = pg.query_selector('#qb:not(.hide) button')
+        if b: b.click(); pg.wait_for_timeout(350); continue
+        javob(pg, True)
+    raise AssertionError('«Эъроб»: %s chiqmadi' % tugash)
 
 
 def ssenariy(br, U, tema, ish, til):
@@ -262,9 +415,118 @@ def ssenariy(br, U, tema, ish, til):
     if pg.query_selector('.tsk'): pg.click('.tsk'); pg.wait_for_timeout(500)
     ol('dars', {'tmashq': '#t3', 'tabs': '.tabs', 'matn': '*#tx > .ln:nth-child(-n+3)', 'pley': 'button.pb'})
     pg.click('#t3')
-    ol('dmashq', {}, 1200)
+    # 30.11.2026: «Эъроб» mavzusi — 1-dars bo'limli yo'li (savol.js kirishli dars): savol → to'g'ri javob → izoh → xato → «Асосий тугади ✓»
+    # → «Мустаҳкамлаш» → sahifadan chiqib qayta kirish (davom so'rovi) → natija; keyin bosh sahifadagi «Боб якуни» varag'i
+    pg.wait_for_selector('#qkz'); javob(pg, True, 'to')
+    ol('dmashq', {'qkz': '#qkz', 'asos': '.qkb:nth-child(1)', 'must': '.qkb:nth-child(2)', 'chuq': '.qkb:nth-child(3)', 'qkm': '.qkm',
+                  'qs': '.qs', 'qt': '.qs .qt', 'qo': '.qo', 'to': '[data-qol=to]', 'qkc': '.qkc'}, 1200)
+    javob(pg, True)
+    ol('e2', {'qf': '#qf', 'res': '.res', 'qam': '*#qf .qam, #qf .xul', 'qex': '.qex', 'kei': '#qb button'})
+    pg.click('.qex'); pg.evaluate("document.getElementById('qb').scrollIntoView({block:'end'})")
+    ol('e3', {'iz': '.qex + div', 'kei': '#qb button'})
+    pg.click('#qb button'); pg.wait_for_timeout(400); javob(pg, False); pg.evaluate('scrollTo(0,0)')
+    ol('exato', {'qf': '#qf', 'res': '.res', 'ok': '.ok', 'qkz': '#qkz', 'asos': '.qkb:nth-child(1)'})
+    oxirigacha(pg, '.qkd')                            # «Асосий» oxirigacha (xato savol darhol qayta so'raladi)
+    ol('easos', {'kd': '.qkd', 'dv': '.qkd ~ .qb button.pr'}, 1200)
+    pg.click('.qkd ~ .qb button.pr'); pg.wait_for_timeout(600); javob(pg, True)
+    pg.goto(U + TIL[til]['dars']); pg.wait_for_selector('#t3'); pg.wait_for_timeout(2000); pg.click('#t3')
+    ol('edavom', {'qbox': '.qbox', 'qb': '.qbox .qb'}, 1000)
+    pg.click('.qbox .qb button.pr'); pg.wait_for_timeout(600)
+    oxirigacha(pg, '.qkn2')                           # natija: «Кейинги дарс →»
+    ol('enat', {'sc': '.qsc', 'k1': '.qk1', 'kd': '.qkn2', 'qb': '.qbox .qb'}, 3200)   # tepadagi «… тугади ✓» bildirishnomasi o'tib ketsin
+    pg.goto(U + 'yol.html'); pg.wait_for_selector('.q-nav'); pg.wait_for_timeout(1500)
+    pg.evaluate("document.querySelector('.y-li[data-i^=y]').scrollIntoView({block:'center'})")
+    ol('ybosh', {'yli': '.y-li[data-i^=y]'}, 600)
+    pg.click('.y-li[data-i^=y]'); pg.wait_for_timeout(900)
+    assert pg.evaluate("""() => { const sh = document.getElementById('sh'); if (!sh) return false;
+        let e = [...sh.querySelectorAll('*')].filter(x => /80%/.test(x.textContent) && x.getBoundingClientRect().width > 0).pop();
+        while (e && e.parentElement && e.parentElement !== sh && e.getBoundingClientRect().height < 250) e = e.parentElement;
+        if (!e) return false; e.setAttribute('data-qol', 'ys'); return true; }"""), 'Боб якуни varag`i topilmadi'
+    ol('yak', {'ys': '[data-qol=ys]'}, 300)
     pg.context.close()
     assert not xato, '%s: sahifa xatosi: %s' % (til, xato)
+    return R
+
+
+# 30.11.2026: «Дарс матни» ko'rsatmasi (`matn`) — 1-dars «Матн» yorlig'i, alohida toza kontekstda (tugmalar holati fe-pref boshqa ekranlarga
+# o'tmasin). 4-gap (#tx > .ln:nth-child(4)) — mubtado / xabar, 3-gap — mahzuf كَائِنٌ. Ekranlar tartibi — ovoz tartibida.
+L3, L4 = '#tx > .ln:nth-child(3)', '#tx > .ln:nth-child(4)'
+BELGI = """([id, r]) => { let e = document.getElementById(id); if (!e) { e = document.createElement('div'); e.id = id; document.body.appendChild(e); }
+  e.style.cssText = 'position:fixed;pointer-events:none;left:' + r[0] + 'px;top:' + r[1] + 'px;width:' + r[2] + 'px;height:' + r[3] + 'px'; return true; }"""
+
+
+def ssenariy_matn(br, U, tema, ish, til):
+    pg = sahifa(br, tema, til); R = {}; xato = []; pref = TIL[til]['pref']
+    pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
+
+    def ol(nom, nishon, kut=600):
+        pg.wait_for_timeout(kut)
+        pg.screenshot(path=os.path.join(ish, '%s%s-%s.png' % (pref, tema, nom)))
+        R[nom] = {n: pg.evaluate(RECT, q) for n, q in nishon.items()}
+        yoq = [n for n, v in R[nom].items() if not v]
+        assert not yoq, '%s: ekran «%s»: nishon topilmadi: %s' % (til, nom, yoq)
+
+    def w4b():                                           # 4-gapning 2-so'zi (xabar); «Таркиб» so'zlarni qayta chizadi — har safar belgilanadi
+        assert pg.evaluate("(q) => { const w = document.querySelectorAll(q + ' .ws span[data-i]')[1]; if (w) w.setAttribute('data-qol', 'w4b'); return !!w; }", L4)
+
+    def markaz(q): pg.evaluate("(q) => document.querySelector(q).scrollIntoView({block:'center'})", q); pg.wait_for_timeout(350)
+
+    def belgi(nom, js):                                   # ko'rinmas to'rtburchak (bo'sh joy, yorliqlar) — nishon uchun
+        r = pg.evaluate(js); assert r, 'belgi «%s» topilmadi' % nom
+        pg.evaluate(BELGI, ['qol-' + nom, r]); return '#qol-' + nom
+
+    pg.goto(U + TIL[til]['dars']); pg.wait_for_selector('#t3'); pg.wait_for_timeout(2500)
+    if pg.query_selector('.tsk'): pg.click('.tsk'); pg.wait_for_timeout(400)
+    ol('mbosh', {'t1': '#t1', 'lq': '.dh .lq' if pg.query_selector('.dh .lq') else '.dh .q', 'q': '.dh .q'})   # ruschada 🎧 (Eshitish) yo'q
+    pg.click('.dh .q'); ol('mpop', {'hp': '.hpop', 'kor': '.hpop [data-matn-qol]'}, 500)
+    pg.mouse.click(5, 300); pg.wait_for_timeout(300)
+    uz = '.pbar .uzb' if pg.query_selector('.pbar .uzb') else '.pbar .uzb0'        # ruschada «ЎЗ» yo'q — bo'sh joyi
+    K = {'kart': L4 + ' .ck', 'ar4': L4 + ' .r1', 'tr4': L4 + ' .tr', 'tgl': '.tgbar', 'tgk': '.tgbar', 'tg': '#tg', 'tt': '#tt', 'bl': '#bl'}
+    markaz(L4); ol('m0', K)
+    pg.click('#tg'); markaz(L4); ol('mh', K)
+    pg.click('#tt'); markaz(L4); ol('mht', K)
+    pg.click('#tt'); pg.click(L4 + ' .tr .ts'); markaz(L4)
+    P = {'pbar': '.pbar', 'pb': 'button.pb', 'pq': '*.pbar .pqs', 'uz': uz, 'pl4': L4 + ' .t3pl', 'plk4': '*%s .t3pl, %s .ck' % (L4, L4), 'w4': L4 + ' .ws span[data-i]'}
+    ol('mhr', dict(K, **P))
+    pg.click(L4 + ' .ws span[data-i]')
+    ol('mw', {'tsw': L4 + ' .ts.on', 'pb': 'button.pb', 'pbar': '.pbar', 'kart': L4 + ' .ck'})
+    # «Ҳозирги жой»: o'qish holati qo'lda (audio avtomat brauzerda kerakli joyda to'xtamaydi) — 2-gapning birinchi so'zi o'qilmoqda
+    L2 = '#tx > .ln:nth-child(2)'
+    pg.mouse.click(5, 300); pg.wait_for_timeout(300)
+    pg.evaluate("(q) => { document.querySelectorAll('.ws span.on,.ts.on').forEach(e => e.classList.remove('on')); document.querySelector('#tx').classList.add('apl');"
+                " document.querySelector(q + ' .ws span[data-i]').classList.add('pl'); }", L2)
+    markaz(L2); ol('mnb0', {'plw': '#tx .ws span.pl', 'plk': L2 + ' .ck'})
+    markaz('#tx > .ln:nth-child(7)')
+    pg.evaluate("""() => { const nb = document.querySelector('.t3now'), e = document.querySelector('#tx .ws span.pl'), r = e.getBoundingClientRect();
+        nb.textContent = (r.bottom < 100 ? '↑' : '↓') + ' Ҳозирги жой'; nb.classList.remove = function () {}; nb.classList.add('on'); }""")
+    ol('mnb', {'nb': '.t3now'}, 700)
+    pg.evaluate("() => { const nb = document.querySelector('.t3now'); delete nb.classList.remove; DOMTokenList.prototype.remove.call(nb.classList, 'on');"
+                " document.querySelector('#tx').classList.remove('apl'); document.querySelectorAll('.pl').forEach(e => e.classList.remove('pl')); }")
+    # «Таркиб»
+    pg.click('#bl'); pg.wait_for_timeout(700); markaz(L4); w4b()
+    T = {'lg': '#lg .lg-z', 'ws34': '*%s .ws, %s .ws' % (L3, L4), 'w4': L4 + ' .ws span[data-i]', 'w4b': '[data-qol=w4b]',
+         'kart': L4 + ' .ck', 'kart3': L3 + ' .ck', 'hz': L3 + ' .t3h', 'nq4': L4 + ' .nq-h', 'fgt4': L4 + ' .nq-h .fgt', 'tgk': '.tgbar', 'bl': '#bl'}
+    ol('mk', T)
+    pg.click('#lg .lg-z'); ol('mlg', {'sh': '.t3sh'}, 700)
+    pg.click('.t3sh .x'); pg.wait_for_timeout(400); markaz(L4)
+    pg.click(L4 + ' .ws span[data-i]'); pg.wait_for_timeout(500)
+    bosh = belgi('bosh', """() => { const t = [...document.querySelectorAll('%s .ts')].pop().getBoundingClientRect(), k = document.querySelector('%s .ck').getBoundingClientRect();
+        const x = t.right + 14, w = k.right - 18 - x; if (w > 44) return [x, t.top, w, t.height];
+        const a = document.querySelector('%s').getBoundingClientRect(), c = document.querySelector('#tx > .ln:nth-child(5)').getBoundingClientRect();   /* ruscha: tarjima qatori to'la — kartalar orasi */
+        return c.top - a.bottom >= 8 ? [a.left + 40, a.bottom, a.width - 80, c.top - a.bottom] : null; }""" % (L4, L4, L4))
+    ol('mkw', {'fr': '*' + L4 + ' .t3f', 'lab': '*#tx > .t3c', 'bosh': bosh, 'kart': L4 + ' .ck'})
+    b = R['mkw']['bosh']; pg.mouse.click((b[0] + b[2] / 2) * W, (b[1] + b[3] / 2) * H); pg.wait_for_timeout(400)
+    assert not pg.query_selector(L4 + ' .t3f'), 'bo`sh joy bosilganda belgi ketmadi'
+    w4b(); e = pg.query_selector('[data-qol=w4b]').bounding_box()
+    pg.mouse.move(e['x'] + e['width'] / 2, e['y'] + e['height'] / 2); pg.mouse.down(); pg.wait_for_timeout(900); pg.mouse.up()
+    ol('mzo', {'ztk': '*.zo-tkh, .zo-uz', 'znv': '*.zo-nv', 'zw': '.zo-hd'}, 800)
+    pg.click('.zo-cl'); pg.wait_for_timeout(500); markaz(L4)
+    pg.click(L4 + ' .nq-h'); pg.wait_for_timeout(400)
+    ol('mq1', {'nqb4': L4 + ' .nqb', 'r1': L4 + ' .nq-r .nq-m'})
+    pg.click(L4 + ' .nq-r .nq-m'); pg.wait_for_timeout(400)
+    ol('mq2', {'ws4': L4 + ' .ws', 'nqk': '*' + L4 + ' .nq-k', 'q2k': '*%s .ws, %s .nq-k' % (L4, L4)})
+    pg.context.close()
+    assert not xato, '%s: sahifa xatosi (matn): %s' % (til, xato)
     return R
 
 
@@ -282,6 +544,7 @@ def bosib_chiq(ish, tillar):
         br = p.chromium.launch(executable_path=chrome) if os.path.exists(chrome) else p.chromium.launch()
         for til in tillar:
             R = {t: ssenariy(br, U, t, ish, til) for t in TEMALAR}
+            for t in TEMALAR: R[t].update(ssenariy_matn(br, U, t, ish, til))   # 30.11.2026: «Дарс матни»
             if R['light'] != R['dark']: print('DIQQAT (%s): yorug` va tungi ko`rinishda koordinatalar farq qiladi — yorug`i olindi' % til)
             json.dump(R['light'], open(os.path.join(ish, 'rects-%s.json' % til), 'w'), ensure_ascii=False, indent=1)
         br.close()

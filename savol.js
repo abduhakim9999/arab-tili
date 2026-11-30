@@ -66,6 +66,8 @@
       '.qkx{position:absolute;top:-2px;bottom:-2px;width:3px;margin-left:-1.5px;border-radius:2px;background:#dc2626}' +
       '.qkh{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--cd,#fff);box-shadow:0 0 0 2px #e8893a}' +
       '.qkm{text-align:center;font-size:12px;color:var(--mu,#8a877c);margin:-2px 0 8px}.qkm b{color:#c76a1c;font-weight:600}' +
+      /* 30.11.2026: «Эъроб» yo'riqnomasi ⓘ — bo'lim yozuvi qatorining o'ng chetida (qollanma.js «erob») */
+      '.qkm{position:relative;padding:0 30px}.qki{position:absolute;right:0;top:50%;transform:translateY(-50%);width:26px;height:26px;border:0;border-radius:50%;background:none;color:var(--mu,#8a877c);font:400 17px/26px system-ui,sans-serif;padding:0;cursor:pointer}' +
       '.qktb{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:9999;background:#16a34a;color:#fff;font-weight:600;font-size:15px;' +
       'padding:9px 18px;border-radius:22px;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:qktb 2.6s ease forwards;pointer-events:none;white-space:nowrap}' +
       '@keyframes qktb{0%{opacity:0;transform:translate(-50%,-12px) scale(.9)}12%{opacity:1;transform:translate(-50%,0) scale(1.04)}20%{transform:translate(-50%,0) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}' +
@@ -288,8 +290,25 @@
     return '<div class="qnv qkn"><button onclick="qgo(-1)"' + (qi == 0 ? ' disabled' : '') + '>‹</button><div class="qkz" id="qkz">' + zol(hovuz(), q ? hk(q) : '', q ? qv(q) : 0) +
       '</div><button class="qkc" onclick="tab(1)" aria-label="Чиқиш" title="Чиқиш">✕</button><span class="qhd" style="display:none"><span></span><span></span></span></div>' +
       (q ? '<div class="qkm">' + (qaytami(qi) ? '<b style="color:#dc2626">Хатолар</b> — <span>қайта ечиш</span>' :
-        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') + '</div>' : '');
+        '<b style="color:' + QRANG[qv(q) - 1][0] + '">' + QAV[qv(q) - 1] + '</b> — <span>' + QAM[qv(q) - 1] + '</span>') + eqTugma() + '</div>' : '');
   }
+  /* «Эъроб» yo'riqnomasi (30.11.2026; foydalanuvchi: yo'riqnomalarni yangi o'zgarishlarga moslash → «Hammasini qil»): bo'lim yozuvi yonidagi ⓘ —
+     qollanma.js «erob» ko'rsatmasi pastdan chiqadigan oynada; birinchi kirishda bir marta o'zi ochiladi. «erob-qol»: yo'q — ochilmagan, '1' — ochilgan,
+     '2' — oxirigacha ko'rilgan (akkauntga ham — tg.js/baza.js GEN; birlashtirishda kattasi). docs/texnik/20-yoriqnoma.md */
+  var EQ = 'erob-qol';
+  function eqL() { try { return localStorage.getItem(EQ); } catch (e) { return '2'; } }
+  function eqOch() {
+    try { if (eqL() !== '2') localStorage.setItem(EQ, '1'); } catch (e) {}
+    if (!window.TIL && document.documentElement.lang === 'ru') window.TIL = 'ru';   /* ruscha dars sahifasi (ruN.html): qobiq.js yo'q — ruscha mavzu va rasmlar */
+    var o = { varaq: true, tugadi: function () { try { localStorage.setItem(EQ, '2'); } catch (e) {} } };
+    if (window.Qollanma) { Qollanma.och('erob', o); return; }
+    var s = document.createElement('script'); s.src = 'qollanma.js'; s.onload = function () { Qollanma.och('erob', o); }; document.head.appendChild(s);
+  }
+  function eqTugma() {
+    if (!eqL() && !navigator.webdriver && !window.__eqA) { window.__eqA = 1; setTimeout(function () { if (!document.querySelector('.qsl') && !document.getElementById('vo')) eqOch(); }, 800); }
+    return '<button class="qki" type="button" data-erob-qol aria-label="Йўриқнома">ⓘ</button>';
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-erob-qol]'); if (b) { e.preventDefault(); e.stopPropagation(); eqOch(); } }, true);
   /* shu yo'lda oldinroq chiqqan savol qayta chiqyaptimi (xatolar oxirida qayta so'raladi) */
   function qaytami(i) {
     var k = QZ[i] ? hk(QZ[i]) : '';

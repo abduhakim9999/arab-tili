@@ -20,3 +20,6 @@ kitob-konspekti.md	claude/grammatika.md — 28.11.2026 dan nomi o'zgardi (repoda
 re:(?<![-\w])[Kk]onspekt	grammatika fayli (`claude/grammatika.md`) — 28.11.2026 dan nomi o'zgardi
 re:«Боб якуни»[^.;\n]{0,4}hamma qavat yechilgach	23-savollar.md «Ochilishi»: «Боб якуни» bob darslari o'tilgach, «Мустаҳкамлаш»/«Чуқур» — maslahat (29.11.2026)
 R.y[bob] = {b, s, t}	23-savollar «Боб якуни»: R.y[kalit] = {b, s, t, n, tg, dr, x, h} — to'liq natija saqlanadi (29.11.2026)
+«Эъроб»дан 80% олсангиз	23-savollar «Zanjir, qism va kirishlar»: dars «Асосий» hammasi yechilganda o'tiladi (29.11.2026); yo'riqnoma — 20-yoriqnoma (30.11.2026)
+Кунига 10 та янги сўз	19-mashq-reyting: yangi so'zlarga kunlik chegara yo'q (26.11.2026)
+re:«Машқ» → «Ўрганиш»	19-mashq-reyting: bitta «Бугунги машқ» (26.11.2026)

@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="shell.css">
 <script>
 /* Sozlamalar (13.11.2026; docs/texnik.md 16). Saqlanadigan joylar:
-   «sozlama» — {tovush, erkin, kor} («yangi» — 26.11.2026 dan ishlatilmaydi: yangi so'zlarga kunlik chegara yo'q) (Telegram bulutiga ham, tg.js); «dars-tezlik», «dars-uz», «til» — darslar ishlatadigan mavjud kalitlar. */
+   «sozlama» — {tovush, kor} («erkin» — 30.11.2026 dan yo'q: «Эркин режим» olib tashlandi) («yangi» — 26.11.2026 dan ishlatilmaydi: yangi so'zlarga kunlik chegara yo'q) (Telegram bulutiga ham, tg.js); «dars-tezlik», «dars-uz», «til» — darslar ishlatadigan mavjud kalitlar. */
 var SN = /\/sinov-[^\/]*$/.test(location.pathname) ? 'sinov-' : '';
 function korQoy() { try { var k = JSON.parse(localStorage.getItem('sozlama') || '{}').kor, e = document.documentElement; if (k === 'yorug' || k === 'tungi') e.setAttribute('data-theme', k === 'tungi' ? 'dark' : 'light'); else e.removeAttribute('data-theme'); } catch (x) {} }
 korQoy();
@@ -115,7 +115,6 @@ h2{margin:20px 4px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;color
   <h2>МАШҚ ВА ТАКРОР</h2>
   <div class="s-c">
     <button class="s-r" role="switch" data-k="tovush"><span class="t">Товуш ва тебраниш<small>Имтиҳонда тўғри ва хато жавобда</small></span><span class="s-sw" aria-hidden="true"></span></button>
-    <button class="s-r" role="switch" data-k="erkin" style="min-height:76px"><span class="t">Эркин режим<small>Ҳамма дарслар қулфсиз очилади. Устоз билан ўқийдиганлар учун</small></span><span class="s-sw" aria-hidden="true"></span></button>
   </div>
 
   <h2 id="bz-h2">НАТИЖАЛАРНИ САҚЛАШ</h2>

@@ -534,7 +534,7 @@ MAVZU = [
        c='Ўқиш тезлиги, ўзбекча таржима овози, «Офлайн сақлаш», имтиҳондаги товуш ва тебраниш',
        r='Скорость чтения, «Сохранять офлайн», звук и вибрация на экзамене',
        v="«Eshitish» bo'limida o'qish tezligi va o'zbekcha tarjima ovozi turadi. «Oflayn saqlash» yoqiq bo'lsa, tinglagan darsingiz ovozi telefonda qoladi. "
-         "Pastroqda imtihondagi tovush va tebranishni o'chirsa bo'ladi.",   # 30.11.2026: «Эркин режим» gapi olib tashlandi — sozlama hozir hech narsani o'zgartirmaydi (docs/texnik/16-sozlamalar.md); ovoz — o'sha bo'lakning oxiri kesilgan
+         "Pastroqda imtihondagi tovush va tebranishni o'chirsa bo'ladi.",   # 30.11.2026: «Эркин режим» gapi olib tashlandi — sozlamaning o'zi ham olib tashlandi (docs/texnik/16-sozlamalar.md); ovoz — o'sha bo'lakning oxiri kesilgan
        b=[("o'zbekcha tarjima ovozi", dict(t='uzo')), ('«Oflayn saqlash»', dict(t='ofl')), ('tovush va tebranishni', dict(t='tov'))]),
   dict(s='yns3', t='bz', a='look',
        c='«Натижаларни тозалаш» — 30 кун ичида қайтарилади. «Аккаунтни ўчириш» — қайтарилмайди',

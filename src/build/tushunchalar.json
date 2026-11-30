@@ -1,0 +1,12 @@
+{
+  "_izoh": "«Эъроб» to'liq zanjiri — tushuncha birinchi kelgan darsda (docs/texnik/23-savollar.md «Zanjir…» 4). 30.11.2026 (foydalanuvchi «Qil»): qoida matnida dars raqami bir marta xato yozilgan edi (ism ishora «1-dars», aslida 5) — endi ro'yxat shu yerda, savol_tekshir.py dars tahlilidan (IRB, o'zbekcha qatorlar) tushuncha birinchi uchragan darsni o'zi topib solishtiradi: farq qilsa yoki o'sha darsda shu tushunchaning zanjir kartasi (tur.z, izohda rx) bo'lmasa — DIQQAT. Darslar tartibi — data/darslar.json. Yangi tushuncha to'liq zanjir bilan kiritilganda shu yerga qo'shiladi. rx — tahlil va izoh matnida (kichik harf) qidiriladigan regex.",
+  "royxat": [
+    {"nom": "muttasil zamir", "rx": "муттасил замир", "dars": 1},
+    {"nom": "ism istifhom", "rx": "исм истифҳом", "dars": 1},
+    {"nom": "munfasil zamir (mubtado)", "rx": "мунфасил замир бўлиб мубтадо", "dars": 3},
+    {"nom": "ism ishora", "rx": "исм ишора", "dars": 5},
+    {"nom": "munodo", "rx": "мунодо", "dars": 9},
+    {"nom": "fasl zamiri", "rx": "фасл\\)? замири", "dars": 9},
+    {"nom": "ism fe'l", "rx": "исм феъл", "dars": 9}
+  ]
+}

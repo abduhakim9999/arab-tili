@@ -16,7 +16,7 @@ elementlarning umumiy to'rtburchagi; 2) MAVZU ga qadamlar yoziladi (maydonlar �
 --til         — faqat bitta til (sukut: ikkalasi)
 --ish DIR     — xom rasmlar va koordinatalar papkasi (sukut: /tmp/qollanma-ish; repoga kirmaydi)
 --faqat-yig   — ilovani qayta bosib chiqmasdan, --ish dagi tayyor rasmlardan qayta yig'adi (faqat MAVZU matni o'zgarganda)
---ssenariy N  — faqat bitta ssenariy qayta bosib chiqiladi (asosiy | matn | bosh | esh | dlug | gram); qolgan ekranlar --ish dagi tayyorlaridan (30.11.2026)
+--ssenariy N  — faqat bitta ssenariy qayta bosib chiqiladi (asosiy | matn | bosh | esh | dlug | gram | yana); qolgan ekranlar --ish dagi tayyorlaridan (30.11.2026)
 --ovoz-matn   — ovozi yo'q qadamlar (nom va ElevenLabs matni, JSON) — 27.11.2026
 --ovoz-qosh D — D/<nom>.mp3 (ElevenLabs xom fayli) → qol/ovoz/<nom> (jimlik olinadi, balandlik tenglanadi); keyin --ovoz-vaqt, --faqat-yig
 --ovoz-vaqt   — zarb so'zlarining ovozdagi vaqti → src/build/qollanma-vaqt.json (torch, transformers, librosa)
@@ -460,7 +460,7 @@ MAVZU = [
        b=[("o'z namunasi", dict(s='gs', t='its')), ('ochiq bobni', dict(s='gs', t='it1')), ("Fe'lni arabchasi", dict(s='gs', t='q')),
           ("o'zbekcha ma'nosi", dict(s='gsr', t='res'))]),
   dict(s='gs', t='it1', a='tap', go='gs1',
-       c='Боб ичида: «Қоида», «Феъллар» — феъл босилса, тўлиқ тусланиши; «Машқ» — 10 савол, ҳар тўғри жавобга 10 балл',
+       c='«Қоида»; «Феъллар» — феъл босилса, тўлиқ тусланиши; «Машқ» — 10 савол, тўғри жавобга 10 балл',
        v="Bob ichida uchta yorliq bor. «Qoida»da bobning qoidasi turadi. «Fe'llar»da shu bobdagi fe'llar turlarga ajratilgan, birortasini bossangiz, "
          "to'liq tuslanishi ochiladi. «Mashq»da o'nta savol bor. Har to'g'ri javobga o'n bal olasiz, xato qilganlaringiz keyingi mashqlarda yana so'raladi.",
        b=[('uchta yorliq', dict(s='gs1', t='tbs')), ('«Qoida»da', dict(s='gs1', t='tq', f='tbs')), ('bobning qoidasi', dict(s='gs1', t='tc')),
@@ -498,6 +498,56 @@ MAVZU = [
        c='«Эшитиш»нинг ўз кўрсатмаси ичида бор. Бу кўрсатма — тепадаги ⓘ',
        v="«Eshitish»ning o'z ko'rsatmasi uning ichida bor. Bu ko'rsatmani esa istalgan payt tepadagi «i» belgisini bosib qayta ochasiz.",
        b=[('tepadagi «i»', dict(t='gi', z=1.6))]),
+ ])),
+ # 30.11.2026 (6 ta joyning oltinchisi — «Яна» bo'limi va uning «Созламалар»i; bo'lim ochib ko'rilgach matn ko'rsatildi → «Qil»). Ikkala tilda
+ # (ruschada ovozsiz): sahifalar ruschalangan. Kirgan holat (ism qatori) ssenariyda qo'yiladi (baza-tg, ism). Ekranlar — ssenariy_yana().
+ ('yana', dict(nom='Яна', nomr='Ещё', qadam=[
+  dict(s='yn', t='hamma', a='look',
+       c='Иловадаги қолган ҳамма нарса шу ерда: аккаунт, тил, созламалар, йўриқнома ва фикр юбориш',
+       r='Здесь всё остальное: аккаунт, язык, настройки, справка и отзыв',
+       v="«Yana» bo'limida ilovaning qolgan hamma narsasi turadi: akkauntingiz, til, sozlamalar, yo'riqnoma va fikr yuborish.",
+       b=[('akkauntingiz', dict(t='tgk')), ('til,', dict(t='til')), ('sozlamalar', dict(t='soz')), ("yo'riqnoma", dict(t='yor')), ('fikr yuborish', dict(t='fikr'))]),
+  dict(s='yn', t='tgk', a='look',
+       c='«Telegram орқали кириш» — натижалар аккаунтда сақланади ва телефон алмашса ҳам қолади',
+       r='«Войти через Telegram» — результаты сохранятся в аккаунте и не пропадут при смене телефона',
+       v="Eng tepada akkaunt. «Telegram orqali kirish»ni bossangiz, Telegram ochiladi: u yerda tasdiqlab, shu sahifaga qaytasiz. "
+         "Shundan keyin natijalaringiz akkauntingizda saqlanadi, telefonni almashtirsangiz ham yo'qolmaydi. "
+         "Ilovani Telegram ichida ochgan bo'lsangiz, siz allaqachon kirgansiz.",
+       b=[('bossangiz', dict(t='tgk', a='tap', go='ynt')), ('u yerda tasdiqlab', dict(s='ynt', t='xb')), ('natijalaringiz', dict(s='ynk', t='hr'))]),
+  dict(s='ynk', t='hn', a='look',
+       c='Киргач — исмингиз: босиб ўзгартирасиз. Бу исм рейтингда бошқаларга кўринади',
+       r='После входа — ваше имя: нажмите, чтобы изменить. Его видят другие в рейтинге',
+       v="Kirganingizdan keyin shu yerda ismingiz turadi. Uni bosib o'zgartirasiz. Bu ism reytingda boshqalarga ko'rinadi.",
+       b=[('Uni bosib', dict(t='hn', a='tap', go='ynk2')), ('reytingda', dict(s='ynk', t='nrey'))]),
+  dict(s='ynk', t='til', a='look',
+       c='«Тил» — ўзбекча ёки русча. Русча режимда 1-китоб дарслари бор, натижалари алоҳида',
+       r='«Язык» — узбекский или русский. В русском режиме — уроки 1-й книги, результаты отдельные',
+       v="«Til» qatorida ilova tilini tanlaysiz: o'zbekcha yoki ruscha. Ruscha rejimda hozircha birinchi kitob darslari bor, natijalari ham alohida yuritiladi.",
+       b=[("o'zbekcha yoki", dict(t='tuz', f='til')), ('ruscha.', dict(t='tru', f='til')), ('Ruscha rejimda', dict(t='til'))]),
+  dict(s='ynk', t='soz', a='tap', go='yns',
+       c='«Созламалар»: «Кўриниш» — ёруғ ёки тунги; арабча ёзув катталиги; ҳаракатлар ва таржима',
+       r='«Настройки»: «Вид» — светлая или тёмная тема; размер арабского шрифта; огласовки и перевод',
+       v="«Sozlamalar»da ilovani o'zingizga moslaysiz. «Ko'rinish»da yorug' yoki tungi rangni tanlaysiz. "
+         "«O'qish» bo'limida arabcha yozuv kattaligini o'zgartirasiz, dars matni harakatlar va tarjima bilan ochilishini ham shu yerda yoqasiz.",
+       b=[("«Ko'rinish»da", dict(s='yns', t='kor')), ('yozuv kattaligini', dict(s='yns', t='yoz')), ('harakatlar va tarjima', dict(s='yns', t='ht'))]),
+  dict(s='yns2', t='tez', a='look',
+       c='Ўқиш тезлиги, ўзбекча таржима овози, «Офлайн сақлаш», имтиҳондаги товуш ва тебраниш',
+       r='Скорость чтения, «Сохранять офлайн», звук и вибрация на экзамене',
+       v="«Eshitish» bo'limida o'qish tezligi va o'zbekcha tarjima ovozi turadi. «Oflayn saqlash» yoqiq bo'lsa, tinglagan darsingiz ovozi telefonda qoladi. "
+         "Pastroqda imtihondagi tovush va tebranishni o'chirsa bo'ladi.",   # 30.11.2026: «Эркин режим» gapi olib tashlandi — sozlama hozir hech narsani o'zgartirmaydi (docs/texnik/16-sozlamalar.md); ovoz — o'sha bo'lakning oxiri kesilgan
+       b=[("o'zbekcha tarjima ovozi", dict(t='uzo')), ('«Oflayn saqlash»', dict(t='ofl')), ('tovush va tebranishni', dict(t='tov'))]),
+  dict(s='yns3', t='bz', a='look',
+       c='«Натижаларни тозалаш» — 30 кун ичида қайтарилади. «Аккаунтни ўчириш» — қайтарилмайди',
+       r='Результаты сохраняются сами. «Очистить результаты» — вернёте за 30 дней, «Удалить аккаунт» — нет',
+       v="Eng pastda natijalaringiz. Ular serverga o'zi saqlanib boradi. «Natijalarni tozalash» hamma natijani o'chiradi, lekin o'ttiz kun ichida qaytarib olsa bo'ladi. "
+         "«Akkauntni o'chirish» esa hammasini butunlay o'chiradi, uni qaytarib bo'lmaydi.",
+       b=[('«Natijalarni tozalash»', dict(t='del', a='tap', go='ynd')), ("o'ttiz kun", dict(s='ynd', t='p')), ("«Akkauntni o'chirish»", dict(s='yns3', t='hdel'))]),
+  dict(s='ynadd', t='yor', a='look',
+       c='«Йўриқнома» — ҳамма кўрсатмалар. «Фикр юбориш» — хато ёки таклиф. «Бош экранга қўшиш»',
+       r='«Справка» — скоро. «Отправить отзыв» — ошибки и идеи. «Добавить на главный экран». ⓘ — показ',
+       v="«Yo'riqnoma»da hamma ko'rsatma va videolar bir joyda turadi. Xato topsangiz yoki taklifingiz bo'lsa, «Fikr yuborish» orqali Telegramda yozing. "
+         "«Bosh ekranga qo'shish» chiqsa, uni bosing: ilova telefoningiz ekranidan oddiy ilovadek ochiladi. Bu ko'rsatma esa tepadagi «i» belgisida.",
+       b=[('«Fikr yuborish»', dict(t='fikr')), ("«Bosh ekranga qo'shish»", dict(t='add')), ('tepadagi «i»', dict(t='yi', z=1.6))]),
  ])),
 ]
 
@@ -1001,8 +1051,59 @@ def ssenariy_gram(br, U, tema, ish, til):
     assert not xato, '%s: sahifa xatosi (gram): %s' % (til, xato)
     return R
 
+
+# 30.11.2026: «Яна» ko'rsatmasi (`yana`) — yana.html va sozlamalar.html, ikkala til. Kirmagan holat («Telegram орқали кириш»; bosilganda Telegram
+# ochilmasligi uchun window.open to'xtatiladi — faqat eslatma qatori chiqadi), keyin kirgan holat qo'lda: «baza-tg» = 1 va «ism» (umumiy kalitlar —
+# ruscha profilda ham oldi qo'shilmaydi, shuning uchun sahifa(ls=…) emas). «Бош экранга қўшиш» qatori qo'lda ko'rsatiladi (avtomat brauzerda
+# o'rnatish taklifi kelmaydi). «Натижаларни тозалаш» oynasi ochiladi va «Бекор» bilan yopiladi — hech narsa o'chirilmaydi.
+def ssenariy_yana(br, U, tema, ish, til):
+    pg = sahifa(br, tema, til); R = {}; xato = []; pref = TIL[til]['pref']
+    pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
+
+    def ol(nom, nishon, kut=500):
+        pg.wait_for_timeout(kut)
+        pg.screenshot(path=os.path.join(ish, '%s%s-%s.png' % (pref, tema, nom)))
+        R[nom] = {n: pg.evaluate(RECT, q) for n, q in nishon.items()}
+        yoq = [n for n, v in R[nom].items() if not v]
+        assert not yoq, '%s: ekran «%s»: nishon topilmadi: %s' % (til, nom, yoq)
+        tash = [n for n, v in R[nom].items() if v[0] < -0.01 or v[1] < -0.01 or v[0] + v[2] > 1.01 or v[1] + v[3] > 1.01]
+        assert not tash, '%s: ekran «%s»: nishon ekrandan tashqarida: %s' % (til, nom, tash)
+
+    FK = 'a.q-rw[href*="t.me"]'
+    pg.goto(U + 'yana.html'); pg.wait_for_selector('#tgk:not([hidden])'); pg.wait_for_timeout(1300)
+    ol('yn', {'hamma': '*#tgk, .n-til, #soz, #yor, ' + FK, 'tgk': '#tgk', 'til': '.n-til', 'soz': '#soz', 'yor': '#yor', 'fikr': FK, 'yi': '#yhi'})
+    pg.evaluate("window.open = function () { return null; }")
+    pg.click('#tgk'); pg.wait_for_selector('#xb:not([hidden])')
+    ol('ynt', {'tgk': '#tgk', 'xb': '#xb'})
+    pg.evaluate("localStorage.removeItem('baza-ulash'); localStorage.setItem('baza-tg', '1'); localStorage.setItem('ism', JSON.stringify({n: 'Абдуллоҳ', t: 1}))")
+    pg.reload(); pg.wait_for_selector('#hr:not([hidden])'); pg.wait_for_timeout(1300)
+    assert pg.evaluate("document.getElementById('xb').hidden"), 'Яна: kirgan holatda eslatma qatori chiqib turibdi'
+    ol('ynk', {'hr': '#hr', 'hn': '#hb', 'til': '.n-til', 'tuz': '.n-sg button[data-v=uz]', 'tru': '.n-sg button[data-v=ru]', 'soz': '#soz',
+               'nrey': '.q-nav a[href$="reyting.html"]'})
+    pg.click('#hb'); pg.wait_for_selector('#hf:not([hidden])')
+    ol('ynk2', {'hf': '#hf'})
+    pg.reload(); pg.wait_for_selector('#hr:not([hidden])'); pg.wait_for_timeout(1300)
+    pg.evaluate("document.getElementById('add').hidden = false")
+    ol('ynadd', {'yor': '#yor', 'fikr': FK, 'add': '#add', 'yi': '#yhi'})
+    # --- «Созламалар»
+    pg.goto(U + 'sozlamalar.html'); pg.wait_for_selector('[data-k=kor]'); pg.wait_for_timeout(1300)
+    ol('yns', {'kor': '.s-r:has([data-k=kor])', 'yoz': '.s-r:has([data-k=yozuv])', 'ht': '*[data-k=harakat], [data-k=tarjima]'})
+    pg.evaluate("scrollBy(0, document.querySelector('.s-c:has([data-k=tezlik])').getBoundingClientRect().top - 110)"); pg.wait_for_timeout(350)
+    uzo = '[data-k=uz]' if pg.evaluate("document.querySelector('[data-k=uz]').offsetHeight > 0") else '.s-r:has([data-k=tezlik])'   # ruschada «Ўзбекча таржима овози» yo'q — tezlik qatori
+    ol('yns2', {'tez': '.s-r:has([data-k=tezlik])', 'uzo': uzo, 'ofl': '[data-k=oflayn]', 'tov': '[data-k=tovush]'})
+    pg.evaluate("document.getElementById('hdel').scrollIntoView({block: 'center'})"); pg.wait_for_timeout(350)
+    ol('yns3', {'bz': '#bz .s-r', 'del': '#del', 'hdel': '#hdel'})
+    pg.click('#del'); pg.wait_for_selector('#md:not([hidden])')
+    ol('ynd', {'dk': '.s-dk', 'p': '#md-p'})
+    pg.click('#md-x'); pg.wait_for_timeout(200)
+    assert pg.evaluate("document.getElementById('md').hidden"), 'Созламалар: tozalash oynasi yopilmadi'
+    pg.context.close()
+    assert not xato, '%s: sahifa xatosi (yana): %s' % (til, xato)
+    return R
+
 SSEN = {'asosiy': lambda *a: ssenariy(*a), 'matn': lambda *a: ssenariy_matn(*a), 'bosh': lambda *a: ssenariy_bosh(*a), 'esh': lambda *a: ssenariy_esh(*a),
-        'dlug': lambda *a: ssenariy_dlug(*a), 'gram': lambda *a: ssenariy_gram(*a)}
+        'dlug': lambda *a: ssenariy_dlug(*a), 'gram': lambda *a: ssenariy_gram(*a),
+        'yana': lambda *a: ssenariy_yana(*a)}
 SSEN_UZ = ('esh', 'gram')                                       # faqat o'zbekcha ssenariylar (bo'limning ruschasi yo'q)
 
 
@@ -1026,13 +1127,14 @@ def bosib_chiq(ish, tillar, faqat=None):
                 for t in TEMALAR: R[t].update(SSEN[faqat](br, U, t, ish, til))
                 if any(R['light'][e] != R['dark'][e] for e in R['light']): print('DIQQAT (%s): yorug` va tungi ko`rinishda koordinatalar farq qiladi — yorug`i olindi' % til)
                 json.dump(R['light'], open(rp, 'w'), ensure_ascii=False, indent=1); continue
-            R = {t: ssenariy(br, U, t, ish, til) for t in TEMALAR}
-            for t in TEMALAR: R[t].update(ssenariy_matn(br, U, t, ish, til))   # 30.11.2026: «Дарс матни»
-            for t in TEMALAR: R[t].update(ssenariy_bosh(br, U, t, ish, til))   # 30.11.2026: «Бош саҳифа»
-            for t in TEMALAR: R[t].update(ssenariy_dlug(br, U, t, ish, til))   # 30.11.2026: «Дарс луғати»
-            if til == 'uz':
-                for t in TEMALAR: R[t].update(ssenariy_esh(br, U, t, ish, til))   # 30.11.2026: «Эшитиш» (faqat o'zbekcha)
-                for t in TEMALAR: R[t].update(ssenariy_gram(br, U, t, ish, til))  # 30.11.2026: «Грамматика» (faqat o'zbekcha)
+            R = {t: {} for t in TEMALAR}
+            for nom in SSEN:                              # asosiy, «Дарс матни», «Бош саҳифа», «Эшитиш», «Дарс луғати», «Грамматика», «Яна»
+                if til != 'uz' and nom in SSEN_UZ: continue
+                for t in TEMALAR:
+                    yangi = SSEN[nom](br, U, t, ish, til); bir = set(R[t]) & set(yangi)
+                    # 30.11.2026: ssenariylar bir xil ekran nomini ishlatmasin — «Яна»ning ekrani «Эъроб»dagi `yak` ni (rasm va nishonlarini) bosib ketgan edi
+                    assert not bir, 'ssenariy «%s»: ekran nomi boshqa ssenariyda bor: %s' % (nom, sorted(bir))
+                    R[t].update(yangi)
             if R['light'] != R['dark']: print('DIQQAT (%s): yorug` va tungi ko`rinishda koordinatalar farq qiladi — yorug`i olindi' % til)
             json.dump(R['light'], open(os.path.join(ish, 'rects-%s.json' % til), 'w'), ensure_ascii=False, indent=1)
         br.close()

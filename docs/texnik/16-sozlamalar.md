@@ -9,7 +9,7 @@
   | Ўқиш тезлиги (Секин 0.75 / Оддий 1 / Тез 1.25) | `dars-tezlik` | `shell.js` pleyeri (mavjud kalit) |
   | Ўзбекча таржима овози | `dars-uz` («1»/«0») | `shell.js` «ЎЗ» (mavjud kalit) |
   | Товуш ва тебраниш | `sozlama.tovush` (`false` — o'chiq) | `yol.html` `sado()` |
-  | Эркин режим | `sozlama.erkin` | `yol.html` `hisobla()` |
+  | Эркин режим | `sozlama.erkin` | `yol.html` `hisobla()` — **30.11.2026 da aniqlandi: hozir amalda hech narsani o'zgartirmaydi** (darslar 13.11.2026 dan `op: true`; «Боб якуни» / «Китоб якуни» qulfi `yakHolat()` — sozlamaga qaramaydi; yoqiq va o'chiq holatda `yol.html` bir xil). Qaror kutilmoqda — `docs/rejalar.md` 7 |
   | Тил | `til` («uz»/«ru») | hamma sahifa (12-bo'lim); o'zgarsa sahifa qayta yuklanadi |
   | Кўриниш (Ёруғ / Тунги / Авто) | `sozlama.kor` («yorug»/«tungi»/«avto») | `<html data-theme>`: `yol.html`, `sozlamalar.html`, `takror.html` boshidagi bir qator + `tg.js` boshida (qolgan hamma sahifalar — asosiy saytga joylangandan keyin) |
   `sozlama` — bitta JSON, `tg.js` orqali Telegram bulutiga ham yoziladi (`data-key="sozlama"`).

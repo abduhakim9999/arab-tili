@@ -124,6 +124,10 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .g-r .nm{flex:1;min-width:0;font-size:15.5px;line-height:1.35}.g-r .nm .ar{font-size:1.2em}.g-r .nm small{display:block;font-size:12.5px;color:var(--mu)}
 .g-r.tz .nm{opacity:.62}.g-r .q-tzb{font-size:11.5px;padding:2px 8px}
 .g-nt{border-radius:18px;border:1.5px solid var(--bd);background:var(--cd);overflow:hidden;box-shadow:inset 0 -3px 0 var(--bd)}
+/* 30.11.2026: «Грамматика» кўрсатмаси ⓘ — сарлавҳанинг ўнг четида (китоб, боб ва дарс ичида ҳам); охиригача кўрилмагунча сариқ нуқта (docs/texnik/20-yoriqnoma.md) */
+.g-hi[hidden]{display:none}.g-hi{position:relative;flex-shrink:0;display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-right:-8px;padding:0;border:0;background:none;color:rgba(255,255,255,.8);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.g-hi::after{content:"";position:absolute;inset:-4px}.g-hi svg{width:21px;height:21px}.g-hi:active{opacity:.6}
+.g-hi i{position:absolute;top:5px;right:4px;width:8px;height:8px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 2px rgba(0,0,0,.28)}
 .g-bk[hidden]{display:none}.g-bk{display:flex;align-items:center;justify-content:center;width:36px;height:36px;margin-left:-8px;border:0;background:none;color:#fff;cursor:pointer}.g-bk svg{width:24px;height:24px}
 .g-yo{padding:18px 4px;color:var(--mu);text-align:center}
 .g-vk .kt{position:relative;flex-shrink:0;width:80px;height:120px}.g-vk .kt .tk-kt{position:absolute;left:0;top:0;transform:scale(.4);transform-origin:0 0}
@@ -141,7 +145,7 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 </style>
 </head>
 <body>
-<header class="q-hd"><div class="q-hr"><button class="g-bk" id="gbk" type="button" aria-label="Орқага" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="gh1">Грамматика</h1></div></div></header>
+<header class="q-hd"><div class="q-hr"><button class="g-bk" id="gbk" type="button" aria-label="Орқага" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div><h1 id="gh1">Грамматика</h1></div><button class="g-hi" id="ghi" type="button" aria-label="Қандай ишлатилади — кўрсатма" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg></button></div></header>
 <main class="q-w" id="app"></main>
 <script>
 (function () {
@@ -326,6 +330,36 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
   window.addEventListener('hashchange', function () { ichki = true; korsat(); });
   korsat();
   if (window.Qobiq) Qobiq.nav('qoida');
+
+  /* «Грамматика» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг бешинчиси; матн кўрсатилгач → «Qil»):
+     сарлавҳадаги ⓘ — qollanma.js «gram» мавзуси пастдан чиқадиган ойнада; очилганда саҳифадаги видео тўхтайди (икки овоз устма-уст тушмасин).
+     Биринчи киришда бир марта ўзи очилади — фақат бўлимнинг бош кўринишида (ҳавола билан тўғри китоб ёки дарс очилганда — кейинги киришда);
+     кириш коди / кириш ойнаси очиқ бўлса — улар ёпилгач. «gram-qol»: йўқ — очилмаган, '1' — очилган, '2' — охиригача кўрилган (сариқ нуқта
+     йўқолади; аккаунтга ҳам — tg.js/baza.js GEN, бирлаштиришда каттаси). Русча режимда ⓘ йўқ: бўлимнинг русчаси ҳали «Тез орада». */
+  var GQ = 'gram-qol', hi = document.getElementById('ghi');
+  function gqL() { try { return localStorage.getItem(GQ); } catch (e) { return '2'; } }
+  function gqS(v) { try { localStorage.setItem(GQ, v); } catch (e) {} }
+  function gqOch() {
+    if (gqL() !== '2') gqS('1');
+    [].forEach.call(document.querySelectorAll('video'), function (v) { try { v.pause(); } catch (e) {} });
+    var o = { varaq: true, tugadi: function () { gqS('2'); var n = hi.querySelector('i'); if (n) n.remove(); } };
+    if (window.Qollanma) { Qollanma.och('gram', o); return; }
+    var s = document.createElement('script'); s.src = 'qollanma.js'; s.onload = function () { Qollanma.och('gram', o); }; document.head.appendChild(s);
+  }
+  function gqBir(n) {
+    if (gqL() || navigator.webdriver || /^#[dv]\d*$/.test(location.hash)) return;
+    if (document.documentElement.classList.contains('kq-yopiq') || document.getElementById('kr-d')) {   /* кириш коди / кириш ойнаси — ёпилгач очилади (5 дақиқагача кутади) */
+      if (n < 430) setTimeout(function () { gqBir(n + 1); }, 700);
+      return;
+    }
+    if (document.querySelector('.qsl') || document.getElementById('vo')) return;   /* бошқа кўрсатма ёки видео очиқ — кейинги киришда */
+    gqOch();
+  }
+  if (!RU && hi) {
+    hi.hidden = false; hi.onclick = gqOch;
+    if (gqL() !== '2') hi.appendChild(document.createElement('i'));
+    setTimeout(function () { gqBir(0); }, 900);
+  }
 })();
 </script>
 </body>

@@ -9,6 +9,7 @@
 
 ## 2. «Эшитиш» pleyeri (musiqa ilovasi uslubida) — HALI BOSHLANMAGAN
 - **Pleyer qilinganda (30.11.2026):** «Эшитиш» yo'riqnomasi (`esh`, Farruh ovozi — `docs/texnik/20-yoriqnoma.md`) hozirgi `tinglash.html` ko'rinishiga yozilgan — pleyer bilan birga qayta yoziladi (matn, ekranlar, ovoz ≈1300 kredit); ⓘ va `esh-qol` belgisi yangi sahifaga ko'chiriladi. Foydalanuvchi buni bilib «hozir qil» degan.
+- **«Грамматика» yo'riqnomasi ham (30.11.2026):** `gram` ko'rsatmasining 1- va 9-qadamlari «Эшитиш»ni bo'limning to'rt qismidan biri deb aytadi — «Эшитиш» kartasi «Грамматика»dan olinganda shu ikki qadam matni, ovozi (≈320 kredit) va `gr` / `eshg` ekranlari yangilanadi (`docs/texnik/20-yoriqnoma.md`, «Грамматика»).
 - «Эшитиш» kartasi «Грамматика»dan olinadi.
 - **Mini-pleyer:** pastki menyu ustida, hamma bo'limda: dars nomi, rejim va vaqt, ▶/⏸, ⏭.
 - **To'liq pleyer:** mini-pleyer bosilganda pastdan ochiladi.

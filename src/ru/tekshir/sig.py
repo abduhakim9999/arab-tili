@@ -34,7 +34,9 @@ with sync_playwright() as p:
         R['voc']=pg.evaluate(SIG,'#p2')
         # qidiruv
         q='ҳамд' if page[0].isdigit() else 'хвала'
-        pg.fill('#p2 .lq input',q); pg.wait_for_timeout(500)
+        # 01.12.2026: sahifa kod oynasi ortida yashirin (.w visibility:hidden) — pg.fill ko'rinmas inputga yozolmaydi;
+        # qiymat JS bilan qo'yiladi va «input» hodisasi yuboriladi (kod oynasi chetlab o'tilmaydi)
+        pg.evaluate("(q)=>{const i=document.querySelector('#p2 .lq input');i.value=q;i.dispatchEvent(new Event('input',{bubbles:true}))}",q); pg.wait_for_timeout(500)
         R['search']=pg.evaluate("()=>document.querySelector('#p2 .lqn').textContent")
         pg.evaluate("()=>tab(3)"); pg.wait_for_timeout(400)
         R['quiz']=pg.evaluate("()=>QZ.map(q=>q.l+'-'+q.w).sort().join(',')")

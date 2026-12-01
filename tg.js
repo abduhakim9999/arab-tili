@@ -895,21 +895,38 @@
       oxir = ijro ? t : 0;
     }, 5000);
   }
-  /* «Баллар» oynasi — nimaga qancha ball (28.11.2026); yangi qoidagacha — necha kun qolgani. [data-bq] bosilsa ochiladi */
+  /* «Баллар» oynasi — nimaga qancha ball (28.11.2026); yangi qoidagacha — necha kun qolgani. [data-bq] bosilsa ochiladi.
+     01.12.2026 (foydalanuvchi skrinshot bilan: «bu bo'limni yaxshila» → taklif → «qil»): guruhlar ilova bo'limlari bo'yicha (o'quvchi «qayerda
+     ball olaman» deb qaraydi), sarlavha qisqa — sharti tagida (ikki qatorga bo'linmaydi), belgilar bitta uslubda (QI; dars/bob/kitob/so'z —
+     tabrikdagi IKON chizmasining o'zi), video tugmasi tepada (.bq-vc), «Кунлик олов» qatorida bugungi holat (holat()). Ball qoidasi o'zgarmadi.
+     Qator: [belgi kaliti, sarlavha, sharti, ball, sinf] */
   var QR = [
-    ['Жавоблар'],
-    ['✓', 'Янги савол — биринчи марта тўғри', '«Эъроб», «Боб якуни», «Китоб якуни», Сарф', '+10'],
-    ['↻', 'Такрор — аввал топилган савол', 'Кейинги кунларда, кунига бир марта', '+3', 't'],
-    ['▦', '«Машқ»даги тўғри жавоб', 'Сўз вақти келганда чиқади', '+10'],
-    ['Бонуслар'],
-    ['⬆', 'Сўз «Биламан»га чиқса', '', '+50'],
-    ['★', 'Дарс биринчи марта ўтилса', '«Эъроб»: «Асосий» ҳаммаси ёки 80%', '+100'],
-    ['🏅', '«Боб якуни» биринчи марта 80%', '', '+200'],
-    ['🏆', '«Китоб якуни» биринчи марта 80%', '', '+500'],
-    ['Эшитиш ва олов'],
-    ['🎧', 'Ҳар 5 дақиқа тинглаш', 'Кунига 200 баллгача', '+10'],
-    ['🔥', 'Кунлик олов', 'Кунига 200 балл, камида 100 таси жавоблардан', '+50']
+    ['Дарс ва саволлар'],
+    ['savol', 'Янги савол', '«Эъроб», Сарф, «Боб\u00A0якуни», «Китоб\u00A0якуни» — биринчи марта тўғри', '+10'],
+    ['takror', 'Такрор савол', 'Аввал топилгани, кунига бир марта', '+3', 't'],
+    ['dars', 'Дарс ўтилса', '«Эъроб»да «Асосий» тўлиқ ёки 80%', '+100'],
+    ['bob', '«Боб якуни»', 'Биринчи марта 80%', '+200'],
+    ['kitob', '«Китоб якуни»', 'Биринчи марта 80%', '+500'],
+    ['Машқ'],
+    ['mashq', 'Тўғри топилган сўз', '', '+10'],
+    ['soz', 'Сўз «Биламан»га чиқса', '', '+50'],
+    ['Эшитиш'],
+    ['eshit', 'Ҳар 5 дақиқа тинглаш', 'Кунига 200 баллгача', '+10'],
+    ['Ҳар куни'],
+    ['olov', 'Кунлик олов', 'Кунига 200 балл, камида 100 таси жавоблардан', '+50']
   ];
+  /* belgilar — hammasi bitta uslubda: oq to'ldirish, qator rangidagi chiziq (currentColor) */
+  function qsv(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
+  function qik(k) { return IKON[k].replace(/#b86e00/g, 'currentColor').replace(/stroke="#fff" stroke-width="1.6"/g, 'stroke="currentColor" stroke-width="1.3"'); }
+  var QI = {
+    savol: qsv('<circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4" fill="none" stroke-width="1.8"/>'),
+    takror: qsv('<path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke-width="1.8"/><path d="M19.3 4.4v4.4h-4.4" fill="none" stroke-width="1.8"/>'),
+    dars: qik('dars'), bob: qik('bob'), kitob: qik('kitob'), soz: qik('soz'),
+    mashq: qsv('<rect x="3.8" y="5.6" width="16.4" height="12.8" rx="2.6"/><path d="M8 10.3h8M8 13.9h4.6" fill="none" stroke-width="1.6"/>'),
+    eshit: qsv('<path d="M5.4 14.6V12a6.6 6.6 0 0 1 13.2 0v2.6" fill="none" stroke-width="1.6"/><rect x="3.6" y="13.2" width="4.4" height="6.6" rx="1.9"/><rect x="16" y="13.2" width="4.4" height="6.6" rx="1.9"/>'),
+    olov: qsv('<g transform="translate(-1.75 -.76) scale(1.1)"><path d="M12.4 2.6c.5 2.9-.9 4.5-2.5 6.3-1.5 1.7-3 3.5-3 6.1a5.6 5.6 0 0 0 11.2 0c0-2.1-.9-3.7-2-5-.3 1.2-.9 2-1.9 2.5.6-3-.1-6.8-1.8-9.9z" fill="#ffb648"/>' +
+      '<path d="M12 19.6a2.7 2.7 0 0 1-2.7-2.7c0-1.3.9-2.2 1.7-3.1.3.7.8 1.1 1.4 1.3.2-.8.1-1.6-.1-2.4 1.4 1 2.4 2.4 2.4 4.2a2.7 2.7 0 0 1-2.7 2.7z" stroke="none"/></g>')
+  };
   var QE = ['Хато ёки жуда тез (0,7 сониядан тез) жавоб — 0 балл, минус йўқ.', 'Савол кунига бир марта ҳисобланади. Хато топилган куни қайта ечилса — балл йўқ, эртасига бор.',
     '«Ҳафта» рейтинги ҳар душанба 00:00 да янгиланади.'];
   function qcss() {
@@ -919,7 +936,9 @@
       '.bq-v{width:100%;max-width:520px;max-height:88%;overflow-y:auto;overscroll-behavior:contain;background:var(--cd,#fff);color:var(--tx,#1d2b24);border-radius:22px 22px 0 0;' +
       'padding:0 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box;transform:translateY(100%);transition:transform .32s cubic-bezier(.2,.8,.3,1);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}' +
       '.bq.on .bq-v{transform:none}.bq-tut{height:18px;display:flex;align-items:center;justify-content:center}.bq-tut::before{content:"";width:40px;height:4px;border-radius:2px;background:var(--bd,#d9dfdb)}' +
-      '.bq-hd{display:flex;align-items:center;justify-content:space-between;padding:2px 0 8px}.bq-hd b{font-size:19px}' +
+      '.bq-hd{display:flex;align-items:center;gap:8px;padding:2px 0 8px}.bq-hd b{flex:1;min-width:0;font-size:19px;line-height:1.25}' +
+      '.bq-vc{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 13px 0 10px;border:1px solid var(--bd,#d9dfdb);border-radius:18px;background:none;color:var(--ac,#0c7a50);font:inherit;font-weight:700;font-size:14px;cursor:pointer}' +
+      '.bq-vc svg{width:15px;height:15px;fill:currentColor}' +
       '.bq-x{width:36px;height:36px;border:0;border-radius:50%;background:color-mix(in srgb,var(--mu,#6b7a72) 14%,transparent);color:var(--tx,#1d2b24);font-size:17px;line-height:36px;padding:0;cursor:pointer}' +
       '.bq-yn{display:flex;gap:12px;align-items:center;margin:0 0 10px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,#f6dc94 34%,var(--cd,#fff));border:1px solid #e9c66a}' +
       '.bq-yn i{flex:none;font-style:normal;font-size:26px}.bq-yn b{display:block;font-size:15.5px}.bq-yn small{display:block;font-size:13px;color:var(--mu,#6b7a72)}' +
@@ -927,25 +946,43 @@
       '.bq-h{margin:12px 2px 4px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu,#6b7a72)}' +
       '.bq-r{display:flex;align-items:center;gap:12px;padding:8px 2px;border-top:1px solid color-mix(in srgb,var(--bd,#d9dfdb) 70%,transparent)}.bq-h+.bq-r{border-top:0}' +
       '.bq-r>i{flex:none;width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:17px;font-weight:800;background:color-mix(in srgb,#f2b330 18%,transparent);color:#b86e00}' +
-      '.bq-r>span{flex:1;min-width:0}.bq-r b{display:block;font-size:15px;font-weight:650}.bq-r small{display:block;font-size:12.5px;line-height:1.35;color:var(--mu,#6b7a72)}' +
+      '.bq-r>i svg{display:block;width:21px;height:21px}' +
+      '.bq-r>span{flex:1;min-width:0}.bq-r b{display:block;font-size:15px;font-weight:650}.bq-r small{display:block;font-size:12.5px;line-height:1.35;color:var(--mu,#6b7a72);text-wrap:balance}' +
+      '.bq-ol{display:flex;align-items:center;flex-wrap:wrap;gap:3px 8px;margin-top:6px;font-size:12.5px;line-height:1.3;font-weight:700;font-variant-numeric:tabular-nums}.bq-ol[hidden]{display:none}' +
+      '.bq-ob{flex:1;min-width:48px;max-width:110px;height:5px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mu,#6b7a72) 24%,transparent)}.bq-ob u{display:block;height:100%;border-radius:3px;background:#e38700}' +
+      '.bq-ot{color:#b86e00}.bq-ol.ok .bq-ot{color:#1f8a55}.bq-os{font-weight:600;color:var(--mu,#6b7a72)}' +
       '.bq-r>em{flex:none;font-style:normal;font-weight:900;font-size:16px;color:#d07c00;font-variant-numeric:tabular-nums}.bq-r.t>em{color:#1f8a55}.bq-r.t>i{background:color-mix(in srgb,#2fa064 16%,transparent);color:#1f8a55}' +
-      '.bq-e{margin:12px 0 0;padding:10px 12px 10px 28px;border-radius:14px;background:color-mix(in srgb,var(--mu,#6b7a72) 8%,transparent);font-size:13px;line-height:1.45;color:var(--mu,#6b7a72)}.bq-e li+li{margin-top:4px}' +
-      '.bq-vd{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;height:46px;border:1px solid var(--bd,#d9dfdb);border-radius:14px;background:none;color:var(--ac,#0c7a50);font:inherit;font-weight:700;font-size:15px;cursor:pointer}';
+      '.bq-e{margin:12px 0 0;padding:10px 12px 10px 28px;border-radius:14px;background:color-mix(in srgb,var(--mu,#6b7a72) 8%,transparent);font-size:13px;line-height:1.45;color:var(--mu,#6b7a72)}.bq-e li+li{margin-top:4px}';
     (document.head || document.documentElement).appendChild(s);
+  }
+  /* «Кунлик олов» qatorida bugungi holat (01.12.2026) — «Машқ» sarlavhasidagi «🔥 N кун» bloki bilan bir xil hisob (takror.html seriya bloki,
+     takror.js kunlik): 200 gacha — «Бугун: N / 200», 200 bor-u javoblardan 100 yo'q — «Яна N балл жавобдан», yongan — «Бугун ёнди ✓» */
+  function holat(el) {
+    if (!el || !LS) return;
+    takrorOl(function (T) {
+      var t = Date.now(), k = T.kunlik(ol(), t, t >= DAN ? null : { dan: 0 }), kj = !k.ok && k.bugun >= k.chegara;
+      var f = Math.min(100, Math.round((kj ? k.javob * k.chegara / k.chegaraJ : k.bugun) * 100 / k.chegara));
+      el.innerHTML = k.ok ? '<span class="bq-ot">Бугун ёнди ✓</span>' + (k.seriya > 1 ? '<span class="bq-os">🔥 ' + k.seriya + ' кун кетма-кет</span>' : '')
+        : '<i class="bq-ob" aria-hidden="true"><u style="width:' + f + '%"></u></i><span class="bq-ot">' + (kj ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугун: ' + k.bugun + ' / ' + k.chegara) + '</span>';
+      el.className = 'bq-ol' + (k.ok ? ' ok' : ''); el.hidden = false;
+    });
   }
   function qoida() {
     if (!document.body || document.getElementById('bq-o')) return;
     qcss();
-    var q = qoldi(), h = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="Баллар"><div class="bq-tut"></div><div class="bq-hd"><b>Нимага қанча балл</b><button class="bq-x" aria-label="Ёпиш">✕</button></div>';
+    var q = qoldi(), h = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="Баллар"><div class="bq-tut"></div><div class="bq-hd"><b>Нимага қанча балл</b>' +
+      (window.Vid && Vid.bor && Vid.bor('ball') ? '<button class="bq-vc" type="button" data-vid="ball" aria-label="Баллар ҳақида видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Видео</span></button>' : '') +
+      '<button class="bq-x" aria-label="Ёпиш">✕</button></div>';
     if (q) h += '<div class="bq-yn"><span class="bq-k">' + q + '<small>кун</small></span><span><b>Янги баллар ' + (q > 1 ? q + ' кундан кейин' : 'эртадан') + '</b>' +
       '<small>Душанба, 30 ноябрдан. Ҳозирча: тўғри жавоб — 1 балл, кунига 200 гача.</small></span></div>';
     QR.forEach(function (r) {
       if (r.length === 1) { h += '<div class="bq-h">' + r[0] + '</div>'; return; }
-      h += '<div class="bq-r' + (r[4] ? ' ' + r[4] : '') + '"><i aria-hidden="true">' + r[0] + '</i><span><b>' + r[1] + '</b>' + (r[2] ? '<small>' + r[2] + '</small>' : '') + '</span><em>' + r[3] + '</em></div>';
+      h += '<div class="bq-r' + (r[4] ? ' ' + r[4] : '') + '"><i aria-hidden="true">' + (QI[r[0]] || '') + '</i><span><b>' + r[1] + '</b>' + (r[2] ? '<small>' + r[2] + '</small>' : '') +
+        (r[0] === 'olov' ? '<span class="bq-ol" hidden></span>' : '') + '</span><em>' + r[3] + '</em></div>';
     });
     h += '<ul class="bq-e">' + QE.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    if (window.Vid && Vid.bor && Vid.bor('ball')) h += '<button class="bq-vd" type="button" data-vid="ball">▶ Видео: Баллар ва рейтинг</button>';
     var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o'; d.innerHTML = h + '</div>';
+    holat(d.querySelector('.bq-ol'));
     var yop = function () { if (!d.id) return; d.id = ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
     d.querySelector('.bq-x').onclick = yop;
     d.onclick = function (e) { if (e.target === d) yop(); };

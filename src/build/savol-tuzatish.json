@@ -6641,5 +6641,104 @@
         "sabab": "29.11.2026 izoh uslubi: bitta uzluksiz gap (grammatika fayli 8)."
       }
     }
+  },
+  "15": {
+    "tur": {
+      "6-2": {
+        "t": "v",
+        "s": "Белгиланган сўз қандай сўз?",
+        "o": [
+          "Атф ҳарфи",
+          "Жар ҳарфи",
+          "Истифҳом ҳарфи"
+        ],
+        "j": "Атф ҳарфи",
+        "iz": "أَوْ («ёки») — икки нарсадан бирини билдириб, кейинги сўзни олдингисига боғлайдиган атф ҳарфи бўлгани учун сукунга мабний, эъробдан унга ўрин йўқ.",
+        "bq": 2,
+        "qv": 1,
+        "z": "aw",
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): أَوْ zanjiri 1 — darsning yangi harfi (atf «ёки», kitob 10, 89): «Қандай сўз?»; tuzoq — jar harfi, istifhom harfi (هَلْ, 13-dars)."
+      },
+      "6-3": {
+        "t": "s",
+        "s": "Белгиланган сўз қайси сўзга маътуф? Ўша сўзни босинг",
+        "j": "6-1",
+        "iz": "كِتَاباً — أَوْ орқали صَحِيفَةً га маътуф бўлгани учун у ҳам насб қилинган.",
+        "qv": 1,
+        "z": "aw",
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): أَوْ zanjiri 2 — «Жуфтини топ» (ma'tuf → ma'tuf alayh); tuzoq — أَقْرَأُ. 6-qatorda harakat savoli yo'q (مُبَكِّراً kabi ixtilofli emas, lekin javobni ochmasin)."
+      },
+      "4-1": {
+        "t": "v",
+        "s": "Белгиланган феълнинг фоили қайси?",
+        "o": [
+          "Яширин замир (أَنَا)",
+          "Яширин замир (أَنْتَ)",
+          "Фоили йўқ"
+        ],
+        "j": "Яширин замир (أَنْتَ)",
+        "iz": "تَفْعَلُ — савол суҳбатдошга берилгани ва бошида ت борлиги учун фоили тагидаги яширин замир أَنْتَ («сен қиласан»).",
+        "bq": 2,
+        "qv": 1,
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): Асосий: muzori fo'ili — yashirin أَنْتَ (13-darsda أَقْرَأُ — أَنَا edi, bu safar 2-shaxs); to'plam 1-kitobda bir xil. 4-qatorda boshqa savol yo'q."
+      },
+      "7-2": {
+        "t": "f",
+        "s": "Гапдаги мафъулун биҳни топинг",
+        "iz": "الْجُمُعَةَ (аслида صَلَاةَ الْجُمُعَةِ) — تُصَلِّي нинг мафъулун биҳи бўлгани учун насб қилинган, أَيْنَ эса макон зарфи, насб ўринда.",
+        "qv": 1,
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): Асосий: 2-bosqich «топинг» — maf'ul bitta (الْجُمُعَةَ, muzof hazfi — 13-dars الْفَجْرَ qolipi); tuzoq — أَيْنَ (u ham nasb o'rinda)."
+      },
+      "2-4": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун раф ўринда?",
+        "o": [
+          "Фоил бўлгани учун",
+          "Мубтадо бўлгани учун",
+          "Таъкид бўлгани учун"
+        ],
+        "j": "Таъкид бўлгани учун",
+        "iz": "أَنْتَ — تَسْتَيْقِظُ даги яширин замирни (фоилни) таъкидлагани учун у каби раф ўринда, фоилнинг ўзи эса феълдаги яширин أَنْتَ.",
+        "qv": 2,
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): Мустаҳкамлаш: mustatir zamirga ta'kid (10-dars qolipi; 10-darsda «Ҳолати?» so'ralgan — bu safar «Нима учун?»); tuzoq — «Фоил» (eng ko'p adashiladigan), «Мубтадо» (أَنَا 14-darsda mubtado edi)."
+      },
+      "5-1": {
+        "t": "x",
+        "x": "التِّلْفَازُ",
+        "iz": "Тўғриси التِّلْفَازَ — أُشَاهِدُ нинг мафъулун биҳи бўлгани учун насб қилинган, аломати фатҳа.",
+        "qv": 2,
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): Мустаҳкамлаш: 5-bosqich «Хатони топ» — 5 so'zli qator; maf'ulda zamma — rostdan qilinadigan xato. 5-qatorda boshqa savol yo'q."
+      },
+      "9-3": {
+        "t": "s",
+        "s": "Белгиланган сўз қайси сўзнинг сифати? Ўша сўзни босинг",
+        "j": "9-2",
+        "iz": "الْكَبِيرِ — الْمَسْجِدِ нинг сифати бўлгани учун мавсуфига эргашиб жар қилинган.",
+        "qv": 2,
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): Мустаҳкамлаш: «Жуфтини топ» (sifat → mavsuf); tuzoq — أُصَلِّي, أَيْضاً. 8-4 dagi harakat savolidan boshqa qatorda."
+      },
+      "9-4": {
+        "t": "v",
+        "s": "Белгиланган сўз нима учун насб?",
+        "o": [
+          "Мафъулун биҳ бўлгани учун",
+          "Мафъулун мутлақ бўлгани учун",
+          "Сифат бўлгани учун"
+        ],
+        "j": "Мафъулун мутлақ бўлгани учун",
+        "iz": "أَيْضاً («ҳам») — маҳзуф феъл бўлмиш آضَ (қайтди) нинг мафъулун мутлақи бўлгани учун насб қилинган.",
+        "qv": 3,
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): Чуқур: 1-kitobda birinchi maf'ulun mutlaq (72, 98-darslar qolipi; kitob 67); qotgan so'z — harakat savoli emas, «Нима учун?» (23-savollar.md «Tartib» 2); «Ҳол» varianti berilmadi — kam fikr, ikki javob to'g'ri chiqmasin."
+      }
+    },
+    "kir": {
+      "qv": {
+        "1-2": 1,
+        "8-4": 2
+      }
+    },
+    "qoldi": {
+      "7-2": "3 so'zli gap, lekin tuzoq أَيْنَ ham nasb o'rinda — maf'ul bilan zarfni farqlash o'rgatiladi; 8-qatordagi uzun gapda harakat savoli (8-4) bor, «…ни топ» u yerda javobni ochib qo'yardi. مُبَكِّراً / مُتَأَخِّراً esa umuman so'ralmaydi — tahlili ixtilofli (hol; ⚖️ mahzuf maf'ulun mutlaqning sifati; «Tartib» 2)."
+    }
   }
 }

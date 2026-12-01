@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-# 13–14-darslar tinglash (mk1112.py dan; ishlatish: python3 mk1314.py 13). 4-bob «الْحَيَاةُ الْيَوْمِيَّةُ»: bob o'zbekchasi b13/B4uz (14 da ham).
+# 13–15-darslar tinglash (mk1112.py dan; ishlatish: python3 mk1314.py 13). 4-bob «الْحَيَاةُ الْيَوْمِيَّةُ»: bob o'zbekchasi b13/B4uz (14 da ham).
 # 10-dars tinglash (Матн): l10.mp3 + l10.json; bosh qism Луғат yo'lagi uchun tmp10/hh.wav.
 # Bob boshi (3-bob «السَّكَنُ»): bosh qism uch bo'lak (1-dars usuli, ekranda yozuvi bilan):
 #   bismillah | bob (arabcha, 0.5 s, o'zbekcha b10/B3uz) | dars raqami (arabcha, 0.5 s, o'zbekcha b10/H10uz)
@@ -52,7 +52,7 @@ hb_ = cut(HDR, T + '/hb_.wav', 0, VB, g_h); hv = cut(HDR, T + '/hv.wav', VB, VA,
 hbu = uzp(HERE + '/b13/B4uz.mp3', T + '/hbu.wav')
 hru = uzp(HERE + '/b%d/H%duz.mp3' % (N, N), T + '/hr.wav')
 s05, s08 = sil(T + '/s05.wav', 0.5), sil(T + '/s08.wav', 0.8)
-HT = [('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', ''), ('الْوَحْدَةُ الرَّابِعَةُ: الْحَيَاةُ الْيَوْمِيَّةُ', '4-боб: Кундалик ҳаёт'), ({13: 'اَلدَّرْسُ الثَّالِثَ عَشَرَ', 14: 'اَلدَّرْسُ الرَّابِعَ عَشَرَ'}[N], '%d-дарс' % N)]
+HT = [('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', ''), ('الْوَحْدَةُ الرَّابِعَةُ: الْحَيَاةُ الْيَوْمِيَّةُ', '4-боб: Кундалик ҳаёт'), ({13: 'اَلدَّرْسُ الثَّالِثَ عَشَرَ', 14: 'اَلدَّرْسُ الرَّابِعَ عَشَرَ', 15: 'اَلدَّرْسُ الْخَامِسَ عَشَرَ'}[N], '%d-дарс' % N)]
 HEAD = [(hb_, HT[0]), (s08, None), (hv, HT[1]), (s05, 'x'), (hbu, 'x'), (s08, None), (hd, HT[2]), (s05, 'x'), (hru, 'x')]
 concat([f for f, _ in HEAD], T + '/hh.mp3'); cut(T + '/hh.mp3', T + '/hh.wav')   # Луғат yo'lagi uchun
 items = [(f, ('h', ht) if ht and ht != 'x' else ('hx' if ht == 'x' else None), 0) for f, ht in HEAD] + [(s1, None, 0)]

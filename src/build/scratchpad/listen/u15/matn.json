@@ -1,0 +1,126 @@
+{
+ "raqam_uz": "Oʻn beshinchi dars.",
+ "gaplar_uz": {
+  "1": "Dam olish kuni qachon uygʻonasan?",
+  "2": "Erta uygʻonaman. Oʻzing-chi, qachon uygʻonasan?",
+  "3": "Kech uygʻonaman.",
+  "4": "Ertalab nima qilasan?",
+  "5": "Televizor koʻraman. Oʻzing-chi, nima ish qilasan?",
+  "6": "Gazeta yoki kitob oʻqiyman.",
+  "7": "Juma namozini qayerda oʻqiysan?",
+  "8": "Juma namozini katta masjidda oʻqiyman. Oʻzing-chi, qayerda oʻqiysan?",
+  "9": "Men ham katta masjidda oʻqiyman."
+ },
+ "lugat": [
+  {
+   "i": 0,
+   "ar": "خَمْسَةَ عَشَرَ، خَمْسَ عَشْرَةَ",
+   "uz": "Oʻn besh."
+  },
+  {
+   "i": 1,
+   "ar": "خَامِسَ عَشَرَ، خَامِسَةَ عَشْرَةَ",
+   "uz": "Oʻn beshinchi."
+  },
+  {
+   "i": 2,
+   "ar": "عَادِلُنْ",
+   "uz": "Odil, erkak ismi."
+  },
+  {
+   "i": 3,
+   "ar": "فَيْصَلُنْ",
+   "uz": "Faysal, erkak ismi."
+  },
+  {
+   "i": 4,
+   "ar": "مُبَكِّرَنْ",
+   "uz": "Barvaqt, erta."
+  },
+  {
+   "i": 5,
+   "ar": "مُتَأَخِّرَنْ",
+   "uz": "Kech, kechroq."
+  },
+  {
+   "i": 6,
+   "ar": "صَبَاحُنْ",
+   "uz": "Tong, ertalabki vaqt."
+  },
+  {
+   "i": 7,
+   "ar": "نَهَارُنْ، نُهُرُنْ",
+   "uz": "Kunduz, kun."
+  },
+  {
+   "i": 8,
+   "ar": "مَسَاءُنْ",
+   "uz": "Kech, kechqurun."
+  },
+  {
+   "i": 9,
+   "ar": "تِلْفَازُنْ، تَلَافِيزُ",
+   "uz": "Televizor."
+  },
+  {
+   "i": 10,
+   "ar": "صَحِيفَتُنْ، صُحُفُنْ، صَحَائِفُ",
+   "uz": "Gazeta."
+  },
+  {
+   "i": 11,
+   "ar": "كِتَابُنْ، كُتُبُنْ",
+   "uz": "Kitob."
+  },
+  {
+   "i": 13,
+   "ar": "جُمُعَتُنْ، جُمْعَتُنْ، جُمُعَاتُنْ، جُمَعُنْ",
+   "uz": "Juma kuni."
+  },
+  {
+   "i": 14,
+   "ar": "كَبِيرُنْ، كِبَارُنْ، كُبَرَاءُ",
+   "uz": "Katta."
+  },
+  {
+   "i": 15,
+   "ar": "كَبِيرَتُنْ، كَبِيرَاتُنْ، كَبَائِرُ",
+   "uz": "Katta."
+  },
+  {
+   "i": 16,
+   "ar": "صَغِيرُنْ، صِغَارُنْ",
+   "uz": "Kichik, kichkina."
+  },
+  {
+   "i": 17,
+   "ar": "صَغِيرَتُنْ، صَغِيرَاتُنْ",
+   "uz": "Kichik, kichkina."
+  },
+  {
+   "i": 18,
+   "ar": "أَيْضَنْ",
+   "uz": "Ham."
+  },
+  {
+   "i": 19,
+   "ar": "لَيْلُنْ، لَيَالِنْ",
+   "uz": "Tun, kecha."
+  },
+  {
+   "i": 20,
+   "ar": "سُرْخَنْدَرْيَا",
+   "uz": "Surxondaryo viloyati."
+  },
+  {
+   "i": 21,
+   "ar": "سُرْخَنْدَرْيَوِيُّنْ، سُرْخَنْدَرْيَوِيُّونَ",
+   "uz": "Surxondaryolik, surxondaryocha."
+  },
+  {
+   "i": 22,
+   "ar": "سُرْخَنْدَرْيَوِيَّتُنْ، سُرْخَنْدَرْيَوِيَّاتُنْ",
+   "uz": "Surxondaryolik, surxondaryocha."
+  }
+ ]
+}

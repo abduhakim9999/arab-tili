@@ -468,7 +468,7 @@ MAVZU = [
        c='«Қоида»; «Феъллар» — феъл босилса, тўлиқ тусланиши; «Машқ» — 10 савол, тўғри жавобга 10 балл',
        v="Bob ichida uchta yorliq bor. «Qoida»da bobning qoidasi turadi. «Fe'llar»da shu bobdagi fe'llar turlarga ajratilgan, birortasini bossangiz, "
          "to'liq tuslanishi ochiladi. «Mashq»da o'nta savol bor. Har to'g'ri javobga o'n bal olasiz, xato qilganlaringiz keyingi mashqlarda yana so'raladi.",
-       b=[('uchta yorliq', dict(s='gs1', t='tbs')), ('«Qoida»da', dict(s='gs1', t='tq', f='tbs')), ('bobning qoidasi', dict(s='gs1', t='tc')),
+       b=[('uchta yorliq', dict(s='gs1', t='tbs')), ('«Qoida»da', dict(s='gs1', t='tq', f='tbs')), ('bobning qoidasi', dict(s='gs1q', t='tc')),
           ("«Fe'llar»da", dict(s='gs1', t='tf', f='tbs', a='tap', go='gsf')), ('turlarga ajratilgan', dict(s='gsf', t='jmp')),
           ('birortasini', dict(s='gsf', t='v1', a='tap', go='gsv')), ('«Mashq»da', dict(s='gsf', t='tm', f='tbs', a='tap', go='gsm')),
           ("o'n bal", dict(s='gsm', t='go', a='tap', go='gsq')), ('xato qilganlaringiz', dict(s='gsq', t='q'))]),
@@ -1036,7 +1036,11 @@ def ssenariy_gram(br, U, tema, ish, til):
     ol('gsr', {'q': '.srch', 'res': '#qr'})
     pg.fill('#q', ''); pg.click('.tl a.it[href="#b1"]'); pg.wait_for_selector('#tbs')
     T = {'tbs': '#tbs', 'tq': '#tbs button[data-t=q]', 'tf': '#tbs button[data-t=f]', 'tm': '#tbs button[data-t=m]'}
-    ol('gs1', dict(T, tc='#tc .card'), 900)
+    ol('gs1', dict(T, trl='#tc .trl', tr1='#tc .trl .tr:not(.no)'), 900)
+    # 02.12.2026: «Қоида» boshida «Бу бобдаги турлар» ro'yxati (tayyor-sarf-kabir) — qoida kartasi pastda; «bobning qoidasi» zarbi uchun surilgan ekran
+    sur('#tc .card:nth-child(2)', 76)
+    ol('gs1q', dict(T, tc='#tc .card:nth-child(2)'), 400)
+    pg.evaluate('scrollTo(0, 0)'); pg.wait_for_timeout(300)
     pg.click('#tbs button[data-t=f]'); pg.wait_for_selector('#vl .vr')
     ol('gsf', dict(T, jmp='#jmp', v1='#vl .vr'))
     pg.click('#vl .vr'); pg.wait_for_selector('#sh.on')

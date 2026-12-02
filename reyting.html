@@ -40,7 +40,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-s2[hidden]{display:none}
 .r-s2 button{height:36px;border:0;border-radius:10px;background:none;color:var(--mu);font-size:14.5px;font-weight:600}
 .r-s2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-weight:800}
-.r-w{max-width:560px;margin:0 auto;padding:14px 16px calc(176px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
+.r-w{max-width:560px;margin:0 auto;padding:14px 16px calc(176px + var(--qmp,0px) + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .r-nm{margin:0 8px 10px;font-size:12.5px;line-height:1.45;color:var(--mu);text-align:center}
 .r-ls{background:var(--cd);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
 .r-r{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent)}
@@ -60,7 +60,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-r .t1{background:linear-gradient(145deg,#f8dc7c,#d9a83a 62%,#b9862a)}.r-r .t2{background:linear-gradient(145deg,#eef1f3,#b9c1c8 62%,#9aa3ab)}.r-r .t3{background:linear-gradient(145deg,#f0b48a,#c27a48 62%,#a2602f)}
 .r-r.men{background:color-mix(in srgb,var(--ac) 9%,transparent)}
 .r-bs{padding:22px 16px;text-align:center;color:var(--mu);font-size:14.5px}
-.r-me{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:536px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ac) 8%,var(--cd));border:2px solid var(--ac);box-shadow:0 6px 20px rgba(10,30,20,.16)}
+.r-me{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--qmp,0px) + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:536px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ac) 8%,var(--cd));border:2px solid var(--ac);box-shadow:0 6px 20px rgba(10,30,20,.16)}
 .r-me .av{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
 .r-me .t{flex:1;min-width:0;display:flex;flex-direction:column}
 .r-me .t b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

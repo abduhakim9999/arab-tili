@@ -108,6 +108,7 @@ function load(i,play){li=i;var L=LIST[i];TR=trk(L);M=TR.m;reps=0;curAr=-1;shown=
   try{localStorage.setItem('tinglash-dars',L.n)}catch(e){}
   $('stt').textContent=L.n+'-дарс · '+(TR===L?L.uz:MN[cm()]);show(-1);
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:L.n+'-дарс: '+(TR===L?L.uz:MN[cm()]),artist:'نور الطالب',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+  joyYoz(1);
   if(play)A.play().catch(function(){});}
 function segAt(t){for(var i=M.length-1;i>=0;i--)if(t>=M[i][2]-0.05)return i;return -1}
 function show(i){if(i===shown)return;shown=i;var L=LIST[li],st=$('st');st.scrollTop=0;
@@ -154,9 +155,29 @@ $('oSp').onclick=function(e){var b=e.target.closest('button');if(!b)return;O.sp=
 $('md').onclick=function(e){var b=e.target.closest('button');if(!b||cm()===b.dataset.v)return;MODE=b.dataset.v;try{localStorage.setItem('tinglash-mode',MODE)}catch(e){}load(li,!A.paused)};
 function sheet(on){$('opts').classList.toggle('on',on);$('shb').classList.toggle('on',on)}
 $('bg').onclick=function(){sheet(true)};$('oc').onclick=$('shb').onclick=function(){sheet(false)};
+/* JOY (02.12.2026; «Эшитиш» «Грамматика»дан олинди — ўрнига ҳамма бўлимда пастки менюнинг устида мини-плеер, qobiq.js):
+   қаерда тўхтагани «tinglash-joy» га ёзилади {n дарс, m режим, u дарс номи, t сония, d узунлик} (фақат шу қурилмада).
+   Саҳифа қайта очилганда (гап рақами ?s= берилмаган бўлса) ўша дарс ва режимда тўхтаган гапнинг бошидан давом этади; ?o=1 — мини-плеердан: дарров ўйнайди. */
+var JK='tinglash-joy',JT=0,JY=0;
+function joyYoz(z){var L=LIST[li];if(!JY||!L)return;var d=A.duration,t=A.currentTime;
+  try{localStorage.setItem(JK,JSON.stringify({n:L.n,m:cm(),u:L.uz,t:z||!isFinite(t)?0:Math.round(t*10)/10,d:z||!isFinite(d)?0:Math.round(d)}))}catch(e){}}
+A.addEventListener('timeupdate',function(){var n=Date.now();if(n-JT>4000){JT=n;joyYoz()}});
+A.addEventListener('pause',function(){joyYoz()});
+addEventListener('pagehide',function(){joyYoz()});
 ui();load(li,false);
 (function(){var s=(location.search.match(/[?&]s=(\d+)/)||[])[1];if(s==null||cm()!=='l')return;var j=-1;M.forEach(function(x,i){if(j<0&&x[1]==='ar'&&String(x[0])===s)j=i});if(j<0)return;
-  var go=function(){A.currentTime=M[j][2];curAr=j;show(j);A.play().catch(function(){})};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();if(q)$('bk').href=q+'.html';if(LIST.length<2)$('ls').style.display='none';
+  var go=function(){A.currentTime=M[j][2];curAr=j;show(j);A.play().catch(function(){})};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();(function(){var o=/[?&]o=1(&|$)/.test(location.search),j=null,L=LIST[li];
+  if(/[?&]s=\d/.test(location.search)){JY=1;return}
+  try{j=JSON.parse(localStorage.getItem(JK)||'null')}catch(e){}
+  var t=j&&String(j.n)===String(L.n)&&j.m===cm()&&j.t>1&&(!j.d||j.t<j.d-3)?j.t:0;
+  if(!t&&!o){JY=1;return}
+  var go=function(){if(t){var i=segAt(t);if(i>=0&&M[i][1]!=='ar'&&M[i][1]!=='h'){var k=prevArFrom(i);if(k>=0)i=k}
+      A.currentTime=i>=0?M[i][2]:t;if(i>=0&&M[i][1]==='ar')curAr=i;show(i)}
+    JY=1;if(o)A.play().catch(function(){})};
+  if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();
+/* орқага: дарсдан (?d=) келинганда — ўша дарсга; мини-плеердан — охирги бўлимга (qobiq.js «qobiq-uy») */
+if(q&&/[?&]d=\d/.test(location.search)&&!/[?&]o=1/.test(location.search))$('bk').href=q+'.html';
+else{try{var uy=sessionStorage.getItem('qobiq-uy');if(/^[a-z-]+\.html$/.test(uy||''))$('bk').href=uy}catch(e){}}if(LIST.length<2)$('ls').style.display='none';
 /* «Эшитиш» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг учинчиси; матн кўрсатилгач → «Qil»):
    сарлавҳадаги ⓘ — qollanma.js «esh» мавзуси пастдан чиқадиган ойнада; очилганда дарс овози тўхтайди (икки овоз устма-уст тушмасин).
    Биринчи киришда бир марта ўзи очилади — фақат дарс овози ўйнамаётган бўлса (дарсдан ?s= билан келинганда овоз дарров бошланади — кейинги

@@ -7,10 +7,11 @@
 - 21.11.2026 dan «Видео дарслар» ro'yxati o'rniga **«Татбиқ» kitobi**: muqova, Мундарижа, boblar, har darsda kitob matni + videosi (`tatbiq.js`). Darslar va videolar hisobi — `docs/mavzular-hisobi.md`; kana videolari rejasi — `docs/kana-video-reja.md`.
 - Videolar: YouTube (Shorts, 9:16, ≤3:00) ga foydalanuvchi yuklaydi; ID kelguncha saytda mp4 (`qoidalar.html` `V`).
 
-## 2. «Эшитиш» pleyeri (musiqa ilovasi uslubida) — HALI BOSHLANMAGAN
+## 2. «Эшитиш» pleyeri (musiqa ilovasi uslubida) — BOSHLANDI (02.12.2026)
+- **02.12.2026 qilindi (`tayyor-eshitish-pleyer`; foydalanuvchi: «Eshitish bo'limi bu yerda ortiqcha» → «yaxshi yo'lni topib qil»):** «Эшитиш» kartasi «Грамматика»dan olindi; hamma bo'limda pastki tugmalar ustida mini-pleyer qatori (dars nomi, rejim, vaqt, chiziqcha, ▶). Hozircha u ochuvchi: bosilsa `tinglash.html` to'xtagan gapdan davom etadi (bo'lim almashganda ovoz to'xtaydi — sahifalar alohida). Ovoz to'xtamaydigan haqiqiy mini-pleyer va to'liq pleyer — quyidagi ish tartibi 1–2 (bitta sahifali qobiq). Texnika — `docs/texnik.md` 18 «mini-pleyeri», 5 «Тўхтаган жой».
 - **Pleyer qilinganda (30.11.2026):** «Эшитиш» yo'riqnomasi (`esh`, Farruh ovozi — `docs/texnik/20-yoriqnoma.md`) hozirgi `tinglash.html` ko'rinishiga yozilgan — pleyer bilan birga qayta yoziladi (matn, ekranlar, ovoz ≈1300 kredit); ⓘ va `esh-qol` belgisi yangi sahifaga ko'chiriladi. Foydalanuvchi buni bilib «hozir qil» degan.
-- **«Грамматика» yo'riqnomasi ham (30.11.2026):** `gram` ko'rsatmasining 1- va 9-qadamlari «Эшитиш»ni bo'limning to'rt qismidan biri deb aytadi — «Эшитиш» kartasi «Грамматика»dan olinganda shu ikki qadam matni, ovozi (≈320 kredit) va `gr` / `eshg` ekranlari yangilanadi (`docs/texnik/20-yoriqnoma.md`, «Грамматика»).
-- «Эшитиш» kartasi «Грамматика»dan olinadi.
+- **«Грамматика» yo'riqnomasi ham (30.11.2026):** `gram` ko'rsatmasining 1- va 9-qadamlari «Эшитиш»ni bo'limning to'rt qismidan biri deb aytadi — karta olindi (02.12.2026); shu ikki qadam va «Эшитиш» ko'rsatmasining 8-qadami («Грамматика»dan ochiladi) matni, ovozi (≈730 kredit — ElevenLabs, ruxsat kutilmoqda, 02.12.2026) va `gr` / `eshg` ekranlari yangilanadi (`docs/texnik/20-yoriqnoma.md`, «Грамматика»).
+- «Эшитиш» kartasi «Грамматика»dan olinadi — qilindi (02.12.2026).
 - **Mini-pleyer:** pastki menyu ustida, hamma bo'limda: dars nomi, rejim va vaqt, ▶/⏸, ⏭.
 - **To'liq pleyer:** mini-pleyer bosilganda pastdan ochiladi.
   - Tepada bob kartasi rasmi (`fon/k-….jpg`). Xarita fonlari 22.11.2026 da o'chirilgan — ular ishlatilmaydi.

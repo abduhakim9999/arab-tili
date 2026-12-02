@@ -31,6 +31,8 @@ body{margin:0;color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",
 .it .md{flex:1;min-width:0}
 .it .md .ar{font-size:22px;line-height:1.5;display:block;text-align:right}
 .it .md small{color:var(--mu);font-size:13px;display:block}
+.it .md small.vz .ar{font-size:16px;line-height:1.6;color:var(--mu)}  /* vazn — bob nomi (misol fe'l) ostida kichik (02.12.2026) */
+.top p .ar{font-size:15px}
 .it.lk{opacity:.5;pointer-events:none}
 .it .pg{font-size:12px;font-weight:700;color:var(--ac)}
 /* tabs */
@@ -276,7 +278,7 @@ function home(){
   var last=LS.filter(function(x){return x.id==ST.last})[0]||LS[0],p0=ST[last.id]||{};
   h+='<div class="hero2"><div class="ha ar">عِلْمُ الصَّرْفِ</div>'+
     '<div class="hs"><div><b>'+LS.length+'</b><span>очиқ боб</span></div><div><b>22</b><span>боб жами</span></div><div><b>'+nv+'</b><span>феъл</span></div><div><b>'+(p0.best!=null?p0.best+'%':'—')+'</b><span>машқ</span></div></div>'+
-    '<a class="hgo" href="#'+last.id+'">▶ '+(p0.tab?'Давом этиш':'Бошлаш')+': '+last.n+' '+A(last.ar)+'</a></div>';
+    '<a class="hgo" href="#'+last.id+'">▶ '+(p0.tab?'Давом этиш':'Бошлаш')+': '+last.n+' '+A(last.m)+'</a></div>';
   h+='<div class="srch"><input id="q" type="search" placeholder="Феъл қидириш: باع، يضرب، сотмоқ…" autocomplete="off"></div><div id="qr"></div>';
   var due=(ST.err||[]).length;
   var eL=LS[0].id;(ST.err||[]).some(function(e){if(typeof e[0]=='string'){eL=e[0].split('/')[0];return true}});
@@ -285,9 +287,9 @@ function home(){
   DATA.plan.forEach(function(g,gi){
     h+='<div class="stg"><span class="sn">'+(gi+1)+'</span><div><b>'+g[0]+'</b><small class="ar">'+(SAR[gi]||'')+'</small></div></div><div class="tl">';
     if(gi==0)LS.forEach(function(L){var p=ST[L.id]||{};
-      h+='<a class="it" href="#'+L.id+'"><div class="nb">'+L.n.replace('-','-<br>')+'</div><div class="md">'+A(L.ar)+'<small>'+A(L.m)+'</small>'+
+      h+='<a class="it" href="#'+L.id+'"><div class="nb">'+L.n.replace('-','-<br>')+'</div><div class="md">'+A(L.m)+'<small class="vz">'+A(L.ar)+'</small>'+
         (p.best!=null?'<span class="pg">Машқ: '+p.best+'%</span>':'<span class="pg">Очиқ</span>')+'</div></a>'});
-    g[1].forEach(function(x){h+='<div class="it lk"><div class="nb">'+x[0].replace('-','-<br>')+'</div><div class="md">'+A(x[1])+'<small>'+(x[2]?A(x[2])+' · ':'')+'тез орада</small></div></div>'});
+    g[1].forEach(function(x){h+='<div class="it lk"><div class="nb">'+x[0].replace('-','-<br>')+'</div><div class="md">'+A(x[2]||x[1])+'<small class="vz">'+(x[2]?A(x[1]):'')+'тез орада</small></div></div>'});
     h+='</div>';
   });
   $('#app').innerHTML=h;
@@ -310,7 +312,7 @@ var CUR=null,TAB='q';
 function lesson(id,sub){
   var L=LS.filter(function(x){return x.id==id})[0];if(!L)return home();
   CUR=L;ST.last=id;save();var p=ST[id]||{};TAB=sub=='m'?'m':(sub=='t'||sub=='f'?'f':(p.tab||'q'));if(TAB=='j'||TAB=='t')TAB='f';
-  var h='<div class="top"><a class="bk" href="#">‹</a><div class="tt"><h1>'+L.n+': '+A(L.ar)+'</h1><p>'+L.uz+'</p></div></div>'+
+  var h='<div class="top"><a class="bk" href="#">‹</a><div class="tt"><h1>'+L.n+': '+A(L.m)+'</h1><p>'+A(L.ar)+' · '+L.uz+'</p></div></div>'+
     '<div class="tbs" id="tbs">'+[['q','Қоида'],['f','Феъллар'],['m','Машқ']].map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div id="tc"></div>';
   $('#app').innerHTML=h;
   [].forEach.call(document.querySelectorAll('#tbs button'),function(b){b.onclick=function(){tab(b.getAttribute('data-t'))}});

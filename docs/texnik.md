@@ -14,7 +14,7 @@ Yangi texnik qoida — tegishli bo'lim fayliga (bitta joyga). Yangi mavzu — ya
 | 4 | «Таркиб» (tarkib2.js; маълумот site/tarkib.py дан) | [`docs/texnik/04-tarkib.md`](texnik/04-tarkib.md) | 6 KB |
 | 5 | Эшитиш (tinglash.html) | [`docs/texnik/05-eshitish.md`](texnik/05-eshitish.md) | 18 KB |
 | 6 | Овозлар | [`docs/texnik/06-ovozlar.md`](texnik/06-ovozlar.md) | 7 KB |
-| 7 | Феъллар ва Сарф | [`docs/texnik/07-fellar-sarf.md`](texnik/07-fellar-sarf.md) | 2 KB |
+| 7 | Феъллар ва Сарф | [`docs/texnik/07-fellar-sarf.md`](texnik/07-fellar-sarf.md) | 3 KB |
 | 8 | Бот (@Arabtilihivar_bot) | [`docs/texnik/08-bot.md`](texnik/08-bot.md) | 4 KB |
 | 9 | Текшириш | [`docs/texnik/09-tekshirish.md`](texnik/09-tekshirish.md) | 1 KB |
 | 9а | Қарорлар (31.10.2026 дан; мавзу бўйича ҳам тегишли бўлимларда) | [`docs/texnik/09a-qarorlar.md`](texnik/09a-qarorlar.md) | 5 KB |

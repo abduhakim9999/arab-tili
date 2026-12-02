@@ -37,8 +37,8 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .g-tl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 10px}
 .g-tl .q-rw{margin:0;flex-direction:column;align-items:flex-start;gap:8px;min-height:0;padding:12px 14px 14px}
 .g-tl .k-cv{width:48px;height:52px;border-radius:13px}.g-tl .k-cv svg{width:44px;height:44px}
-.g-tl .n{display:flex;align-items:baseline;justify-content:space-between;gap:6px;width:100%;font-size:17px;font-weight:700}
-.g-tl .n .ar{font-size:19px;color:var(--mu);font-weight:400}
+.g-tl .n{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 6px;width:100%;font-size:17px;font-weight:700}
+.g-tl .n .ar{font-size:19px;color:var(--mu);font-weight:400;margin-left:auto}
 .g-tl .t{width:100%}
 .g-es{min-height:60px}.g-es .k-cv{width:44px;height:48px;border-radius:12px}.g-es .k-cv svg{width:40px;height:40px}
 .g-es .n{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:17px;font-weight:700}.g-es .n .ar{font-size:19px;color:var(--mu);font-weight:400}
@@ -162,7 +162,8 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
   var SARF = { h: 'sarf.html', n: 'Сарф', a: 'الصَّرْفُ', l: '#E6EEF8', s: cov('ص', '#2E5E9A', '#1F4673', QT),
       t: sr && sr.best != null ? '1-боб · машқ ' + sr.best + '%' : 'Боблар · тусланиш · машқ' };
   /* «Феъллар» (200 fe'l) — 14.11.2026 ilovadan olib tashlandi (foydalanuvchi qarori); fe'llar va ovozlari saqlangan: fq/ (docs/texnik.md 7) */
-  var NAHV = { h: 'nahv.html', n: 'Наҳв', a: 'النَّحْوُ', l: '#E3F2EA', s: cov('ن', '#0F7A4F', '#0A5236', QT), t: 'Эъроб аломатлари жадвали' };
+  /* 02.12.2026 (foydalanuvchi: «Эъроб аломатлари qil»): «Наҳв» → «Эъроб аломатлари» — ichida faqat jadval (nahv — butun ilm, nomi katta va'da berardi) */
+  var NAHV = { h: 'nahv.html', n: 'Эъроб аломатлари', a: 'عَلَامَاتُ الْإِعْرَابِ', l: '#E3F2EA', s: cov('ن', '#0F7A4F', '#0A5236', QT), t: 'Сўз тури ва ҳолат бўйича жадвал' };
   /* «Эшитиш» — musiqa ilovasidek pleyer qilinguncha shu yerda qoladi (reja: pleyer bosqichida olib tashlanadi) */
   var ESH = { h: 'tinglash.html', n: 'Эшитиш', a: 'الِاسْتِمَاعُ', l: '#EEE8F7',
       s: cov('س', '#6B4FA0', '#4C3577', '<path d="M27 51v-3a7 7 0 0 1 14 0v3" stroke="#F3D58C" stroke-width="2.2" fill="none" stroke-linecap="round"/><rect x="25" y="48" width="4" height="6" rx="1.5" fill="#F3D58C"/><rect x="39" y="48" width="4" height="6" rx="1.5" fill="#F3D58C"/>'),

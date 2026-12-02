@@ -360,7 +360,13 @@ function ssStop(){SSP=false;stopSay();var b=$('#ssP');if(b)b.textContent='▶ Ў
 function ssBind(){
   [].forEach.call(document.querySelectorAll('.ssl span'),function(s){s.onclick=function(){ssStop();var i=+s.getAttribute('data-i');ssMark(i);ssSay(i)}});
   $('#ssP').onclick=function(){if(SSP){ssStop();ssMark(-1);return}
-    SSP=true;this.textContent='■ Тўхтатиш';var n=ssItems().length,i=0;
+    SSP=true;this.textContent='■ Тўхтатиш';var I=ssItems(),n=I.length,i=0,a=CUR.ssau,G=a&&I.map(function(x){return a.s[x[0]]});
+    /* o'z fayli bo'lsa — uzluksiz o'qiladi (shakllar orasi faylda 0,2 s), qator ovozga ergashadi (02.12.2026: yodlash uchun tezroq) */
+    if(G&&G.every(Boolean)&&G.length==Object.keys(a.s).length){stopSay();au({au:a});AU.currentTime=Math.max(0,G[0][0]-.04);
+      var p=AU.play();if(p&&p.catch)p.catch(function(){});var cur=-1;
+      watch(cutAt(a,G[n-1][1]),function(){ssStop();ssMark(-1)});
+      (function w(){if(!SSP||AU.paused)return;var t=AU.currentTime,k=0;while(k+1<n&&t>=G[k+1][0]-.06)k++;if(k!=cur){cur=k;ssMark(k)}requestAnimationFrame(w)})();
+      return}
     (function nx(){if(!SSP)return;if(i>=n){ssStop();return}ssMark(i);var k=i++;ssSay(k,function(){setTimeout(nx,250)})})()};
 }
 /* ---------- bobdagi turlar jadvali (02.12.2026, docs/sarf-reja.md 3.2) ---------- */

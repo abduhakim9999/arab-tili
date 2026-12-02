@@ -147,6 +147,7 @@ def yig(bob, r):
 
 # ---------- sarfi sag'ir (02.12.2026): bobning birinchi namunasidan 13 shakl, masdari bilan, alohida qisqa fayl ----------
 # Tartib va kalitlar sarf.tpl.html dagi SS bilan bir xil (kalit — bo'lim kodi; nahiy — 6-shakl, لَا تَفْعَلْ).
+GAP_SS = 0.2   # shakllar orasi, s — yodlash uchun tezroq (02.12.2026, foydalanuvchi: «sal tezroq o'qish kerak»)
 SS = [('mm', 0), ('rm', 0), ('ms', None), ('foil', 0), ('maful', 0), ('jahd', 0), ('nafy', 0), ('amr', 0), ('ag', 0),
       ('nahy', 6), ('zm', 0), ('ol', 0), ('tf', 0)]
 
@@ -183,16 +184,16 @@ def yig_ss(bob):
     for x, k in zip(P['u'], range(len(S))):
         y, cut = kes(A[o[k]:o[k + 1]])
         if cut: uzun.append('%d %s' % (x['n'], x['f']))
-        if parts: parts.append(np.zeros(int(GAPB * SR), np.float32)); t += GAPB
+        if parts: parts.append(np.zeros(int(GAP_SS * SR), np.float32)); t += GAP_SS
         seg[x['k']] = [round(t + PAD, 2), round(t + len(y) / SR - PAD, 2)]
         parts.append(y); t += len(y) / SR
     parts.append(np.zeros(int(0.3 * SR), np.float32))
-    out = os.path.join('align', 'out', bob + 'ss-e.mp3')
+    out = os.path.join('align', 'out', bob + 'ss-t.mp3')
     raw = (np.concatenate(parts) * 32767).clip(-32768, 32767).astype(np.int16).tobytes()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-',
                     '-c:a', 'libmp3lame', '-b:a', '48k', out], input=raw, check=True)
     AU = json.load(open(os.path.join(HERE, 'audio.json'), encoding='utf-8'))
-    AU[bob + '/ss'] = {'f': 'sarf-%sss-e.mp3' % bob, 's': seg}
+    AU[bob + '/ss'] = {'f': 'sarf-%sss-t.mp3' % bob, 's': seg}
     json.dump(AU, open(os.path.join(HERE, 'audio.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(bob + '/ss', out, '%.1f s' % t, len(seg), 'shakl; uzun (kesildi):', uzun or "yo'q")
 

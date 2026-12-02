@@ -30,3 +30,5 @@ re:«Нима учун мабний\?» саволи учун	grammatika 7 «М�
 re:(?i)ҳарфдек бир-икки ҳарфдан тузилган	grammatika 7 «Мабнийлик сабаби»: savolda yo'q; ⚖️ «бир-икки ҳарфли» (30.11.2026)
 re:(?i)ҳарф\s*(\([^)]*\)\s*)?маъносини беради	grammatika 7 «Мабнийлик сабаби»: «ҳарф маъносини ўз ичига олган» — ism o'zi mustaqil ma'no beradi (30.11.2026)
 re:[Мм]узореъ	sarf-reja 3.6: atama «музорий» (02.12.2026; sarf darsliklaridagi «музореъ» faqat kirish darsida bir marta)
+re:sarfi sag'ir kartasi|bir qatorli sarfi sag'ir|`ssHtml\(\)`	sarf-reja 3.5 «Ko'rinishi»: bitta namunaning bir qatorli kartasi yo'q — turlar ro'yxati → tur oynasi, kataklarda (02.12.2026)
+«Бу бобдаги турлар» jadvali	sarf-reja 3.5 «Ko'rinishi»: jadval emas — bosiladigan ro'yxat (02.12.2026)

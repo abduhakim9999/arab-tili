@@ -406,6 +406,7 @@
     ['#vo', function (e) { e.querySelector('.vo-x').click(); }],                                     /* yo'riqnoma videosi (Vid.och, shu faylning oxirida) */
     ['.tour', function (e) { var x = e.querySelector('.tx'); if (x) x.click(); else e.remove(); }],   /* dars turi */
     ['#sh.on', function (e) { e.classList.remove('on'); }],                                              /* dars: so'z / izoh oynasi */
+    ['#tp.on', function (e) { var b = e.querySelector('.bk'); if (b) b.click(); }],                       /* sarf.html: tur oynasi (sarfi sag'ir; 02.12.2026) — jadval oynasi (#sh.on) undan oldin yopiladi */
     ['#yp', ESC],                                                                                         /* yol.html: dars, imtihon, kitob oynasi */
     ['#bd.on', ESC],                                                                                      /* yol.html: boblar ro'yxati */
     ['.hpop.on', function (e) { e.classList.remove('on'); var q = document.querySelector('.dh .q'); if (q) q.classList.remove('on'); }],

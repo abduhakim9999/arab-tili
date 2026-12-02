@@ -23,24 +23,28 @@ def build_lesson(id, D, uv, lazim, meta):
         T = tables(m['r'], m['t'], uv)
         for k in ('zm', 'ol', 'tf'):
             if m.get(k): T[k] = m[k]
-        models.append(dict(t=m['t'], tn=D.TYPES[m['t']], r=m['r'], ms=m['ms'], mn=m['mn'], izoh=m['izoh'], T=T))
+        models.append(dict(id=id + '/m-' + m['r'], t=m['t'], tn=D.TYPES[m['t']], r=m['r'], ms=m['ms'], mn=m['mn'], izoh=m['izoh'], T=T))
     oth = [x for x in (_I, _U, _A) if x != uv]
     for v, r, t, ms, mn in D.VERBS:
         T = tables(r, t, uv)
         assert unicodedata.normalize('NFC', plain(T['mm'][0], r)) == unicodedata.normalize('NFC', v), (v, T['mm'][0])
-        e = dict(r=r, t=t, tn=D.TYPES[t], ms=ms, mn=mn, l=v in lazim, T=T)
+        e = dict(id=id + '/v-' + r, r=r, t=t, tn=D.TYPES[t], ms=ms, mn=mn, l=v in lazim, T=T)
         if t == 'salim':   # mashq uchun noto'g'ri variantlar: boshqa bob harakati
             e['alt'] = [conj(PH, 'salim', uv=x)['rm'][0] for x in oth]
             e['alta'] = [conj(PH, 'salim', uv=x)['amr'][0] for x in oth]
         verbs.append(e)
-    return dict(id=id, rule=D.RULE, models=models, verbs=verbs, **meta)
+    ids = [x['id'] for x in models + verbs]
+    assert len(ids) == len(set(ids)), ('bir bobda bir o\'zak ikki marta', [i for i in ids if ids.count(i) > 1])
+    rs = [m['r'] for m in D.MODELS]
+    for t in D.TURLAR: assert t[1] is None or t[1] in rs, ('TURLAR: namuna yo\'q', t)
+    return dict(id=id, rule=D.RULE, models=models, verbs=verbs, tur=[list(t) for t in D.TURLAR], **meta)
 
 import data_b2 as D2
 LESSONS = [
- build_lesson('b1', D, _I, LAZIM1, dict(n='1-боб', ar='فَعَلَ – يَفْعِلُ', m='ضَرَبَ – يَضْرِبُ', uz='Сулосий мужаррад · мозийда фатҳа, музореъда касра',
-      qmu='1-бобда музореънинг «айн»и касрали', qamr='Музореъда «айн» касрали бўлгани учун амрнинг ҳамзаси ҳам касрали')),
- build_lesson('b2', D2, _U, D2.LAZIM, dict(n='2-боб', ar='فَعَلَ – يَفْعُلُ', m='نَصَرَ – يَنْصُرُ', uz='Сулосий мужаррад · мозийда фатҳа, музореъда замма',
-      qmu='2-бобда музореънинг «айн»и заммали', qamr='Музореъда «айн» заммали бўлгани учун амрнинг ҳамзаси ҳам заммали')),
+ build_lesson('b1', D, _I, LAZIM1, dict(n='1-боб', ar='فَعَلَ – يَفْعِلُ', m='ضَرَبَ – يَضْرِبُ', uz='Сулосий мужаррад · мозийда фатҳа, музорийда касра',
+      qmu='1-бобда музорийнинг «айн»и касрали', qamr='Музорийда «айн» касрали бўлгани учун амрнинг ҳамзаси ҳам касрали')),
+ build_lesson('b2', D2, _U, D2.LAZIM, dict(n='2-боб', ar='فَعَلَ – يَفْعُلُ', m='نَصَرَ – يَنْصُرُ', uz='Сулосий мужаррад · мозийда фатҳа, музорийда замма',
+      qmu='2-бобда музорийнинг «айн»и заммали', qamr='Музорийда «айн» заммали бўлгани учун амрнинг ҳамзаси ҳам заммали')),
 ]
 PLAN = [  # keyingi darslar (hali yopiq)
  ['Сулосий мужаррад', [['3-боб', 'فَعَلَ – يَفْعَلُ', 'فَتَحَ – يَفْتَحُ'],
@@ -53,25 +57,26 @@ AUD = json.load(open(os.path.join(HERE, 'audio.json'))) if os.path.exists(os.pat
 import shutil
 _od = os.path.dirname(sys.argv[1]) if len(sys.argv) > 1 else '/home/claude/arab-tili'
 for L in LESSONS:
-  for kind, arr in (('m', L['models']), ('v', L['verbs'])):
-    for i, x in enumerate(arr):
-        a = AUD.get(L['id'] + '/' + kind + str(i))
+  for x in L['models'] + L['verbs']:
+        a = AUD.get(x['id'])
         if a:
             x['au'] = a
             src = '/home/claude/arab-tili/align/out/' + a['f'][5:]
             if os.path.exists(src) and not os.path.exists(os.path.join(_od, a['f'])): shutil.copy(src, os.path.join(_od, a['f']))
-DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, plan=PLAN)
+# Barqaror ID (02.12.2026, docs/sarf-reja.md 6): fe'l — «bob/m-o'zak» (namuna) yoki «bob/v-o'zak» (ro'yxat).
+# audio.json, sarf-idx.json, o'quvchi xatolari (sarf-holat) shu ID bilan; eski raqamli manzil (#b2/v39) — eski_id.json orqali.
+OLD = json.load(open(os.path.join(HERE, 'eski_id.json'), encoding='utf-8'))
+DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, plan=PLAN, old=OLD)
 # darslardan bog'lash uchun indeks: harakatsiz shakl -> sahifa manzili
 import re
 def bare(s): return re.sub('[\u064B-\u0652\u0670\u0640]', '', s).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')
 IDX = {}
 for L in LESSONS:
-    for kind, arr in (('m', L['models']), ('v', L['verbs'])):
-        for i, x in enumerate(arr):
+    for x in L['models'] + L['verbs']:
             for k in KEYS:
                 for f in x['T'][k]:
                     if ' ' in f: continue
-                    IDX.setdefault(bare(plain(f, x['r'])), L['id'] + '/' + kind + str(i))
+                    IDX.setdefault(bare(plain(f, x['r'])), x['id'])
 json.dump(IDX, open(os.path.join(os.path.dirname(sys.argv[1]) if len(sys.argv) > 1 else '/home/claude/arab-tili', 'sarf-idx.json'), 'w'), ensure_ascii=False, separators=(',', ':'))
 tpl = open(os.path.join(HERE, 'sarf.tpl.html'), encoding='utf-8').read()
 out = tpl.replace('__DATA__', unicodedata.normalize('NFC', json.dumps(DATA, ensure_ascii=False, separators=(',', ':'))))

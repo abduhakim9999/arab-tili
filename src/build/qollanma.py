@@ -472,6 +472,13 @@ MAVZU = [
           ("«Fe'llar»da", dict(s='gs1', t='tf', f='tbs', a='tap', go='gsf')), ('turlarga ajratilgan', dict(s='gsf', t='jmp')),
           ('birortasini', dict(s='gsf', t='v1', a='tap', go='gsv')), ('«Mashq»da', dict(s='gsf', t='tm', f='tbs', a='tap', go='gsm')),
           ("o'n bal", dict(s='gsm', t='go', a='tap', go='gsq')), ('xato qilganlaringiz', dict(s='gsq', t='q'))]),
+  # 02.12.2026 (foydalanuvchi: joylashdagi yo'riqnoma tekshiruvi → «Qil» → yangi qadam matni va narxi → «Ruhsat»): «Қоида» boshidagi turlar va tur oynasi (tayyor-sarf-kabir)
+  dict(s='gs1', t='trl', a='look',
+       c='«Қоида» бошида — бобдаги турлар. Тур босилса — сарфи сағир; шакл босилса — тўлиқ тусланиши',
+       v="«Qoida» yorlig'ining boshida shu bobdagi fe'l turlari turibdi: solim, mahmuz, muzoaf va boshqalar. Birortasini bossangiz, uning sarfi sag'iri ochiladi. "
+         "Eng kerakli shakllar kataklarda turadi, «O'qib berish» tugmasi bilan hammasini eshitasiz. Katakni bossangiz, o'sha shaklning to'liq tuslanishi chiqadi.",
+       b=[("fe'l turlari", dict(s='gs1', t='trl')), ('Birortasini', dict(s='gs1', t='tr1', a='tap', go='gst')), ("sarfi sag'iri", dict(s='gst', t='ssq')),
+          ("«O'qib berish»", dict(s='gst', t='ssp')), ('Katakni', dict(s='gst', t='c1', a='tap', go='gsk')), ("to'liq tuslanishi", dict(s='gsk', t='bx'))]),
   dict(s='gr', t='nahv', a='tap', go='gn',
        c='«Эъроб аломатлари» жадвали: «Сўз турига кўра» ва «Ҳолат бўйича»',
        v="«E'rob alomatlari» bo'limida jadval bor: raf, nasb, jar va jazm har biri o'z rangida. «So'z turiga ko'ra» yorlig'ida har so'z turi holatlarda "
@@ -1041,6 +1048,11 @@ def ssenariy_gram(br, U, tema, ish, til):
     sur('#tc .card:nth-child(2)', 76)
     ol('gs1q', dict(T, tc='#tc .card:nth-child(2)'), 400)
     pg.evaluate('scrollTo(0, 0)'); pg.wait_for_timeout(300)
+    pg.click('#tc .trl .tr:not(.no)'); pg.wait_for_selector('#tp.on .ssq div')      # tur oynasi — sarfi sag'ir kataklarda
+    ol('gst', {'ssq': '.ssq', 'ssp': '#ssP', 'c1': '.ssq div'}, 900)
+    pg.click('.ssq div'); pg.wait_for_selector('#sh.on')                              # katak → shu shaklning to'liq tuslanishi
+    ol('gsk', {'bx': '#sbx'}, 900)
+    pg.click('#sh .bh .x'); pg.wait_for_timeout(400); pg.evaluate('tpClose()'); pg.wait_for_selector('#tbs'); pg.wait_for_timeout(400)
     pg.click('#tbs button[data-t=f]'); pg.wait_for_selector('#vl .vr')
     ol('gsf', dict(T, jmp='#jmp', v1='#vl .vr'))
     pg.click('#vl .vr'); pg.wait_for_selector('#sh.on')

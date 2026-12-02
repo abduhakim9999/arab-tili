@@ -1,0 +1,6 @@
+02.12.2026: bitta aytish usuli (ovoz_el.py reja_bir / yig_bir). 18 bo'limdan 7 tasi tayyor (plan.json da "gen"):
+  mm, mj, rm, foil, amr, nahy, nahyj. Qolgan 11 tasi — 429 daily_generation_limit_reached:
+  rj, maful, jahd, nafy, ag, agj, zm, ol, tf, jahdj, nafyj (tugunlarda promptlari turibdi — "node").
+Davomi: o'sha 11 tugunni yurgizish → hamma 18 bo'limni plan tartibida sandbox'da bitta faylga (S.txt — har bo'lim namunasi)
+  → align/el/b1m-rmyb/all.mp3 → python3 src/sarf/ovoz_el.py yig_bir b1 رمي.
+Ajratish sinovi (7 bo'lim): hammasi mos; rm — ikki shakl pauzasiz qo'shilgan, eng past energiyadan bo'lindi (chegara manfiy).

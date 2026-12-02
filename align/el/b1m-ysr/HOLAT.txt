@@ -1,7 +1,0 @@
-02.12.2026: ElevenLabs kunlik generatsiya chegarasi (429 daily_generation_limit_reached) — to'xtadi.
-Tugunlarda ysr promptlari turibdi (el_batch.py b1m-ysr bilan berilgan).
-gen.txt: 6 qator (har qator — 20 tadan, u tartibida); "-" — 429 bilan o'tmagan, qayta yurgizish kerak:
-  6-qator: 105 cwQwOjfTzW0U6463jZlH, 109 PmLM0q8ukDvmZ7digN4J, 110 GultutivY5SLuZJrB3on, 111 EGOBpxOzlouHo0qtJkDL,
-           114 oNdozjVSqsPsWCEqLmt7, 115 AIPz0woxqDL6h0y7Mu8l, 117 tV5tr53jFDdr80eRSpvW, 118 sSygH5KZ7LqR7hdHtRo8, 119 DIwhe7BigEPPgXHSSo9O
-  7- va 8-to'da (120–157) hali yurgizilmagan.
-Sandbox (sbs_f464bf253d3746c5a15d08c39d530da5) c/ da ysr000–079 bor; 080–157 yig'ilmagan.

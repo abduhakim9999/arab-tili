@@ -66,11 +66,14 @@ body{margin:0;color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",
 .ssg .ssh{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ssg .ssh button{border:0;background:var(--ac);color:var(--ai,#fff);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;font-weight:700}
 .ssq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;direction:rtl;margin:10px -6px 8px}
-.ssq div{direction:ltr;min-width:0;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:3px 2px 7px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ssq div{position:relative;direction:ltr;min-width:0;border:1px solid var(--bd);background:var(--bg);border-radius:12px;padding:3px 2px 7px;text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ssq div.on,.ssq div:active{background:var(--tint);border-color:var(--ac)}
 .ssq .ar{display:block;font-size:21px;line-height:1.95;white-space:nowrap;overflow:hidden}
 .ssq small{display:block;font-size:11px;line-height:1.25;color:var(--mu);padding:0 2px}
-.ssc{font-size:13.5px;color:var(--mu);min-height:21px}
+.ssc{font-size:13.5px;color:var(--mu);min-height:21px;margin:4px 0 0}
+/* katak bosilsa ochilishi bilinsin (03.12.2026, foydalanuvchi: «sarfi sag'irni bosganda sarfi kabir ochilishini qayerdan biladi» → «Qil»): yozuv jadval tepasida (#ssc), har katak burchagida kichik «ochish» belgisi; masdarda yo'q (tuslanmaydi) */
+.ssq div::after{content:"";position:absolute;top:5px;left:5px;width:11px;height:11px;background:var(--mu);opacity:.7;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h5v5M14 10l6-6M9 20H4v-5M4 20l6-6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15 4h5v5M14 10l6-6M9 20H4v-5M4 20l6-6'/%3E%3C/svg%3E") center/contain no-repeat;pointer-events:none}
+.ssq div.ms::after{display:none}
 .ssc b{color:var(--tx)}
 /* shakl belgilari: qo'shimcha — rangli, o'zgargan o'zak harfi — tagiga chizilgan, tushgan harf — yozuvda */
 .af{color:var(--qs)}
@@ -413,13 +416,13 @@ var SS=[['mm','мозий'],['rm','музорий'],['ms','масдар'],['foil
 function ssM(){return TV||TP||CUR.models[0]}
 function ssItems(){var m=ssM();return SS.filter(function(x){return x[0]=='ms'?m.ms:(m.T[x[0]]&&!(m.l&&MAJ[x[0]]))})}
 function lgd(c,n){return '<span class="af">Рангли</span> — қўшимча'+(c?'; <span class="chd">тагига чизилгани</span> — ўзгарган ўзак ҳарфи':'')+(n?'; <span class="nt">қизил ёзув</span> — ўзак ҳарфига нима бўлгани':'')+'.'}
-function ssCap(){var e=$('#ssc');if(e)e.innerHTML='Аввал шу шакллар ёдланади. Шаклни босинг — тўлиқ тусланиши (сарфи кабир) очилади.'}
+function ssCap(){var e=$('#ssc');if(e)e.innerHTML='Шаклни босинг — тўлиқ тусланиши (сарфи кабир) очилади.'}
 /* sarfi sag'ir kartasi — tur oynasida namunaniki, fe'l oynasida shu fe'lniki (ssM()) */
 function ssCard(m){
   var nn=0,q=ssItems().map(function(x,i){var k=x[0]=='ms'?{h:m.ms,n:[]}:mkF(m,x[0],x[2]||0);if(k.n.length)nn=1;
-    return '<div data-i="'+i+'"><span class="ar">'+k.h+'</span><small>'+x[1]+'</small></div>'}).join('');
-  return '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssq">'+q+'</div>'+
-    '<div class="ssc" id="ssc"></div><p class="lgd">'+lgd(q.indexOf('"chd"')>=0)+(nn?' Ўзак ҳарфига нима бўлгани (тушиши, идғом) жадвалда ёзилган.':'')+'</p></div>';
+    return '<div data-i="'+i+'"'+(x[0]=='ms'?' class="ms"':'')+'><span class="ar">'+k.h+'</span><small>'+x[1]+'</small></div>'}).join('');
+  return '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssc" id="ssc"></div><div class="ssq">'+q+'</div>'+
+    '<p class="lgd">Аввал шу шакллар ёдланади. '+lgd(q.indexOf('"chd"')>=0)+(nn?' Ўзак ҳарфига нима бўлгани (тушиши, идғом) жадвалда ёзилган.':'')+'</p></div>';
 }
 /* ---------- tur darsi (02.12.2026 kech, docs/sarf-reja.md 3.11; foydalanuvchi: «o'rganadigan bo'lsin… muzoaf deganiga kirsa qanday bo'lishini bilsin, qolib ketmasin»):
    m.dars — [[sarlavha,[qatorlar]]] (data_b*.py DARS); «=» bilan boshlangan qator — o'zgarish zanjiri. arx(): yonma-yon arabcha so'zlar (bo'sh joy yoki « – » bilan)

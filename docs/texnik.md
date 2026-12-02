@@ -14,14 +14,14 @@ Yangi texnik qoida — tegishli bo'lim fayliga (bitta joyga). Yangi mavzu — ya
 | 4 | «Таркиб» (tarkib2.js; маълумот site/tarkib.py дан) | [`docs/texnik/04-tarkib.md`](texnik/04-tarkib.md) | 6 KB |
 | 5 | Эшитиш (tinglash.html) | [`docs/texnik/05-eshitish.md`](texnik/05-eshitish.md) | 18 KB |
 | 6 | Овозлар | [`docs/texnik/06-ovozlar.md`](texnik/06-ovozlar.md) | 7 KB |
-| 7 | Феъллар ва Сарф | [`docs/texnik/07-fellar-sarf.md`](texnik/07-fellar-sarf.md) | 2 KB |
+| 7 | Феъллар ва Сарф | [`docs/texnik/07-fellar-sarf.md`](texnik/07-fellar-sarf.md) | 3 KB |
 | 8 | Бот (@Arabtilihivar_bot) | [`docs/texnik/08-bot.md`](texnik/08-bot.md) | 4 KB |
 | 9 | Текшириш | [`docs/texnik/09-tekshirish.md`](texnik/09-tekshirish.md) | 1 KB |
 | 9а | Қарорлар (31.10.2026 дан; мавзу бўйича ҳам тегишли бўлимларда) | [`docs/texnik/09a-qarorlar.md`](texnik/09a-qarorlar.md) | 5 KB |
 | 10 | Фиқҳ бўлими (02.11.2026, фойдаланувчи қарори) | [`docs/texnik/10-fiqh.md`](texnik/10-fiqh.md) | 25 KB |
 | 11 | Махфийлик (02.11.2026, фойдаланувчи қарори) | [`docs/texnik/11-maxfiylik.md`](texnik/11-maxfiylik.md) | 1 KB |
 | 12 | Ruscha versiya (sinov — 11.11.2026, foydalanuvchi qarori) | [`docs/texnik/12-ruscha.md`](texnik/12-ruscha.md) | 13 KB |
-| 13 | «Наҳв» bo'limi (11.11.2026, foydalanuvchi qarori) | [`docs/texnik/13-nahv.md`](texnik/13-nahv.md) | 2 KB |
+| 13 | «Эъроб аломатлари» bo'limi (02.12.2026 gacha «Наҳв»; 11.11.2026, foydalanuvchi qarori) | [`docs/texnik/13-nahv.md`](texnik/13-nahv.md) | 2 KB |
 | 14 | «Такрорлаш» va ma'lumot fayllari (12.11.2026, foydalanuvchi qarori; hozir — SINOV, 1-dars) | [`docs/texnik/14-takror-malumot.md`](texnik/14-takror-malumot.md) | 51 KB |
 | 15 | «Йўл» — darslar xaritasi va so'z bazasi (12–13.11.2026, foydalanuvchi qarori; saytda 13.11.2026 dan) | [`docs/texnik/15-yol-soz-bazasi.md`](texnik/15-yol-soz-bazasi.md) | 26 KB |
 | 16 | «Созламалар» (13.11.2026, foydalanuvchi qarori; saytda 13.11.2026 dan) | [`docs/texnik/16-sozlamalar.md`](texnik/16-sozlamalar.md) | 5 KB |

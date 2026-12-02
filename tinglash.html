@@ -3,86 +3,132 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Тинглаш</title>
+<title>Эшитиш</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" href="icon-192.png">
 <link rel="stylesheet" href="shell.css">
 <script src="tg.js" data-key="tinglash" data-home="./"></script>
 <style>
+/* «Эшитиш» (02.12.2026 dan yangi ko'rinish; foydalanuvchi: «ичини ҳам такомиллаштириш керак» — docs/texnik/05-eshitish.md «Плеер кўриниши»):
+   тепада дарс қатори (боб расми, номи, «Дарслар» — китоб → боб → дарс рўйхати), режимлар, гаплар рўйхати (қўшиқ матнидек: ўқилаётгани
+   ёруғ, қолгани хира; гап босилса ўшандан ўқийди), чизиқ, бошқарув (тезлик · ⏮ ▶ ⏭ · такрор). Янги класслар «e-» билан (shell.css билан тўқнашмасин). */
 @font-face{font-family:"DarsNaskh";src:url(naskh.woff)}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh}
-.lw{max-width:520px;margin:0 auto;padding:12px 16px calc(24px + env(safe-area-inset-bottom,0px))}
-.lh{display:flex;align-items:center;gap:6px;margin:0 -6px 10px}
+.lw{max-width:520px;margin:0 auto;padding:10px 16px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;height:100vh;height:100dvh}
+.lw>*{flex:none}
+.lh{display:flex;align-items:center;gap:6px;margin:0 -6px 8px}
 .lh a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ac);text-decoration:none;font-size:26px}
-.lh b{font-size:19px}
-.ls{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none}
-.ls::-webkit-scrollbar{display:none}
-.lc{flex:none;padding:8px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:14px;font-weight:600;cursor:pointer}
-.lc.on{background:var(--ac);border-color:var(--ac);color:#fff}
-.stage{background:var(--cd);border:1px solid var(--bd);border-radius:22px;padding:18px 16px;box-shadow:var(--sh,0 4px 16px rgba(0,0,0,.06));min-height:230px;display:flex;flex-direction:column;justify-content:center;text-align:center}
-.st-t{font-size:13px;color:var(--mu);font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}.st-t i{font-style:normal;font-variant-numeric:tabular-nums;flex:none}
-.md{display:flex;width:max-content;margin:0 auto 12px}.md button{padding:7px 20px;font-size:14px}
-.st-ar{direction:rtl;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:27px;line-height:1.85;color:var(--tx);transition:color .2s,opacity .2s}
-.st-uz{margin-top:12px;font-size:17px;line-height:1.5;color:var(--mu);white-space:pre-line;transition:color .2s,opacity .2s}
-.stage.k-ar .st-ar{color:var(--ac)}
-.stage.tk .st-ar{font-size:21px;line-height:1.9}.stage.tk .st-uz{font-size:15px}
-.stage.k-uz .st-uz{color:var(--tx);font-weight:600}
-.stage.k-uz .st-ar{opacity:.55}
-.sp{font-size:13px;color:var(--au2,#c99434);font-weight:700;margin-bottom:4px;direction:rtl;font-family:"DarsNaskh",serif}
-.pg{display:flex;align-items:center;gap:10px;margin:16px 2px 4px;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
-.pg input{flex:1;accent-color:var(--ac)}
-.ctl{display:flex;align-items:center;justify-content:center;gap:22px;margin:8px 0 18px}
-.cb{width:52px;height:52px;border-radius:26px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
-.cb.big{width:76px;height:76px;border-radius:38px;background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 6px 18px rgba(15,122,79,.3)}
+.lh b{font-size:20px}
 .gear{margin-left:auto;width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
 /* 30.11.2026: «Эшитиш» кўрсатмаси ⓘ — созламалар тугмасининг чап ёнида; охиригача кўрилмагунча сариқ нуқта (docs/texnik/20-yoriqnoma.md) */
 .gear.inf{position:relative;border:0;background:none;color:var(--mu)}
 .gear.inf+.gear{margin-left:0}
 .gear.inf i{position:absolute;top:8px;right:8px;width:8px;height:8px;border-radius:50%;background:#f2c14e;box-shadow:0 0 0 2px var(--bg,#fff)}
+/* дарс қатори: боб расми, дарс номи, китоб ва боб; босилса — «Дарслар» рўйхати */
+.e-np{display:flex;align-items:center;gap:12px;width:100%;padding:8px 10px 8px 8px;margin:0 0 10px;border-radius:18px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.e-np:active{background:var(--tint)}
+.e-npi{width:48px;height:48px;border-radius:12px;flex:none;overflow:hidden;background:#6B4FA0;color:#F3D58C;display:flex;align-items:center;justify-content:center}
+.e-npi img{width:100%;height:100%;object-fit:cover;display:block}
+.e-npi svg{width:24px;height:24px}
+.e-npt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.e-npt b{font-size:15.5px;line-height:1.25;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.e-npt small{font-size:12.5px;line-height:1.3;min-height:1.3em;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.e-npl{flex:none;display:flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;background:var(--tint);color:var(--ac);font-size:13px;font-weight:700}
+.e-npl svg{width:16px;height:16px}
+.seg{display:flex;background:var(--bg);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:none;background:none;color:var(--mu);font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--cd);color:var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.md{display:flex;width:max-content;margin:0 auto 10px}.md button{padding:7px 20px;font-size:14px}
+/* гаплар рўйхати */
+.stage{position:relative;flex:1 1 auto;min-height:120px;background:var(--cd);border:1px solid var(--bd);border-radius:22px;box-shadow:var(--sh,0 4px 16px rgba(0,0,0,.06));overflow:hidden}
+.stage>i{position:absolute;z-index:1;top:8px;right:10px;padding:2px 8px;border-radius:9px;background:var(--cd);font-style:normal;font-size:12.5px;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums}.stage>i:empty{display:none}
+.e-ls{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 10px;scrollbar-width:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 46px,#000 calc(100% - 46px),transparent 100%)}
+.e-ls::-webkit-scrollbar{display:none}
+.e-ls::before,.e-ls::after{content:"";display:block}.e-ls::before{height:34px}.e-ls::after{height:64px}
+.e-r{padding:9px 10px 10px;margin:3px 0;border-radius:16px;text-align:center;opacity:.34;cursor:pointer;transition:opacity .25s,background .25s;-webkit-tap-highlight-color:transparent}
+.e-r.on{opacity:1;background:var(--tint)}
+.st-ar{direction:rtl;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:25px;line-height:1.8;color:var(--tx);transition:color .2s,opacity .2s}
+.st-uz{margin-top:3px;font-size:16px;line-height:1.45;color:var(--mu);white-space:pre-line;transition:color .2s}
+.e-r.on.k-ar .st-ar{color:var(--ac)}
+.e-r.on.k-uz .st-uz{color:var(--tx);font-weight:600}
+.e-r.on.k-uz .st-ar{opacity:.6}
+.sp{font-size:13px;line-height:1.5;color:var(--au2,#c99434);font-weight:700;direction:rtl;font-family:"DarsNaskh",serif}
+.e-r.h .st-ar{font-size:21px}.e-r.h .st-uz{font-size:14px}.e-r.h.on .st-ar{color:var(--ac)}
+.e-ls.tk .st-ar{font-size:20px;line-height:1.85}.e-ls.tk .st-uz{font-size:14.5px}
+.e-ls.tk .e-r.gs{margin-top:16px}.e-ls.tk .e-r.gs .st-ar{font-size:24px}.e-ls.tk .e-r.gs .st-uz{font-size:16px}
+.e-ls.notr .e-r:not(.h) .st-uz{display:none}
+@media (prefers-reduced-motion:reduce){.e-r,.st-ar,.st-uz{transition:none}}
+/* чизиқ ва бошқарув */
+.pg{display:flex;align-items:center;gap:10px;margin:12px 2px 2px;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.pg input{flex:1;accent-color:var(--ac)}
+.ctl{display:grid;grid-template-columns:1fr auto auto auto 1fr;align-items:center;gap:14px;margin:6px 0 2px}
+.cb{width:52px;height:52px;border-radius:26px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cb.big{width:72px;height:72px;border-radius:36px;background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 6px 18px rgba(15,122,79,.3)}
+.e-cs{width:52px;height:46px;border-radius:14px;border:0;background:none;color:var(--mu);font:700 14px/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent}
+.e-cs:first-child{justify-self:start}.e-cs:last-child{justify-self:end}
+.e-cs:active{background:var(--tint)}
+.e-cs.on{color:var(--ac)}
+.e-cs svg{width:22px;height:22px}
+.e-cs small{font-size:10.5px;font-weight:700}
+@media (max-width:340px){.ctl{gap:8px}.cb{width:48px;height:48px}.cb.big{width:66px;height:66px}.e-npl span{display:none}.e-npl{padding:8px}}
+.e-ts{position:fixed;z-index:25;left:50%;bottom:calc(152px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(8px);padding:9px 14px;border-radius:12px;background:rgba(18,32,26,.94);color:#fff;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.e-ts.on{opacity:1;transform:translateX(-50%)}
+/* пастдан чиқадиган ойналар: созламалар ва «Дарслар» */
 .shb{position:fixed;inset:0;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s;z-index:30}
 .shb.on{opacity:1;pointer-events:auto}
-.opts{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:520px;margin:0 auto;background:var(--cd);border-radius:22px 22px 0 0;padding:6px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.opts.on{transform:none}
+.opts{position:fixed;left:0;right:0;bottom:0;z-index:31;max-width:520px;margin:0 auto;background:var(--cd);border-radius:22px 22px 0 0;padding:6px 18px calc(18px + env(safe-area-inset-bottom,0px));box-shadow:0 -8px 30px rgba(0,0,0,.2);transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s;visibility:hidden}
+.opts.on{transform:none;visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
 .oh{display:flex;align-items:center;justify-content:space-between;padding:12px 0 6px}.oh b{font-size:17px}
 .oh button{width:36px;height:36px;border-radius:18px;border:none;background:var(--bg);color:var(--mu);font-size:16px;cursor:pointer}
 .op{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--bd)}
 .op:last-child{border-bottom:none}
 .op span{font-size:15px;font-weight:600}
-.seg{display:flex;background:var(--bg);border-radius:999px;padding:3px;gap:2px}
-.seg button{border:none;background:none;color:var(--mu);font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
-.seg button.on{background:var(--cd);color:var(--ac);box-shadow:0 1px 4px rgba(0,0,0,.12)}
 .sw{position:relative;width:48px;height:28px;border-radius:14px;background:var(--bd);border:none;cursor:pointer;flex:none;transition:background .2s}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:11px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
 .sw.on{background:var(--ac)}.sw.on::after{transform:translateX(20px)}
-.lw{display:flex;flex-direction:column;height:100vh;height:100dvh;box-sizing:border-box}
-.lw>*{flex:none}
-.lw>.stage{flex:1 1 auto;min-height:0;overflow-y:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch}
-.stage>*{flex:none}.stage::before,.stage::after{content:"";flex:1 1 0}.stage>.st-t{order:-1}
+.e-dsh{display:flex;flex-direction:column;max-height:84vh;max-height:84dvh;padding-bottom:0}
+.e-dl{position:relative;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;margin:0 -8px;padding:0 0 calc(16px + env(safe-area-inset-bottom,0px))}
+.e-dk{margin:14px 8px 4px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.e-dk:first-child{margin-top:4px}
+.e-db{display:flex;align-items:center;gap:10px;margin:10px 8px 4px;font-size:13.5px;font-weight:700;color:var(--mu)}
+.e-db img{width:34px;height:34px;border-radius:9px;object-fit:cover;flex:none;background:var(--bg)}
+.e-dr{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:7px 8px;border:0;border-radius:14px;background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.e-dr .no{width:32px;height:32px;border-radius:16px;background:var(--bg);color:var(--mu);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex:none}
+.e-dr .nm{flex:1;min-width:0;display:flex;flex-direction:column}
+.e-dr .nm b{font-size:15px;font-weight:600;line-height:1.3}
+.e-dr .nm span{font-family:"DarsNaskh","Noto Naskh Arabic",serif;direction:rtl;text-align:left;font-size:16px;line-height:1.55;color:var(--mu)}
+.e-dr.on{background:var(--tint)}.e-dr.on .no{background:var(--ac);color:var(--cd)}.e-dr.on .nm b{color:var(--ac);font-weight:700}
+.e-dr.tz{opacity:.55;cursor:default}
+.e-dr .tzb{flex:none;padding:3px 9px;border-radius:9px;background:var(--tint);color:var(--ac);font-size:12px;font-weight:700;white-space:nowrap}
+.e-dr>svg{width:20px;height:20px;flex:none;color:var(--ac)}
 </style>
 </head>
 <body>
 <div class="lw">
-  <div class="lh"><a href="./" id="bk" aria-label="Орқага">‹</a><b>🎧 Тинглаш</b><button class="gear inf" id="bi" type="button" aria-label="Қандай ишлатилади — кўрсатма"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg><i></i></button><button class="gear" id="bg" aria-label="Созламалар"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
-  <div class="ls" id="ls"></div>
+  <div class="lh"><a href="./" id="bk" aria-label="Орқага">‹</a><b>Эшитиш</b><button class="gear inf" id="bi" type="button" aria-label="Қандай ишлатилади — кўрсатма"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg><i></i></button><button class="gear" id="bg" aria-label="Созламалар"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+  <button class="e-np" id="np" type="button" aria-label="Дарслар рўйхати"><span class="e-npi" id="npi"></span><span class="e-npt"><b id="stt"></b><small id="npk"></small></span><span class="e-npl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Дарслар</span></span></button>
   <div class="seg md" id="md"><button data-v="l">Матн</button><button data-v="v">Луғат</button><button data-v="t">Таркиб</button></div>
-  <div class="stage" id="st"><div class="st-t"><span id="stt"></span><i id="stn"></i></div><div class="sp" id="sp"></div><div class="st-ar" id="sa"></div><div class="st-uz" id="su"></div></div>
-  <div class="pg"><span id="tc">0:00</span><input type="range" id="rg" min="0" max="1000" value="0"><span id="td">0:00</span></div>
-  <div class="ctl">
+  <div class="stage" id="st"><i id="stn"></i><div class="e-ls" id="sl"></div></div>
+  <div class="pg"><span id="tc">0:00</span><input type="range" id="rg" min="0" max="1000" value="0" aria-label="Дарсдаги жой"><span id="td">0:00</span></div>
+  <div class="ctl" id="ctl">
+    <button class="e-cs" id="bsp" type="button" aria-label="Ўқиш тезлиги"></button>
     <button class="cb" id="bp" aria-label="Олдинги гап"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
     <button class="cb big" id="bpl" aria-label="Ижро"><svg id="ipl" width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>
     <button class="cb" id="bn" aria-label="Кейинги гап"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+    <button class="e-cs" id="brp" type="button" aria-label="Ҳар гапни такрорлаш"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg><small id="brn"></small></button>
   </div>
+  <div class="e-ts" id="ts" role="status" aria-live="polite"></div>
   <div class="shb" id="shb"></div>
   <div class="opts" id="opts"><div class="oh"><b>Созламалар</b><button id="oc" aria-label="Ёпиш">✕</button></div>
-    <div class="op"><span>Таржима</span><button class="sw" id="oTr"></button></div>
-    <div class="op"><span>Ҳар гапни</span><div class="seg" id="oRep"><button data-v="1">1×</button><button data-v="2">2×</button><button data-v="3">3×</button></div></div>
-    <div class="op"><span>Тезлик</span><div class="seg" id="oSp"><button data-v="0.75">0.75</button><button data-v="1">1</button><button data-v="1.25">1.25</button></div></div>
-    <div class="op"><span>Дарсни қайта-қайта</span><button class="sw" id="oLoop"></button></div>
-    <div class="op"><span>Кейинги дарсга ўтиш</span><button class="sw" id="oNext"></button></div>
+    <div class="op"><span>Таржима</span><button class="sw" id="oTr" aria-label="Таржима"></button></div>
+    <div class="op"><span>Дарсни қайта-қайта</span><button class="sw" id="oLoop" aria-label="Дарсни қайта-қайта"></button></div>
+    <div class="op"><span>Кейинги дарсга ўтиш</span><button class="sw" id="oNext" aria-label="Кейинги дарсга ўтиш"></button></div>
   </div>
+  <div class="opts e-dsh" id="dsh"><div class="oh"><b>Дарслар</b><button id="dc" aria-label="Ёпиш">✕</button></div><div class="e-dl" id="dl"></div></div>
 </div>
 <audio id="au" preload="metadata"></audio>
 <script>
@@ -90,7 +136,7 @@ var LIST=[{"n": 1, "uz": "Саломлашиш ва танишиш", "ar": "اَ
 var A=document.getElementById('au'),$=function(i){return document.getElementById(i)};
 var O={tr:1,rep:1,sp:1,loop:0,next:1};try{Object.assign(O,JSON.parse(localStorage.getItem('tinglash-opt')||'{}'))}catch(e){}
 function save(){try{localStorage.setItem('tinglash-opt',JSON.stringify(O))}catch(e){}}
-var li=0,M=[],reps=0,curAr=-1,shown=-2,MODE='l',TR=null,NI=0;
+var li=0,M=[],reps=0,curAr=-1,shown='',MODE='l',TR=null,NI=0;
 try{MODE=localStorage.getItem('tinglash-mode')||'l'}catch(e){}
 var qm=(location.search.match(/t=([lvt])/)||[])[1];if(qm)MODE=qm;
 function trk(L){return MODE==='v'&&L.v&&!L.vh?L.v:MODE==='t'&&L.t?L.t:L}
@@ -100,63 +146,140 @@ var q=(location.search.match(/d=(\d+)/)||[])[1];
 if(!q){try{q=localStorage.getItem('tinglash-dars')}catch(e){}}
 LIST.forEach(function(x,i){if(String(x.n)===String(q))li=i});
 function fmt(t){t=Math.max(0,t|0);return (t/60|0)+':'+('0'+t%60).slice(-2)}
-function chips(){$('ls').innerHTML=LIST.map(function(x,i){return '<button class="lc'+(i===li?' on':'')+'" data-i="'+i+'">'+x.n+'-дарс</button>'}).join('')}
-$('ls').onclick=function(e){var b=e.target.closest('.lc');if(!b)return;load(+b.dataset.i,true)};
-function load(i,play){li=i;var L=LIST[i];TR=trk(L);M=TR.m;reps=0;curAr=-1;shown=-2;A.src=TR.f;A.playbackRate=O.sp;chips();
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+/* ДАРС ҚАТОРИ ВА «ДАРСЛАР» (02.12.2026): китоб ва боб — data/darslar.json дан (sw.js кешида; келмаса — рўйхат гуруҳсиз чиқади).
+   Боб расми ва номи — yol.html MV билан бир хил (янги боб қўшилса — иккаласига; бу ерда йўқ боб расмсиз чиқади). */
+var BOB={k1b1:['bob1','Саломлашиш ва танишиш'],k1b2:['k-hovli','Оила'],k1b3:['k-uy','Уй-жой'],k1b4:['k-kundalik','Кундалик ҳаёт'],
+  k2b1:['k-tog','Соғлиқни сақлаш'],k2b2:['k-daryo','Дам олиш'],k2b6:['k-shahar','Касблар'],k2b7:['k-madrasa','Араб тили'],k2b8:['k-mukofot','Мукофотлар']};
+var DS=null,DM={};
+var IQ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.6" height="7" rx="1.6" fill="currentColor" stroke="none"/><rect x="16.4" y="14" width="4.6" height="7" rx="1.6" fill="currentColor" stroke="none"/></svg>';
+function braq(k){return +((k||'').match(/b(\d+)/)||[0,0])[1]}
+function nom(){var L=LIST[li],d=DM[L.n],b=d&&BOB[d.bob],k=b?b[0]:'';
+  $('stt').textContent=L.n+'. '+L.uz;
+  $('npk').textContent=d?d.kitob+'-китоб · '+braq(d.bob)+'-боб'+(b?' · '+b[1]:''):'';
+  if($('npi').getAttribute('data-k')!==k){$('npi').setAttribute('data-k',k);$('npi').innerHTML=b?'<img src="fon/'+b[0]+'.jpg" alt="">':IQ}}
+try{fetch('data/darslar.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.s)return;DS=j.s;DS.forEach(function(d){DM[d.n]=d});nom()}).catch(function(){})}catch(e){}
+/* ГАПЛАР РЎЙХАТИ (02.12.2026; аввал катта картада битта гап турарди): M даги ҳар бўлак ўз қаторига боғланади (SR[i]) — сарлавҳа бўлаги
+   ('h') ўз қатори, қолганлари қатор калити бўйича (арабчаси, таржимаси, такрори — битта қатор). Ўқилаётган қатор ёруғ ва ўртада;
+   фойдаланувчи рўйхатни ўзи сурса — 3,5 сония кутилади. Қатор босилса — ўша гапнинг бошидан ўқийди. */
+var SL=$('sl'),SR=[],CE=null,UT=0,BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function qur(){var L=LIST[li],h='',seen={},n=0;SR=[];
+  M.forEach(function(s,i){var k=s[1]==='h'?'h'+i:'k'+s[0];
+    if(seen[k]==null){seen[k]=n++;
+      if(s[1]==='h')h+='<div class="e-r h" data-i="'+i+'"><div class="st-ar" lang="ar">'+esc(s[4]||BSM)+'</div>'+(s[5]?'<div class="st-uz">'+esc(s[5])+'</div>':'')+'</div>';
+      else{var ln=TR.l[s[0]]||[],sp=ln[2]||'';
+        h+='<div class="e-r'+(TR===L.t&&/^\d+s$/.test(s[0])?' gs':'')+'" data-i="'+i+'">'+(sp?'<div class="sp">'+esc(/^[\d\s.-]+$/.test(sp)?'⁦'+sp+'⁩':sp)+'</div>':'')+
+          '<div class="st-ar" lang="ar">'+esc(ln[0])+'</div>'+(ln[1]?'<div class="st-uz">'+esc(ln[1])+'</div>':'')+'</div>'}}
+    SR[i]=seen[k]});
+  SL.innerHTML=h;SL.className='e-ls'+(TR===L.t?' tk':'')+(O.tr?'':' notr');SL.scrollTop=0;CE=null;shown=''}
+function orta(darrov){if(!CE||(!darrov&&Date.now()-UT<3500))return;var t=Math.max(0,CE.offsetTop+CE.offsetHeight/2-SL.clientHeight*.4);
+  if(darrov||RM||!SL.scrollTo||Math.abs(SL.scrollTop-t)>SL.clientHeight*2)SL.scrollTop=t;else SL.scrollTo({top:t,behavior:'smooth'})}
+['touchstart','wheel','mousedown'].forEach(function(t){SL.addEventListener(t,function(){UT=Date.now()},{passive:true})});
+addEventListener('resize',function(){orta(true)});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){orta(true)});
+function load(i,play){li=i;var L=LIST[i];TR=trk(L);M=TR.m;reps=0;curAr=-1;A.src=TR.f;A.playbackRate=O.sp;
   NI=M.filter(function(s){return s[1]==='ar'}).length;$('md').style.display=(L.v&&!L.vh)||L.t?'':'none';
   [].forEach.call($('md').children,function(b){b.style.display=b.dataset.v==='l'||(L[b.dataset.v]&&!(b.dataset.v==='v'&&L.vh))?'':'none';b.classList.toggle('on',b.dataset.v===cm())});
   try{localStorage.setItem('tinglash-dars',L.n)}catch(e){}
-  $('stt').textContent=L.n+'-дарс · '+(TR===L?L.uz:MN[cm()]);show(-1);
+  nom();qur();show(-1);$('rg').value=0;$('tc').textContent='0:00';
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:L.n+'-дарс: '+(TR===L?L.uz:MN[cm()]),artist:'نور الطالب',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+  joyYoz(1);
   if(play)A.play().catch(function(){});}
 function segAt(t){for(var i=M.length-1;i>=0;i--)if(t>=M[i][2]-0.05)return i;return -1}
-function show(i){if(i===shown)return;shown=i;var L=LIST[li],st=$('st');st.scrollTop=0;
-  var k=0;if(i>=0)for(var j=0;j<=i;j++)if(M[j][1]==='ar')k++;$('stn').textContent=i>=0&&M[i][1]!=='h'?k+' / '+NI:'';
-  if(i<0||M[i][1]==='h'){$('sp').textContent='';$('sa').textContent=i<0?L.ar:(M[i][4]||'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ');$('su').textContent=i<0?'':(M[i][5]||'');st.className='stage';return}
-  var s=M[i],ln=TR.l[s[0]];$('sp').textContent=/^[\d\s.-]+$/.test(ln[2]||'')?'\u2066'+ln[2]+'\u2069':(ln[2]||'');$('sa').textContent=ln[0];$('su').textContent=O.tr?ln[1]:'';st.className='stage k-'+(s[1]==='ar2'?'ar':s[1])+(TR===L.t?' tk':'')}
+function show(i){var r=i<0?0:SR[i],k=i<0?'':M[i][1]==='ar2'?'ar':M[i][1],key=r+'|'+k;if(key===shown)return;shown=key;
+  var el=SL.children[r]||null,yangi=el!==CE;
+  if(CE&&yangi)CE.classList.remove('on','k-ar','k-uz');
+  if(el){el.classList.add('on');el.classList.toggle('k-ar',k==='ar');el.classList.toggle('k-uz',k==='uz')}
+  CE=el;
+  var n=0;if(i>=0)for(var j=0;j<=i;j++)if(M[j][1]==='ar')n++;$('stn').textContent=i>=0&&M[i][1]!=='h'?n+' / '+NI:'';
+  if(yangi)orta(i<0)}
 function nextArFrom(i){for(var j=i+1;j<M.length;j++)if(M[j][1]==='ar')return j;return -1}
 function prevArFrom(i){for(var j=i-1;j>=0;j--)if(M[j][1]==='ar')return j;return -1}
+function otish(t,play){var go=function(){try{A.currentTime=t}catch(e){}};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true});if(play)A.play().catch(function(){})}
+SL.addEventListener('click',function(e){var el=e.target.closest('.e-r');if(!el)return;var i=+el.getAttribute('data-i');UT=0;reps=0;curAr=M[i][1]==='ar'?i:-1;show(i);otish(M[i][2],true)});
 A.addEventListener('timeupdate',function(){var t=A.currentTime,i=segAt(t);
   if(i>=0&&M[i][1]==='ar'&&i!==curAr){curAr=i;reps=0}
   // gapni takrorlash: arabcha gap tugagach boshiga qaytish
   if(curAr>=0&&O.rep>1&&t>=M[curAr][3]&&t<M[curAr][3]+0.9&&reps<O.rep-1){reps++;A.currentTime=M[curAr][2];return}
   // tarjima o'chiq: o'zbekcha bo'lakni sakrab o'tish
-  if(!O.tr&&i>=0&&(M[i][1]==='uz'||M[i][1]==='ar2')){var n=nextArFrom(i);A.currentTime=n>=0?M[n][2]:A.duration;return}
+  // (02.12.2026: oxirgi gapdan keyin A.duration ga sakrash to'xtovsiz takrorlanib, «ended» kelmasdi — dars tugamas, keyingisiga o'tmasdi; endi oxir())
+  if(!O.tr&&i>=0&&(M[i][1]==='uz'||M[i][1]==='ar2')){var n=nextArFrom(i);if(n>=0)A.currentTime=M[n][2];else oxir(1);return}
   show(i);
   if(A.duration){$('rg').value=Math.round(t*1000/A.duration);$('tc').textContent=fmt(t);$('td').textContent=fmt(A.duration)}
 });
-A.addEventListener('ended',function(){
-  if(O.loop){A.currentTime=0;A.play();return}
+/* dars tugadi: qayta-qayta / keyingi dars / to'xtash. erta=1 — tarjima o'chiq, oxirgi arabcha gap o'qib bo'lindi (fayl oxirigacha kutilmaydi) */
+function oxir(erta){
+  if(O.loop){A.currentTime=0;A.play().catch(function(){});return}
   if(O.next&&li+1<LIST.length){load(li+1,true);return}
+  if(erta){A.pause();A.currentTime=0}
   show(-1);
-});
-A.addEventListener('loadedmetadata',function(){A.playbackRate=O.sp});
+}
+A.addEventListener('ended',function(){oxir()});
+A.addEventListener('loadedmetadata',function(){A.playbackRate=O.sp;$('td').textContent=fmt(A.duration)});
 if(window.Ball)Ball.eshit(A);   /* BALL (26.11.2026): har 5 daqiqa tinglash — 10 ball, kuniga 200 gacha (tg.js) */
-A.addEventListener('play',function(){$('ipl').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'});
-A.addEventListener('pause',function(){$('ipl').innerHTML='<path d="M8 5v14l11-7z"/>'});
+A.addEventListener('play',function(){$('ipl').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('bpl').setAttribute('aria-label','Тўхтатиш')});
+A.addEventListener('pause',function(){$('ipl').innerHTML='<path d="M8 5v14l11-7z"/>';$('bpl').setAttribute('aria-label','Ижро')});
 $('bpl').onclick=function(){if(A.paused)A.play().catch(function(){});else A.pause()};
 function goSeg(dir){var i=segAt(A.currentTime),j=dir>0?nextArFrom(i):prevArFrom(i>=0&&M[i][1]==='ar'&&A.currentTime-M[i][2]<1.2?i:i+1);
-  if(dir<0&&j<0)j=nextArFrom(-1);if(j>=0){curAr=j;reps=0;A.currentTime=M[j][2]}else if(dir>0&&O.next&&li+1<LIST.length)load(li+1,!A.paused)}
+  if(dir<0&&j<0)j=nextArFrom(-1);if(j>=0){UT=0;curAr=j;reps=0;A.currentTime=M[j][2]}else if(dir>0&&O.next&&li+1<LIST.length)load(li+1,!A.paused)}
 $('bn').onclick=function(){goSeg(1)};$('bp').onclick=function(){goSeg(-1)};
-$('rg').oninput=function(){if(A.duration)A.currentTime=this.value*A.duration/1000};
+$('rg').oninput=function(){UT=0;if(A.duration)A.currentTime=this.value*A.duration/1000};
 if('mediaSession' in navigator){try{
   navigator.mediaSession.setActionHandler('play',function(){A.play()});navigator.mediaSession.setActionHandler('pause',function(){A.pause()});
   navigator.mediaSession.setActionHandler('nexttrack',function(){goSeg(1)});navigator.mediaSession.setActionHandler('previoustrack',function(){goSeg(-1)});
 }catch(e){}}
+/* ТЕЗЛИК ВА ТАКРОР (02.12.2026): созламалар ойнасидан бошқарув қаторига чиқди — тезлик ⏮ дан чапда, ҳар гапни такрорлаш ⏭ дан ўнгда;
+   босилганда қиймат айланади ва қисқа ёзув чиқади. Қийматлар аввалгидек «tinglash-opt» да (sp, rep). */
+var SPS=[0.75,1,1.25],XT=0;
+function xabar(t){var e=$('ts');e.textContent=t;e.classList.add('on');clearTimeout(XT);XT=setTimeout(function(){e.classList.remove('on')},1700)}
 function ui(){$('oTr').classList.toggle('on',!!O.tr);$('oLoop').classList.toggle('on',!!O.loop);$('oNext').classList.toggle('on',!!O.next);
-  [].forEach.call($('oRep').children,function(b){b.classList.toggle('on',+b.dataset.v===O.rep)});
-  [].forEach.call($('oSp').children,function(b){b.classList.toggle('on',+b.dataset.v===O.sp)})}
-$('oTr').onclick=function(){O.tr=O.tr?0:1;save();ui();shown=-2;show(segAt(A.currentTime))};
+  $('bsp').textContent=O.sp+'×';$('bsp').classList.toggle('on',O.sp!==1);$('brn').textContent=O.rep+'×';$('brp').classList.toggle('on',O.rep>1)}
+$('bsp').onclick=function(){O.sp=SPS[(SPS.indexOf(O.sp)+1)%SPS.length];A.playbackRate=O.sp;save();ui();xabar('Тезлик: '+O.sp+'×')};
+$('brp').onclick=function(){O.rep=O.rep%3+1;save();ui();xabar(O.rep>1?'Ҳар гап '+O.rep+' марта ўқилади':'Ҳар гап бир марта ўқилади')};
+$('oTr').onclick=function(){O.tr=O.tr?0:1;save();ui();SL.classList.toggle('notr',!O.tr);orta(true)};
 $('oLoop').onclick=function(){O.loop=O.loop?0:1;if(O.loop)O.next=0;save();ui()};
 $('oNext').onclick=function(){O.next=O.next?0:1;if(O.next)O.loop=0;save();ui()};
-$('oRep').onclick=function(e){var b=e.target.closest('button');if(!b)return;O.rep=+b.dataset.v;save();ui()};
-$('oSp').onclick=function(e){var b=e.target.closest('button');if(!b)return;O.sp=+b.dataset.v;A.playbackRate=O.sp;save();ui()};
 $('md').onclick=function(e){var b=e.target.closest('button');if(!b||cm()===b.dataset.v)return;MODE=b.dataset.v;try{localStorage.setItem('tinglash-mode',MODE)}catch(e){}load(li,!A.paused)};
-function sheet(on){$('opts').classList.toggle('on',on);$('shb').classList.toggle('on',on)}
-$('bg').onclick=function(){sheet(true)};$('oc').onclick=$('shb').onclick=function(){sheet(false)};
+/* ойналар: созламалар (#opts) ва «Дарслар» (#dsh) — бир вақтда биттаси; орқа фон, ✕ ва телефоннинг «орқага» тугмаси ёпади (tg.js OYNA) */
+function varaq(id,on){['opts','dsh'].forEach(function(x){$(x).classList.toggle('on',!!on&&x===id)});$('shb').classList.toggle('on',!!on)}
+function sheet(on){varaq('opts',on)}
+$('bg').onclick=function(){sheet(true)};$('oc').onclick=$('dc').onclick=$('shb').onclick=function(){varaq('',false)};
+function dOch(){var h='',kk=null,bb=null,IX={},bor={};LIST.forEach(function(x,i){IX[x.n]=i});
+  var src=(DS||[]).slice();src.forEach(function(d){bor[d.n]=1});LIST.forEach(function(x){if(!bor[x.n])src.push({n:x.n,uz:x.uz,ar:x.ar})});
+  src.forEach(function(d){
+    if(d.kitob&&d.kitob!==kk){kk=d.kitob;bb=null;h+='<div class="e-dk">'+kk+'-китоб</div>'}
+    if(d.bob&&d.bob!==bb){bb=d.bob;var b=BOB[bb];h+='<div class="e-db">'+(b?'<img src="fon/'+b[0]+'.jpg" alt="" loading="lazy">':'')+'<span>'+braq(bb)+'-боб'+(b?' · '+esc(b[1]):'')+'</span></div>'}
+    var i=IX[d.n],on=i===li;
+    h+='<button type="button" class="e-dr'+(on?' on':'')+(i==null?' tz':'')+'"'+(i==null?' disabled':' data-i="'+i+'"')+(on?' aria-current="true"':'')+'><span class="no">'+d.n+'</span><span class="nm"><b>'+esc(d.uz)+'</b><span lang="ar">'+esc(d.ar)+'</span></span>'+
+      (i==null?'<span class="tzb">Тез орада</span>':on?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 10v4M9.5 6v12M14 9v6M18.5 4v16"/></svg>':'')+'</button>'});
+  var dl=$('dl');dl.innerHTML=h;varaq('dsh',true);var c=dl.querySelector('.e-dr.on');dl.scrollTop=c?Math.max(0,c.offsetTop+c.offsetHeight/2-dl.clientHeight/2):0}
+$('np').onclick=dOch;
+$('dl').onclick=function(e){var b=e.target.closest('.e-dr[data-i]');if(!b)return;varaq('',false);var i=+b.getAttribute('data-i');if(i!==li)load(i,true);else if(A.paused)A.play().catch(function(){})};
+/* JOY (02.12.2026): қаерда тўхтагани «tinglash-joy» га ёзилади {n дарс, m режим, u дарс номи, t сония, d узунлик} (фақат шу қурилмада).
+   Саҳифа қайта очилганда (гап рақами ?s= берилмаган бўлса) ўша дарс ва режимда тўхтаган гапнинг боши кўрсатилади — ▶ босилса ўша ердан давом этади. */
+var JK='tinglash-joy',JT=0,JY=0;
+function joyYoz(z){var L=LIST[li];if(!JY||!L)return;var d=A.duration,t=A.currentTime;
+  try{localStorage.setItem(JK,JSON.stringify({n:L.n,m:cm(),u:L.uz,t:z||!isFinite(t)?0:Math.round(t*10)/10,d:z||!isFinite(d)?0:Math.round(d)}))}catch(e){}}
+A.addEventListener('timeupdate',function(){var n=Date.now();if(n-JT>4000){JT=n;joyYoz()}});
+A.addEventListener('pause',function(){joyYoz()});
+addEventListener('pagehide',function(){joyYoz()});
 ui();load(li,false);
 (function(){var s=(location.search.match(/[?&]s=(\d+)/)||[])[1];if(s==null||cm()!=='l')return;var j=-1;M.forEach(function(x,i){if(j<0&&x[1]==='ar'&&String(x[0])===s)j=i});if(j<0)return;
-  var go=function(){A.currentTime=M[j][2];curAr=j;show(j);A.play().catch(function(){})};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();if(q)$('bk').href=q+'.html';if(LIST.length<2)$('ls').style.display='none';
+  var go=function(){A.currentTime=M[j][2];curAr=j;show(j);A.play().catch(function(){})};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();
+(function(){var j=null,L=LIST[li];
+  if(/[?&]s=\d/.test(location.search)){JY=1;return}
+  try{j=JSON.parse(localStorage.getItem(JK)||'null')}catch(e){}
+  var t=j&&String(j.n)===String(L.n)&&j.m===cm()&&j.t>1&&(!j.d||j.t<j.d-3)?j.t:0;
+  if(!t){JY=1;return}
+  var go=function(){var i=segAt(t);if(i>=0&&M[i][1]!=='ar'&&M[i][1]!=='h'){var k=prevArFrom(i);if(k>=0)i=k}
+    A.currentTime=i>=0?M[i][2]:t;if(i>=0&&M[i][1]==='ar')curAr=i;show(i);orta(true);
+    if(A.duration){$('rg').value=Math.round(A.currentTime*1000/A.duration);$('tc').textContent=fmt(A.currentTime)}
+    JY=1};
+  if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();
+/* орқага: дарсдан (?d=) келинганда — ўша дарсга; акс ҳолда — охирги бўлимга (qobiq.js «qobiq-uy») */
+if(q&&/[?&]d=\d/.test(location.search))$('bk').href=q+'.html';
+else{try{var uy=sessionStorage.getItem('qobiq-uy');if(/^[a-z-]+\.html$/.test(uy||''))$('bk').href=uy}catch(e){}}
 /* «Эшитиш» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг учинчиси; матн кўрсатилгач → «Qil»):
    сарлавҳадаги ⓘ — qollanma.js «esh» мавзуси пастдан чиқадиган ойнада; очилганда дарс овози тўхтайди (икки овоз устма-уст тушмасин).
    Биринчи киришда бир марта ўзи очилади — фақат дарс овози ўйнамаётган бўлса (дарсдан ?s= билан келинганда овоз дарров бошланади — кейинги
@@ -166,14 +289,14 @@ ui();load(li,false);
   function g(){try{return localStorage.getItem(K)}catch(e){return '2'}}
   function s(v){try{localStorage.setItem(K,v)}catch(e){}}
   function nq(){var n=b.querySelector('i');if(n&&g()==='2')n.remove()}
-  function och(){if(g()!=='2')s('1');if(!A.paused)A.pause();sheet(false);
+  function och(){if(g()!=='2')s('1');if(!A.paused)A.pause();varaq('',false);
     var o={varaq:true,tugadi:function(){s('2');nq()}};
     if(window.Qollanma){Qollanma.och('esh',o);return}
     var x=document.createElement('script');x.src='qollanma.js';x.onload=function(){Qollanma.och('esh',o)};document.head.appendChild(x)}
   b.onclick=och;nq();
   function bir(n){if(g()||navigator.webdriver)return;
     if(document.documentElement.classList.contains('kq-yopiq')||document.getElementById('kr-d')){if(n<430)setTimeout(function(){bir(n+1)},700);return}
-    if(!A.paused||/[?&]s=\d/.test(location.search)||$('opts').classList.contains('on')||document.querySelector('.qsl')||document.getElementById('vo'))return;
+    if(!A.paused||/[?&]s=\d/.test(location.search)||document.querySelector('.opts.on')||document.querySelector('.qsl')||document.getElementById('vo'))return;
     och()}
   setTimeout(function(){bir(0)},900)})();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){});

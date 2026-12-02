@@ -106,11 +106,6 @@
  "erob-f3624378.mp3": {
   "javobingizni": 4310
  },
- "esh-0b93de2e.mp3": {
-  "Chiziqni surib": 7270,
-  "keyingi gapga": 5310,
-  "oldingi": 4410
- },
  "esh-1c4697b0.mp3": {
   "grammatik tahlilini": 9530,
   "so'zlari va ma'nosi": 6030,
@@ -121,23 +116,30 @@
  "esh-2bc5d125.mp3": {
   "tinglayverasiz": 5750
  },
+ "esh-47cbdd1f.mp3": {
+  "Chiziqni surib": 10590,
+  "istalgan gapni": 7510,
+  "keyingi gapga": 5130,
+  "oldingi": 4290
+ },
  "esh-7345b6da.mp3": {
   "faqat bittasi": 9710,
   "«Keyingi darsga": 4450
  },
- "esh-b68bb62b.mp3": {
-  "tayyor darslarning": 4310,
-  "yon tomonga": 2870
+ "esh-9513297f.mp3": {
+  "O'ng tepadagi": 8150,
+  "o'ng chetidagisi": 4590,
+  "«Tarjima»ni": 12150
  },
- "esh-ceeddcb7.mp3": {
-  "bal ham": 8170,
-  "tepadagi «i»": 11390,
-  "«Grammatika»": 5310
+ "esh-9f6a4523.mp3": {
+  "Keraklisini": 7770,
+  "dars qatorini": 630,
+  "kitoblar, boblar": 4110,
+  "xira": 11430
  },
- "esh-e33bd29f.mp3": {
-  "Tezlikni": 9610,
-  "ikki yoki uch": 6650,
-  "«Tarjima»ni": 2870
+ "esh-a26ceea8.mp3": {
+  "bal ham": 5770,
+  "tepadagi «i»": 8970
  },
  "esh-f416375e.mp3": {
   "ekranda": 10770,
@@ -149,14 +151,6 @@
   "o'z namunasi": 3290,
   "o'zbekcha ma'nosi": 8430,
   "ochiq bobni": 5350
- },
- "gram-099633a2.mp3": {
-  "asl alomati": 15630,
-  "o'rnida keladigan": 17290,
-  "o'z rangida": 6090,
-  "qanday o'zgarishi": 10790,
-  "«Holat bo'yicha»": 12950,
-  "«So'z turiga": 7590
  },
  "gram-1a6b7067.mp3": {
   "eng tepada": 1630,
@@ -177,16 +171,29 @@
  "gram-323e4db6.mp3": {
   "tepadagi «i»": 5130
  },
- "gram-469d50cb.mp3": {
-  "«Eshitish»": 12590,
-  "«Nahv»": 10150,
-  "«Sarf»": 7250,
-  "«Tatbiq» kitobi": 13750
+ "gram-4eb0c1c3.mp3": {
+  "«Nahv»": 9970,
+  "«Sarf»": 7110,
+  "«Tatbiq» kitobi": 11010
+ },
+ "gram-58beb537.mp3": {
+  "«E'rob alomatlari»": 10490,
+  "«Eshitish»": 14210,
+  "«Sarf»": 7010,
+  "«Tatbiq» kitobi": 15050
  },
  "gram-615f693a.mp3": {
   "kirish videosi": 4790,
   "videoning uzunligi": 9870,
   "yo'l bo'ylab": 2270
+ },
+ "gram-82922540.mp3": {
+  "asl alomati": 16050,
+  "o'rnida keladigan": 17670,
+  "o'z rangida": 6430,
+  "qanday o'zgarishi": 11190,
+  "«Holat bo'yicha»": 13450,
+  "«So'z turiga": 7890
  },
  "gram-8798fe9c.mp3": {
   "bosib ochasiz": 9710,
@@ -203,6 +210,11 @@
   "«Fe'llar»da": 5010,
   "«Mashq»da": 11690,
   "«Qoida»da": 1850
+ },
+ "gram-e5065912.mp3": {
+  "«E'rob alomatlari»": 10840,
+  "«Sarf»": 7320,
+  "«Tatbiq» kitobi": 13240
  },
  "lugat-20bd99eb.mp3": {
   "So'zni bossangiz": 4810,

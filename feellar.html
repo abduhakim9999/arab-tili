@@ -518,7 +518,7 @@ function runQ(key){
     <div class="meta"><button class="back" id="bH" style="margin:0" aria-label="Чиқиш">✕</button>${key === 'rev' ? '<span class="lbl">↻ Хатолар</span>' : ''}<span>${t.pos + 1} / ${t.qs.length}</span></div>
     <div class="bar"><i style="width:${Math.round(t.pos * 100 / t.qs.length)}%"></i></div>
     <div class="stage">${q.k === 'm' ? STAGES.m : STAGES.s}</div>
-    <div class="card c">${q.k === 's' ? '<div class="fr-head"><span>музореъ</span><span>амр</span><span>масдар</span></div>' : ''}${q.k === 'm' ? `<div class="vrow"><div class="ar big">${esc(it.m)}</div>${sayBtn(q.i)}</div>` : `<div class="ar big">${esc(it.m)}</div>`}</div>
+    <div class="card c">${q.k === 's' ? '<div class="fr-head"><span>музорий</span><span>амр</span><span>масдар</span></div>' : ''}${q.k === 'm' ? `<div class="vrow"><div class="ar big">${esc(it.m)}</div>${sayBtn(q.i)}</div>` : `<div class="ar big">${esc(it.m)}</div>`}</div>
     <div id="ops"></div><div id="fb"></div>`;
   let locked = false;
   q.o.forEach((o, k) => {

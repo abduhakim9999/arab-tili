@@ -1,16 +1,16 @@
 var DATA=__DATA__;
 var SIGA=DATA.siga,LS=DATA.lessons;
-var CAT=[['mm','1 · Мозий'],['rm','2 · Музореъ'],['foil','3 · Исми фоил'],['maful','4 · Исми мафъул'],['jahd','5 · Жаҳд'],['nafy','6 · Нафий'],
+var CAT=[['mm','1 · Мозий'],['rm','2 · Музорий'],['foil','3 · Исми фоил'],['maful','4 · Исми мафъул'],['jahd','5 · Жаҳд'],['nafy','6 · Нафий'],
  ['amr','7 · Амри ҳозир'],['ag','8 · Амри ғоиб'],['nahy','9 · Наҳий'],['zm','10 · Замон, макон'],['ol','11 · Исми олат'],['tf','12 · Исми тафзил']];
 var MJ={mm:'mj',rm:'rj',jahd:'jahdj',nafy:'nafyj',ag:'agj',nahy:'nahyj'},SM='m';
 function curK(v){v=v||SV;var j=MJ[SC];return (SM=='j'&&j&&v.T[j]&&!v.l)?j:SC}
-var CFULL={mm:'Феъли мозий',rm:'Феъли музореъ',foil:'Исми фоил',maful:'Исми мафъул',jahd:'Феъли жаҳд',nafy:'Феъли нафий',amr:'Амри ҳозир',ag:'Амри ғоиб',nahy:'Наҳий',zm:'Исми замон ва макон',ol:'Исми олат',tf:'Исми тафзил',mj:'Мозий мажҳул',rj:'Музореъ мажҳул',agj:'Амри ғоиб мажҳул',nahyj:'Наҳий мажҳул'};
+var CFULL={mm:'Феъли мозий',rm:'Феъли музорий',foil:'Исми фоил',maful:'Исми мафъул',jahd:'Феъли жаҳд',nafy:'Феъли нафий',amr:'Амри ҳозир',ag:'Амри ғоиб',nahy:'Наҳий',zm:'Исми замон ва макон',ol:'Исми олат',tf:'Исми тафзил',mj:'Мозий мажҳул',rj:'Музорий мажҳул',agj:'Амри ғоиб мажҳул',nahyj:'Наҳий мажҳул'};
 var CN=CFULL;
 var K12=['mm','rm','foil','maful','jahd','nafy','amr','ag','nahy','zm','ol','tf'];
 var MAJ={mj:1,rj:1,maful:1,agj:1,nahyj:1,jahdj:1,nafyj:1};
 var ISMS=['муз. вохид','муз. тасния','муз. жамъ','муан. вохида','муан. тасния','муан. жамъ'],ZL=['вохид','тасния','жамъ'];
 var ROWS={amr:[6,7,8,9,10,11],ag:[0,1,2,3,4,5,12,13]};
-var L12=['Феъли мозий','Феъли музореъ','Исми фоил','Исми мафъул','Феъли жаҳд','Феъли нафий','Амри ҳозир','Амри ғоиб','Наҳий','Исми замон ва макон','Исми олат','Исми тафзил'];
+var L12=['Феъли мозий','Феъли музорий','Исми фоил','Исми мафъул','Феъли жаҳд','Феъли нафий','Амри ҳозир','Амри ғоиб','Наҳий','Исми замон ва макон','Исми олат','Исми тафзил'];
 var ST={};try{ST=JSON.parse(localStorage.getItem('sarf-holat')||'{}')||{}}catch(e){}
 function save(){try{localStorage.setItem('sarf-holat',JSON.stringify(ST))}catch(e){}}
 function $(s){return document.querySelector(s)}
@@ -22,7 +22,9 @@ function pick(a){return a[Math.floor(Math.random()*a.length)]}
 function P(f,r){return f.replace(/[123]/g,function(d){return r[d-1]})}
 function C(f,r){return P(f,r)}
 function bare(s){return String(s).replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').trim()}
-function allV(){var a=[];LS.forEach(function(L){L.models.forEach(function(m,i){a.push({L:L,v:m,id:L.id+'/m'+i})});L.verbs.forEach(function(v,i){a.push({L:L,v:v,id:L.id+'/v'+i})})});return a}
+function allV(){var a=[];LS.forEach(function(L){L.models.concat(L.verbs).forEach(function(v){a.push({L:L,v:v,id:v.id})})});return a}
+/* barqaror ID (02.12.2026): «b2/m-قول», «b2/v-دوم»; eski raqamli manzil (#b2/v39, eski xato yozuvi) — DATA.old orqali */
+function byId(id){if(id&&DATA.old.hasOwnProperty(id))id=DATA.old[id];var r=null;allV().forEach(function(x){if(x.id==id)r=x});return r}
 
 /* ---------- ovoz ---------- */
 var AU=null,AUt=0,TTS=null;
@@ -54,7 +56,8 @@ function home(){
     '<a class="hgo" href="#'+last.id+'">▶ '+(p0.tab?'Давом этиш':'Бошлаш')+': '+last.n+' '+A(last.ar)+'</a></div>';
   h+='<div class="srch"><input id="q" type="search" placeholder="Феъл қидириш: باع، يضرب، сотмоқ…" autocomplete="off"></div><div id="qr"></div>';
   var due=(ST.err||[]).length;
-  if(due)h+='<a class="it rv" href="#'+LS[0].id+'/m"><div class="nb">↻</div><div class="md"><b>Такрор</b><small>Хато қилинган '+due+' та шакл сизни кутяпти</small></div></a>';
+  var eL=LS[0].id;(ST.err||[]).some(function(e){if(typeof e[0]=='string'){eL=e[0].split('/')[0];return true}});
+  if(due)h+='<a class="it rv" href="#'+eL+'/m"><div class="nb">↻</div><div class="md"><b>Такрор</b><small>Хато қилинган '+due+' та шакл сизни кутяпти</small></div></a>';
   var SAR=['ثُلَاثِيٌّ مُجَرَّدٌ','ثُلَاثِيٌّ مَزِيدٌ','رُبَاعِيٌّ']; 
   DATA.plan.forEach(function(g,gi){
     h+='<div class="stg"><span class="sn">'+(gi+1)+'</span><div><b>'+g[0]+'</b><small class="ar">'+(SAR[gi]||'')+'</small></div></div><div class="tl">';
@@ -76,7 +79,7 @@ function search(q,el){
     else if((v.mn||'').toLowerCase().indexOf(lo)>=0)hit=1;
     if(hit&&!res.some(function(y){return P(y.v.T.mm[0],y.v.r)==P(v.T.mm[0],r)}))res.push(x)});
   el.innerHTML=res.length?res.slice(0,12).map(function(x){var v=x.v;return '<div class="vb" onclick="location.hash=\''+x.id+'\'"><div class="mn">'+esc(v.mn)+'<span class="tg">'+x.L.n+' · '+v.tn+'</span></div><div class="fm ar">'+v3(v)+'</div></div>'}).join('')
-    :'<p class="note">Топилмади. Ҳозирча базада фақат 1-боб феъллари бор.</p>';
+    :'<p class="note">Топилмади. Ҳозирча базада фақат '+LS.map(function(L){return L.n}).join(', ')+' феъллари бор.</p>';
 }
 
 /* ---------- dars ---------- */
@@ -89,7 +92,7 @@ function lesson(id,sub){
   $('#app').innerHTML=h;
   [].forEach.call(document.querySelectorAll('#tbs button'),function(b){b.onclick=function(){tab(b.getAttribute('data-t'))}});
   tab(TAB,true);
-  if(sub&&/^[mv]\d+$/.test(sub)){var v=sub[0]=='m'?L.models[+sub.slice(1)]:L.verbs[+sub.slice(1)];if(v)sheet(v)}
+  if(sub&&/^[mv](\d+$|-)/.test(sub)){var x=byId(id+'/'+sub);if(x&&x.L==L)sheet(x.v)}
 }
 function tab(t,first){
   TAB=t;ST[CUR.id]=ST[CUR.id]||{};ST[CUR.id].tab=t;save();
@@ -243,28 +246,30 @@ $('#sh').addEventListener('click',function(e){if(e.target.id=='sh')closeSh()});
 var Q=null;
 function uniq(F,k){var c=0;F.forEach(function(x){if(x==F[k])c++});return c==1}
 function errs(){return ST.err=ST.err||[]}
-function qBuild(vi,cat,k){
-  var v=CUR.verbs[vi],F=v.T[cat],c=F[k],d=shuffle(F.filter(function(x,i,a){return x!=c&&a.indexOf(x)==i})).slice(0,3);if(d.length<3)return null;
+/* xato yozuvi: [fe'l ID, shakl turi, siyg'a]; 02.12.2026 gacha [CUR.verbs dagi raqam, …] — eski_id orqali shu bobda topiladi */
+function eV(ref){var x=typeof ref=='number'?byId(CUR.id+'/v'+ref):byId(ref);return x&&x.L==CUR?x.v:null}
+function qBuild(ref,cat,k){
+  var v=eV(ref);if(!v||!v.T[cat]||v.T[cat][k]==null)return null;var F=v.T[cat],c=F[k],d=shuffle(F.filter(function(x,i,a){return x!=c&&a.indexOf(x)==i})).slice(0,3);if(d.length<3)return null;
   var R=ROWS[cat],sk=R?R[k]:k;
   return {t:CN[cat]+' · '+SIGA[sk][1],a:SIGA[sk][0],s:P(v.T.mm[0],v.r)+' – '+P(v.T.rm[0],v.r)+' — '+v.mn,ds:v3(v)+' — '+v.mn,o:shuffle(d.concat([c])).map(function(x){return {h:A(P(x,v.r)),ok:x==c}}),
-          x:A(SIGA[sk][0])+' → '+A(P(c,v.r)),e:[vi,cat,k]};
+          x:A(SIGA[sk][0])+' → '+A(P(c,v.r)),e:[v.id,cat,k],eo:typeof ref=='number'?[ref,cat,k]:null};
 }
 function mkQ(){
-  var V=CUR.verbs,out=[],E=errs().slice(0,4);
-  E.forEach(function(e){var q=qBuild(e[0],e[1],e[2]);if(q){q.rv=1;out.push(q)}});
+  var V=CUR.verbs,out=[],E=errs().filter(function(e){return typeof e[0]=='number'||e[0].indexOf(CUR.id+'/')==0}).slice(0,4);
+  E.forEach(function(e){var q=qBuild(e[0],e[1],e[2]);if(q){q.rv=1;out.push(q)}else{var a=errs().indexOf(e);if(a>=0)errs().splice(a,1)}});
   var types=shuffle(['siga','build','tur','mu','siga','build','amr','siga','build','tur']).slice(0,10-out.length);
   types.forEach(function(ty){
     for(var tries=0;tries<30;tries++){
       var vi=Math.floor(Math.random()*V.length),v=V[vi],q=null;
       if(ty=='siga'){var cat=pick(['mm','rm']),k=Math.floor(Math.random()*14);if(!uniq(v.T[cat],k))continue;
         var o=shuffle(SIGA.map(function(s,i){return i}).filter(function(i){return i!=k&&SIGA[i][0]!=SIGA[k][0]})).slice(0,3).concat([k]);
-        q={t:'Бу қайси сийға? ('+(cat=='mm'?'мозий':'музореъ')+')',a:P(v.T[cat][k],v.r),s:P(v.T.mm[0],v.r)+' – '+v.mn,ds:v3(v)+' — '+v.mn,o:shuffle(o).map(function(i){return {h:A(SIGA[i][0])+' · '+SIGA[i][1],ok:i==k}}),
-           x:A(P(v.T[cat][k],v.r))+' — '+SIGA[k][1]+' ('+A(SIGA[k][0])+')',e:[vi,cat,k]}}
-      else if(ty=='build'){var cat=pick(['mm','rm','jahd','amr']),n=v.T[cat].length,k=Math.floor(Math.random()*n);if(v.l&&MAJ[cat])continue;q=qBuild(vi,cat,k)}
+        q={t:'Бу қайси сийға? ('+(cat=='mm'?'мозий':'музорий')+')',a:P(v.T[cat][k],v.r),s:P(v.T.mm[0],v.r)+' – '+v.mn,ds:v3(v)+' — '+v.mn,o:shuffle(o).map(function(i){return {h:A(SIGA[i][0])+' · '+SIGA[i][1],ok:i==k}}),
+           x:A(P(v.T[cat][k],v.r))+' — '+SIGA[k][1]+' ('+A(SIGA[k][0])+')',e:[v.id,cat,k]}}
+      else if(ty=='build'){var cat=pick(['mm','rm','jahd','amr']),n=v.T[cat].length,k=Math.floor(Math.random()*n);if(v.l&&MAJ[cat])continue;q=qBuild(v.id,cat,k)}
       else if(ty=='tur'){var ts=[];CUR.models.forEach(function(m){if(m.tn!=v.tn)ts.push(m.tn)});
         q={t:'Бу феъл қайси турдан?',a:P(v.T.mm[0],v.r)+' – '+P(v.T.rm[0],v.r),da:v3(v),s:v.mn,o:shuffle(shuffle(ts).slice(0,3).concat([v.tn])).map(function(x){return {h:x,ok:x==v.tn}}),x:A(P(v.T.mm[0],v.r))+' — '+v.tn}}
       else if(ty=='mu'){if(!v.alt)continue;var c=P(v.T.rm[0],v.r);
-        q={t:'Музореъи қайси? ('+CUR.n+')',a:P(v.T.mm[0],v.r),s:v.mn,o:shuffle([v.T.rm[0]].concat(v.alt)).map(function(x){return {h:A(P(x,v.r)),ok:x==v.T.rm[0]}}),x:CUR.qmu+': '+A(c)}}
+        q={t:'Музорийси қайси? ('+CUR.n+')',a:P(v.T.mm[0],v.r),s:v.mn,o:shuffle([v.T.rm[0]].concat(v.alt)).map(function(x){return {h:A(P(x,v.r)),ok:x==v.T.rm[0]}}),x:CUR.qmu+': '+A(c)}}
       else if(ty=='amr'){if(!v.alta)continue;var c=v.T.amr[0];
         q={t:'Амри ҳозир (мухотаб) қайси?',a:P(v.T.mm[0],v.r)+' – '+P(v.T.rm[0],v.r),da:v3(v),s:v.mn,o:shuffle([c].concat(v.alta)).map(function(x){return {h:A(P(x,v.r)),ok:x==c}}),x:CUR.qamr+': '+A(P(c,v.r))}}
       if(q){out.push(q);break}
@@ -274,13 +279,15 @@ function mkQ(){
 }
 function mashq(el){
   var p=ST[CUR.id]||{},n=errs().length;
-  el.innerHTML='<div class="card"><h3>Машқ</h3><p>10 та савол: сийғани топиш, тўғри шаклни танлаш, феълнинг турини ва музореъини аниқлаш.</p>'+
+  el.innerHTML='<div class="card"><h3>Машқ</h3><p>10 та савол: сийғани топиш, тўғри шаклни танлаш, феълнинг турини ва музорийсини аниқлаш.</p>'+
     (n?'<p>↻ Аввалги хатолардан <b>'+Math.min(4,n)+'</b> таси яна сўралади.</p>':'')+
     (p.best!=null?'<p>Энг яхши натижа: <b>'+p.best+'%</b></p>':'')+'<button class="sbtn full" id="qst">Бошлаш</button></div>';
   $('#qst').onclick=function(){Q={qs:mkQ(),i:0,ok:0,mis:[]};qshow(el)};
 }
 /* BALL (26.11.2026; tg.js Ball, takror.js REY): har javob takror jurnaliga — xs<savol kodi>; to'g'ri — 10 ball, bitta savol kuniga bir marta */
-function qkod(q){var x=(CUR&&CUR.id)+'|'+q.t+'|'+q.a+'|'+q.s,h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return (h>>>0).toString(36)}
+/* 02.12.2026: atama «музореъ» → «музорий»; ball kodi eski matndan olinadi (o'quvchining eski javoblari bilan bir xil qolsin) */
+function qT(t){return t.replace(/узорийси/g,'узореъи').replace(/узорий/g,'узореъ')}
+function qkod(q){var x=(CUR&&CUR.id)+'|'+qT(q.t)+'|'+q.a+'|'+q.s,h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function qshow(el){
   var q=Q.qs[Q.i];Q.t0=Date.now();
   var h='<div class="card q"><div class="pr"><i style="width:'+(Q.i*100/Q.qs.length)+'%"></i></div><div class="qt">'+(Q.i+1)+' / '+Q.qs.length+(q.rv?' · ↻ такрор':'')+' · '+q.t+'</div>'+
@@ -290,6 +297,7 @@ function qshow(el){
   [].forEach.call(el.querySelectorAll('.op button'),function(b){b.onclick=function(){
     if(q.done)return;q.done=1;var i=+b.getAttribute('data-i'),ok=q.o[i].ok,E=errs(),key=q.e&&q.e.join('|');
     [].forEach.call(el.querySelectorAll('.op button'),function(x,j){if(q.o[j].ok)x.classList.add('ok')});
+    if(q.eo){var ko=q.eo.join('|');for(var j=E.length-1;j>=0;j--)if(E[j].join('|')==ko)E.splice(j,1)}
     if(key){var at=-1;E.forEach(function(e,j){if(e.join('|')==key)at=j});
       if(ok&&at>=0)E.splice(at,1);if(!ok&&at<0)E.push(q.e);save()}
     if(!ok){b.classList.add('no');Q.mis.push(q)}else Q.ok++;

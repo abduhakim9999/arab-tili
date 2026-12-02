@@ -947,7 +947,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function shaklTuri(r) { return r.tur === 'fel' ? '' :   /* fe'l shakllari kartasi yo'q — shakllar Сарфнинг o'z mashqida (23.11.2026, foydalanuvchi); «Маъноси?»da shakllar boshidanoq ko'rinadi */
      r.tur === 'harf' ? (harfTuri(r) ? 't' : '') : ''; }   /* ko'plik kartasi («Кўплиги?», 'j') ham yo'q (24.11.2026, foydalanuvchi: «jam topish mashqi kerak emas — jam matnda keladi, ma'nosini topsa jamini ham biladi»); ko'plik kartada «ج» bilan ko'rinib turadi */
   /* 14.11.2026 (foydalanuvchi: fe'l mashqi tushunarsiz): fe'l shakllari nomi bilan; harf turi ham «Билдим / Билмадим» bilan (4 variant o'rniga) */
-  var FN = ['Ўтган замон · мозий', 'Ҳозирги замон · музореъ', 'Буйруқ · амр', 'Масдар'];
+  var FN = ['Ўтган замон · мозий', 'Ҳозирги замон · музорий', 'Буйруқ · амр', 'Масдар'];
   function shaklMatn(r, t) {
     if (t === 'j') return '<div class="tq-fm ar" lang="ar">' + esc(r.jam.join('، ')) + '</div>';
     if (t === 't') return '<div class="tq-ht">' + esc(harfTuri(r)) + '</div>';
@@ -1040,7 +1040,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     if (MQ.i >= MQ.s.length) { mqNatija(); return; }
     var q = MQ.s[MQ.i], r = q.r, t = q.t, bajarildi = false, soz_ = '<div class="ar tq-w" lang="ar">' + esc(r.ar) + '</div>';
     var bosh_ = '<div class="tq-st"><button id="yop" aria-label="Ёпиш">✕</button><div class="tq-pr"><i style="width:' + Math.round(MQ.i * 100 / MQ.s.length) + '%"></i></div><span>' + (MQ.i + 1) + '/' + MQ.s.length + '</span></div>';
-    var sorov = { a: 'Маъносини топинг', u: 'Арабчасини топинг', o: 'Эшитинг ва маъносини топинг', t: 'Бу қандай ҳарф?', j: 'Кўплиги қандай?', k: 'Музореъ, амр ва масдари қандай?' }[t];
+    var sorov = { a: 'Маъносини топинг', u: 'Арабчасини топинг', o: 'Эшитинг ва маъносини топинг', t: 'Бу қандай ҳарф?', j: 'Кўплиги қандай?', k: 'Музорий, амр ва масдари қандай?' }[t];
     var old;
     t0 = Date.now();
     if (t === 'j' || t === 'k') {                      /* eslab ko'rish → ko'rsatish → o'zini baholash */
@@ -1242,7 +1242,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       return (q.length > 1 ? '<div class="tq-mv">' + h.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div>' : '<div>' + h[0] + '</div>') + jb;
     }).join('') + '</div>';
   }
-  /* 21.11.2026 (foydalanuvchi: «мозий, музореъ, амр deb yozish shart emas, bir xil ko'rinishda»): so'z qatori o'ngdan chapga — so'ralgan so'z,
+  /* 21.11.2026 (foydalanuvchi: «мозий, музорий, амр deb yozish shart emas, bir xil ko'rinishda»): so'z qatori o'ngdan chapga — so'ralgan so'z,
      keyin fe'lning qolgan shakllari yoki ismning «ال» bilan shakli (qavsda), «ج» ko'pligi, «مؤ.» muannasi — hammasi bir xil kattalikda, chiziqcha bilan.
      oc — qolganlari «Кўрсатиш»da ko'rinadi (joyi oldindan ajratilgan, so'z qimirlamaydi). Sig'masa — sigdir(). */
   /* «إِلَى alohidaroq tursin — ..га ma'nosi shundan» (21.11.2026): fe'l bilan keladigan harf oxirgi shakldan ajratiladi

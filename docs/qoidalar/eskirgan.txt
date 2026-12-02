@@ -29,3 +29,4 @@ re:«Нима учун мабний\?» — 4 sabab	23-savollar «Zanjir…» 4:
 re:«Нима учун мабний\?» саволи учун	grammatika 7 «Мабнийлик сабаби»: savolda so'ralmaydi, faqat guruh aytiladi (30.11.2026)
 re:(?i)ҳарфдек бир-икки ҳарфдан тузилган	grammatika 7 «Мабнийлик сабаби»: savolda yo'q; ⚖️ «бир-икки ҳарфли» (30.11.2026)
 re:(?i)ҳарф\s*(\([^)]*\)\s*)?маъносини беради	grammatika 7 «Мабнийлик сабаби»: «ҳарф маъносини ўз ичига олган» — ism o'zi mustaqil ma'no beradi (30.11.2026)
+re:[Мм]узореъ	sarf-reja 3.6: atama «музорий» (02.12.2026; sarf darsliklaridagi «музореъ» faqat kirish darsida bir marta)

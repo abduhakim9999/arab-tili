@@ -127,7 +127,7 @@ function rule(el){
 }
 /* ---------- bobdagi turlar ro'yxati (02.12.2026, docs/sarf-reja.md 3.2, 3.5): tur bosilsa — o'z oynasi (tpOpen), unda sarfi sag'ir ---------- */
 function turlar(){
-  return '<p class="note" style="margin:0 2px 2px">Турни босинг — сарфи сағири очилади.</p><div class="trl">'+(CUR.tur||[]).map(function(t){
+  return '<p class="note" style="margin:0 2px 2px">Турни босинг — дарси, сарфи сағири ва феъллари очилади.</p><div class="trl">'+(CUR.tur||[]).map(function(t){
     var m=t[1]&&CUR.models.filter(function(x){return x.r==t[1]})[0];
     if(m)return '<div class="tr" onclick="tpOpen('+CUR.models.indexOf(m)+')"><div class="tn">'+t[0]+'<small>'+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div><span class="tg">›</span></div>';
     return '<div class="tr no"><div class="tn">'+t[0]+'</div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div>';
@@ -136,23 +136,57 @@ function turlar(){
    (nahiy — hozir, لَا تَضْرِبْ). Kataklarda, har shakl tagida nomi; katak bosilsa — o'qiladi va shu shaklning to'liq tuslanishi (sarfi kabir) ochiladi.
    Oyna #tp da (#app yashiriladi); «orqaga» — tg.js OYNA «#tp.on» (‹ bosiladi). ---------- */
 var SS=[['mm','мозий'],['rm','музорий'],['ms','масдар'],['foil','исми фоил'],['maful','исми мафъул'],['jahd','жаҳд'],['nafy','нафий'],
- ['amr','амри ҳозир'],['ag','амри ғоиб'],['nahy','наҳий ҳозир',6],['zm','исми замон ва макон'],['ol','исми олат'],['tf','исми тафзил']],SSP=false,TP=null,TPY=0,SSt=0;
-function ssM(){return TP||CUR.models[0]}
+ ['amr','амри ҳозир'],['ag','амри ғоиб'],['nahy','наҳий ҳозир',6],['zm','исми замон ва макон'],['ol','исми олат'],['tf','исми тафзил']],SSP=false,TP=null,TV=null,TPY=0,TVY=0,SSt=0;
+function ssM(){return TV||TP||CUR.models[0]}
 function ssItems(){var m=ssM();return SS.filter(function(x){return x[0]=='ms'?m.ms:(m.T[x[0]]&&!(m.l&&MAJ[x[0]]))})}
 function lgd(c,n){return '<span class="af">Рангли</span> — қўшимча'+(c?'; <span class="chd">тагига чизилгани</span> — ўзгарган ўзак ҳарфи':'')+(n?'; <span class="nt">қизил ёзув</span> — ўзак ҳарфига нима бўлгани':'')+'.'}
 function ssCap(){var e=$('#ssc');if(e)e.innerHTML='Аввал шу шакллар ёдланади. Шаклни босинг — тўлиқ тусланиши (сарфи кабир) очилади.'}
-function tpOpen(mi){
-  var m=CUR.models[mi];if(!m)return;ssStop();TP=m;TPY=window.pageYOffset||0;
+/* sarfi sag'ir kartasi — tur oynasida namunaniki, fe'l oynasida shu fe'lniki (ssM()) */
+function ssCard(m){
   var nn=0,q=ssItems().map(function(x,i){var k=x[0]=='ms'?{h:m.ms,n:[]}:mkF(m,x[0],x[2]||0);if(k.n.length)nn=1;
     return '<div data-i="'+i+'"><span class="ar">'+k.h+'</span><small>'+x[1]+'</small></div>'}).join('');
-  $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+esc(m.mn)+' · '+CUR.n+'</p></div></div>'+
-    '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssq">'+q+'</div>'+
+  return '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssq">'+q+'</div>'+
     '<div class="ssc" id="ssc"></div><p class="lgd">'+lgd(q.indexOf('"chd"')>=0)+(nn?' Ўзак ҳарфига нима бўлгани (тушиши, идғом) жадвалда ёзилган.':'')+'</p></div>';
-  $('#app').style.display='none';$('#tp').classList.add('on');window.scrollTo(0,0);ssCap();ssBind();ssFit();
+}
+/* ---------- tur darsi (02.12.2026 kech, docs/sarf-reja.md 3.11; foydalanuvchi: «o'rganadigan bo'lsin… muzoaf deganiga kirsa qanday bo'lishini bilsin, qolib ketmasin»):
+   m.dars — [[sarlavha,[qatorlar]]] (data_b*.py DARS); «=» bilan boshlangan qator — o'zgarish zanjiri. arx(): yonma-yon arabcha so'zlar (bo'sh joy yoki « – » bilan)
+   bitta o'ngdan-chapga bo'lak; «→» bo'lakka kirmaydi — zanjir chapdan o'ngga o'qiladi (asl chapda, natija o'ngda). ---------- */
+function arx(s){return s.replace(/[\u0600-\u06FF]+(?:(?: – | )[\u0600-\u06FF]+)*/g,function(m){return A(m)})}
+/* solim bilan solishtirish: asosiy shakllar yonma-yon — shu bobning solim namunasi va shu tur namunasi (belgilar — mkF) */
+var SLQ=[['mm',0,'мозий','ғоиб'],['mm',2,'мозий','ғоибин'],['mm',5,'мозий','ғоибот'],['rm',0,'музорий','ғоиб'],['rm',2,'музорий','ғоибин'],['rm',5,'музорий','ғоибот'],
+ ['jahd',0,'жаҳд','ғоиб'],['amr',0,'амри ҳозир','мухотаб'],['foil',0,'исми фоил','муфрад'],['maful',0,'исми мафъул','муфрад']];
+function slq(m){
+  var S=solim();if(!S||S==m)return '';
+  var r=SLQ.filter(function(x){return m.T[x[0]]&&S.T[x[0]]&&m.T[x[0]][x[1]]!=null&&S.T[x[0]][x[1]]!=null}).map(function(x){var k=mkF(m,x[0],x[1]);
+    return '<tr><td class="lb">'+x[2]+'<small>'+x[3]+'</small></td><td><span class="ar">'+mkF(S,x[0],x[1]).h+'</span></td><td><span class="ar">'+k.h+'</span>'+(k.n.length?'<small class="nt">'+k.n.join(', ')+'</small>':'')+'</td></tr>'}).join('');
+  return '<h4>Солим билан солиштириш</h4><table class="sl"><tr><th class="lb"></th><th>солим</th><th>'+tqn(m).toLowerCase()+'</th></tr>'+r+'</table>'+
+    '<p class="lgd">'+lgd(r.indexOf('"chd"')>=0,r.indexOf('class="nt"')>=0)+'</p>';
+}
+function tqn(m){return m.tn.replace(/\s*\(.*\)/,'')}
+function drs(m){
+  return '<div class="card drs">'+(m.dars||[]).map(function(b){
+    return '<h4>'+b[0]+'</h4>'+b[1].map(function(p){return p.charAt(0)=='='?'<div class="zj">'+arx(p.slice(1))+'</div>':'<p>'+arx(p)+'</p>'}).join('')}).join('')+slq(m)+'</div>';
+}
+/* tur oynasi: dars → namunaning sarfi sag'iri → shu turning fe'llari (fe'l bosilsa — o'z oynasi, tvOpen) */
+function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window.pageYOffset||0;TP=m;TV=null;tpDraw();window.scrollTo(0,0)}
+function tpDraw(){
+  var m=TP,g=groups().filter(function(x){return x.m==m})[0],n=1+g.v.length;
+  $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+n+' та феъл · '+CUR.n+'</p></div></div>'+
+    drs(m)+ssCard(m)+
+    '<section class="grp"><div class="gh"><div class="gt"><span class="gn">'+tqn(m)+' феъллар</span><span class="gc">'+n+' та феъл</span></div><p class="gp">Феълни босинг — сарфи сағири очилади.</p></div>'+
+    '<div class="vls">'+vrow(m,'tvOpen(0,'+g.mi+')',1)+g.v.map(function(x){return vrow(x[0],'tvOpen(1,'+x[1]+')')}).join('')+'</div></section>';
+  $('#app').style.display='none';$('#tp').classList.add('on');ssCap();ssBind();ssFit();
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ssFit);
 }
-function tpHide(){if(!TP)return;ssStop();TP=null;$('#tp').classList.remove('on');$('#tp').innerHTML='';$('#app').style.display=''}
-function tpClose(){if(!TP)return;var y=TPY;closeSh();tpHide();window.scrollTo(0,y)}
+/* fe'l oynasi (tur oynasi ustida, shu #tp da): shu fe'lning sarfi sag'iri; katak bosilsa — to'liq tuslanishi. «‹» tur oynasiga qaytaradi (o'z joyiga) */
+function tvOpen(k,i){
+  var v=(k?CUR.verbs:CUR.models)[i];if(!v||!TP)return;ssStop();TVY=window.pageYOffset||0;TV=v;
+  $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+A(v3(v))+'</h1><p>'+esc(v.mn||'')+' · '+v.tn+(v.l?' · лозим':'')+'</p></div></div>'+ssCard(v);
+  window.scrollTo(0,0);ssCap();ssBind();ssFit();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(ssFit);
+}
+function tpHide(){if(!TP)return;ssStop();TP=TV=null;$('#tp').classList.remove('on');$('#tp').innerHTML='';$('#app').style.display=''}
+function tpClose(){if(!TP)return;closeSh();if(TV){ssStop();TV=null;tpDraw();window.scrollTo(0,TVY);return}var y=TPY;tpHide();window.scrollTo(0,y)}
 /* tur oynasi yopilganda ro'yxat o'z joyida qolsin: tg.js oynani tarixga qo'shadi, yopilganda history.back() — brauzer o'zi surib yubormasin */
 try{history.scrollRestoration='manual'}catch(e){}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){tbFit()});
@@ -243,7 +277,6 @@ function groups(){
   });
   return G;
 }
-var OPEN={};
 /* moziy – muzore – masdar (28.11.2026) */
 function v3(v,F){F=F||P;return F(v.T.mm[0],v.r)+' – '+F(v.T.rm[0],v.r)+(v.ms?' – '+v.ms:'')}
 function vrow(v,on,nam){
@@ -251,23 +284,16 @@ function vrow(v,on,nam){
     '<div class="va ar">'+P(v.T.mm[0],v.r)+'<span> – '+P(v.T.rm[0],v.r)+(v.ms?' – '+v.ms:'')+'</span></div></div>';
 }
 function feellar(el){
+  /* 02.12.2026 kech (foydalanuvchi skrinshot bilan: «Solim, Mahmuz, Muzoaflar bitta bo'lim bo'lib tursin, bunaqa tepada bo'lib turmasdan; ichiga kirganda
+     ichidagilar ko'rinsin: Solim haqidagi muhim o'rganiladigan narsalar, keyin Solim fe'llar» → maket → «Qil»): tepadagi tugmachalar (#jmp) va ochiq
+     kartalar o'rniga — turlar ro'yxati; tur bosilsa — tur oynasi (tpOpen): dars, sarfi sag'ir, fe'llar. Qidiruv avvalgidek. */
   var G=groups(),tot=0;G.forEach(function(g){tot+=1+g.v.length});
-  var h='<div class="srch"><input id="q2" type="search" placeholder="Қидириш: باع، يضرب، сотмоқ…" autocomplete="off"></div>'+
-    '<div class="jmp" id="jmp">'+G.map(function(g,i){return '<button data-i="'+i+'">'+g.tn+' <small>'+(1+g.v.length)+'</small></button>'}).join('')+'</div><div id="vl"></div>';
-  el.innerHTML=h;
-  [].forEach.call(el.querySelectorAll('#jmp button'),function(b){b.onclick=function(){var t=document.getElementById('g'+b.getAttribute('data-i'));
-    if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY-$('#tbs').offsetHeight-8,behavior:'smooth'})}});
+  el.innerHTML='<div class="srch"><input id="q2" type="search" placeholder="Қидириш: باع، يضرب، сотмоқ…" autocomplete="off"></div><div id="vl"></div>';
   $('#q2').oninput=function(){if(this.value.trim())search(this.value,$('#vl'));else list()};
   function list(){
-    var vh='';
-    G.forEach(function(g,gi){var m=g.m,iz=m.izoh,op=OPEN[gi];
-      vh+='<section class="grp" id="g'+gi+'"><div class="gh"><div class="gt"><span class="gn">'+g.tn+'</span><span class="gc">'+(1+g.v.length)+' та феъл</span></div>'+
-        '<div class="gi"><p>'+arw(iz[0])+'</p>'+(iz.length>1?(op?iz.slice(1).map(function(p){return '<p>'+arw(p)+'</p>'}).join(''):'')+
-        '<button class="more" data-g="'+gi+'">'+(op?'Қисқароқ ‹':'Батафсил ›')+'</button>':'')+'</div></div>'+
-        '<div class="vls">'+vrow(m,'sheet(CUR.models['+g.mi+'])',1)+g.v.map(function(x){return vrow(x[0],'sheet(CUR.verbs['+x[1]+'])')}).join('')+'</div></section>';
-    });
-    $('#vl').innerHTML=vh+'<p class="note c">Жами '+tot+' та феъл. Феълни босинг — 12 нарсаси ва тўлиқ тусланиши очилади.</p>';
-    [].forEach.call($('#vl').querySelectorAll('.more'),function(b){b.onclick=function(e){e.stopPropagation();var g=+b.getAttribute('data-g');OPEN[g]=!OPEN[g];list()}});
+    $('#vl').innerHTML='<div class="tkl">'+G.map(function(g){
+      return '<div class="tk" onclick="tpOpen('+g.mi+')"><div class="tn">'+g.tn+'<small>'+(1+g.v.length)+' та феъл</small></div><div class="tv ar">'+v3(g.m)+'</div><span class="tg">›</span></div>'}).join('')+'</div>'+
+      '<p class="note c">Жами '+tot+' та феъл. Турни босинг — дарси, сарфи сағири ва феъллари очилади.</p>';
   }
   list();
 }

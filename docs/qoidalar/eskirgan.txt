@@ -34,3 +34,4 @@ re:sarfi sag'ir kartasi|bir qatorli sarfi sag'ir|`ssHtml\(\)`	sarf-reja 3.5 «Ko
 «Бу бобдаги турлар» jadvali	sarf-reja 3.5 «Ko'rinishi»: jadval emas — bosiladigan ro'yxat (02.12.2026)
 re:yonga surib keyingi shaklga|unda yonga surish — keyingi shakl	sarf-reja 3.5 (3): katakdan ochilgan jadval — faqat shu shakl, yorliq va surish yo'q; surish faqat «Феъллар»dan ochilganda (02.12.2026)
 re:«Маълум / Мажҳул» qoladi|majhulga o'tilsa nomi ham almashadi	sarf-reja 3.5 (5): ma'lum va majhul yonma-yon ikki ustun, tugma yo'q (02.12.2026)
+re:«Феъллар» ro'yxatidan ochilgan jadvalda|«Феъллар»dan ochilgan jadvalda yorliqlar	sarf-reja 3.11: «Феъллар»da tur bosiladi; fe'l — tur oynasidan, o'z sarfi sag'iri bilan; yorliqli jadval faqat qidiruv va to'g'ri manzildan (02.12.2026 kech)

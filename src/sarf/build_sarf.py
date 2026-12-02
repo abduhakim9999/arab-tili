@@ -57,6 +57,11 @@ AUD = json.load(open(os.path.join(HERE, 'audio.json'))) if os.path.exists(os.pat
 import shutil
 _od = os.path.dirname(sys.argv[1]) if len(sys.argv) > 1 else '/home/claude/arab-tili'
 for L in LESSONS:
+  ss = AUD.get(L['id'] + '/ss')   # sarfi sag'ir — o'z qisqa fayli (02.12.2026, ovoz_el.py yig_ss)
+  if ss:
+        L['ssau'] = ss
+        src = '/home/claude/arab-tili/align/out/' + ss['f'][5:]
+        if os.path.exists(src) and not os.path.exists(os.path.join(_od, ss['f'])): shutil.copy(src, os.path.join(_od, ss['f']))
   for x in L['models'] + L['verbs']:
         a = AUD.get(x['id'])
         if a:

@@ -47,7 +47,7 @@ def bogin(s):
 
 def prompt(f):
     ws = f.split()
-    if not last_vowel(ws[-1]) and not ws[-1].endswith('ًى'):   # ـًى (مَوْقًى) — tanvin, «-an» eshitilishi kerak
+    if not last_vowel(ws[-1]) and not ws[-1].endswith(('ًى', 'ًا')):   # ـًى (مَوْقًى), ـًا (ضَرْبًا) — tanvin, «-an» eshitilishi kerak
         return f
     p = []
     for w in ws:
@@ -145,5 +145,58 @@ def yig(bob, r):
     print('uzun (kesildi):', *uzun, sep='\n  ')
 
 
+# ---------- sarfi sag'ir (02.12.2026): bobning birinchi namunasidan 13 shakl, masdari bilan, alohida qisqa fayl ----------
+# Tartib va kalitlar sarf.tpl.html dagi SS bilan bir xil (kalit — bo'lim kodi; nahiy — 6-shakl, لَا تَفْعَلْ).
+SS = [('mm', 0), ('rm', 0), ('ms', None), ('foil', 0), ('maful', 0), ('jahd', 0), ('nafy', 0), ('amr', 0), ('ag', 0),
+      ('nahy', 6), ('zm', 0), ('ol', 0), ('tf', 0)]
+
+
+def reja_ss(bob):
+    import importlib
+    D = importlib.import_module('data_' + bob); m = D.MODELS[0]
+    a, j = plan(bob, m['r'])
+    F = {(k, i): f for k, i, f in a + j}
+    u = []
+    for k, i in SS:
+        f = unicodedata.normalize('NFC', m['ms']) if k == 'ms' else F.get((k, i))
+        if f: u.append({'n': len(u) + 1, 'k': k, 'f': f, 'p': prompt(f)})
+    d = os.path.join(ROOT, 'align', 'el', bob + 'ss'); os.makedirs(d, exist_ok=True)
+    pf = os.path.join(d, 'plan.json')
+    if os.path.exists(pf):
+        old = {x['k']: x for x in json.load(open(pf, encoding='utf-8'))['u']}
+        for x in u:
+            if x['k'] in old and old[x['k']].get('node') and old[x['k']]['f'] == x['f']: x['node'] = old[x['k']]['node']
+    json.dump({'r': m['r'], 'u': u}, open(pf, 'w', encoding='utf-8'), ensure_ascii=False)
+    print(pf, len(u), 'shakl:', ' | '.join(x['p'] for x in u))
+
+
+def yig_ss(bob):
+    """align/el/<bob>ss/all.mp3 + S.txt (sandbox usuli) → align/out/<bob>ss-e.mp3, audio.json «<bob>/ss»: {kod: [bosh, oxir]}."""
+    os.chdir(ROOT)
+    d = os.path.join('align', 'el', bob + 'ss')
+    P = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
+    A = pcm(os.path.join(d, 'all.mp3')); S = list(map(int, open(os.path.join(d, 'S.txt')).read().split()))
+    assert len(S) == len(P['u']) and sum(S) == len(A), ('S.txt / all.mp3 mos emas', len(S), sum(S), len(A))
+    o = [0]
+    for n_ in S: o.append(o[-1] + n_)
+    parts, seg, t, uzun = [], {}, 0.0, []
+    for x, k in zip(P['u'], range(len(S))):
+        y, cut = kes(A[o[k]:o[k + 1]])
+        if cut: uzun.append('%d %s' % (x['n'], x['f']))
+        if parts: parts.append(np.zeros(int(GAPB * SR), np.float32)); t += GAPB
+        seg[x['k']] = [round(t + PAD, 2), round(t + len(y) / SR - PAD, 2)]
+        parts.append(y); t += len(y) / SR
+    parts.append(np.zeros(int(0.3 * SR), np.float32))
+    out = os.path.join('align', 'out', bob + 'ss-e.mp3')
+    raw = (np.concatenate(parts) * 32767).clip(-32768, 32767).astype(np.int16).tobytes()
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-',
+                    '-c:a', 'libmp3lame', '-b:a', '48k', out], input=raw, check=True)
+    AU = json.load(open(os.path.join(HERE, 'audio.json'), encoding='utf-8'))
+    AU[bob + '/ss'] = {'f': 'sarf-%sss-e.mp3' % bob, 's': seg}
+    json.dump(AU, open(os.path.join(HERE, 'audio.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    print(bob + '/ss', out, '%.1f s' % t, len(seg), 'shakl; uzun (kesildi):', uzun or "yo'q")
+
+
 if __name__ == '__main__':
-    {'reja': reja, 'yig': yig}[sys.argv[1]](sys.argv[2], sys.argv[3])
+    if sys.argv[1] in ('reja_ss', 'yig_ss'): {'reja_ss': reja_ss, 'yig_ss': yig_ss}[sys.argv[1]](sys.argv[2])
+    else: {'reja': reja, 'yig': yig}[sys.argv[1]](sys.argv[2], sys.argv[3])

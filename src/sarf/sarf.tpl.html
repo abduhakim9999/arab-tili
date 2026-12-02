@@ -247,17 +247,27 @@ if(TTS)try{TTS.getVoices();TTS.onvoiceschanged=function(){}}catch(e){}
 function audioOf(v,cat,i){var a=v.au&&v.au.s[cat];return a&&a[i]?a[i]:null}
 function canSay(v,cat){var a=v.au&&v.au.s[cat];return (a&&a.length==v.T[cat].length&&a.every(Boolean))||!!arVoice()}
 var AUF='';
+/* to'xtash nuqtasi (02.12.2026): shakl oxiridan +0,3 s, lekin fayldagi KEYINGI shakl boshidan (boshqa bo'lim bo'lsa ham) 0,06 s oldin —
+   aks holda ma'lum oxirida majhulning boshi eshitilardi. Tekshiruv RAF va 30 ms taymer bilan (biri sekinlashsa ham to'xtaydi). */
+function stA(a){if(!a._st){var s=[];Object.keys(a.s).forEach(function(k){var x=a.s[k];(typeof x[0]=='number'?[x]:x).forEach(function(g){if(g)s.push(g[0])})});
+  a._st=s.sort(function(p,q){return p-q})}return a._st}
+function cutAt(a,e){var s=stA(a),nx=Infinity;for(var i=0;i<s.length;i++)if(s[i]>e+.01){nx=s[i];break}return Math.max(e+.02,Math.min(e+.3,nx-.06))}
+var TCK=0;
+function watch(end,fin){clearInterval(TCK);function ok(){if(!AU)return true;if(AU.ended){clearInterval(TCK);fin&&fin();return true}
+    if(AU.paused){clearInterval(TCK);return true}
+    if(AU.currentTime>=end){AU.pause();clearInterval(TCK);cancelAnimationFrame(RAF);fin&&fin();return true}return false}
+  TCK=setInterval(ok,30);(function w(){if(!ok())RAF=requestAnimationFrame(w)})()}
+function playSeg(a,seg,done){au({au:a});AU.currentTime=Math.max(0,seg[0]-.04);var p=AU.play();if(p&&p.catch)p.catch(function(){});
+  watch(cutAt(a,seg[1]),done)}
 function say(v,cat,i,done){
   stopSay();var seg=audioOf(v,cat,i),f=P(v.T[cat][i],v.r||'');
-  if(seg){au(v);var a=v.au.s[cat],nx=a[i+1]?a[i+1][0]:seg[1]+.5,end=Math.max(seg[1]+.12,Math.min(nx-.03,seg[1]+.45));
-    AU.currentTime=Math.max(0,seg[0]-.04);var p=AU.play();if(p&&p.catch)p.catch(function(){});
-    (function w(){if(AU.paused)return;if(AU.currentTime>=end){AU.pause();done&&done();return}RAF=requestAnimationFrame(w)})();return}
+  if(seg){playSeg(v.au,seg,done);return}
   var vo=arVoice();if(!vo){done&&setTimeout(done,600);return}
   var u=new SpeechSynthesisUtterance(f);u.voice=vo;u.lang=vo.lang;u.rate=.8;u.onend=function(){done&&done()};TTS.speak(u);
 }
 var RAF=0;
 function au(v){if(!AU||AUF!=v.au.f){if(AU)AU.pause();AU=new Audio(v.au.f);AU.preload='auto';AUF=v.au.f}return AU}
-function stopSay(){clearTimeout(AUt);cancelAnimationFrame(RAF);if(AU)AU.pause();try{TTS&&TTS.cancel()}catch(e){}}
+function stopSay(){clearTimeout(AUt);cancelAnimationFrame(RAF);clearInterval(TCK);if(AU)AU.pause();try{TTS&&TTS.cancel()}catch(e){}}
 
 /* ---------- bosh sahifa ---------- */
 function home(){
@@ -344,7 +354,8 @@ function ssMark(i){var I=ssItems();[].forEach.call(document.querySelectorAll('.s
 function ssOpen(c){ssStop();sheet(ssM(),c)}
 function sayTxt(t,done){stopSay();var vo=arVoice();if(!vo){done&&setTimeout(done,300);return}
   var u=new SpeechSynthesisUtterance(t);u.voice=vo;u.lang=vo.lang;u.rate=.8;u.onend=function(){done&&done()};TTS.speak(u)}
-function ssSay(i,done){var x=ssItems()[i],m=ssM();if(x[0]=='ms')sayTxt(m.ms,done);else say(m,x[0],x[2]||0,done)}
+function ssSay(i,done){var x=ssItems()[i],m=ssM(),a=CUR.ssau,g=a&&a.s[x[0]];stopSay();if(g){playSeg(a,g,done);return}
+  if(x[0]=='ms')sayTxt(m.ms,done);else say(m,x[0],x[2]||0,done)}
 function ssStop(){SSP=false;stopSay();var b=$('#ssP');if(b)b.textContent='▶ Ўқиб бериш'}
 function ssBind(){
   [].forEach.call(document.querySelectorAll('.ssl span'),function(s){s.onclick=function(){ssStop();var i=+s.getAttribute('data-i');ssMark(i);ssSay(i)}});
@@ -470,11 +481,11 @@ function mark(i){[].forEach.call(document.querySelectorAll('#sbd tr[data-i]'),fu
 function playAll(){
   var K=curK(),n=SV.T[K].length,i=0,A=SV.au&&SV.au.s[K];PLAY=true;$('#bP').textContent='■ Тўхтатиш';
   if(A&&A.length==n&&A.every(Boolean)){   /* yozilgan ovoz: uzluksiz o'qish, qatorlar ovozga ergashadi */
-    stopSay();au(SV);var cur=-1,end=A[n-1][1]+.35;AU.currentTime=Math.max(0,A[0][0]-.05);var p=AU.play();if(p&&p.catch)p.catch(function(){});
-    (function w(){if(!PLAY)return;var t=AU.currentTime,k=0;while(k+1<n&&t>=A[k+1][0]-.06)k++;
+    stopSay();au(SV);var cur=-1;AU.currentTime=Math.max(0,A[0][0]-.05);var p=AU.play();if(p&&p.catch)p.catch(function(){});
+    watch(cutAt(SV.au,A[n-1][1]),function(){PLAY=false;$('#bP').textContent='▶ Ўқиб бериш';mark(-1)});
+    (function w(){if(!PLAY||AU.paused)return;var t=AU.currentTime,k=0;while(k+1<n&&t>=A[k+1][0]-.06)k++;
       if(k!=cur){cur=k;mark(k);var tr=$('#sbd tr[data-i="'+k+'"]');if(tr)tr.scrollIntoView({block:'nearest',behavior:'smooth'})}
-      if(t>=end||AU.ended){AU.pause();PLAY=false;$('#bP').textContent='▶ Ўқиб бериш';mark(-1);return}
-      RAF=requestAnimationFrame(w)})();
+      requestAnimationFrame(w)})();
     return}
   (function nx(){if(!PLAY)return;if(i>=n){PLAY=false;$('#bP').textContent='▶ Ўқиб бериш';mark(-1);return}
     mark(i);var tr=$('#sbd tr[data-i="'+i+'"]');if(tr)tr.scrollIntoView({block:'nearest',behavior:'smooth'});

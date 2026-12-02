@@ -1,0 +1,16 @@
+02.12.2026: «bitta aytish» usuli (src/sarf/ovoz_el.py reja_bir / bolak / yig_bir; texnikasi docs/texnik/07-fellar-sarf.md).
+Foydalanuvchi: alohida usulda qilinganlari (قال، أسر، وعد، وقي، بيع، ضرب، فرر، يسر) — «qolaversin»; qolgan 6 namuna — bitta aytishda.
+
+رَمَى (b1 رمي): 18 bo'limdan 7 tasi tayyor — plan.json da "gen" (generation_id): mm, mj, rm, foil, amr, nahy, nahyj.
+  Qolgan 11 tasi — 429 daily_generation_limit_reached: rj, maful, jahd, nafy, ag, agj, zm, ol, tf, jahdj, nafyj.
+  Ularning tugunlarida ("node") promptlar turibdi — faqat creative_run_flow_nodes (generations_count 1) qilinadi.
+  Flow: xf4yFC4zdAReMWeAyJYh, ovoz Hijazi fkqevZRU7Xj52dY1CTkq, eleven_v4.
+  Keyin: 18 bo'limni plan "b" tartibida sandbox'da ulash (src/sarf/sinov/sandbox_ulash.txt, P=rmyb N=18) → align/el/b1m-rmyb/all.mp3 + S.txt
+  → python3 src/sarf/ovoz_el.py yig_bir b1 رمي (har bo'lim: shakl soni, chegara; chegara manfiy — eshitib tekshirish; «TEKSHIR» — qayta generatsiya)
+  → python3 src/sarf/build_sarf.py <repo>/sarf.html → ishlatilmay qolgan eski edge-tts fayl (sarf-b1m?c.mp3) git rm
+  → sinov (sandbox_ulash.txt oxiri) → docs/sarf-reja.md 11-qator, CLAUDE.md Sarf yozuvi → commit, push (tayyor-sarf-ovoz-2).
+Qolgan 5 namuna (hammasi bitta aytishda, har biri ≈2 400 kredit, 18 generatsiya):
+  b1 روي ; b2 نصر ، أخذ ، ردد ، دعو — python3 src/sarf/ovoz_el.py reja_bir <bob> <o'zak> → 18 pool tuguniga (align/el/pool.json) prompt → run → yuqoridagidek.
+  (align/el/b1m-rwy, b2m-* dagi plan.json — eski alohida usul uchun, kerak emas.)
+Kunlik chegara: 02.12 da ikki marta tushdi (oralig'ida ≈20–40 daqiqa ishladi). 429 bo'lsa — qayta urinmay to'xtash, keyinroq.
+Joylash: tayyor-sarf-ovoz-2 — tayyor-sarf-ss-tez ustiga qurilgan, ikkalasi birga «joyla»da.

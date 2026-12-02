@@ -147,6 +147,7 @@ def yig(bob, r):
 
 # ---------- sarfi sag'ir (02.12.2026): bobning birinchi namunasidan 13 shakl, masdari bilan, alohida qisqa fayl ----------
 # Tartib va kalitlar sarf.tpl.html dagi SS bilan bir xil (kalit — bo'lim kodi; nahiy — 6-shakl, لَا تَفْعَلْ).
+GAP_SS = 0.2   # shakllar orasi, s — yodlash uchun tezroq (02.12.2026, foydalanuvchi: «sal tezroq o'qish kerak»)
 SS = [('mm', 0), ('rm', 0), ('ms', None), ('foil', 0), ('maful', 0), ('jahd', 0), ('nafy', 0), ('amr', 0), ('ag', 0),
       ('nahy', 6), ('zm', 0), ('ol', 0), ('tf', 0)]
 
@@ -183,20 +184,123 @@ def yig_ss(bob):
     for x, k in zip(P['u'], range(len(S))):
         y, cut = kes(A[o[k]:o[k + 1]])
         if cut: uzun.append('%d %s' % (x['n'], x['f']))
-        if parts: parts.append(np.zeros(int(GAPB * SR), np.float32)); t += GAPB
+        if parts: parts.append(np.zeros(int(GAP_SS * SR), np.float32)); t += GAP_SS
         seg[x['k']] = [round(t + PAD, 2), round(t + len(y) / SR - PAD, 2)]
         parts.append(y); t += len(y) / SR
     parts.append(np.zeros(int(0.3 * SR), np.float32))
-    out = os.path.join('align', 'out', bob + 'ss-e.mp3')
+    out = os.path.join('align', 'out', bob + 'ss-t.mp3')
     raw = (np.concatenate(parts) * 32767).clip(-32768, 32767).astype(np.int16).tobytes()
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-',
                     '-c:a', 'libmp3lame', '-b:a', '48k', out], input=raw, check=True)
     AU = json.load(open(os.path.join(HERE, 'audio.json'), encoding='utf-8'))
-    AU[bob + '/ss'] = {'f': 'sarf-%sss-e.mp3' % bob, 's': seg}
+    AU[bob + '/ss'] = {'f': 'sarf-%sss-t.mp3' % bob, 's': seg}
     json.dump(AU, open(os.path.join(HERE, 'audio.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     print(bob + '/ss', out, '%.1f s' % t, len(seg), 'shakl; uzun (kesildi):', uzun or "yo'q")
 
 
+
+
+# ---------- bitta aytish (02.12.2026, foydalanuvchi: «to'xtamasdan aytib ketaveradigan qilsak… vergulni olib tashlab»;
+# sinovdan keyin: «yaxshi aytilgan»; oldin alohida qilinganlari — «qolaversin») ----------
+# Har bo'lim (mm, mj, rm …) — BITTA generatsiya: shakllar bo'sh joy bilan, vergulsiz, arabcha matn.
+# Oxiriga bo'limning birinchi shakli yana qo'shiladi (gap oxiridagi so'z vaqf bo'lib qolmasin), yig'ishda kesiladi.
+# Shakllar jimlik bo'yicha ajratiladi: shakllar soni (+1 qo'shimcha) yoki so'zlar soni bilan mos chiqqan eng katta chegara;
+# «t» portlashi kabi 0,14 s dan qisqa bo'lak oldingisiga qo'shiladi. Mos kelmasa — bo'lim «TEKSHIR» (qayta generatsiya).
+JIM = -40      # dB, 10 ms ramka
+def reja_bir(bob, r):
+    a, j = plan(bob, r); items = a + j
+    B = []
+    for k, i, f in items:
+        if not B or B[-1]['k'] != k: B.append({'k': k, 'f': []})
+        B[-1]['f'].append(f)
+    for x in B: x['p'] = ' '.join(x['f'] + [x['f'][0]])
+    d = os.path.join(ROOT, 'align', 'el', nom(bob, r) + 'b'); os.makedirs(d, exist_ok=True)
+    json.dump({'items': items, 'b': B}, open(os.path.join(d, 'plan.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    print(d, len(B), "bo'lim,", sum(len(x['p']) for x in B), 'harf')
+
+
+def bolak(y, forms):
+    """Bo'lim klipini shakllarga ajratadi → ([(bosh, oxir)] s, chegara); qo'shimcha oxirgi shakl tashlanadi; bo'lmasa (None, None).
+    1) jimlik chegarasi 0,45 → 0,10 s: bo'laklar soni = shakllar (+1) yoki so'zlar soniga teng bo'lsa — tayyor;
+    2) bo'lmasa: bitta-ikkita kam chiqqan eng katta chegarada eng uzun bo'lak (mediana × 1,6 dan uzun) o'rtasidagi
+       eng past energiya nuqtasidan bo'linadi (ikki shakl orasida pauza qilmay ketgan joy)."""
+    fr = int(SR * 0.01); n = len(y) // fr
+    db = 20 * np.log10(np.sqrt(np.mean(y[:n * fr].reshape(n, fr) ** 2, axis=1)) + 1e-9)
+    on = db > JIM
+    fw = [len(f.split()) for f in forms] + [len(forms[0].split())]
+    def ajrat(thr):
+        seg, st, sil, en = [], None, 0, 0
+        for i in range(n):
+            if on[i]:
+                if st is None: st = i
+                sil, en = 0, i
+            elif st is not None:
+                sil += 1
+                if sil >= thr: seg.append([st, en + 1]); st = None
+        if st is not None: seg.append([st, en + 1])
+        m = []
+        for s in seg:                       # qisqa portlash («t») — oldingisiga
+            if m and s[1] - s[0] < 14 and s[0] - m[-1][1] < 25: m[-1][1] = s[1]
+            else: m.append(s)
+        return m
+    def mos(m):
+        if len(m) == len(fw): return m
+        if len(m) == sum(fw):
+            g, p = [], 0
+            for w in fw: g.append([m[p][0], m[p + w - 1][1]]); p += w
+            return g
+    zaxira = None
+    for thr in range(45, 9, -1):
+        m = ajrat(thr); g = mos(m)
+        if g: return [(s * 0.01, e * 0.01) for s, e in g[:-1]], thr * 0.01
+        if zaxira is None and len(fw) - 2 <= len(m) < len(fw): zaxira = (thr, m)
+    if zaxira:
+        thr, m = zaxira; m = [list(x) for x in m]
+        while len(m) < len(fw):
+            d = [e - s for s, e in m]; med = sorted(d)[len(d) // 2]; k = int(np.argmax(d))
+            if d[k] < 1.6 * med: return None, None
+            s, e = m[k]; a0, a1 = s + (e - s) * 3 // 10, s + (e - s) * 7 // 10
+            c = a0 + int(np.argmin(db[a0:a1]))
+            m[k:k + 1] = [[s, c], [c + 1, e]]
+        return [(s * 0.01, e * 0.01) for s, e in m[:-1]], -thr * 0.01   # manfiy — bo'lib topilgan, tekshirish kerak
+    return None, None
+
+
+def yig_bir(bob, r):
+    os.chdir(ROOT)
+    n = nom(bob, r); d = os.path.join('align', 'el', n + 'b')
+    P = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
+    A = pcm(os.path.join(d, 'all.mp3')); S = list(map(int, open(os.path.join(d, 'S.txt')).read().split()))
+    assert len(S) == len(P['b']) and sum(S) == len(A), ('S.txt / all.mp3 mos emas', len(S), sum(S), len(A))
+    o = np.cumsum([0] + S)
+    parts, seg, t, xato = [], {}, 0.0, []
+    for q, x in enumerate(P['b']):
+        y = A[o[q]:o[q + 1]]
+        b, thr = bolak(y, x['f'])
+        if b is None: xato.append(x['k']); continue
+        a0 = max(0, int((b[0][0] - PAD) * SR)); a1 = min(len(y), int((b[-1][1] + PAD) * SR))
+        if parts: parts.append(np.zeros(int(GAPB * SR), np.float32)); t += GAPB
+        for s, e in b: seg.setdefault(x['k'], []).append([round(t + s - a0 / SR, 2), round(t + e - a0 / SR, 2)])
+        parts.append(y[a0:a1]); t += (a1 - a0) / SR
+        dur = [e - s for s, e in b]
+        print('%-6s %2d shakl, chegara %.2f s, shakl %.2f–%.2f s' % (x['k'], len(b), thr, min(dur), max(dur)))
+    if xato:
+        print("TEKSHIR (ajratib bo'lmadi):", *xato); return
+    parts.append(np.zeros(int(0.3 * SR), np.float32))
+    out = os.path.join('align', 'out', n + 'b.mp3')
+    raw = (np.concatenate(parts) * 32767).clip(-32768, 32767).astype(np.int16).tobytes()
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(SR), '-ac', '1', '-i', '-',
+                    '-c:a', 'libmp3lame', '-b:a', '48k', out], input=raw, check=True)
+    key = '%s/m-%s' % (bob, r)
+    AU = json.load(open(os.path.join(HERE, 'audio.json'), encoding='utf-8'))
+    AU[key] = {'f': 'sarf-%sb.mp3' % n, 's': seg}
+    json.dump(AU, open(os.path.join(HERE, 'audio.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    PL = json.load(open(os.path.join(HERE, 'aud_plan.json'), encoding='utf-8'))
+    PL[n] = P['items']
+    json.dump(PL, open(os.path.join(HERE, 'aud_plan.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+    print(key, out, '%.1f s' % t)
+
+
 if __name__ == '__main__':
     if sys.argv[1] in ('reja_ss', 'yig_ss'): {'reja_ss': reja_ss, 'yig_ss': yig_ss}[sys.argv[1]](sys.argv[2])
-    else: {'reja': reja, 'yig': yig}[sys.argv[1]](sys.argv[2], sys.argv[3])
+    else: {'reja': reja, 'yig': yig, 'reja_bir': reja_bir, 'yig_bir': yig_bir}[sys.argv[1]](sys.argv[2], sys.argv[3])

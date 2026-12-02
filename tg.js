@@ -406,10 +406,12 @@
     ['#vo', function (e) { e.querySelector('.vo-x').click(); }],                                     /* yo'riqnoma videosi (Vid.och, shu faylning oxirida) */
     ['.tour', function (e) { var x = e.querySelector('.tx'); if (x) x.click(); else e.remove(); }],   /* dars turi */
     ['#sh.on', function (e) { e.classList.remove('on'); }],                                              /* dars: so'z / izoh oynasi */
+    ['#tp.on', function (e) { var b = e.querySelector('.bk'); if (b) b.click(); }],                       /* sarf.html: tur oynasi (sarfi sag'ir; 02.12.2026) — jadval oynasi (#sh.on) undan oldin yopiladi */
     ['#yp', ESC],                                                                                         /* yol.html: dars, imtihon, kitob oynasi */
     ['#bd.on', ESC],                                                                                      /* yol.html: boblar ro'yxati */
     ['.hpop.on', function (e) { e.classList.remove('on'); var q = document.querySelector('.dh .q'); if (q) q.classList.remove('on'); }],
-    ['.spm.on', function (e) { e.classList.remove('on'); }],                                             /* pleyer tezligi */
+    ['.spm.on', function (e) { e.classList.remove('on'); }],
+    ['#nvs.on', function (e) { e.classList.remove('on'); }],                                             /* nahv.html: «Эъроб аломатлари» катак ойнаси (02.12.2026) */                                             /* pleyer tezligi */
     ['.opts.on', function () { var b = document.getElementById('shb'); if (b) b.click(); }],            /* tinglash.html: sozlamalar va «Дарслар» varag'i (02.12.2026) */
     ['#tqd', function (e) { e.click(); }],                                                                /* takror.html: oldingi kartani ko'rish → «Давом этиш» */
     ['body.tq-ses #yop, body.tq-ses #mq0', function (e) { e.click(); }]                                  /* takror.html: mashg'ulot (✕ kabi yopiladi, «Машқ» qoladi; javoblar har kartada saqlangan). 26.11.2026 */

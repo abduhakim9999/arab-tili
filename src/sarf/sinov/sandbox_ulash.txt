@@ -1,0 +1,18 @@
+ElevenLabs creative_execute_sandbox buyrug'i (session — har chatda yangi bo'lishi mumkin; inputs: generation_id → filename "<P>NNN.mp3", 20 tadan).
+Bitta aytish usulida P=rmyb, N=18 (bo'limlar plan.json "b" tartibida), alohida usulda P=<qisqa nom>, N=noyob shakllar soni.
+1) har 20 talik: cd /workspace && mkdir -p c && cp in/<P>*.mp3 c/ && ls c | grep -c '^<P>'
+2) oxirida (natija: UZUN ro'yxati + S.txt uchun sonlar; $OUT dagi flac → creative_get_available_assets preview_url → curl → align/el/<nom>/all.mp3):
+cd /workspace && P=<P> N=<N> python3 - <<'PY'
+import os, subprocess, numpy as np, soundfile as sf
+P=os.environ['P']; N=int(os.environ['N'])
+S=[]; parts=[]; uz=[]
+for i in range(N):
+    f='c/%s%03d.mp3'%(P,i)
+    b=subprocess.run(['ffmpeg','-v','error','-i',f,'-f','s16le','-ac','1','-ar','24000','-'],capture_output=True).stdout
+    a=np.frombuffer(b,np.int16); S.append(len(a)); parts.append(a)
+    if len(a)>48000: uz.append('%d %.2f'%(i,len(a)/24000))
+sf.write(os.path.join(os.environ['OUT'],P+'-all.flac'),np.concatenate(parts),24000,subtype='PCM_16')
+print('UZUN',uz); print(' '.join(map(str,S)))
+PY
+(«UZUN» — faqat alohida usulda ma'noli; bitta aytishda bo'lim 6–20 s bo'ladi.)
+Sinov: python3 src/sarf/sinov/rserve.py <repo> 8766 (Range qo'llaydigan server), keyin t_play.py 'b1/m-رمي', t_ovoz.py (Playwright).

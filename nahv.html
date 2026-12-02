@@ -30,22 +30,54 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-appl
 .nv-tabs button.on{background:var(--tint);color:var(--ac);font-weight:700}
 .nv-g{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mu);margin:18px 2px 8px;text-transform:uppercase}
 .nv-c{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:12px 14px 14px;margin:0 0 12px;box-shadow:var(--sh)}
-/* 1-ёрлиқ: сўз турига кўра */
-.nv-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;margin:0 0 8px}
-.nv-h h2{font-size:16px;margin:0;line-height:1.7}
+/* 1-ёрлиқ: сўз турига кўра (02.12.2026, фойдаланувчи: «ҳаммаси бир-бирига ўхшаб кўзни чалғитяпти» → 2-макет → «Ha»):
+   исм ва музорий феъл — алоҳида жадвал; бир хил катаклар қўшилади; ранг битта маънода — асл аломат ўрнида бошқаси (--fb/--fx);
+   ҳаракат нуқтали доирача устида (◌ُ); катак босилса — пастдан ойна (#nvs) */
+.nv-lc{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--mu);margin:0 2px 10px}
+.nv-lc i{width:14px;height:14px;border-radius:4px;background:var(--bg);border:1px solid var(--bd)}
+.nv-lc i.f{background:var(--fb);border-color:transparent;margin-left:10px}
+.nv-c{--fb:#fbe7dc;--fx:#9a3b1b}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .nv-c,:root:not([data-theme="light"]) .nv-lc,:root:not([data-theme="light"]) #nvs{--fb:rgba(235,120,80,.22);--fx:#ffb596}}
+:root[data-theme="dark"] .nv-c,:root[data-theme="dark"] .nv-lc,:root[data-theme="dark"] #nvs{--fb:rgba(235,120,80,.22);--fx:#ffb596}
+.nv-lc,#nvs{--fb:#fbe7dc;--fx:#9a3b1b}
+.nv-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 10px;margin:0 0 6px}
+.nv-h h2{font-size:17px;margin:0;line-height:1.6}
 .nv-h .ar{font-size:19px;color:var(--mu);line-height:1.6}
-.nv-r{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.nv-k{position:relative;border-radius:12px;padding:9px 2px 10px;display:flex;flex-direction:column;align-items:center;gap:1px;text-align:center;overflow:hidden}
-.nv-k::before,.nv-gl::before{content:"";position:absolute;inset:0;background:var(--k);opacity:.1}
-.nv-k>*{position:relative}
-.nv-k .l{font-size:11.5px;line-height:16px;font-weight:700;letter-spacing:.06em;color:var(--k);text-transform:uppercase}
-.nv-k .p{font-size:17px;line-height:22px;height:22px;color:var(--mu)}
-.nv-k .a{font-size:24px;line-height:42px;white-space:nowrap}
-.nv-k .a b,.nv-i .ar b{font-weight:400;color:var(--k)}
-.nv-k .s{font-size:13px;line-height:17px;font-weight:600}
-.nv-n{font-size:13px;color:var(--mu);margin:10px 0 0;line-height:1.6}
-.nv-n .ar{font-size:18px;color:var(--tx);display:inline-block}
+.nv-t{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,64px);gap:5px;align-items:stretch}
+.nv-t .hd{font-size:12px;line-height:14px;font-weight:700;color:var(--k);text-align:center;padding-bottom:2px}
+.nv-t .hd i{display:block;width:8px;height:8px;border-radius:50%;background:var(--k);margin:0 auto 3px}
+.nv-t .nm{font-size:13.5px;line-height:1.3;display:flex;align-items:center;padding-right:4px}
+.nv-t .k{border:0;margin:0;font-family:inherit;border-radius:10px;background:var(--bg);color:var(--tx);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px 5px;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.nv-t .k.s2{grid-column:span 2}
+.nv-t .k.f{background:var(--fb);color:var(--fx)}
+.nv-t .k b{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-weight:400;font-size:28px;line-height:38px}
+.nv-t .k b.y{font-family:inherit;font-size:20px}
+.nv-t .k small{font-size:11px;line-height:13px;color:var(--mu)}
+.nv-t .k.f small{color:var(--fx)}
+.nv-t .k:active{transform:scale(.97)}
+.nv-q{margin:12px 0 0;padding:10px 0 0;border-top:1px solid var(--bd)}
+.nv-q p{font-size:13px;line-height:1.55;color:var(--mu);margin:0 0 4px}
+.nv-q .ar{font-size:18px;color:var(--tx);display:inline-block}
+/* пастдан чиқадиган ойна */
+#nvs{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.38);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .18s}
+#nvs.on{opacity:1;pointer-events:auto}
+#nvs .p{width:100%;max-width:560px;background:var(--cd);border-radius:20px 20px 0 0;padding:8px 18px calc(20px + env(safe-area-inset-bottom));transform:translateY(24px);transition:transform .18s;max-height:80vh;overflow:auto}
+#nvs.on .p{transform:none}
+#nvs .gr{width:38px;height:4px;border-radius:2px;background:var(--bd);margin:0 auto 10px}
+#nvs .x{float:right;width:36px;height:36px;border:0;border-radius:10px;background:var(--bg);color:var(--mu);font-size:18px;cursor:pointer}
+#nvs .tp{font-size:12.5px;color:var(--mu)}
+#nvs h3{font-size:18px;margin:0 0 8px;line-height:1.4}
+#nvs .ex{display:flex;flex-wrap:wrap;justify-content:center;gap:0 22px;direction:rtl}
+#nvs .ex .ar{font-size:30px;line-height:1.7}
+#nvs .ex .ar b{font-weight:400;color:var(--fx)}
+#nvs .ex .ar.a b{color:var(--ac)}
+#nvs .ex .ar i{font-style:normal;font-size:.72em;color:var(--mu)}
+#nvs .iz{text-align:center;font-size:14px;color:var(--fx);margin:2px 0 6px}
+#nvs .iz.a{color:var(--mu)}
+#nvs .nv-n{font-size:13.5px;color:var(--mu);line-height:1.6;margin:10px 0 0;padding-top:10px;border-top:1px solid var(--bd)}
+#nvs .nv-n .ar{font-size:18px;color:var(--tx);display:inline-block}
 /* 2-ёрлиқ: ҳолат бўйича */
+.nv-gl::before{content:"";position:absolute;inset:0;background:var(--k);opacity:.1}
 .nv-ch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
 .nv-ch h2{font-size:20px;line-height:1.3;margin:0;color:var(--k);display:flex;align-items:center;gap:8px}
 .nv-ch h2 i{width:10px;height:10px;border-radius:50%;background:var(--k)}
@@ -77,6 +109,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-appl
 <div class="nv-tabs"><button type="button" id="tA" class="on" aria-pressed="true">Сўз турига кўра</button><button type="button" id="tB" aria-pressed="false">Ҳолат бўйича</button></div>
 <div id="pA"></div>
 <div id="pB" hidden></div>
+<div id="nvs" role="dialog" aria-modal="true"><div class="p"><div class="gr"></div><button type="button" class="x" aria-label="Ёпиш">✕</button><div id="nvsi"></div></div></div>
 </div>
 <script>
 /* Эъроб аломатлари жадвали (11.11.2026). Маълумот битта жойда (W) — иккала ёрлиқ шундан чизилади.
@@ -92,24 +125,22 @@ var S={zamma:['замма','ـُ','ҳаракат'],fatha:['фатҳа','ـَ','
        hazf:['ҳазф','∅','ҳарф ёки нун тушади']};
 var ASL={R:'zamma',N:'fatha',J:'kasra',Z:'sukun'};
 var ORD={R:['zamma','vov','alif','nun'],N:['fatha','alif','kasra','yo','hazf'],J:['kasra','yo','fatha'],Z:['sukun','hazf']};
-/* сўз турлари. c: [ҳолат, аломат, катакдаги ёзув, олд ҳарф, мисол ([..] — аломат ҳарфи), «Ҳолат бўйича»да кўрсатилмасин] */
+/* сўз турлари. t: гуруҳ (a — асл, b — бир ҳолатда бошқача, h — ҳарф билан; ҳозир фақат белги); c: [ҳолат, аломат, катакдаги ёзув, олд ҳарф, мисол ([..] — аломат ҳарфи), «Ҳолат бўйича»да кўрсатилмасин] */
 var W=[
- {g:'Ҳаракат билан эъробланади'},
- {uz:'Муфрад исм',ar:'الْمُفْرَدُ',c:[['R','zamma','замма','','الْمُعَلِّ[مُ]'],['N','fatha','фатҳа','','الْمُعَلِّ[مَ]'],['J','kasra','касра','','الْمُعَلِّ[مِ]']]},
- {uz:'Жам таксир',ar:'جَمْعُ التَّكْسِيرِ',c:[['R','zamma','замма','','الرِّجَا[لُ]'],['N','fatha','фатҳа','','الرِّجَا[لَ]'],['J','kasra','касра','','الرِّجَا[لِ]']]},
- {uz:'Жам муаннас солим',ar:'جَمْعُ الْمُؤَنَّثِ السَّالِمُ',c:[['R','zamma','замма','','الْمُسْلِمَا[تُ]'],['N','kasra','касра','','الْمُسْلِمَا[تِ]'],['J','kasra','касра','','الْمُسْلِمَا[تِ]']]},
- {uz:'Ғайри мунсариф исм',ar:'الْمَمْنُوعُ مِنَ الصَّرْفِ',c:[['R','zamma','замма','','أَحْمَ[دُ]',1],['N','fatha','фатҳа','','أَحْمَ[دَ]',1],['J','fatha','фатҳа','','أَحْمَ[دَ]']],
+ {t:'a',uz:'Муфрад исм',ar:'الْمُفْرَدُ',c:[['R','zamma','замма','','الْمُعَلِّ[مُ]'],['N','fatha','фатҳа','','الْمُعَلِّ[مَ]'],['J','kasra','касра','','الْمُعَلِّ[مِ]']]},
+ {t:'a',uz:'Жам таксир',ar:'جَمْعُ التَّكْسِيرِ',c:[['R','zamma','замма','','الرِّجَا[لُ]'],['N','fatha','фатҳа','','الرِّجَا[لَ]'],['J','kasra','касра','','الرِّجَا[لِ]']]},
+ {t:'b',uz:'Жам муаннас солим',ar:'جَمْعُ الْمُؤَنَّثِ السَّالِمُ',c:[['R','zamma','замма','','الْمُسْلِمَا[تُ]'],['N','kasra','касра','','الْمُسْلِمَا[تِ]'],['J','kasra','касра','','الْمُسْلِمَا[تِ]']]},
+ {t:'b',uz:'Ғайри мунсариф исм',ar:'الْمَمْنُوعُ مِنَ الصَّرْفِ',c:[['R','zamma','замма','','أَحْمَ[دُ]',1],['N','fatha','фатҳа','','أَحْمَ[دَ]',1],['J','fatha','фатҳа','','أَحْمَ[دَ]']],
   n:'Танвин олмайди. <span class="ar">ال</span> билан келса ёки музоф бўлса, жарда касра олади: <span class="ar">فِي الْمَسَاجِدِ</span>.'},
- {uz:'Музорий феъл · охири соғлом',ar:'الْمُضَارِعُ الصَّحِيحُ الْآخِرِ',c:[['R','zamma','замма','','يَكْتُ[بُ]'],['N','fatha','фатҳа','لَنْ','يَكْتُ[بَ]'],['Z','sukun','сукун','لَمْ','يَكْتُ[بْ]']],
+ {t:'a',uz:'Музорий феъл · охири соғлом',ar:'الْمُضَارِعُ الصَّحِيحُ الْآخِرِ',c:[['R','zamma','замма','','يَكْتُ[بُ]'],['N','fatha','фатҳа','لَنْ','يَكْتُ[بَ]'],['Z','sukun','сукун','لَمْ','يَكْتُ[بْ]']],
   n:'Охирига ҳеч нарса уланмаган музорий феъл.'},
- {uz:'Музорий феъл · охири иллатли',ar:'الْمُضَارِعُ الْمُعْتَلُّ الْآخِرِ',c:[['R','zamma','тақдирий замма','','يَدْعُو',1],['N','fatha','фатҳа','لَنْ','يَدْعُ[وَ]',1],['Z','hazf','ҳарф тушади','لَمْ','يَدْعُ']],
+ {t:'b',uz:'Музорий феъл · охири иллатли',ar:'الْمُضَارِعُ الْمُعْتَلُّ الْآخِرِ',c:[['R','zamma','тақдирий замма','','يَدْعُو',1],['N','fatha','фатҳа','لَنْ','يَدْعُ[وَ]',1],['Z','hazf','ҳарф тушади','لَمْ','يَدْعُ']],
   n:'Жазмда иллат ҳарфи тушади: <span class="ar">لَمْ يَرْمِ، لَمْ يَسْعَ</span>. Охири алиф бўлса, насбда ҳам фатҳа тақдирий: <span class="ar">لَنْ يَسْعَى</span>.'},
- {g:'Ҳарф билан эъробланади'},
- {uz:'Тасния',ar:'الْمُثَنَّى',c:[['R','alif','алиф','','الْمُسْلِمَ[ا]نِ'],['N','yo','йо','','الْمُسْلِمَ[يْ]نِ'],['J','yo','йо','','الْمُسْلِمَ[يْ]نِ']]},
- {uz:'Жам музаккар солим',ar:'جَمْعُ الْمُذَكَّرِ السَّالِمُ',c:[['R','vov','вов','','الْمُسْلِمُ[و]نَ'],['N','yo','йо','','الْمُسْلِمِ[ي]نَ'],['J','yo','йо','','الْمُسْلِمِ[ي]نَ']]},
- {uz:'Беш исм',ar:'الْأَسْمَاءُ الْخَمْسَةُ',c:[['R','vov','вов','','أَبُ[و]كَ'],['N','alif','алиф','','أَبَ[ا]كَ'],['J','yo','йо','','أَبِ[ي]كَ']],
+ {t:'h',uz:'Тасния',ar:'الْمُثَنَّى',c:[['R','alif','алиф','','الْمُسْلِمَ[ا]نِ'],['N','yo','йо','','الْمُسْلِمَ[يْ]نِ'],['J','yo','йо','','الْمُسْلِمَ[يْ]نِ']]},
+ {t:'h',uz:'Жам музаккар солим',ar:'جَمْعُ الْمُذَكَّرِ السَّالِمُ',c:[['R','vov','вов','','الْمُسْلِمُ[و]نَ'],['N','yo','йо','','الْمُسْلِمِ[ي]نَ'],['J','yo','йо','','الْمُسْلِمِ[ي]نَ']]},
+ {t:'h',uz:'Беш исм',ar:'الْأَسْمَاءُ الْخَمْسَةُ',c:[['R','vov','вов','','أَبُ[و]كَ'],['N','alif','алиф','','أَبَ[ا]كَ'],['J','yo','йо','','أَبِ[ي]كَ']],
   n:'<span class="ar">أَبٌ، أَخٌ، حَمٌ، فُو، ذُو</span> — музоф бўлганда.'},
- {uz:'Афъоли хамса',ar:'الْأَفْعَالُ الْخَمْسَةُ',c:[['R','nun','нун сақланади','','يَكْتُبُو[نَ]'],['N','hazf','нун тушади','لَنْ','يَكْتُبُوا'],['Z','hazf','нун тушади','لَمْ','يَكْتُبُوا']],
+ {t:'h',uz:'Афъоли хамса',ar:'الْأَفْعَالُ الْخَمْسَةُ',c:[['R','nun','нун сақланади','','يَكْتُبُو[نَ]'],['N','hazf','нун тушади','لَنْ','يَكْتُبُوا'],['Z','hazf','нун тушади','لَمْ','يَكْتُبُوا']],
   n:'<span class="ar">يَفْعَلَانِ، تَفْعَلَانِ، يَفْعَلُونَ، تَفْعَلُونَ، تَفْعَلِينَ</span>'}
 ];
 function wd(t){return t.replace(/\[([^\]]+)\]/g,'<b>$1</b>')}
@@ -118,20 +149,58 @@ function drawLg(){
   var h='';['R','N','J','Z'].forEach(function(c){h+='<span style="--k:'+K[c][3]+'"><i></i><b>'+lo(K[c][0])+'</b></span>'});
   document.getElementById('lg').innerHTML=h;
 }
+/* 1-ёрлиқ: икки жадвал — исм (R N J) ва музорий феъл (R N Z). Маълумот W дан. */
+var JD=[['Исм','الِاسْمُ',['R','N','J']],['Музорий феъл','الْفِعْلُ الْمُضَارِعُ',['R','N','Z']]];
+var QA=[['Тасния ва солим жамларда насб жарга ўхшайди.','Ғайри мунсарифда, аксинча, жар насбга ўхшайди.','Беш исмда замма вовга, фатҳа алифга, касра йога айланади: <span class="ar" lang="ar">أَبُوكَ، أَبَاكَ، أَبِيكَ</span>'],
+        ['Охири иллатли бўлса, жазмда ўша ҳарф тушади.','Афъоли хамсада нун бор — раф, нун йўқ — насб ёки жазм.']];
+var KT=[];                       /* катаклар: [номлар, ҳолат катаклари [[w, x]…], w рўйхати] — ойна учун */
+function asl(x){return ASL[x[0]]===x[1]}
+/* феъл жадвалида «Музорий феъл · » такрорланмайди */
+function qs(t){var m=t.match(/^Музорий феъл · (.*)$/);return m?m[1].charAt(0).toUpperCase()+m[1].slice(1):t}
+function bel(s){var g=S[s][1];return s==='hazf'?'<b class="y">∅</b>':S[s][2].indexOf('ҳаракат')===0?'<b>◌'+g.slice(-1)+'</b>':'<b>'+g+'</b>'}
 function drawA(){
-  var h='';
-  W.forEach(function(w){
-    if(w.g){h+='<div class="nv-g">'+w.g+'</div>';return}
-    var vp=w.c.some(function(x){return x[3]});
-    h+='<section class="nv-c"><div class="nv-h"><h2>'+w.uz+'</h2><span class="ar" lang="ar">'+w.ar+'</span></div><div class="nv-r">';
-    w.c.forEach(function(x){
-      h+='<div class="nv-k" style="--k:'+K[x[0]][3]+'"><span class="l">'+K[x[0]][0]+'</span>'+(vp?'<span class="p ar" lang="ar">'+(x[3]||'')+'</span>':'')+
-        '<span class="a ar" lang="ar">'+wd(x[4])+'</span><span class="s">'+x[2]+'</span></div>';
+  var h='<div class="nv-lc"><i></i><span>асл аломат</span><i class="f"></i><span>ўрнида бошқаси</span></div>';KT=[];
+  JD.forEach(function(j,ji){
+    h+='<section class="nv-c"><div class="nv-h"><h2>'+j[0]+'</h2><span class="ar" lang="ar">'+j[1]+'</span></div><div class="nv-t"><span></span>';
+    j[2].forEach(function(c){h+='<span class="hd" style="--k:'+K[c][3]+'"><i></i>'+K[c][0]+'</span>'});
+    var rows=[];
+    W.forEach(function(w){
+      if(w.c.some(function(x){return j[2].indexOf(x[0])<0}))return;
+      var sig=w.c.map(function(x){return x[0]+x[1]+x[2]}).join('|'),r=rows.filter(function(r){return r.sig===sig})[0];
+      if(r)r.ws.push(w);else rows.push({sig:sig,ws:[w]});
     });
-    h+='</div>'+(w.n?'<p class="nv-n">'+w.n+'</p>':'')+'</section>';
+    rows.forEach(function(r){
+      h+='<span class="nm"><span>'+r.ws.map(function(w){return '<span>'+qs(w.uz)+'</span>'}).join(', ')+'</span></span>';
+      var gs=[];
+      r.ws[0].c.forEach(function(x,i){var l=gs[gs.length-1];if(l&&l[0][1]===x[1]&&l[0][2]===x[2])l.push(x);else gs.push([x])});
+      gs.forEach(function(cs){
+        var f=cs.some(function(x){return !asl(x)}),n=KT.length;
+        KT.push({ws:r.ws,cs:cs});
+        h+='<button type="button" class="k'+(f?' f':'')+(cs.length>1?' s2':'')+'" data-k="'+n+'">'+bel(cs[0][1])+'<small>'+cs[0][2]+'</small></button>';
+      });
+    });
+    h+='</div><div class="nv-q">'+QA[ji].map(function(q){return '<p>'+q+'</p>'}).join('')+'</div></section>';
   });
   document.getElementById('pA').innerHTML=h;
 }
+/* ойна: қайси сўз тури, қайси ҳолат(лар), мисол(лар), нима ўрнида, изоҳ */
+function ochK(n){
+  var t=KT[n];if(!t)return;
+  var cs=t.cs,x0=cs[0],f=cs.some(function(x){return !asl(x)}),ex=[],seen={},iz=[x0[2]];
+  t.ws.forEach(function(w){cs.forEach(function(c){
+    var x=w.c.filter(function(y){return y[0]===c[0]})[0];if(!x)return;
+    var e='<span class="ar'+(f?'':' a')+'" lang="ar">'+(x[3]?'<i>'+x[3]+'</i> ':'')+wd(x[4])+'</span>';
+    if(!seen[e]){seen[e]=1;ex.push(e)}
+  })});
+  cs.forEach(function(x){iz.push(asl(x)?'асл аломат':S[ASL[x[0]]][0]+' ўрнида')});
+  var h='<div class="tp">'+t.ws.map(function(w){return '<span>'+w.uz+'</span>'}).join(', ')+'</div>'+
+    '<h3>'+cs.map(function(x,j){return j?lo(K[x[0]][0]):K[x[0]][0]}).join(' ва ')+'</h3>'+
+    '<div class="ex">'+ex.join('')+'</div><div class="iz'+(f?'':' a')+'">'+iz.join(' · ')+'</div>';
+  t.ws.forEach(function(w){if(w.n)h+='<p class="nv-n">'+w.n+'</p>'});
+  document.getElementById('nvsi').innerHTML=h;
+  document.getElementById('nvs').classList.add('on');
+}
+function yopK(){document.getElementById('nvs').classList.remove('on')}
 function drawB(){
   var h='';
   ['R','N','J','Z'].forEach(function(c){
@@ -168,6 +237,9 @@ function go(){
 drawLg();drawA();drawB();go();
 document.getElementById('tA').onclick=function(){tab('A')};
 document.getElementById('tB').onclick=function(){tab('B')};
+document.getElementById('pA').addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-k]');if(t)ochK(+t.getAttribute('data-k'))});
+document.getElementById('nvs').addEventListener('click',function(e){if(e.target===this||e.target.closest('.x'))yopK()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')yopK()});
 window.addEventListener('hashchange',go);
 /* «Орқага»: дарсдан келинган бўлса — ўша дарсга (жойи сақланади), акс ҳолда бош саҳифага */
 document.getElementById('bk').addEventListener('click',function(e){

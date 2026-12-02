@@ -53,9 +53,12 @@ def hisob(v):
         raise ValueError("faylda %d so'z bo'lagi, ma'lumotda %d" % (len(items), len(tartib)))
     B = []
     for i, it in zip(tartib, items):
-        n = len(it); ds = [s[1] - s[0] for s in it]; k = None
+        n = len(it); ds = [s[1] - s[0] for s in it]; b0 = [s[0] for s in it]; k = None
         for kk in range((n - 1) // 2, 0, -1):           # arabcha k shakl ... o'zbekcha ... o'sha k shakl
-            if all(abs(ds[j] - ds[n - kk + j]) < 0.04 for j in range(kk)): k = kk; break
+            # shakllar BOSHI orasidagi masofa ikki bo'lakda bir xil bo'lsin; bo'lak oxiri ishonchsiz (so'z oxiridagi
+            # −60 dB atrofidagi sado mp3 da ikki joyda har xil kodlanadi), shuning uchun oxirgi shakl uzunligi bo'shroq solishtiriladi
+            if all(abs((b0[j] - b0[0]) - (b0[n - kk + j] - b0[n - kk])) < 0.04 for j in range(kk)) and abs(ds[kk - 1] - ds[n - 1]) < 0.6:
+                k = kk; break
         if k is None: raise ValueError("%s-yozuv: arabcha bo'lak ikki marta topilmadi %s" % (i, [round(x, 2) for x in ds]))
         B.append([i, it[0][0] - 0.01, it[k][0] - 0.01, it[n - k][0] - 0.01])
     M = []

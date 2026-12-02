@@ -56,7 +56,12 @@ assert bogin('/qaʃqadarjawijjaːtun/') == '/qaʃ.qa.dar.ja.wij.ˈjaː.tun/'
 FIX = {'طَشْقَنْدُ': '/tˤaʃ ˈqan du/', 'طَشْقَنْدِيٌّ': '/tˤaʃ qan.ˈdij.jun/', 'طَشْقَنْدِيُّونَ': '/tˤaʃ qan.dij.ˈjuː.na/',
        'طَشْقَنْدِيَّةٌ': '/tˤaʃ qan.ˈdij.ja.tun/',
        # 30.11.2026: bo'g'insiz IPA «/» ni «شَرْطَةٌ مَائِلَةٌ» deb ham o'qidi (3 ta) yoki x ni «ks» qildi — bo'g'inli bilan to'g'ri
-       'خَمْسَةٌ': '/ˈxam.sa.tun/', 'مُدَرِّسَةٌ': '/mu.dar.ˈri.sa.tun/', 'مُهَنْدِسٌ': '/mu.ˈhan.di.sun/', 'مُهَنْدِسَةٌ': '/mu.han.ˈdi.sa.tun/'}
+       'خَمْسَةٌ': '/ˈxam.sa.tun/', 'مُهَنْدِسٌ': '/mu.ˈhan.di.sun/',
+       # 02.12.2026 (o'quvchi shikoyati; 5-darsda 8 klip qayta yasaldi): «ة» li so'zda oxirgi ikki bo'g'in nuqtasiz yoziladi
+       # («.satun», «matun») — to'liq bo'g'inlab yoki urg'u bilan yozilsa Hijozi «са» ni cho'zib, birlikni jamdek o'qiydi
+       # («mudarrisātun»); bo'g'insiz /xaːmisatun/ esa unlini tashlagan («xāmistan»). Tekshiruv — docs/texnik/05-eshitish.md.
+       'مُدَرِّسَةٌ': '/mudar.risatun/', 'مُهَنْدِسَةٌ': '/mu.han.di.satun/', 'سَلَامَةٌ': '/sa.laːmatun/',
+       'خَامِسَةٌ': '/xaː.ˈmi.sa.tun/', 'أَصْدِقَاءُ': '/ʔasˤ.di.ˈqaː.ʔu/'}
 import unicodedata
 nfc = lambda w: unicodedata.normalize('NFC', w)
 FIXN = {nfc(k): v for k, v in FIX.items()}

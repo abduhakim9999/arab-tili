@@ -409,7 +409,8 @@
     ['#yp', ESC],                                                                                         /* yol.html: dars, imtihon, kitob oynasi */
     ['#bd.on', ESC],                                                                                      /* yol.html: boblar ro'yxati */
     ['.hpop.on', function (e) { e.classList.remove('on'); var q = document.querySelector('.dh .q'); if (q) q.classList.remove('on'); }],
-    ['.spm.on', function (e) { e.classList.remove('on'); }],                                             /* pleyer tezligi */
+    ['.spm.on', function (e) { e.classList.remove('on'); }],
+    ['#nvs.on', function (e) { e.classList.remove('on'); }],                                             /* nahv.html: «Эъроб аломатлари» катак ойнаси (02.12.2026) */                                             /* pleyer tezligi */
     ['.opts.on', function () { var b = document.getElementById('shb'); if (b) b.click(); }],            /* tinglash.html: sozlamalar va «Дарслар» varag'i (02.12.2026) */
     ['#tqd', function (e) { e.click(); }],                                                                /* takror.html: oldingi kartani ko'rish → «Давом этиш» */
     ['body.tq-ses #yop, body.tq-ses #mq0', function (e) { e.click(); }]                                  /* takror.html: mashg'ulot (✕ kabi yopiladi, «Машқ» qoladi; javoblar har kartada saqlangan). 26.11.2026 */

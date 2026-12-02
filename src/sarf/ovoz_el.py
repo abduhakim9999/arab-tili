@@ -6,11 +6,15 @@ Ishlatish (repo ildizidan):
        → align/el/<nom>/plan.json: items (jadval tartibi, [bo'lim, raqam, shakl]) va u (noyob shakllar, prompt).
        Prompt qoidasi (docs/texnik/05-eshitish.md «Луғат arabchasi vaqfsiz»): harakat bilan tugagan shakl — IPA
        (src/build/scratchpad/listen/ipa.py), sukun / cho'ziq unli bilan tugagani — harakatli matnning o'zi;
-       ـَةٌ li birlik so'zda birinchi bo'g'indan keyin nuqta (/qaː.ʔilatun/) — aks holda Hijazi «-tun» ni yutadi.
+       ـَةٌ li birlik so'zda birinchi bo'g'indan keyin nuqta (/qaː.ʔilatun/) — aks holda Hijazi «-tun» ni yutadi;
+       ـًى (مَوْقًى) — IPA (/mawqan/), aks holda tanvin eshitilmaydi.
   2) ElevenLabs flow: bitta tts tuguni → creative_duplicate_flow_nodes → creative_update_flow_nodes (≤50 / chaqiriq)
        → creative_run_flow_nodes (≤20, generations_count=1) → creative_get_flow_run_status (≤20 sessiya) dan
        «sessiya generatsiya imzo» uchligi → align/el/<nom>/urls.txt, dl.sh bilan raw/<sessiya>.mp3;
        sess.txt — har qatorda «tugun sessiya», u tartibida.
+     Arzonrog'i (1-bob, 02.12.2026): creative_execute_sandbox bilan 20 tadan generation_id ni c/<prefiks>NNN.mp3 ga
+       yig'ib, oxirida bitta 24 kHz all.flac + har klip namuna soni; preview_url → align/el/<nom>/all.mp3, sonlar → S.txt
+       (S.txt bo'lsa yig' raw/ o'rniga shundan qirqadi). Batafsil — docs/texnik/07-fellar-sarf.md.
   3) python3 src/sarf/ovoz_el.py yig b2 قول
        → har klip: boshidagi/oxiridagi jimlik kesiladi; 2 s dan uzun klip (model shakldan keyin gapirib ketgan) —
          birinchi ≥0,12 s jimlikkacha; shakllar orasida 0,3 s, bo'limlar orasida 0,6 s jimlik;
@@ -43,14 +47,14 @@ def bogin(s):
 
 def prompt(f):
     ws = f.split()
-    if not last_vowel(ws[-1]):
+    if not last_vowel(ws[-1]) and not ws[-1].endswith('ًى'):   # ـًى (مَوْقًى) — tanvin, «-an» eshitilishi kerak
         return f
     p = []
     for w in ws:
         s = ipa(w)[1:-1]
-        if w.endswith('ةٌ'):
-            m = re.match(r'^[^aiu]*[aiu]ː?', s)
-            s = s[:m.end()] + '.' + s[m.end():]
+        if w.endswith('ةٌ'):                # faqat birinchi bo'g'in ajratiladi: qaː.ʔilatun, maw.ʕuːdatun (02.12.2026 gacha ochiq bo'g'in deb olinardi — ma.wʕuːdatun)
+            t = bogin(s).split('.')
+            s = t[0] + '.' + ''.join(t[1:])
         elif re.search('[ْ]نَ$|نَّ$', w):   # ـْنَ / ـنَّ bilan tugagan so'z (قُلْنَ، قُلْتُنَّ) — nuqtasiz Hijazi 4–7 s gapirib ketadi
             s = bogin(s)                    # baribir uzun chiqsa (لَمْ يَقُلْنَ): so'zlarni ham nuqta bilan qo'shing — /lam.ja.qul.na/
         p.append(s)
@@ -100,11 +104,21 @@ def yig(bob, r):
     os.chdir(ROOT)
     n = nom(bob, r); d = os.path.join('align', 'el', n)
     P = json.load(open(os.path.join(d, 'plan.json'), encoding='utf-8'))
-    S = [l.split() for l in open(os.path.join(d, 'sess.txt')) if l.strip()]
-    assert len(S) == len(P['u']), ('sess.txt va plan.json u soni mos emas', len(S), len(P['u']))
+    if os.path.exists(os.path.join(d, 'S.txt')):
+        # 2-usul (02.12.2026): kliplar ElevenLabs sandbox'ida u tartibida bitta faylga ulangan (all.mp3),
+        # S.txt — har klipning namunalar soni (24 kHz); yuklab olingan mp3 aynan shu uzunlikda (gapless).
+        A = pcm(os.path.join(d, 'all.mp3')); S = list(map(int, open(os.path.join(d, 'S.txt')).read().split()))
+        assert len(S) == len(P['u']) and sum(S) == len(A), ('S.txt / all.mp3 mos emas', len(S), sum(S), len(A))
+        o = [0]
+        for n_ in S: o.append(o[-1] + n_)
+        raw = [A[o[k]:o[k + 1]] for k in range(len(S))]
+    else:
+        S = [l.split() for l in open(os.path.join(d, 'sess.txt')) if l.strip()]
+        assert len(S) == len(P['u']), ('sess.txt va plan.json u soni mos emas', len(S), len(P['u']))
+        raw = [pcm(os.path.join(d, 'raw', s + '.mp3')) for node, s in S]
     clip, uzun = {}, []
-    for x, (node, s) in zip(P['u'], S):
-        y, cut = kes(pcm(os.path.join(d, 'raw', s + '.mp3')))
+    for x, r0 in zip(P['u'], raw):
+        y, cut = kes(r0)
         clip[x['f']] = y
         if cut: uzun.append('%d %s %.2f s' % (x['n'], x['f'], len(y) / SR))
     parts, seg, t, prev = [], {}, 0.0, None

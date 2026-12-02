@@ -159,20 +159,27 @@ function slq(m){
   var S=solim();if(!S||S==m)return '';
   var r=SLQ.filter(function(x){return m.T[x[0]]&&S.T[x[0]]&&m.T[x[0]][x[1]]!=null&&S.T[x[0]][x[1]]!=null}).map(function(x){var k=mkF(m,x[0],x[1]);
     return '<tr><td class="lb">'+x[2]+'<small>'+x[3]+'</small></td><td><span class="ar">'+mkF(S,x[0],x[1]).h+'</span></td><td><span class="ar">'+k.h+'</span>'+(k.n.length?'<small class="nt">'+k.n.join(', ')+'</small>':'')+'</td></tr>'}).join('');
-  return '<h4>Солим билан солиштириш</h4><table class="sl"><tr><th class="lb"></th><th>солим</th><th>'+tqn(m).toLowerCase()+'</th></tr>'+r+'</table>'+
+  return '<table class="sl"><tr><th class="lb"></th><th>солим</th><th>'+tqn(m).toLowerCase()+'</th></tr>'+r+'</table>'+
     '<p class="lgd">'+lgd(r.indexOf('"chd"')>=0,r.indexOf('class="nt"')>=0)+'</p>';
 }
 function tqn(m){return m.tn.replace(/\s*\(.*\)/,'')}
+/* «Ўрганиш» (03.12.2026, foydalanuvchi: «tartibla, uzun bo'lib ketmasdan… bo'limlar yoki oyna ichida bo'lsa-chi… eng asosiy kerak bo'ladigani jadval — eng tepada» → maket → «Qil»):
+   dars bo'limlari — ochiladigan qatorlar, sarlavhalar mundarija bo'lib turadi; birinchisi («Таърифи») ochiq; oxirgi qator — «Солим билан солиштириш» (slq).
+   DQ — shu tur oynasida ochiq turgan qatorlar (fe'l oynasidan qaytganda saqlanadi; tur yangidan ochilganda — faqat birinchisi). */
+var DQ={0:1};
 function drs(m){
-  return '<div class="card drs">'+(m.dars||[]).map(function(b){
-    return '<h4>'+b[0]+'</h4>'+b[1].map(function(p){return p.charAt(0)=='='?'<div class="zj">'+arx(p.slice(1))+'</div>':'<p>'+arx(p)+'</p>'}).join('')}).join('')+slq(m)+'</div>';
+  var B=(m.dars||[]).map(function(b){return [b[0],b[1].map(function(p){return p.charAt(0)=='='?'<div class="zj">'+arx(p.slice(1))+'</div>':'<p>'+arx(p)+'</p>'}).join('')]}),q=slq(m);
+  if(q)B.push(['Солим билан солиштириш',q]);
+  return '<div class="card drs"><h3>Ўрганиш</h3>'+B.map(function(b,i){
+    return '<div class="dq'+(DQ[i]?' on':'')+'"><button type="button" onclick="dqT(this,'+i+')">'+b[0]+'<i>›</i></button><div class="db">'+b[1]+'</div></div>'}).join('')+'</div>';
 }
-/* tur oynasi: dars → namunaning sarfi sag'iri → shu turning fe'llari (fe'l bosilsa — o'z oynasi, tvOpen) */
-function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window.pageYOffset||0;TP=m;TV=null;tpDraw();window.scrollTo(0,0)}
+function dqT(b,i){DQ[i]=!DQ[i];b.parentNode.classList.toggle('on',!!DQ[i])}
+/* tur oynasi: namunaning sarfi sag'iri (jadval — eng tepada, doim ochiq) → «Ўрганиш» (ochiladigan qatorlar) → shu turning fe'llari (fe'l bosilsa — o'z oynasi, tvOpen) */
+function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window.pageYOffset||0;TP=m;TV=null;DQ={0:1};tpDraw();window.scrollTo(0,0)}
 function tpDraw(){
   var m=TP,g=groups().filter(function(x){return x.m==m})[0],n=1+g.v.length;
   $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+n+' та феъл · '+CUR.n+'</p></div></div>'+
-    drs(m)+ssCard(m)+
+    ssCard(m)+drs(m)+
     '<section class="grp"><div class="gh"><div class="gt"><span class="gn">'+tqn(m)+' феъллар</span><span class="gc">'+n+' та феъл</span></div><p class="gp">Феълни босинг — сарфи сағири очилади.</p></div>'+
     '<div class="vls">'+vrow(m,'tvOpen(0,'+g.mi+')',1)+g.v.map(function(x){return vrow(x[0],'tvOpen(1,'+x[1]+')')}).join('')+'</div></section>';
   $('#app').style.display='none';$('#tp').classList.add('on');ssCap();ssBind();ssFit();

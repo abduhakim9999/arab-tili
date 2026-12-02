@@ -126,7 +126,7 @@ def qolla(n, t, tekshir):
             e = s.index(';', b) + 1
             s = s[:e] + '\nvar QTUR={};' + s[e:]
         a, b, obj = joy(s, 'QTUR')
-        yangi = {k: {x: v[x] for x in ('t', 's', 'o', 'j', 'iz', 'x', 'bq', 'p', 'qv', 'z') if x in v} for k, v in t['tur'].items()}
+        yangi = {k: {x: v[x] for x in ('t', 's', 'o', 'j', 'iz', 'x', 'bq', 'p', 'qv', 'z', 'yt', 'gap') if x in v} for k, v in t['tur'].items()}
         if t.get('kir'):                       # kirishli dars (28.11.2026): bank + 10–12 lik kirishlar (savol.js QTUR._kir)
             yangi['_kir'] = t['kir'] if isinstance(t['kir'], dict) else 1
         if obj != yangi:

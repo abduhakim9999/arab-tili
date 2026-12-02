@@ -23,7 +23,7 @@ def build_lesson(id, D, uv, lazim, meta):
         T = tables(m['r'], m['t'], uv)
         for k in ('zm', 'ol', 'tf'):
             if m.get(k): T[k] = m[k]
-        models.append(dict(id=id + '/m-' + m['r'], t=m['t'], tn=D.TYPES[m['t']], r=m['r'], ms=m['ms'], mn=m['mn'], izoh=m['izoh'], T=T))
+        models.append(dict(id=id + '/m-' + m['r'], t=m['t'], tn=D.TYPES[m['t']], r=m['r'], ms=m['ms'], mn=m['mn'], dars=D.DARS[m['t']], T=T))
     oth = [x for x in (_I, _U, _A) if x != uv]
     for v, r, t, ms, mn in D.VERBS:
         T = tables(r, t, uv)

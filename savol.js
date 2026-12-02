@@ -221,6 +221,7 @@
   function show() {
     var q = QZ[qi], l = q.l, d = T()[kk(q)] || {}, tap = TAP[q.t] ? q.o.map(function (x) { return x.k; }) : null, ctx = '', tg = '', tw = q.w, alm = null;
     if (q.t === 'f' || q.t === 'x') tw = -1;
+    if (d.gap) tw = -1;   /* 02.12.2026 «Гап таржимаси»: бутун гап сўралади — сўз белгиланмайди (23-savollar.md «Таржима йўналиши») */
     if (q.t === 'x') { alm = {}; alm[q.w] = d.x; }
     if (q.t === 'b') { tw = -1; alm = {}; alm[q.w] = '<span class="qbl" id="qbl"> </span>'; }
     if (q.t === 's') { var hl = +tap[0].split('-')[0]; if (hl !== l) ctx = qator(hl, -1, 'qc', tap); }
@@ -233,7 +234,7 @@
       });
       tg += '</div>';
     }
-    var tr = TR[l].map(function (t) { return t[0]; }).join(' ');
+    var tr = d.yt ? '' : TR[l].map(function (t) { return t[0]; }).join(' ');   /* yt — таржима саволи: гап таржимаси жавобни очмасин */
     var nv = '<div class="qnv"><button onclick="qgo(-1)"' + (qi == 0 ? ' disabled' : '') + '>‹</button><span class="qhd"><span>Савол ' + (qi + 1) + ' / ' + QZ.length + '</span><span>Тўғри: ' + qsc + '</span></span><button onclick="qgo(1)">›</button></div>';
     document.getElementById('p3').innerHTML = '<div class="qbox">' + (kirmi() ? nav() : nv) + '<div class="qsv">' + savol(q) + '</div>' +
       ctx + qator(l, tw, '', tap, alm, q.t === 'b' || q.t === 'x' || q.t === 'f' ? null : d.p) + '<div class="qtr">' + tr + '</div>' + tg +

@@ -168,7 +168,7 @@ function ssStop(){SSP=false;stopSay();var b=$('#ssP');if(b)b.textContent='▶ Ў
 function ssTap(i){
   ssStop();var x=ssItems()[i];ssMark(i);
   if(x[0]=='ms'){$('#ssc').innerHTML='<b>масдар</b> — тусланмайди.';ssSay(i);return}
-  ssCap();sheet(ssM(),x[0]);var k=x[2]||0;mark(k);ssSay(i);   /* bosilgan shakl qatori bir oz belgilanib turadi (ovoz chiqmasa ham o'chadi) */
+  ssCap();sheet(ssM(),x[0],1);var k=x[2]||0;mark(k);ssSay(i);   /* bosilgan shakl qatori bir oz belgilanib turadi (ovoz chiqmasa ham o'chadi) */
   clearTimeout(SSt);SSt=setTimeout(function(){if(!PLAY)mark(-1)},2200);
 }
 function ssBind(){
@@ -272,15 +272,17 @@ function feellar(el){
 }
 
 /* ---------- jadval oynasi ---------- */
-var SV=null,SC='mm',HIDE=false,CMP=null,PLAY=false;
-function sheet(v,cat){
-  SV=v;SC=cat||'mm';SM='m';CMP=null;HIDE=false;stopSay();PLAY=false;
+/* ONE (02.12.2026): sarfi sag'ir katagidan ochilganda — faqat shu shaklning jadvali: shakllar yorlig'i qatori yo'q (o'rnida shakl nomi, #sct),
+   yonga surish ham yo'q (foydalanuvchi: «shu joyi kerakmas… chiqib kirsa bo'ladi»). «Феъллар»dan ochilganda — avvalgidek yorliqlar bilan. */
+var SV=null,SC='mm',HIDE=false,CMP=null,PLAY=false,ONE=false;
+function sheet(v,cat,one){
+  SV=v;SC=cat||'mm';ONE=!!one;SM='m';CMP=null;HIDE=false;stopSay();PLAY=false;
   var b=$('#sbx');
   var nam=CUR&&CUR.models.indexOf(v)>=0;
   b.innerHTML='<div class="grab"></div><div class="bh"><div class="tt"><div class="hv ar">'+P(v.T.mm[0],v.r)+' – '+P(v.T.rm[0],v.r)+(v.ms?' – '+v.ms:'')+'</div>'+
     '<div class="hm">'+esc(v.mn||'')+'</div><div class="hb"><span>'+v.tn+'</span>'+(nam?'<span class="o">намуна</span>':'')+(v.l?'<span>лозим</span>':'')+'</div></div><button class="x" onclick="closeSh()">✕</button></div>'+
-    '<div class="acts"><button id="bP">▶ Ўқиб бериш</button></div>'+
-    '<div class="cats" id="scs"></div><div class="bd" id="sbd"></div>';
+    '<div class="acts"><button id="bP">▶ Ўқиб бериш</button><b class="sct" id="sct"></b></div>'+
+    '<div class="cats" id="scs"'+(ONE?' style="display:none"':'')+'></div><div class="bd" id="sbd"></div>';
   $('#bP').onclick=function(){if(PLAY){PLAY=false;stopSay();this.textContent='▶ Ўқиб бериш';mark(-1)}else playAll()};
   if(v.au)au(v);
   draw();$('#sh').classList.add('on');
@@ -292,7 +294,7 @@ function draw(){
   [].forEach.call(document.querySelectorAll('#scs button'),function(b){b.onclick=function(){SC=b.getAttribute('data-c');stopSay();PLAY=false;$('#bP').textContent='▶ Ўқиб бериш';draw()}});
   var on=$('#scs .on'),sc=$('#scs');if(on)sc.scrollLeft=on.offsetLeft-sc.offsetLeft-sc.clientWidth/2+on.offsetWidth/2;
   var K=curK(),hasJ=MJ[SC]&&v.T[MJ[SC]]&&!v.l&&!(CMP&&CMP.l);
-  $('#bP').style.display=canSay(v,K)&&!CMP?'':'none';
+  $('#bP').style.display=canSay(v,K)&&!CMP?'':'none';$('#sct').textContent=ONE?(CFULL[K]||CFULL[SC]||''):'';
   var F=v.T[K],G=CMP&&CMP.T[K],rows='',lab=labels(K,F.length);
   if(CMP)rows+='<tr class="cmh"><td></td><td class="f">'+C(CMP.T.mm[0],CMP.r)+'</td><td class="f">'+C(v.T.mm[0],v.r)+'</td></tr>';
   var hC=0,hN=0;
@@ -306,7 +308,7 @@ function draw(){
   var h=(hasJ?'<div class="seg" id="seg"><button data-m="m" class="'+(SM=='m'?'on':'')+'">Маълум</button><button data-m="j" class="'+(SM=='j'?'on':'')+'">Мажҳул</button></div>':'')+
     '<table class="tb'+(CMP?' cmp':'')+'">'+rows+'</table>';
   if(CMP)h+='<p class="note">Сариқ — икки феълда фарқ қиладиган шакллар. <a href="javascript:void 0" onclick="CMP=null;draw()">Солиштиришни ёпиш</a></p>';
-  else h+='<p class="lgd">'+lgd(hC,hN)+'</p><p class="note">Қаторни босинг — ўқилиши, тузилиши ва шу олмошнинг бошқа шакллари. Ёнга суринг — кейинги шакл.</p>';
+  else h+='<p class="lgd">'+lgd(hC,hN)+'</p><p class="note">Қаторни босинг — ўқилиши, тузилиши ва шу олмошнинг бошқа шакллари.'+(ONE?'':' Ёнга суринг — кейинги шакл.')+'</p>';
   if(v.l)h+='<p class="note">Бу феъл лозим (ўтимсиз), шунинг учун мажҳул сийғалари ва исми мафъули кўрсатилмади.</p>';
   $('#sbd').innerHTML=h;
   if(TP&&SV===TP)ssSync();
@@ -365,7 +367,7 @@ function closeSh(){stopSay();PLAY=false;$('#sh').classList.remove('on')}
 $('#sh').addEventListener('click',function(e){if(e.target.id=='sh')closeSh()});
 /* yonga surish — keyingi / oldingi shakl (02.12.2026). Chap chetdan (28 px) boshlangan surish — tg.js niki («orqaga»); yorliqlar qatori o'zi suriladi. */
 function catStep(d){
-  if(!SV||CMP)return;var cs=cats(SV),i=0;cs.forEach(function(c,k){if(c[0]==SC)i=k});
+  if(!SV||CMP||ONE)return;var cs=cats(SV),i=0;cs.forEach(function(c,k){if(c[0]==SC)i=k});
   SC=cs[(i+d+cs.length)%cs.length][0];stopSay();PLAY=false;$('#bP').textContent='▶ Ўқиб бериш';draw();$('#sbd').scrollTop=0;
 }
 (function(){var x0=null,y0=0,bx=$('#sbx');

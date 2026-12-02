@@ -84,14 +84,11 @@ body{margin:0;color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",
 .lgd .nt{display:inline;font-size:inherit}
 /* bobdagi turlar ro'yxati (02.12.2026; avval jadval edi) */
 .trl{margin:6px -6px 4px}
-.trl .tr{display:flex;align-items:center;gap:8px;padding:9px 6px;border-top:1px dashed var(--bd);border-radius:10px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.trl .tr{display:flex;align-items:center;gap:8px;padding:9px 6px;border-top:1px dashed var(--bd);border-radius:10px}
 .trl .tr:first-child{border-top:0}
-.trl .tr:active{background:var(--tint)}
 .trl .tn{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.3}
 .trl .tn small{display:block;font-weight:400;font-size:12.5px;color:var(--mu)}
 .trl .tv{flex:0 0 auto;font-size:20px!important;line-height:1.7;white-space:nowrap}
-.trl .tg{flex:0 0 auto;color:var(--mu);font-size:18px;line-height:1}
-.trl .tr.no{cursor:default}.trl .tr.no:active{background:none}
 .trl .tr.no .tn{color:var(--mu);font-weight:400}
 .trl .tr.no .tx{flex:0 1 auto;text-align:right;font-size:12.5px;color:var(--mu)}
 .trl .tr.no .tx .ar{font-size:17px;white-space:nowrap}
@@ -401,12 +398,13 @@ function rule(el){
   el.innerHTML=cs.filter(function(x){return x.t}).concat(cs.filter(function(x){return !x.t})).map(function(x){return '<div class="card">'+x.h+'</div>'}).join('')+
     '<button class="sbtn full" onclick="tab(\'f\')">Феъллар ›</button>';
 }
-/* ---------- bobdagi turlar ro'yxati (02.12.2026, docs/sarf-reja.md 3.2, 3.5): tur bosilsa — o'z oynasi (tpOpen), unda sarfi sag'ir ---------- */
+/* ---------- bobdagi turlar ro'yxati (02.12.2026, docs/sarf-reja.md 3.2, 3.5): faqat ma'lumot — qaysi tur keladi, qaysisi kelmaydi.
+   03.12.2026 dan bosilmaydi (turga kirish faqat «Феъллар»dan — bir narsa ikki joyda bo'lmasin; foydalanuvchi: «o'zing bilasan»). ---------- */
 function turlar(){
-  return '<p class="note" style="margin:0 2px 2px">Турни босинг — дарси, сарфи сағири ва феъллари очилади.</p><div class="trl">'+(CUR.tur||[]).map(function(t){
+  return '<div class="trl">'+(CUR.tur||[]).map(function(t){
     var m=t[1]&&CUR.models.filter(function(x){return x.r==t[1]})[0];
-    if(m)return '<div class="tr" onclick="tpOpen('+CUR.models.indexOf(m)+')"><div class="tn">'+t[0]+'<small>'+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div><span class="tg">›</span></div>';
-    return '<div class="tr no"><div class="tn">'+t[0]+'</div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div>';
+    if(m)return '<div class="tr"><div class="tn">'+t[0]+'<small>'+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div></div>';
+    return '<div class="tr no"><div class="tn">'+t[0]+'</div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div><p class="note" style="margin:6px 2px 0">Ҳар турнинг дарси ва феъллари — «Феъллар» бўлимида.</p>';
 }
 /* ---------- tur oynasi va sarfi sag'ir (docs/sarf-reja.md 3.5): namunaning 12 narsasidan birinchi shakl + masdar, Bodariy tartibida
    (nahiy — hozir, لَا تَضْرِبْ). Kataklarda, har shakl tagida nomi; katak bosilsa — o'qiladi va shu shaklning to'liq tuslanishi (sarfi kabir) ochiladi.

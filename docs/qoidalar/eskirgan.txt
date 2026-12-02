@@ -36,3 +36,4 @@ re:yonga surib keyingi shaklga|unda yonga surish — keyingi shakl	sarf-reja 3.5
 re:«Маълум / Мажҳул» qoladi|majhulga o'tilsa nomi ham almashadi	sarf-reja 3.5 (5): ma'lum va majhul yonma-yon ikki ustun, tugma yo'q (02.12.2026)
 re:«Феъллар» ro'yxatidan ochilgan jadvalda|«Феъллар»dan ochilgan jadvalda yorliqlar	sarf-reja 3.11: «Феъллар»da tur bosiladi; fe'l — tur oynasidan, o'z sarfi sag'iri bilan; yorliqli jadval faqat qidiruv va to'g'ri manzildan (02.12.2026 kech)
 re:tartibi: \(1\) \*\*dars\*\*|dars kartasi `\.drs`: `m\.dars`	sarf-reja 3.11: tur oynasida sarfi sag'ir tepada, keyin «Ўрганиш» ochiladigan qatorlar, keyin fe'llar (03.12.2026)
+re:«Қоида»dagi «Бу бобдаги турлар» ro'yxati ham shuni ochadi|«Қоида»dagi turlar ro'yxati ham shu oynani ochadi	sarf-reja 3.11: tur oynasi faqat «Феъллар»dan; «Қоида»dagi ro'yxat bosilmaydi (03.12.2026)

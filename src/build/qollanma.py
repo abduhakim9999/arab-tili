@@ -361,10 +361,13 @@ MAVZU = [
        v="«Eshitish» — darslarni quloq bilan o'rganadigan joy. Bu yerda dars gapma-gap o'qiladi: avval arabchasi, keyin o'zbekcha tarjimasi. "
          "O'qilayotgan gap ekranda yozilib turadi.",
        b=[("o'qiladi: avval", dict(t='sa', f='st')), ("o'zbekcha tarjimasi", dict(s='eshuz', t='su', f='st')), ('ekranda', dict(s='eshuz', t='st'))]),
-  dict(s='esh', t='ls', a='look',
-       c='Тепадаги қатордан дарсни танланг — қатор ён томонга сурилади',
-       v="Tepadagi qatordan darsni tanlang. Qator yon tomonga suriladi, tayyor darslarning hammasi shu yerda.",
-       b=[('yon tomonga', dict(s='eshls', t='ls')), ('tayyor darslarning', dict(s='eshls', t='lc', f='ls', a='tap', go='eshd'))]),
+  # 02.12.2026: «Эшитиш» ichi yangilandi (docs/texnik.md 5 «Плеер кўриниши») — 2-, 4-, 6-, 8-qadam yangi ko'rinishga yozildi (qolgan qadamlar ovozi o'zgarmadi)
+  dict(s='esh', t='np', a='look',
+       c='Тепадаги дарс қаторини босинг — «Дарслар» рўйхати очилади: китоб, боб ва дарслар',
+       v="Tepadagi dars qatorini bossangiz, darslar ro'yxati ochiladi: kitoblar, boblar va darslar tartib bilan turadi. "
+         "Keraklisini tanlang. Ovozi hali tayyor bo'lmagan darslar xira ko'rinadi.",
+       b=[('dars qatorini', dict(t='np', a='tap', go='eshd')), ('kitoblar, boblar', dict(s='eshd', t='dl')), ('Keraklisini', dict(s='eshd', t='dr', f='dl')),
+          ('xira', dict(s='eshdt', t='tz', f='dl'))]),
   dict(s='esh', t='md', a='look', z=1.3,
        c='«Матн» — дарснинг ўзи, «Луғат» — сўзлар ва маъноси, «Таркиб» — ҳар гапнинг грамматик таҳлили',
        v="Har darsda uchtagacha yo'lak bor. «Matn» — darsning o'zi. «Lug'at» — dars so'zlari va ma'nosi. «Tarkib» esa har gapning grammatik tahlilini o'qib beradi. "
@@ -372,29 +375,31 @@ MAVZU = [
        b=[('«Matn»', dict(t='mdl', f='md', z=1.3)), ("«Lug'at»", dict(t='mdv', f='md', z=1.3, a='tap', go='eshv')), ("so'zlari va ma'nosi", dict(s='eshv', t='st')),
           ('«Tarkib»', dict(s='eshv', t='mdt', f='md', z=1.3, a='tap', go='esht')), ('grammatik tahlilini', dict(s='esht', t='st'))]),
   dict(s='esh', t='bpl', f='ctl', a='look',
-       c='Катта тугма — бошлаш ва тўхтатиш; ёнидагилари — олдинги ва кейинги гап; чизиқ — дарснинг исталган жойи',
-       v="Katta tugma o'qishni boshlaydi va to'xtatadi. Yonidagi tugmalar oldingi va keyingi gapga o'tkazadi. Chiziqni surib, darsning istalgan joyiga o'tasiz.",
-       b=[('oldingi', dict(t='bp', f='ctl')), ('keyingi gapga', dict(t='bn', f='ctl')), ('Chiziqni surib', dict(t='rg', f='ctl'))]),
+       c='Катта тугма — бошлаш ва тўхтатиш; ёнида — олдинги ва кейинги гап. Гап босилса, ўшандан ўқийди',
+       v="Katta tugma o'qishni boshlaydi va to'xtatadi. Yonidagi tugmalar oldingi va keyingi gapga o'tkazadi. Ro'yxatdagi istalgan gapni bossangiz, o'sha gapdan o'qiydi. "
+         "Chiziqni surib, darsning istalgan joyiga o'tasiz.",
+       b=[('oldingi', dict(t='bp', f='ctl')), ('keyingi gapga', dict(t='bn', f='ctl')), ('istalgan gapni', dict(t='r3', f='st', a='tap', go='eshr')),
+          ('Chiziqni surib', dict(s='eshr', t='rg', f='ctl'))]),
   dict(s='esh', t='st', a='look',
        c='Овоз телефон экрани ўчганда ҳам давом этади — йўлда ҳам тинглайверасиз',
        v="Ovoz telefon ekrani o'chganda ham davom etadi. Yo'lda yoki ish bilan band bo'lganingizda ham tinglayverasiz.",
        b=[('tinglayverasiz', dict(t='bpl', f='ctl'))]),
-  dict(s='esh', t='bg', z=1.5, a='tap', go='eshs',
-       c='Созламалар: «Таржима»ни ўчириш, ҳар гапни 2–3 марта такрорлаш, тезлик',
-       v="O'ng tepadagi tugma sozlamalarni ochadi. «Tarjima»ni o'chirsangiz, faqat arabchasi o'qiladi. Har gapni ikki yoki uch marta takrorlatishingiz mumkin. "
-         "Tezlikni ham sekinroq yoki tezroq qilasiz.",
-       b=[('«Tarjima»ni', dict(s='eshs', t='otr', f='opts', a='tap', go='eshs2')), ('ikki yoki uch', dict(s='eshs2', t='orep', f='opts')),
-          ('Tezlikni', dict(s='eshs2', t='osp', f='opts'))]),
+  dict(s='esh', t='bsp', f='ctl', z=1.3, a='look',
+       c='Чапда — тезлик, ўнгда — ҳар гапни 2–3 марта такрорлаш. Созламаларда «Таржима»ни ўчирса бўлади',
+       v="Pastdagi qatorning chap chetidagi tugma o'qish tezligini o'zgartiradi, o'ng chetidagisi esa har gapni ikki yoki uch marta takrorlatadi. "
+         "O'ng tepadagi tugma sozlamalarni ochadi: «Tarjima»ni o'chirsangiz, faqat arabchasi o'qiladi.",
+       b=[("o'ng chetidagisi", dict(t='brp', f='ctl', z=1.3)), ("O'ng tepadagi", dict(t='bg', z=1.5, a='tap', go='eshs')),
+          ('«Tarjima»ni', dict(s='eshs', t='otr', f='opts', a='tap', go='eshs2'))]),
   dict(s='eshs', t='oloop', f='opts', a='look',
        c='«Дарсни қайта-қайта» — дарс айланаверади; «Кейинги дарсга ўтиш» — кейингиси ўзи бошланади',
        v="«Darsni qayta-qayta» yoqilsa, shu dars to'xtamay aylanaveradi. «Keyingi darsga o'tish» yoqilsa, dars tugagach keyingisi o'zi boshlanadi. "
          "Ikkalasidan faqat bittasi yoqiladi.",
        b=[('«Keyingi darsga', dict(t='onext', f='opts')), ('faqat bittasi', dict(t='o2', f='opts'))]),
   dict(s='mbosh', t='lq', z=1.6, a='look',
-       c='Очилиши: дарсдаги 🎧 ёки «Грамматика». Тинглаш учун балл бор. Бу кўрсатма — тепадаги ⓘ',
-       v="Bu bo'lim ikki joydan ochiladi: dars sahifasi tepasidagi quloqchin belgisidan va «Grammatika» bo'limidan. Tinglagan vaqtingiz uchun bal ham qo'shiladi. "
+       c='Дарс саҳифаси тепасидаги 🎧 орқали очилади. Тинглаш учун балл бор. Бу кўрсатма — тепадаги ⓘ',
+       v="Bu bo'lim dars sahifasi tepasidagi quloqchin belgisidan ochiladi. Tinglagan vaqtingiz uchun bal ham qo'shiladi. "
          "Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
-       b=[('«Grammatika»', dict(s='eshg', t='es')), ('bal ham', dict(s='esh', t='st')), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
+       b=[('bal ham', dict(s='esh', t='st')), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
  ])),
  # 30.11.2026 (6 ta joyning to'rtinchisi — darsning «Луғат» yorlig'i; yorliq ochib ko'rilgach matn ko'rsatildi → «Qil»). «Машқ»dagi «Луғат»
  # ko'rsatmasidan (`lugat`) boshqa: bu yerda so'z shakllari, misol qutisi, «шу дарсда», «билмайман» belgisi, guruhlar, qidiruv. Ekranlar — ssenariy_dlug().
@@ -445,10 +450,10 @@ MAVZU = [
  # ruscha rejimda bo'limda faqat «Наҳв» ishlaydi (qolgani «Тез орада») — ⓘ ham ko'rinmaydi. Ekranlar — ssenariy_gram().
  ('gram', dict(nom='Грамматика', til='uz', qadam=[
   dict(s='gr', t='hamma', a='look',
-       c='Қоидалар бир жойда: «Сарф», «Наҳв», «Эшитиш» ва «Татбиқ» китоби',
-       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda to'rt qism bor: fe'llar ilmi «Sarf», e'rob alomatlari jadvali «Nahv», "
-         "darslarni tinglash uchun «Eshitish» va «Tatbiq» kitobi.",
-       b=[('«Sarf»', dict(t='sarf')), ('«Nahv»', dict(t='nahv')), ('«Eshitish»', dict(t='es')), ('«Tatbiq» kitobi', dict(t='tb'))]),
+       c='Қоидалар бир жойда: «Сарф», «Наҳв» ва «Татбиқ» китоби',   # 02.12.2026: «Эшитиш» kartasi bo'limdan olindi
+       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda uch qism bor: fe'llar ilmi «Sarf», e'rob alomatlari jadvali «Nahv» "
+         "va «Tatbiq» kitobi.",
+       b=[('«Sarf»', dict(t='sarf')), ('«Nahv»', dict(t='nahv')), ('«Tatbiq» kitobi', dict(t='tb'))]),
   dict(s='gr', t='gq', a='look',
        c='Қидирувга мавзу номи ёки дарс рақамини ёзинг — «Татбиқ» дарслари чиқади',
        v="Tepadagi qidiruvga mavzu nomini yoki dars raqamini yozing. Masalan, «kalima» deb yozsangiz, «Tatbiq» kitobidagi shu mavzudagi darslar chiqadi, bosib ochasiz.",
@@ -494,10 +499,9 @@ MAVZU = [
        b=[('eng tepada', dict(s='gd', t='yt')), ('kitob matni', dict(s='gdm', t='mt')), ('«Mashq»', dict(s='gdq', t='ms')),
           ("«Javobni ko'rish»ni", dict(s='gdq', t='jb', f='q1', a='tap', go='gdq2')), ("«Qo'shimcha»", dict(s='gdx', t='qs')),
           ('«Yuqori daraja»', dict(s='gdx', t='ys')), ('xohlasangiz ochib', dict(s='gdx', t='qs', a='tap', go='gdx2'))]),
-  dict(s='gr', t='es', a='look',
-       c='«Эшитиш»нинг ўз кўрсатмаси ичида бор. Бу кўрсатма — тепадаги ⓘ',
-       v="«Eshitish»ning o'z ko'rsatmasi uning ichida bor. Bu ko'rsatmani esa istalgan payt tepadagi «i» belgisini bosib qayta ochasiz.",
-       b=[('tepadagi «i»', dict(t='gi', z=1.6))]),
+  dict(s='gr', t='gi', z=1.6, a='look',   # 02.12.2026: «Эшитиш» kartasi olingach — faqat ⓘ haqida
+       c='Бу кўрсатмани исталган пайт тепадаги ⓘ орқали қайта очасиз',
+       v="Bu ko'rsatmani istalgan payt tepadagi «i» belgisini bosib qayta ochasiz."),
  ])),
  # 30.11.2026 (6 ta joyning oltinchisi — «Яна» bo'limi va uning «Созламалар»i; bo'lim ochib ko'rilgach matn ko'rsatildi → «Qil»). Ikkala tilda
  # (ruschada ovozsiz): sahifalar ruschalangan. Kirgan holat (ism qatori) ssenariyda qo'yiladi (baza-tg, ism). Ekranlar — ssenariy_yana().
@@ -865,36 +869,36 @@ def ssenariy_esh(br, U, tema, ish, til):
 
     def holat(k, v, ijro=True): assert pg.evaluate(HOLAT, [k, v, ijro]), 'Эшитиш: bo`lak topilmadi: %s %s' % (k, v)
 
-    pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_selector('#ls .lc'); pg.wait_for_timeout(1500)
+    pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_selector('#sl .e-r'); pg.wait_for_timeout(1500)
     try: pg.wait_for_function('A.readyState >= 1', timeout=8000)
     except Exception: pass
     assert pg.evaluate("cm()") == 'l', 'Эшитиш: Матн yo`lagi emas'
-    K = {'st': '#st', 'sa': '#sa', 'su': '#su', 'ls': '#ls', 'md': '#md', 'mdl': '#md [data-v=l]', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]',
-         'ctl': '*.pg, .ctl', 'bpl': '#bpl', 'bp': '#bp', 'bn': '#bn', 'rg': '.pg', 'bg': '#bg', 'bi': '#bi'}
-    holat('ar', 1); ol('esh', K)
-    holat('uz', 1); ol('eshuz', {'st': '#st', 'su': '#su'})
+    # 02.12.2026: yangi ko'rinish — dars qatori (#np) va «Дарслар» varag'i (#dsh), gaplar ro'yxati (#sl .e-r; o'qilayotgani .on), tezlik (#bsp) va takror (#brp)
+    i3 = pg.evaluate("M.findIndex(x => x[1] === 'ar' && String(x[0]) === '3')")
+    K = {'st': '#st', 'sa': '#sl .e-r.on .st-ar', 'su': '#sl .e-r.on .st-uz', 'np': '#np', 'md': '#md', 'mdl': '#md [data-v=l]', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]',
+         'ctl': '*.pg, .ctl', 'bpl': '#bpl', 'bp': '#bp', 'bn': '#bn', 'bsp': '#bsp', 'brp': '#brp', 'rg': '.pg', 'bg': '#bg', 'bi': '#bi', 'r3': '#sl .e-r[data-i="%d"]' % i3}
+    holat('ar', 1); ol('esh', K, 900)
+    holat('uz', 1); ol('eshuz', {'st': '#st', 'su': '#sl .e-r.on .st-uz'}, 700)
+    holat('ar', 3); ol('eshr', {'st': '#st', 'rg': '.pg', 'ctl': '*.pg, .ctl'}, 900)      # 3-gap bosilgan — o'sha gapdan o'qiydi
     holat('ar', 1)
-    pg.evaluate("document.querySelector('#ls .lc[data-i=\"9\"]').scrollIntoView({inline: 'center', block: 'nearest'})")
-    ol('eshls', {'ls': '#ls', 'lc': '#ls .lc[data-i="9"]'})
-    pg.click('#ls .lc[data-i="9"]'); pg.wait_for_timeout(500); pg.evaluate('A.pause()')   # 10-dars ochildi (ovoz boshlanadi — to'xtatiladi)
-    ol('eshd', {'st': '#st', 'lc': '#ls .lc.on'}, 600)
-    pg.evaluate("load(0, false); document.getElementById('ls').scrollLeft = 0"); pg.wait_for_timeout(600)
+    pg.click('#np'); pg.wait_for_selector('#dsh.on .e-dr')
+    ol('eshd', {'dsh': '#dsh', 'dl': '#dl', 'dr': '#dl .e-dr[data-i="2"]'}, 700)             # «Дарслар»: kitob → bob → dars
+    pg.evaluate("(function () { var d = document.getElementById('dl'), r = d.querySelector('.e-dr.tz'); d.scrollTop = r.offsetTop - d.clientHeight / 2; })()")
+    ol('eshdt', {'dl': '#dl', 'tz': '#dl .e-dr.tz'}, 500)                                    # ovozi yo'q dars — xira, «Тез орада»
+    pg.click('#dc'); pg.wait_for_timeout(500)
     pg.click('#md [data-v=v]'); pg.wait_for_timeout(500); holat('ar', 2)
     ol('eshv', {'st': '#st', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]', 'md': '#md'})
     pg.click('#md [data-v=t]'); pg.wait_for_timeout(500); holat('ar', '1-0.0')
     ol('esht', {'st': '#st', 'mdt': '#md [data-v=t]', 'md': '#md'})
     pg.click('#md [data-v=l]'); pg.wait_for_timeout(500); holat('ar', 1)
     pg.click('#bg')
-    O = {'opts': '#opts', 'otr': '#opts .op:nth-of-type(2)', 'orep': '#opts .op:nth-of-type(3)', 'osp': '#opts .op:nth-of-type(4)',
-         'oloop': '#opts .op:nth-of-type(5)', 'onext': '#opts .op:nth-of-type(6)', 'o2': '*#opts .op:nth-of-type(5), #opts .op:nth-of-type(6)'}
+    O = {'opts': '#opts', 'otr': '#opts .op:nth-of-type(2)', 'oloop': '#opts .op:nth-of-type(3)', 'onext': '#opts .op:nth-of-type(4)',
+         'o2': '*#opts .op:nth-of-type(3), #opts .op:nth-of-type(4)'}
     ol('eshs', O, 700)
-    pg.click('#oTr'); holat('ar', 1)                      # «Таржима» o'chiq — kartada tarjima yo'q
-    assert pg.evaluate("document.getElementById('su').textContent") == '', 'Эшитиш: tarjima o`chmadi'
+    pg.click('#oTr'); holat('ar', 1)                      # «Таржима» o'chiq — ro'yxatda tarjima yo'q
+    assert pg.evaluate("getComputedStyle(document.querySelector('#sl .e-r.on .st-uz')).display") == 'none', 'Эшитиш: tarjima o`chmadi'
     ol('eshs2', O, 500)
     pg.click('#oTr'); pg.click('#oc'); pg.wait_for_timeout(300)
-    pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('.g-es'); pg.wait_for_timeout(1200)
-    pg.evaluate("document.querySelector('.g-es').scrollIntoView({block: 'center'})")
-    ol('eshg', {'es': '.g-es'})
     pg.context.close()
     assert not xato, '%s: sahifa xatosi (esh): %s' % (til, xato)
     return R
@@ -991,7 +995,7 @@ def ssenariy_gram(br, U, tema, ish, til):
     # --- «Грамматика» bosh ko'rinishi va qidiruv
     pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('#gvk'); pg.wait_for_timeout(1300)
     assert pg.evaluate("!document.getElementById('ghi').hidden"), 'Грамматика: ⓘ ko`rinmayapti'
-    ol('gr', {'hamma': '*.g-tl, .g-es, #gvk', 'gq': '.g-sr', 'sarf': '.g-tl a[href="sarf.html"]', 'nahv': '.g-tl a[href="nahv.html"]', 'es': '.g-es', 'tb': '#gvk', 'gi': '#ghi'})
+    ol('gr', {'hamma': '*.g-tl, #gvk', 'gq': '.g-sr', 'sarf': '.g-tl a[href="sarf.html"]', 'nahv': '.g-tl a[href="nahv.html"]', 'tb': '#gvk', 'gi': '#ghi'})
     pg.fill('#gq', 'калима'); pg.wait_for_selector('#gnt .g-r')
     ol('grq', {'gq': '.g-sr', 'nt': '#gnt', 'r1': '#gnt .g-r'})
     pg.click('#gnt .g-r'); pg.wait_for_selector('.tb-nm')

@@ -256,9 +256,8 @@ function dOch(){var h='',kk=null,bb=null,IX={},bor={};LIST.forEach(function(x,i)
   var dl=$('dl');dl.innerHTML=h;varaq('dsh',true);var c=dl.querySelector('.e-dr.on');dl.scrollTop=c?Math.max(0,c.offsetTop+c.offsetHeight/2-dl.clientHeight/2):0}
 $('np').onclick=dOch;
 $('dl').onclick=function(e){var b=e.target.closest('.e-dr[data-i]');if(!b)return;varaq('',false);var i=+b.getAttribute('data-i');if(i!==li)load(i,true);else if(A.paused)A.play().catch(function(){})};
-/* JOY (02.12.2026): қаерда тўхтагани «tinglash-joy» га ёзилади {n дарс, m режим, u дарс номи, t сония, d узунлик} (фақат шу қурилмада) —
-   yol.html даги китоб ойнасида «Эшитиш» қатори шундан ўқийди. Саҳифа қайта очилганда (гап рақами ?s= берилмаган бўлса) ўша дарс ва режимда
-   тўхтаган гапнинг бошидан давом этади; ?o=1 — ўша қатордан: дарров ўйнайди. */
+/* JOY (02.12.2026): қаерда тўхтагани «tinglash-joy» га ёзилади {n дарс, m режим, u дарс номи, t сония, d узунлик} (фақат шу қурилмада).
+   Саҳифа қайта очилганда (гап рақами ?s= берилмаган бўлса) ўша дарс ва режимда тўхтаган гапнинг боши кўрсатилади — ▶ босилса ўша ердан давом этади. */
 var JK='tinglash-joy',JT=0,JY=0;
 function joyYoz(z){var L=LIST[li];if(!JY||!L)return;var d=A.duration,t=A.currentTime;
   try{localStorage.setItem(JK,JSON.stringify({n:L.n,m:cm(),u:L.uz,t:z||!isFinite(t)?0:Math.round(t*10)/10,d:z||!isFinite(d)?0:Math.round(d)}))}catch(e){}}
@@ -268,18 +267,18 @@ addEventListener('pagehide',function(){joyYoz()});
 ui();load(li,false);
 (function(){var s=(location.search.match(/[?&]s=(\d+)/)||[])[1];if(s==null||cm()!=='l')return;var j=-1;M.forEach(function(x,i){if(j<0&&x[1]==='ar'&&String(x[0])===s)j=i});if(j<0)return;
   var go=function(){A.currentTime=M[j][2];curAr=j;show(j);A.play().catch(function(){})};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();
-(function(){var o=/[?&]o=1(&|$)/.test(location.search),j=null,L=LIST[li];
+(function(){var j=null,L=LIST[li];
   if(/[?&]s=\d/.test(location.search)){JY=1;return}
   try{j=JSON.parse(localStorage.getItem(JK)||'null')}catch(e){}
   var t=j&&String(j.n)===String(L.n)&&j.m===cm()&&j.t>1&&(!j.d||j.t<j.d-3)?j.t:0;
-  if(!t&&!o){JY=1;return}
-  var go=function(){if(t){var i=segAt(t);if(i>=0&&M[i][1]!=='ar'&&M[i][1]!=='h'){var k=prevArFrom(i);if(k>=0)i=k}
-      A.currentTime=i>=0?M[i][2]:t;if(i>=0&&M[i][1]==='ar')curAr=i;show(i);orta(true);
-      if(A.duration){$('rg').value=Math.round(A.currentTime*1000/A.duration);$('tc').textContent=fmt(A.currentTime)}}
-    JY=1;if(o)A.play().catch(function(){})};
+  if(!t){JY=1;return}
+  var go=function(){var i=segAt(t);if(i>=0&&M[i][1]!=='ar'&&M[i][1]!=='h'){var k=prevArFrom(i);if(k>=0)i=k}
+    A.currentTime=i>=0?M[i][2]:t;if(i>=0&&M[i][1]==='ar')curAr=i;show(i);orta(true);
+    if(A.duration){$('rg').value=Math.round(A.currentTime*1000/A.duration);$('tc').textContent=fmt(A.currentTime)}
+    JY=1};
   if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true})})();
 /* орқага: дарсдан (?d=) келинганда — ўша дарсга; акс ҳолда — охирги бўлимга (qobiq.js «qobiq-uy») */
-if(q&&/[?&]d=\d/.test(location.search)&&!/[?&]o=1/.test(location.search))$('bk').href=q+'.html';
+if(q&&/[?&]d=\d/.test(location.search))$('bk').href=q+'.html';
 else{try{var uy=sessionStorage.getItem('qobiq-uy');if(/^[a-z-]+\.html$/.test(uy||''))$('bk').href=uy}catch(e){}}
 /* «Эшитиш» кўрсатмаси (30.11.2026; фойдаланувчи: ҳар бўлимга ⓘ ва ўз овозли кўрсатмаси — 6 та жойнинг учинчиси; матн кўрсатилгач → «Qil»):
    сарлавҳадаги ⓘ — qollanma.js «esh» мавзуси пастдан чиқадиган ойнада; очилганда дарс овози тўхтайди (икки овоз устма-уст тушмасин).

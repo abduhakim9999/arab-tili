@@ -442,13 +442,13 @@ MAVZU = [
           ('qidiruv yonidagi', dict(s='dl', t='li', z=1.6))]),
  ])),
  # 30.11.2026 (6 ta joyning beshinchisi — «Грамматика» bo'limi; bo'lim saytdagidek ochib ko'rilgach matn ko'rsatildi → «Qil»). Faqat o'zbekcha:
- # ruscha rejimda bo'limda faqat «Наҳв» ishlaydi (qolgani «Тез орада») — ⓘ ham ko'rinmaydi. Ekranlar — ssenariy_gram().
+ # 02.12.2026: «Наҳв» kartasi → «Эъроб аломатлари» (1- va 5-qadam matni, ovozi qayta). Ruscha rejimda bo'limda faqat «Эъроб аломатлари» ishlaydi (qolgani «Тез орада») — ⓘ ham ko'rinmaydi. Ekranlar — ssenariy_gram().
  ('gram', dict(nom='Грамматика', til='uz', qadam=[
   dict(s='gr', t='hamma', a='look',
-       c='Қоидалар бир жойда: «Сарф», «Наҳв», «Эшитиш» ва «Татбиқ» китоби',
-       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda to'rt qism bor: fe'llar ilmi «Sarf», e'rob alomatlari jadvali «Nahv», "
-         "darslarni tinglash uchun «Eshitish» va «Tatbiq» kitobi.",
-       b=[('«Sarf»', dict(t='sarf')), ('«Nahv»', dict(t='nahv')), ('«Eshitish»', dict(t='es')), ('«Tatbiq» kitobi', dict(t='tb'))]),
+       c='Қоидалар бир жойда: «Сарф», «Эъроб аломатлари», «Эшитиш» ва «Татбиқ» китоби',
+       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda to'rt qism bor: fe'llar ilmi «Sarf», so'z oxiri qanday o'zgarishini ko'rsatadigan "
+         "«E'rob alomatlari» jadvali, darslarni tinglash uchun «Eshitish» va «Tatbiq» kitobi.",
+       b=[('«Sarf»', dict(t='sarf')), ("«E'rob alomatlari»", dict(t='nahv')), ('«Eshitish»', dict(t='es')), ('«Tatbiq» kitobi', dict(t='tb'))]),
   dict(s='gr', t='gq', a='look',
        c='Қидирувга мавзу номи ёки дарс рақамини ёзинг — «Татбиқ» дарслари чиқади',
        v="Tepadagi qidiruvga mavzu nomini yoki dars raqamini yozing. Masalan, «kalima» deb yozsangiz, «Tatbiq» kitobidagi shu mavzudagi darslar chiqadi, bosib ochasiz.",
@@ -468,8 +468,8 @@ MAVZU = [
           ('birortasini', dict(s='gsf', t='v1', a='tap', go='gsv')), ('«Mashq»da', dict(s='gsf', t='tm', f='tbs', a='tap', go='gsm')),
           ("o'n bal", dict(s='gsm', t='go', a='tap', go='gsq')), ('xato qilganlaringiz', dict(s='gsq', t='q'))]),
   dict(s='gr', t='nahv', a='tap', go='gn',
-       c='«Наҳв» — эъроб аломатлари жадвали: «Сўз турига кўра» ва «Ҳолат бўйича»',
-       v="«Nahv»da e'rob alomatlari jadvali bor: raf, nasb, jar va jazm har biri o'z rangida. «So'z turiga ko'ra» yorlig'ida har so'z turi holatlarda "
+       c='«Эъроб аломатлари» жадвали: «Сўз турига кўра» ва «Ҳолат бўйича»',
+       v="«E'rob alomatlari» bo'limida jadval bor: raf, nasb, jar va jazm har biri o'z rangida. «So'z turiga ko'ra» yorlig'ida har so'z turi holatlarda "
          "qanday o'zgarishi ko'rsatilgan. «Holat bo'yicha» yorlig'ida esa har holatning asl alomati va uning o'rnida keladigan alomatlar turadi.",
        b=[("o'z rangida", dict(s='gn', t='leg')), ("«So'z turiga", dict(s='gn', t='t1', f='tabs')), ("qanday o'zgarishi", dict(s='gn', t='c1')),
           ("«Holat bo'yicha»", dict(s='gn', t='t2', f='tabs', a='tap', go='gn2')), ('asl alomati', dict(s='gn2', t='asl')),

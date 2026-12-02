@@ -150,14 +150,6 @@
   "o'zbekcha ma'nosi": 8430,
   "ochiq bobni": 5350
  },
- "gram-099633a2.mp3": {
-  "asl alomati": 15630,
-  "o'rnida keladigan": 17290,
-  "o'z rangida": 6090,
-  "qanday o'zgarishi": 10790,
-  "«Holat bo'yicha»": 12950,
-  "«So'z turiga": 7590
- },
  "gram-1a6b7067.mp3": {
   "eng tepada": 1630,
   "kitob matni": 3650,
@@ -177,16 +169,24 @@
  "gram-323e4db6.mp3": {
   "tepadagi «i»": 5130
  },
- "gram-469d50cb.mp3": {
-  "«Eshitish»": 12590,
-  "«Nahv»": 10150,
-  "«Sarf»": 7250,
-  "«Tatbiq» kitobi": 13750
+ "gram-58beb537.mp3": {
+  "«E'rob alomatlari»": 10490,
+  "«Eshitish»": 14210,
+  "«Sarf»": 7010,
+  "«Tatbiq» kitobi": 15050
  },
  "gram-615f693a.mp3": {
   "kirish videosi": 4790,
   "videoning uzunligi": 9870,
   "yo'l bo'ylab": 2270
+ },
+ "gram-82922540.mp3": {
+  "asl alomati": 16050,
+  "o'rnida keladigan": 17670,
+  "o'z rangida": 6430,
+  "qanday o'zgarishi": 11190,
+  "«Holat bo'yicha»": 13450,
+  "«So'z turiga": 7890
  },
  "gram-8798fe9c.mp3": {
   "bosib ochasiz": 9710,

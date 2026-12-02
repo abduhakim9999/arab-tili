@@ -10,7 +10,7 @@ KEYS = ['mm', 'mj', 'rm', 'rj', 'foil', 'maful', 'jahd', 'nafy', 'amr', 'ag', 'n
 from morph import U as _U, A as _A, I as _I
 PH = ('1', '2', '3')     # o'zak harflari o'rnida belgi
 def tables(r, t, uv):
-    T = conj(PH, t, uv=uv); R = conj(tuple(r), t, uv=uv)
+    T = conj(PH, t, uv=uv, asl=tuple(r)); R = conj(tuple(r), t, uv=uv)
     for k in KEYS:   # belgili shakl o'zak qo'yilganda haqiqiy shaklga teng bo'lishi shart
         for x, y in zip(T[k], R[k]):
             assert x.replace('1', r[0]).replace('2', r[1]).replace('3', r[2]) == y, (r, k, x, y)

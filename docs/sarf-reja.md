@@ -8,7 +8,7 @@ Foydalanuvchi (02.12.2026): «bizni sarf bo'limi ichida sarfni to'liq, yaxshi, q
 
 - **Saytda:** 1-bob (ضَرَبَ – يَضْرِبُ) va 2-bob (نَصَرَ – يَنْصُرُ). Har bobda: «Қоида», namuna fe'llar (to'liq tasrif, ovoz bilan), «Феъллар» ro'yxati (moziy – muzoriy – masdar), «Машқ» (5 savol turi: siyg'ani tanish, shakl yasash, muzoriysi qaysi, amri qaysi, turi qaysi), xatolar takrori, qidiruv, solishtirish. Oxirgi o'zgarish — 28.11.2026 (masdar qatori).
 - **Yo'q:** qadam-baqadam o'rganish yo'li, 3–22-boblar, bo'lim haqidagi oyna. Sarfning ruschasi yo'q («Тез орада», `docs/texnik/12-ruscha.md`) — bu reja faqat o'zbekcha sahifa uchun; ruschasi foydalanuvchi aytganda.
-- **1-ish — 1–2-bob tuzatishlari (02.12.2026, `tayyor-sarf-1`, joylanmagan):** atama «музорий» (sarf, takror, `feellar.html`, ruscha lug'at kalitlari; ball kodi eski matndan — `qT()`); fe'lga barqaror ID (6); 2-bob: وَصَّ namunadan va ro'yxatdan olindi (izohda qoldi), ajvaf namunasi قَالَ – يَقُولُ (bepul edge-tts ovozi), دَامَ ro'yxatda — to'liq ovozi bilan; «Бу бобдаги турлар» jadvali (`TURLAR`); sarfi sag'ir kartasi; qidiruvdagi yozuv boblardan o'zi yasaladi; ro'yxat Qur'on chastotasi bo'yicha (3.9); lafif nomlari (3.6). Qolgan: 1-bob namunalari (7) — foydalanuvchi javobi kutilmoqda.
+- **1-ish — 1–2-bob tuzatishlari (02.12.2026, `tayyor-sarf-1`, joylanmagan):** atama «музорий» (sarf, takror, `feellar.html`, ruscha lug'at kalitlari; ball kodi eski matndan — `qT()`); fe'lga barqaror ID (6); 2-bob: وَصَّ namunadan va ro'yxatdan olindi (izohda qoldi), ajvaf namunasi قَالَ – يَقُولُ (bepul edge-tts ovozi), دَامَ ro'yxatda — to'liq ovozi bilan; «Бу бобдаги турлар» jadvali (`TURLAR`); sarfi sag'ir kartasi; qidiruvdagi yozuv boblardan o'zi yasaladi; ro'yxat Qur'on chastotasi bo'yicha (3.9); lafif nomlari (3.6). 1-bob (02.12.2026, foydalanuvchi: «eng kuchli sarf kitoblardek qil»): namunalar وَعَدَ، وَقَى، أَسَرَ (3.2); بَاعَ majhuli sokin harfdan oldin بُعْتُ, ismi olati مِبْيَعٌ – مَبَايِعُ (7). Ovoz — bepul edge-tts.
 - **Bo'lim hozir ma'lumotnoma:** bob ochilsa hamma fe'l turi (solim, muzoaf, misol, ajvaf, noqis, lafif) birdan chiqadi — yangi boshlovchiga og'ir. Rejaning asosiy maqsadi shuni tuzatish.
 
 ## 1. Tamoyil
@@ -46,7 +46,7 @@ Har bobda har turdan bitta namuna (to'liq tasrif + ovoz). Shu bobdan kelmaydigan
 
 | Bob | Hozir saytda | Qaror / navbat |
 |---|---|---|
-| 1 | solim ضَرَبَ, muzoaf فَرَّ, misol vaviy وَثَبَ, misol yoiy يَسَرَ, ajvaf بَاعَ, noqis رَمَى, lafif رَوَى, multaviy وَحَى (hammasi Bodariydan) | Ko'pchilik kitoblarda misol — وَعَدَ – يَعِدُ, lafif mafruq — وَقَى – يَقِي. Almashtirish yangi ovoz talab qiladi: 1-ishda narxi bilan taklif qilinadi, qaror foydalanuvchida. Mahmuz namunasi yo'q — qo'shish ham shunda so'raladi (nomzod أَتَى – يَأْتِي: tekshirilsin) |
+| 1 | solim ضَرَبَ, mahmuz أَسَرَ, muzoaf فَرَّ, misol vaviy وَعَدَ, misol yoiy يَسَرَ, ajvaf بَاعَ, noqis رَمَى, lafif رَوَى, multaviy وَقَى (02.12.2026 dan; avval misol وَثَبَ, multaviy وَحَى — Bodariy) | **Qilindi (02.12.2026, foydalanuvchi: «eng kuchli sarf kitoblardek qil»):** misol — وَعَدَ – يَعِدُ, lafif mafruq — وَقَى – يَقِي (ko'pchilik kitoblar), mahmuz — أَسَرَ – يَأْسِرُ («Шазал-арф»: 1-bobning mahmuz ul-fo misoli; Ibn Aqil ham). وَثَبَ, وَحَى — ro'yxatda, to'liq ovozi bilan. أَتَى (mahmuz + noqis) namuna emas |
 | 2 | solim نَصَرَ, mahmuz ul-fo أَخَذَ, muzoaf رَدَّ, ajvaf قَالَ, noqis دَعَا (02.12.2026 dan; avval misol+muzoaf وَصَّ, ajvaf دَامَ) | **Qilindi (1-ish).** **Ajvaf: دَامَ o'rniga قَالَ – يَقُولُ** (Qur'onda eng ko'p kelgan fe'l, ko'pchilik kitoblar namunasi; yangi ovoz — 1 fayl, narxi oldin aytiladi; دَامَ ro'yxatda qoladi). **Misol: namuna olinadi** — 3.3. Kelmaydi: ajvaf yoiy, noqis yoiy, lafif, multaviy (Bodariy 4742) |
 | 3 | — | 3.4 |
 | 4 | — | Bodariyda: solim حَمِدَ, muzoaf (عَضَّ), misol vaviy, ajvaf vaviy (خَافَ) va yoiy (هَابَ), noqis, lafif (قَوِيَ), multaviy (وَجِيَ) — 4867–5196-qatorlar. Arab kitoblari: عَضَّ, خَافَ, بَقِيَ / خَشِيَ, قَوِيَ. **Taxmin — 4-bob ishida matndan va lug'atdan tekshiriladi** |
@@ -157,7 +157,7 @@ Tasrifni ovoz bilan yodlash rejimi (shakllar yashirilib); istalgan shaklni qidir
 
 Har ish alohida chat va o'z `tayyor-…` tarmog'ida; ovoz kerak bo'lsa narxi oldin aytiladi; ko'rinish o'zgarsa avval chizma.
 
-1. **Tuzatishlar (1–2-bob)** — **qilindi (02.12.2026, `tayyor-sarf-1`), 1-bob namunalaridan tashqari** — atama «музорий» (sahifa, `build_sarf.py`, `data_b*.py`, 07-fayl); bob nomlari; 2-bob: وَصَّ namunadan olinadi, دَامَ → قَالَ (ovoz); 1-bob namunalari bo'yicha taklif (3.2); sarfi sag'ir qatori; turlar jadvali; qidiruvdagi eskirgan «Ҳозирча базада фақат 1-боб феъллари бор» yozuvi; fe'lga barqaror ID (6-bo'lim) va ro'yxatni chastota bo'yicha tartiblash.
+1. **Tuzatishlar (1–2-bob)** — **qilindi (02.12.2026, `tayyor-sarf-1`)** — atama «музорий» (sahifa, `build_sarf.py`, `data_b*.py`, 07-fayl); bob nomlari; 2-bob: وَصَّ namunadan olinadi, دَامَ → قَالَ (ovoz); 1-bob namunalari bo'yicha taklif (3.2); sarfi sag'ir qatori; turlar jadvali; qidiruvdagi eskirgan «Ҳозирча базада фақат 1-боб феъллари бор» yozuvi; fe'lga barqaror ID (6-bo'lim) va ro'yxatni chastota bo'yicha tartiblash.
 2. **«Ўрганиш»** — chizma → tasdiq → 1–13-darslar (mavjud ضَرَبَ jadvali va ovozidan: `audio.json` da har tur bo'lagi vaqti bilan bor, yangi ovoz deyarli kerak emas) + «Сарф бўлими ҳақида» oynasi.
 3. **3-bob**, keyin 4-, 5-, 6-bob; ular bilan 14–17-darslar. Har bobda: tuslash kodi → jadval → tekshiruv → fe'llar (lug'at) → ovoz.
 4. **Fe'l turlari** — 18–24-darslar.
@@ -173,17 +173,18 @@ Har ish alohida chat va o'z `tayyor-…` tarmog'ida; ovoz kerak bo'lsa narxi old
 
 ## 7. Ochiq savollar
 
-- 1-bob namunalari: وَثَبَ → وَعَدَ, وَحَى → وَقَى, mahmuz qo'shish (Claude taklifi — sof mahmuz أَسَرَ – يَأْسِرُ, Qur'on: تَأْسِرُونَ; أَتَى ikki illatli) — so'raldi 02.12.2026, javob kutilmoqda. Ovoz bepul (edge-tts, `src/sarf/ovoz_namuna.py`).
+- ~~1-bob namunalari~~ — hal bo'ldi (3.2).
 - 3-bob noqis namunasi: سَعَى / رَعَى / نَهَى (3.4).
 - 4–6-bob namunalari — taxmin (3.2).
 - Mazid boblarda ovoz: har bobda hamma turga namunami yoki faqat solimga — narxga qarab (5-ish oldidan).
 - «Тайсирус сарф» boblar tartibi.
 - Qutrub bilan avtomat solishtiruv; سَعَى va boshqa yangi turlarning to'liq jadvali.
 - Chastota bo'yicha aniq raqamlar (shakl darajasida topilmadi; fe'l darajasida bor).
-- **Ixtilof (02.12.2026, Qutrub solishtiruvi):** ajvaf majhuli sokin harfdan oldin. Saytda — kasra: قِلْتُ، دِمْتُ va بِعْتُ. Arab kitoblari (Ibn Molik «إِنْ خِيفَ لَبْسٌ…») va Qutrub: vaviyda قِلْتُ, yoiyda بُعْتُ — ma'lum bilan adashmaslik uchun. Bodariy (دَامَ): majhul ma'lum bilan bir xil — دُمْتُ. 1-bob بَاعَ majhuli (بِعْتُ) — qaror foydalanuvchida; قَالَ izohida ikkala fikr yozildi.
-- **Tekshirilsin:** 1-bob بَاعَ ismi olati — birligi مِبَاعٌ, ko'pligi مَبَائِعُ; ismi zamon ko'pligi esa مَبَايِعُ. Asli «ي» bo'lgani uchun ko'plikda hamza bo'lmasligi kerak (مَعَايِشُ kabi) — Bodariy matni bilan solishtirib tuzatiladi. Ismi olatning i'loli ham ixtilofli: Bodariy مِدَامٌ, arab kitoblari مِقْوَلٌ (i'lolsiz, مِقْوَالٌ dan qisqargan); قَالَ da arab kitoblaridagisi olindi.
+- **Ajvaf majhuli sokin harfdan oldin — hal bo'ldi (02.12.2026, foydalanuvchi: «eng kuchli sarf kitoblardek qil»):** Ibn Molik («وَإِنْ بِشَكْلٍ خِيفَ لَبْسٌ يُجْتَنَبْ») va sharhlari, Qutrub: yoiyda damma — بُعْتُ, vaviyda kasra — قِلْتُ, ma'lum bilan adashmaslik uchun (`morph.py` `ajvaf_y`). Bodariydagi (majhul = ma'lum: بِعْتُ، دُمْتُ) izohda ko'rsatiladi.
+- **Ismi olat — hal bo'ldi (02.12.2026):** ajvafda i'lolsiz (مِخْيَطٌ kabi): مِبْيَعٌ – مَبَايِعُ (avval مِبَاعٌ – مَبَائِعُ: ko'plikda asli «ي» hamzaga aylanmaydi), مِقْوَلٌ; Bodariyniki (مِبَاعٌ، مِدَامٌ) izohda.
 
 ## 8. Tarix
 
+- 02.12.2026 (yana kechroq): 1-bob namunalari, ajvaf majhuli va ismi olati kuchli sarf kitoblari bo'yicha (foydalanuvchi: «eng kuchli sarf kitoblardek qil»); `morph.py` — mahmuz amri o'zakka qarab (خُذْ / اِيسِرْ).
 - 02.12.2026 (kechroq): 1-ish — 1–2-bob tuzatishlari (0-bo'lim), `tayyor-sarf-1`. Ovoz narxi: sarf ovozi ElevenLabs emas, bepul edge-tts (Hamed) ekan.
 - 02.12.2026: reja tuzildi. Yo'li: «Sarfdan qolib ketgan ishimizni davom ettiramiz» → holat repodan aniqlandi (1–2-bob tayyor, navbat 3-bobda) → «to'g'ri yo'lda ketyapmizmi» — uchta tadqiqot (boblar tartibi va 3-bob; tekshirilmagan joylar; eng kuchli manbalar) → foydalanuvchi qarorlari: «музорий»; darslar erkin; «ko'pchilik yo'li»; «ҳақида» oynasi; «Qil». Eski qisqa reja (07-faylda: «4 bosqich; guruhga har kuni 1 sarf qoidasi + ~10 fe'l») shu fayl bilan almashtirildi.

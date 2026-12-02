@@ -40,9 +40,10 @@ def common(T, J, JJ):
 def isms(foil, maful):
     return {'foil': [foil + e for e in EI], 'maful': [maful + e for e in EI]}
 
-def conj(r, typ, mv=A, uv=I):
-    """r — o'zak harflari (3 ta). typ — tur."""
+def conj(r, typ, mv=A, uv=I, asl=None):
+    """r — o'zak harflari (3 ta). typ — tur. asl — haqiqiy o'zak (r o'rnida 1,2,3 belgilari bo'lsa; o'zakka bog'liq istisno uchun)."""
     f, a, l = r
+    asl = asl or r
     if typ == 'misol_mz': typ = 'mudoaf'
     if typ in ('salim',):
         T, J, JJ = salim(f, a, l, mv, uv)
@@ -77,7 +78,9 @@ def conj(r, typ, mv=A, uv=I):
     elif typ == 'ajvaf_y':          # بَاعَ – يَبِيعُ
         T = {}
         T['mm'] = [f + A + 'ا' + l + v + s if k < 5 else f + I + l + O + s for k, (v, s) in enumerate(EM)]
-        T['mj'] = [f + I + 'ي' + l + v + s if k < 5 else f + I + l + O + s for k, (v, s) in enumerate(EM)]
+        # majhul, sokin harfdan oldin: بُعْتُ — ma'lumdagi بِعْتُ bilan adashmaslik uchun (Ibn Molik «وَإِنْ بِشَكْلٍ خِيفَ لَبْسٌ يُجْتَنَبْ»,
+        # kuchli sarf kitoblari; 02.12.2026, foydalanuvchi: «eng kuchli sarf kitoblardek»). Bodariyda — بِعْتُ (ma'lum bilan bir xil).
+        T['mj'] = [f + I + 'ي' + l + v + s if k < 5 else f + U + l + O + s for k, (v, s) in enumerate(EM)]
         T['rm'] = [PRE[k] + f + I + 'ي' + l + v + s if k not in (5, 11) else PRE[k] + f + I + l + O + s for k, (v, s) in enumerate(ER)]
         T['rj'] = [pre_maj(PRE[k]) + f + A + 'ا' + l + v + s if k not in (5, 11) else pre_maj(PRE[k]) + f + A + l + O + s for k, (v, s) in enumerate(ER)]
         J = [PRE[k] + f + I + ('ي' if v != O else '') + l + v + s for k, (v, s) in enumerate(EJ)]
@@ -146,13 +149,16 @@ def conj(r, typ, mv=A, uv=I):
         foil = [f + A + 'ا' + a + IN, f + A + 'ا' + a + I + 'يَانِ', f + A + 'ا' + a + U + 'ونَ', f + A + 'ا' + a + I + 'يَةٌ', f + A + 'ا' + a + I + 'يَتَانِ', f + A + 'ا' + a + I + 'يَاتٌ']
         m = 'مَ' + f + O + a + U + 'وّ'
         T.update({'foil': foil, 'maful': [m + UN, m + A + 'انِ', m + U + 'ونَ', m + A + 'ةٌ', m + A + 'تَانِ', m + A + 'اتٌ']})
-    elif typ == 'mahmuz_f':         # أَخَذَ – يَأْخُذُ : амри ҳозир хُذْ
+    elif typ == 'mahmuz_f':         # أَخَذَ – يَأْخُذُ : амри ҳозир خُذْ ; أَسَرَ – يَأْسِرُ : اِيسِرْ
         f = 'أ'
         T, J, JJ = salim(f, a, l, mv, uv)
         fx = lambda x: x.replace('أَأْ', 'آ').replace('أُأْ', 'أُو').replace('ُأْ', 'ُؤْ')
         T['rm'] = [fx(x) for x in T['rm']]; T['rj'] = [fx(x) for x in T['rj']]
         J = [fx(x) for x in J]; JJ = [fx(x) for x in JJ]
-        T['amr'] = [a + uv + l + EJ[k][0] + EJ[k][1] for k in MUX]      # خُذْ، كُلْ، مُرْ
+        if asl[1] + asl[2] in ('خذ', 'كل', 'مر'):   # أَخَذَ، أَكَلَ، أَمَرَ — amrda hamza tushadi (gap boshida)
+            T['amr'] = [a + uv + l + EJ[k][0] + EJ[k][1] for k in MUX]      # خُذْ، كُلْ، مُرْ
+        else:                            # اِئْسِرْ → اِيسِرْ ; اُؤْ… → اُو…
+            T['amr'] = [('اُو' if uv == U else 'اِي') + a + uv + l + EJ[k][0] + EJ[k][1] for k in MUX]
         T.update(isms('آ' + a + I + l, 'مَأْ' + a + U + 'و' + l))
     else:
         raise ValueError(typ)

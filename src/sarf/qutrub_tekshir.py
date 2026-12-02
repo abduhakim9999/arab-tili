@@ -44,6 +44,8 @@ def tekshir(bob, r, t, moziy, mut=True):
             # muzoaf: jazm va amrda biz idg'om (Bodariy: لَمْ يَرُدَّ، رُدَّ), Qutrub — fakk (لَمْ يَرْدُدْ، اُرْدُدْ); ikkalasi ham to'g'ri
             if 'mudoaf' in t or t.endswith('_mz'):
                 if k in ('jahd', 'jahdj', 'amr') and 'ّ' in a and 'ّ' not in b: continue
+            # maḥmuz ul-fo amri: biz ibdol bilan (اِئْسِرْ → اِيسِرْ, aytilishi ham shunday), Qutrub ئ ni qoldiradi
+            if t == 'mahmuz_f' and k == 'amr' and norm(b.replace('ئْ', 'ي')) == norm(a): continue
             farq.append((k, SIGA[si][1], a, b))
     return farq
 

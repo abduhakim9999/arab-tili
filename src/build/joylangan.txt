@@ -70,6 +70,7 @@ tayyor-lugat-guruh c78a621772ca14a53758254b791b36ce57a1b55e
 tayyor-lugat-hamma 31be011437caac88ec1e8b13db1daaf35e4ad8c9
 tayyor-lugat-korinish 6de616c387d23f31592221e8104cf148d02ba2c0
 tayyor-lugat-kun 451a5eda717fa3de6a623c5fd6293f880cc840c6
+tayyor-lugat-ovoz-vaqt 0ec2956c83b93a38cd435ddedc8e5ce33bfae797
 tayyor-lugat-qator 11237c08cd774527cca80c88465d0c52bfe8fc5b
 tayyor-lugat-qiyin bcea160397866211d78633cf69412077c5fc49bb
 tayyor-lugat-qoida 7950c534c84f99d3277cbbdf7767cec9d556833c

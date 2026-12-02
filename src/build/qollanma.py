@@ -391,13 +391,10 @@ MAVZU = [
          "Ikkalasidan faqat bittasi yoqiladi.",
        b=[('«Keyingi darsga', dict(t='onext', f='opts')), ('faqat bittasi', dict(t='o2', f='opts'))]),
   dict(s='mbosh', t='lq', z=1.6, a='look',
-       # 02.12.2026: «Эшитиш» «Грамматика»дан олинди — ўрнига ҳамма бўлимда пастки тугмалар устида мини-плеер (qobiq.js; docs/texnik.md 18)
-       c='Дарсдаги 🎧 ёки пастки «Эшитиш» қатори орқали очилади. Тинглаш учун балл бор. Кўрсатма — тепадаги ⓘ',
-       v="Bu bo'limni ikki joydan ochasiz: dars sahifasi tepasidagi quloqchin belgisidan yoki har bir bo'limda pastki tugmalar ustida turadigan «Eshitish» qatoridan. "
-         "Bu qatorda oxirgi tinglagan darsingiz va qayergacha eshitganingiz ko'rinadi. Uni bossangiz, o'sha joydan davom etadi. "
-         "Tinglagan vaqtingiz uchun bal ham qo'shiladi. Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
-       b=[('«Eshitish» qatoridan', dict(s='eshg', t='mp')), ('oxirgi tinglagan', dict(s='eshg', t='mp', z=1.5)), ('bal ham', dict(s='esh', t='st')),
-          ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
+       c='Очилиши: дарсдаги 🎧 ёки «Грамматика». Тинглаш учун балл бор. Бу кўрсатма — тепадаги ⓘ',
+       v="Bu bo'lim ikki joydan ochiladi: dars sahifasi tepasidagi quloqchin belgisidan va «Grammatika» bo'limidan. Tinglagan vaqtingiz uchun bal ham qo'shiladi. "
+         "Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
+       b=[('«Grammatika»', dict(s='eshg', t='es')), ('bal ham', dict(s='esh', t='st')), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
  ])),
  # 30.11.2026 (6 ta joyning to'rtinchisi — darsning «Луғат» yorlig'i; yorliq ochib ko'rilgach matn ko'rsatildi → «Qil»). «Машқ»dagi «Луғат»
  # ko'rsatmasidan (`lugat`) boshqa: bu yerda so'z shakllari, misol qutisi, «шу дарсда», «билмайман» belgisi, guruhlar, qidiruv. Ekranlar — ssenariy_dlug().
@@ -448,10 +445,10 @@ MAVZU = [
  # ruscha rejimda bo'limda faqat «Наҳв» ishlaydi (qolgani «Тез орада») — ⓘ ham ko'rinmaydi. Ekranlar — ssenariy_gram().
  ('gram', dict(nom='Грамматика', til='uz', qadam=[
   dict(s='gr', t='hamma', a='look',
-       c='Қоидалар бир жойда: «Сарф», «Наҳв» ва «Татбиқ» китоби',   # 02.12.2026: «Эшитиш» олинди (мини-плеер — 9-қадам)
-       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda uch qism bor: fe'llar ilmi «Sarf», e'rob alomatlari jadvali «Nahv» "
-         "va «Tatbiq» kitobi.",
-       b=[('«Sarf»', dict(t='sarf')), ('«Nahv»', dict(t='nahv')), ('«Tatbiq» kitobi', dict(t='tb'))]),
+       c='Қоидалар бир жойда: «Сарф», «Наҳв», «Эшитиш» ва «Татбиқ» китоби',
+       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda to'rt qism bor: fe'llar ilmi «Sarf», e'rob alomatlari jadvali «Nahv», "
+         "darslarni tinglash uchun «Eshitish» va «Tatbiq» kitobi.",
+       b=[('«Sarf»', dict(t='sarf')), ('«Nahv»', dict(t='nahv')), ('«Eshitish»', dict(t='es')), ('«Tatbiq» kitobi', dict(t='tb'))]),
   dict(s='gr', t='gq', a='look',
        c='Қидирувга мавзу номи ёки дарс рақамини ёзинг — «Татбиқ» дарслари чиқади',
        v="Tepadagi qidiruvga mavzu nomini yoki dars raqamini yozing. Masalan, «kalima» deb yozsangiz, «Tatbiq» kitobidagi shu mavzudagi darslar chiqadi, bosib ochasiz.",
@@ -497,11 +494,10 @@ MAVZU = [
        b=[('eng tepada', dict(s='gd', t='yt')), ('kitob matni', dict(s='gdm', t='mt')), ('«Mashq»', dict(s='gdq', t='ms')),
           ("«Javobni ko'rish»ni", dict(s='gdq', t='jb', f='q1', a='tap', go='gdq2')), ("«Qo'shimcha»", dict(s='gdx', t='qs')),
           ('«Yuqori daraja»', dict(s='gdx', t='ys')), ('xohlasangiz ochib', dict(s='gdx', t='qs', a='tap', go='gdx2'))]),
-  dict(s='gr', t='mp', a='look',
-       c='Дарсларни тинглаш — пастки «Эшитиш» қаторида. Бу кўрсатма — тепадаги ⓘ',
-       v="Darslarni quloq bilan tinglash uchun «Eshitish» har bir bo'limda pastki tugmalar ustidagi qatorda turadi, uning o'z ko'rsatmasi ham bor. "
-         "Bu ko'rsatmani esa istalgan payt tepadagi «i» belgisini bosib qayta ochasiz.",
-       b=[('«Eshitish»', dict(t='mp')), ('tepadagi «i»', dict(t='gi', z=1.6))]),
+  dict(s='gr', t='es', a='look',
+       c='«Эшитиш»нинг ўз кўрсатмаси ичида бор. Бу кўрсатма — тепадаги ⓘ',
+       v="«Eshitish»ning o'z ko'rsatmasi uning ichida bor. Bu ko'rsatmani esa istalgan payt tepadagi «i» belgisini bosib qayta ochasiz.",
+       b=[('tepadagi «i»', dict(t='gi', z=1.6))]),
  ])),
  # 30.11.2026 (6 ta joyning oltinchisi — «Яна» bo'limi va uning «Созламалар»i; bo'lim ochib ko'rilgach matn ko'rsatildi → «Qil»). Ikkala tilda
  # (ruschada ovozsiz): sahifalar ruschalangan. Kirgan holat (ism qatori) ssenariyda qo'yiladi (baza-tg, ism). Ekranlar — ssenariy_yana().
@@ -896,8 +892,9 @@ def ssenariy_esh(br, U, tema, ish, til):
     assert pg.evaluate("document.getElementById('su').textContent") == '', 'Эшитиш: tarjima o`chmadi'
     ol('eshs2', O, 500)
     pg.click('#oTr'); pg.click('#oc'); pg.wait_for_timeout(300)
-    pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('#q-mp'); pg.wait_for_timeout(1200)   # 02.12.2026: «Эшитиш» kartasi o'rniga mini-pleyer
-    ol('eshg', {'mp': '#q-mp'})
+    pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('.g-es'); pg.wait_for_timeout(1200)
+    pg.evaluate("document.querySelector('.g-es').scrollIntoView({block: 'center'})")
+    ol('eshg', {'es': '.g-es'})
     pg.context.close()
     assert not xato, '%s: sahifa xatosi (esh): %s' % (til, xato)
     return R
@@ -994,7 +991,7 @@ def ssenariy_gram(br, U, tema, ish, til):
     # --- «Грамматика» bosh ko'rinishi va qidiruv
     pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('#gvk'); pg.wait_for_timeout(1300)
     assert pg.evaluate("!document.getElementById('ghi').hidden"), 'Грамматика: ⓘ ko`rinmayapti'
-    ol('gr', {'hamma': '*.g-tl, #gvk', 'gq': '.g-sr', 'sarf': '.g-tl a[href="sarf.html"]', 'nahv': '.g-tl a[href="nahv.html"]', 'mp': '#q-mp', 'tb': '#gvk', 'gi': '#ghi'})
+    ol('gr', {'hamma': '*.g-tl, .g-es, #gvk', 'gq': '.g-sr', 'sarf': '.g-tl a[href="sarf.html"]', 'nahv': '.g-tl a[href="nahv.html"]', 'es': '.g-es', 'tb': '#gvk', 'gi': '#ghi'})
     pg.fill('#gq', 'калима'); pg.wait_for_selector('#gnt .g-r')
     ol('grq', {'gq': '.g-sr', 'nt': '#gnt', 'r1': '#gnt .g-r'})
     pg.click('#gnt .g-r'); pg.wait_for_selector('.tb-nm')

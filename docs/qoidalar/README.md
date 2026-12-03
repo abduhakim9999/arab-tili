@@ -11,7 +11,7 @@ Har qoida **bitta joyda** turadi; boshqa joyda faqat havola. Yangi qaror shu jad
 | **Lug'at** | so'z yozuvi (birlik/jam/muannas, fe'l shakllari, boshqaruv), ma'no, misol, belgilar va ranglar | `docs/qoidalar/lugat.md` |
 | **Tarkib ko'rinishi** | so'z ranglari, ramka, bosganda chiqadiganlar, «Қоидалар» qutisi | `docs/tarkib-korinishi.md` |
 | **Mashq savollari** | savol turlari, «Эъроб» qolipi (5 bosqich), tekshiruv | `docs/texnik/23-savollar.md` |
-| **Sarf** | manbalar, bob tartibi va nomlari, namuna fe'l tanlash, sarf atamalari, hamza imlosi, fe'llar ro'yxati qoidasi, bo'lim rejasi | `docs/sarf-reja.md` (02.12.2026) |
+| **Sarf** | manbalar, bob tartibi va nomlari, namuna fe'l tanlash, sarf atamalari, hamza imlosi, fe'llar ro'yxati qoidasi, i'lol qoidalari ro'yxati (manbalari, qabul sharti), bo'lim rejasi | `docs/sarf-reja.md` (02.12.2026) |
 | **Ovoz va Eshitish** | Eshitish yo'laklari, bosh qism, Луғат tinglash qoidasi | `docs/texnik/05-eshitish.md` |
 | **Ovozlar** | joriy ovozlar (ID, model), vaqf, generatsiya qoidasi | `docs/texnik/06-ovozlar.md` («Жорий овозлар») |
 | **Tekshirish** | Playwright, kirish va kod oynasi, avtomat audit | `docs/texnik/09-tekshirish.md` |

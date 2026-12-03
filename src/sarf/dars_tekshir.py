@@ -71,6 +71,16 @@ def main():
                             continue                                           # yakka harf (ء، ئ …)
                         if w not in bor and w not in QOSHIMCHA:
                             xato.append((L['id'], m['t'], sar, w))
+    # i'lol qoidalari (qoida.py): har zanjirning oxirgi shakli jadvalda bo'lishi shart
+    sys.path.insert(0, HERE)
+    from qoida import QOIDA, JADVALDA_YOQ
+    for x in QOIDA:
+        zz = x['z'] + (x['bahs']['z'] if x.get('bahs') else [])
+        for z in zz:
+            for w in SOZ.findall(z[-1]):
+                soni += 1
+                if w not in bor and w not in QOSHIMCHA and w not in JADVALDA_YOQ and w != 'لَمْ':
+                    xato.append(('qoida', x['k'], 'natija', w))
     if xato:
         print('JADVALDA YO\'Q (%d):' % len(xato))
         for x in xato:

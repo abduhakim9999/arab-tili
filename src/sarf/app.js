@@ -192,7 +192,10 @@ function nomCard(m){
   var r=m.r.split(''),H='ءأإؤئ',T=(m.dars||[]).filter(function(b){return b[0]=='Таърифи'})[0];
   return '<div class="card nm"><div class="nmh"><b>Номи</b><span class="ar">'+m.nom[0]+'</span></div><div class="nmr">'+
     r.map(function(c,i){var h=H.indexOf(c)>=0;return '<div'+(h||c=='و'||c=='ي'||(i&&r[1]==r[2])?' class="h"':'')+'><span class="ar">'+(h?'ء':c)+'</span><small class="ar">'+'فعل'.charAt(i)+'</small></div>'}).join('')+
-    '</div><p>'+arx(m.nom[1])+'</p>'+(T?T[1].map(function(p){return '<p>'+arx(p)+'</p>'}).join(''):'')+'</div>'}
+    '</div>'+[].concat(m.nom[1]).map(function(p){   /* {mm:12} — shu namunaning jadvalidagi shakl (tur kaliti : qator) */
+      return '<p>'+arx(p.replace(/\{(\w+):(\d+)\}/g,function(_,K,i){return m.T[K]&&m.T[K][+i]!=null?P(m.T[K][+i],m.r):''}))+'</p>'}).join('')+
+    (T?'<div class="nmt">'+T[1].filter(function(p){return p.indexOf('Намуна:')})   /* «Намуна: …» — o'zak kataklarda, asli sarfi sag'irda */
+      .map(function(p){return '<p>'+arx(p)+'</p>'}).join('')+'</div>':'')+'</div>'}
 function tpDraw(){
   var m=TP,g=groups().filter(function(x){return x.m==m})[0],n=1+g.v.length;
   $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+n+' та феъл · '+CUR.n+'</p></div></div>'+

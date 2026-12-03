@@ -213,5 +213,8 @@ assert nsub == 1, nsub
 s = s.replace('ًا', 'اً')
 assert s.count('var K="dars71-holat"') == 1
 s = s.replace('var K="dars71-holat"', 'var K="dars100-holat"')
+# 03.12.2026 (foydalanuvchi skrinshoti: «Galati joylashibdi»): so'zlovchi nomi uzun bo'lsa matn tor ustunga siqilardi —
+# endi matnga 70 foizdan kam joy qolsa, matn so'zlovchi nomi ostiga, to'liq kenglikda o'tadi (faqat 100-darsda sinov).
+s = s.replace('.r1{direction:rtl;display:flex;align-items:flex-start;gap:8px}', '.r1{direction:rtl;display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 8px}').replace('.ws{direction:rtl;display:flex;flex-wrap:wrap;gap:0 4px;flex:1}', '.ws{direction:rtl;display:flex;flex-wrap:wrap;gap:0 4px;flex:1 1 70%;min-width:70%}')
 open(os.path.join(OUTD, 'index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'QMP', len(QMP), 'TRK', len(TRK), 'words', sum(len(ws) for _, ws, _ in L))

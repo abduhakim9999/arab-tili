@@ -84,6 +84,11 @@ body{margin:0;color:var(--tx);font:17px/1.55 system-ui,-apple-system,"Segoe UI",
 .nt .ar{font-size:15px;line-height:1}
 .lgd{font-size:12.5px;line-height:1.5;color:var(--mu);margin:8px 2px 0}
 .lgd .nt{display:inline;font-size:inherit}
+.lg2{display:flex;flex-wrap:wrap;align-items:center;gap:0 14px;font-size:12.5px;line-height:1.6;color:var(--mu);margin:2px 2px 0}
+.lg2 .ar{font-size:18px;line-height:1.5}
+.asl{font-style:normal;color:var(--oz)}
+.ssq .asl{display:block;font-size:11px;line-height:1.4;padding:0 2px;white-space:nowrap;overflow:hidden}
+.aa{font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;direction:rtl;unicode-bidi:isolate;font-size:15px}
 /* bobdagi turlar ro'yxati (02.12.2026; avval jadval edi) */
 .trl{margin:6px -6px 4px}
 .trl .tr{display:flex;align-items:center;gap:8px;padding:9px 6px;border-top:1px dashed var(--bd);border-radius:10px}
@@ -181,6 +186,18 @@ i.r{font-style:normal;color:#c2410c}
 @media (max-width:340px){.tb2 .lb{width:72px}}.tb td.df{background:rgba(234,179,8,.18)}
 .tb tr.cmh td{font-size:13px;background:var(--tint)}
 
+/* tur nomi kartasi (03.12.2026, nomCard): o'zak harflari tepada yirik, tagida ف ع ل; o'zgacha harf o'rni rangli (--qs) */
+.nm .nmh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.nm .nmh b{font-size:13px;color:var(--mu)}
+.nm .nmh .ar{font-size:23px;line-height:1.5}
+.nm .nmr{display:flex;direction:rtl;justify-content:center;gap:8px;margin:4px 0 8px}
+.nm .nmr div{width:64px;text-align:center;border:1px solid var(--bd);border-radius:12px;padding:0 0 4px;background:var(--bg)}
+.nm .nmr div.h{background:color-mix(in srgb,var(--qs) 14%,transparent);border-color:color-mix(in srgb,var(--qs) 45%,transparent)}
+.nm .nmr span.ar{display:block;font-size:32px;line-height:1.5;font-weight:700}
+.nm .nmr div.h span.ar{color:var(--qs)}
+.nm .nmr small.ar{display:block;font-size:16px;line-height:1.2;color:var(--mu)}
+.nm p{margin:4px 0;font-size:14px;line-height:1.5}
+.nm p .ar{font-size:18px}
 /* shakl qanday yasalgani — oyna (#ysm, 03.12.2026): orqasi xira, o'rtada; qadamlar birdan; «Солимдан фарқи» — --oz rangida; jadvalda nuqta (.dif) */
 .tb2 td.f{position:relative}
 .tb2 td.f.dif::before,.ydot{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--oz)}
@@ -441,11 +458,17 @@ function ssItems(){var m=ssM();return SS.filter(function(x){return x[0]=='ms'?m.
 function lgd(c,n){return '<span class="af">Рангли</span> — қўшимча'+(c?'; <span class="chd">тагига чизилгани</span> — ўзгарган ўзак ҳарфи':'')+(n?'; <span class="nt">қизил ёзув</span> — ўзак ҳарфига нима бўлгани':'')+'.'}
 function ssCap(){var e=$('#ssc');if(e)e.innerHTML='Шаклни босинг — тўлиқ тусланиши (сарфи кабир) очилади.'}
 /* sarfi sag'ir kartasi — tur oynasida namunaniki, fe'l oynasida shu fe'lniki (ssM()) */
+/* belgilar izohi — jadval tepasida (03.12.2026, foydalanuvchi: «tagidagi tushuntirish sal tushunarsizroq» → maket → «Qil»):
+   rangli — o'zakka qo'shilgan; tagiga chizilgan — o'zgargan o'zak harfi (namunasi shu jadvaldan); o'zgargan katakda — «аслида …» (aslS).
+   Nima uchun o'zgargani — «Ўрганиш»da (tur oynasida), bu yerda takrorlanmaydi. */
 function ssCard(m){
-  var nn=0,q=ssItems().map(function(x,i){var k=x[0]=='ms'?{h:m.ms,n:[]}:mkF(m,x[0],x[2]||0);if(k.n.length)nn=1;
-    return '<div data-i="'+i+'"'+(x[0]=='ms'?' class="ms"':'')+'><span class="ar">'+k.h+'</span><small>'+x[1]+'</small></div>'}).join('');
-  return '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssc" id="ssc"></div><div class="ssq">'+q+'</div>'+
-    '<p class="lgd">Аввал шу шакллар ёдланади. '+lgd(q.indexOf('"chd"')>=0)+(nn?' Ўзак ҳарфига нима бўлгани (тушиши, идғом) жадвалда ёзилган.':'')+'</p></div>';
+  var ha=0,q=ssItems().map(function(x,i){var k=x[0]=='ms'?{h:m.ms,n:[]}:mkF(m,x[0],x[2]||0),a=x[0]=='ms'?'':aslS(m,x[0],x[2]||0);if(a)ha=1;
+    return '<div data-i="'+i+'"'+(x[0]=='ms'?' class="ms"':'')+'><span class="ar">'+k.h+'</span><small>'+x[1]+'</small>'+(a?'<em class="asl">аслида <span class="aa">'+a+'</span></em>':'')+'</div>'}).join(''),
+    c=q.match(/<span class="chd">([^<]*)<\/span>/);
+  return '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssc" id="ssc"></div>'+
+    '<div class="lg2"><span><span class="ar af">يَـ</span> ўзакка қўшилган</span>'+(c?'<span><span class="ar"><span class="chd">'+c[1].replace(/‍/g,'')+'</span></span> ўзгарган ўзак ҳарфи</span>':'')+
+    (ha?'<span><em class="asl">аслида</em> — ўзгаришдан олдин</span>':'')+'</div><div class="ssq">'+q+'</div>'+
+    '<p class="lgd">Аввал шу шакллар ёдланади.'+(ha&&!TV&&m.dars&&m.dars.length?' Нима учун ўзгаргани — пастда, «Ўрганиш»да.':'')+'</p></div>';
 }
 /* ---------- tur darsi (02.12.2026 kech, docs/sarf-reja.md 3.11; foydalanuvchi: «o'rganadigan bo'lsin… muzoaf deganiga kirsa qanday bo'lishini bilsin, qolib ketmasin»):
    m.dars — [[sarlavha,[qatorlar]]] (data_b*.py DARS); «=» bilan boshlangan qator — o'zgarish zanjiri. arx(): yonma-yon arabcha so'zlar (bo'sh joy yoki « – » bilan)
@@ -465,20 +488,29 @@ function tqn(m){return m.tn.replace(/\s*\(.*\)/,'')}
 /* «Ўрганиш» (03.12.2026, foydalanuvchi: «tartibla, uzun bo'lib ketmasdan… bo'limlar yoki oyna ichida bo'lsa-chi… eng asosiy kerak bo'ladigani jadval — eng tepada» → maket → «Qil»):
    dars bo'limlari — ochiladigan qatorlar, sarlavhalar mundarija bo'lib turadi; birinchisi («Таърифи») ochiq; oxirgi qator — «Солим билан солиштириш» (slq).
    DQ — shu tur oynasida ochiq turgan qatorlar (fe'l oynasidan qaytganda saqlanadi; tur yangidan ochilganda — faqat birinchisi). */
-var DQ={0:1};
+var DQ={};
 function drs(m){
-  var B=(m.dars||[]).map(function(b){return [b[0],b[1].map(function(p){return p.charAt(0)=='='?'<div class="zj">'+arx(p.slice(1))+'</div>':'<p>'+arx(p)+'</p>'}).join('')]}),q=slq(m);
+  var B=(m.dars||[]).filter(function(b){return !m.nom||b[0]!='Таърифи'}).map(function(b){   /* «Таърифи» — tepadagi «Номи» kartasida (nomCard) */return [b[0],b[1].map(function(p){return p.charAt(0)=='='?'<div class="zj">'+arx(p.slice(1))+'</div>':'<p>'+arx(p)+'</p>'}).join('')]}),q=slq(m);
   if(q)B.push(['Солим билан солиштириш',q]);
   return '<div class="card drs"><h3>Ўрганиш</h3>'+B.map(function(b,i){
     return '<div class="dq'+(DQ[i]?' on':'')+'"><button type="button" onclick="dqT(this,'+i+')">'+b[0]+'<i>›</i></button><div class="db">'+b[1]+'</div></div>'}).join('')+'</div>';
 }
 function dqT(b,i){DQ[i]=!DQ[i];b.parentNode.classList.toggle('on',!!DQ[i])}
 /* tur oynasi: namunaning sarfi sag'iri (jadval — eng tepada, doim ochiq) → «Ўрганиш» (ochiladigan qatorlar) → shu turning fe'llari (fe'l bosilsa — o'z oynasi, tvOpen) */
-function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window.pageYOffset||0;TP=m;TV=null;DQ={0:1};tpDraw();window.scrollTo(0,0)}
+function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window.pageYOffset||0;TP=m;TV=null;DQ={};tpDraw();window.scrollTo(0,0)}
+/* tur nomi kartasi — tur oynasining eng tepasida (03.12.2026; src/sarf/nom.py): arabcha nomi, o'zak harflari yirik (namunaning o'zagi), tagida
+   qiyoslash uchun ف ع ل (foydalanuvchi: «fa ayn lom arabchada yoziladi, asosiysi tepada ajralib turadi, fa ayn lom tagida»); o'zgacha harf
+   (hamza, illat harfi, takror) turgan o'rin rangli; nomning ma'nosi va nega shunday atalgani; keyin shu turning «Таърифи» (DARS dan — «Ўрганиш»da endi yo'q). */
+function nomCard(m){
+  if(!m.nom)return '';
+  var r=m.r.split(''),H='ءأإؤئ',T=(m.dars||[]).filter(function(b){return b[0]=='Таърифи'})[0];
+  return '<div class="card nm"><div class="nmh"><b>Номи</b><span class="ar">'+m.nom[0]+'</span></div><div class="nmr">'+
+    r.map(function(c,i){var h=H.indexOf(c)>=0;return '<div'+(h||c=='و'||c=='ي'||(i&&r[1]==r[2])?' class="h"':'')+'><span class="ar">'+(h?'ء':c)+'</span><small class="ar">'+'فعل'.charAt(i)+'</small></div>'}).join('')+
+    '</div><p>'+arx(m.nom[1])+'</p>'+(T?T[1].map(function(p){return '<p>'+arx(p)+'</p>'}).join(''):'')+'</div>'}
 function tpDraw(){
   var m=TP,g=groups().filter(function(x){return x.m==m})[0],n=1+g.v.length;
   $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+n+' та феъл · '+CUR.n+'</p></div></div>'+
-    ssCard(m)+drs(m)+
+    nomCard(m)+ssCard(m)+drs(m)+
     '<section class="grp"><div class="gh"><div class="gt"><span class="gn">'+tqn(m)+' феъллар</span><span class="gc">'+n+' та феъл</span></div><p class="gp">Феълни босинг — сарфи сағири очилади.</p></div>'+
     '<div class="vls">'+vrow(m,'tvOpen(0,'+g.mi+')',1)+g.v.map(function(x){return vrow(x[0],'tvOpen(1,'+x[1]+')')}).join('')+'</div></section>';
   $('#app').style.display='none';$('#tp').classList.add('on');ssCap();ssBind();ssFit();
@@ -497,7 +529,8 @@ function tpClose(){if(!TP)return;closeSh();if(TV){ssStop();TV=null;tpDraw();wind
 try{history.scrollRestoration='manual'}catch(e){}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){tbFit()});
 /* katakka sig'magan shakl — harfi kichrayadi */
-function ssFit(){[].forEach.call(document.querySelectorAll('.ssq .ar'),function(e){var f=21;e.style.fontSize='';while(e.scrollWidth>e.clientWidth+1&&f>14){f--;e.style.fontSize=f+'px'}})}
+function ssFit(){[].forEach.call(document.querySelectorAll('.ssq .ar'),function(e){var f=21;e.style.fontSize='';while(e.scrollWidth>e.clientWidth+1&&f>14){f--;e.style.fontSize=f+'px'}});
+  [].forEach.call(document.querySelectorAll('.ssq .asl'),function(e){var a=e.querySelector('.aa'),f=15;a.style.fontSize='';while(e.scrollWidth>e.clientWidth+1&&f>11){f--;a.style.fontSize=f+'px'}})}
 function ssMark(i){[].forEach.call(document.querySelectorAll('.ssq div'),function(s){s.classList.toggle('on',+s.getAttribute('data-i')==i)})}
 function ssSync(){var k=-1;ssItems().forEach(function(x,i){if(x[0]==SC)k=i});ssMark(k)}
 function sayTxt(t,done){stopSay();var vo=arVoice();if(!vo){done&&setTimeout(done,300);return}
@@ -579,6 +612,33 @@ function mkF(v,K,i){
     gc=rc[x];g+=t.s;last=t.b});
   out();
   return MKC[key]={h:h,n:nt};
+}
+/* «аслида» (03.12.2026): shu bobning solim qolipiga shu fe'lning o'zagi qo'yilgan shakl (mkF dagi «asl»), hamzasi imlo bo'yicha o'z kursisida
+   (_HAMZA qoidasi: so'z boshida أ/إ; o'rtada — o'zining va oldingi harfning kuchli harakatiga: kasra ئ, zamma ؤ, fatha أ; oxirida — oldingi harakatga;
+   أَ + ا → آ). Haqiqiy shakldan farq qilsa qaytaradi (harakat ko'chishi ham: يَقُولُ ← يَقْوُلُ), bo'lmasa ''. */
+function hzk(s){return /[ٍِ]/.test(s)?3:(/[ٌُ]/.test(s)?2:(/[ًَ]/.test(s)?1:0))}
+/* исми замон ва макон, исми олат — vazni bir nechta (مَفْعَلٌ / مَفْعِلٌ; مِفْعَالٌ / مِفْعَلٌ / مِفْعَلَةٌ): solim qolipi boshqa vaznda bo'lsa
+   (مَرْمًى ← مَرْمَيٌ, solimda مَضْرِبٌ; مِقْوَلٌ — o'zgarishsiz), haqiqiy shaklga eng yaqin vazn olinadi (teng bo'lsa — solimniki) */
+var QAV={zm:['مَ1ْ2َ3ٌ','مَ1ْ2ِ3ٌ'],ol:['مِ1ْ2َا3ٌ','مِ1ْ2َ3ٌ','مِ1ْ2َ3َةٌ']};
+var LVG={'َ':1,'ً':1,'ُ':2,'ٌ':2,'ِ':3,'ٍ':3,'ي':4,'ى':4};   /* yaqin harflar (fatha – tanvin fatha, ي – ى) almashsa — yarim farq */
+function lev(a,b){var p=[],i,j;for(j=0;j<=b.length;j++)p.push(j);for(i=1;i<=a.length;i++){var c=[i];for(j=1;j<=b.length;j++)c.push(Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]==b[j-1]?0:(LVG[a[i-1]]&&LVG[a[i-1]]==LVG[b[j-1]]?.5:1))));p=c}return p[b.length]}
+function aslS(v,K,i){
+  var q=qolip(v,K,i);if(!q)return '';
+  var f=P(v.T[K][i],v.r),best=null;
+  [q].concat(i==0&&QAV[K]||[]).forEach(function(c){var s=aslQ(c,v.r),d=lev(s,f);if(!best||d<best[1])best=[s,d]});
+  function n(s){return s.replace(/[‍ـ]/g,'').replace(/ِيْ/g,'ِي').replace(/ُوْ/g,'ُو')}   /* madd harfi ustidagi sukun — farq emas (اِيْسِرْ = اِيسِرْ) */
+  return n(best[0])==n(f)?'':best[0];
+}
+function aslQ(q,r){
+  var T=tok(q,r);return T.map(function(t,j){
+    if('أإؤئء'.indexOf(t.b)<0)return t.s;
+    var p=j&&T[j-1].b!=' '?T[j-1]:null,nx=j+1<T.length&&T[j+1].b!=' ',h=hzk(t.s),ph=p?hzk(p.s):0,c;
+    if(!p)c=h==3?'إ':'أ';
+    else if(p.b=='ي'&&ph==0&&p.s.indexOf('ْ')>=0)c='ئ';
+    else if(!nx)c='ءأؤئ'.charAt(ph);
+    else if(ph==0&&'اوي'.indexOf(p.b)>=0&&h==1)c='ء';
+    else c='ءأؤئ'.charAt(Math.max(h,ph));
+    return c+t.s.slice(1)}).join('').replace(/أَا/g,'آ');
 }
 /* ---------- fe'llar: turlar bo'yicha, namuna bilan birga ---------- */
 function groups(){
@@ -753,7 +813,8 @@ function ys(v,K,i){
     if(e!=null)par=[PK,k]}
   else{   /* ismlar: foil, maful, zm, ol, tf */
     var q0=Q(K,0),c3=q0.lastIndexOf('3'),b3=c3<0?null:q0.slice(0,c3+1),lb=labels(K,v.T[K].length)[i];
-    if(!i){X=AS(K,0);S(cn(K)+' — '+vz(q0)+' вазнида',X)}
+    if(!i){var qb=q0;(QAV[K]||[]).forEach(function(c){if(lev(hzT(tok(c,v.r)),act)<lev(hzT(tok(qb,v.r)),act))qb=c});   /* vazni bir nechta (مَفْعَلٌ / مَفْعِلٌ): haqiqiy shaklga yaqini — sarfi sag'irdagi «аслида» (aslS) bilan bir xil */
+      X=hzT(tok(qb,v.r));S(cn(K)+' — '+vz(qb)+' вазнида',X)}
     else if(b3&&q.indexOf(b3)==0){var a0=AC(K,0),sf=tsuf(q),e=eop(a0,tsuf(q0),sf);
       S(cn(K)+(e?'':' — асли'),e?a0:AS(K,0));
       X=e||AS(K,i);S(lb.s+': охирига '+A('ـ'+sf)+' қўшилади',X,'',sf);if(e)par=[K,0]}

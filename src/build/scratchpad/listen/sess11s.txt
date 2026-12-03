@@ -1,0 +1,7 @@
+# 11-dars Луғат, Sirdaryo so'zlari kitob imlosida (03.12.2026), flow 8T4kevg3hwt6110sUTP5, Hijazi eleven_v4: nom session generation prompt
+u11/v/f/a17_0 ApHEZFJ1BLdlnOUBXTtj 0goshaJd0GYd6PcADwJp سِرْدَرْيَا
+u11/v/f/a18_0 dSxBfGReOVUr5u0Lf314 2n42Bysdd1uiXOx2Rb2x /sir.dar.ja.wij.jun/
+u11/v/f/a18_1 THugxkkmZL2sxPPYZmD2 hKRpM4g7gC0qMpFn1EQ1 /sir.dar.ja.wij.ˈjuː.na/
+u11/v/f/a19_0 cOXJTx01yBxfnXJpzZ19 XsrPMIUVVdGgAthcPJLq /sir.dar.ja.wij.jatun/
+u11/v/f/a19_1 mFokBrIXExuWV1Oq17Ts jDQLvncw4pLXtpzO5MlN /sir.dar.ja.wij.ˈjaː.tun/
+# tashlangan: /sir.dar.ja.ˈwij.jun/ (و sust), /sir dar.ja.ˈwij.jun/ (j→dʒ), /sir.dar.ja.ˈwij.ja.tun/ (ـيَّةٌ cho'zildi)

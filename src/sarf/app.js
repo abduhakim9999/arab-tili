@@ -125,13 +125,14 @@ function rule(el){
   el.innerHTML=cs.filter(function(x){return x.t}).concat(cs.filter(function(x){return !x.t})).map(function(x){return '<div class="card">'+x.h+'</div>'}).join('')+
     '<button class="sbtn full" onclick="tab(\'f\')">Феъллар ›</button>';
 }
-/* ---------- bobdagi turlar ro'yxati (02.12.2026, docs/sarf-reja.md 3.2, 3.5): faqat ma'lumot — qaysi tur keladi, qaysisi kelmaydi.
-   03.12.2026 dan bosilmaydi (turga kirish faqat «Феъллар»dan — bir narsa ikki joyda bo'lmasin; foydalanuvchi: «o'zing bilasan»). ---------- */
+/* ---------- bobdagi turlar ro'yxati (02.12.2026, docs/sarf-reja.md 3.2, 3.5): qaysi tur keladi, qaysisi kelmaydi.
+   Keladigan tur bosilsa — «Феъллар»dagi o'sha tur oynasi (tpOpen; bitta oyna, ikki kirish). 03.12.2026 kun bo'yi bosilmasdi; kechqurun foydalanuvchi:
+   «ikkita bir xil joy, bittasida bosiladi, bittasida bosilmaydigan bo'lib turibdi» → «Qil». ---------- */
 function turlar(){
   return '<div class="trl">'+(CUR.tur||[]).map(function(t){
     var m=t[1]&&CUR.models.filter(function(x){return x.r==t[1]})[0];
-    if(m)return '<div class="tr"><div class="tn">'+t[0]+'<small>'+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div></div>';
-    return '<div class="tr no"><div class="tn">'+t[0]+'</div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div><p class="note" style="margin:6px 2px 0">Ҳар турнинг дарси ва феъллари — «Феъллар» бўлимида.</p>';
+    if(m)return '<div class="tr go" onclick="tpOpen('+CUR.models.indexOf(m)+')"><div class="tn">'+t[0]+'<small>'+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div><span class="tg">›</span></div>';
+    return '<div class="tr no"><div class="tn">'+t[0]+'</div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div><p class="note" style="margin:6px 2px 0">Турни босинг — дарси, сарфи сағири ва феъллари очилади.</p>';
 }
 /* ---------- tur oynasi va sarfi sag'ir (docs/sarf-reja.md 3.5): namunaning 12 narsasidan birinchi shakl + masdar, Bodariy tartibida
    (nahiy — hozir, لَا تَضْرِبْ). Kataklarda, har shakl tagida nomi; katak bosilsa — o'qiladi va shu shaklning to'liq tuslanishi (sarfi kabir) ochiladi.

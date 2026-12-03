@@ -1,4 +1,5 @@
 tayyor-10-dars a12f8dd37008a66c25cce3953a3ab396dda28cd2
+tayyor-100-dars 1f92442e7c1f4ffdc7715f164e1d6df133d8d99a
 tayyor-11-12-dars 0674f13908936ec7d74a426e803085c6ab1bab05
 tayyor-13-14-dars fc3317005ef47dfcd626e388e1b18c43b929ab77
 tayyor-15-dars e13343807e29c4fde091f047e78af1ce143f6ce8
@@ -79,6 +80,7 @@ tayyor-lugat-qoida 7950c534c84f99d3277cbbdf7767cec9d556833c
 tayyor-lugat-qolgan 9d4576c709a5c066c560dd105e58872697827e44
 tayyor-lugat-shakl 1ddcf3bf1d42e75ab057fc2f72056d9634035e73
 tayyor-lugat-sila efc9407dad9a03357c1842c7da35bc6db5a38c10
+tayyor-lugat-sirdaryo 98890426facbd99d4b4ad021b8904dd2d77c7e73
 tayyor-lugat-son 5573a34bec52c22c3991677d523966262132fb06
 tayyor-lugat-tartib 2b01ca0322e45642b0ff0fef8a4541283f9606ac
 tayyor-mabniy-sabab 80effdeacd464c89905585b5a80b475aba7510fb
@@ -120,6 +122,7 @@ tayyor-sarf-reja c14db9effd67a04de67566fdaf938215e38746f0
 tayyor-sarf-ss b5ee1be4cfc4cbbb6f148c767ec4283e84fb6277
 tayyor-sarf-ss-tez 13b5a07384a4ef428d489a7971b26670f706256a
 tayyor-sarf-turlar e927de646ca35d020ea936582d78fb427073b935
+tayyor-sarf-yasalish e5c4c1fb37067e409e49a320327fe9f15ea20c83
 tayyor-savol-korinish 4672f4fbff857783c0e86b27e051928ade146c6e
 tayyor-savol-tartib 094325ab4ddc2e17fc740b37b03ffc535d7cbc22
 tayyor-savol-turlar 4bb30a837689c2cb059662e4a4caa3bdb2f4cae8

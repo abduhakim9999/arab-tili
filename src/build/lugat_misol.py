@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lugat_hamma as LH
 
 ROOT = LH.ROOT
-DARSLAR = list(range(1, 16)) + list(range(70, 75)) + list(range(90, 100))   # 29.11.2026: 13, 14 qo'shildi (qolib ketgan edi); 01.12.2026: 15
+DARSLAR = list(range(1, 16)) + list(range(70, 75)) + list(range(90, 101))   # 03.12.2026: 100; 29.11.2026: 13, 14 qo'shildi (qolib ketgan edi); 01.12.2026: 15
 JAR = re.compile(r'\(((?!هُ)[^()]*?)\s*\.\.\)\s*$')
 TASHLA = {(3, '56'), (7, '118'), (8, '163'), (71, '1534'), (74, '19'), (74, '20'), (93, '12')}   # qo'lda: matndagi gap mos emas
 # 3 أَهْلٌ — «أَهْلاً وَسَهْلاً» ibora; 7 عَلِيٌّ (ism) — عَلَيْكُمْ topilardi; 8 أُمٌّ — «Умму Кулсум» ism; 71 أَخَذَ «олмоқ» — matnda «бошлади»;

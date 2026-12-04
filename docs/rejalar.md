@@ -43,7 +43,7 @@ Qilingan qismi — `docs/texnik.md` 14 (ma'lumot fayllari, «Такрорлаш�
 - `quran-align` (cpfair): qorilar ovozida har so'z vaqti — oyat misolida so'z yonishi uchun.
 
 ## 5. Tarmoqlar
-- Qilindi (15.11.2026): eski tarmoqlar tekshirilib, kerakli fayllar `main`ga olindi; foydalanuvchi hammasini o'chirdi — faqat `main`, `ish-belgi`, `gh-pages` qoldi. Bundan keyin: har ish `tayyor-<nomi>` tarmog'ida, «joyla»dan keyin foydalanuvchi uni o'chiradi (`docs/texnik.md` 1).
+- Qilindi (15.11.2026): eski tarmoqlar tekshirilib, kerakli fayllar `main`ga olindi; foydalanuvchi hammasini o'chirdi — faqat `main`, `ish-belgi`, `gh-pages` qoldi. Bundan keyin: har ish `tayyor-<nomi>` tarmog'ida, «joyla»dan keyin foydalanuvchi uni o'chiradi (`docs/texnik.md` 1). (05.12.2026 dan buning o'rniga — «tayyor tizimi»: bitta `tayyor` tarmog'i va `ish/<nom>`, `docs/texnik/01-sayt-joylash.md`.)
 
 ## 6. Bepul ovoz — VoiceStudio / OmniVoice (sinaldi 11.11.2026)
 - Model `k2-fsa/OmniVoice` (pip `omnivoice`, 3.3 GB, HuggingFace'dan yuklanadi) Claude bulut kompyuterida videokartasiz ishladi: yuklash 22 s, so'z ~18 s, gap ~23 s. ElevenLabs krediti ketmaydi.

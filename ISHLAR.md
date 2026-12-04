@@ -7,4 +7,4 @@ Oxirgi joylash: — · — · tayyor — · sinx: —
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| tayyor-tizim | ishda | 05.12.2026 00:30 | tayyor tizimi: ish.py, ISHLAR.md, ko'rish sahifasi | src/build/ish.py, src/build/lock.sh, src/build/korish.sh, src/build/korish.py, .github/workflows/korish.yml, CLAUDE.md, docs/texnik/01-sayt-joylash.md | — |
+| tayyor-tizim | tayyor | 05.12.2026 00:30 | tayyor tizimi: ish.py, ISHLAR.md, ko'rish sahifasi | src/build/ish.py, src/build/lock.sh, src/build/korish.sh, src/build/korish.py, .github/workflows/korish.yml, CLAUDE.md, docs/texnik/01-sayt-joylash.md | — |

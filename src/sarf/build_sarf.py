@@ -47,13 +47,32 @@ LESSONS = [
  build_lesson('b2', D2, _U, D2.LAZIM, dict(n='2-боб', ar='فَعَلَ – يَفْعُلُ', m='نَصَرَ – يَنْصُرُ', uz='Сулосий мужаррад · мозийда фатҳа, музорийда замма',
       qmu='2-бобда музорийнинг «айн»и заммали', qamr='Музорийда «айн» заммали бўлгани учун амрнинг ҳамзаси ҳам заммали')),
 ]
-PLAN = [  # keyingi darslar (hali yopiq)
- ['Сулосий мужаррад', [['3-боб', 'فَعَلَ – يَفْعَلُ', 'فَتَحَ – يَفْتَحُ'],
-                       ['4-боб', 'فَعِلَ – يَفْعَلُ', 'سَمِعَ – يَسْمَعُ'], ['5-боб', 'فَعِلَ – يَفْعِلُ', 'حَسِبَ – يَحْسِبُ'],
-                       ['6-боб', 'فَعُلَ – يَفْعُلُ', 'كَرُمَ – يَكْرُمُ']]],
- ['Сулосий мазийд', [['12 боб', 'أَفْعَلَ، فَعَّلَ، فَاعَلَ …', '']]],
- ['Рубоъий мужаррад ва мазийд', [['4 боб', 'فَعْلَلَ، تَفَعْلَلَ …', '']]],
+# «Боблар» yorlig'i — 22 bob papkalari (05.12.2026, docs/sarf-reja.md 3.1). Ochiq boblar (LESSONS) sulosiy mujarrad papkasida birinchi turadi;
+# qolganlari — «тез орада» qatorlari: [nomi, vazn (moziy – muzoriy), namuna]. Mujarrad — raqam bilan (Buxoro tartibi, 3.1); mazid va ruboiy —
+# masdar nomi bilan, raqamsiz (kitoblarda tartibi har xil), ichki tartib — «Жаноҳ ут-толиб» 7-dars (qo'shilgan harf soni bo'yicha).
+# Masdar nomlarining o'zbekcha yozilishi: Ифъол, Тафъил, Муфоъала, Ифтиъол, Тафаъъул, Тафоъул, Истифъол — Janoh/Bodariyda bor; qolganlari
+# arabcha masdardan shu qolipda o'girilgan (tekshirilmagan — mazid bobi yasalganda Bodariy, Janoh bilan solishtiriladi).
+PAPKA = [
+ dict(k='sm', n='Сулосий мужаррад', ar='اَلثُّلَاثِيُّ الْمُجَرَّدُ', s=6, b=[
+   ['3-боб', 'فَعَلَ – يَفْعَلُ', 'فَتَحَ – يَفْتَحُ'], ['4-боб', 'فَعِلَ – يَفْعَلُ', 'سَمِعَ – يَسْمَعُ'],
+   ['5-боб', 'فَعِلَ – يَفْعِلُ', 'حَسِبَ – يَحْسِبُ'], ['6-боб', 'فَعُلَ – يَفْعُلُ', 'كَرُمَ – يَكْرُمُ']]),
+ dict(k='sz', n='Сулосий мазид', ar='اَلثُّلَاثِيُّ الْمَزِيدُ فِيهِ', s=12, sub=[
+   dict(k='sz1', n='Бир ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفٍ وَاحِدٍ', b=[
+     ['Ифъол боби', 'أَفْعَلَ – يُفْعِلُ', 'أَكْرَمَ'], ['Тафъил боби', 'فَعَّلَ – يُفَعِّلُ', 'صَرَّفَ'], ['Муфоъала боби', 'فَاعَلَ – يُفَاعِلُ', 'قَاتَلَ']]),
+   dict(k='sz2', n='Икки ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفَيْنِ', b=[
+     ['Инфиъол боби', 'اِنْفَعَلَ – يَنْفَعِلُ', 'اِنْكَسَرَ'], ['Ифтиъол боби', 'اِفْتَعَلَ – يَفْتَعِلُ', 'اِجْتَمَعَ'],
+     ['Тафаъъул боби', 'تَفَعَّلَ – يَتَفَعَّلُ', 'تَعَلَّمَ'], ['Тафоъул боби', 'تَفَاعَلَ – يَتَفَاعَلُ', 'تَبَاعَدَ'],
+     ['Ифъилол боби', 'اِفْعَلَّ – يَفْعَلُّ', 'اِحْمَرَّ']]),
+   dict(k='sz3', n='Уч ҳарф қўшилган', ar='اَلْمَزِيدُ بِثَلَاثَةِ أَحْرُفٍ', b=[
+     ['Ифъийлол боби', 'اِفْعَالَّ – يَفْعَالُّ', 'اِحْمَارَّ'], ['Истифъол боби', 'اِسْتَفْعَلَ – يَسْتَفْعِلُ', 'اِسْتَخْرَجَ'],
+     ['Ифъийъол боби', 'اِفْعَوْعَلَ – يَفْعَوْعِلُ', 'اِحْدَوْدَبَ'], ['Ифъиввол боби', 'اِفْعَوَّلَ – يَفْعَوِّلُ', 'اِجْلَوَّذَ']])]),
+ dict(k='rm', n='Рубоъий мужаррад', ar='اَلرُّبَاعِيُّ الْمُجَرَّدُ', s=1, b=[['Фаълала боби', 'فَعْلَلَ – يُفَعْلِلُ', 'دَحْرَجَ']]),
+ dict(k='rz', n='Рубоъий мазид', ar='اَلرُّبَاعِيُّ الْمَزِيدُ فِيهِ', s=3, sub=[
+   dict(k='rz1', n='Бир ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفٍ وَاحِدٍ', b=[['Тафаълул боби', 'تَفَعْلَلَ – يَتَفَعْلَلُ', 'تَدَحْرَجَ']]),
+   dict(k='rz2', n='Икки ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفَيْنِ', b=[
+     ['Ифъинлол боби', 'اِفْعَنْلَلَ – يَفْعَنْلِلُ', 'اِحْرَنْجَمَ'], ['Ифъиллол боби', 'اِفْعَلَلَّ – يَفْعَلِلُّ', 'اِقْشَعَرَّ']])]),
 ]
+assert sum(g['s'] for g in PAPKA) == 22 and all(g['s'] == len(g.get('b', [])) + (len(LESSONS) if g['k'] == 'sm' else 0) + sum(len(x['b']) for x in g.get('sub', [])) for g in PAPKA)
 AUD = json.load(open(os.path.join(HERE, 'audio.json'))) if os.path.exists(os.path.join(HERE, 'audio.json')) else {}
 import shutil
 _od = os.path.dirname(sys.argv[1]) if len(sys.argv) > 1 else '/home/claude/arab-tili'
@@ -108,7 +127,7 @@ def darslar():
             for k in ('mm', 'rm'): hamma.add(unicodedata.normalize('NFC', plain(x['T'][k][0], x['r'])))
     for f in DR.TEKSHIR: assert unicodedata.normalize('NFC', f) in hamma, ('darslar: jadvalda yo\'q', f)
     return dict(l=DR.DARSLAR, jami=DR.JAMI, daraxt=DR.DARAXT, qism=qism, nomlar=nomlar)
-DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, plan=PLAN, old=OLD, darslar=darslar())
+DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, papka=PAPKA, old=OLD, darslar=darslar())
 # darslardan bog'lash uchun indeks: harakatsiz shakl -> sahifa manzili
 import re
 def bare(s): return re.sub('[\u064B-\u0652\u0670\u0640]', '', s).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')

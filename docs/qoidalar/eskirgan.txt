@@ -45,3 +45,6 @@ re:push origin HEAD:tayyor-	01-sayt-joylash «tayyor tizimi»: tugagach `ish.py 
 re:hamma `tayyor-\*` (birlashtirilib|bilan birga)	01-sayt-joylash «tayyor tizimi»: «joyla» — `tayyor` (+ eski `tayyor-*`) (05.12.2026)
 re:o'z `tayyor-<nomi?>` tarmog'i(da|ga)	01-sayt-joylash «tayyor tizimi»: har chat `ish/<nom>` da (05.12.2026)
 re:teg .?vN	01-sayt-joylash «tayyor tizimi»: teg qo'yilmaydi (proksi 403) — eski versiya main'dagi «Joyla: …» commit'i (05.12.2026)
+Турни босинг	sarf-reja 3.13: sahifada «қисм» (05.12.2026) — «Қисмни босинг»
+re:Бу бобдаги турлар»? ro.yxati	sarf-reja 3.13: «Бу бобдаги қисмлар» (05.12.2026)
+re:tur oynasida «Ўрганиш»|«Ўрганиш» \(ochiladigan qatorlar\)	sarf-reja 3.13: qism oynasida «Ўзгаришлари» (05.12.2026)

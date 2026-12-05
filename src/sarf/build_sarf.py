@@ -72,7 +72,43 @@ for L in LESSONS:
 # Barqaror ID (02.12.2026, docs/sarf-reja.md 6): fe'l — «bob/m-o'zak» (namuna) yoki «bob/v-o'zak» (ro'yxat).
 # audio.json, sarf-idx.json, o'quvchi xatolari (sarf-holat) shu ID bilan; eski raqamli manzil (#b2/v39) — eski_id.json orqali.
 OLD = json.load(open(os.path.join(HERE, 'eski_id.json'), encoding='utf-8'))
-DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, plan=PLAN, old=OLD)
+# «Ўрганиш» darslari (05.12.2026, docs/sarf-reja.md 3.13): matni darslar.py da; qismlar nomi/ma'nosi — nom.py dan, namunasi — jadvaldan
+import re
+import darslar as DR
+def _qavs(s):
+    m = re.search('«([^»]+)»', s)
+    return m.group(1) if m else ''
+def _model(code):
+    for L in LESSONS:
+        for m in L['models']:
+            if m['t'] == code: return L, m
+    raise AssertionError(('darslar: namuna yo\'q', code))
+def _form(m, s):   # {mm:12} — namuna jadvalidagi shakl (nomCard() kabi)
+    return re.sub(r'\{(\w+):(\d+)\}', lambda x: plain(m['T'][x.group(1)][int(x.group(2))], m['r']), s)
+def darslar():
+    qism = []
+    for g, gi, rows in DR.QISM:
+        R = []
+        for n, codes in rows:
+            it = []
+            for c in codes:
+                L, m = _model(c)
+                p = NOM[c][1]
+                it.append(dict(t=c, tn=m['tn'], r=m['r'], id=L['id'], f=plain(m['T']['mm'][0], m['r']),
+                               mn=_qavs(p[1]) if len(codes) > 1 else ''))
+            R.append(dict(n=n, mn=_qavs(NOM[codes[0]][1][0]), it=it))
+        qism.append(dict(g=g, gi=gi, rows=R))
+    nomlar = []
+    for n, c in DR.NOMLAR:
+        L, m = _model(c)
+        nomlar += ['<b>' + n + ':</b> ' + _form(m, p[p.index('Яна бир номи'):]) for p in NOM[c][1] if 'Яна бир номи' in p]   # faqat ikkinchi nom gapi
+    hamma = set()
+    for L in LESSONS:
+        for x in L['models'] + L['verbs']:
+            for k in ('mm', 'rm'): hamma.add(unicodedata.normalize('NFC', plain(x['T'][k][0], x['r'])))
+    for f in DR.TEKSHIR: assert unicodedata.normalize('NFC', f) in hamma, ('darslar: jadvalda yo\'q', f)
+    return dict(l=DR.DARSLAR, jami=DR.JAMI, daraxt=DR.DARAXT, qism=qism, nomlar=nomlar)
+DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, plan=PLAN, old=OLD, darslar=darslar())
 # darslardan bog'lash uchun indeks: harakatsiz shakl -> sahifa manzili
 import re
 def bare(s): return re.sub('[\u064B-\u0652\u0670\u0640]', '', s).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')

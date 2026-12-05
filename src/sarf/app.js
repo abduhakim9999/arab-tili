@@ -80,7 +80,7 @@ function qrow(x,n,ar,mn,c){return '<a class="qr'+(c||'')+'" href="#'+x.id+'/q-'+
 function qismlar(){var Q=DATA.darslar.qism;
   return Q.map(function(g,gi){return '<div class="card qg"><div class="qgh"><b class="ar">'+g.ar+'</b><small><b>'+g.g+' — '+g.rows.length+' қисм</b>'+g.gi+'</small></div>'+
     g.rows.map(function(r){if(r.it.length==1)return qrow(r.it[0],r.n,r.ar,r.mn);
-      return '<div class="qr hd"><div class="qn"><b class="ar">'+r.ar+'</b><small>'+r.n+' — '+kch(r.mn)+'</small><small class="yn">Иккита иллат ҳарфи, икки хили бор:</small></div></div>'+
+      return '<div class="qr hd"><div class="qn"><b class="ar">'+r.ar+'</b><small>'+r.n+' — '+kch(r.mn)+': '+r.iz+'</small><small class="yn">Икки хили бор:</small></div></div>'+
         r.it.map(function(x){return qrow(x,x.tn,x.ar,x.mn,' sub')}).join('')}).join('')+
     (gi==Q.length-1?'<p class="note">Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>':'')+'</div>'}).join('')}
 function dars(n){

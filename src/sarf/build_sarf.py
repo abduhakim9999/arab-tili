@@ -121,7 +121,11 @@ def darslar():
                     yn = y + ' — ' + _qavs(p[1][i:])
                 it.append(dict(t=c, tn=tn, yn=yn, ar=NOM[c][0], r=m['r'], id=L['id'], f=plain(m['T']['mm'][0], m['r']),
                                mn=_qavs(p[1]) if len(codes) > 1 else ''))
-            R.append(dict(n=n, ar=nar, mn=_qavs(NOM[codes[0]][1][0]), it=it))
+            p0 = NOM[codes[0]][1][0]
+            if len(codes) > 1:   # lafif: «Лафиф — ўралган: бир ўзакда икки иллат ҳарфи жамланган.»
+                R.append(dict(n=n, ar=nar, mn=_qavs(p0).split(',')[0], iz=p0.split(':', 1)[1].strip(), it=it))
+            else:
+                R.append(dict(n=n, ar=nar, mn=_qavs(p0), it=it))
         qism.append(dict(g=g, ar=gar, gi=gi, rows=R))
     nomlar = []
     for n, c in DR.NOMLAR:

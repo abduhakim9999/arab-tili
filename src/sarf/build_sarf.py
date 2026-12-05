@@ -114,7 +114,12 @@ def darslar():
             for c in codes:
                 L, m = _model(c)
                 p = NOM[c][1]
-                it.append(dict(t=c, tn=m['tn'], ar=NOM[c][0], r=m['r'], id=L['id'], f=plain(m['T']['mm'][0], m['r']),
+                tn, yn = m['tn'], ''
+                if ' (' in tn:   # «Лафиф мафруқ (мултавий)» — ikkinchi nom alohida qatorda, o'z ma'nosi bilan
+                    tn, y = tn.split(' (', 1); y = y.rstrip(')')
+                    i = p[1].find('Яна бир номи'); assert i >= 0 and y in p[1][i:], ('ikkinchi nom ma\'nosi', c)
+                    yn = y + ' — ' + _qavs(p[1][i:])
+                it.append(dict(t=c, tn=tn, yn=yn, ar=NOM[c][0], r=m['r'], id=L['id'], f=plain(m['T']['mm'][0], m['r']),
                                mn=_qavs(p[1]) if len(codes) > 1 else ''))
             R.append(dict(n=n, ar=nar, mn=_qavs(NOM[codes[0]][1][0]), it=it))
         qism.append(dict(g=g, ar=gar, gi=gi, rows=R))

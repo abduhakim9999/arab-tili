@@ -346,7 +346,9 @@ i.r{font-style:normal;color:#c2410c}
 .qr .qn{flex:1;min-width:0}
 .qr .qn b{display:block;font-size:16px}
 .qr .qn small{display:block;color:var(--mu);font-size:13px}
-.qr .qn small .ar{font-size:17px;color:var(--tx)}
+.qr .qz{display:flex;flex-direction:column;align-items:center;gap:1px;flex:none}   /* o'zak kataklari, ostida namuna fe'l */
+.qr .qz>b.ar{font-size:18px;line-height:1.4;font-weight:400;color:var(--tx)}
+.qr .qn small.yn{margin-top:2px}
 .qr .tg{color:var(--mu);font-size:20px}
 .qr.sub{padding-left:14px}
 .qr.hd{padding-bottom:0}
@@ -475,11 +477,12 @@ function ozk(r){var H='ءأإؤئ',a=r.split('');
 function daraxt(){var X=DATA.darslar.daraxt;
   function bx(a,c){return '<div class="dx '+c+'"><b>'+a[0]+'</b><small>'+a[1]+'</small>'+a[2].map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>'}
   return '<p><b>1-савол.</b> '+arx(X.q)+'</p><div class="dxg">'+bx(X.yoq,'y')+bx(X.bor,'b')+'</div>'}
-function qrow(x,n,ar,mn,c){return '<a class="qr'+(c||'')+'" href="#'+x.id+'/q-'+x.t+'">'+ozk(x.r)+'<div class="qn"><b class="ar">'+ar+'</b><small>'+n+' · «'+mn+'» · '+A(x.f)+'</small></div><span class="tg">›</span></a>'}
+function kch(s){return s.charAt(0).toLowerCase()+s.slice(1)}   // «Кам, нуқсонли» → «кам, нуқсонли» (tiredan keyin)
+function qrow(x,n,ar,mn,c){return '<a class="qr'+(c||'')+'" href="#'+x.id+'/q-'+x.t+'"><div class="qz">'+ozk(x.r)+'<b class="ar">'+x.f+'</b></div><div class="qn"><b class="ar">'+ar+'</b><small>'+n+' — '+kch(mn)+'</small>'+(x.yn?'<small class="yn">Бошқа номи: '+x.yn+'</small>':'')+'</div><span class="tg">›</span></a>'}
 function qismlar(){var Q=DATA.darslar.qism;
-  return Q.map(function(g,gi){return '<div class="card qg"><div class="qgh"><b class="ar">'+g.ar+'</b><small><b>'+g.g+' — '+g.rows.length+' қисм</b> · '+g.gi+'</small></div>'+
+  return Q.map(function(g,gi){return '<div class="card qg"><div class="qgh"><b class="ar">'+g.ar+'</b><small><b>'+g.g+' — '+g.rows.length+' қисм</b>'+g.gi+'</small></div>'+
     g.rows.map(function(r){if(r.it.length==1)return qrow(r.it[0],r.n,r.ar,r.mn);
-      return '<div class="qr hd"><div class="qn"><b class="ar">'+r.ar+'</b><small>'+r.n+' · «'+r.mn+'» · иккита иллат ҳарфи, икки хили бор:</small></div></div>'+
+      return '<div class="qr hd"><div class="qn"><b class="ar">'+r.ar+'</b><small>'+r.n+' — '+kch(r.mn)+'</small><small class="yn">Иккита иллат ҳарфи, икки хили бор:</small></div></div>'+
         r.it.map(function(x){return qrow(x,x.tn,x.ar,x.mn,' sub')}).join('')}).join('')+
     (gi==Q.length-1?'<p class="note">Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>':'')+'</div>'}).join('')}
 function dars(n){

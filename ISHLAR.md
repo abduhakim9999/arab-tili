@@ -7,6 +7,7 @@ Oxirgi joylash: v376 · 05.12.2026 22:06 · tayyor 968e397e989d7607322099812bdda
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| gap-tarjima | ishda | 05.12.2026 22:49 | «Гап таржимаси» savollarini tozalash: har darsda ko'pi bilan 1 ta, tabiiy variantlar, takror va so'z ma'nosi savollari olib tashlanadi | src/build/savol-tuzatish.json | — |
 | fa-va-kontekst | joylandi v376 | 05.12.2026 22:06 | Эъроб: фа/ва билан бошланиб контекстсиз қолган саволларни текшириш ва тўғрилаш | src/build/savol-tuzatish.json | — |
 | kompyuter-korinish | joylandi v376 | 05.12.2026 22:06 | Kompyuterda kattaroq ko'rinish: keng ekranda sahifa ram.html ichida kattalashtirilib ochiladi | tg.js | — |
 | yak-tarjima | joylandi v376 | 05.12.2026 22:06 | «Боб якуни»: таржима саволларида гап таржимаси жавобни очмасин | src/build/ajrat.py | — |

@@ -238,6 +238,9 @@ def main():
                 yoz(d, 'XATO', '%s (%s): variant kam' % (q['k'], q['t']))
             if not q.get('iz'):
                 yoz(d, 'DIQQAT', '%s (%s): javobdan keyin izoh yo\'q' % (q['k'], q['t']))
+            # 05.12.2026: tarjima savolida gap tarjimasi ko'rinsa — javob ochiq («Боб якуни»da 36 ta shunday edi; tur.yt → ajrat.py tr bermaydi)
+            if q.get('tr') and (q.get('yt') or 'таржима' in q.get('s', '')):
+                yoz(d, 'XATO', '%s (%s): gap tarjimasi ko\'rinadi — javobni ochadi (tur ga yt: 1)' % (q['k'], q['t']))
             # «Ҳолати?» — javob dars tahliliga zid bo'lmasin (28.11.2026)
             # 28.11.2026: javob «Насб, тақдирий фатҳа» / «Жар ўринда» / «Эъробдан ўрни йўқ» shaklida ham bo'ladi — boshidagi holat olinadi
             jv = q['o'][q['to']] if 0 <= q['to'] < len(q['o']) else ''

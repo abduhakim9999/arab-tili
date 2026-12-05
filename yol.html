@@ -1418,7 +1418,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
       }
       else po = yakTartib(k, q.o.length, q.to);                                  /* «Ҳолати?» / «Нима учун?» / «Бўш жой» — variantlar aralash */
       if (tur === 'b') gap = q.gap.map(function (w, j) { return j === q.w ? ['……', w[1]] : w; });   /* bo'sh joy */
-      h = bosh + '<div class="y-g ar" lang="ar">' + qatorT(gap, ti, cand, false, tur === 'b' || tur === 'x' || tur === 'f' ? null : q.p) + '</div>' + (q.tr ? '<div class="y-tr">' + esc(q.tr) + '</div>' : '') +
+      if (q.bt) ti = -1;                                                         /* «Гапнинг тўғри таржимаси» — so'z belgilanmaydi (05.12.2026) */
+      h = bosh + '<div class="y-g ar" lang="ar">' + qatorT(gap, ti, cand, false, tur === 'b' || tur === 'x' || tur === 'f' || q.bt ? null : q.p) + '</div>' + (q.tr ? '<div class="y-tr">' + esc(q.tr) + '</div>' : '') +
         (TAPT[tur] ? '' : '<div class="y-o">' + po.map(function (i, n) { return '<button data-n="' + n + '"><span class="uz">' + mix(q.o[i]) + '</span></button>'; }).join('') + '</div>');
     }
     app.innerHTML = '<div class="y-in">' + imBosh() + '<section class="y-c y-k">' + h + '<div class="y-s" id="qs" aria-live="polite"></div></section></div>';

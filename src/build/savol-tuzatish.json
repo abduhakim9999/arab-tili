@@ -721,25 +721,7 @@
         "iz": "أَنْتَ («сен») — мубтадо, хабари бўлмиш مِنْ أَيْنَ олдинга ўтгани учун кейин келган (муаххар).",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — vazifa: mubtado muaxxar — tarjimada «сен» «-сан» bo'lib qo'shiladi. | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin.",
-        "z": "q",
-        "yt": 1
-      },
-      "3-2~2": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Қаердансан?",
-          "Қаердасан?",
-          "Қаерданман?"
-        ],
-        "j": "Қаердансан?",
-        "yt": 1,
-        "gap": 1,
-        "iz": "مِنْ أَيْنَ («қаердан») — хабари муқаддам, أَنْتَ («сен») — мубтадо, ўзбекчада «сен» хабарга «-сан» қўшимчаси бўлиб қўшилади: «Қаердансан?».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: مِنْ tushib qolsa «Қаердасан?», zamir almashsa «Қаерданман?».",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — vazifa: mubtado muaxxar — tarjimada «сен» «-сан» bo'lib qo'shiladi. | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin. | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): yt olindi — shu qatordagi «Гап таржимаси» kartasi olib tashlandi, gap tarjimasi yana yordam bo'lib ko'rinadi.",
         "z": "q"
       },
       "5-0": {
@@ -764,7 +746,7 @@
         "o": [
           "Сен покистонликсан.",
           "Сен покистонликмисан?",
-          "Мен покистонликман."
+          "У покистонликми?"
         ],
         "j": "Сен покистонликмисан?",
         "yt": 1,
@@ -772,7 +754,7 @@
         "iz": "هَلْ гапни «ҳа» ёки «йўқ» деб жавоб бериладиган сўроққа айлантиради, ўзбекчада бу «-ми» қўшимчаси бўлади: «Сен покистонликмисан?».",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: هَلْ tushib qolsa darak gap, zamir almashsa «Мен…».",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: هَلْ tushib qolsa darak gap, zamir almashsa «Мен…». | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): «Мен покистонликман.» → «У покистонликми?» — avvalgisi ikki joyda (shaxs va so'roq) farq qilardi; endi faqat أَنْتَ («сен») xatosi, so'roq to'g'ri.",
         "z": "h"
       },
       "7-0": {
@@ -1399,23 +1381,6 @@
         "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: muzof + ي → bitta so'z.",
         "z": "h"
       },
-      "5-2~2": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Бу дугонам талаба.",
-          "Бу менинг дугонам. Мен талабаман.",
-          "Бу менинг дугонам. У талаба."
-        ],
-        "j": "Бу менинг дугонам. У талаба.",
-        "yt": 1,
-        "gap": 1,
-        "iz": "هَذِهِ صَدِيقَتِي — «Бу менинг дугонам» деган тўлиқ гап, هِيَ طَالِبَةٌ эса иккинчи гап, هِيَ — «у» (аёл): «У талаба».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: tuzoq — صَدِيقَتِي ni xabar emas deb birlashtirish; هِيَ / أَنَا. Kalit 5-2 da (5-3 harakat savoli qolsin).",
-        "z": "h"
-      },
       "5-0": {
         "t": "v",
         "s": "Белгиланган сўз нимага мабний?",
@@ -1588,23 +1553,6 @@
         "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: izofa: muzofun ilayh → «-нинг».",
         "z": "o"
       },
-      "3-2~4": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Бу суратнинг оиласи.",
-          "Бу оиламнинг сурати.",
-          "Бу оилангнинг сурати."
-        ],
-        "j": "Бу оиламнинг сурати.",
-        "yt": 1,
-        "gap": 1,
-        "iz": "صُورَةُ أُسْرَتِي — изофа: арабчада аввал музоф (صُورَةُ), кейин музофун илайҳ (أُسْرَتِي) келади, ўзбекчада эса тескариси: «Бу оиламнинг сурати».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: izofa tartibi teskari; zamir.",
-        "z": "o"
-      },
       "5-2": {
         "t": "v",
         "s": "Белгиланган сўз нима учун раф?",
@@ -1653,25 +1601,7 @@
         "bq": 2,
         "qv": 1,
         "z": "m",
-        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): مَنْ — darsda yangi ism istifhom (odam haqida): ism istifhomdan 1–2 karta, boshqa so'zda (qoida 4). Qism — faqat مَنْ (وَ — istinof harfi). Holati/vazifasi so'ralmaydi: مَنْ هَذَا da ixtilof bor (grammatika 7). | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): zanjir m: «Қандай сўз?» → «Гап таржимаси» (6-1) | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin.",
-        "yt": 1
-      },
-      "6-1": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Бу-чи нима?",
-          "Бу-чи ким?",
-          "Бу-чи қаерда?"
-        ],
-        "j": "Бу-чи ким?",
-        "yt": 1,
-        "gap": 1,
-        "iz": "مَنْ — одам ҳақида сўрайдиган «ким?», هَذِهِ — «бу», وَ эса «…-чи» маъносини беради, ўзбекчада сўроқ сўзи гап охирида келади: «Бу-чи ким?».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: مَنْ / مَا / أَيْنَ farqi. مَنْ هَذَا vazifasi ixtilofli — so'ralmaydi, faqat tarjima.",
-        "z": "m"
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): مَنْ — darsda yangi ism istifhom (odam haqida): ism istifhomdan 1–2 karta, boshqa so'zda (qoida 4). Qism — faqat مَنْ (وَ — istinof harfi). Holati/vazifasi so'ralmaydi: مَنْ هَذَا da ixtilof bor (grammatika 7). | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): zanjir m: «Қандай сўз?» → «Гап таржимаси» (6-1) | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin. | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): yt olindi — shu qatordagi «Гап таржимаси» kartasi olib tashlandi, gap tarjimasi yana yordam bo'lib ko'rinadi."
       },
       "6-0~2": {
         "t": "v",
@@ -1892,22 +1822,6 @@
       }
     },
     "tur": {
-      "1-2": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Бу шажара.",
-          "Бу шажарами?",
-          "Бу қандай шажара?"
-        ],
-        "j": "Бу шажарами?",
-        "yt": 1,
-        "gap": 1,
-        "iz": "هَلْ — «-ми?» маъносини берадиган истифҳом ҳарфи, ўзбекчада бу қўшимча хабарга уланади: «Бу шажарами?».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: هَلْ takrori (3-dars)."
-      },
       "2-5~2": {
         "t": "v",
         "s": "Белгиланган сўз таржимада қандай бўлади?",
@@ -1951,23 +1865,6 @@
         "bq": 2,
         "qv": 1,
         "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: هُ — «унинг» (shu darsda yangi).",
-        "z": "o"
-      },
-      "4-3": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Бу Абдуллоҳнинг отаси.",
-          "Бу у зотнинг оталари Абдуллоҳ.",
-          "Бу отам Абдуллоҳ."
-        ],
-        "j": "Бу у зотнинг оталари Абдуллоҳ.",
-        "yt": 1,
-        "gap": 1,
-        "iz": "وَالِدُهُ — «у зотнинг оталари» (хабар), عَبْدُ اللَّهِ эса ундан бадал, яъни отанинг исми, музофун илайҳ эмас: «Бу у зотнинг оталари Абдуллоҳ».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: badal muzofun ilayh emas; zamir هُ / ي.",
         "z": "o"
       },
       "6-1": {
@@ -2610,22 +2507,6 @@
         "qv": 1,
         "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: izofa tartibi; fe'l shaxsi."
       },
-      "9-2": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Рақамингнинг квартираси неччи?",
-          "Квартирамнинг рақами неччи?",
-          "Квартирангнинг рақами неччи?"
-        ],
-        "j": "Квартирангнинг рақами неччи?",
-        "yt": 1,
-        "gap": 1,
-        "iz": "رَقْمُ شَقَّتِكَ — изофа: арабчада аввал «рақам», кейин «квартиранг», ўзбекчада эса тескариси, كَ эса «сенинг»: «Квартирангнинг рақами неччи?».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: ikki qavatli izofa; zamir."
-      },
       "3-0": {
         "t": "h",
         "s": "Белгиланган сўзнинг ҳолати қандай?",
@@ -2966,7 +2847,7 @@
         "o": [
           "Бизнинг квартирамиз чиройли.",
           "Бизда чиройли квартира бор.",
-          "Сизда чиройли квартира борми?"
+          "Сизда чиройли квартира бор."
         ],
         "j": "Бизда чиройли квартира бор.",
         "yt": 1,
@@ -2974,7 +2855,7 @@
         "iz": "لَدَيْنَا — «бизда (бор)», شَقَّةٌ — мубтадо («квартира»), جَمِيلَةٌ эса унинг сифати, хабар эмас: «Бизда чиройли квартира бор».",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: tuzoq — sifatni xabar, نَا ni egasi deb olish; zamir.",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: tuzoq — sifatni xabar, نَا ni egasi deb olish; zamir. | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): «Сизда чиройли квартира борми?» → «Сизда чиройли квартира бор.» — avvalgisi ikki joyda (نَا va so'roq) farq qilardi; endi faqat نَا («биз») xatosi.",
         "z": "l"
       },
       "5-1": {
@@ -2988,27 +2869,9 @@
         "j": "Тамйиз бўлгани учун",
         "iz": "غُرْفَةً — сўроқ كَمْ нинг тамйизи, шунинг учун бирлик ва насб қилинган.",
         "qv": 1,
-        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — كَمْ ning tamyizi. Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Darsning yangi mavzusi — كَمْ tamyizi (TAMYIZ). Chalg'ituvchilar: mafʼul (oldingi gap أُرِيدُ شَقَّةً) va zarf — ikkalasi ham nasb sababi. Avval harakat savoli edi. | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): zanjir k: тамйиз → «Гап таржимаси» | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin. | 03.12.2026: bq 2 — «Асосий»da matn tartibida chiqsin (zanjir/savol o'z qatori o'rnida).",
+        "sabab": "29.11.2026 (1-kitob zanjir; 23-savollar.md «Zanjir, qism va kirishlar»): Асосий — كَمْ ning tamyizi. Avval: 4-tekshiruv (26.11.2026, 9–11-darslar yangi turlar): Darsning yangi mavzusi — كَمْ tamyizi (TAMYIZ). Chalg'ituvchilar: mafʼul (oldingi gap أُرِيدُ شَقَّةً) va zarf — ikkalasi ham nasb sababi. Avval harakat savoli edi. | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): zanjir k: тамйиз → «Гап таржимаси» | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin. | 03.12.2026: bq 2 — «Асосий»da matn tartibida chiqsin (zanjir/savol o'z qatori o'rnida). | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): yt olindi — shu qatordagi «Гап таржимаси» kartasi olib tashlandi, gap tarjimasi yana yordam bo'lib ko'rinadi.",
         "z": "k",
-        "yt": 1,
         "bq": 2
-      },
-      "5-3": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Хонада нечта квартира бор?",
-          "Квартирада нечта хона бор?",
-          "Квартирада хоналар борми?"
-        ],
-        "j": "Квартирада нечта хона бор?",
-        "yt": 1,
-        "gap": 1,
-        "iz": "كَمْ («нечта») — сўроқ сўзи, غُرْفَةً эса унинг тамйизи, яъни нима сўралаётганини аниқлайди («нечта хона»), فِي الشَّقَّةِ эса «квартирада»: «Квартирада нечта хона бор?».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: tamyiz va jar-majrur o'rni.",
-        "z": "k"
       },
       "9-2": {
         "t": "v",
@@ -7108,7 +6971,7 @@
         "o": [
           "Фотима нима иш қилади?",
           "Фотима, сен-чи, нима иш қиласан?",
-          "Фотиманинг иши нима?"
+          "Фотима, у-чи, нима иш қилади?"
         ],
         "j": "Фотима, сен-чи, нима иш қиласан?",
         "yt": 1,
@@ -7116,7 +6979,7 @@
         "iz": "فَاطِمَةُ — мунодо, яъни мурожаат («Фотима, …»), фоил эмас, фоил эса تَفْعَلِينَ даги ي («сен», аёл): «Фотима, сен-чи, нима иш қиласан?».",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: munodo fo'il emas.",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: munodo fo'il emas. | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): «Фотиманинг иши нима?» → «Фотима, у-чи, нима иш қилади?» — avvalgisi hech qaysi grammatik xatodan chiqmasdi; endi munodo to'g'ri, faqat تَفْعَلِينَ shaxsi («сен», аёл) xato.",
         "z": "f"
       },
       "7-0": {
@@ -7131,25 +6994,7 @@
         "j": "Истиқбол ҳарфи",
         "iz": "سَ — истиқбол ҳарфи («…ади», келаси замон), феълга уланиб ёзилса ҳам феълнинг ўзи эмас, ҳарф бўлгани учун фатҳага мабний, эъробдан унга ўрин йўқ.",
         "qv": 1,
-        "sabab": "29.11.2026 (1-kitob 4-bob — 13, 14 ham zanjir/qism/qavat; 23-savollar.md «Zanjir, qism va kirishlar»): سَ — darsning yangi harfi (istiqbol): qism — faqat سَ; 7-qatorda boshqa savol yo'q (3-qatorda — harakat savoli). | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): zanjir s: истиқбол ҳарфи → «Гап таржимаси» | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin.",
-        "z": "s",
-        "yt": 1
-      },
-      "7-1": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Мен кийимларни ювдим.",
-          "Кийимлар мени ювади.",
-          "Мен кийимларни юваман."
-        ],
-        "j": "Мен кийимларни юваман.",
-        "yt": 1,
-        "gap": 1,
-        "iz": "سَ — истиқбол ҳарфи, феълни келаси замонга хослайди (шунинг учун «ювдим» эмас), أَ — «мен», الْمَلَابِسَ эса мафъулун биҳ: «Мен кийимларни юваман».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: istiqbol (zamon); fo'il / maf'ul almashgan.",
+        "sabab": "29.11.2026 (1-kitob 4-bob — 13, 14 ham zanjir/qism/qavat; 23-savollar.md «Zanjir, qism va kirishlar»): سَ — darsning yangi harfi (istiqbol): qism — faqat سَ; 7-qatorda boshqa savol yo'q (3-qatorda — harakat savoli). | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): zanjir s: истиқбол ҳарфи → «Гап таржимаси» | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin. | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): yt olindi — shu qatordagi «Гап таржимаси» kartasi olib tashlandi, gap tarjimasi yana yordam bo'lib ko'rinadi.",
         "z": "s"
       },
       "4-1~2": {
@@ -7797,25 +7642,7 @@
         "bq": 2,
         "qv": 1,
         "z": "aw",
-        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): أَوْ zanjiri 1 — darsning yangi harfi (atf «ёки», kitob 10, 89): «Қандай сўз?»; tuzoq — jar harfi, istifhom harfi (هَلْ, 13-dars). | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin.",
-        "yt": 1
-      },
-      "6-3~2": {
-        "t": "v",
-        "s": "Гапнинг тўғри таржимасини топинг",
-        "o": [
-          "Газета ва китоб ўқийман.",
-          "Газета ёки китоб ўқийсан.",
-          "Газета ёки китоб ўқийман."
-        ],
-        "j": "Газета ёки китоб ўқийман.",
-        "yt": 1,
-        "gap": 1,
-        "iz": "أَوْ — «ёки» маъносидаги атф ҳарфи (وَ эса «ва»), أَ эса «мен»: «Газета ёки китоб ўқийман».",
-        "bq": 2,
-        "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): «Гап таржимаси»: أَوْ / وَ; fe'l shaxsi.",
-        "z": "aw"
+        "sabab": "01.12.2026 (15-dars — yangi dars, boshidanoq qolip/zanjir/qavat; 23-savollar.md «Zanjir…» 9): أَوْ zanjiri 1 — darsning yangi harfi (atf «ёки», kitob 10, 89): «Қандай сўз?»; tuzoq — jar harfi, istifhom harfi (هَلْ, 13-dars). | 03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): yt — shu qatorda keyin tarjima kartasi bor, gap tarjimasi javobni ochmasin. | 05.12.2026 (foydalanuvchi: «Bu kabi savollar o'zi biz uchun kerakmi?» → taklif: har darsda ko'pi bilan 1 ta «Гап таржимаси», faqat grammatika tarjimani o'zgartiradigan gapda, variantlar tabiiy gap va to'g'risidan bitta grammatik nuqtada farq qiladi → «Qil»; 23-savollar.md «Таржима йўналиши» 6): yt olindi — shu qatordagi «Гап таржимаси» kartasi olib tashlandi, gap tarjimasi yana yordam bo'lib ko'rinadi."
       },
       "6-3": {
         "t": "s",

@@ -7,5 +7,5 @@ Oxirgi joylash: v374 · 05.12.2026 07:28 · tayyor 8877d659d8e52f73675cd1ad7cfa9
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| sarf-etti-qism | ishda | 05.12.2026 17:33 | Sarf: «Етти қисм» nomi va kirish darslari (reja + maket) | docs/sarf-reja.md | — |
+| sarf-etti-qism | tayyor | 05.12.2026 17:58 | Sarf: «Етти қисм» nomi va kirish darslari (reja + maket) | docs/sarf-reja.md | — |
 | teg-yoq | joylandi v374 | 05.12.2026 07:28 | teg gapini to'g'rilash (sessiya teg qo'ya olmaydi) | src/build/ish.py, docs/texnik/01-sayt-joylash.md, CLAUDE.md, docs/qoidalar/eskirgan.txt | — |

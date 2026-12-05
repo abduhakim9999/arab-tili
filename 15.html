@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>15-дарс: Одил ва Файсал</title>
+<style>
+:root{--bg:#f6f3ec;--cd:#fff;--tx:#1e2a26;--mu:#6b756f;--ac:#0f766e;--hl:#c2410c;--bd:#e0dccf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171a;--cd:#19242a;--tx:#e8efec;--mu:#93a29b;--ac:#2dd4bf;--hl:#fb923c;--bd:#2a3a41}}
+:root[data-theme="dark"]{--bg:#10171a;--cd:#19242a;--tx:#e8efec;--mu:#93a29b;--ac:#2dd4bf;--hl:#fb923c;--bd:#2a3a41}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,sans-serif}
+.w{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:19px;margin:6px 0 10px}
+.tabs{display:flex;gap:8px;margin-bottom:10px}
+.tabs button,.tg{font:inherit;padding:9px 14px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer}
+.tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.tg{width:100%;margin-bottom:10px;font-size:14px;text-align:left}
+.hint{font-size:13px;color:var(--mu);margin:0 0 10px}
+.ln{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:10px 12px;margin-bottom:10px}
+.r1{direction:rtl;display:flex;align-items:flex-start;gap:8px}
+.tr{font-size:15px;line-height:1.7;color:var(--mu);margin-top:6px;border-top:1px dashed var(--bd);padding-top:6px}
+.ts{padding:1px 3px;border-radius:6px;cursor:pointer;color:var(--tx)}
+.ts.on,.ws span.on{background:rgba(234,88,12,.25);color:var(--tx)}
+.sp{font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:var(--fs,22px);line-height:1.8;color:var(--ac);font-weight:700;flex-shrink:0}
+.ws{direction:rtl;display:flex;flex-wrap:wrap;gap:0 4px;flex:1}
+.ar,.ws span,.big{font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif}
+.ws span{font-size:var(--fs,22px);line-height:1.8;padding:0 2px;border-radius:8px;cursor:pointer}
+.ws span{-webkit-tap-highlight-color:transparent}
+.ws span.pl,.ts.pl{background:rgba(234,88,12,.25);color:var(--tx)}
+#tg{position:sticky;top:6px;z-index:6;box-shadow:0 2px 10px rgba(0,0,0,.22)}
+#tg.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.lt{margin-top:6px;text-align:left}
+.lt button{font:inherit;font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--cd);color:var(--mu);cursor:pointer}
+.lt button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.spd{display:flex;gap:6px;align-items:center;margin:6px 0 10px;font-size:13px;color:var(--mu)}
+.spd button{font:inherit;padding:5px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer}
+.spd button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.ws span{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:pan-y}
+#sh{position:fixed;inset:0;background:rgba(0,0,0,.4);display:none;align-items:flex-end;z-index:9}
+#sh.on{display:flex}
+.sheet{background:var(--cd);width:100%;max-width:520px;margin:0 auto;border-radius:18px 18px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));max-height:75vh;overflow-y:auto}
+.big{font-size:52px;text-align:center;direction:rtl;line-height:1.6}
+.big b{color:var(--hl)}
+.row{font-size:15px;line-height:1.5;margin:8px 0}
+.row i{color:var(--mu);font-style:normal;font-size:12px;display:block}
+.x{width:100%;margin-top:10px;padding:12px;border:0;border-radius:10px;background:var(--ac);color:var(--bg);font:inherit;font-weight:600}
+.g{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--bd)}
+.g .ar{font-size:26px;direction:rtl}
+.g span:last-child{font-size:15px;text-align:right}
+.g{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px;padding:12px 0;border-bottom:1px solid var(--bd)}
+.g .ar{font-size:30px;line-height:1.5;direction:rtl;text-align:right;min-width:96px;white-space:nowrap}
+.g .mn{flex:1;text-align:left;font-size:15px;line-height:1.55}
+.g .mn div{margin-bottom:2px}
+.g .mn .ex{color:var(--mu);font-size:13px;margin-top:4px}
+.g .ar.vw{white-space:normal;max-width:48%;font-size:26px}
+.vno{color:var(--mu);font-size:12px}
+.ar2{font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;direction:rtl;text-align:right;font-size:21px;line-height:1.8;margin-top:6px}
+mark{background:rgba(234,88,12,.25);color:inherit;border-radius:4px;padding:0 3px}
+.g{flex-direction:column;align-items:stretch;gap:6px}
+.g .hd{display:flex;flex-direction:row-reverse;align-items:flex-start;gap:14px}
+.g .hd.lg{flex-direction:column;gap:2px}
+.g .hd .ar.vw{white-space:nowrap;max-width:none;min-width:0;flex-shrink:0}
+.g .hd.lg .ar.vw{font-size:21px;max-width:100%;overflow-x:auto}
+.g .exs{display:flex;flex-direction:column;gap:6px}
+.g .eb{background:rgba(127,127,127,.08);border-radius:10px;padding:6px 10px}
+.g .eb .ar2{margin-top:0}
+.g .eb .ex{color:var(--mu);font-size:14px;line-height:1.5;margin-top:3px}
+#tx.hidetr .tr:not(.rev) .ts{filter:blur(5px);user-select:none}#tx.hidetr .tr:not(.rev) .ts.on,#tx.hidetr .tr:not(.rev) .ts.pl{background:none}
+.lt{display:flex;gap:6px;flex-wrap:wrap}
+.lt button.lp{color:var(--tx)}
+#tg,#tt{font-size:14px;white-space:nowrap}
+#lpb.on{background:var(--hl);color:var(--bg);border-color:var(--hl)}
+#pp.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#tt.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.lt button.lp.on{background:var(--hl);border-color:var(--hl);color:var(--bg)}
+.qbox{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px}
+.qhd{display:flex;flex-direction:column;align-items:center;line-height:1.3}.qhd span:last-child{font-size:12.5px;color:var(--mu)}.qsv{font-size:19px;font-weight:700;line-height:1.4;color:var(--tx);margin:6px 0 10px}
+.qs{direction:rtl;font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:var(--fs,24px);line-height:2;text-align:right}
+.qs .qt{background:rgba(234,88,12,.25);border-radius:8px;padding:0 4px}
+.qtr{font-size:14px;color:var(--mu);margin:6px 0 10px;border-top:1px dashed var(--bd);padding-top:6px}
+.qq{font-size:15px;margin:6px 0 10px}
+.qo{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.qo button{font:inherit;padding:10px 4px;border-radius:12px;border:2px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer}
+.qo button b{display:block;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:34px;line-height:1.5;font-weight:400}
+.qo button span{font-size:12px;color:var(--mu)}
+.qo button b{font-size:28px;line-height:1.7}.qs .qt{color:var(--hl)}
+.qo button.ok{border-color:#16a34a;background:rgba(22,163,74,.15)}
+.qo button.no{border-color:#dc2626;background:rgba(220,38,38,.15)}
+.qf{margin-top:12px;font-size:15px;line-height:1.55}
+.qf .res{font-weight:700;margin-bottom:4px}
+.qb{display:flex;gap:8px;margin-top:12px}
+.qb button{flex:1;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer}
+.qb button.pr{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+.qsc{font-size:44px;font-weight:700;text-align:center;color:var(--ac);margin:6px 0}
+.qm{display:flex;gap:8px;margin-bottom:10px}
+.qm button{flex:1;font:inherit;font-size:14px;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer}
+.qm button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.qs.qc{opacity:.6;font-size:calc(var(--fs,24px) * .85);border-bottom:1px dashed var(--bd);margin-bottom:6px}
+.big .wp{color:var(--mu);font-size:.5em;margin:0 .35em;vertical-align:middle}
+.wpr{margin:2px 0}
+.wpr .ar{font-size:24px}
+.qs .qt .ir{color:var(--hl);font-weight:inherit}
+.qs .qa{box-shadow:inset 0 -3px 0 var(--ac);background:rgba(15,118,110,.15);border-radius:6px}
+.qam{background:rgba(15,118,110,.1);border-radius:10px;padding:8px 10px;margin:6px 0}
+.qam .ar{font-size:22px;unicode-bidi:isolate;direction:rtl}
+#tx,#p3,.sheet{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.w.box{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#tx,#p3{touch-action:pan-y}
+.ln .ck+.ck{margin-top:10px;padding-top:8px;border-top:1px solid var(--bd)}
+
+:root{--cm:#3a64a0;--cx:#a24a36;--cf:#3a7a4c;--co:#78519e;--cb:#9a6a24;--cj:#2a7676;--ch:#8d5276}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cm:#93b3e3;--cx:#e3a493;--cf:#93cfa4;--co:#c2a6e3;--cb:#dcb57d;--cj:#86c9c9;--ch:#d9a3c4}}
+:root[data-theme="dark"]{--cm:#93b3e3;--cx:#e3a493;--cf:#93cfa4;--co:#c2a6e3;--cb:#dcb57d;--cj:#86c9c9;--ch:#d9a3c4}
+#tx.tartib .pm{color:var(--cm)}#tx.tartib .px{color:var(--cx)}#tx.tartib .pf{color:var(--cf)}#tx.tartib .po{color:var(--co)}#tx.tartib .pb{color:var(--cb)}#tx.tartib .pj{color:var(--cj)}#tx.tartib .ph{color:var(--ch)}
+#tx.tartib .ws span[data-n]::before,#tx.tartib .ts[data-n]::before{content:attr(data-n);font:700 11px system-ui,sans-serif;color:var(--mu);margin:0 2px;vertical-align:super;line-height:1;opacity:.9}
+#tx.tartib .pm[data-n]::before{color:var(--cm)}#tx.tartib .px[data-n]::before{color:var(--cx)}#tx.tartib .pf[data-n]::before{color:var(--cf)}#tx.tartib .po[data-n]::before{color:var(--co)}#tx.tartib .pb[data-n]::before{color:var(--cb)}#tx.tartib .pj[data-n]::before{color:var(--cj)}#tx.tartib .ph[data-n]::before{color:var(--ch)}
+.lgd{display:none;gap:4px 12px;flex-wrap:wrap;font-size:13px;margin:-4px 0 8px;position:sticky;top:52px;z-index:6;background:var(--bg);padding:2px 0 4px}.lgd.on{display:flex}
+.lgd .pm{color:var(--cm)}.lgd .px{color:var(--cx)}.lgd .pf{color:var(--cf)}.lgd .po{color:var(--co)}.lgd .pb{color:var(--cb)}.lgd .pj{color:var(--cj)}.lgd .ph{color:var(--ch)}
+#bl.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.hide{display:none}
+.rw{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:15px;line-height:1.5}
+.rw>i{font-style:normal;color:var(--mu);font-size:12px;line-height:1.35;padding-top:3px}
+.rw .ar{font-size:1.2em;line-height:1.3;unicode-bidi:isolate;direction:rtl}
+.rw .wpr .ar{font-size:22px}
+.irb{margin-top:12px;background:rgba(15,118,110,.07);border:1px solid var(--bd);border-radius:12px;padding:8px 12px}
+.irb>i{display:block;font-style:normal;color:var(--mu);font-size:12px;margin-bottom:2px}
+.irb div{direction:rtl;text-align:right;font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:calc(var(--fs,22px) * .86);line-height:2}
+.irb div+div{border-top:1px dashed var(--bd)}
+.irb b{color:var(--ac);font-weight:700}
+.qf .rw{font-size:14px}
+.rw .t{display:block;direction:rtl;text-align:right;font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:calc(var(--fs,22px) * .8);color:var(--ac);line-height:1.6;margin-top:1px}
+.qmb{display:block;width:100%;margin-top:12px;font:inherit;font-size:15px;padding:10px;border-radius:12px;border:1px dashed var(--ac);background:transparent;color:var(--ac);cursor:pointer;text-align:left}
+.qmb::after{content:" ▾";float:right}.qmb.on::after{content:" ▴"}
+.qmx{margin-top:8px;font-size:15px;line-height:1.6}
+.qmn{font-size:12px;color:var(--mu);margin-bottom:6px}
+.qmt{background:rgba(127,127,127,.07);border-radius:10px;padding:8px 12px;margin-bottom:8px}
+.qmt>b{display:block;color:var(--ac);margin-bottom:2px}
+.qmt ul{margin:0;padding-left:18px}.qmt li{margin:3px 0}
+.qmx .ar{font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;font-size:1.2em;line-height:1.3;unicode-bidi:isolate;direction:rtl}
+.xul{font-size:16px;line-height:1.6;font-weight:600;background:rgba(194,65,12,.08);border-radius:10px;padding:8px 10px;margin:4px 0 6px}
+.xul .ar{font-size:1.3em;unicode-bidi:isolate;direction:rtl;font-weight:700;color:var(--hl)}
+.xul .ar ~ .ar{color:inherit;font-weight:600;font-size:1.2em}
+.xul div+div{margin-top:4px;padding-top:4px;border-top:1px dashed rgba(194,65,12,.25)}
+.qnv{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:14px}
+.qnv button{font:inherit;font-size:22px;line-height:1;width:44px;height:36px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);cursor:pointer}
+.qnv button:disabled{opacity:.35}
+.qex{font:inherit;font-size:14px;margin:4px 0 2px;padding:6px 14px;border-radius:999px;border:1px solid var(--bd);background:var(--cd);color:var(--ac);cursor:pointer}
+.qex::after{content:" ▾"}.qex.on::after{content:" ▴"}
+.qbox .qb{position:sticky;bottom:0;background:var(--cd);padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px));margin-bottom:-14px;border-top:1px solid var(--bd);z-index:3}
+
+:root{--cR:#1d4ed8;--cN:#b91c1c;--cJ:#15803d;--cZ:#7e22ce}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--cR:#93c5fd;--cN:#fca5a5;--cJ:#86efac;--cZ:#d8b4fe}}
+:root[data-theme="dark"]{--cR:#93c5fd;--cN:#fca5a5;--cJ:#86efac;--cZ:#d8b4fe}
+.big b.cR,.hk .cR{color:var(--cR)}.big b.cN,.hk .cN{color:var(--cN)}.big b.cJ,.hk .cJ{color:var(--cJ)}.big b.cZ,.hk .cZ{color:var(--cZ)}.hk .cM{color:var(--mu)}
+.mnl{text-align:center;color:var(--mu);font-size:15px;margin:-6px 0 6px}
+.hk{text-align:center;margin:0 0 8px}.hk span{display:inline-block;font-size:13px;font-weight:600;padding:2px 12px;border-radius:999px;background:rgba(127,127,127,.12)}
+.tk{background:rgba(127,127,127,.06);border:1px solid var(--bd);border-radius:12px;padding:8px 12px;margin-top:4px}
+.tk>i{display:block;font-style:normal;color:var(--mu);font-size:12px;margin-bottom:2px}
+.tl{font-size:15px;line-height:1.55;padding:6px 0}.tl+.tl{border-top:1px dashed var(--bd)}
+.tl .ar,.ny .ar,.xi .ar,.xul .tl .ar{font-size:1.25em;line-height:1.3;unicode-bidi:isolate;direction:rtl}
+.tl>.ar:first-child{color:var(--ac);font-weight:700;font-size:1.35em}
+.tn{color:var(--mu)}
+.ny{font-size:13px;color:var(--mu);margin-top:6px;padding-top:6px;border-top:1px solid var(--bd);line-height:1.5}
+.jmb{margin-top:8px;padding:8px 10px;border-radius:10px;background:rgba(29,120,80,.08);border-left:3px solid var(--ac);font-size:15px;line-height:1.6}.jmb b{display:block;font-size:11px;letter-spacing:.08em;color:var(--ac);margin-bottom:2px}.jmb .ar{font-size:19px}
+.jt{margin-top:6px;padding-top:6px;border-top:1px solid var(--bd);font-weight:600;color:var(--ac)}
+.xi{padding:4px 0;font-size:15px;line-height:1.55}.xi+.xi{border-top:1px dashed var(--bd)}
+.xul .tl{padding:0;font-weight:600}
+#tx.tartib .ws span[data-s]{text-align:center}
+#tx.tartib .ws span[data-s]::after{content:attr(data-s);display:block;font:600 10.5px system-ui,-apple-system,sans-serif;color:var(--mu);line-height:1.2;white-space:nowrap;direction:ltr;unicode-bidi:isolate;margin:-3px 0 5px}
+.oi{padding:6px 0;font-size:15px;line-height:1.55}.oi+.oi{border-top:1px dashed var(--bd)}.oi b{color:var(--ac)}.oi .ar{font-size:1.2em;line-height:1.3;unicode-bidi:isolate;direction:rtl}
+.tr{font-size:calc(var(--fs,22px) * .68)}
+.tl.tno{font-size:13px;color:var(--mu);padding-top:0;margin-top:-2px}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="shell.css">
+<script src="tg.js" data-key="dars15-holat" data-home="./#k1"></script><script>(function(){try{var K="dars15-holat",N="15",L=localStorage;if(L.getItem("joy-dars")!==N){var S=JSON.parse(L.getItem(K)||"{}")||{};if(S.at!=null||S.pos||S.tab){delete S.at;delete S.pos;delete S.tab;L.setItem(K,JSON.stringify(S))}}L.setItem("joy-dars",N)}catch(e){}})()</script>
+<style>
+.home{display:inline-block;margin:2px 0 4px;font-size:14px;color:var(--ac);text-decoration:none}
+</style>
+<style>#tx>.ln:nth-child(1){background:linear-gradient(180deg,rgba(15,122,79,.10),rgba(15,122,79,.03));border:1.5px solid rgba(15,122,79,.35);text-align:center;padding-top:22px;position:relative}#tx>.ln:nth-child(1)::before{content:"МАВЗУ";position:absolute;top:7px;left:0;right:0;text-align:center;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--ac)}#tx>.ln:nth-child(1) .ws{justify-content:center}#tx>.ln:nth-child(1) .ws span{font-weight:700;color:var(--ac);font-size:calc(var(--fs,22px) + 6px)}#tx>.ln:nth-child(1) .tr{text-align:center;font-weight:600;color:var(--tx)}</style></head>
+<body>
+<div class="w">
+<a class="home" href="./#k1">‹ Дарслар</a>
+<h1>15-дарс: Одил ва Файсал</h1>
+<div class="tabs"><button class="on" id="t1" onclick="tab(1)">Матн</button><button id="t2" onclick="tab(2)">Луғат</button><button id="t3" onclick="tab(3)">Машқ</button></div>
+<div id="p1">
+<div style="display:flex;gap:8px;margin-bottom:10px;position:sticky;top:0;z-index:6;background:var(--bg);padding:6px 0"><button class="tg" id="pp" onclick="ppl()" style="width:60px;margin:0;text-align:center;padding:8px 0;font-size:20px" aria-label="Тўхтатиш/давом">▶</button><button class="tg" id="tg" onclick="tog()" style="flex:1;margin:0;text-align:center;padding:9px 4px">Ҳаракат</button><button class="tg on" id="tt" onclick="ttr()" style="flex:1;margin:0;text-align:center;padding:9px 4px">Таржима</button><button class="tg" id="bl" onclick="bol()" style="flex:0 0 auto;width:auto;margin:0;text-align:center;padding:9px 8px;font-size:12px">Таркиб</button></div>
+<div class="lgd" id="lg"><span class="pm">● Мубтадо, إِنَّ исми</span><span class="px">● Хабар</span><span class="pf">● Феъл</span><span class="po">● Фоил</span><span class="pb">● Мафъулун биҳ</span><span class="pj">● Жар ва мажрур</span><span class="ph">● Зарф, ҳол</span></div>
+<p class="hint" style="line-height:1.7">✋ Босиб туринг — изоҳ<br>↔️ Суринг — шу ердан давом<br>🤏 Икки бармоқ — катта-кичик</p>
+<div style="margin:10px 0"><audio controls preload="metadata" style="width:100%" src="a15-2d053fc2.mp3"></audio>
+<div class="spd"><span>Тезлик:</span><button onclick="spd(0.5,this)">0.5×</button><button onclick="spd(0.75,this)">0.75×</button><button class="on" onclick="spd(1,this)">1×</button></div></div>
+<div id="tx"></div>
+</div>
+<div id="p2" class="hide"></div>
+<div id="p3" class="hide"></div>
+</div>
+<div id="sh" onclick="cl(event)"><div class="sheet" id="sb"></div></div>
+<script src="savol.js"></script>
+<script>
+var D=[
+["",`حِوَارٌ|R|[[Исм]]. Маҳзуф мубтадонинг хабари|суҳбат, диалог`],
+["عَادِلٌ",`مَتَى|B|[[Исм (истифҳом исми, зарф)]]. Сукунга мабний. Зарф замон (насб ўринда), феълга мутааллиқ|қачон/تَسْتَيْقِظُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|уйғонасан/يَوْمَ|N|[[Исм (зарф)]]. Зарф замон, музоф|кун(и)/الْعُطْلَةِ~؟|J|[[Исм]]. Музофун илайҳ|дам олиш, таътил`],
+["فَيْصَلٌ",`أَسْتَيْقِظُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|уйғонаман/مُبَكِّراً~.|N|[[Исм (исм фоил)]]. Ҳол|эрта, барвақт/وَمَتَى|B|[[و — истеъноф ҳарфи + Исм (истифҳом исми, зарф)]]. Сукунга мабний. Зарф замон (насб ўринда), феълга мутааллиқ|…чи қачон/تَسْتَيْقِظُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|уйғонасан/أَنْتَ~؟|B|[[Исм (мунфасил олмош)]]. Фатҳага мабний. تَسْتَيْقِظُ даги мустатир замирдан таъкид (раф ўринда)|ўзинг`],
+["عَادِلٌ",`أَسْتَيْقِظُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|уйғонаман/مُتَأَخِّراً~.|N|[[Исм (исм фоил)]]. Ҳол|кеч, кечроқ`],
+["فَيْصَلٌ",`مَاذَا|B|[[Исм (истифҳом исми)]]. Сукунга мабний. Мафъулун биҳ ўрнида (маҳаллан мансуб)|нима (иш)/تَفْعَلُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|қиласан/فِي|B|[[Ҳарф (жар ҳарфи)]]. Сукунга мабний|…да/الصَّبَاحِ~؟|J|[[Исм]]. Мажрур|тонг, эрталаб(ки вақт)`],
+["عَادِلٌ",`أُشَاهِدُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|кўраман/التِّلْفَازَ~.|N|[[Исм]]. Мафъулун биҳ|телевизор(ни)/وَمَاذَا|B|[[و — истеъноф ҳарфи + Исм (истифҳом исми)]]. Сукунга мабний. Мафъулун биҳ ўрнида (маҳаллан мансуб)|…чи нима (иш)/تَفْعَلُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|қиласан/أَنْتَ~؟|B|[[Исм (мунфасил олмош)]]. Фатҳага мабний. تَفْعَلُ даги мустатир замирдан таъкид (раф ўринда)|ўзинг`],
+["فَيْصَلٌ",`أَقْرَأُ|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|ўқийман/صَحِيفَةً|N|[[Исм]]. Мафъулун биҳ|газета(ни)/أَوْ|B|[[Ҳарф (атф ҳарфи)]]. Сукунга мабний|ёки/كِتَاباً~.|N|[[Исм]]. Маътуф (мансуб)|китоб(ни)`],
+["عَادِلٌ",`أَيْنَ|B|[[Исм (истифҳом исми, зарф)]]. Фатҳага мабний. Зарф макон (насб ўринда), феълга мутааллиқ|қаерда/تُصَلِّي|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|намоз ўқийсан/الْجُمُعَةَ~؟|N|[[Исм]]. Мафъулун биҳ|жума (намози)ни`],
+["فَيْصَلٌ",`أُصَلِّي|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|намоз ўқийман/الْجُمُعَةَ|N|[[Исм]]. Мафъулун биҳ|жума (намози)ни/فِي|B|[[Ҳарф (жар ҳарфи)]]. Сукунга мабний|…да/الْمَسْجِدِ|J|[[Исм]]. Мажрур, мавсуф|масжид(да)/الْكَبِيرِ~.|J|[[Исм (сифат)]]. Сифат|катта/وَأَيْنَ|B|[[و — истеъноф ҳарфи + Исм (истифҳом исми, зарф)]]. Фатҳага мабний. Зарф макон (насб ўринда), феълга мутааллиқ|…чи қаерда/تُصَلِّي|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|намоз ўқийсан/أَنْتَ~؟|B|[[Исм (мунфасил олмош)]]. Фатҳага мабний. تُصَلِّي даги мустатир замирдан таъкид (раф ўринда)|ўзинг`],
+["عَادِلٌ",`أُصَلِّي|R|[[Феъл (музорий)]]. Уни насб ёки жазм қилувчи сўз йўқ|намоз ўқийман/فِي|B|[[Ҳарф (жар ҳарфи)]]. Сукунга мабний|…да/الْمَسْجِدِ|J|[[Исм]]. Мажрур, мавсуф|масжид(да)/الْكَبِيرِ|J|[[Исм (сифат)]]. Сифат|катта/أَيْضاً~.|N|[[Исм (масдар)]]. Мафъулун мутлақ (феъли маҳзуф)|ҳам`]
+];
+var TR=[[["Суҳбат", [0]]], [["Дам олиш", [3]], ["куни", [2]], ["қачон", [0]], ["уйғонасан(сиз)?", [1]]], [["Эрта (барвақт)", [1]], ["уйғонаман.", [0]], ["Ўзинг-чи (ўзингиз-чи),", [4]], ["қачон", [2]], ["уйғонасан(сиз)?", [3]]], [["Кеч (кечроқ)", [1]], ["уйғонаман.", [0]]], [["Эрталаб", [2, 3]], ["нима", [0]], ["қиласан(сиз)?", [1]]], [["Телевизор", [1]], ["кўраман.", [0]], ["Ўзинг-чи (ўзингиз-чи),", [4]], ["нима иш", [2]], ["қиласан(сиз)?", [3]]], [["Газета", [1]], ["ёки", [2]], ["китоб", [3]], ["ўқийман.", [0]]], [["Жума намозини", [2]], ["қаерда", [0]], ["ўқийсан(сиз)?", [1]]], [["Жума намозини", [1]], ["катта", [4]], ["масжидда", [2, 3]], ["ўқийман.", [0]], ["Ўзинг-чи (ўзингиз-чи),", [7]], ["қаерда", [5]], ["ўқийсан(сиз)?", [6]]], [["Мен ҳам", [4]], ["катта", [3]], ["масжидда", [1, 2]], ["ўқийман.", [0]]]];
+var T={R:["марфуъ","дамма"],N:["мансуб","фатҳа"],J:["мажрур","касра"],Z:["мажзум","сукун"]};
+var show=false,all=[];
+function plain(v){return v.replace(/[\u064B-\u0652\u0670]/g,"")}
+function ends(v){var m=v.match(/^(.*?)([\u0621-\u064A][\u064B-\u0652\u0670]*)$/);return m?[m[1],m[2]]:[v,""]}
+var OVK={};
+function info(w){
+  var f=w.split("|"),vv=f[0].split("~"),v=vv[0],pu=vv[1]||"",c=f[1],r=f[2],mn=f[3];
+  if(mn.charAt(0)=="!")mn=mn.slice(1);
+  var e=ends(v),ty="",role="",why="",m=r.match(/^\[\[(.*?)\]\]\.?\s*([\s\S]*)$/);
+  if(m){ty=m[1];r=m[2]}
+  var ov=OVK[plain(v)];
+  if(ov){role=ov[0];why=ov[1]}
+  else if(c=="R"||c=="N"||c=="J"||c=="Z"){
+    role=r;
+    why="Бу ўринда сўз "+T[c][0]+" бўлади, шунинг учун охирига "+T[c][1]+" қўйилади.";
+    if(/[\u064B\u064C\u064D]$/.test(v))why+=" Танвин: ноаниқ исм.";
+  }else{
+    var k=r.indexOf(". "),p1=k<0?r:r.slice(0,k),p2=k<0?"":r.slice(k+2);
+    if(/мабний/.test(p1)){why=p1;role=p2}else{role=p1;why=p2}
+  }
+  return {v:v,e:e,ty:ty,role:role,why:why,mn:mn,c:c,pu:pu};
+}
+
+/* klassik i'rob: t=turi r=gapdagi o'rni o=omil i=i'robi b=belgisi x=qolgan qismlari n=izoh a=arabcha i'rob */
+var IRB={"0-0": {"k": [["حِوَارٌ", "хабар, раф қилинган, аломати зоҳирий замма"], ["", "мубтадоси маҳзуф: (هَذَا) حِوَارٌ — «Бу — суҳбат»", "n"]], "s": "хабар", "j": "R", "a": [["حِوَارٌ", "خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ تَقْدِيرُهُ: «هَذَا»، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ."]]}, "1-0": {"k": [["مَتَى", "исм истифҳом бўлиб зарф замон, сукунга мабний, насб ўринда"], ["", "ўзи шибҳи жумла бўлиб, تَسْتَيْقِظُ феълига мутааллиқ", "n"]], "s": "зарф", "j": "", "a": [["مَتَى", "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ ظَرْفُ زَمَانٍ، مُتَعَلِّقٌ بِالْفِعْلِ «تَسْتَيْقِظُ»."], ["", "وَجُمْلَةُ «مَتَى تَسْتَيْقِظُ يَوْمَ الْعُطْلَةِ» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«مَتَى تَسْتَيْقِظُ يَوْمَ الْعُطْلَةِ» — ибтидоий жумла (суҳбат шу билан бошланади), эъробдан унга ўрин йўқ."}, "1-1": {"k": [["تَسْتَيْقِظُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنْتَ мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["تَسْتَيْقِظُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنْتَ."]]}, "1-2": {"k": [["يَوْمَ", "музоф бўлиб зарф замон, насб қилинган, аломати зоҳирий фатҳа"], ["", "ўзи шибҳи жумла бўлиб, تَسْتَيْقِظُ феълига мутааллиқ", "n"]], "s": "зарф", "j": "N", "a": [["يَوْمَ", "ظَرْفُ زَمَانٍ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَهُوَ مُضَافٌ، مُتَعَلِّقٌ بِالْفِعْلِ «تَسْتَيْقِظُ»."]]}, "1-3": {"k": [["الْعُطْلَةِ", "музофун илайҳ, жар қилинган, аломати зоҳирий касра"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "муз.илайҳ", "j": "J", "a": [["الْعُطْلَةِ", "مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ."]]}, "2-0": {"k": [["أَسْتَيْقِظُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنَا мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["أَسْتَيْقِظُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنَا."], ["", "وَجُمْلَةُ «أَسْتَيْقِظُ مُبَكِّراً» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أَسْتَيْقِظُ مُبَكِّراً» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "2-1": {"k": [["مُبَكِّراً", "ҳол, насб қилинган, аломати зоҳирий фатҳа"], ["", "зул ҳол — أَسْتَيْقِظُ даги яширин أَنَا замири", "n"]], "s": "ҳол", "j": "N", "a": [["مُبَكِّراً", "حَالٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَصَاحِبُ الْحَالِ الضَّمِيرُ الْمُسْتَتِرُ فِي «أَسْتَيْقِظُ»."]], "o": [["✅ Саҳифада шу:", "مُبَكِّراً — ҳол: феъл эгасининг (фоилнинг) ҳолатини билдиради."], ["↔️ Бошқа фикр:", "مُبَكِّراً — маҳзуф мафъулун мутлақнинг сифати: (اِسْتِيقَاظاً) مُبَكِّراً (كَثِيراً каби, 67)."]]}, "2-2": {"k": [["وَ", "истеъноф ҳарфи («…чи»), фатҳага мабний, эъробдан унга ўрин йўқ"], ["مَتَى", "исм истифҳом бўлиб зарф замон, сукунга мабний, насб ўринда"], ["", "ўзи шибҳи жумла бўлиб, تَسْتَيْقِظُ феълига мутааллиқ", "n"]], "s": "истеъноф ҳарфи+​зарф", "j": "", "a": [["الْوَاوُ", "حَرْفُ اسْتِئْنَافٍ مَبْنِيٌّ عَلَى الْفَتْحِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."], ["مَتَى", "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ ظَرْفُ زَمَانٍ، مُتَعَلِّقٌ بِالْفِعْلِ «تَسْتَيْقِظُ»."], ["", "وَجُمْلَةُ «مَتَى تَسْتَيْقِظُ أَنْتَ» اسْتِئْنَافِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«مَتَى تَسْتَيْقِظُ أَنْتَ» — истеъноф жумласи (янги гап), эъробдан унга ўрин йўқ."}, "2-3": {"k": [["تَسْتَيْقِظُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنْتَ мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["تَسْتَيْقِظُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنْتَ."]]}, "2-4": {"k": [["أَنْتَ", "мунфасил замир бўлиб تَسْتَيْقِظُ даги мустатир замирдан таъкид, фатҳага мабний, раф ўринда"]], "s": "таъкид", "j": "", "a": [["أَنْتَ", "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ تَوْكِيدٌ لِلضَّمِيرِ الْمُسْتَتِرِ فِي «تَسْتَيْقِظُ»."]]}, "3-0": {"k": [["أَسْتَيْقِظُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنَا мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["أَسْتَيْقِظُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنَا."], ["", "وَجُمْلَةُ «أَسْتَيْقِظُ مُتَأَخِّراً» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أَسْتَيْقِظُ مُتَأَخِّراً» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "3-1": {"k": [["مُتَأَخِّراً", "ҳол, насб қилинган, аломати зоҳирий фатҳа"], ["", "зул ҳол — أَسْتَيْقِظُ даги яширин أَنَا замири", "n"]], "s": "ҳол", "j": "N", "a": [["مُتَأَخِّراً", "حَالٌ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، وَصَاحِبُ الْحَالِ الضَّمِيرُ الْمُسْتَتِرُ فِي «أَسْتَيْقِظُ»."]], "o": [["✅ Саҳифада шу:", "مُتَأَخِّراً — ҳол: феъл эгасининг (фоилнинг) ҳолатини билдиради."], ["↔️ Бошқа фикр:", "مُتَأَخِّراً — маҳзуф мафъулун мутлақнинг сифати: (اِسْتِيقَاظاً) مُتَأَخِّراً (كَثِيراً каби, 67)."]]}, "4-0": {"k": [["مَاذَا", "исм истифҳом бўлиб تَفْعَلُ нинг олдинга ўтган мафъулун биҳи, сукунга мабний, насб ўринда"]], "s": "маф.биҳ", "j": "", "a": [["مَاذَا", "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ."], ["", "وَجُمْلَةُ «مَاذَا تَفْعَلُ فِي الصَّبَاحِ» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "o": [["✅ Саҳифада шу:", "مَاذَا — бир сўз (исм истифҳом), мафъулун биҳ."], ["↔️ Бошқа фикр:", "مَا — исм истифҳом, мубтадо; ذَا — исм мавсул, хабар: «сен қиладиган нарса нима?»"]], "jm": "«مَاذَا تَفْعَلُ فِي الصَّبَاحِ» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "4-1": {"k": [["تَفْعَلُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنْتَ мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["تَفْعَلُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنْتَ."]]}, "4-2": {"k": [["فِي", "жар ҳарфи, сукунга мабний, эъробдан унга ўрин йўқ"]], "s": "жар ҳарфи", "j": "", "a": [["فِي", "حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."]]}, "4-3": {"k": [["الصَّبَاحِ", "мажрур, فِي сабаб жар қилинган, аломати зоҳирий касра"], ["", "жар ва мажрур шибҳи жумла бўлиб, تَفْعَلُ феълига мутааллиқ", "n"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "мажрур", "j": "J", "a": [["الصَّبَاحِ", "اسْمٌ مَجْرُورٌ بِـ«فِي» وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِالْفِعْلِ «تَفْعَلُ»."]]}, "5-0": {"k": [["أُشَاهِدُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنَا мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["أُشَاهِدُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنَا."], ["", "وَجُمْلَةُ «أُشَاهِدُ التِّلْفَازَ» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أُشَاهِدُ التِّلْفَازَ» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "5-1": {"k": [["التِّلْفَازَ", "мафъулун биҳ, насб қилинган, аломати зоҳирий фатҳа"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "маф.биҳ", "j": "N", "a": [["التِّلْفَازَ", "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."]]}, "5-2": {"k": [["وَ", "истеъноф ҳарфи («…чи»), фатҳага мабний, эъробдан унга ўрин йўқ"], ["مَاذَا", "исм истифҳом бўлиб تَفْعَلُ нинг олдинга ўтган мафъулун биҳи, сукунга мабний, насб ўринда"]], "s": "истеъноф ҳарфи+​маф.биҳ", "j": "", "a": [["الْوَاوُ", "حَرْفُ اسْتِئْنَافٍ مَبْنِيٌّ عَلَى الْفَتْحِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."], ["مَاذَا", "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ نَصْبٍ مَفْعُولٌ بِهِ مُقَدَّمٌ."], ["", "وَجُمْلَةُ «مَاذَا تَفْعَلُ أَنْتَ» اسْتِئْنَافِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "o": [["✅ Саҳифада шу:", "مَاذَا — бир сўз (исм истифҳом), мафъулун биҳ."], ["↔️ Бошқа фикр:", "مَا — исм истифҳом, мубтадо; ذَا — исм мавсул, хабар: «сен қиладиган нарса нима?»"]], "jm": "«مَاذَا تَفْعَلُ أَنْتَ» — истеъноф жумласи (янги гап), эъробдан унга ўрин йўқ."}, "5-3": {"k": [["تَفْعَلُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنْتَ мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["تَفْعَلُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنْتَ."]]}, "5-4": {"k": [["أَنْتَ", "мунфасил замир бўлиб تَفْعَلُ даги мустатир замирдан таъкид, фатҳага мабний, раф ўринда"]], "s": "таъкид", "j": "", "a": [["أَنْتَ", "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ تَوْكِيدٌ لِلضَّمِيرِ الْمُسْتَتِرِ فِي «تَفْعَلُ»."]]}, "6-0": {"k": [["أَقْرَأُ", "музорий феъли, раф қилинган, аломати зоҳирий замма, тагида вожиб ҳолдаги أَنَا мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["أَقْرَأُ", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنَا."], ["", "وَجُمْلَةُ «أَقْرَأُ صَحِيفَةً أَوْ كِتَاباً» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أَقْرَأُ صَحِيفَةً أَوْ كِتَاباً» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "6-1": {"k": [["صَحِيفَةً", "мафъулун биҳ, насб қилинган, аломати зоҳирий фатҳа"]], "s": "маф.биҳ", "j": "N", "a": [["صَحِيفَةً", "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."]]}, "6-2": {"k": [["أَوْ", "атф ҳарфи («ёки»), сукунга мабний, эъробдан унга ўрин йўқ"]], "s": "атф ҳарфи", "j": "", "a": [["أَوْ", "حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."]]}, "6-3": {"k": [["كِتَاباً", "صَحِيفَةً га маътуф, насб қилинган, аломати зоҳирий фатҳа"]], "s": "маътуф", "j": "N", "a": [["كِتَاباً", "اسْمٌ مَعْطُوفٌ عَلَى «صَحِيفَةً» مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."]]}, "7-0": {"k": [["أَيْنَ", "исм истифҳом бўлиб зарф макон, фатҳага мабний, насб ўринда"], ["", "ўзи шибҳи жумла бўлиб, تُصَلِّي феълига мутааллиқ", "n"]], "s": "зарф", "j": "", "a": [["أَيْنَ", "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ ظَرْفُ مَكَانٍ، مُتَعَلِّقٌ بِالْفِعْلِ «تُصَلِّي»."], ["", "وَجُمْلَةُ «أَيْنَ تُصَلِّي الْجُمُعَةَ» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أَيْنَ تُصَلِّي الْجُمُعَةَ» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "7-1": {"k": [["تُصَلِّي", "музорий феъли, раф қилинган, аломати тақдирий (яъни фаразан) замма — ي да замма оғир бўлгани учун талаффуз қилинмайди, тагида вожиб ҳолдаги أَنْتَ мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["تُصَلِّي", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنْتَ."]]}, "7-2": {"k": [["الْجُمُعَةَ", "мафъулун биҳ, насб қилинган, аломати зоҳирий фатҳа"], ["", "аслида: صَلَاةَ الْجُمُعَةِ — «жума намозини»; музоф (صَلَاةَ) ҳазф қилиниб, музофун илайҳ унинг ўрнини ва ҳукмини (насб) олган", "n"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "маф.биҳ", "j": "N", "a": [["الْجُمُعَةَ", "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، عَلَى تَقْدِيرِ مُضَافٍ مَحْذُوفٍ: صَلَاةَ الْجُمُعَةِ."]]}, "8-0": {"k": [["أُصَلِّي", "музорий феъли, раф қилинган, аломати тақдирий (яъни фаразан) замма — ي да замма оғир бўлгани учун талаффуз қилинмайди, тагида вожиб ҳолдаги أَنَا мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["أُصَلِّي", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنَا."], ["", "وَجُمْلَةُ «أُصَلِّي الْجُمُعَةَ فِي الْمَسْجِدِ الْكَبِيرِ» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أُصَلِّي الْجُمُعَةَ فِي الْمَسْجِدِ الْكَبِيرِ» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "8-1": {"k": [["الْجُمُعَةَ", "мафъулун биҳ, насб қилинган, аломати зоҳирий фатҳа"], ["", "аслида: صَلَاةَ الْجُمُعَةِ — «жума намозини»; музоф (صَلَاةَ) ҳазф қилиниб, музофун илайҳ унинг ўрнини ва ҳукмини (насб) олган", "n"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "маф.биҳ", "j": "N", "a": [["الْجُمُعَةَ", "مَفْعُولٌ بِهِ مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ، عَلَى تَقْدِيرِ مُضَافٍ مَحْذُوفٍ: صَلَاةَ الْجُمُعَةِ."]]}, "8-2": {"k": [["فِي", "жар ҳарфи, сукунга мабний, эъробдан унга ўрин йўқ"]], "s": "жар ҳарфи", "j": "", "a": [["فِي", "حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."]]}, "8-3": {"k": [["الْمَسْجِدِ", "мажрур, فِي сабаб жар қилинган, аломати зоҳирий касра, ўзи мавсуф"], ["", "жар ва мажрур шибҳи жумла бўлиб, أُصَلِّي феълига мутааллиқ", "n"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "мажрур", "j": "J", "a": [["الْمَسْجِدِ", "اسْمٌ مَجْرُورٌ بِـ«فِي» وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ، وَهُوَ مَوْصُوفٌ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِالْفِعْلِ «أُصَلِّي»."]]}, "8-4": {"k": [["الْكَبِيرِ", "сифат, жар қилинган, аломати зоҳирий касра"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "сифат", "j": "J", "a": [["الْكَبِيرِ", "صِفَةٌ مَجْرُورَةٌ وَعَلَامَةُ جَرِّهَا الْكَسْرَةُ الظَّاهِرَةُ."]]}, "8-5": {"k": [["وَ", "истеъноф ҳарфи («…чи»), фатҳага мабний, эъробдан унга ўрин йўқ"], ["أَيْنَ", "исм истифҳом бўлиб зарф макон, фатҳага мабний, насб ўринда"], ["", "ўзи шибҳи жумла бўлиб, تُصَلِّي феълига мутааллиқ", "n"]], "s": "истеъноф ҳарфи+​зарф", "j": "", "a": [["الْوَاوُ", "حَرْفُ اسْتِئْنَافٍ مَبْنِيٌّ عَلَى الْفَتْحِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."], ["أَيْنَ", "اسْمُ اسْتِفْهَامٍ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ نَصْبٍ ظَرْفُ مَكَانٍ، مُتَعَلِّقٌ بِالْفِعْلِ «تُصَلِّي»."], ["", "وَجُمْلَةُ «أَيْنَ تُصَلِّي أَنْتَ» اسْتِئْنَافِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أَيْنَ تُصَلِّي أَنْتَ» — истеъноф жумласи (янги гап), эъробдан унга ўрин йўқ."}, "8-6": {"k": [["تُصَلِّي", "музорий феъли, раф қилинган, аломати тақдирий (яъни фаразан) замма — ي да замма оғир бўлгани учун талаффуз қилинмайди, тагида вожиб ҳолдаги أَنْتَ мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["تُصَلِّي", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنْتَ."]]}, "8-7": {"k": [["أَنْتَ", "мунфасил замир бўлиб تُصَلِّي даги мустатир замирдан таъкид, фатҳага мабний, раф ўринда"]], "s": "таъкид", "j": "", "a": [["أَنْتَ", "ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى الْفَتْحِ فِي مَحَلِّ رَفْعٍ تَوْكِيدٌ لِلضَّمِيرِ الْمُسْتَتِرِ فِي «تُصَلِّي»."]]}, "9-0": {"k": [["أُصَلِّي", "музорий феъли, раф қилинган, аломати тақдирий (яъни фаразан) замма — ي да замма оғир бўлгани учун талаффуз қилинмайди, тагида вожиб ҳолдаги أَنَا мустатир замир бор бўлиб, у фоил"]], "s": "муз.феъли", "j": "R", "a": [["أُصَلِّي", "فِعْلٌ مُضَارِعٌ مَرْفُوعٌ لِتَجَرُّدِهِ مِنَ النَّاصِبِ وَالْجَازِمِ، وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الْمُقَدَّرَةُ عَلَى الْيَاءِ لِلثِّقَلِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوباً تَقْدِيرُهُ: أَنَا."], ["", "وَجُمْلَةُ «أُصَلِّي فِي الْمَسْجِدِ الْكَبِيرِ أَيْضاً» ابْتِدَائِيَّةٌ لَا مَحَلَّ لَهَا مِنَ الْإِعْرَابِ."]], "jm": "«أُصَلِّي فِي الْمَسْجِدِ الْكَبِيرِ أَيْضاً» — ибтидоий жумла, эъробдан унга ўрин йўқ."}, "9-1": {"k": [["فِي", "жар ҳарфи, сукунга мабний, эъробдан унга ўрин йўқ"]], "s": "жар ҳарфи", "j": "", "a": [["فِي", "حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى السُّكُونِ لَا مَحَلَّ لَهُ مِنَ الْإِعْرَابِ."]]}, "9-2": {"k": [["الْمَسْجِدِ", "мажрур, فِي сабаб жар қилинган, аломати зоҳирий касра, ўзи мавсуф"], ["", "жар ва мажрур шибҳи жумла бўлиб, أُصَلِّي феълига мутааллиқ", "n"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "мажрур", "j": "J", "a": [["الْمَسْجِدِ", "اسْمٌ مَجْرُورٌ بِـ«فِي» وَعَلَامَةُ جَرِّهِ الْكَسْرَةُ الظَّاهِرَةُ، وَهُوَ مَوْصُوفٌ، وَالْجَارُّ وَالْمَجْرُورُ مُتَعَلِّقَانِ بِالْفِعْلِ «أُصَلِّي»."]]}, "9-3": {"k": [["الْكَبِيرِ", "сифат, жар қилинган, аломати зоҳирий касра"], ["", "васлий ҳамза бўлгани боис гап орасида унинг фатҳаси талаффуздан тушиб қолади", "n"]], "s": "сифат", "j": "J", "a": [["الْكَبِيرِ", "صِفَةٌ مَجْرُورَةٌ وَعَلَامَةُ جَرِّهَا الْكَسْرَةُ الظَّاهِرَةُ."]]}, "9-4": {"k": [["أَيْضاً", "мафъулун мутлақ, насб қилинган, аломати зоҳирий фатҳа"], ["", "феъли маҳзуф (آضَ — «қайтди»)", "n"]], "s": "маф.мутлақ", "j": "N", "a": [["أَيْضاً", "مَفْعُولٌ مُطْلَقٌ لِفِعْلٍ مَحْذُوفٍ تَقْدِيرُهُ: آضَ، مَنْصُوبٌ وَعَلَامَةُ نَصْبِهِ الْفَتْحَةُ الظَّاهِرَةُ."]]}};
+var GT={"1": [[3, "истифҳомийя"]], "2": [[1, "хабарийя"], [4, "истифҳомийя"]], "3": [[1, "хабарийя"]], "4": [[3, "истифҳомийя"]], "5": [[1, "хабарийя"], [4, "истифҳомийя"]], "6": [[3, "хабарийя"]], "7": [[2, "истифҳомийя"]], "8": [[4, "хабарийя"], [7, "истифҳомийя"]], "9": [[4, "хабарийя"]]};
+/* qo'shimcha ma'lumot (hujjatda yo'q) */
+var QT={"MUBXAB":["Мубтадо ва хабар",["Исмий гап икки қисмдан иборат: мубтадо (кимдан/нимадан гап кетяпти) ва хабар (у ҳақида нима дейиляпти). Иккаласи ҳам раф қилинади: الْمَالُ كَثِيرٌ.","**1. Хабар турлари.** Муфрад: كَثِيرٌ; жумла: بِلَادُنَا تَحْتَاجُ إِلَيْنَا; шибҳи жумла (жар ва мажрур ёки зарф): فِي الْفَصْلِ. Шибҳи жумла аслида маҳзуф хабар бўлмиш كَائِنٌ га мутааллиқ.","**2. Шарти.** Мубтадо одатда маърифа бўлади (اَلْ билан, алам, замир ёки изофада), хабар кўпинча накра. Савол гапда хабар маърифа бўлиши мумкин: مَنْ هَذَا؟","**3. Мослик.** Муфрад хабар мубтадога сон ва жинсда мос келади: الطَّالِبُ مُجْتَهِدٌ، الطَّالِبَةُ مُجْتَهِدَةٌ. Жумла хабарда мубтадога қайтадиган замир бўлади: بِلَادُنَا تَحْتَاجُ — тагидаги هِيَ.","**4. Тартиб.** Шибҳи жумла хабар олдинга ўтиши мумкин (хабари муқаддам), бу «фақат» маъносини беради: وَإِلَيْهِ النُّشُورُ. Мубтадо накра бўлса, олдинга ўтиши вожиб: فِي الْبَيْتِ رَجُلٌ.","**5. Ҳазф.** Мубтадо ёки хабар тушиб қолиши мумкин; сарлавҳалар шундай таркиб қилинади: (هَذَا) الدَّرْسُ الثَّانِي.","**6. Иккинчи хабар.** Битта мубтадонинг икки хабари бўлиши мумкин: سَعْدٌ فِي الْحَمَّامِ يَتَوَضَّأُ — жумла иккинчи хабар, раф ўринда."]],"LAYSA":["لَيْسَ — كَانَ нинг синглиси",["لَيْسَ — كَانَ нинг синглиси, «эмас» маъносида: мубтадо унинг исми бўлиб раф, хабар унинг хабари бўлиб насб қилинади: السَّفَرُ حَرَامٌ → لَيْسَ السَّفَرُ حَرَامًا.","**1. Маъноси.** Инкор; кўпинча ҳозирги замонни инкор қилади.","**2. Жомид феъл.** Фақат мозий шакли бор — музорий ва амри йўқ.","**3. Хабарида зоида بِ.** لَيْسَ السَّفَرُ بِحَرَامٍ — حَرَامٍ лафзан мажрур, насб ўринда."]],"LAKINNA":["لَكِنَّ — إِنَّ нинг синглиси",["لَكِنَّ — إِنَّ нинг синглиси, истидрок учун («лекин»: олдинги гапдан келиб чиқадиган фикрни тўғрилайди): исмини насб, хабарини раф қилади: الْبَيْتُ صَغِيرٌ لَكِنَّهُ جَمِيلٌ.","**1. Исми замир бўлса.** Ҳарфга уланади: لَكِنَّكَ، لَكِنَّهُ.","**2. Ташдидсиз لَكِنْ.** Амал қилмайди, ундан кейин оддий гап келади: وَلَكِنْ هَلْ فَكَّرْتَ…","**3. Синглилари.** إِنَّ، أَنَّ (таъкид)، كَأَنَّ (ўхшатиш)، لَيْتَ (орзу)، لَعَلَّ (умид)."]],"NASB":["Музорийни насб қилувчи ҳарфлар",["Музорийни насб қилувчи ҳарфлар: أَنْ، لَنْ، كَيْ، إِذَنْ; насб аломати — фатҳа: لَنْ أَذْهَبَ.","**1. لَنْ.** Келаси замонни инкор қилади: لَنْ أَذْهَبَ «бормайман».","**2. أَنْ.** Масдарий ҳарф — феъл билан бирга масдар ҳосил қилади: أَرْجُو أَنْ تَعُودَ = أَرْجُو عَوْدَتَكَ.","**3. Афъоли хамса.** Насб аломати — ن нинг ҳазфи: لَنْ تَذْهَبُوا.","**4. Маҳзуф أَنْ.** لِ (сабаб)، حَتَّى ва сабабият فَ сидан кейин ҳам насб қилинади: جِئْتُ لِأَتَعَلَّمَ."]],"MUDRAF":["Музорийнинг рафи",["Музорий феъли уни насб ёки жазм қилувчи сўз бўлмаса раф қилинади; аломати — замма: أَعُودُ، تَعْمَلُ.","**1. Амсилатул хомса.** Раф аломати — нуннинг жойида туриши: تَعْمَلُونَ، تَعْمَلِينَ.","**2. Тақдирий замма.** Охири و ёки ي бўлса, замма оғир бўлгани учун айтилмайди (сақл): أَرْجُو، أَمْشِي; охири алиф бўлса — айтиб бўлмайди (таъаззур): يَسْعَى. Насбда و ва ي да фатҳа кўринади: لَنْ أَرْجُوَ.","**3. Нозик жой.** Муаннаслик нуни уланса — мабний бўлади, раф қилинмайди: يَكْتُبْنَ."]],"SIN":["سَ ва سَوْفَ",["سَ ва سَوْفَ — истиқбол ҳарфлари: музорийни келаси замонга хослайди; амал қилмайди — феъл раф қилинганича қолади: سَأَغْتَرِبُ.","**1. Фарқи.** سَ — яқин келажак, سَوْفَ — узоқроқ келажак учун: سَأُسَافِرُ، سَوْفَ أُسَافِرُ."]],"AMR":["Амр феълининг биноси",["Амр феъли доим мабний; музорийсининг жазмдаги аломатига мабний бўлади:\n• охири саҳиҳ бўлса — сукунга: اُكْتُبْ\n• охири иллат ҳарфи бўлса — иллат ҳарфининг ҳазфига: اِمْشِ، اُدْعُ، اِسْعَ\n• амсилатул хомсадан бўлса — ن нинг ҳазф бўлишига: اِمْشُوا، اُكْتُبِي","**1. Фоили.** Доим замир. Бир эркакка — тагида вожиб ҳолдаги أَنْتَ мустатир: اُكْتُبْ. Бошқаларида — бориз замир: اُكْتُبِي، اُكْتُبَا، اُكْتُبُوا، اُكْتُبْنَ.","**2. Амсилатул хомса.** يَفْعَلَانِ، تَفْعَلَانِ، يَفْعَلُونَ، تَفْعَلُونَ، تَفْعَلِينَ — рафда ن туради, насб ва жазмда тушади; амрда ҳам тушади: تَكْتُبُونَ → اُكْتُبُوا.","**3. Муаннаслик нуни.** Уланса — сукунга мабний: اُكْتُبْنَ (ن — фоил).","**4. Фарқлаш алифи.** Жам вовидан кейин ёзиладиган ا ўқилмайди, эъробдан ўрни йўқ: اِمْشُوا."]],"FASIHA":["Фасиҳа фа си",["Фасиҳа фа си — яширин шартга далолат қилади: «шундай экан»; олдинги гапдан келиб чиқадиган натижани билдиради: فَامْشُوا فِي مَنَاكِبِهَا.","**1. Тақдири.** إِذَا كَانَ الْأَمْرُ كَذَلِكَ فَامْشُوا — шарт ҳазф қилинган, فَ унинг жавобига киради.","**2. Эъроби.** Ҳарф, фатҳага мабний, эъробдан унга ўрин йўқ."]],"MOZI":["Мозий феълнинг биноси",["Мозий феъл доим мабний; асли — фатҳага: فَكَّرَ، قَالَ.","**1. Сукунга.** Ҳаракатли фоил замири (تُ، تَ، تِ، نَا، نَ) уланса: فَكَّرْتُ، فَكَّرْنَا.","**2. Заммага.** Жам вови уланса: اِغْتَرَبُوا.","**3. Тақдирий фатҳа.** Охири алиф бўлса: تَعَالَى، سَعَى."]],"TAALA":["تَعَالَى",["تَعَالَى — мозий феъл, фатҳага мабний; фатҳа алиф устида кўринмайди (тақдирий), сабаби — таъаззур (талаффуз имконсиз).","**1. Сақл.** Охири و ёки ي бўлса, сабаби — оғирлик (сақл): أَرْجُو، الثَّانِي.","**2. Ҳурмат сўзлари.** Аллоҳ номидан кейин ҳурмат учун айтилади: تَعَالَى، عَزَّ وَجَلَّ، سُبْحَانَهُ."]],"MANQUS":["Исм манқус",["Охири ي бўлиб, олдидаги ҳарф касрали исм: الثَّانِي، الْقَاضِي. Раф ва жарда ҳаракат тақдирий (сақл — оғирлик учун), насбда фатҳа кўринади: رَأَيْتُ الْقَاضِيَ.","**1. Накра бўлса.** Раф ва жарда ي тушиб, танвин олади: ثَانٍ، قَاضٍ; насбда ي қолади: قَاضِيًا."]],"SIFAT":["Сифат (наът)",["Сифат мавсуфига тўрт нарсада эргашади: эъроб, маърифа/накра, жинс ва сон: الدَّرْسُ الثَّانِي، اللَّهُ الْعَظِيمُ.","**1. Ақлсиз кўплик.** Сифат муаннас бирликда келади: بِلَادٍ غَرِيبَةٍ.","**2. Жумла сифат.** Накра мавсуфдан кейинги жумла унинг сифати бўлади: رَجُلٌ يَقْرَأُ."]],"MULHAQ":["Жам музаккар солимга мулҳақ сўзлар",["Жамъ музаккар солимдек турланадиган сўзлар: ўнликлар (عِشْرُونَ … تِسْعُونَ)، أُولُو، أَهْلُونَ، سِنُونَ، بَنُونَ — рафда و، насб ва жарда ي: جَاءَ عِشْرُونَ، رَأَيْتُ عِشْرِينَ.","**1. Тартиб сонлари.** الْحَادِي وَالْعِشْرُونَ … الثَّانِي وَالتِّسْعُونَ — бирлик فَاعِلٍ вазнида, ўнлик و билан атф қилинади."]],"ATF":["Атф ҳарфлари",["Маътуф ўзидан олдинги сўзга (маътуфун алайҳ) эъробда эргашади: عَلَى دِينِهِمْ وَثَقَافَتِهِمْ.","**1. Ҳарфлари ва маъноси.** وَ — жамлаш («ва»); فَ — кетма-кет, тез; ثُمَّ — кетма-кет, орада вақт бор; أَوْ — «ёки» (танлаш); أَمْ — «ёки» (саволда); بَلْ — «балки»; لَا — «эмас».","**2. Нималар атф қилинади.** Исм исмга, феъл феълга, жумла жумлага: يَأْكُلُ وَيَشْرَبُ.","**3. Эъроби.** Мабний сўзга атф қилинса — унинг ўрнига эргашади. Жумла атф қилинса, олдинги жумланинг ўрнини олади (масалан, хабарга маътуф — раф ўринда); олдинги жумланинг ўрни бўлмаса, униники ҳам бўлмайди.","**4. Нозик жой.** Ҳар وَ атф ҳарфи эмас: гап бошидаги وَ — истеъноф (ибтидо) ҳарфи, ҳол жумласи олдидагиси — ҳол вови."]],"MUTANNA":["Тасния",["Иккилик (тасния): рафда ا، насб ва жарда ي: مَرَّتَانِ — مَرَّتَيْنِ.","**1. Нуни.** Охиридаги ن касрали, эъроб аломати эмас; изофада тушади: كِتَابَا الطَّالِبِ.","**2. Мулҳақлари.** اِثْنَانِ، اِثْنَتَانِ; كِلَا ва كِلْتَا замирга музоф бўлса: كِلَاهُمَا، كِلَيْهِمَا."]],"MUTLAQ":["Мафъулун мутлақ",["Феълнинг ўз масдари: феълни таъкидлайди, турини ёки сонини билдиради; насб қилинади: شَكَرْتُهُ شُكْرًا.","**1. Турлари.** Таъкид: شَكَرْتُهُ شُكْرًا; тур (сифати ёки изофаси билан): شَكَرْتُهُ شُكْرًا كَثِيرًا; сон: ضَرَبْتُهُ ضَرْبَتَيْنِ.","**2. Ўрнига ўтадиганлар (наиб).** Сон (مَرَّتَيْنِ), كُلٌّ ва بَعْضٌ (كُلَّ الشُّكْرِ), сифати.","**3. Ҳазф.** Феъли кўпинча ҳазф қилинади: شُكْرًا، عَفْوًا، صَبْرًا، حَمْدًا; гап феълийя бўлади: (اُعْفُ عَنِّي) عَفْوًا."]],"GHAYR":["Ғайри мунсариф исм",["Танвин олмайди ва жарда касра ўрнига фатҳа олади («аломати касрага ўринбосар фатҳа»): مَرَرْتُ بِمَسَاجِدَ.","**1. Сабаблари.** Мунтаҳал жумуъ вазни (مَفَاعِلُ، مَفَاعِيلُ), أَفْعَلُ вазнидаги сифат, муаннас алифи (صَحْرَاءُ، أَشْيَاءُ), فَعْلَانُ сифат (عَطْشَانُ) ва кўп атоқли отлар (فَاطِمَةُ، إِبْرَاهِيمُ).","**2. Эъроб аломати.** Рафда замма, насб ва жарда фатҳа, танвинсиз: جَاءَتْ زَيْنَبُ، رَأَيْتُ زَيْنَبَ، مَعَ زَيْنَبَ.","**3. Касра оладиган ҳолатлар.** اَلْ билан келса (فِي الْمَسَاجِدِ) ёки музоф бўлса (فِي مَنَاكِبِهَا).","**4. Нозик жой.** Қўшма (мазжий) атоқли от ҳам ғайри мунсариф: إِسْلَامَ آبَادَ."]],"YA":["Мутакаллим ي си",["ي — «менинг» маъносидаги муттасил замир: وَطَنِي «ватаним».","Ундан олдинги ҳарф доим касра олади (мослик учун), шунинг учун сўзнинг эъроб ҳаракати кўринмайди — тақдирий:","هَذَا وَطَنِي (раф)، أُحِبُّ وَطَنِي (насб)، مِنْ وَطَنِي (жар) — учаласи бир хил ўқилади.","ي нинг ўзи сукунга (баъзан фатҳага: وَطَنِيَ) мабний, жар ўринда — музофун илайҳ."]],"PRON":["Муттасил замирлар",["Замирлар доим мабний; ўрни қаерга уланганига қараб:\n• исмга — музофун илайҳ, жар ўринда: رَاتِبُكَ\n• феълга — мафъулун биҳ, насб ўринда: أَزُورُهُمْ\n• жар ҳарфига — мажрур, жар ўринда: إِلَيْنَا، فِيكَ\n• إِنَّ синглисига — унинг исми, насб ўринда: لَكِنَّكَ","**1. Фоил замирлари.** Феълга уланган تُ، تَ، تِ، نَا، و، ا، ي، نَ — фоил, раф ўринда: فَكَّرْتُ، اغْتَرَبُوا.","**2. Нунул виқоя.** Феълга ي уланса, орасига ن киради: يُعْجِبُنِي.","**3. Талаффуз.** هُ، هُمْ، هُمَا، هُنَّ — касра ёки ي дан кейин касра олади: رِزْقِهِ، دِينِهِمْ، فِيهِمْ."]],"IDAFA":["Изофа",["Икки исм боғланади: биринчиси — музоф, иккинчиси — музофун илайҳ. Музофун илайҳ доим жар қилинади; музоф танвин ва اَلْ олмайди: خَارِجَ وَطَنِي، خَمْسَ سَنَوَاتٍ.","**1. Музофнинг эъроби.** Гапдаги ўрнига қараб: мубтадо, фоил, зарф…: خَارِجَ وَطَنِي — зарф, насб.","**2. Музофун илайҳ.** Исм, замир (رَاتِبُكَ — жар ўринда) ёки жумла бўлади; حَيْثُ ва шартли إِذَا доим кейинги жумлага музоф.","**3. Тасния ва жамда.** Музоф тасния ёки жам музаккар солим бўлса, ن тушади: كِتَابَا الطَّالِبِ، مُعَلِّمُو الْمَدْرَسَةِ.","**4. Маърифалик.** Маърифага изофа қилинган музоф маърифа бўлади, накрага изофа қилингани — накра.","**5. Нозик жой.** Музоф билан музофун илайҳ орасига сўз кирмайди; музофнинг сифати музофун илайҳдан кейин келади: كِتَابُ الطَّالِبِ الْجَدِيدُ."]],"ZARF":["Зарф (мафъулун фийҳ)",["Иш-ҳаракатнинг вақти ёки жойини билдиради, «-да» маъносини беради; насб қилинади: خَارِجَ وَطَنِي.","**1. Турлари.** Зарф замон: يَوْمَ، لَيْلَةَ، صَبَاحًا; зарф макон: خَارِجَ، أَمَامَ، فَوْقَ، عِنْدَ، مَعَ.","**2. Мабний зарфлар.** هُنَا، هُنَاكَ، إِذَا، حَيْثُ — насб ўринда.","**3. Мутааллиқ.** Зарф феълга ёки феълдек амал қиладиган сўзга боғланади; бундай сўз бўлмаса — маҳзуф хабар (كَائِنٌ) га: الْكِتَابُ هُنَا.","**4. Зарф ўрнига ўтадиганлар.** Сон (خَمْسَ سَنَوَاتٍ), зарфнинг сифати (طَوِيلًا — асли زَمَنًا طَوِيلًا), كُلٌّ ва بَعْضٌ.","**5. Нозик жой.** Шартли إِذَا — зарф замон, жавоб феълига мутааллиқ; حَيْثُ доим кейинги жумлага музоф.","**6. Бошқа фикр.** اَلْآنَ ни китобимиз (65-дарс) насб қилинган, аломати фатҳа деб беради; кўп наҳв китобларида у фатҳага мабний."]],"ISHARA":["Исм ишоралар",["Нарсага ишора қиладиган исм. Яқин учун: هَذَا، هَذِهِ، هَذَانِ، هَاتَانِ، هَؤُلَاءِ; узоқ учун: ذَلِكَ، تِلْكَ، أُولَئِكَ.","**1. Жой учун.** هُنَا (бу ерда), هُنَاكَ / هُنَالِكَ (у ерда) — зарф макон.","**2. Эъроби.** Мабний — «… ўринда» дейилади; фақат هَذَانِ ва هَاتَانِ тасниядек турланади: рафда ا, насб ва жарда ي (هَذَيْنِ).","**3. Таркиби.** ذَلِكَ = ذَا + لِ (узоқлик ломи) + كَ (хитоб ҳарфи); هَذَا даги هَا — танбеҳ ҳарфи."]],"FAIL":["Фоил",["Ишни бажарувчи; доим раф қилинади ва феълдан кейин келади: جَاءَ الطُّلَّابُ.","**1. Турлари.** Зоҳир (алоҳида исм), бориз муттасил замир (فَكَّرْتُ) ёки мустатир замир (هُوَ، أَنَا).","**2. Мустатир — жоиз ва вожиб.** Жоиз — кетидан зоҳир фоил ҳам кела оладиган 3-шахс сиғалари: ضَرَبَ (هُوَ). Вожиб — зоҳир фоил келмайдиганлар: музорийнинг 2-шахс муфрад музаккари ва 1-шахслари, амр: أَجْتَهِدُ (أَنَا).","**3. Эъроб аломати.** Замма; таснияда ا, жам музаккар солимда و. Мабний бўлса — раф ўринда.","**4. Феълнинг мослиги.** Фоил кўплик бўлса ҳам феъл бирликда қолади: جَاءَ الطُّلَّابُ. Фоил муаннас бўлса, феълга ت қўшилади: جَاءَتْ زَيْنَبُ.","**5. Тартиб.** Фоил феълдан олдин келмайди; олдин келса — мубтадо бўлади, фоил эса феълдаги замир: زَيْنَبُ جَاءَتْ (фоил — тагидаги هِيَ).","**6. Нозик жой.** اللَّهُ сўзи таркибда ҳурмат учун «лафзи жалола» (لَفْظُ الْجَلَالَةِ) деб аталади."]],"MAFUL":["Мафъулун биҳ",["Иш ўтадиган нарса; насб қилинади: تَصْحَبَ أَوْلَادَكَ.","**1. Саволи.** Кўпроқ «кимни? нимани?», баъзан «кимга? нимага?», кам ҳолларда «кимдан? нимадан?» саволига жавоб беради.","**2. Турлари.** Зоҳир исм, муттасил замир (أَزُورُهُمْ — насб ўринда), мунфасил замир (إِيَّاكَ) ёки أَنْ ва феълдан изоҳланган масдар: أَرْجُو أَنْ تَعُودَ.","**3. Эъроб аломати.** Фатҳа; таснияда ва жам музаккар солимда ي; жам муаннас солимда — фатҳага ўринбосар касра.","**4. Икки мафъулли феъллар.** «Бермоқ» маъносидаги أَعْطَى، مَنَحَ; «гумон қилмоқ» маъносидаги ظَنَّ، حَسِبَ; «айлантирмоқ» маъносидаги جَعَلَ، صَيَّرَ، اتَّخَذَ — мафъуллари асли мубтадо ва хабар: الْأَرْضُ ذَلُولٌ → جَعَلَ الْأَرْضَ ذَلُولًا.","**5. Тартиб.** Феълдан олдин ҳам келиши мумкин (таъкид ёки «фақат» маъноси учун): إِيَّاكَ نَعْبُدُ."]],"JARR":["Жар ҳарфлари",["Ўзидан кейинги исмни жар қилади: مِنْ، إِلَى، عَنْ، عَلَى، فِي، بِ، لِ، كَ، حَتَّى، رُبَّ، مُنْذُ. Жар ҳарфи ва мажрур — шибҳи жумла.","**1. Эъроб аломати.** Мажрурда — касра; ғайри мунсарифда — касрага ўринбосар фатҳа; тасния ва жам музаккар солимда — ي. Мабний сўз (замир, ишора, мавсул) — жар ўринда: إِلَيْنَا.","**2. Мутааллиқ.** Жар ва мажрур феълга ёки феълдек амал қиладиган сўзга (исм фоил, масдар) боғланади. Бундай сўз бўлмаса — маҳзуф сўзга: хабар (كَائِنٌ), сифат ёки ҳол бўлиб.","**3. Тартиб.** Шибҳи жумла мутааллиқидан олдин келиши мумкин: إِلَى أَيْنَ أَنْتَ مُسَافِرٌ؟","**4. Замир уланганда.** إِلَى ва عَلَى нинг алифи ي га айланади: إِلَيْهِ، عَلَيْكَ. لِ фатҳа олади: لَكَ، لَهُ، لَكُمْ; фақат ي билан — لِي.","**5. لِ ва اَلْ.** Алиф ёзилмайди: لِلْعَمَلِ."]],"MIM":["Жам мими",["كُمْ ва هُمْ даги жам мими сукунли; кейинги сўз ال билан бошланса, икки сукун учрашмаслиги учун замма олади: لَكُمُ الْأَرْضَ، عَلَيْهِمُ الْقِتَالُ.","**1. Эъроби.** Бу замма эъроб аломати эмас — замир сукунга мабнийлигича қолади."]],"HAL":["Ҳол",["Иш пайтидаги ҳолатни билдиради, «қандай ҳолда?» саволига жавоб беради; насб қилинади: تَعُودَ سَالِمًا.","**1. Турлари.** Муфрад: سَالِمًا; жумла: جَاءَ وَهُوَ يَضْحَكُ — насб ўринда.","**2. Шарти.** Ҳол кўпинча накра, зул ҳол эса маърифа бўлади.","**3. Ҳол жумласи.** Олдида ҳол вови келиши мумкин: جَاءَ وَهُوَ يَضْحَكُ.","**4. Бир нечта ҳол.** Битта зул ҳолга бир нечта ҳол келиши мумкин: تَعُودَ سَالِمًا غَانِمًا.","**5. Нозик жой.** كَيْفَ — тўлиқ феълдан олдин келса ҳол (كَيْفَ تُحَافِظُ؟), мубтадодан олдин келса хабар (كَيْفَ حَالُكَ؟)."]],"SHART":["Шарт гапи",["Шарт гапи уч қисмдан иборат: шарт сўзи + шарт феъли + жавоб: إِنْ تَدْرُسْ تَنْجَحْ — жазм қилувчи шарт сўзи иккала феълни ҳам жазм қилади.","**1. Турлари.** Жазм қилувчилар: إِنْ، مَنْ، مَا، مَهْمَا، مَتَى، أَيْنَ، حَيْثُمَا; жазм қилмайдиганлар: إِذَا، لَوْ، لَوْلَا.","**2. Эъроби.** Шарт феъли мозий бўлса, жазм ўринда бўлади: إِنْ شَاءَ اللَّهُ.","**3. إِذَا.** Келаси замон зарфи: шартига музоф, жавобига мутааллиқ.","**4. Жавобга فَ.** Вожиб бўлади: исмий гап, амр, наҳй, савол, жомид феъл ёки قَدْ، مَا، لَنْ، سَ، سَوْفَ билан келса.","**5. Ҳазф.** Жавоб олдинги гапдан тушунилса, ҳазф қилинади: أَعُودُ إِنْ شَاءَ اللَّهُ.","**6. Нозик жой.** إِلَّا = إِنْ + لَا: «акс ҳолда»."]],"ISTIF":["Савол сўзлари",["Савол сўзлари икки хил: ҳарфлар (هَلْ ва ҳамза أَ) ва исмлар (مَنْ، مَا، مَتَى، أَيْنَ، كَيْفَ، كَمْ، أَيُّ).","**1. Ҳарфлари.** هَلْ ва أَ — эъробдан ўрни йўқ. هَلْ нинг жавоби — نَعَمْ ёки لَا.","**2. Исмлари.** Гапда ўрни бор: мубтадо (مَنْ ضَرَبَ الطَّالِبَ؟), хабар, зарф (أَيْنَ، مَتَى), ҳол (كَيْفَ), мафъулун биҳ, мажрур (إِلَى أَيْنَ).","**3. Эъроби.** Ҳаммаси мабний — «… ўринда» дейилади; фақат أَيُّ мўъроб.","**4. Тартиб.** Савол сўзи гап бошида келади; жар ҳарфи бўлса — ундан кейин: إِلَى أَيْنَ؟","**5. Нозик жой.** أَيْنَ X؟ да أَيْنَ — маҳзуф хабари муқаддам (كَائِنٌ) га мутааллиқ, X — мубтадо муаххар."]],"MAWSUL":["Исм мавсул",["Ўзидан кейинги жумла (сила) билан бирга маъно берадиган исм: الَّذِي، الَّتِي، اللَّذَانِ، اللَّتَانِ، الَّذِينَ، اللَّاتِي; умумий: مَنْ، مَا.","**1. Турлари.** Хос — сон ва жинсга қараб (الَّذِي، الَّتِي…); умумий — مَنْ (ақллилар учун), مَا (ақлсизлар учун).","**2. Эъроби.** Мабний — «… ўринда» дейилади; фақат اللَّذَانِ ва اللَّتَانِ тасниядек мўъроб.","**3. Сила.** Кейинги жумла — сила, эъробдан унга ўрин йўқ. Силада мавсулга қайтувчи замир (оид) бўлади: هُوَ الَّذِي جَعَلَ — جَعَلَ даги мустатир هُوَ.","**4. Сифат бўлиб.** Маърифадан кейин келса, кўпинча унинг сифати бўлади: لُغَةَ تِلْكَ الْحَضَارَةِ الَّتِي تُرْجِمَتْ إِلَيْهَا."]],"DAMIR":["Мунфасил замирлар",["Алоҳида ёзиладиган замирлар: أَنَا، نَحْنُ، أَنْتَ، أَنْتِ، أَنْتُمَا، أَنْتُمْ، أَنْتُنَّ، هُوَ، هِيَ، هُمَا، هُمْ، هُنَّ.","**1. Эъроби.** Ҳаммаси мабний; гапда раф ўринда келади (мубтадо, хабар…).","**2. Насб замирлари.** إِيَّا билан: إِيَّاكَ نَعْبُدُ — мафъулун биҳ, насб ўринда.","**3. Фасл замири.** Мубтадо билан хабар орасида келса — ажратиш (фасл) замири, эъробдан ўрни йўқ: هَذَا هُوَ الْمِعْطَفُ."]],"QAT":["فَقَطْ",["فَقَطْ — «фақат»: قَطْ — «етарли, бас» маъносидаги исм (حَسْبُ каби), فَ — зоида.","**1. Нозик жой.** Ташдидли قَطُّ — бошқа сўз: «ҳеч қачон», ўтган замон инкори билан келади: مَا رَأَيْتُهُ قَطُّ."]],"DUA":["Дуо маъносидаги мозий",["Мозий феъл дуо маъносида келади — ўтган замонни эмас, тилакни билдиради: بَارَكَ اللَّهُ فِيكَ — «Аллоҳ сенга барака берсин».","**1. Эъроби.** Бундай жумла — жумлатун дуоийя, эъробдан унга ўрин йўқ: رَحِمَهُ اللَّهُ.","**2. Кўп учрайдиганлари.** رَضِيَ اللَّهُ عَنْهُ، جَزَاكَ اللَّهُ خَيْرًا."]],"JMS":["Жам муаннас солим",["ـَاتٌ қўшимчали кўплик: рафда замма, насб ва жарда касра: سَنَوَاتٌ — رَأَيْتُ السَّنَوَاتِ.","**1. Насб аломати.** Касра фатҳа ўрнига келади: رَأَيْتُ مُعَلِّمَاتٍ.","**2. Нозик жой.** ت си ўзакдан бўлган кўплик (أَمْوَاتٌ، أَبْيَاتٌ) жам муаннас солим эмас — насбда фатҳа олади: رَأَيْتُ أَمْوَاتًا."]],"AF5":["Афъоли хамса",["Музорий феълнинг охирига ا، و ёки ي фоил замири уланган 5 шакли: يَفْعَلَانِ، تَفْعَلَانِ، يَفْعَلُونَ، تَفْعَلُونَ، تَفْعَلِينَ. Рафда охиридаги ن сақланади, насб ва жазмда тушади.","**1. Фоили.** ا (икки киши), و (кўпчилик), ي (бир аёл) — фоил бўлган муттасил замир, раф ўринда: تَدْرُسَانِ.","**2. Раф аломати.** ن нинг сақланиши: تَسْكُنَانِ، تَخْتَلِفُونَ.","**3. Насб аломати.** ن нинг ҳазфи: لَنْ تَسْكُنَا، أَنْ تَذْهَبُوا.","**4. Жазм аломати.** ن нинг ҳазфи: لَمْ تَدْرُسَا، لَا تُسْرِفُوا.","**5. Нозик жой.** ن тушгандан кейин жамъ вовидан сўнг ёзувда алиф қўшилади (алифи фориқа): لَمْ يَذْهَبُوا."]],"KANA":["كَانَ ва синглилари",["كَانَ ва синглилари мубтадо ва хабарга киради: мубтадо раф қилинган ҳолда унинг исми, хабар эса насб қилиниб унинг хабари бўлади: زَيْنَبُ نَحِيفَةٌ — ظَلَّتْ زَيْنَبُ نَحِيفَةً.","**1. Синглилари.** كَانَ، أَصْبَحَ، أَضْحَى، أَمْسَى، ظَلَّ، بَاتَ، صَارَ، لَيْسَ، مَا زَالَ، مَا بَرِحَ، مَا فَتِئَ، مَا انْفَكَّ، مَا دَامَ. Маънолари: ظَلَّ — «…лигича қолди», صَارَ — «бўлиб қолди», لَيْسَ — «эмас».","**2. Нима учун ноқис.** Фоил билан тугамайди — исм ва хабар талаб қилади.","**3. Хабари турлари.** Муфрад (نَحِيفَةً), жумла (насб ўринда) ёки шибҳи жумла — маҳзуф хабар бўлмиш كَائِنًا га мутааллиқ.","**4. Шакллари.** Музорий ва амри ҳам шундай амал қилади: أَنْ تَكُونَ سَمِينَةً — исми яширин هِيَ, хабари سَمِينَةً; كُنْ.","**5. Тартиб.** Хабари исмидан олдин келиши мумкин (хабари муқаддам, исми муаххар): فَكَانَتْ هُنَاكَ لَهْجَةٌ.","**6. Нозик жой.** كَانَ баъзан том феъл бўлади («бор бўлди, юз берди») — унда фоил олади."]],"SHURU":["Бошлаш феъллари",["أَخَذَ، بَدَأَ، شَرَعَ، جَعَلَ «… а бошлади» маъносида келса, бошлаш феъли (афъолуш шуруъ) бўлиб, كَانَ каби амал қилади: исмини раф қилади, хабари насб ўринда: أَخَذَتْ زَيْنَبُ تَتَنَاوَلُ…","**1. Хабари.** Фақат музорий феъл билан бошланадиган жумла (أَنْ сиз), насб ўринда; феълнинг ўзи раф ҳолида қолади: تَتَنَاوَلُ.","**2. Нозик жой.** أَخَذَ «олди» маъносида бўлса — оддий феъл: أَخَذَهُ «уни олди»."]],"JAZM":["لَمْ ва жазм",["لَمْ музорий феълни жазм қилади ва маъносини ўтган замон инкорига айлантиради: لَمْ تَنْجَحْ — «муваффақ бўлмади».","**1. Соғлом феълда.** Жазм аломати — сукун: تَنْجَحْ، يَنْقُصْ، تُمَارِسْ.","**2. Ўртаси иллатли феъл.** Икки сукун йўлиқмаслиги учун иллат ҳарфи тушади: تَسْتَطِيعُ → لَمْ تَسْتَطِعْ.","**3. Охири иллатли феъл.** Иллат ҳарфи тушади: يَمْشِي → لَمْ يَمْشِ.","**4. Афъоли хамса.** Жазм аломати — ن нинг тушиши: لَمْ تَدْرُسَا.","**5. Нозик жой.** Нафий لَا музорийни ўзгартирмайди: لَا تَسْتَطِيعُ — раф."]],"ADAD":["Сонлар (21–99)",["21 дан 99 гача бўлган сонлар бирлик ва ўнликдан тузилади: бирлик олдин, ўнлик кейин, орасида وَ — ўнлик бирликка маътуф: خَمْسَةٌ وَخَمْسُونَ.","**1. Ўнликлар.** عِشْرُونَ … تِسْعُونَ жамъ музаккар солимга мулҳақ: рафда و, насб ва жарда ي: وَزْنُهَا تِسْعُونَ، إِلَى سَبْعِينَ.","**2. Бирликнинг жинси.** 3–9 санаб ўтилган нарсага жинсда тескари бўлади: خَمْسَةُ كُتُبٍ، خَمْسُ سَنَوَاتٍ; 1 ва 2 эса мос келади: إِحْدَى وَعِشْرُونَ سَنَةً.","**3. Тамйиз.** 11–99 дан кейинги санаб ўтилган нарса бирлик ва насб бўлади: خَمْسَةٌ وَخَمْسُونَ كَيْلًا.","**4. Эъроби.** Бирлик гапдаги ўрнига қараб турланади, ўнлик унга атф билан эргашади: رَأَيْتُ خَمْسَةً وَخَمْسِينَ."]],"TAMYIZ":["Тамйиз",["Ноаниқ қолган сўзнинг нимани назарда тутганини аниқлаб берадиган накра, мансуб исм: خَمْسَةٌ وَخَمْسُونَ كَيْلًا — «55 (нима?) кило».","**1. Турлари.** Зот тамйизи — сон, ўлчов, вазндан кейин: خَمْسُونَ كَيْلًا; нисбат тамйизи — гапнинг маъносини аниқлайди: طَابَ زَيْدٌ نَفْسًا.","**2. Сондан кейин.** 3–10 дан кейин — жам ва мажрур (музофун илайҳ): ثَلَاثَةُ كُتُبٍ; 11–99 дан кейин — бирлик ва мансуб: خَمْسُونَ كَيْلًا; 100 ва 1000 дан кейин — бирлик ва мажрур: مِئَةُ كِتَابٍ."]],"MASDARM":["أَنْ + феъл = масдар",["أَنْ ва ундан кейинги музорий бирга масдар маъносини беради: أَنْ تَكُونَ = اَلْكَوْنُ «бўлиш», أَنْ يَصِلَ = اَلْوُصُولُ «етиш».","**1. Эъроби.** Масдар гапда исм каби ўрин олади: تُرِيدُ أَنْ تَكُونَ … — мафъулун биҳ; يَجِبُ أَنْ يَصِلَ … — фоил.","**2. Феълнинг ўзи.** أَنْ музорийни насб қилади: أَنْ يَصِلَ."]],"FA":["فَ ҳарфи",["Кетма-кетлик ва сабаб-натижани билдиради: فَزَادَ وَزْنُهَا — «натижада вазни ошди».","Олдинги гапнинг сабабини тушунтириш учун ҳам келади: فَهُمَا تَسْكُنَانِ … — «чунки иккови … яшайди»."]],"WAWHAL":["Ҳол вови",["Ҳол жумласи олдидан келадиган وَ — «… ҳолда»: فَزَادَ وَزْنُهَا وَلَمْ يَنْقُصْ — «камаймаган ҳолда ошди».","**1. Эъроби.** وَ — ҳарф, эъробдан ўрни йўқ; кейинги жумла ҳол бўлиб, насб ўринда."]],"BADAL":["Бадал",["Бадал олдинги сўз (мубдалун минҳ) ўрнига туради — ҳукм аслида унга қаратилган; эъробда ундан эргашади: جَاءَ زَيْدٌ أَخُوكَ.","**1. Турлари.** Бутундан бутун: جَاءَ زَيْدٌ أَخُوكَ; бутундан бўлак: أَكَلْتُ الرَّغِيفَ ثُلُثَهُ; иштимол: نَفَعَنِي زَيْدٌ عِلْمُهُ.","**2. Тафсил.** Олдин сон ёки умумий сўз келиб, кейин бирма-бир саналса — биринчиси бадал, кейингилари унга маътуф: ثَلَاثِ فِرَقٍ: فَرِيقٍ … وَفَرِيقٍ … — ҳаммаси мажрур.","**3. Мослик.** Бадал мубдалун минҳга эъробда эргашади; маърифа-накра ва жинсда мос келиши шарт эмас.","**4. Нозик жой.** Бутундан бўлак ва иштимол бадалида мубдалун минҳга қайтадиган замир бўлади: ثُلُثَهُ، عِلْمُهُ."]],"LANAFI":["Зотни инкор қилувчи لَا",["لَا النَّافِيَةُ لِلْجِنْسِ — бир турдаги нарсанинг умуман йўқлигини билдиради ва إِنَّ каби амал қилади: исмини насб, хабарини раф: لَا بُدَّ — «чора йўқ».","**1. Шарти.** Исми ва хабари накра бўлади, исми ундан кейин дарҳол келади.","**2. Исмининг эъроби.** Музоф бўлмаса — фатҳага мабний, насб ўринда: لَا بُدَّ; музоф бўлса — насб: لَا طَالِبَ عِلْمٍ مَحْرُومٌ.","**3. Хабари ҳазфи.** Кўпинча ҳазф қилинади: لَا بُدَّ مِنَ الْحِمْيَةِ — مِنَ الْحِمْيَةِ маҳзуф хабарга (مَوْجُودٌ) мутааллиқ.","**4. Нозик жой.** لَا بُدَّ مِنْ … — «… зарур, … шарт»."]],"ANNA":["أَنَّ ва масдар",["أَنَّ — إِنَّ нинг синглиси: исмини насб, хабарини раф қилади ва исми, хабари билан бирга масдар ўрнида туради: أَعْتَقِدُ أَنَّكَ لَمْ تَتَّبِعِ الْحِمْيَةَ = أَعْتَقِدُ عَدَمَ اتِّبَاعِكَ الْحِمْيَةَ.","**1. Ўрни.** Гап ўртасида келади; гап бошида ва قَالَ дан кейин — إِنَّ: قَالَ: إِنَّ…","**2. Масдарнинг эъроби.** Масдар гапда исм каби ўрин олади: يَرَى أَنَّ الْعَمَلَ حَقٌّ — мафъулун биҳ ўрнида.","**3. Хабари.** Муфрад ёки жумла бўлади: أَنَّكَ لَمْ تَتَّبِعْ … — жумла раф ўринда.","**4. Исми замир бўлса.** Ҳарфга уланади: أَنَّكَ، أَنَّهُ."]],"JAZMK":["Жазм ва 2 сукун",["Мажзум феълдан кейин ال билан бошланган сўз келса, икки сукун йўлиқмаслиги учун сукун касрага алмашади: لَمْ تَتَّبِعِ الْحِمْيَةَ، لَمْ تُمَارِسِ الرِّيَاضَةَ.","**1. Эъроби.** Бу касра эъроб аломати эмас — феъл барибир мажзум, жазм аломати сукун.","**2. Ўртаси иллатли феъл.** Иллат ҳарфи тушади: أَسْتَطِيعُ → لَمْ أَسْتَطِعْ.","**3. Амр феълида ҳам.** اِتَّبِعْ → اِتَّبِعِ الْحِمْيَةَ."]],"MUQ":["Муқаддар замма",["Охири ي бўлган музорий феълда (يَكْفِي، يَمْشِي) раф аломати — муқаддар (кўринмас) замма, чунки ي да замма оғир (сақл).","**1. Насбда.** Фатҳа кўринади: لَنْ يَكْفِيَ.","**2. Жазмда.** ي тушади: لَمْ يَكْفِ.","**3. Охири و ёки ا бўлса.** و да ҳам замма тақдирий (сақл): يَدْعُو; ا да — таъаззур (талаффуз имконсиз): يَسْعَى."]],"WAHD":["وَحْدَ",["وَحْدَ — «ёлғиз, бир ўзи» маъносидаги исм; доим насб қилинади ва замирга музоф бўлади: وَحْدَهُ، وَحْدَكَ، وَحْدِي.","**1. Эъроби.** Гапда ҳол бўлади: اَلدَّوَاءُ وَحْدَهُ لَا يَكْفِي — «дорининг ўзи (ёлғиз) кифоя қилмайди»."]],"NIDA":["Нидо (мунодо)",["يَا — нидо ҳарфи («эй»); ундан кейинги исм — мунодо.","**1. Мабний мунодо.** Алам ёки аниқ шахсга қаратилган накра бўлса — танвинсиз заммага мабний, насб ўринда: يَا مُحَمَّدُ، يَا دُكْتُورُ.","**2. Мансуб мунодо.** Музоф бўлса насб қилинади: يَا طَالِبَ الْعِلْمِ.","**3. Нозик жой.** ال ли исмга يَا бевосита кирмайди — орага أَيُّهَا тушади: يَا أَيُّهَا النَّاسُ."]],"WIQ":["Виқоя нуни",["Мутакаллим ي си феълга уланганда, феъл охирини касрадан сақлаш учун орага نِ қўшилади: قَابِلْنِي، يُقَابِلُنِي.","**1. Эъроби.** نِ — виқоя нуни, ҳарф, эъробдан ўрни йўқ; ي — мафъулун биҳ, насб ўринда."]],"FASL":["Фасл замири",["Мубтадо ва маърифа хабар орасида келган мунфасил замир (هُوَ، هِيَ، هُمْ …) хабарни сифатдан ажратади ва таъкидлайди: الْإِنْسَانُ السَّمِينُ هُوَ الصَّحِيحُ.","**1. Шарти.** Икки маърифа орасида келади ва олдингисига жинс ва сонда мос бўлади.","**2. Эъроби.** Эъробдан ўрни йўқ; таржимада «айнан …» маъносини беради.","**3. Бошқа фикр.** Баъзилар уни иккинчи мубтадо, кейингисини унинг хабари дейди; бу жумла биринчи мубтадонинг хабари бўлади."]],"NAHY":["Наҳий لَا си",["لَا النَّاهِيَةُ — тақиқ ҳарфи, музорий феълни жазм қилади: لَا تَأْكُلْ «ема».","**1. Нафий لَا дан фарқи.** لَا تَأْكُلُ (раф) — «емайсан»; لَا تَأْكُلْ (жазм) — «ема!».","**2. Икки сукун.** Кейинги сўз ال билан бошланса, сукун касрага алмашади: لَا تَأْكُلِ الْخُبْزَ.","**3. Афъоли хамса.** Жазм аломати — ن нинг тушиши: تُسْرِفُونَ → لَا تُسْرِفُوا."]],"ZAID":["Зоида بِ",["بِ баъзан таъкид учун ортиқча (зоида) келади: بِحَسْبِ ابْنِ آدَمَ = حَسْبُ ابْنِ آدَمَ.","**1. Эъроби.** Кейинги сўз лафзан мажрур, гапдаги ўрни бўйича (маҳаллан) марфуъ ёки мансуб.","**2. Кўп учрайдиган жойи.** لَيْسَ нинг хабарида: لَيْسَ السَّفَرُ بِحَرَامٍ — حَرَامٍ насб ўринда."]],"JMSM":["Жамъ музаккар солим",["ـُونَ / ـِينَ қўшимчали кўплик: рафда و، насб ва жарда ي: الْمُسْرِفُونَ — الْمُسْرِفِينَ.","**1. Нуни.** Охиридаги ن фатҳали, бирликдаги танвин ўрнига келади; изофада тушади: مُعَلِّمُو الْمَدْرَسَةِ.","**2. Мулҳақлари.** عِشْرُونَ … تِسْعُونَ، أُولُو، أَهْلُونَ ҳам шундай турланади."]]};
+var QMP={"0-0": ["MUBXAB"], "1-0": ["ISTIF", "ZARF"], "1-1": ["MUDRAF"], "1-2": ["ZARF"], "1-3": ["IDAFA"], "2-0": ["MUDRAF"], "2-1": ["HAL"], "2-2": ["ISTIF", "ZARF"], "2-3": ["MUDRAF"], "2-4": ["DAMIR"], "3-0": ["MUDRAF"], "3-1": ["HAL"], "4-0": ["ISTIF", "MAFUL"], "4-1": ["MUDRAF"], "4-2": ["JARR"], "4-3": ["JARR"], "5-0": ["MUDRAF"], "5-1": ["MAFUL"], "5-2": ["ISTIF"], "5-3": ["MUDRAF"], "5-4": ["DAMIR"], "6-0": ["MUDRAF"], "6-1": ["MAFUL"], "6-3": ["ATF"], "7-0": ["ISTIF", "ZARF"], "7-1": ["MUDRAF"], "7-2": ["MAFUL", "IDAFA"], "8-0": ["MUDRAF"], "8-1": ["MAFUL", "IDAFA"], "8-2": ["JARR"], "8-3": ["JARR"], "8-4": ["SIFAT"], "8-5": ["ISTIF", "ZARF"], "8-6": ["MUDRAF"], "8-7": ["DAMIR"], "9-0": ["MUDRAF"], "9-1": ["JARR"], "9-2": ["JARR"], "9-3": ["SIFAT"], "9-4": ["MUTLAQ"]};
+var CK=[[], [], [], [], [], [], [], [], [], []];
+
+/* gap bo'laklari: m=mubtado(inna ismi) x=xabar f=fe'l o=foil b=maf'ul bih j=jar-majrur h=zarf/hol */
+var CATOV={"0-0": "x", "1-0": "h", "1-1": "f", "1-2": "h", "1-3": "^", "2-0": "f", "2-1": "h", "2-2": "h", "2-3": "f", "3-0": "f", "3-1": "h", "4-0": "b", "4-1": "f", "4-2": ">", "4-3": "j", "5-0": "f", "5-1": "b", "5-2": "b", "5-3": "f", "6-0": "f", "6-1": "b", "7-0": "h", "7-1": "f", "7-2": "b", "8-0": "f", "8-1": "b", "8-2": ">", "8-3": "j", "8-4": "^", "8-5": "h", "8-6": "f", "9-0": "f", "9-1": ">", "9-2": "j", "9-3": "^", "9-4": "-"},CAT={},bolak=false;
+function catOf(o){
+  var ty=o.ty||"",r=o.role||"";
+  if(/[Фф]еъл/.test(ty))return "f";
+  if(/[Мм]афъул мутлақ/.test(r))return "-";
+  if(/^Ҳарф \(жарр ҳарфи\)/.test(ty))return ">";
+  if(/^(Сифат|Мудоф илайҳ|Атф|Бадал|Ишоранинг)/.test(r))return "^";
+  if(/^Ҳарф/.test(ty))return "";
+  if(/^Хабар|нинг хабари/.test(r))return "x";
+  if(/^Мубтадо|^Сарлавҳа: мубтадо|мубтадо$|нинг исми/.test(r))return "m";
+  if(/^Фоил/.test(r))return "o";
+  if(/^Мафъул биҳ/.test(r))return "b";
+  if(/^Жар-мажрур/.test(ty)||/жарр ҳарфидан кейин/i.test(r))return "j";
+  if(/^Зарф|^Ҳол|[Ҳҳ]ол ўрнида/.test(r)||/зарф/.test(ty))return "h";
+  return "";
+}
+function mkCat(){
+  D.forEach(function(l,i){var ws=l[1].split("/"),prev="",tmp=[];
+    ws.forEach(function(w,j){var k=i+"-"+j,c=CATOV[k]||catOf(get(k));if(c=="^")c=prev;tmp.push(c);if(c&&c!=">")prev=c});
+    for(var j=tmp.length-1;j>=0;j--){if(tmp[j]==">")tmp[j]=(j+1<tmp.length&&tmp[j+1]!=">")?tmp[j+1]:""}
+    tmp.forEach(function(c,j){if(c)CAT[i+"-"+j]=c});
+  });
+}
+function bol(){
+  bolak=!bolak;document.getElementById("bl").classList.toggle("on",bolak);
+  document.getElementById("tx").classList.toggle("tartib",bolak);document.getElementById("lg").classList.toggle("on",bolak);
+}
+function paintCat(){
+  document.querySelectorAll("#tx .ws span[data-i]").forEach(function(e){var c=CAT[e.getAttribute("data-i")];if(c)e.classList.add("p"+c)});
+  document.querySelectorAll("#tx .ts").forEach(function(e){var l=e.getAttribute("data-l"),ws=e.getAttribute("data-w").split(","),c="";
+    ["f","o","m","x","b","j","h"].forEach(function(x){if(!c&&ws.some(function(j){return CAT[l+"-"+j]==x}))c=x});
+    if(c)e.classList.add("p"+c)});
+}
+function build(){
+  var h="";
+  D.forEach(function(l,i){
+    var ws=l[1].split("/"),cs=(CK[i]||[]).concat([[ws.length-1,TR[i].length]]),pw0=0,pt=0;
+    h+='<div class="ln">';
+    cs.forEach(function(c,ci){
+      h+='<div class="ck"><div class="r1">'+(ci==0&&l[0]?'<div class="sp">'+l[0]+(/-$/.test(l[0])?'':' :')+'</div>':'')+'<div class="ws">';
+      var NR={},nn=0;for(var t2=pt;t2<c[1];t2++){nn++;TR[i][t2][1].forEach(function(q){if(NR[q]===undefined)NR[q]=nn})}
+      for(var j=pw0;j<=c[0];j++){var o=info(ws[j]);all.push(o);var SE=IRB[i+'-'+j];h+='<span data-i="'+i+'-'+j+'"'+(NR[j]!==undefined?' data-n="'+NR[j]+'"':'')+(SE&&SE.s?' data-s="'+SE.s+'"':'')+'>'+(show?o.v:plain(o.v))+o.pu+'</span>'}
+      h+='</div></div><div class="tr">';
+      for(var t=pt;t<c[1];t++){var x=TR[i][t];h+='<span class="ts" data-n="'+(t-pt+1)+'" data-l="'+i+'" data-w="'+x[1].join(",")+'" onclick="ts(this)">'+x[0]+'</span> '}
+      h+='</div></div>';pw0=c[0]+1;pt=c[1];
+    });
+    h+='</div>';
+  });
+  document.getElementById("tx").innerHTML=h;paintCat();
+}
+function get(k){var p=k.split("-"),f=D[p[0]][1].split("/")[p[1]];return info(f)}
+function hl(l,ws){
+  var ln=document.querySelectorAll(".ln")[l];
+  document.querySelectorAll(".ws span.on,.ts.on").forEach(function(e){e.classList.remove("on")});
+  ws.forEach(function(j){var e=ln.querySelector('[data-i="'+l+'-'+j+'"]');if(e)e.classList.add("on")});
+  ln.querySelectorAll(".ts").forEach(function(t){var a=t.getAttribute("data-w").split(",");if(ws.some(function(j){return a.indexOf(String(j))>-1}))t.classList.add("on")});
+}
+function ts(e){var tr=e.parentNode;if(hidetr&&!tr.classList.contains("rev")){tr.classList.add("rev");return}hl(+e.getAttribute("data-l"),e.getAttribute("data-w").split(",").map(Number))}
+function arw(s){return String(s).replace(/[\u0600-\u06FF]+(?:[\s\u060C]+[\u0600-\u06FF]+)*/g,function(m){return '<span class="ar">'+m+'</span>'})}
+function xl1(o,t){return /^[\u0600-\u06FF]+ — /.test(t)?arw(t):'<span class="ar">'+o.v+'</span> — '+arw(t)}
+function xl(o,t,d){var L=t.split("\n");return L.map(function(s,i){return '<div>'+(i?arw(s):xl1(o,s))+(d||'')+'</div>'}).join('')}
+var JN={R:"раф қилинган",N:"насб қилинган",J:"жар қилинган",Z:"жазм қилинган"};
+function gtype(k){var p=k.split("-"),L=GT[p[0]];if(!L)return "";for(var i=0;i<L.length;i++)if(+p[1]<=L[i][0])return "Жумлатун "+L[i][1]+".";return ""}
+function tline(l){if(l[2]=="n")return '<div class="tl tno"><span class="tn">↳</span> '+arw(l[1])+'</div>';return '<div class="tl">'+(l[0]?'<span class="ar">'+l[0]+'</span> — ':'<span class="tn">↳</span> ')+arw(l[1])+'</div>'}
+function mainLine(k){var E=IRB[k];if(!E||!E.k)return "";for(var i=0;i<E.k.length;i++)if(E.k[i][0]&&/қилинган/.test(E.k[i][1]))return tline(E.k[i]);return tline(E.k[0])}
+function tgl(b){b.classList.toggle("on");b.nextSibling.classList.toggle("hide")}
+function irbRows(k,o,WP,q){
+  var E=IRB[k],h="";if(!E)return "";
+  var ar=E.a?E.a.map(function(p){return '<div>'+(p[0]?'<b>'+p[0]+':</b> ':'')+p[1]+'</div>'}).join(''):'';
+  h+='<div class="tk"><div class="zo-tkh"><i>📘 Таркиб</i>'+(ar?'<span class="zo-til"><button type="button" data-l="uz" onclick="zoTil(this.dataset.l)">Ўзбекча</button><button type="button" data-l="ar" onclick="zoTil(this.dataset.l)">Арабча</button></span>':'')+'</div><div class="zo-uz">'+E.k.map(tline).join("");
+  if(E.jm)h+='<div class="jmb"><b>ЖУМЛА</b>'+String(E.jm).replace(/[\u0600-\u06FF]+(?:[\s\u060C…]+[\u0600-\u06FF]+)*/g,function(m){return '<bdi class="ar">'+m+'</bdi>'})+'</div>';
+  h+='</div>'+(ar?'<div class="zo-ar irb">'+ar+'</div>':'');
+  var g=gtype(k);if(g)h+='<div class="jt">'+g+'</div>';
+  h+='</div>';
+  var X=[],x="";(E.x||[]).forEach(function(s){x+='<div class="xi">'+arw(s)+'</div>'});
+  if(x)X.push(['💡 Эслатма',x]);
+  if(E.o){var t='';E.o.forEach(function(p){t+='<div class="oi"><b>'+arw(p[0])+'</b> '+arw(p[1])+'</div>'});X.push(['⚖️ Бошқа фикр',t])}
+  if(!q&&QMP[k]){var m='';QMP[k].forEach(function(t){var T=QT[t];m+='<div class="qmt"><b>'+arw(T[0])+'</b><ul>'+T[1].map(function(s){return '<li>'+arw(s)+'</li>'}).join('')+'</ul></div>'});X.push(['📖 Қўшимча',m])}
+  return h+zoX(X,-1);
+}
+/* So'z oynasi (07.11.2026): ‹ › bilan so'zma-so'z, Таркиб Ўзбекча/Арабча (izoh-til eslab qolinadi), qo'shimchalar tugma */
+function zoX(X,o){if(!X.length)return "";return '<div class="zo-xc">'+X.map(function(p,i){return '<button type="button" class="zo-x'+(i===o?' on':'')+'" onclick="zoTg(this)">'+p[0]+'</button>'}).join('')+'</div>'+X.map(function(p,i){return '<div class="zo-xp'+(i===o?'':' zo-h')+'">'+p[1]+'</div>'}).join('')}
+function zoTg(b){var c=b.parentNode,i=[].indexOf.call(c.children,b),on=!b.classList.contains("on"),j=0;[].forEach.call(c.children,function(x){x.classList.remove("on")});for(var n=c.nextElementSibling;n&&n.classList.contains("zo-xp");n=n.nextElementSibling,j++)n.classList.toggle("zo-h",!(on&&j==i));if(on)b.classList.add("on")}
+function zoTil(l){try{localStorage.setItem("izoh-til",l)}catch(e){}document.documentElement.classList.toggle("til-ar",l=="ar")}
+try{if(localStorage.getItem("izoh-til")=="ar")document.documentElement.classList.add("til-ar")}catch(e){}
+var OPK=null;
+function op(el){
+  OPK=el;var k=el.getAttribute("data-i"),q=k.split("-");hl(+q[0],[+q[1]]);
+  var o=get(k),E=IRB[k]||{},j=E.j||"";
+  var ir=irb(k),WP=wparts(o),mbn=!j||!!E.q,bg='<div class="big">'+(WP?wshow(o,mbn?{pre:"",mid:""}:ir,WP):(mbn?o.v:ir.pre+'<b>'+ir.mid+'</b>'+ir.post))+'</div>';
+  bg=bg.replace('<b>','<b class="c'+j+'">');
+  var h='<button type="button" class="zo-cl" onclick="zoCl()" aria-label="Ёпиш">✕</button><div class="zo-hd"><button type="button" class="zo-nv" onclick="zoNav(-1)" aria-label="Олдинги сўз">‹</button><div class="zo-mid">'+bg+(o.mn?'<div class="mnl">'+o.mn+'</div>':'')+'</div><button type="button" class="zo-nv" onclick="zoNav(1)" aria-label="Кейинги сўз">›</button></div>';
+  h+='<div class="hk"><span class="c'+(j||'M')+'">● '+(j?JN[j]+(E.q?' · аломати тақдирий':''):'мабний')+'</span></div>';
+  h+=irbRows(k,o,WP,false);
+  document.getElementById("sb").innerHTML=h;
+  document.getElementById("sh").classList.add("on");zoVis(el);
+}
+function zoCl(){document.getElementById("sh").classList.remove("on")}
+function zoNav(d){var L=[].slice.call(document.querySelectorAll("#tx .ws span[data-i]")),i=L.indexOf(OPK)+d;if(i>=0&&i<L.length)op(L[i])}
+function zoVis(el){requestAnimationFrame(function(){var r=el.getBoundingClientRect(),t=document.getElementById("sb").getBoundingClientRect().top;if(r.top<64||r.bottom>t-8)window.scrollBy({top:r.top-Math.max(72,(t-r.height)*0.4),behavior:"smooth"})})}
+(function(){var s=document.getElementById("sb"),x0=null,y0=0;s.addEventListener("touchstart",function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});s.addEventListener("touchend",function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)zoNav(dx<0?1:-1)},{passive:true})})();
+
+function cl(e){if(e.target.id=="sh")e.target.classList.remove("on")}
+var fs=22;function fz(d){fs=Math.max(14,Math.min(44,fs+d));document.documentElement.style.setProperty("--fs",fs+"px")}
+function tog(el){var keep=[].map.call(document.querySelectorAll(".ws span.on"),function(x){return x.getAttribute("data-i")}),i=-1,t=0;if(el&&el.closest){var c=el.closest(".ln");if(c){i=[].indexOf.call(document.querySelectorAll(".ln"),c);t=c.getBoundingClientRect().top}}show=!show;document.getElementById("tg").classList.toggle("on",show);build();if(hidetr)document.getElementById("tx").classList.add("hidetr");if(keep.length){var q=keep[0].split("-");hl(+q[0],keep.map(function(k){return +k.split("-")[1]}))}if(i>=0){var n=document.querySelectorAll(".ln")[i];if(n)window.scrollBy(0,n.getBoundingClientRect().top-t)}}
+function tab(n){
+  for(var i=1;i<=3;i++){
+    document.getElementById("p"+i).classList.toggle("hide",n!=i);
+    document.getElementById("t"+i).className=n==i?"on":"";
+  }
+  if(n==3&&!QZ.length)qstart();
+}
+var VOC=[["305", "خَمْسَةَ عَشَرَ مؤ. خَمْسَ عَشْرَةَ", ["ўн беш (15)"], []], ["306", "خَامِسَ عَشَرَ مؤ. خَامِسَةَ عَشْرَةَ", ["ўн бешинчи, 15-"], []], ["307", "عَادِلٌ", ["1. Одил (эр.исми)"], []], ["308", "فَيْصَلٌ", ["1. Файсал (эр.исми)"], []], ["309", "مُبَكِّراً", ["барвақт, эрта"], [["مَتَى تَسْتَيْقِظُ يَوْمَ الْعُطْلَةِ؟", "Дам олиш (таътил) куни қачон уйғонасан?"], ["أَسْتَيْقِظُ {مُبَكِّراً}", "{Барвақт (эрта)} уйғонаман"], ["وَمَتَى تَسْتَيْقِظُ أَنْتَ؟", "Ўзинг(из)-чи, қачон уйғонасан(сиз)?"]], {"w": ["2-1"]}], ["310", "مُتَأَخِّراً", ["кеч, кечроқ"], [["أَسْتَيْقِظُ {مُتَأَخِّراً}", "{Кечроқ} уйғонаман"]], {"w": ["3-1"]}], ["311", "صَبَاحٌ", ["тонг, эрталабки вақт"], [["فِي الصَّبَاحِ (صَبَاحاً)", "тонгда, тонгги, эрталаб(ки)"], ["مَاذَا تَفْعَلُ فِي {الصَّبَاحِ}؟", "{Эрталаб} нима (иш) қиласан(сиз)?"], ["وَمَاذَا تَفْعَلُ أَنْتَ؟", "Ўзинг(из)-чи, нима (иш) қиласан(сиз)?"], ["اَلسَّاعَةُ الرَّابِعَةُ صَبَاحاً", "Соат тонгги 4 бўлди"], ["اَلسَّاعَةُ الْخَامِسَةُ صَبَاحاً", "Соат тонгги 5 бўлди"], ["اَلسَّاعَةُ السَّادِسَةُ صَبَاحاً", "Соат тонгги 6 бўлди"], ["فِي السَّاعَةِ السَّابِعَةِ صَبَاحاً", "Соат тонгги 7 да"], ["اَلسَّاعَةُ السَّادِسَةُ صَبَاحاً تَمَاماً", "Соат роппа-роса тонгги 6 бўлди"], ["فِي السَّاعَةِ السَّابِعَةِ صَبَاحاً تَمَاماً", "Соат роппа-роса тонгги 7 да"], ["اَلسَّاعَةُ الثَّامِنَةُ صَبَاحاً", "Соат тонгги 8 бўлди"]], {"w": ["4-3"]}], ["312", "نَهَارٌ ج نُهُرٌ", ["кундуз, кун"], [["{نَهَاراً}", "{кундузи}"], ["اَلسَّاعَةُ التَّاسِعَةُ نَهَاراً", "Соат кундузги 9 бўлди"], ["اَلسَّاعَةُ الْعَاشِرَةُ نَهَاراً", "Соат кундузги 10 бўлди"], ["اَلسَّاعَةُ الْحَادِيَةَ عَشْرَةَ نَهَاراً", "Соат кундузги 11 бўлди"], ["اَلسَّاعَةُ الثَّانِيَةَ عَشْرَةَ نَهَاراً", "Соат кундузги 12 бўлди"], ["اَلسَّاعَةُ الْوَاحِدَةُ نَهَاراً", "Соат кундузги 1 бўлди"], ["اَلسَّاعَةُ الثَّانِيَةُ نَهَاراً", "Соат кундузги 2 бўлди"], ["اَلسَّاعَةُ الثَّالِثَةُ نَهَاراً", "Соат кундузги 3 бўлди"], ["اَلسَّاعَةُ الرَّابِعَةُ نَهَاراً", "Соат кундузги 4 бўлди"]]], ["313", "مَسَاءٌ", ["кеч, кечқурун"], [["مَتَى؟", "Қачон?"], ["{مَسَاءً}", "{Кечқурун}"], ["اَلسَّاعَةُ الرَّابِعَةُ مَسَاءً", "Соат кечки 4 бўлди"], ["اَلسَّاعَةُ الْخَامِسَةُ مَسَاءً", "Соат кечки 5 бўлди"], ["اَلسَّاعَةُ السَّادِسَةُ مَسَاءً تَمَاماً", "Соат роппа-роса кечки 6 бўлди"], ["فِي السَّاعَةِ السَّابِعَةِ مَسَاءً تَمَاماً", "Соат роппа-роса кечки 7 да"]]], ["314", "تِلْفَازٌ ج تَلَافِيزُ", ["телевизор"], [["أُشَاهِدُ {التِّلْفَازَ}", "{Телевизор} кўраман"]], {"w": ["5-1"]}], ["315", "صَحِيفَةٌ ج صُحُفٌ، صَحَائِفُ", ["газета"], [["أَقْرَأُ {صَحِيفَةً} أَوْ كِتَاباً.", "{Газета} ёки китоб ўқийман."]], {"w": ["6-1"]}], ["316", "كِتَابٌ ج كُتُبٌ", ["китоб"], [["أَقْرَأُ صَحِيفَةً أَوْ {كِتَاباً}.", "Газета ёки {китоб} ўқийман."]], {"w": ["6-3"]}], ["317", "أَوْ", ["ёки (атф ҳарфи)"], [], {"w": ["6-2"]}], ["318", "جُمُعَةٌ، جُمْعَةٌ ج جُمُعَاتٌ، جُمَعٌ", ["1. жума (кун)"], [["أَيْنَ تُصَلِّي {الْجُمُعَةَ}؟", "{Жума(намози)}ни қаерда ўқийсан?"], ["أُصَلِّي الْجُمُعَةَ فِي الْمَسْجِدِ", "Жума(намози)ни масжидда ўқийман"], ["وَأَيْنَ تُصَلِّي أَنْتَ؟", "Ўзинг-чи, жума(намози)ни қаерда ўқийсан?"], ["صَلَّيْتُ الْجُمُعَةَ", "Мен жума намозини ўқидим"]], {"w": ["7-2", "8-1"]}], ["319", "كَبِيرٌ ج كِبَارٌ، كُبَرَاءُ", ["катта(мз)"], [["أُصَلِّي الْجُمُعَةَ فِي الْمَسْجِدِ {الْكَبِيرِ}", "Жума(намози)ни {катта} масжидда ўқийман"]], {"w": ["8-4", "9-3"]}], ["320", "كَبِيرَةٌ ج كَبِيرَاتٌ، كَبَائِرُ", ["катта(мн)"], []], ["321", "صَغِيرٌ ج صِغَارٌ", ["кичик, кичкина(мз)"], []], ["322", "صَغِيرَةٌ ج صَغِيرَاتٌ", ["кичик, кичкина(мн)"], []], ["323", "أَيْضاً", ["1. ҳам"], [["أُصَلِّي فِي الْمَسْجِدِ أَيْضاً", "Мен ҳам масжидда ўқийман"], ["أُصَلِّي فِي الْمَسْجِدِ الْكَبِيرِ {أَيْضاً}", "Мен {ҳам} катта масжидда ўқийман"]], {"w": ["9-4"]}], ["324", "لَيْلٌ ج لَيَالٍ (اَللَّيَالِي)", ["тун, кеча (тунда, тунги)"], [["لَيْلاً وَنَهَاراً", "тун-у кун"], ["هَلْ تَنَامُ لَيْلاً وَنَهَاراً؟", "Тун-у кун ухлайсан(сиз)ми?"], ["أَنَا أَنَامُ {لَيْلاً}", "Мен {тунда} ухлайман"], ["اَلسَّاعَةُ الْوَاحِدَةُ لَيْلاً", "Соат тунги 1 бўлди"], ["اَلسَّاعَةُ الثَّانِيَةُ لَيْلاً", "Соат тунги 2 бўлди"], ["اَلسَّاعَةُ الثَّالِثَةُ لَيْلاً", "Соат тунги 3 бўлди"], ["اَلسَّاعَةَ الْوَاحِدَةَ لَيْلاً", "Соат тунги 1 да"], ["فِي السَّاعَةِ الْوَاحِدَةِ لَيْلاً", "Соат тунги 1 да"], ["اَلسَّاعَةُ الْوَاحِدَةُ لَيْلاً تَمَاماً", "Соат роппа-роса тунги 1 бўлди"], ["فِي السَّاعَةِ الْوَاحِدَةِ لَيْلاً تَمَاماً", "Соат роппа-роса тунги 1 да"]]], ["325", "سُرْخَنْدَرْيَا", ["Сурхондарё (вил.)"], []], ["326", "سُرْخَنْدَرْيَوِيٌّ ج سُرْخَنْدَرْيَوِيُّونَ", ["сурхондарёлик; сурхондарёча(мз)"], []], ["327", "سُرْخَنْدَرْيَوِيَّةٌ ج سُرْخَنْدَرْيَوِيَّاتٌ", ["сурхондарёлик; сурхондарёча(мн)"], []], ["327.1", "حِوَارٌ", ["суҳбат"], [["{حِوَارٌ}", "{Суҳбат}"]], {"ay": 28, "w": ["0-0"]}], ["327.2", "مَتَى؟", ["қачон?"], [["{مَتَى} تَسْتَيْقِظُ يَوْمَ الْعُطْلَةِ؟", "Дам олиш куни {қачон} уйғонасан(сиз)?"]], {"ay": 1866, "w": ["1-0", "2-2"]}], ["327.3", "اِسْتَيْقَظَ – يَسْتَيْقِظُ – اِسْتَيْقِظْ – اِسْتِيقَاظٌ", ["уйғонмоқ"], [["مَتَى {تَسْتَيْقِظُ} يَوْمَ الْعُطْلَةِ؟", "Дам олиш куни қачон {уйғонасан(сиз)}?"]], {"ay": 1867, "w": ["1-1", "2-0", "2-3", "3-0"]}], ["327.4", "يَوْمٌ ج أَيَّامٌ", ["кун"], [["مَتَى تَسْتَيْقِظُ {يَوْمَ} الْعُطْلَةِ؟", "Дам олиш {куни} қачон уйғонасан(сиз)?"]], {"ay": 963, "w": ["1-2"]}], ["327.5", "عُطْلَةٌ ج عُطَلٌ", ["дам олиш, таътил"], [["مَتَى تَسْتَيْقِظُ يَوْمَ {الْعُطْلَةِ}؟", "{Дам олиш} куни қачон уйғонасан(сиз)?"]], {"ay": 1905, "w": ["1-3"]}], ["327.6", "وَ..", ["ва, ҳам (атф ҳарфи)", "...-чи? (сўроқда)", "эса, аммо (қарама-қарши қўйиш)", "...ган ҳолда (ҳол вови)", "маъносиз — янги гап бошланади (истиъноф вови)", "қасамки (қасам вови)"], [], {"ay": 26, "hm": 1}], ["327.7", "أَنْتَ", ["ўзинг(мз)"], [["وَمَتَى تَسْتَيْقِظُ {أَنْتَ}؟", "{Ўзинг}-чи (ўзингиз-чи), қачон уйғонасан(сиз)?"]], {"ay": 25, "w": ["2-4", "5-4", "8-7"]}], ["327.8", "مَاذَا", ["нимани? нима?"], [["{مَاذَا} تَفْعَلُ فِي الصَّبَاحِ؟", "Эрталаб {нима} қиласан(сиз)?"]], {"ay": 1741, "w": ["4-0", "5-2"]}], ["327.9", "فَعَلَ – يَفْعَلُ – اِفْعَلْ – فَعْلٌ", ["қилмоқ, иш қилмоқ"], [["مَاذَا {تَفْعَلُ} فِي الصَّبَاحِ؟", "Эрталаб нима {қиласан(сиз)}?"]], {"ay": 1879, "w": ["4-1", "5-3"]}], ["327.10", "فِي ...", ["...да (жар ҳарфи)"], [["أُصَلِّي الْجُمُعَةَ {فِي} الْمَسْجِدِ الْكَبِيرِ.", "Жума намозини катта масжид{да} ўқийман."]], {"ay": 180, "w": ["8-2", "4-2", "9-1"]}], ["327.11", "شَاهَدَ – يُشَاهِدُ – شَاهِدْ – مُشَاهَدَةٌ", ["кўрмоқ"], [["{أُشَاهِدُ} التِّلْفَازَ.", "Телевизор {кўраман}."]], {"ay": 1712, "w": ["5-0"]}], ["327.12", "قَرَأَ – يَقْرَأُ – اِقْرَأْ – قِرَاءَةٌ", ["ўқимоқ"], [["{أَقْرَأُ} صَحِيفَةً أَوْ كِتَاباً.", "Газета ёки китоб {ўқийман}."]], {"ay": 184, "w": ["6-0"]}], ["327.13", "أَيْنَ؟", ["қаерда?"], [["{أَيْنَ} تُصَلِّي الْجُمُعَةَ؟", "Жума намозини {қаерда} ўқийсан(сиз)?"]], {"ay": 177, "w": ["7-0", "8-5"]}], ["327.14", "صَلَّى – يُصَلِّي – صَلِّ – صَلَاةٌ", ["намоз ўқимоқ"], [["أَيْنَ {تُصَلِّي} الْجُمُعَةَ؟", "Жума намозини қаерда {ўқийсан(сиз)}?"]], {"ay": 187, "w": ["7-1", "8-0", "8-6", "9-0"]}], ["327.15", "مَسْجِدٌ ج مَسَاجِدُ", ["масжид"], [["أُصَلِّي الْجُمُعَةَ فِي الْ{مَسْجِدِ} الْكَبِيرِ.", "Жума намозини катта {масжид}да ўқийман."]], {"ay": 194, "w": ["8-3", "9-2"]}]];
+var HLS={};
+function gl(){
+  var h="";
+  VOC.forEach(function(q){
+    var m="";
+    q[2].forEach(function(t){t.split(/\s(?=\d\.\s)/).forEach(function(x){m+='<div>'+x+'</div>'})});
+    var hk=HLS[q[0]];
+    if(hk=="*")m=m.replace(/<div>/g,'<div><mark>').replace(/<\/div>/g,'</mark></div>');
+    else if(hk)m=m.replace(hk,'<mark>'+hk+'</mark>');
+    var ex="";
+    q[3].forEach(function(e){ex+='<div class="eb"><div class="ar2">'+e[0]+'</div>';for(var i=1;i<e.length;i++)ex+='<div class="ex">'+e[i]+'</div>';ex+='</div>'});
+    var bl=q[1].replace(/[\u064B-\u065F\u0670]/g,"").length;h+='<div class="g"><div class="hd'+(bl>16?' lg':'')+'"><span class="ar vw">'+q[1]+'</span><div class="mn"><div class="vno">'+q[0]+'.</div>'+m+'</div></div>'+(ex?'<div class="exs">'+ex+'</div>':'')+'</div>';
+  });
+  document.getElementById("p2").innerHTML=(VOC.length?h:'<p class="hint">Луғат файли ҳали юборилмаган.</p>');
+}
+var tm=null,lg=false,cur=null,tx=document.getElementById("tx");
+tx.addEventListener("pointerdown",function(e){var s=e.target.closest(".ws span[data-i]");if(!s)return;cur=s;lg=false;sw=false;sx=e.clientX;sy=e.clientY;tm=setTimeout(function(){lg=true;op(s)},450)});
+var sw=false,sx=0,sy=0;
+tx.addEventListener("pointermove",function(e){
+  if(!cur||lg||sw||pz)return;
+  var dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)>14&&Math.abs(dx)>Math.abs(dy)){
+    sw=true;clearTimeout(tm);setLoop(-1);
+    var q=cur.getAttribute("data-i").split("-");
+    for(var k=0;k<TM.length;k++){if(TM[k][0]==+q[0]&&TM[k][1]==+q[1]){progSeek=true;au.currentTime=Math.max(0,TM[k][2]-0.05);stopAt=null;var p=au.play();if(p&&p.catch)p.catch(function(){});break}}
+  }
+});
+function up(e){clearTimeout(tm);if(sw){sw=false;cur=null;return}if(cur&&!lg&&e.type=="pointerup"){var q=cur.getAttribute("data-i").split("-");hl(+q[0],[+q[1]])}cur=null}
+tx.addEventListener("pointerup",up);tx.addEventListener("pointercancel",up);
+tx.addEventListener("contextmenu",function(e){var s=e.target.closest(".ws span[data-i]");e.preventDefault();if(s&&!lg&&!sw){clearTimeout(tm);lg=true;cur=null;op(s)}});
+["selectstart","dragstart"].forEach(function(n){tx.addEventListener(n,function(e){e.preventDefault()})});
+var p3=document.getElementById("p3");p3.addEventListener("contextmenu",function(e){e.preventDefault()});p3.addEventListener("selectstart",function(e){e.preventDefault()});
+mkCat();build();gl();
+var TM=[[0, 0, 6.04, 7.05, 7.05], [1, 0, 7.73, 8.17, 8.03], [1, 1, 8.13, 8.95, 8.81], [1, 2, 8.91, 9.29, 9.19], [1, 3, 9.25, 9.67, 9.67], [2, 0, 10.87, 11.71, 11.55], [2, 1, 11.67, 12.31, 12.31], [2, 2, 13.87, 14.51, 14.37], [2, 3, 14.47, 15.37, 15.19], [2, 4, 15.33, 15.69, 15.69], [3, 0, 16.83, 17.59, 17.45], [3, 1, 17.55, 18.29, 18.29], [4, 0, 20.27, 20.79, 20.65], [4, 1, 20.75, 21.41, 21.21], [4, 2, 21.37, 21.51, 21.47], [4, 3, 21.47, 22.03, 22.03], [5, 0, 23.13, 23.73, 23.65], [5, 1, 23.69, 24.41, 24.41], [5, 2, 25.87, 26.41, 26.31], [5, 3, 26.37, 26.93, 26.75], [5, 4, 26.89, 27.25, 27.25], [6, 0, 28.97, 29.55, 29.41], [6, 1, 29.51, 30.05, 30.05], [6, 2, 31.31, 31.63, 31.45], [6, 3, 31.59, 32.09, 32.09], [7, 0, 33.95, 34.29, 34.17], [7, 1, 34.25, 34.77, 34.73], [7, 2, 34.73, 35.21, 35.21], [8, 0, 37.03, 37.53, 37.47], [8, 1, 37.49, 38.23, 38.03], [8, 2, 38.19, 38.35, 38.31], [8, 3, 38.31, 38.99, 38.93], [8, 4, 38.95, 39.53, 39.53], [8, 5, 41.53, 42.15, 42.01], [8, 6, 42.11, 42.81, 42.63], [8, 7, 42.77, 43.11, 43.11], [9, 0, 44.87, 45.47, 45.39], [9, 1, 45.43, 45.57, 45.55], [9, 2, 45.53, 46.17, 46.09], [9, 3, 46.13, 46.83, 46.65], [9, 4, 46.79, 47.81, 47.81]],au=document.querySelector("audio"),lastI=-2,raf=null,stopAt=null,progSeek=false,hold=false;
+function pick(t){for(var k=0;k<TM.length;k++){if(t>=TM[k][2]&&t<TM[k][3]+0.05)return k}return -1}
+function show1(k){
+  document.querySelectorAll(".ws span.pl,.ts.pl").forEach(function(e){e.classList.remove("pl")});
+  if(k>=0)document.querySelectorAll(".ws span.on,.ts.on").forEach(function(e){e.classList.remove("on")});
+  if(k<0)return;
+  var e=document.querySelector('.ws span[data-i="'+TM[k][0]+'-'+TM[k][1]+'"]');
+  if(!e)return;e.classList.add("pl");document.querySelectorAll(".ln")[TM[k][0]].querySelectorAll(".ts").forEach(function(t){if(t.getAttribute("data-w").split(",").indexOf(String(TM[k][1]))>-1)t.classList.add("pl")});
+  if(!au.paused&&(stopAt===null||loopL>=0)&&Date.now()-uScr>2500)follow(e);
+}
+function tick(){
+  if(hold){hold=false;return}
+  if(stopAt!==null&&au.currentTime>=stopAt){if(loopL>=0){progSeek=true;stopAt=LS[loopL][1];au.currentTime=LS[loopL][0];raf=requestAnimationFrame(tick);return}stopAt=null;hold=true;au.pause();raf=null;return}
+  var k=pick(au.currentTime);
+  var e=k>=0?document.querySelector('.ws span[data-i="'+TM[k][0]+'-'+TM[k][1]+'"]'):null;
+  if(k!==lastI||(e&&!e.classList.contains("pl"))){lastI=k;show1(k)}
+  if(!au.paused&&!au.ended)raf=requestAnimationFrame(tick);else raf=null;
+}
+document.addEventListener("click",function(e){if(e.target.closest(".ws span,.ts,.sheet,.spd,audio,button"))return;document.querySelectorAll(".ws span.on,.ts.on,.ws span.pl,.ts.pl").forEach(function(x){x.classList.remove("on");x.classList.remove("pl")})});
+
+var LS={};TM.forEach(function(t){var x=LS[t[0]];if(!x)LS[t[0]]=[t[2],t[3]];else{x[0]=Math.min(x[0],t[2]);x[1]=Math.max(x[1],t[3])}});
+var loopL=-1,hidetr=false,plFrom=-1,uScr=0;
+/* ikki barmoq bilan harf o'lchami */
+var pz=null;
+function pd(t){var dx=t[0].clientX-t[1].clientX,dy=t[0].clientY-t[1].clientY;return Math.sqrt(dx*dx+dy*dy)}
+var wb=document.querySelector(".w");
+wb.addEventListener("touchstart",function(e){if(e.touches.length==2){pz={d:pd(e.touches),f:fs};clearTimeout(tm);cur=null;lg=true}},{passive:true});
+wb.addEventListener("touchmove",function(e){if(pz&&e.touches.length==2){e.preventDefault();var f=Math.round(pz.f*pd(e.touches)/pz.d);f=Math.max(14,Math.min(48,f));if(f!=fs){fs=f;document.documentElement.style.setProperty("--fs",fs+"px")}}},{passive:false});
+wb.addEventListener("touchend",function(e){if(e.touches.length<2)pz=null},{passive:true});
+
+/* ekran o'qilayotgan so'zga ergashadi */
+var SC=null,fAn=null;
+function scroller(){return SC||document.scrollingElement||document.documentElement}
+function follow(e){
+  var sc=scroller(),r=e.getBoundingClientRect(),vt=SC?SC.getBoundingClientRect().top:0,vh=SC?SC.clientHeight:window.innerHeight;
+  var y=r.top-vt;if(y>vh*0.22&&r.bottom-vt<vh*0.72)return;
+  var from=sc.scrollTop,to=Math.max(0,Math.min(sc.scrollHeight-vh,from+y-vh*0.4)),t0=0;
+  if(Math.abs(to-from)<4)return;
+  if(fAn)cancelAnimationFrame(fAn);
+  function st(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/350),q=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;sc.scrollTop=from+(to-from)*q;if(sc==document.scrollingElement)window.scrollTo(0,sc.scrollTop);fAn=p<1?requestAnimationFrame(st):null}
+  fAn=requestAnimationFrame(st);
+}
+function fitBox(){
+  var de=document.scrollingElement||document.documentElement;
+  if(de.scrollHeight-window.innerHeight<40&&document.getElementById("tx").offsetHeight>screen.height*0.8){
+    var w=document.querySelector(".w");w.classList.add("box");w.style.height=Math.round(screen.availHeight*0.8)+"px";SC=w;
+  }
+}
+setTimeout(fitBox,300);
+
+["touchmove","wheel"].forEach(function(n){window.addEventListener(n,function(){uScr=Date.now()},{passive:true})});
+function setLoop(i){loopL=i;var b=document.getElementById("lpb");if(b)b.classList.toggle("on",i>=0)}
+function lpt(){
+  if(loopL>=0){setLoop(-1);stopAt=null;return}
+  var t=au.currentTime,l=-1;for(var k=0;k<TM.length;k++){if(TM[k][2]<=t+0.05)l=TM[k][0]}
+  if(l<0)l=TM[0][0];pline(l,1);
+}
+function ppi(){var b=document.getElementById("pp");if(b){b.textContent=au.paused?"▶":"⏸";b.classList.toggle("on",!au.paused)}}
+function ppl(){if(au.paused){if(loopL<0)stopAt=null;uScr=0;var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()}
+function pline(i,loop){
+  if(!LS[i])return;
+  if(loop&&loopL==i){setLoop(-1);stopAt=null;au.pause();return}
+  plFrom=loop?-1:i;setLoop(loop?i:-1);uScr=0;
+  progSeek=true;au.currentTime=Math.max(0,LS[i][0]-0.05);stopAt=loop?LS[i][1]+0.15:null;
+  var p=au.play();if(p&&p.catch)p.catch(function(){});
+}
+function ttr(){
+  hidetr=!hidetr;var t=document.getElementById("tx");t.classList.toggle("hidetr",hidetr);
+  t.querySelectorAll(".tr.rev").forEach(function(x){x.classList.remove("rev")});
+  var b=document.getElementById("tt");b.classList.toggle("on",!hidetr);
+}
+/* so'zni qismlarga ajratish: وَ + التِّسْعُونَ */
+function wparts(o){
+  var ty=o.ty||"",P=null,m=ty.match(/^(\S+) — ([^+]+?) \+ (.+)$/);
+  if(m)P=[[m[1],m[2]],[null,m[3]]];
+  else{var p=ty.match(/\(([^()]*—[^()]*)\)\s*$/);if(p){P=p[1].split(/,\s*(?=\S+ — )/).map(function(x){var q=x.split(" — ");return [q[0],q.slice(1).join(" — ")]})}}
+  if(!P||P.length<2)return null;
+  var U=[];o.v.replace(/[\u0621-\u064A][\u064B-\u0652\u0670]*/g,function(x,i){U.push([i,x])});
+  var R=[],ui=0;
+  for(var i=0;i<P.length;i++){
+    var st=ui<U.length?U[ui][0]:o.v.length,en;
+    if(i<P.length-1){var n=plain(P[i][0]).replace(/[^\u0621-\u064A]/g,"").length;ui+=n;en=ui<U.length?U[ui][0]:o.v.length}else en=o.v.length;
+    R.push({s:st,e:en,d:P[i][1]});
+  }
+  return R;
+}
+function wshow(o,ir,R){
+  var a=ir.pre.length,b=a+ir.mid.length,h=[];
+  R.forEach(function(r){var t=o.v.slice(r.s,r.e),x;
+    if(a>=r.s&&b<=r.e)x=t.slice(0,a-r.s)+'<b>'+t.slice(a-r.s,b-r.s)+'</b>'+t.slice(b-r.s);else x=t;
+    if(/^لْ/.test(t)&&r.s>0)x='ا'+x;
+    r.h=x;h.push(x)});
+  return h.join('<span class="wp">+</span>');
+}
+/* i'rob harfi: harakat aynan qaysi harfga tushishi */
+function irb(k){
+  var o=get(k),v=o.v,L=[];
+  v.replace(/[\u0621-\u064A][\u064B-\u0652\u0670]*/g,function(m,i){L.push([i,m])});
+  var sk=0;
+  if(o.c=="M"&&/олмош/.test(o.role+" "+o.why)&&!/^(Ҳарф|Жар)/.test(o.ty)){var p=plain(v);if(/(هم|ها|نا|كم)$/.test(p))sk=2;else if(/[هك]$/.test(p))sk=1}
+  if(!sk&&/аломати (و|ي|ن|ا)/.test(o.role+" "+o.why)&&/(ون|ين|ان)$/.test(plain(v)))sk=1;
+  if(!sk&&/ي га уланганлиги/.test(o.why))sk=1;
+  var ix=L.length-1-sk;if(ix<0)ix=L.length-1;
+  if(L[ix][1]=="ا"&&ix>0&&/\u064B/.test(L[ix-1][1]))ix--;
+  if(L[ix][1]=="\u0627\u064B"&&ix>0){var u0=L[ix-1],e0=L[ix][0]+L[ix][1].length;return {pre:v.slice(0,u0[0]),mid:v.slice(u0[0],e0),post:v.slice(e0),sk:sk,o:o}}
+  var u=L[ix];
+  return {pre:v.slice(0,u[0]),mid:u[1],post:v.slice(u[0]+u[1].length),sk:sk,o:o};
+}
+function qcase(o){if(QV[o.c])return o.c;var w=o.why||"";if(/^Мажрур/.test(w))return "J";if(/^Марфуъ/.test(w))return "R";if(/^Мансуб/.test(w))return "N";return null}
+function qhk(ir){var h=ir.mid.replace(/[^ً-ِ]/g,"");return h.charAt(h.length-1)}
+/* ---- i'rob mashqi ---- */
+var QZ=[],qi=0,qsc=0,qmis=[],qdone=false,qmode="m";
+var QV={R:["ُ","ٌ","замма"],N:["َ","ً","фатҳа"],J:["ِ","ٍ","касра"],Z:["ْ","","сукун"]};
+/* qiyin joylar: kalit -> [ta'sir qilgan so'z, sababi] */
+var TRK={"1-2": ["1-1", "يَوْمَ — تَسْتَيْقِظُ га мутааллиқ замон зарфи бўлгани учун насб қилинган, музоф бўлгани учун танвин олмайди."], "8-4": ["8-3", "الْكَبِيرِ — الْمَسْجِدِ нинг сифати бўлгани учун мавсуфига эргашиб жар қилинган."]};
+var ANS={};
+function qlast(o){var hk=o.e[1].replace(/[^ً-ِ]/g,"");return hk.charAt(hk.length-1)}
+/* ---- mashq: so'z oxiri harakatini topish (bitta umumiy mashq) ---- */
+var QUR={};
+var QTUR={"2-1": {"t": "v", "s": "Белгиланган сўзнинг гапдаги вазифаси нима?", "o": ["Мафъулун биҳ", "Ҳол", "Сифат"], "j": "Ҳол", "iz": "مُبَكِّراً («эрта, барвақт») — ҳол, яъни иш (уйғониш) қай ҳолда бўлишини билдиради, зул ҳоли — أَسْتَيْقِظُ даги яширин أَنَا.", "bq": 2, "qv": 1, "z": "hl"}, "3-1": {"t": "v", "s": "Белгиланган сўз таржимада қандай бўлади?", "o": ["Кечни", "Кеч", "Кечнинг"], "j": "Кеч", "iz": "مُتَأَخِّراً — ҳол, иш қандай бажарилишини билдиради, шунинг учун таржимада қўшимчасиз «кеч» бўлади, мафъулдек «кечни» эмас: «Кеч уйғонаман».", "bq": 2, "qv": 1, "z": "hl", "yt": 1}, "6-2": {"t": "v", "s": "Белгиланган сўз қандай сўз?", "o": ["Атф ҳарфи", "Жар ҳарфи", "Истифҳом ҳарфи"], "j": "Атф ҳарфи", "iz": "أَوْ («ёки») — икки нарсадан бирини билдириб, кейинги сўзни олдингисига боғлайдиган атф ҳарфи бўлгани учун сукунга мабний, эъробдан унга ўрин йўқ.", "bq": 2, "qv": 1, "z": "aw", "yt": 1}, "6-3~2": {"t": "v", "s": "Гапнинг тўғри таржимасини топинг", "o": ["Газета ва китоб ўқийман.", "Газета ёки китоб ўқийсан.", "Газета ёки китоб ўқийман."], "j": "Газета ёки китоб ўқийман.", "iz": "أَوْ — «ёки» маъносидаги атф ҳарфи (وَ эса «ва»), أَ эса «мен»: «Газета ёки китоб ўқийман».", "bq": 2, "qv": 1, "z": "aw", "yt": 1, "gap": 1}, "6-3": {"t": "s", "s": "Белгиланган сўз қайси сўзга маътуф? Ўша сўзни босинг", "j": "6-1", "iz": "كِتَاباً — أَوْ орқали صَحِيفَةً га маътуф бўлгани учун у ҳам насб қилинган.", "qv": 2}, "4-1": {"t": "v", "s": "Белгиланган феълнинг фоили қайси?", "o": ["Яширин замир (أَنَا)", "Яширин замир (أَنْتَ)", "Фоили йўқ"], "j": "Яширин замир (أَنْتَ)", "iz": "تَفْعَلُ — савол суҳбатдошга берилгани ва бошида ت борлиги учун фоили тагидаги яширин замир أَنْتَ («сен қиласан»).", "bq": 2, "qv": 1}, "7-2": {"t": "f", "s": "Гапдаги мафъулун биҳни топинг", "iz": "الْجُمُعَةَ (аслида صَلَاةَ الْجُمُعَةِ) — تُصَلِّي нинг мафъулун биҳи бўлгани учун насб қилинган, أَيْنَ эса макон зарфи, насб ўринда.", "qv": 1}, "2-4": {"t": "v", "s": "Белгиланган сўз нима учун раф ўринда?", "o": ["Фоил бўлгани учун", "Мубтадо бўлгани учун", "Таъкид бўлгани учун"], "j": "Таъкид бўлгани учун", "iz": "أَنْتَ — تَسْتَيْقِظُ даги яширин замирни (фоилни) таъкидлагани учун у каби раф ўринда, фоилнинг ўзи эса феълдаги яширин أَنْتَ.", "qv": 2}, "5-1": {"t": "x", "iz": "Тўғриси التِّلْفَازَ — أُشَاهِدُ нинг мафъулун биҳи бўлгани учун насб қилинган, аломати фатҳа.", "x": "التِّلْفَازُ", "qv": 2}, "9-3": {"t": "s", "s": "Белгиланган сўз қайси сўзнинг сифати? Ўша сўзни босинг", "j": "9-2", "iz": "الْكَبِيرِ — الْمَسْجِدِ нинг сифати бўлгани учун мавсуфига эргашиб жар қилинган.", "qv": 2}, "9-4": {"t": "v", "s": "Белгиланган сўз нима учун насб?", "o": ["Мафъулун биҳ бўлгани учун", "Мафъулун мутлақ бўлгани учун", "Сифат бўлгани учун"], "j": "Мафъулун мутлақ бўлгани учун", "iz": "أَيْضاً («ҳам») — маҳзуф феъл бўлмиш آضَ (қайтди) нинг мафъулун мутлақи бўлгани учун насб қилинган.", "qv": 3}, "_kir": {"qv": {"1-2": 2, "8-4": 2}}};
+function qsh(A){for(var a=A.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=A[a];A[a]=A[b];A[b]=t}return A}
+var QOV={"1-2": [{"w": "يَوْمُ", "c": "R", "lb": "замма"}, {"w": "يَوْمَ", "c": "N", "lb": "фатҳа"}, {"w": "يَوْماً", "c": "N", "lb": "танвинли фатҳа"}], "8-4": [{"w": "الْكَبِيرُ", "c": "R", "lb": "замма"}, {"w": "الْكَبِيرَ", "c": "N", "lb": "фатҳа"}, {"w": "الْكَبِيرِ", "c": "J", "lb": "касра"}]};
+function qends(k){
+  if(QOV[k])return QOV[k];
+  var o=get(k),ir=irb(k),c=qcase(o);if(!c)return null;
+  var mid=ir.mid,base=mid.replace(/[ً-ْ]/g,""),tn=/[ً-ٍ]/.test(mid),sd=/ّ/.test(mid)?"ّ":"",core=base.replace(/(.)ا$/,"$1"),noA=/[ةىء]/.test(core)||!!ir.sk;
+  var R={R:core+sd+(tn?"ٌ":"ُ"),N:core+sd+(tn?(noA?"ً":"اً"):"َ"),J:core+sd+(tn?"ٍ":"ِ")};
+  var fl=/[Фф]еъл/.test(o.ty||""),cs=["R","N","J"];
+  if(fl){R.Z=core+sd+"\u0652";cs=["R","N","Z"]}
+  else if(/ات$/.test(plain(ir.pre+core)))cs=["R","J"];
+  var out=[],hit=false;
+  cs.forEach(function(x){var w=ir.pre+R[x]+ir.post;if(w==o.v)hit=true;out.push({w:w,c:x})});
+  if(!hit)return null;
+  return out;
+}
+function qpool(){
+  var P=[];
+  D.forEach(function(l,i){if(i==0)return;l[1].split("/").forEach(function(w,j){
+    var k=i+"-"+j,o=get(k);if(!TRK[k]||QUR[k]||/кўринмайди|айтилмайди/.test(o.why||""))return;
+    if(qends(k))P.push({l:i,w:j});
+  })});
+  return P;
+}
+function qstart(){
+  clearTimeout(qtm);QZ=qsh(qpool());QZ.forEach(function(q){q.o=qends(q.l+"-"+q.w);q.ch=null;q.ok=false});if(window.QTX)QZ=QTX.plan(QZ);qi=0;qsc=0;if(!QZ.length){qres();return}qshow();
+}
+function qline(l,tw,cls){
+  var h="";D[l][1].split("/").forEach(function(w,j){var x=info(w);
+    h+='<span data-q="'+l+'-'+j+'"'+(j==tw?' class="qt"':'')+'>'+plain(x.v)+'</span>'+x.pu+" "});
+  return '<div class="qs'+(cls?" "+cls:"")+'">'+h+'</div>';
+}
+function qshow(){
+  if(window.QTX&&QZ[qi].t){QTX.show();return}
+  var q=QZ[qi],k=q.l+"-"+q.w,am=TRK[k],ctx="";
+  if(am){var al=+am[0].split("-")[0];if(al!=q.l)ctx=qline(al,-1,"qc")}
+  var tr=TR[q.l].map(function(t){return t[0]}).join(" ");
+  var ops="";q.o.forEach(function(x,i){ops+='<button data-x="'+i+'" onclick="qans(this)"><b>'+x.w+'</b><span>'+(x.lb||QV[x.c][2])+'</span></button>'});
+  var nv='<div class="qnv"><button onclick="qgo(-1)"'+(qi==0?' disabled':'')+'>‹</button><span class="qhd"><span>Савол '+(qi+1)+' / '+QZ.length+''+'</span><span>Тўғри: '+qsc+'</span></span><button onclick="qgo(1)">›</button></div>';
+  document.getElementById("p3").innerHTML='<div class="qbox">'+(window.QTX&&QTX.kirmi&&QTX.kirmi()?QTX.nav():nv)+'<div class="qsv">Белгиланган сўз қандай ўқилади?</div>'+
+   ctx+qline(q.l,q.w)+'<div class="qtr">'+tr+'</div>'+
+   '<div class="qo">'+ops+'</div><div class="qf" id="qf"></div>'+
+   '<div class="qb hide" id="qb"><button class="pr" onclick="qgo(1)">'+(qi==QZ.length-1?'Натижа':'Кейинги')+'</button></div></div>';
+  if(q.ch!=null)qfb(q);
+}
+function qans(b){
+  if(window.QTX&&QZ[qi].t){QTX.ans(b);return}
+  var q=QZ[qi];if(q.ch!=null)return;
+  var k=q.l+"-"+q.w,o=get(k),i=+b.getAttribute("data-x");
+  q.ch=i;q.ok=q.o[i].w==o.v;if(q.ok)qsc++;
+  document.querySelector(".qhd span:last-child").textContent="Тўғри: "+qsc;
+  qfb(q);
+  if(q.ok&&!(window.QTX&&QTX.kirmi&&QTX.kirmi())){var me=q;clearTimeout(qtm);qtm=setTimeout(function(){if(QZ[qi]===me&&document.getElementById("qf"))qgo(1)},1000)}
+}
+var qtm=null;
+function qfb(q){
+  if(window.QTX&&q.t){QTX.fb(q);return}
+  var k=q.l+"-"+q.w,o=get(k),am=TRK[k],ok=q.ok;
+  document.querySelectorAll(".qo button").forEach(function(x){var j=+x.getAttribute("data-x");if(q.o[j].w==o.v)x.classList.add("ok");else if(j==q.ch)x.classList.add("no")});
+  var t=document.querySelector('.qs [data-q="'+k+'"]');if(t)t.textContent=o.v;
+  var h='<div class="res" style="color:'+(ok?'#16a34a':'#dc2626')+'">'+(ok?'Тўғри!':'Хато. Тўғриси: <span class="ar">'+o.v+'</span>')+'</div>';
+  if(am){var as=document.querySelector('.qs [data-q="'+am[0]+'"]');if(as)as.classList.add("qa");
+    h+='<div class="qam"><b>Боғлиқ сўз:</b> <span class="ar">'+get(am[0]).v+'</span><br>'+arw(am[1])+'</div>'}
+  if(!am){var ml=mainLine(k);if(ml)h+='<div class="xul">'+ml+'</div>'}
+  h+='<button class="qex" onclick="this.classList.toggle(\'on\');this.nextSibling.classList.toggle(\'hide\')">Изоҳ</button><div class="hide">'+irbRows(k,o,null,true)+'</div>';
+  document.getElementById("qf").innerHTML=h;
+  document.getElementById("qb").classList.remove("hide");
+}
+function qgo(d){
+  clearTimeout(qtm);
+  if(!document.getElementById("qf"))return;
+  if(d>0){if(QZ[qi].ch==null)return;if(qi==QZ.length-1){qres();return}qi++}
+  else{if(qi==0)return;qi--}
+  qshow();document.getElementById("p3").scrollIntoView({block:"start"});
+}
+function qnext(){qgo(1)}
+function qres(){
+  if(window.QTX&&QTX.kirmi&&QTX.kirmi()){QTX.res();return}
+  var qmis=QZ.filter(function(q){return !q.ok});
+  var h='<div class="qbox"><div class="qhd"><span>Натижа</span></div><div class="qsc">'+qsc+' / '+QZ.length+'</div>';
+  if(qmis.length){h+='<div class="qq">Хато қилинган сўзлар:</div>';qmis.forEach(function(q){var k=q.l+"-"+q.w,o=get(k),am=TRK[k];h+='<div class="g"><div class="hd"><span class="ar vw">'+o.v+'</span><div class="mn"><div>'+(q.t&&window.QTX?arw(QTX.iz(q)):(am?arw(am[1]):mainLine(k)))+'</div></div></div></div>'})}
+  h+='<div class="qb"><button onclick="qi=QZ.length-1;qshow()">‹ Саволларга қайтиш</button><button class="pr" onclick="qstart()">Қайтадан</button></div></div>';
+  document.getElementById("p3").innerHTML=h;
+}
+(function(){var p3=document.getElementById("p3"),sx=null,sy=0;
+  p3.addEventListener("touchstart",function(e){if(e.touches.length==1){sx=e.touches[0].clientX;sy=e.touches[0].clientY}else sx=null},{passive:true});
+  p3.addEventListener("touchend",function(e){if(sx==null)return;var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;sx=null;
+    if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)qgo(dx>0?-1:1)},{passive:true});
+  document.addEventListener("keydown",function(e){if(p3.classList.contains("hide"))return;if(e.key=="ArrowRight")qgo(1);else if(e.key=="ArrowLeft")qgo(-1)});
+})();
+function spd(r,b){
+  au.playbackRate=r;au.preservesPitch=true;au.webkitPreservesPitch=true;
+  document.querySelectorAll(".spd button").forEach(function(x){x.classList.remove("on")});b.classList.add("on");
+}
+if(au){
+  au.addEventListener("play",function(){uScr=0;lastI=-2;ppi();if(!raf)raf=requestAnimationFrame(tick)});
+  au.addEventListener("seeked",function(){if(progSeek)progSeek=false;else{stopAt=null;if(loopL>=0)setLoop(-1)}lastI=-2;tick()});
+  au.addEventListener("pause",function(){ppi();if(au.currentTime<(stopAt||0)-0.05||loopL<0){if(loopL>=0)setLoop(-1)}stopAt=null;tick()});
+  au.addEventListener("ended",function(){lastI=-2;show1(-1)});
+}
+/* ---- joyni eslab qolish (faqat shu brauzerda) ---- */
+(function(){
+  var K="dars15-holat",S={},p1=document.getElementById("p1"),t0=Date.now();
+  try{S=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){S={}}
+  try{if("scrollRestoration" in history)history.scrollRestoration="manual"}catch(e){}
+  function sv(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+  function vis(){return !p1.classList.contains("hide")}
+  function getPos(){var L=document.querySelectorAll("#tx .ln"),vt=SC?SC.getBoundingClientRect().top:0;for(var i=0;i<L.length;i++){var r=L[i].getBoundingClientRect();if(r.bottom-vt>70)return [i,Math.round(r.top-vt)]}return null}
+  function setPos(p){var L=document.querySelectorAll("#tx .ln");if(!p||!L[p[0]])return;var sc=scroller(),vt=SC?SC.getBoundingClientRect().top:0,r=L[p[0]].getBoundingClientRect(),y=Math.max(0,sc.scrollTop+(r.top-vt)-p[1]);sc.scrollTop=y;if(!SC)window.scrollTo(0,y)}
+  function keep(){if(vis()){var p=getPos();if(p)S.pos=p}S.fs=fs;if(au)S.at=Math.round(au.currentTime*10)/10;sv()}
+  var tmS=null;function onS(){clearTimeout(tmS);tmS=setTimeout(keep,300)}
+  window.addEventListener("scroll",onS,{passive:true});document.querySelector(".w").addEventListener("scroll",onS,{passive:true});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)keep()});window.addEventListener("pagehide",keep);
+  /* tugmalar */
+  var _tab=tab;tab=function(n){if(vis()){var p=getPos();if(p)S.pos=p}_tab(n);S.tab=n;sv();if(n==3&&QZ.length&&!document.getElementById("p3").innerHTML)qshow();if(n==1&&S.pos)setPos(S.pos)};
+  var _tog=tog;tog=function(el){_tog(el);S.show=show;sv()};
+  var _bol=bol;bol=function(){_bol();S.bol=bolak;sv()};
+  var _ttr=ttr;ttr=function(){_ttr();S.htr=hidetr;sv()};
+  var _fz=fz;fz=function(d){_fz(d);S.fs=fs;sv()};
+  document.querySelector(".w").addEventListener("touchend",function(){if(S.fs!==fs){S.fs=fs;sv()}},{passive:true});
+  /* audio */
+  if(au){var la=0;au.addEventListener("timeupdate",function(){var n=Date.now();if(n-la>2000){la=n;S.at=Math.round(au.currentTime*10)/10;sv()}});au.addEventListener("pause",function(){S.at=Math.round(au.currentTime*10)/10;sv()})}
+  /* mashq */
+  function saveQ(){S.q={o:QZ.map(function(q){return q.t?[q.l,q.w,q.t,q.k]:[q.l,q.w]}),ch:QZ.map(function(q){return q.ch}),qi:qi};if(window.QTX&&QTX.kir)S.q.k=QTX.kir(QZ);sv()}
+  var _qshow=qshow;qshow=function(){_qshow();S.qr=0;saveQ()};
+  var _qans=qans;qans=function(b){_qans(b);saveQ()};
+  var _qres=qres;qres=function(){_qres();S.qr=1;saveQ()};
+  /* tiklash */
+  try{
+    if(S.fs&&S.fs!=fs){fs=S.fs;document.documentElement.style.setProperty("--fs",fs+"px")}
+    if(S.show)tog();
+    if(S.bol)bol();
+    if(S.htr)ttr();
+    if(window.QTX&&QTX.kirYuk)QTX.kirYuk(S.q&&S.q.k);if(S.q&&S.q.o&&S.q.o.length){
+      var Z=[],okAll=true;
+      S.q.o.forEach(function(x,i){var k=x[0]+"-"+x[1],t=x[2],o=t?(window.QTX?QTX.ops(x[3]||k,t):null):(TRK[k]&&!QUR[k]&&!(window.QTUR&&QTUR[k])?qends(k):null);if(!o){okAll=false;return}var c=S.q.ch[i];Z.push({l:x[0],w:x[1],t:t,k:x[3],o:o,ch:(c==null?null:c),ok:c!=null&&!!o[c]&&(t?!!o[c].ok:o[c].w==get(k).v)})});
+      if(okAll&&window.QTX&&!QTX.mos(Z))okAll=false;
+      if(okAll&&Z.length){QZ=Z;qi=Math.min(S.q.qi||0,Z.length-1);qsc=Z.filter(function(q){return q.ok}).length;if(S.qr)_qres();else if(!(window.QTX&&QTX.tanlov&&QTX.tanlov()))_qshow()}
+    }
+    
+    if(au&&S.at>0){var st=function(){try{progSeek=true;au.currentTime=S.at}catch(e){}};if(au.readyState>=1)st();else au.addEventListener("loadedmetadata",st,{once:true})}
+    if(S.pos&&vis()){var rp=function(){if(uScr<t0&&vis())setPos(S.pos)};setTimeout(rp,450);setTimeout(rp,1300);window.addEventListener("load",function(){setTimeout(rp,50)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){setTimeout(rp,50)})}
+  }catch(e){}
+})();
+</script>
+<script>window.DARSFONT="";</script>
+<script>
+(function(){
+  var st=document.getElementById("fstat");
+  function say(t){if(st)st.textContent="🔤 Шрифт: "+t}
+  try{
+    if(!window.FontFace){say("йўқ (FontFace)");return}var f=new FontFace("DarsNaskh","url(naskh.woff)");
+    f.load().then(function(ff){document.fonts.add(ff);say("юкланди ✓")}).catch(function(e){say("юкланмади ✗ "+(e&&e.message||e))});
+  }catch(e){say("хато ✗ "+e.message)}
+})();
+</script>
+<script>window.HDR={"s0": 3.2, "e": 5.59, "rows": [{"a": "اَلدَّرْسُ الْخَامِسَ عَشَرَ", "u": "15-дарс", "t": [3.2, 5.59]}]}</script>
+<script src="hdr.js"></script>
+<script src="sarflink.js"></script>
+<script>window.TKG={"1": [[0, 0, "шибҳи жумла — تَسْتَيْقِظُ га мутааллиқ", "s"], [2, 3, "шибҳи жумла — تَسْتَيْقِظُ га мутааллиқ", "s"]], "2": [[2, 2, "шибҳи жумла — تَسْتَيْقِظُ га мутааллиқ", "s"]], "4": [[2, 3, "шибҳи жумла — تَفْعَلُ га мутааллиқ", "s"]], "7": [[0, 0, "шибҳи жумла — تُصَلِّي га мутааллиқ", "s"]], "8": [[2, 3, "шибҳи жумла — أُصَلِّي га мутааллиқ", "s"], [5, 5, "шибҳи жумла — تُصَلِّي га мутааллиқ", "s"]], "9": [[1, 2, "шибҳи жумла — أُصَلِّي га мутааллиқ", "s"]]};window.TKT={"1": [[3, "Жумлатун феълийя, истифҳомийя."]], "2": [[1, "Жумлатун феълийя, хабарийя."], [4, "Жумлатун феълийя, истифҳомийя."]], "3": [[1, "Жумлатун феълийя, хабарийя."]], "4": [[3, "Жумлатун феълийя, истифҳомийя."]], "5": [[1, "Жумлатун феълийя, хабарийя."], [4, "Жумлатун феълийя, истифҳомийя."]], "6": [[3, "Жумлатун феълийя, хабарийя."]], "7": [[2, "Жумлатун феълийя, истифҳомийя."]], "8": [[4, "Жумлатун феълийя, хабарийя."], [7, "Жумлатун феълийя, истифҳомийя."]], "9": [[4, "Жумлатун феълийя, хабарийя."]]};window.TKU={}</script>
+<script src="tarkib2.js"></script>
+<script>var UZT={"f": "l15-6ce33908.mp3", "o": {"0": 9.7, "1": 11.4, "2": 15.381, "3": 20.324, "4": 23.255, "5": 26.436, "6": 31.349, "7": 35.382, "8": 39.209, "9": 45.531}, "h": [[4.0, 10.23], [11.03, 15.14]], "w": {"0": [[17.13], 17.87], "1": [[22.38, 22.66, 22.92, 23.54, 23.94], 24.64], "2": [[32.31, 32.59, 33.67, 34.47, 34.87], 35.59], "3": [[40.28, 40.78], 41.56], "4": [[46.55, 47.17, 47.41], 48.03], "5": [[55.19, 55.73, 56.77, 57.55, 57.75, 57.87], 58.47], "6": [[65.12, 65.94, 66.46, 66.8], 67.44], "7": [[72.22, 72.5, 73.26, 73.7], 74.34], "8": [[83.94, 84.22, 84.86, 85.24, 85.76, 86.68, 87.48, 87.88], 88.52], "9": [[93.96, 94.2, 94.5, 94.86, 95.36], 95.98]}};</script>
+<script src="shell.js"></script>
+<script>window.TK3=1</script><script src="tarkib3.js"></script>
+<style>.dh .lq{width:44px;height:44px;flex:none;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--ac);display:flex;align-items:center;justify-content:center;text-decoration:none;margin-right:6px}</style><script>(function(){var d=document.querySelector(".dh"),q=d&&d.querySelector(".q");if(!q)return;var a=document.createElement("a");a.className="lq";a.href="tinglash.html?d=15";a.setAttribute("aria-label","Тинглаш");a.innerHTML='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2" fill="currentColor"/><rect x="16" y="14" width="5" height="7" rx="2" fill="currentColor"/></svg>';d.insertBefore(a,q)})()</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>

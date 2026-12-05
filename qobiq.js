@@ -63,7 +63,9 @@
     'html.kq .q-nav::before{content:"نُورُ الطَّالِبِ";direction:rtl;text-align:right;font:700 28px/1.6 "DarsNaskh","Noto Naskh Arabic",serif;color:var(--em2,#0c5e3f);padding:0 10px 16px}' +
     'html.kq .q-nav a{flex:none;flex-direction:row;justify-content:flex-start;gap:10px;height:48px;padding:0 8px;border-radius:12px;font-size:15px;font-weight:500;color:var(--tx)}' +
     'html.kq .q-nav a:hover{background:var(--tint)}html.kq .q-nav .on{background:var(--tint);color:var(--ac);font-weight:700}' +
-    'html.kq .q-nav .i{width:36px}html.kq .q-nav .on .i{background:none}html.kq .q-nav .i b{right:-6px}}' +
+    'html.kq .q-nav .i{width:36px}html.kq .q-nav .on .i{background:none}html.kq .q-nav .i b{right:-6px}' +
+    /* o'rtaga qo'yilgan fixed qatorlar (reyting «Сиз», xabarlar) — menyusiz qismning o'rtasiga; pastki tugmalar yo'q — pastroq */
+    'html.kq body:not(.y-ses):not(.tq-ses) :is(.r-me,.lg-ts,.s-ok){left:calc(50% + 116px)}html.kq body:not(.tq-ses) .r-me{bottom:24px}}' +
     /* «Тез орада» (ruscha rejimda tarjimasi hali yo'q bo'lim — Qobiq.tez) */
     '.q-rw.q-tz{opacity:.62;cursor:default}.q-rw.q-tz:active{transform:none}' +
     '.q-tzb{flex-shrink:0;padding:3px 9px;border-radius:9px;background:var(--tint,#e8f3ee);color:var(--ac,#0f7a4f);font-size:12px;font-weight:700;white-space:nowrap}';

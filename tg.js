@@ -35,6 +35,66 @@
   } catch (e) {}
   /* ko'rinish: «Созламалар» → Кўриниш (yorug / tungi; avto — telefon sozlamasi). docs/texnik.md 16 */
   try { var _k = JSON.parse(localStorage.getItem('sozlama') || '{}').kor; if (_k === 'yorug' || _k === 'tungi') document.documentElement.setAttribute('data-theme', _k === 'tungi' ? 'dark' : 'light'); } catch (e) {}
+  /* KOMPYUTERDA KATTA KO'RINISH (05.12.2026, foydalanuvchi: «ba'zi foydalanuvchilar kompyuterda ishlatayotgan ekan, kompyuterda kichkina bo'lib
+     qolayotgan ekan» → 1-variant: ustun kengroq, shrift va arabcha matn kattaroq, telefon o'zgarmaydi → «Qil»; docs/texnik/24-kompyuter.md).
+     Keng ekranli kompyuterda sahifa o'z ichidagi ramkaga (#kz-ram, iframe) olinadi va ramka Z baravar kattalashtiriladi — brauzerdagi «Ctrl +»
+     bilan aynan bir xil: ramkadagi sahifa (640×600 dan kichik bo'lmagan) oynani ko'radi, hamma kod o'zgarishsiz ishlaydi. Sahifaning o'ziga
+     CSS zoom qo'yilmaydi — getBoundingClientRect va vh/vw buziladi (tarkib chiziqlari, oynalar; sinab ko'rildi). Telefon, planshet (sensorli),
+     Telegram (ilova ham, web.telegram.org ham), tor oyna — o'zgarmaydi. Tashqi sahifada boshqa hech narsa ishlamaydi (KZ_RAM). */
+  try {
+    var kzZ = function () {    /* ekran balandligi 760 da 1 baravar; 1.6 dan oshmaydi; 0.05 qadam */
+      var h = innerHeight, w = innerWidth, s = (window.screen && screen.height) || h;
+      return Math.floor(Math.min(1.6, s / 760, h / 600, w / 640) * 20) / 20;
+    };
+    var kzIchki = false;
+    try { kzIchki = window.parent !== window && window.parent.KZ_RAM === 1; } catch (e) {}
+    if (kzIchki) {
+      /* ramka ichida: belgi (?ram=1) olinadi, manzil va sarlavha tashqi oynaga ko'chiriladi (yangilansa shu sahifa ochiladi), tashqi havola — butun oynada */
+      if (/[?&]ram=1(&|$)/.test(location.search)) {
+        var kzQ = location.search.slice(1).split('&').filter(function (x) { return x && x !== 'ram=1'; }).join('&');
+        history.replaceState(history.state, '', location.pathname + (kzQ ? '?' + kzQ : '') + location.hash);
+      }
+      var kzSinx = function () {
+        try {
+          var p = window.parent;
+          if (p.location.href !== location.href) p.history.replaceState(p.history.state, '', location.href);
+          if (document.title && p.document.title !== document.title) p.document.title = document.title;
+        } catch (e) {}
+      };
+      kzSinx();
+      ['DOMContentLoaded', 'pageshow', 'hashchange', 'popstate'].forEach(function (t) { addEventListener(t, kzSinx); });
+      document.addEventListener('click', function (ev) {
+        var a = ev.target.closest && ev.target.closest('a[href]');
+        if (a && !a.target && a.origin !== location.origin && !/^(#|javascript:)/.test(a.getAttribute('href'))) a.target = '_top';
+      }, true);
+    } else if (window.top === window && !window.TelegramWebviewProxy && !/tgWebApp/.test(location.hash) &&
+        !/tgWebApp(Data|Version)/.test(sessionStorage.getItem('__telegram__initParams') || '') &&
+        matchMedia('(hover: hover) and (pointer: fine)').matches && kzZ() >= 1.1) {
+      /* Safari (WebKit): iframe'ga zoom qo'yilsa ichki sahifa kattalashadi-yu, eni kattalashmagan oyna bo'yicha quriladi (o'ngga surilib ketadi) —
+         unda transform: scale. Boshqa brauzer ham shunday chiqsa — yuklanganda tekshirib (KZ_YUK) transform'ga o'tiladi. */
+      var kzT = (/AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|CriOS|Edg|OPR|FxiOS|Firefox)\//.test(navigator.userAgent)) ||
+        !(window.CSS && CSS.supports && CSS.supports('zoom', '2'));   /* eski brauzer (zoom yo'q) — ham transform */
+      var kzOl = function () {
+        var z = Math.max(1, kzZ());
+        return 'width:' + Math.ceil(innerWidth / z) + 'px;height:' + Math.ceil(innerHeight / z) + 'px;' +
+          (kzT ? 'transform:scale(' + z + ');transform-origin:0 0' : 'zoom:' + z);
+      };
+      window.KZ_YUK = function (f) {
+        try {
+          if (!kzT && f.contentDocument.documentElement.clientWidth > Math.ceil(innerWidth / Math.max(1, kzZ())) * 1.1) { kzT = true; f.style.cssText = kzOl(); }
+          f.contentWindow.focus();
+        } catch (e) {}
+      };
+      var kzSrc = location.pathname + location.search + (location.search ? '&' : '?') + 'ram=1' + location.hash;
+      document.write('<style>html,body{margin:0!important;padding:0!important;height:100%!important;overflow:hidden!important;background:var(--bg,#fff)!important}' +
+        '#kz-ram{position:fixed!important;left:0!important;top:0!important;border:0!important;margin:0!important;padding:0!important;display:block!important;max-width:none!important}</style>' +
+        '<iframe id="kz-ram" allow="fullscreen; autoplay; clipboard-write; screen-wake-lock" allowfullscreen onload="KZ_YUK(this)"' +
+        ' src="' + kzSrc.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '" style="' + kzOl() + '"></iframe><plaintext hidden>');
+      window.KZ_RAM = 1;      /* qolgan sahifa kodi (<plaintext> ichida) ishlamaydi; tg.js ning qolgan bloklari ham to'xtaydi */
+      addEventListener('resize', function () { var f = document.getElementById('kz-ram'); if (f) f.style.cssText = kzOl(); });
+      return;
+    }
+  } catch (e) {}
   /* KIRISH KODI (26.11.2026, foydalanuvchi: «hozircha hamma ishlatmasligi uchun kodli qilib qo'yamiz», «oddiy bitta parolli, 4 xonali»,
      «butun sayt yopiladi»; 26.11.2026: «kodi bir marta teriladigan bo'lsin, har kuni so'raydigan emas»; docs/texnik/22-kirish-kodi.md). Ikkala tilda, Telegramda ham.
      Kod to'g'ri bo'lsa — shu qurilmada doimiy ochiq («kirish-ok» = KX); faqat kod almashsa (yoki brauzer tozalansa) — yana bir marta so'raladi
@@ -566,6 +626,7 @@
    • telefonda tayyor → pleyer o'zi qayta ulanadi va o'sha joydan davom etadi (heal) — chiqib-kirish shart emas
    • yuklanmadi / internet yo'q → sababi yoziladi + «Юклаш» tugmasi (bosilsa qayta yuklaydi) */
 (function () {
+  if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
   var box = null, txt = null, btn = null, t = null, cur = null, poll = null, since = 0, heals = 0, lastHeal = 0, tried = false, shownAt = 0;
   function el() {
     if (box) return box;
@@ -686,6 +747,7 @@
    - olov(): bugun seriya sharti bajarilganda bir marta «Бугунги олов ёнди!» (takror.js kunlik; yuklanmagan bo'lsa — o'zi yuklaydi);
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
+  if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
   var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, TAK = 3, ESH = 300000, ESH_MAX = 20;   /* takror.js REY bilan bir xil */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
     KO = SN ? 'ball-sinov-olov' : 'ball-olov';
@@ -1006,6 +1068,7 @@
    kq — «ko'rdi» belgisi: yo'q — hali ochilmagan, '1' — ochilgan, '2' — oxirigacha ko'rilgan (ⓘ yonidagi sariq nuqta .vd-nq yo'qoladi).
    Videolar hozircha faqat o'zbekcha (ruscha profilda — yo'q). Reja — docs/yoriqnoma-video-reja.md; texnika — docs/texnik.md 20. */
 (function () {
+  if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname);
   var R = {
     soz: { mp4: 'vsoz-afa19627.mp4', p: 'vsoz-f7d7ec6e.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:54' },   /* 30.11.2026: 2-sahna — «Асосий» */

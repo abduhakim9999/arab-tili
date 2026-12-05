@@ -303,7 +303,7 @@ def ru_data(ready):
                     if t:
                         W[r['id']] += [[]] * (3 - len(W[r['id']])) + [t]
         for q in M:
-            i = int(str(q.get('k', '-')).split('-')[0] or -1) if q['d'] == n else -1
+            i = int(str(q.get('k', '-')).split('-')[0] or -1) if q['d'] == n and not q.get('yt') else -1   # yt — tarjima javobni ochmasin (05.12.2026)
             if 0 <= i < len(tr):
                 Q[q['id']] = ' '.join(c[0] for c in tr[i]).replace(' ,', ',')
     return W, Q

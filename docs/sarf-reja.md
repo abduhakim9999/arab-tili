@@ -13,6 +13,7 @@ Foydalanuvchi (02.12.2026): «bizni sarf bo'limi ichida sarfni to'liq, yaxshi, q
 - **«Феъллар» — turlar ro'yxati; tur oynasida dars, solim bilan solishtirish va shu turning fe'llari; fe'l oynasi (02.12.2026 kech, `tayyor-sarf-turlar`, **saytda** — 03.12.2026, «joyla»):** 3.11. 1–2-bob — 14 tur darsi; yangi bobda har namunaga `DARS` yoziladi. Ovoz yozilmadi. Yo'riqnomaning «Грамматика» 4–5-qadamlari hali avvalgi ko'rinishni aytadi — yangilash foydalanuvchi aytganda (Farruh ovozi pullik).
 - **Jadval oynasi to'liq ekranda, «Қандай ясалди» oynasi, tur oynasida «Номи» kartasi (03.12.2026, `tayyor-sarf-yasalish` — hali joylanmagan, «joyla» kutadi):** 3.5 (6), 3.11. 1–2-bob. Ovoz yozilmadi.
 - **Keyingi ish (03.12.2026 rejasi):** i'lol qoidalari ro'yxati — 5-bo'lim, 1-bosqich (manbalari 2.1, qarori 3.12). **Qilindi** — `src/sarf/qoida.py` (20 qoida, 3.12); sahifaga hali chiqmaydi. Navbatda 2-bosqich — «Қандай ясалди» zanjiri, avval maket.
+- **05.12.2026 — «Етти қисм» qarori va navbat o'zgardi:** yetti qismning nomi, ikki guruhi va ularga kirish darslari — 3.13 (manbalari 2.2). 2-bosqichdan oldin uch ish — K1 (kirish darslari, avval maket), K2 (mavjud joylarni ulash, «тур» → «қисм»), K3 («Қайси қисм?» mashqi) — 5-bo'lim. 2-bosqich maketi 05.12.2026 da ko'rsatildi, qarori kutilmoqda (7).
 - **Bo'lim hali ko'proq ma'lumotnoma:** 02.12.2026 kechgacha bob ochilsa hamma fe'l turi (solim, muzoaf, misol, ajvaf, noqis, lafif) birdan chiqardi — yangi boshlovchiga og'ir; endi «Феъллар»da turlar ro'yxati, har tur o'z oynasida darsi bilan (3.11). Qadam-baqadam «Ўрганиш» (4.1) hali yo'q — rejaning asosiy maqsadi shu.
 
 ## 1. Tamoyil
@@ -58,6 +59,30 @@ Foydalanuvchi (03.12.2026): «hamma shu siyg'alarni yaxshi tushuntirgan qanday n
 - emsile.com (turkcha i'lol qoidalari) — faqat tuzilishi uchun: matnida xatolar bor, undan misol olinmaydi.
 - Tadqiqot hisobotidagi «[M]» belgili zanjirlar tekshirilmagan — manbadan tasdiqlanmaguncha ro'yxatga kirmaydi.
 - **Cheklovlar:** ishchi muhitdan bu saytlardan PDF yuklab bo'lmaydi — matn ish paytida internetdan o'qiladi (o'qib bo'lmagani «ko'rilmadi» deb yoziladi). Repo ochiq: yangi kitob matni repoga qo'yilmaydi — faqat manbalar ro'yxati va har qoida bo'yicha o'z qaydlarimiz (manba, sahifa). Foydalanuvchi qo'lidagi kitobni (masalan «Тайсирус сарф») chatga tashlasa — undan ham foydalaniladi.
+
+### 2.2. Yetti qismning nomi va bo'linishi — manbalar (05.12.2026)
+
+Foydalanuvchi (05.12.2026): «Solim Mahmuz Multaviy: bular o'zi nima deyiladi?» → «qadimdan mashhur kitoblar yoki mashhur odamlar nomlashi bo'yicha nima deb nomlanishini o'rganib chiq… eng rojih va qulay yo'lni topish» → «ko'rilmaganlarini ham ko'r» → «ularni ham tekshirgin» — uch tadqiqot (claude.ai chatida; quyida xulosasi). Qaror — 3.13.
+
+| Manba | Nomi / sarlavha | Soni | Mahmuz | Lafif | Holat |
+|---|---|---|---|---|---|
+| Moziniy, Ibn Jinniy («ал-Мунсиф»), Ibn Ya'ish («ал-Муфассал» sharhi) | nom yo'q — o'rni bo'yicha: «فَاءَاتٌ», «فِي مَوْضِعِ الْعَيْنِ» | sanalmagan | — | — | bob nomlari ko'rildi |
+| Forobiy «Девонул-адаб» | kitoblar: السَّالِمُ، الْمُضَاعَفُ، الْمِثَالُ، ذَوَاتُ الثَّلَاثَةِ، ذَوَاتُ الْأَرْبَعَةِ، الْهَمْزَةُ | 6 | alohida, oxirida | — | ko'rildi |
+| Ibn Hojib «Шофия», Raziy sharhi | صَحِيحٌ / مُعْتَلٌّ; mu'tal: مِثَالٌ، أَجْوَفُ (ذُو الثَّلَاثَةِ)، مَنْقُوصٌ (ذُو الْأَرْبَعَةِ)، لَفِيفٌ | 2 guruh | — | 2 xil | ko'rildi |
+| Zanjoniy «ал-Иззий», Taftazoniy sharhi | سَالِمٌ / غَيْرُ سَالِمٍ; «وَأَنْوَاعُهُ سَبْعَةٌ» — faqat mu'tal (ikkitasidan fe'l yasalmaydi) | mu'tal 7 | alohida, oxirida; «لِأَنَّ الْهَمْزَةَ حَرْفٌ صَحِيحٌ» | nomsiz | ko'rildi |
+| «Мароҳул-арвоҳ» | «سَبْعَةُ أَبْوَابٍ» (hoshiyasi: yetti — ta'limiy hisob) | 7 | ichida | 1 | ko'rildi |
+| «Бино» | «هٰذِهِ الْأَقْسَامُ السَّبْعَةُ» + forscha bayt | 7 | ichida | 1 | qo'lyozma tavsifidan |
+| «ал-Мақсуд» | «الْأَقْسَامُ السِّتَّةُ» + صَحِيحٌ | 7 | ichida | 1 | ko'rildi |
+| «Сарфи Мир» (forscha) | «бар ҳафт навъ»; Urdu darsliklarida «ҳафт ақсом» | 7 | ichida | 1 | ko'rildi |
+| Hamlaviy «Шазо ал-ъарф», G'alayiniy «Жомеъуд-дурус» | sahih 3 (солим, маҳмуз, музоъаф) + mu'tal 4 (мисол, ажваф, ноқис, лафиф) | 7 | sahih ichida | 1 (2 xil) | ko'rildi |
+| Muhyiddin Abdulhamid «Дурус ат-тасриф» | «ثَمَانِيَةٌ» | 8 | ichida | 2 | ko'rildi |
+| Tahonaviy «Кашшоф» | «الْمُلْتَوِي … هُوَ اللَّفِيفُ الْمَفْرُوقُ» | — | — | — | ko'rildi |
+| Bodariy «Мукаммал сарф» (10–12-bet; `mukammal.txt` 265–405) | «Исм ва феъл етти қисмдир»: саҳиҳ, музоаф, мисол, ажваф, ноқис, лафиф, мултавий | 7 | sahih bo'limi ichida (sanalmaydi) | 2 alohida qism | ko'rildi |
+| Bekpo'lat «Мабдаус сарф» | Саҳиҳ 3 + Мўътал 5 (… лафиф, мултавий) | 8 | sahih ichida | 2 | ko'rildi |
+| «Бошланғич сарф» (Anvar Ahmad, 2014), Islamhouse audio kurs | «Етти ақсом»; «Саҳиҳ: солим, маҳмуз, музоаф» | 7 | sahih ichida | — | ko'rildi |
+
+- **Xulosa:** son va nom bo'yicha «yetti qism» — Movarounnahr, usmonli va hind-fors madrasalarida eng mashhur; ichki tuzilish — muhaqqiqlarning ikki bosqichli bo'linishi (sahih / mu'tal). Farq faqat ikki joyda: mahmuz yettilik ichidami (ko'pchilik: ha), lafif bitta qismmi yoki ikkita (ko'pchilik: bitta, ikki xil).
+- **Ko'rilmadi:** Ibn Molik va Ibn Hishomning shu bobdagi atamasi (Ibn Molikda faqat tavsifiy: «بِعَيْنٍ اعْتَلَّ»), Suyutiy «Ҳамъ», Ibn Jinniy «ал-Мулукий» matni (faqat Ibn Ya'ish sharhi mundarijasi), forscha «Бидон» va «Шарҳи Абдуллоҳ» asl matni, «Тайсирус сарф» (Ahrorov), «Жаноҳ ут-толиб»dagi atama; «Бино»dagi iboraning aniq shakli, «Ақсоми сабъа»ning eng eski sanasi. Arabcha iqtiboslarning ko'pi to'liq nashrdan emas — onlayn nusxa va qidiruv parchalaridan; harakati qo'yilgan.
 
 ## 3. Qarorlar
 
@@ -107,6 +132,7 @@ Umumiy (Shazal-arf, aniq): muzoaf faqat 1-, 2-, 4-boblardan; noqis 5-bobdan tash
 - **«музорий»** (02.12.2026, foydalanuvchi: «Ha») — darslar va «Татбиқ» bilan bir xil. Sarf darsliklaridagi nomi (Bodariy, Janoh, «Мабдаус сарф») «музореъ» — ilovada endi ishlatilmaydi; kirish darsida va lug'atchada bir marta «музорий = музореъ».
 - Sahifadagi tur nomlari (02.12.2026): «Лафиф мақрун», «Лафиф мафруқ (мултавий)» (`data_b1.py` `TYPES`).
 - «мазид» (Janohdagi «мазийд» emas), «рубоъий», «сулосий», «эълол», «сийға»; turlar: «солим», «маҳмуз», «музоъаф», «мисол», «ажваф», «ноқис», «лафиф» (maqrun), «мултавий» (= lafif mafruq; sahifada ikkalasi: «лафиф мафруқ (мултавий)»).
+- **«қисм»** (05.12.2026, foydalanuvchi: «Ha») — fe'lning yetti xili sahifada «қисм» deyiladi, «тур» emas (Bodariy: «етти қисм»; 3.13). Guruhlar: «Саҳиҳ», «Мўътал» (Bekpo'lat yozuvi). Birinchi qism — «солим» («саҳиҳ» — guruh nomi; Bodariy va «Мароҳ»dagi «саҳиҳ» qismi = solim).
 - Kelgusi atamalar ham avval «Татбиқ» va `claude/grammatika.md` dagi yozuvga, u yerda yo'q bo'lsa Bodariy/Janohga moslanadi.
 
 ### 3.7. Hamza imlosi
@@ -147,6 +173,19 @@ Umumiy (Shazal-arf, aniq): muzoaf faqat 1-, 2-, 4-boblardan; noqis 5-bobdan tash
 - **Joyi:** `src/sarf/qoida.py` — bitta joy, `nom.py` kabi, manbalari fayl boshida. Tur darslari (`DARS`), «Қандай ясалди» oynasi, «Ўрганиш»ning 19–24-darslari va mashqlar qoidani shu yerdan, nomi bilan oladi — matn takrorlanmaydi.
 - Mazid va ruboiy boblarning qoidalari — o'sha boblar ishida qo'shiladi.
 
+### 3.13. «Етти қисм» — nomi, bo'linishi va kirish darslari
+05.12.2026. Foydalanuvchi: «Solim Mahmuz Multaviy: bular o'zi nima deyiladi?» → «…nima deb atalishini topib, shunga qarab qo'yamiz keyin nomni» → «Avval shu 7 taga kirishdan oldin shu 7 ta haqida bir nimadir o'rgatadigan mavzularni yozib qoldiramiz va shunday nomlaymiz… maqsadim eng rojih va qulay yo'lni topish» → uch tadqiqot (2.2) → reja → «Ha, yaxshilab o'ylab qil» (ikki savolga ham «ha»: «тур» → «қисм»; «Етти қисм» darsi 3-o'ringa).
+- **Nomi — «Етти қисм»** (الْأَقْسَامُ السَّبْعَةُ): «Мароҳ», «Бино», «ал-Мақсуд», «Сарфи Мир», Bodariy, «Бошланғич сарф». Sahifada o'zbekchasi yirik, arabchasi tagida kichik.
+- **Ikki guruh** (Ibn Hojib, Hamlaviy, G'alayiniy, Bekpo'lat): **«Саҳиҳ»** — o'zagida illat harfi yo'q: солим, маҳмуз, музоъаф; **«Мўътал»** — o'zagida illat harfi bor: мисол, ажваф, ноқис, лафиф (мақрун va мафруқ — bitta qism, ikki xil). Mahmuz sahihda — hamza sahih harf (Zanjoniy). Guruh sarlavhasida soni: «Саҳиҳ — 3 қисм», «Мўътал — 4 қисм».
+- **Мултавий** alohida qism emas — mafruqning ikkinchi nomi (Tahonaviy; Bodariy va Bekpo'lat uni alohida sanaydi). Sahifada avvalgidek «Лафиф мафруқ (мултавий)».
+- **Boshqa sanoqlar** faqat yopiq «Билиб қўйинг» qutisida, asosiy yo'lda emas: Bodariy va Bekpo'lat (mafruq — мултавий, alohida; Bodariyda mahmuz sanalmaydi); Zanjoniy «وَأَنْوَاعُهُ سَبْعَةٌ» — faqat mu'tal (ikkitasidan fe'l yasalmaydi, Taftazoniy); Muhyiddin Abdulhamid — 8 (lafif ikkita); madrasada yodlatiladigan forscha bayt («Бино», «Сарфи Мир») — o'zbekcha ma'nosi bilan.
+- **Kirish — «Ўрганиш»ning 1–3-darslari** (4.1). Yetti qism 18-darsdan 3-darsga ko'chdi: Bodariy (10–12-bet) va Bekpo'lat ham uni kitob boshida, tasrifdan oldin beradi; o'quvchi tur oynalariga tasrifdan oldin ham kiradi. Qismlarning **i'loli** avvalgidek 19–24-darslarda (3-dars faqat nomi, ta'rifi va aniqlash yo'li).
+  1. **«Калима ва вазн»** — kalima uch xil (ism, fe'l, harf); o'zak — asl harflar; فَعَلَ o'lchovi, fa / ayn / lom o'rni; asliy va zoid harf (أَكْرَمَ — أَفْعَلَ); sulosiy va ruboiy, mujarrad va mazid — qisqa (Bodariy 8–10-bet). Qism zoid harfdan o'zgarmaydi (مَدَّ → اِمْتَدَّ — ikkalasi muzoaf; Hamlaviy).
+  2. **«Ҳарфлар»** — sahih harflar; illat harflari و، ا، ي (Bodariy bayti: «Ҳарфи иллат уч турур, / Гар жамъ қилса, вой (وَايْ) бўлур»); hamza — sahih harf, alif emas; takror (ikki bir xil harf); o'zakni topish — ko'ringan alif ko'pincha vov yoki yo o'rnida, muzoriy yoki masdarga qaraladi (قَالَ ← ق و ل، رَمَى ← ر م ي، يَعِدُ ← و ع د). «Номи» kartasidagi havola («Асл ҳарф, иллат ҳарфи нима?», 3.11) shu darsga.
+  3. **«Етти қисм»** — uch savol bilan aniqlash (sxema): 1) o'zakda illat harfi bormi? — yo'q: Саҳиҳ, bor: Мўътал; 2) Саҳиҳда: hamza bormi — маҳмуз; ayn va lom bir xilmi — музоъаф; ikkalasi ham yo'q — солим; 3) Мўъталда: illat qayerda — fa: мисол, ayn: ажваф, lom: ноқис, ikkita: лафиф (yonma-yon — мақрун, orasida sahih harf — мафруқ). Keyin yetti qism ro'yxati — har qatorda nomi, ma'nosi (`nom.py` dan — takrorlanmaydi), o'zak kataklari (fa / ayn / lom, o'zgacha o'rin bo'yalgan — «Номи» kartasidagidek), namuna; bosilsa — shu qismning oynasi (1–2-bob namunasi; bobda yo'q qism — kulrang). Keyin: «саҳиҳ» va «солим» farqi; ikkinchi nomlar (зус-саласа «сулосий» emas); ikki qismga kiradigan fe'llar faqat misol bilan (أَتَى، رَأَى — маҳмуз ва ноқис; جَاءَ — ажваф ва маҳмуз; وَدَّ — мисол ва музоъаф; «illat hukmi ustun» qoidasi mumtoz matnda so'zma-so'z topilmagani uchun qoida qilib yozilmaydi); lafif qisqa yo'li — mafruq misol va noqis kabi, maqrun noqis kabi tuslanadi («Сарфи Мир», Marokash darsligi); oxirida yopiq «Билиб қўйинг».
+- **Har dars** — 4.1 qolipida (qisqa qoida → jadval/sxema → kichik mashq), ovozsiz boshlanadi; ovoz (pullik) — yakuniy bosqichda, ruxsat bilan.
+- **Mavjud joylar (K2):** «Феъллар» va «Қоида»dagi ro'yxat ikki guruh sarlavhasi bilan; sahifadagi «тур» so'zi «қисм» (kod nomlari o'zgarmaydi); «Номи» kartasi 2- va 3-darsga havola.
+
 ## 4. Bo'lim tuzilishi
 
 ### 4.1. «Ўрганиш» — 28 dars
@@ -154,24 +193,24 @@ Har dars: qisqa qoida → jadval (ovoz bilan) → kichik mashq. **Erkin ochiladi
 
 | № | Dars | Izoh |
 |---|---|---|
-| 1 | Kalima va vazn: o'zak, فَعَلَ o'lchovi | |
-| 2 | Asliy va zoid harflar; sahih va illat harflari (و، ي، ا), hamza, takror; mujarrad va mazid | illat harflari 18-darsdan shu yerga ko'chdi (03.12.2026, foydalanuvchi: «bulardan oldin o'zi vazn degani, asliy harf, illatli harf degan narsalarni bilish kerak-ku. Ular bosh menyuda bo'ladi» → «Ha») — tur nomlari («Солим», «Ажваф»…) shu darsdan tushunarli bo'lsin; tur oynasidagi «Номи» kartasi shu darsga havola qiladi |
-| 3 | Fe'l: moziy, muzoriy, amr; lozim va mutaaddiy | «Татбиқ»ga havola |
-| 4 | 14 siyg'a (g'oib / muxotab / mutakallim × son × jins) | «Татбиқ»ga havola |
-| 5 | 22 bob xaritasi | «arab kitoblarida 1-bob نَصَرَ» izohi shu yerda |
-| 6 | Sarfi sag'ir | 3.5 |
-| 7 | Moziy — 14 siyg'a | 7–13: bitta fe'lda (ضَرَبَ), mavjud jadval va ovozdan |
-| 8 | Muzoriy — 14 siyg'a | |
-| 9 | Amr va nahiy | |
-| 10 | Jahd va nafiy | |
-| 11 | Majhul moziy va muzoriy | |
-| 12 | Masdar, ismi fo'il, ismi maf'ul | |
-| 13 | Ismi zamon va makon, ismi olat (+ ismi tafzil) | |
-| 14 | Olti bob: muzoriy ayn harakati | bayt (3.1) |
-| 15 | 1- va 2-bob solim fe'llari | |
-| 16 | 3- va 4-bob (halq harflari qoidasi) | 3–4-bob tayyor bo'lgach |
-| 17 | 5- va 6-bob | 5–6-bob tayyor bo'lgach |
-| 18 | Fe'l turlari xaritasi (yetti tur) | |
+| 1 | Kalima va vazn: kalima uch xil, o'zak, فَعَلَ o'lchovi; asliy va zoid harf; sulosiy / ruboiy, mujarrad / mazid (qisqa) | 3.13 (05.12.2026: asliy / zoid va mujarrad / mazid 2-darsdan shu yerga — vazn bilan birga tushuniladi) |
+| 2 | Harflar: sahih harflar, illat harflari (و، ا، ي), hamza — sahih harf, takror; o'zakni topish | illat harflari 18-darsdan shu yerga ko'chdi (03.12.2026, foydalanuvchi: «bulardan oldin o'zi vazn degani, asliy harf, illatli harf degan narsalarni bilish kerak-ku. Ular bosh menyuda bo'ladi» → «Ha»); tur oynasidagi «Номи» kartasi shu darsga havola qiladi; 3.13 |
+| 3 | **Етти қисм**: Саҳиҳ (солим, маҳмуз, музоъаф) va Мўътал (мисол, ажваф, ноқис, лафиф); uch savol bilan aniqlash | 18-darsdan ko'chdi (05.12.2026, foydalanuvchi: «ha»); 3.13 |
+| 4 | Fe'l: moziy, muzoriy, amr; lozim va mutaaddiy | «Татбиқ»ga havola |
+| 5 | 14 siyg'a (g'oib / muxotab / mutakallim × son × jins) | «Татбиқ»ga havola |
+| 6 | 22 bob xaritasi | «arab kitoblarida 1-bob نَصَرَ» izohi shu yerda |
+| 7 | Sarfi sag'ir | 3.5 |
+| 8 | Moziy — 14 siyg'a | 8–14: bitta fe'lda (ضَرَبَ), mavjud jadval va ovozdan |
+| 9 | Muzoriy — 14 siyg'a | |
+| 10 | Amr va nahiy | |
+| 11 | Jahd va nafiy | |
+| 12 | Majhul moziy va muzoriy | |
+| 13 | Masdar, ismi fo'il, ismi maf'ul | |
+| 14 | Ismi zamon va makon, ismi olat (+ ismi tafzil) | |
+| 15 | Olti bob: muzoriy ayn harakati | bayt (3.1) |
+| 16 | 1- va 2-bob solim fe'llari | |
+| 17 | 3- va 4-bob (halq harflari qoidasi) | 3–4-bob tayyor bo'lgach |
+| 18 | 5- va 6-bob | 5–6-bob tayyor bo'lgach |
 | 19 | Muzoaf va idg'om | 19–24: har birida i'lol qoidasi + boblardan namunalar; qoida matni — tur darslaridan (3.11) |
 | 20 | Mahmuz va hamza imlosi | 3.7 |
 | 21 | Misol (vovning tushishi) | |
@@ -183,7 +222,7 @@ Har dars: qisqa qoida → jadval (ovoz bilan) → kichik mashq. **Erkin ochiladi
 | 27 | Sulosiy mazid: 3 harfli 4 bob | |
 | 28 | Ruboiy mujarrad va mazid | qo'shimcha: mulhaq boblar |
 
-Asos: uch an'ana (Usmonli «Amsila → Bino → Maqsud», Dars-i Nizomiy, o'zbek) bir xil yuradi — avval bitta fe'lda to'liq tasrif, keyin boblar xaritasi, keyin turlar bo'yicha i'lol. Janohning 30 darsi ham shu tartibda. Tayyor bo'lmagan bobga bog'liq dars «Тез орада» bo'lib turadi.
+Asos: uch an'ana (Usmonli «Amsila → Bino → Maqsud», Dars-i Nizomiy, o'zbek) bir xil yuradi — avval bitta fe'lda to'liq tasrif, keyin boblar xaritasi, keyin turlar bo'yicha i'lol. Janohning 30 darsi ham shu tartibda. Yetti qismning nomi va aniqlash yo'li esa boshida (3-dars) — Bodariy va Bekpo'latda ham kirishda (05.12.2026, 3.13); i'loli 19–24-darslarda qoladi. Tayyor bo'lmagan bobga bog'liq dars «Тез орада» bo'lib turadi.
 
 ### 4.2. «Боблар» — ma'lumotnoma
 Hozirgi bob sahifalari, 22 bobgacha. Qo'shiladi: turlar ro'yxati («келмайди» qatorlari bilan) va har turning sarfi sag'ir oynasi (3.5), bob nomi yonida boshqa kitobdagi nomi (3.1). Har bobda solim birinchi, qiyin turlar keyin.
@@ -216,13 +255,23 @@ Har ish alohida chat va o'z `tayyor-…` tarmog'ida; ovoz kerak bo'lsa narxi old
 |---|---|---|---|
 | 1 | **I'lol qoidalari ro'yxati** (3.12) — **qilindi 03.12.2026** (`src/sarf/qoida.py`) | taxminan 20 qoida: nomi, qoida, sharti, misol (zanjir), manba va sahifa. Chatda ko'rsatiladi; tasdiqdan keyin ilovaga | 2.1 manbalari |
 | 2 | **«Қандай ясалди» oynasi — zanjir bilan** (3.5 (6)) | o'zgargan katakda qadamlar qoida nomi bilan (masalan قَوَلْنَ → قَالْنَ → قَلْنَ → قُلْنَ); qoida nomi bosilsa — qoidaning o'zi; shaklning vazni ko'rinadi. Zanjirni kod quradi va jadvaldagi shakl bilan solishtiradi — mos kelmasa ko'rsatilmaydi (hozirgi «asli → natija» qoladi). Avval maket | 1 |
-| 3 | **«Ўрганиш» 1–13-darslar** (4.1) | Sarf bosh sahifasida. Asoslar: vazn, asliy / zoid / illat harflari, 14 siyg'a, har shaklning yasalishi (ضَرَبَ da, mavjud jadval va ovozdan). Avval maket va 2–3 namuna dars, tasdiqdan keyin qolganlari | — (1–2-bosqichni kutmaydi) |
-| 4 | **«Ўрганиш» 18–24-darslar** | turlar xaritasi va turlar bo'yicha i'lol; matni qoidalar ro'yxati va tur darslaridan (3.11) — takrorlanmaydi | 1, 3 |
+| 3 | **«Ўрганиш» 1–14-darslar** (4.1; 1–3 — K1 da) | Sarf bosh sahifasida. Asoslar: vazn, asliy / zoid / illat harflari, 14 siyg'a, har shaklning yasalishi (ضَرَبَ da, mavjud jadval va ovozdan). Avval maket va 2–3 namuna dars, tasdiqdan keyin qolganlari | — (1–2-bosqichni kutmaydi) |
+| 4 | **«Ўрганиш» 19–24-darslar** | qismlar bo'yicha i'lol (qismlar xaritasi 05.12.2026 da 3-darsga ko'chdi); matni qoidalar ro'yxati va tur darslaridan (3.11) — takrorlanmaydi | 1, 3 |
 | 5 | **Yangi mashqlar** (4.3) | «аслини топ», «қайси қоида?», «занжирни тартибла» | 1, 2 |
-| 6 | **Qolgan boblar** | 3-, 4-, 5-, 6-bob (ular bilan 14–17-darslar), keyin mazid (25–27), ruboiy (28), mulhaq. Har bobda: tuslash kodi → jadval → tekshiruv → fe'llar (lug'at) → `DARS` → yangi qoidalar ro'yxatga → ovoz | 1 |
+| 6 | **Qolgan boblar** | 3-, 4-, 5-, 6-bob (ular bilan 15–18-darslar), keyin mazid (25–27), ruboiy (28), mulhaq. Har bobda: tuslash kodi → jadval → tekshiruv → fe'llar (lug'at) → `DARS` → yangi qoidalar ro'yxatga → ovoz | 1 |
 | 7 | **Yakun** | «Сарф бўлими ҳақида» oynasi (4.4), yo'riqnoma va ovoz — hammasi bir marta (pullik ovoz — ruxsat bilan) | hammasi |
 
 1-bosqich yangi chatda boshlanadi (reja shu fayldan o'qiladi).
+
+**05.12.2026 — 2-bosqichdan oldin uch ish (K1–K3)** (3.13; foydalanuvchi: «Ha, yaxshilab o'ylab qil»). Sabab: o'quvchi tur oynalariga (nomi, sarfi sag'ir, «Қандай ясалди») kiradi, lekin yetti qism nima ekani, asl va illat harfi hech qayerda o'rgatilmagan.
+
+| № | Ish | Nima chiqadi | Holat |
+|---|---|---|---|
+| K1 | **Kirish darslari** — «Ўрганиш» 1–3 («Калима ва вазн», «Ҳарфлар», «Етти қисм») | Sarf bosh sahifasida «Ўрганиш» bo'limi shu uch dars bilan boshlanadi (qolgani «Тез орада»). Avval maket | maket — 05.12.2026 |
+| K2 | **Mavjud joylarni ulash** | «Феъллар» va «Қоида»dagi ro'yxat ikki guruh («Саҳиҳ — 3 қисм», «Мўътал — 4 қисм»); sahifadagi «тур» → «қисм»; «Номи» kartasidan 2- va 3-darsga havola | K1 dan keyin |
+| K3 | **«Қайси қисм?» mashqi** (4.3) | fe'l → qism, uch savol bo'yicha; chalkash juftlar: وَقَى / طَوَى، قَالَ / قَرَأَ، مَدَّ / مَدَحَ، يَعِدُ ning o'zagi, أَتَى | K1 dan keyin |
+
+Keyin — 2-bosqich (maketi 05.12.2026 da ko'rsatilgan), so'ng jadvaldagi tartib.
 
 ## 6. Texnik ehtiyot (ishdan oldin)
 
@@ -245,11 +294,15 @@ Har ish alohida chat va o'z `tayyor-…` tarmog'ida; ovoz kerak bo'lsa narxi old
 - **Ismi olat — hal bo'ldi (02.12.2026):** ajvafda i'lolsiz (مِخْيَطٌ kabi): مِبْيَعٌ – مَبَايِعُ (avval مِبَاعٌ – مَبَائِعُ: ko'plikda asli «ي» hamzaga aylanmaydi), مِقْوَلٌ; Bodariyniki (مِبَاعٌ، مِدَامٌ) izohda.
 - Amri g'oib jadvalida majhulning muxotab shakllari (لِتُضْرَبْ … — 6 qator) qo'shilsinmi (3.5 (6)).
 - I'lol qoidalari ro'yxatini ilovaga kirishidan oldin ustoz ko'rib chiqadimi (3.12).
+- 2-bosqich: zanjir qoida nomlari bilan to'liq chiqsa, «Қандай ясалди» oynasidagi «Ўрганиш» iqtibosi olib tashlanib, faqat zaxira bo'lib qoladimi (zanjir qurilmasa yoki qadamga qoida topilmasa) — Claude taklifi (05.12.2026), qaror kutilmoqda.
+- 19–20-darslar tartibi: muzoaf birinchi («Мароҳ»: sahihga yaqinroq) yoki mahmuz birinchi (hukmi sahihnikiga yaqin, «Сарфи Мир») — hozircha muzoaf.
 - I'lol qoidalari (`qoida.py`): `muzoaf_jazm` va `ikki_elol` ning arabcha mumtoz sahifasi topilmagan (`h='kam'`).
 - «Номи» kartasi uzun tuyulsa — «яна бир номи» qismi ochiladigan qilinadi (3.11).
 - «Мисол» nomining ikkinchi izohi (amri ajvafnikiga o'xshashi) — tasdiqlanmagan, kartaga kirmagan (`nom.py`).
 
 ## 8. Tarix
+
+- 05.12.2026: yetti qismning nomi va bo'linishi — uch tadqiqot (2.2), qaror «Етти қисм», Саҳиҳ 3 + Мўътал 4, «тур» → «қисм», kirish darslari 1–3 (3.13); 4.1 qayta raqamlandi (18-dars 3-o'ringa, 3–17 → 4–18); navbatga K1–K3 (5).
 
 - 03.12.2026 (kech): 1-bosqich — i'lol qoidalari ro'yxati `src/sarf/qoida.py` (3.12, 20 qoida; `dars_tekshir.py` zanjirlarni ham tekshiradi — 330 shakl); Bodariyning o'z «25 эълол қоидаси» ro'yxati topildi va asosiy o'zbekcha manba bo'ldi, Janoh darslari va mumtoz sahifalar (dorar.net orqali) qo'shildi (2.1).
 - 03.12.2026: i'lol qoidalari uchun manbalar vazifasi bo'yicha (2.1), qoidalar ro'yxati qarori (3.12), 7 bosqichli ish navbati (5); «ҳақида» oynasi yakuniy bosqichga ko'chdi (4.4).

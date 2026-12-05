@@ -16,7 +16,7 @@ Chat (repo ildizidan):
 «joyla» (joyla skilli):
   python3 src/build/ish.py joyla-boshla       origin/tayyor uchini (S) va «tayyor» ishlarni eslab qoladi — birlashtirishdan OLDIN
   python3 src/build/ish.py yigish             docs/yangi/*.md → CLAUDE.md «Oxirgi qilinganlar» (3 ta) + docs/tarix.md
-  python3 src/build/ish.py yangila            deploy.sh dan keyin: ro'yxatda «joylandi vN», tayyor ← main (sinx), teg vN
+  python3 src/build/ish.py yangila            deploy.sh dan keyin: ro'yxatda «joylandi vN», tayyor ← main (sinx)
   python3 src/build/ish.py sinx [--bajarildi] sinx qolib ketgan bo'lsa (qo'lda hal qilingach — --bajarildi)
 Band-belgi (lock.sh shuni chaqiradi):  python3 src/build/ish.py belgi check|on|off ["izoh"]
 """
@@ -477,8 +477,8 @@ def yangila():
     royxat_yoz(f, 'joylandi ' + v)
     print("ro'yxat: %d ish «joylandi %s»" % (len(ishlar), v))
     sinx(s, v)
-    p = run('push', '-q', 'origin', 'origin/main:refs/tags/' + v)
-    print('teg %s %s' % (v, 'qo\'yildi' if p.returncode == 0 else "qo'yilmadi (shart emas): " + p.stderr.strip()[:120]))
+    # teg qo'yilmaydi — sessiya teg push qila olmaydi (proksi 403, 05.12.2026); eski versiya — main'dagi o'sha «Joyla: …» commit'i
+    print('eski versiyaga qaytish kerak bo\'lsa: %s commit — %s' % (v, g('rev-parse', '--short', 'origin/main')))
 
 
 def sinx(s=None, v=None, bajarildi=False):

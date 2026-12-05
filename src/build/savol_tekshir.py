@@ -111,6 +111,55 @@ def tahlil_holat(d, q):
     return tw, set()
 
 
+_QAT = {}
+# 05.12.2026: КОНТЕКСТ — savol kartasida faqat o'sha qator ko'rinadi (23-savollar.md «Qolip» 10). Variantdagi grammatik
+# so'zlar (zamir, harf) — tushuncha nomi, matndagi so'z emas: ular oldingi qatorda bo'lsa ham sanalmaydi.
+GRAMM = {'انا', 'انت', 'انتم', 'انتما', 'انتن', 'هو', 'هي', 'هم', 'هما', 'هن', 'نحن', 'لا', 'لم', 'لن', 'ان', 'قد', 'ما',
+         'من', 'في', 'الى', 'على', 'عن', 'كان', 'ليس', 'اما', 'لكن', 'ثم', 'او', 'ام', 'بل', 'اذا', 'اذن', 'سوف', 'هل'}
+
+
+def qatorlar(d):
+    """NN.html dagi `var D` — har qatorning so'zlari (savol kartasida ko'rinadigan matn)."""
+    if d not in _QAT:
+        f, L = os.path.join(ROOT, '%d.html' % d), []
+        if os.path.exists(f):
+            s = open(f, encoding='utf-8').read()
+            i = s.find('var D=[')
+            if i >= 0:
+                j = s.find('\n];', i)
+                L = [[w.split('|')[0] for w in b.split('/')]
+                     for _, b in re.findall(r'\[\s*"((?:[^"\\]|\\.)*)"\s*,\s*`([^`]*)`\s*\]', s[i:j if j > 0 else None])]
+        _QAT[d] = L
+    return _QAT[d]
+
+
+def _aslsoz(x):
+    x = re.sub('[أإآ]', 'ا', _norm(x))
+    return x
+
+
+def kontekst(d, q):
+    """Javobi ko'rsatilgan qatordan topilmaydigan savol belgilari (DIQQAT matnlari)."""
+    Q, li = qatorlar(d), int(q['k'].split('-')[0])
+    if li >= len(Q):
+        return []
+    bu = {_aslsoz(w) for w in Q[li]}
+    old = {_aslsoz(w) for j in range(max(0, li - 3), li) for w in Q[j]} - bu
+    out = []
+    if 'var' in q:                                     # harakat savoli: sababchisi boshqa qatorda
+        if q.get('hk') and q['hk'][0] != li:
+            out.append('%s: КОНТЕКСТ — sababchisi %d-qatorda, kartada ko\'rinmaydi' % (q['k'], q['hk'][0]))
+        return out
+    if q.get('p') and plain(q['p']) in ('و', 'ف') and q['w'] == 0:
+        out.append('%s: КОНТЕКСТ — qator boshidagi %s ning ma\'nosi oldingi gapga bog\'liq' % (q['k'], q['p']))
+    for o in (q.get('o', []) if q.get('t') in ('v', 'h') else []):   # b, x — so'zning shakllari; s, f — qatordagi so'zlar
+        for w in re.findall('[ء-يً-ْٰ]+', o):
+            a = _aslsoz(w)
+            if len(a) > 1 and a in old and a not in GRAMM:
+                out.append('%s: КОНТЕКСТ — variantdagi «%s» oldingi qatorda, bu qatorda yo\'q' % (q['k'], w))
+    return out
+
+
 def main():
     tanla = {int(x) for x in sys.argv[1:] if x.isdigit()}
     MJ = json.load(open(os.path.join(ROOT, 'data', 'mashq.json'), encoding='utf-8'))
@@ -207,6 +256,9 @@ def main():
                     yoz(d, 'DIQQAT', '%s (h): TAHLIL — %s holati tahlildan aniqlanmadi, o\'zing solishtir' % (q['k'], tw))
                 elif hj not in hs:
                     yoz(d, 'XATO', '%s (h): TAHLIL — javob «%s», dars tahlilida %s «%s»' % (q['k'], jv, tw, '/'.join(sorted(hs))))
+        for q in L + TL:                                  # 05.12.2026: javob ko'rsatilgan qatordan topilsin
+            for m in kontekst(d, q):
+                yoz(d, 'DIQQAT', m)
         bir = collections.defaultdict(list)
         for q in L:
             G, w = q['gap'], q['w']

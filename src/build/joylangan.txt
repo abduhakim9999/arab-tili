@@ -116,6 +116,7 @@ tayyor-sarf-1 d91b3a57eb2cded041b8e8a6a0a9bd3218b67737
 tayyor-sarf-izoh bd5eeda8ec4fc58bdedf685d0d2fc2c6a711318e
 tayyor-sarf-kabir 6a7f62e2806219bf5ea506048300b3d3f801ecd7
 tayyor-sarf-misol 8f7d7afa44ecd35c9918d89fe0f442d5af67777a
+tayyor-sarf-nom-matn 42cc51dd60eba4d997939d8b04ef80db54183dbf
 tayyor-sarf-ovoz 4738f329ccb1a3f7e134a735486ec0587a811597
 tayyor-sarf-ovoz-2 00c423109661cfff95ef5b8a113e400203cc2fc1
 tayyor-sarf-reja c14db9effd67a04de67566fdaf938215e38746f0

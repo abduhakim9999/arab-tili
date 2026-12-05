@@ -12,7 +12,7 @@ Bu papka faqat Claude uchun. Sayt va bot shu fayllarsiz ham ishlaydi.
 - `outputs/lessonNN/index.html` — yig'uvchi kiritadigan dars sahifalari. `genNN.py` dagi qolip `lesson71`.
 
 ## Tiklash (yangi sessiyada)
-Avval: o'z tarmog'ing — `git checkout -b tayyor-<nom> origin/main` (chatlar parallel ishlaydi, boshqa chatning band-belgisi to'xtatmaydi — 19.11.2026). `lock.sh check`/`on` faqat «joyla» va `sinov.sh` (main ga yozish) oldidan; joylashda `git rev-parse HEAD > .git/claude-base` (deploy.sh to'qnashuvni shu bo'yicha tekshiradi).
+Avval: o'z tarmog'ing — `git switch -c ish/<nom> origin/tayyor` va `python3 src/build/ish.py boshla <nom> "nima" --fayl …` (05.12.2026 dan «tayyor tizimi» — `docs/texnik/01-sayt-joylash.md`; chatlar parallel ishlaydi, boshqa chatning band-belgisi to'xtatmaydi). Ish davomida `ish.py saqla`, tugagach `docs/yangi/<nom>.md` + `ish.py qosh`. `lock.sh check`/`on` faqat «joyla» va `sinov.sh` (main ga yozish) oldidan; joylashda `git rev-parse HEAD > .git/claude-base` (deploy.sh to'qnashuvni shu bo'yicha tekshiradi).
 
 Yo'llar skriptlarda qattiq yozilgan, shuning uchun eski joylariga qaytariladi:
 

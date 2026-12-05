@@ -199,6 +199,12 @@ i.r{font-style:normal;color:#c2410c}
 .nm p{margin:4px 0;font-size:14px;line-height:1.5}
 .nm p .ar{font-size:18px}
 .nm .nmt{border-top:1px dashed var(--bd);margin-top:8px;padding-top:6px}
+/* 03.12.2026 (foydalanuvchi: «tushunarsizroq yozilgan»): kataklar ustida «Ўзак ҳарфлари», ostida «… ف ع ل — ўлчов»; ta'rifdagi «•» qatorlari zich */
+.nm .nml{text-align:center;font-size:12.5px;line-height:1.4;color:var(--mu)}
+.nm .nml .ar{font-size:16px}
+.nm .nmr+.nml{margin:-4px 0 6px}
+.nm p.li{margin:1px 0 1px 10px;padding-left:10px;text-indent:-10px}
+.lg2 b.af{font-weight:600}
 /* shakl qanday yasalgani — oyna (#ysm, 03.12.2026): orqasi xira, o'rtada; qadamlar birdan; «Солимдан фарқи» — --oz rangida; jadvalda nuqta (.dif) */
 .tb2 td.f{position:relative}
 .tb2 td.f.dif::before,.ydot{content:"";position:absolute;top:6px;left:6px;width:7px;height:7px;border-radius:50%;background:var(--oz)}
@@ -467,7 +473,7 @@ function ssCard(m){
     return '<div data-i="'+i+'"'+(x[0]=='ms'?' class="ms"':'')+'><span class="ar">'+k.h+'</span><small>'+x[1]+'</small>'+(a?'<em class="asl">аслида <span class="aa">'+a+'</span></em>':'')+'</div>'}).join(''),
     c=q.match(/<span class="chd">([^<]*)<\/span>/);
   return '<div class="card ssg"><div class="ssh"><h3>Сарфи сағир</h3><button id="ssP">▶ Ўқиб бериш</button></div><div class="ssc" id="ssc"></div>'+
-    '<div class="lg2"><span><span class="ar af">يَـ</span> ўзакка қўшилган</span>'+(c?'<span><span class="ar"><span class="chd">'+c[1].replace(/‍/g,'')+'</span></span> ўзгарган ўзак ҳарфи</span>':'')+
+    '<div class="lg2"><span><b class="af">Тўқ сариқ</b> — ўзакка қўшилган ҳарфлар</span>'+(c?'<span><span class="ar"><span class="chd">'+c[1].replace(/‍/g,'')+'</span></span> ўзгарган ўзак ҳарфи</span>':'')+
     (ha?'<span><em class="asl">аслида</em> — ўзгаришдан олдин</span>':'')+'</div><div class="ssq">'+q+'</div>'+
     '<p class="lgd">Аввал шу шакллар ёдланади.'+(ha&&!TV&&m.dars&&m.dars.length?' Нима учун ўзгаргани — пастда, «Ўрганиш»да.':'')+'</p></div>';
 }
@@ -505,12 +511,12 @@ function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window
 function nomCard(m){
   if(!m.nom)return '';
   var r=m.r.split(''),H='ءأإؤئ',T=(m.dars||[]).filter(function(b){return b[0]=='Таърифи'})[0];
-  return '<div class="card nm"><div class="nmh"><b>Номи</b><span class="ar">'+m.nom[0]+'</span></div><div class="nmr">'+
+  return '<div class="card nm"><div class="nmh"><b>Номи</b><span class="ar">'+m.nom[0]+'</span></div><div class="nml">Ўзак ҳарфлари</div><div class="nmr">'+
     r.map(function(c,i){var h=H.indexOf(c)>=0;return '<div'+(h||c=='و'||c=='ي'||(i&&r[1]==r[2])?' class="h"':'')+'><span class="ar">'+(h?'ء':c)+'</span><small class="ar">'+'فعل'.charAt(i)+'</small></div>'}).join('')+
-    '</div>'+[].concat(m.nom[1]).map(function(p){   /* {mm:12} — shu namunaning jadvalidagi shakl (tur kaliti : qator) */
+    '</div><div class="nml">Остидаги <span class="ar">ف ع ل</span> — ўлчов (вазн)</div>'+[].concat(m.nom[1]).map(function(p){   /* {mm:12} — shu namunaning jadvalidagi shakl (tur kaliti : qator) */
       return '<p>'+arx(p.replace(/\{(\w+):(\d+)\}/g,function(_,K,i){return m.T[K]&&m.T[K][+i]!=null?P(m.T[K][+i],m.r):''}))+'</p>'}).join('')+
     (T?'<div class="nmt">'+T[1].filter(function(p){return p.indexOf('Намуна:')})   /* «Намуна: …» — o'zak kataklarda, asli sarfi sag'irda */
-      .map(function(p){return '<p>'+arx(p)+'</p>'}).join('')+'</div>':'')+'</div>'}
+      .map(function(p){return '<p'+(p.charAt(0)=='•'?' class="li"':'')+'>'+arx(p)+'</p>'}).join('')+'</div>':'')+'</div>'}
 function tpDraw(){
   var m=TP,g=groups().filter(function(x){return x.m==m})[0],n=1+g.v.length;
   $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+n+' та феъл · '+CUR.n+'</p></div></div>'+

@@ -40,3 +40,7 @@ re:tur oynasi faqat «Феъллар»dan|«Қоида»dagi (turlar )?ro'yxat(i
 «Ўрганиш» bilan birga yasaladi	sarf-reja 4.4, 5: «Сарф бўлими ҳақида» oynasi — yakuniy 7-bosqichda (03.12.2026)
 re:«Нима учун мабний\?» so'ralmaydi	23-savollar «Zanjir…» 4 va «Таржима йўналиши» 3: so'raladi, faqat guruh bilan (ustoz, 02.12.2026)
 re:Ibn Aqil sababi «Чуқур»da alohida karta bo'ladimi	23-savollar «Zanjir…» 4: yo'q — ustoz javobi (02.12.2026)
+re:checkout -b tayyor-	01-sayt-joylash «tayyor tizimi»: `git switch -c ish/<nom> origin/tayyor` + `ish.py boshla` (05.12.2026)
+re:push origin HEAD:tayyor-	01-sayt-joylash «tayyor tizimi»: tugagach `ish.py qosh` — umumiy `tayyor` tarmog'iga (05.12.2026)
+re:hamma `tayyor-\*` (birlashtirilib|bilan birga)	01-sayt-joylash «tayyor tizimi»: «joyla» — `tayyor` (+ eski `tayyor-*`) (05.12.2026)
+re:o'z `tayyor-<nomi?>` tarmog'i(da|ga)	01-sayt-joylash «tayyor tizimi»: har chat `ish/<nom>` da (05.12.2026)

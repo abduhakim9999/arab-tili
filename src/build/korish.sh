@@ -1,13 +1,16 @@
 #!/bin/bash
 # github.io ko'rish manzili (14.11.2026, foydalanuvchi qarori; docs/texnik.md 1): `gh-pages` tarmog'ini yasaydi —
-#   ildizda main (avvalgi github.io bilan bir xil), har bir tayyor-<nom> tarmog'i — tayyor/<nom>/ da, tayyor/ — ro'yxat.
+#   ildizda main (avvalgi github.io bilan bir xil), tayyor/ — ro'yxat. 05.12.2026 dan («tayyor tizimi», src/build/ish.py):
+#   tayyor/hammasi/ — `tayyor` tarmog'i (joylanadigan hamma ish birga), tayyor/<nom>/ — ish/<nom> (ISHLAR.md da ishda/tayyor bo'lsa)
+#   va eski tayyor-<nom> tarmoqlari (joylanmaganlari).
 #   Vercel'ga tegmaydi (gh-pages va tayyor-* Vercel'da yig'ilmaydi). Ko'rish sahifalari natijasi alohida (korish-shim.js).
 #   bash src/build/korish.sh          — yasaydi, push qilmaydi (tekshirish: KORISH_CHIQ=papka — fayllar shu papkaga ham chiqadi)
 #   bash src/build/korish.sh --push   — gh-pages ga push (.github/workflows/korish.yml ham shuni qiladi)
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 H=src/build
-git fetch -q --prune --depth=1 origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/tayyor-*:refs/remotes/origin/tayyor-*'
+git fetch -q --prune --depth=1 origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/tayyor*:refs/remotes/origin/tayyor*' \
+  '+refs/heads/ish/*:refs/remotes/origin/ish/*' '+refs/heads/ish-belgi:refs/remotes/origin/ish-belgi'
 
 TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
 export GIT_INDEX_FILE=$TMP/index
@@ -35,16 +38,36 @@ qoy "$(git show origin/main:sw.js | python3 $H/korish.py sw | git hash-object -w
 qoy "$(printf '' | git hash-object -w --stdin)" .nojekyll
 
 ROY=()
+# bitta tarmoqni tayyor/<nom>/ ga qo'yadi:  joy NOM REF HOLAT [XABAR]
+joy() {
+  local n=$1 r=$2 p="tayyor/$1/" f
+  git read-tree --prefix="$p" "$r"
+  olib "$p"
+  for f in $(git ls-files -- "$p" | grep '\.html$'); do
+    qoy "$(git show "$r:${f#$p}" | python3 $H/korish.py shim "$n" | git hash-object -w --stdin)" "$f"
+  done
+  ROY+=("$n"$'\t'"$(TZ=Asia/Tashkent git log -1 --format=%cd --date=format:'%d.%m %H:%M' "$r")"$'\t'"${4:-$(git log -1 --format=%s "$r")}"$'\t'"$3")   # TAB bilan: xabarda «:» bo'ladi
+}
+
+# 1) tayyor — «joyla»da saytga chiqadigan holat (main bilan farqi bo'lsa)
+if git rev-parse -q --verify origin/tayyor >/dev/null && [ "$(git rev-parse 'origin/tayyor^{tree}')" != "$(git rev-parse 'origin/main^{tree}')" ]; then
+  joy hammasi origin/tayyor joylanadi "Ҳамма тайёр ишлар бирга — «жойла»да сайтга шу чиқади"
+fi
+
+# 2) ish/<nom> — ISHLAR.md (ish-belgi) da «ishda» / «tayyor» / «patch» bo'lsa
+ISHLAR=$(git show origin/ish-belgi:ISHLAR.md 2>/dev/null || true)
+holat() { awk -F'|' -v n="$1" '{a=$2; b=$3; gsub(/^ +| +$/,"",a); gsub(/^ +| +$/,"",b)} a==n {print b; exit}' <<< "$ISHLAR"; }
+for r in $(git for-each-ref --format='%(refname:strip=3)' 'refs/remotes/origin/ish/'); do
+  n=${r#ish/}; h=$(holat "$n")
+  case "$h" in ishda|tayyor|patch) joy "$n" "origin/$r" "$h" ;; *) echo "$r — ro'yxatda faol emas (${h:-—}), ko'rsatilmaydi" ;; esac
+done
+
+# 3) eski tayyor-<nom> tarmoqlari (05.12.2026 gacha) — joylanmaganlari
 for r in $(git for-each-ref --format='%(refname:strip=3)' 'refs/remotes/origin/tayyor-*'); do
   if birlashgan "$r"; then echo "$r — main'ga qo'shilgan, ko'rsatilmaydi"; continue; fi
   if joylangan "$r"; then echo "$r — saytga chiqqan (joylangan.txt), ko'rsatilmaydi"; continue; fi
-  n=${r#tayyor-}; p="tayyor/$n/"
-  git read-tree --prefix="$p" "origin/$r"
-  olib "$p"
-  for f in $(git ls-files -- "$p" | grep '\.html$'); do
-    qoy "$(git show "origin/$r:${f#$p}" | python3 $H/korish.py shim "$n" | git hash-object -w --stdin)" "$f"
-  done
-  ROY+=("$n"$'\t'"$(TZ=Asia/Tashkent git log -1 --format=%cd --date=format:'%d.%m %H:%M' "origin/$r")"$'\t'"$(git log -1 --format=%s "origin/$r")")   # TAB bilan: xabarda «:» bo'ladi
+  [ -n "$(git ls-files -- "tayyor/${r#tayyor-}/" | head -1)" ] && { echo "$r — tayyor/${r#tayyor-}/ band (ish/ bor), ko'rsatilmaydi"; continue; }
+  joy "${r#tayyor-}" "origin/$r" eski
 done
 qoy "$(python3 $H/korish.py royxat "${ROY[@]}" | git hash-object -w --stdin)" tayyor/index.html
 

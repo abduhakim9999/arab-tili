@@ -140,6 +140,7 @@ Umumiy (Shazal-arf, aniq): muzoaf faqat 1-, 2-, 4-boblardan; noqis 5-bobdan tash
 - «мазид» (Janohdagi «мазийд» emas), «рубоъий», «сулосий», «эълол», «сийға»; turlar: «солим», «маҳмуз», «музоъаф», «мисол», «ажваф», «ноқис», «лафиф» (maqrun), «мултавий» (= lafif mafruq; sahifada ikkalasi: «лафиф мафруқ (мултавий)»).
 - **Bir xil til** (05.12.2026, 3.13 «Muvofiqlashtirish»): «ўзак ҳарфи» (kitobda «аслий ҳарф»), «қўшимча ҳарф» (kitobda «зоид»), «вазн» (= «ўлчов»), «иллат ҳарфи», «саҳиҳ ҳарф»; kitob atamasi faqat birinchi uchrashda, qavsda (1-dars).
 - **«қисм»** (05.12.2026, foydalanuvchi: «Ha») — fe'lning yetti xili sahifada «қисм» deyiladi, «тур» emas (Bodariy: «етти қисм»; 3.13). Guruhlar: «Саҳиҳ», «Мўътал» (Bekpo'lat yozuvi). Birinchi qism — «солим» («саҳиҳ» — guruh nomi; Bodariy va «Мароҳ»dagi «саҳиҳ» qismi = solim).
+- **Arabcha birinchi** (05.12.2026, foydalanuvchi: «maqsad arab tilini o'rganish bo'lsa, birinchi navbatda arab tili bilan yozilgani, keyin tarjimasi yozilgani yaxshi emasmi?» → «Ha, shunday qil»): grammatika atamasi sarlavha yoki ro'yxat qatorida turganda — arabcha nomi katta (to'liq harakat bilan), ostida kichik — o'zbekcha nomi va ma'nosi (papkalar, mazid boblar — masdar nomi, «Ўрганиш» darslari, qismlar, qism oynasi, «Қоида» va «Феъллар» ro'yxati). Interfeys (yorliq, tugma, izoh, mashq savoli) — o'zbekcha. Hali qurilmagan mazid boblar ham arabcha nom bilan, ostida «… боби · тез орада».
 - Kelgusi atamalar ham avval «Татбиқ» va `claude/grammatika.md` dagi yozuvga, u yerda yo'q bo'lsa Bodariy/Janohga moslanadi.
 
 ### 3.7. Hamza imlosi

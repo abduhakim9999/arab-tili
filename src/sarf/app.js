@@ -63,7 +63,7 @@ function stopSay(){clearTimeout(AUt);cancelAnimationFrame(RAF);clearInterval(TCK
 var DN=0;
 function darsBlok(){var D=DATA.darslar,dn=ST.dars||{},n=D.l.length;
   var h='<p class="note pp">'+D.jami+' дарс · асослардан бошлаб</p><div>';   /* «Ўрганиш» yorlig'i (05.12.2026) — sarlavha yorliqning o'zi */
-  D.l.forEach(function(L){h+='<a class="it" href="#d'+L.n+'"><div class="nb">'+L.n+'</div><div class="md"><b class="dt">'+L.t+'</b><small>'+L.s+'</small>'+
+  D.l.forEach(function(L){h+='<a class="it" href="#d'+L.n+'"><div class="nb">'+L.n+'</div><div class="md">'+A(L.ar)+'<small><b>'+L.t+'</b> · '+L.s+'</small>'+
     (dn[L.n]?'<span class="pg ok">✓ Ўтилди</span>':'<span class="pg">Очиқ</span>')+'</div></a>'});
   if(D.jami>n)h+='<div class="it lk"><div class="nb">'+(n+1)+'–<br>'+D.jami+'</div><div class="md"><b class="dt">'+(n+1)+'–'+D.jami+'-дарслар</b><small>тез орада</small></div></div>';
   return h+'</div>'}
@@ -75,12 +75,12 @@ function ozk(r){var H='ءأإؤئ',a=r.split('');
 function daraxt(){var X=DATA.darslar.daraxt;
   function bx(a,c){return '<div class="dx '+c+'"><b>'+a[0]+'</b><small>'+a[1]+'</small>'+a[2].map(function(t){return '<p>'+t+'</p>'}).join('')+'</div>'}
   return '<p><b>1-савол.</b> '+arx(X.q)+'</p><div class="dxg">'+bx(X.yoq,'y')+bx(X.bor,'b')+'</div>'}
-function qrow(x,n,mn,c){return '<a class="qr'+(c||'')+'" href="#'+x.id+'/q-'+x.t+'">'+ozk(x.r)+'<div class="qn"><b>'+n+'</b><small>«'+mn+'» · '+A(x.f)+'</small></div><span class="tg">›</span></a>'}
+function qrow(x,n,ar,mn,c){return '<a class="qr'+(c||'')+'" href="#'+x.id+'/q-'+x.t+'">'+ozk(x.r)+'<div class="qn"><b class="ar">'+ar+'</b><small>'+n+' · «'+mn+'» · '+A(x.f)+'</small></div><span class="tg">›</span></a>'}
 function qismlar(){var Q=DATA.darslar.qism;
-  return Q.map(function(g,gi){return '<div class="card qg"><div class="qgh"><b>'+g.g+' — '+g.rows.length+' қисм</b><small>'+g.gi+'</small></div>'+
-    g.rows.map(function(r){if(r.it.length==1)return qrow(r.it[0],r.n,r.mn);
-      return '<div class="qr hd"><div class="qn"><b>'+r.n+'</b><small>«'+r.mn+'» · иккита иллат ҳарфи, икки хили бор:</small></div></div>'+
-        r.it.map(function(x){return qrow(x,x.tn,x.mn,' sub')}).join('')}).join('')+
+  return Q.map(function(g,gi){return '<div class="card qg"><div class="qgh"><b class="ar">'+g.ar+'</b><small><b>'+g.g+' — '+g.rows.length+' қисм</b> · '+g.gi+'</small></div>'+
+    g.rows.map(function(r){if(r.it.length==1)return qrow(r.it[0],r.n,r.ar,r.mn);
+      return '<div class="qr hd"><div class="qn"><b class="ar">'+r.ar+'</b><small>'+r.n+' · «'+r.mn+'» · иккита иллат ҳарфи, икки хили бор:</small></div></div>'+
+        r.it.map(function(x){return qrow(x,x.tn,x.ar,x.mn,' sub')}).join('')}).join('')+
     (gi==Q.length-1?'<p class="note">Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>':'')+'</div>'}).join('')}
 function dars(n){
   var D=DATA.darslar,L=D.l.filter(function(x){return x.n==n})[0];if(!L)return home();
@@ -109,8 +109,8 @@ function dars(n){
       '<div class="op">'+shuffle(q[2].map(function(t,j){return [t,j]})).map(function(x){return '<button data-ok="'+(x[1]?0:1)+'" onclick="dmA(this,'+i+')">'+arx(x[0])+'</button>'}).join('')+'</div>'+
       '<div class="ex" hidden>'+arx(q[3])+'</div></div>'}).join('')+'<div id="dmd">'+(ST.dars&&ST.dars[n]?'<p class="dmf">✓ Ўтилган дарс</p>':'')+'</div></div>';
   var nx=D.l.filter(function(x){return x.n==n+1})[0];
-  o+=nx?'<a class="sbtn full" href="#d'+nx.n+'">Кейинги дарс: '+nx.t+' ›</a>':'<a class="sbtn full ln" href="#">Бош саҳифа</a>';
-  $('#app').innerHTML='<div class="top"><a class="bk" href="#">‹</a><div class="tt"><h1>'+n+'-дарс · '+L.t+'</h1><p>'+A(L.ar)+' · Ўрганиш</p></div></div>'+o;
+  o+=nx?'<a class="sbtn full" href="#d'+nx.n+'">Кейинги дарс: '+A(nx.ar)+' ›</a>':'<a class="sbtn full ln" href="#">Бош саҳифа</a>';
+  $('#app').innerHTML='<div class="top"><a class="bk" href="#">‹</a><div class="tt"><h1>'+A(L.ar)+'</h1><p>'+n+'-дарс · '+L.t+' · Ўрганиш</p></div></div>'+o;
 }
 function dmA(b,i){var w=$('#dmi'+i);if(!w||w.classList.contains('dn'))return;w.classList.add('dn');
   var ok=b.getAttribute('data-ok')=='1';b.classList.add(ok?'ok':'no');
@@ -153,16 +153,16 @@ function papkalar(){
   var P=ST.pap||{};
   function op(k,d){return (P[k]!=null?P[k]:d)?' open':''}
   function lk(x){var n=/^\d/.test(x[0]);   /* mujarrad: raqam + namuna; mazid/ruboiy: masdar nomi + vazn, namunasi kichik */
-    return '<div class="it lk">'+(n?'<div class="nb">'+x[0].replace('-','-<br>')+'</div>':'')+'<div class="md">'+(n?'':'<b class="dt">'+x[0]+'</b>')+A(n?x[2]:x[1])+'<small class="vz">'+A(n?x[1]:x[2])+' · тез орада</small></div></div>'}
+    return '<div class="it lk">'+(n?'<div class="nb">'+x[0].replace('-','-<br>')+'</div>':'')+'<div class="md">'+(n?A(x[2])+'<small class="vz">'+A(x[1])+' · тез орада</small>':A(x[3])+'<small class="vz">'+A(x[1])+' · '+A(x[2])+'</small><small>'+x[0]+' · тез орада</small>')+'</div></div>'}
   function pap(g,lev){
-    var h='<details class="pap'+(lev?' ic':'')+'" data-k="'+g.k+'"'+op(g.k,g.k=='sm')+'><summary><span class="pt"><b>'+g.n+'</b><small class="ar">'+g.ar+'</small></span><span class="pc">'+(g.s||(g.b||[]).length)+' боб</span></summary><div class="pb">';
+    var h='<details class="pap'+(lev?' ic':'')+'" data-k="'+g.k+'"'+op(g.k,g.k=='sm')+'><summary><span class="pt"><b class="ar">'+g.ar+'</b><small>'+g.n+(g.m?' · '+g.m:'')+'</small></span><span class="pc">'+(g.s||(g.b||[]).length)+' боб</span></summary><div class="pb">';
     if(g.k=='sm')LS.forEach(function(L){var p=ST[L.id]||{},nv=L.verbs.length+L.models.length;
       h+='<a class="it" href="#'+L.id+'"><div class="nb">'+L.n.replace('-','-<br>')+'</div><div class="md">'+A(L.m)+'<small class="vz">'+A(L.ar)+'</small>'+
         '<small>'+nv+' феъл · '+qsoni(L)+' қисм</small>'+(p.best!=null?'<span class="pg">Машқ: '+p.best+'%</span>':'<span class="pg">Очиқ</span>')+'</div></a>'});
     (g.b||[]).forEach(function(x){h+=lk(x)});
     (g.sub||[]).forEach(function(x){h+=pap(x,1)});
     return h+'</div></details>'}
-  return '<p class="note pp">22 боб · '+A('أَبْوَابُ الْفِعْلِ')+'</p>'+DATA.papka.map(function(g){return pap(g,0)}).join('')}
+  return '<p class="note pp">'+A('أَبْوَابُ الْفِعْلِ')+' · 22 боб</p>'+DATA.papka.map(function(g){return pap(g,0)}).join('')}
 function search(q,el){
   q=q.trim();if(!q){el.innerHTML='';return}
   var b=bare(q),lo=q.toLowerCase(),res=[];
@@ -213,12 +213,12 @@ function rule(el){
 /* ---------- bobdagi turlar ro'yxati (02.12.2026, docs/sarf-reja.md 3.2, 3.5): qaysi tur keladi, qaysisi kelmaydi.
    Keladigan tur bosilsa — «Феъллар»dagi o'sha tur oynasi (tpOpen; bitta oyna, ikki kirish). 03.12.2026 kun bo'yi bosilmasdi; kechqurun foydalanuvchi:
    «ikkita bir xil joy, bittasida bosiladi, bittasida bosilmaydigan bo'lib turibdi» → «Qil». ---------- */
-function qGr(sahih,prev){var g=sahih?'s':'m';return prev==g?'':'<div class="trg">'+(sahih?'Саҳиҳ <small>— ўзагида иллат ҳарфи йўқ</small>':'Мўътал <small>— ўзагида иллат ҳарфи бор</small>')+'</div>'}   /* 05.12.2026, 3.13 */
+function qGr(sahih,prev){var g=sahih?'s':'m';return prev==g?'':'<div class="trg">'+(sahih?A('اَلصَّحِيحُ')+' Саҳиҳ <small>— ўзагида иллат ҳарфи йўқ</small>':A('اَلْمُعْتَلُّ')+' Мўътал <small>— ўзагида иллат ҳарфи бор</small>')+'</div>'}   /* 05.12.2026, 3.13 */
 function turlar(){var pg='';
   return '<div class="trl">'+(CUR.tur||[]).map(function(t){var sh=/^(Солим|Маҳмуз|Музоъаф)/.test(t[0]),gh=qGr(sh,pg);pg=sh?'s':'m';
     var m=t[1]&&CUR.models.filter(function(x){return x.r==t[1]})[0];
-    if(m)return gh+'<div class="tr go" onclick="tpOpen('+CUR.models.indexOf(m)+')"><div class="tn">'+t[0]+'<small>'+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div><span class="tg">›</span></div>';
-    return gh+'<div class="tr no"><div class="tn">'+t[0]+'</div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div><p class="note" style="margin:6px 2px 0">Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>';
+    if(m)return gh+'<div class="tr go" onclick="tpOpen('+CUR.models.indexOf(m)+')"><div class="tn">'+(t[3]?A(t[3]):t[0])+'<small>'+t[0]+' · '+esc(m.mn)+'</small></div><div class="tv ar">'+v3(m)+'</div><span class="tg">›</span></div>';
+    return gh+'<div class="tr no"><div class="tn">'+(t[3]?A(t[3]):t[0])+'<small>'+t[0]+'</small></div><div class="tx">'+(t[2]?arw(t[2]):'бу бобдан келмайди')+'</div></div>'}).join('')+'</div><p class="note" style="margin:6px 2px 0">Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>';
 }
 /* ---------- tur oynasi va sarfi sag'ir (docs/sarf-reja.md 3.5): namunaning 12 narsasidan birinchi shakl + masdar, Bodariy tartibida
    (nahiy — hozir, لَا تَضْرِبْ). Kataklarda, har shakl tagida nomi; katak bosilsa — o'qiladi va shu shaklning to'liq tuslanishi (sarfi kabir) ochiladi.
@@ -276,7 +276,7 @@ function tpOpen(mi){var m=CUR.models[mi];if(!m)return;ssStop();if(!TP)TPY=window
 function nomCard(m){
   if(!m.nom)return '';
   var r=m.r.split(''),H='ءأإؤئ',T=(m.dars||[]).filter(function(b){return b[0]=='Таърифи'})[0];
-  return '<div class="card nm"><div class="nmh"><b>Номи</b><span class="ar">'+m.nom[0]+'</span></div><div class="nml">Ўзак ҳарфлари</div><div class="nmr">'+
+  return '<div class="card nm"><div class="nmh"><b>Номи</b><span class="nmu">'+m.tn+'</span></div><div class="nml">Ўзак ҳарфлари</div><div class="nmr">'+
     r.map(function(c,i){var h=H.indexOf(c)>=0;return '<div'+(h||c=='و'||c=='ي'||(i&&r[1]==r[2])?' class="h"':'')+'><span class="ar">'+(h?'ء':c)+'</span><small class="ar">'+'فعل'.charAt(i)+'</small></div>'}).join('')+
     '</div><div class="nml">Остидаги <span class="ar">ف ع ل</span> — ўлчов (вазн)</div>'+[].concat(m.nom[1]).map(function(p){   /* {mm:12} — shu namunaning jadvalidagi shakl (tur kaliti : qator) */
       return '<p>'+arx(p.replace(/\{(\w+):(\d+)\}/g,function(_,K,i){return m.T[K]&&m.T[K][+i]!=null?P(m.T[K][+i],m.r):''}))+'</p>'}).join('')+
@@ -284,7 +284,7 @@ function nomCard(m){
       .map(function(p){return '<p'+(p.charAt(0)=='•'?' class="li"':'')+'>'+arx(p)+'</p>'}).join('')+'</div>':'')+'<p class="nml nmd"><a href="#d2">Ўзак ва иллат ҳарфи — 2-дарс</a> · <a href="#d3">Етти қисм — 3-дарс</a></p></div>'}
 function tpDraw(){
   var m=TP,g=groups().filter(function(x){return x.m==m})[0],n=1+g.v.length;
-  $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+m.tn+'</h1><p>'+n+' та феъл · '+CUR.n+'</p></div></div>'+
+  $('#tp').innerHTML='<div class="top"><a class="bk" href="#" onclick="tpClose();return false">‹</a><div class="tt"><h1>'+A(m.nom?m.nom[0]:m.tn)+'</h1><p>'+m.tn+' · '+n+' та феъл · '+CUR.n+'</p></div></div>'+
     nomCard(m)+ssCard(m)+drs(m)+
     '<section class="grp"><div class="gh"><div class="gt"><span class="gn">'+tqn(m)+' феъллар</span><span class="gc">'+n+' та феъл</span></div><p class="gp">Феълни босинг — сарфи сағири очилади.</p></div>'+
     '<div class="vls">'+vrow(m,'tvOpen(0,'+g.mi+')',1)+g.v.map(function(x){return vrow(x[0],'tvOpen(1,'+x[1]+')')}).join('')+'</div></section>';
@@ -440,7 +440,7 @@ function feellar(el){
   $('#q2').oninput=function(){if(this.value.trim())search(this.value,$('#vl'));else list()};
   function list(){
     var pg='';$('#vl').innerHTML='<div class="tkl">'+G.map(function(g){var sh=/^(salim|mudoaf|mahmuz)/.test(g.m.t),gh=qGr(sh,pg);pg=sh?'s':'m';
-      return gh+'<div class="tk" onclick="tpOpen('+g.mi+')"><div class="tn">'+g.tn+'<small>'+(1+g.v.length)+' та феъл</small></div><div class="tv ar">'+v3(g.m)+'</div><span class="tg">›</span></div>'}).join('')+'</div>'+
+      return gh+'<div class="tk" onclick="tpOpen('+g.mi+')"><div class="tn"><span class="ar">'+(g.m.nom?g.m.nom[0]:g.tn)+'</span><small>'+g.tn+' · '+(1+g.v.length)+' та феъл</small></div><div class="tv ar">'+v3(g.m)+'</div><span class="tg">›</span></div>'}).join('')+'</div>'+
       '<p class="note c">Жами '+tot+' та феъл. Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>';
   }
   list();

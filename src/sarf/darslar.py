@@ -118,10 +118,10 @@ DARAXT = dict(
 
 # Yetti qism: guruh, izohi, [(qism nomi, [tur kodlari])]. Namunasi — birinchi bob jadvalidan (b1, bo'lmasa b2);
 # ma'nosi — `nom.py` dagi birinchi «…» (bitta joy); lafifning ikki xili — kodlari bo'yicha alohida qator.
-QISM = [
- ('Саҳиҳ', 'ўзагида иллат ҳарфи йўқ', [('Солим', ['salim']), ('Маҳмуз', ['mahmuz_f']), ('Музоъаф', ['mudoaf'])]),
- ('Мўътал', 'ўзагида иллат ҳарфи бор', [('Мисол', ['misol_w']), ('Ажваф', ['ajvaf_y']), ('Ноқис', ['noqis_y']),
-                                         ('Лафиф', ['lafif_m', 'lafif_f'])]),
+QISM = [   # (guruh, arabcha, izohi, [(qism, arabcha, [tur kodlari])]) — 05.12.2026 dan sahifada arabcha birinchi (docs/sarf-reja.md 3.6)
+ ('Саҳиҳ', 'اَلصَّحِيحُ', 'ўзагида иллат ҳарфи йўқ', [('Солим', 'سَالِمٌ', ['salim']), ('Маҳмуз', 'مَهْمُوزٌ', ['mahmuz_f']), ('Музоъаф', 'مُضَاعَفٌ', ['mudoaf'])]),
+ ('Мўътал', 'اَلْمُعْتَلُّ', 'ўзагида иллат ҳарфи бор', [('Мисол', 'مِثَالٌ', ['misol_w']), ('Ажваф', 'أَجْوَفُ', ['ajvaf_y']), ('Ноқис', 'نَاقِصٌ', ['noqis_y']),
+                                                       ('Лафиф', 'لَفِيفٌ', ['lafif_m', 'lafif_f'])]),
 ]
 # «Иккинчи номлари» qatori — shu turlarning `nom.py` dagi «Яна бир номи» abzaslari
 NOMLAR = [('Музоъаф', 'mudoaf'), ('Ажваф', 'ajvaf_y'), ('Ноқис', 'noqis_y'), ('Лафиф мафруқ', 'lafif_f')]

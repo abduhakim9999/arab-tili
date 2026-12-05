@@ -1249,3 +1249,27 @@ document.addEventListener('click', function (e) {
   hammasi();
   if (window.MutationObserver) new MutationObserver(hammasi).observe(p2, { childList: true, subtree: true });
 })();
+
+/* KOMPYUTER — dars sahifasi (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»):
+   keng oyna (≥1000px) + sichqoncha — html.kd (shell.css): so'z bir bosilganda izohi o'ngdagi panelda (op), oyna ochilmaydi, sahifa siljimaydi (zoVis);
+   uzoq bosish, ‹ ›, ✕ — avvalgidek. Telefon, planshet — o'zgarmaydi. */
+(function () {
+  var tx = document.getElementById('tx'), H = document.documentElement;
+  if (!tx || !document.getElementById('sh') || typeof window.op !== 'function' || !window.matchMedia) return;
+  var mq = matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
+  function q() { H.classList.toggle('kd', mq.matches); }
+  q();
+  if (mq.addEventListener) mq.addEventListener('change', q); else if (mq.addListener) mq.addListener(q);
+  var zv = window.zoVis;
+  window.zoVis = function (el) { if (!H.classList.contains('kd') && zv) return zv(el); };
+  var d = null;
+  tx.addEventListener('pointerdown', function (e) {
+    var s = e.target.closest && e.target.closest('.ws span[data-i]');
+    d = s && e.button === 0 ? { s: s, x: e.clientX, y: e.clientY, t: Date.now() } : null;
+  }, true);
+  tx.addEventListener('pointerup', function (e) {
+    var a = d; d = null;
+    if (!a || !H.classList.contains('kd') || Date.now() - a.t > 440 || Math.abs(e.clientX - a.x) > 10 || Math.abs(e.clientY - a.y) > 10) return;
+    setTimeout(function () { try { window.op(a.s); } catch (x) {} }, 0);
+  });
+})();

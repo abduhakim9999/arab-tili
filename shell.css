@@ -307,3 +307,19 @@ html.til-ar .zo-uz,html:not(.til-ar) .zo-ar{display:none}
 #tx .svq.och .svq-i{display:block;animation:svqIn .28s ease-out}
 @keyframes svqIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){#tx .svq.och .svq-i{animation:none}#tx .svq-b,#tx .svq-b svg{transition:none}}
+
+/* KOMPYUTER — dars sahifasi (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»). html.kd — shell.js qo'yadi
+   (keng oyna ≥1000px + sichqoncha). Matn chapda (--kM), o'ngda doimiy so'z paneli (#sh, --kP); bosilgan so'z izohi shu yerda, oyna ochilmaydi.
+   «Луғат» / «Эъроб» yorlig'ida panel yo'q — ustun o'rtada. Foizlar: oqimdagida — body eni, fixed'da — oyna eni (ikkalasi bir xil). */
+html.kd{--kG:min(1180px,calc(100% - 48px));--kP:380px;--kM:calc(var(--kG) - var(--kP) - 24px);--kL:calc((100% - var(--kG)) / 2);--fs:25px}
+html.kd body:has(#p1.hide){--kL:calc((100% - var(--kM)) / 2)}
+html.kd .w{max-width:none;width:var(--kM);margin-left:var(--kL);margin-right:0;box-sizing:border-box}
+html.kd .tr{font-size:16px}
+html.kd .pbar,html.kd .tgbar,html.kd body:not(.lo2) .tabs{left:var(--kL);right:auto;width:var(--kM);max-width:none;margin:0!important}
+html.kd #sh{display:block;position:fixed;inset:auto;top:16px;bottom:16px;left:calc(var(--kL) + var(--kM) + 24px);width:var(--kP);background:none;z-index:12!important}
+html.kd body:has(#p1.hide) #sh{display:none}
+html.kd #sh.on{animation:none}
+html.kd #sh .sheet{max-width:none;width:100%;height:100%;max-height:none;margin:0;border-radius:18px;border:1px solid var(--bd);box-shadow:var(--sh);box-sizing:border-box;animation:none!important}
+html.kd #sh:not(.on) .sheet>*{display:none}
+html.kd #sh:not(.on) .sheet::before{content:"Сўзни босинг — изоҳи шу ерда чиқади";display:block;margin-top:38%;padding:0 28px;text-align:center;color:var(--mu);font-size:15px;line-height:1.6}
+html.kd:lang(ru) #sh:not(.on) .sheet::before{content:"Нажмите на слово — пояснение появится здесь"}

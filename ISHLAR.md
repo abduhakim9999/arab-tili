@@ -7,6 +7,7 @@ Oxirgi joylash: v375 · 05.12.2026 20:18 · tayyor 2ee44a5ae3b926e7f1b05ccdacace
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| yak-tarjima | ishda | 05.12.2026 21:57 | «Боб якуни»: таржима саволларида гап таржимаси жавобни очмасин | src/build/ajrat.py | — |
 | fa-va-kontekst | tayyor | 05.12.2026 21:03 | Эъроб: фа/ва билан бошланиб контекстсиз қолган саволларни текшириш ва тўғрилаш | src/build/savol-tuzatish.json | — |
 | kompyuter-korinish | tayyor | 05.12.2026 21:17 | Kompyuterda kattaroq ko'rinish: keng ekranda sahifa ram.html ichida kattalashtirilib ochiladi | tg.js | — |
 | sarf-etti-qism | joylandi v375 | 05.12.2026 20:18 | Sarf: «Етти қисм» nomi va kirish darslari (reja + maket) | docs/sarf-reja.md | — |

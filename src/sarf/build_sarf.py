@@ -47,13 +47,33 @@ LESSONS = [
  build_lesson('b2', D2, _U, D2.LAZIM, dict(n='2-боб', ar='فَعَلَ – يَفْعُلُ', m='نَصَرَ – يَنْصُرُ', uz='Сулосий мужаррад · мозийда фатҳа, музорийда замма',
       qmu='2-бобда музорийнинг «айн»и заммали', qamr='Музорийда «айн» заммали бўлгани учун амрнинг ҳамзаси ҳам заммали')),
 ]
-PLAN = [  # keyingi darslar (hali yopiq)
- ['Сулосий мужаррад', [['3-боб', 'فَعَلَ – يَفْعَلُ', 'فَتَحَ – يَفْتَحُ'],
-                       ['4-боб', 'فَعِلَ – يَفْعَلُ', 'سَمِعَ – يَسْمَعُ'], ['5-боб', 'فَعِلَ – يَفْعِلُ', 'حَسِبَ – يَحْسِبُ'],
-                       ['6-боб', 'فَعُلَ – يَفْعُلُ', 'كَرُمَ – يَكْرُمُ']]],
- ['Сулосий мазийд', [['12 боб', 'أَفْعَلَ، فَعَّلَ، فَاعَلَ …', '']]],
- ['Рубоъий мужаррад ва мазийд', [['4 боб', 'فَعْلَلَ، تَفَعْلَلَ …', '']]],
+# «Боблар» yorlig'i — 22 bob papkalari (05.12.2026, docs/sarf-reja.md 3.1). Ochiq boblar (LESSONS) sulosiy mujarrad papkasida birinchi turadi;
+# qolganlari — «тез орада» qatorlari: [nomi, vazn (moziy – muzoriy), namuna(, arabcha nomi)]; papkada m — o'zbekcha ma'nosi (05.12.2026: atama
+# arabcha birinchi, ostida o'zbekcha nomi va ma'nosi — docs/sarf-reja.md 3.6). Mujarrad — raqam bilan (Buxoro tartibi, 3.1); mazid va ruboiy —
+# masdar nomi bilan, raqamsiz (kitoblarda tartibi har xil), ichki tartib — «Жаноҳ ут-толиб» 7-dars (qo'shilgan harf soni bo'yicha).
+# Masdar nomlarining o'zbekcha yozilishi: Ифъол, Тафъил, Муфоъала, Ифтиъол, Тафаъъул, Тафоъул, Истифъол — Janoh/Bodariyda bor; qolganlari
+# arabcha masdardan shu qolipda o'girilgan (tekshirilmagan — mazid bobi yasalganda Bodariy, Janoh bilan solishtiriladi).
+PAPKA = [
+ dict(k='sm', n='Сулосий мужаррад', m='уч ҳарфли, қўшимчасиз', ar='اَلثُّلَاثِيُّ الْمُجَرَّدُ', s=6, b=[
+   ['3-боб', 'فَعَلَ – يَفْعَلُ', 'فَتَحَ – يَفْتَحُ'], ['4-боб', 'فَعِلَ – يَفْعَلُ', 'سَمِعَ – يَسْمَعُ'],
+   ['5-боб', 'فَعِلَ – يَفْعِلُ', 'حَسِبَ – يَحْسِبُ'], ['6-боб', 'فَعُلَ – يَفْعُلُ', 'كَرُمَ – يَكْرُمُ']]),
+ dict(k='sz', n='Сулосий мазид', m='уч ҳарфли, қўшимчали', ar='اَلثُّلَاثِيُّ الْمَزِيدُ فِيهِ', s=12, sub=[
+   dict(k='sz1', n='Бир ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفٍ وَاحِدٍ', b=[
+     ['Ифъол боби', 'أَفْعَلَ – يُفْعِلُ', 'أَكْرَمَ', 'بَابُ الْإِفْعَالِ'], ['Тафъил боби', 'فَعَّلَ – يُفَعِّلُ', 'صَرَّفَ', 'بَابُ التَّفْعِيلِ'], ['Муфоъала боби', 'فَاعَلَ – يُفَاعِلُ', 'قَاتَلَ', 'بَابُ الْمُفَاعَلَةِ']]),
+   dict(k='sz2', n='Икки ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفَيْنِ', b=[
+     ['Инфиъол боби', 'اِنْفَعَلَ – يَنْفَعِلُ', 'اِنْكَسَرَ', 'بَابُ الِانْفِعَالِ'], ['Ифтиъол боби', 'اِفْتَعَلَ – يَفْتَعِلُ', 'اِجْتَمَعَ', 'بَابُ الِافْتِعَالِ'],
+     ['Тафаъъул боби', 'تَفَعَّلَ – يَتَفَعَّلُ', 'تَعَلَّمَ', 'بَابُ التَّفَعُّلِ'], ['Тафоъул боби', 'تَفَاعَلَ – يَتَفَاعَلُ', 'تَبَاعَدَ', 'بَابُ التَّفَاعُلِ'],
+     ['Ифъилол боби', 'اِفْعَلَّ – يَفْعَلُّ', 'اِحْمَرَّ', 'بَابُ الِافْعِلَالِ']]),
+   dict(k='sz3', n='Уч ҳарф қўшилган', ar='اَلْمَزِيدُ بِثَلَاثَةِ أَحْرُفٍ', b=[
+     ['Ифъийлол боби', 'اِفْعَالَّ – يَفْعَالُّ', 'اِحْمَارَّ', 'بَابُ الِافْعِيلَالِ'], ['Истифъол боби', 'اِسْتَفْعَلَ – يَسْتَفْعِلُ', 'اِسْتَخْرَجَ', 'بَابُ الِاسْتِفْعَالِ'],
+     ['Ифъийъол боби', 'اِفْعَوْعَلَ – يَفْعَوْعِلُ', 'اِحْدَوْدَبَ', 'بَابُ الِافْعِيعَالِ'], ['Ифъиввол боби', 'اِفْعَوَّلَ – يَفْعَوِّلُ', 'اِجْلَوَّذَ', 'بَابُ الِافْعِوَّالِ']])]),
+ dict(k='rm', n='Рубоъий мужаррад', m='тўрт ҳарфли, қўшимчасиз', ar='اَلرُّبَاعِيُّ الْمُجَرَّدُ', s=1, b=[['Фаълала боби', 'فَعْلَلَ – يُفَعْلِلُ', 'دَحْرَجَ', 'بَابُ الْفَعْلَلَةِ']]),
+ dict(k='rz', n='Рубоъий мазид', m='тўрт ҳарфли, қўшимчали', ar='اَلرُّبَاعِيُّ الْمَزِيدُ فِيهِ', s=3, sub=[
+   dict(k='rz1', n='Бир ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفٍ وَاحِدٍ', b=[['Тафаълул боби', 'تَفَعْلَلَ – يَتَفَعْلَلُ', 'تَدَحْرَجَ', 'بَابُ التَّفَعْلُلِ']]),
+   dict(k='rz2', n='Икки ҳарф қўшилган', ar='اَلْمَزِيدُ بِحَرْفَيْنِ', b=[
+     ['Ифъинлол боби', 'اِفْعَنْلَلَ – يَفْعَنْلِلُ', 'اِحْرَنْجَمَ', 'بَابُ الِافْعِنْلَالِ'], ['Ифъиллол боби', 'اِفْعَلَلَّ – يَفْعَلِلُّ', 'اِقْشَعَرَّ', 'بَابُ الِافْعِلَّالِ']])]),
 ]
+assert sum(g['s'] for g in PAPKA) == 22 and all(g['s'] == len(g.get('b', [])) + (len(LESSONS) if g['k'] == 'sm' else 0) + sum(len(x['b']) for x in g.get('sub', [])) for g in PAPKA)
 AUD = json.load(open(os.path.join(HERE, 'audio.json'))) if os.path.exists(os.path.join(HERE, 'audio.json')) else {}
 import shutil
 _od = os.path.dirname(sys.argv[1]) if len(sys.argv) > 1 else '/home/claude/arab-tili'
@@ -72,7 +92,56 @@ for L in LESSONS:
 # Barqaror ID (02.12.2026, docs/sarf-reja.md 6): fe'l — «bob/m-o'zak» (namuna) yoki «bob/v-o'zak» (ro'yxat).
 # audio.json, sarf-idx.json, o'quvchi xatolari (sarf-holat) shu ID bilan; eski raqamli manzil (#b2/v39) — eski_id.json orqali.
 OLD = json.load(open(os.path.join(HERE, 'eski_id.json'), encoding='utf-8'))
-DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, plan=PLAN, old=OLD)
+# «Ўрганиш» darslari (05.12.2026, docs/sarf-reja.md 3.13): matni darslar.py da; qismlar nomi/ma'nosi — nom.py dan, namunasi — jadvaldan
+import re
+import darslar as DR
+def _qavs(s):
+    m = re.search('«([^»]+)»', s)
+    return m.group(1) if m else ''
+def _model(code):
+    for L in LESSONS:
+        for m in L['models']:
+            if m['t'] == code: return L, m
+    raise AssertionError(('darslar: namuna yo\'q', code))
+def _form(m, s):   # {mm:12} — namuna jadvalidagi shakl (nomCard() kabi)
+    return re.sub(r'\{(\w+):(\d+)\}', lambda x: plain(m['T'][x.group(1)][int(x.group(2))], m['r']), s)
+def darslar():
+    qism = []
+    for g, gar, gi, rows in DR.QISM:
+        R = []
+        for n, nar, codes in rows:
+            it = []
+            for c in codes:
+                L, m = _model(c)
+                p = NOM[c][1]
+                tn, yn = m['tn'], ''
+                if ' (' in tn:   # «Лафиф мафруқ (мултавий)» — ikkinchi nom alohida qatorda, o'z ma'nosi bilan
+                    tn, y = tn.split(' (', 1); y = y.rstrip(')')
+                    i = p[1].find('Яна бир номи'); assert i >= 0 and y in p[1][i:], ('ikkinchi nom ma\'nosi', c)
+                    yn = y + ' — ' + _qavs(p[1][i:])
+                it.append(dict(t=c, tn=tn, yn=yn, ar=NOM[c][0], r=m['r'], id=L['id'], f=plain(m['T']['mm'][0], m['r']),
+                               mn=_qavs(p[1]) if len(codes) > 1 else ''))
+            p0 = NOM[codes[0]][1][0]
+            if len(codes) > 1:   # lafif: «Лафиф — ўралган: бир ўзакда икки иллат ҳарфи жамланган.»
+                R.append(dict(n=n, ar=nar, mn=_qavs(p0).split(',')[0], iz=p0.split(':', 1)[1].strip(), it=it))
+            else:
+                R.append(dict(n=n, ar=nar, mn=_qavs(p0), it=it))
+        qism.append(dict(g=g, ar=gar, gi=gi, rows=R))
+    nomlar = []
+    for n, c in DR.NOMLAR:
+        L, m = _model(c)
+        nomlar += ['<b>' + n + ':</b> ' + _form(m, p[p.index('Яна бир номи'):]) for p in NOM[c][1] if 'Яна бир номи' in p]   # faqat ikkinchi nom gapi
+    hamma = set()
+    for L in LESSONS:
+        for x in L['models'] + L['verbs']:
+            for k in ('mm', 'rm'): hamma.add(unicodedata.normalize('NFC', plain(x['T'][k][0], x['r'])))
+    for f in DR.TEKSHIR: assert unicodedata.normalize('NFC', f) in hamma, ('darslar: jadvalda yo\'q', f)
+    return dict(l=DR.DARSLAR, jami=DR.JAMI, daraxt=DR.DARAXT, qism=qism, nomlar=nomlar)
+_INV = {v: k for T in (D.TYPES, D2.TYPES) for k, v in T.items()}   # tur nomi -> kodi
+for L in LESSONS:
+    for t in L['tur']:
+        assert t[0] in _INV, ('TURLAR: nom TYPES da yo\'q', t[0]); t.append(NOM[_INV[t[0]]][0])   # 4-ustun — arabcha nomi (05.12.2026)
+DATA = dict(siga=[list(s) for s in SIGA], lessons=LESSONS, papka=PAPKA, old=OLD, darslar=darslar())
 # darslardan bog'lash uchun indeks: harakatsiz shakl -> sahifa manzili
 import re
 def bare(s): return re.sub('[\u064B-\u0652\u0670\u0640]', '', s).replace('أ','ا').replace('إ','ا').replace('آ','ا').replace('ى','ي').replace('ة','ه')

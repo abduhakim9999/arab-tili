@@ -52,3 +52,5 @@ re:Мафруқ — «ажратилган»:|Мақрун — «ёнма-ён»
 re:[Лл]афифи (мақрун|мафруқ)	sarf-reja 3.6: «лафиф мақрун / мафруқ» (05.12.2026)
 darsning 1–2 «tuzoqli» gapi	23-savollar.md «Таржима йўналиши» 6: «Гап таржимаси» darsda ko'pi bilan 1 ta (05.12.2026)
 re:bob o'zbekchasi[^\t]*qayta	05-eshitish.md «Bob nomi faqat bobning 1-darsida»: bob ichidagi darsda bob nomi aytilmaydi ham, yozilmaydi ham (06.12.2026)
+bismillah(+bob) qismi	05-eshitish.md «Bob nomi faqat bobning 1-darsida» — bob ichidagi darsda bosh qism: bismillah + dars raqami (06.12.2026)
+re:bob nomi yo'q darsda \(1-kitob 3–6\)	05-eshitish.md «Bob nomi faqat bobning 1-darsida» — bob nomi faqat bobning 1-darsida, qolgan hamma darsda yo'q (06.12.2026)

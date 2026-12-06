@@ -816,7 +816,7 @@
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
   if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
-  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, TAK = 3, ESH = 300000, ESH_MAX = 20;   /* takror.js REY bilan bir xil */
+  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, TAK = 3, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5;   /* takror.js REY bilan bir xil */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
     KO = SN ? 'ball-sinov-olov' : 'ball-olov';
   var LS = null; try { LS = window.localStorage; } catch (e) {}
@@ -1012,22 +1012,100 @@
     olov();
     return n;
   }
-  /* «Эшитиш»: audio haqiqatan o'ynayotgan vaqt (soat bo'yicha, tezlik ta'sir qilmaydi) yig'iladi; har 5 daqiqa — xe yozuvi, kuniga ESH_MAX ta */
+  /* «ЭШИТИШ» — HAR DAQIQA (06.12.2026, foydalanuvchi: «hamma ovozlar ham 5 minut emas … ekran o'chib qoladi, eshitilish davom etaveradi.
+     Bunday paytlarda ham hisoblanadimi? … har minutiga beradigan qilsak», «ba'zi odamlar rosa ko'p eshitdim lekin ball bermadi deyapti» →
+     tekshiruv → taklif → «Qil»). Avval: 5 s lik taymer «o'ynayaptimi» deb qarardi, oraliq 70 s dan oshsa kesardi — ekran o'chib, telefon
+     taymerni to'xtatganda (audio esa davom etganda) tinglash deyarli sanalmasdi; har audio boshi va oxirida 5 s gacha yo'qolardi; ball
+     tushgani ko'rinmasdi. Endi:
+     - tinglangan vaqt — audioning o'zi qancha oldinga surilgani (currentTime farqi ÷ tezlik; o'sha oraliqdagi soat vaqtidan oshmaydi —
+       oldinga surib ball yig'ib bo'lmaydi). Kuzatuv: timeupdate, play/pause/seeking/ratechange, 5 s taymer, ilovaga qaytish — ekran o'chiq
+       payt qaytganda to'liq qo'shiladi; orqaga surish (gapni takrorlash) — tinglangani sanalaveradi;
+     - har to'liq daqiqa — ESH_DAQ ball, kunlik chegara yo'q (06.12.2026 kech, foydalanuvchi: «300 lik limitni ol, ortiqcha narsa kerakmas,
+       tushunarli bo'lsin»); qoldiq soniyalar keyingi audioga o'tadi, yarim kechada nolga tushadi;
+     - jurnal yozuvi ['xm', oxirgi daqiqa vaqti, 0, daqiqalar] — 5 daqiqada bir yoki tinglash to'xtaganda (jurnal kichik tursin);
+       ball-eshit = { k: kun, s: ms qoldiq, p: yozilmagan daqiqa, pt: oxirgi daqiqa vaqti };
+     - ko'rinish: eshitBelgi(el) — «🪙 +115 · 23 дақ.» (bugungi tinglash), har daqiqada yangilanadi (hodisa «ball-eshit»). */
+  function eSt() {
+    var s = null; try { s = JSON.parse(L(KE) || 'null'); } catch (e) {}
+    return s && s.p != null ? s : { k: s && s.k || 0, s: 0, p: 0, pt: 0 };   /* eski { k, s, n } — qoldig'i tashlanadi */
+  }
+  function eSaqla(s) { S(KE, JSON.stringify(s)); }
+  /* bugun tinglashdan: { d: daqiqa, b: ball } — jurnaldagi (takror.js kunHisob bilan bir xil) + hali yozilmagan daqiqalar */
+  function eshBugun(s) {
+    var t = Date.now(), d = kun(t), j = ol(), dq = 0, b = 0, ne = 0, i, e, mn;
+    for (i = 0; i < j.length; i++) {
+      e = j[i]; if (!e || (e[0] !== 'xe' && e[0] !== 'xm') || typeof e[1] !== 'number' || kun(e[1]) !== d) continue;
+      if (e[0] === 'xe') { if (ne >= ESH_MAX) continue; ne++; b += ESH; dq += 5; } else { mn = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); b += ESH_DAQ * mn; dq += mn; }
+    }
+    s = s || eSt();
+    if (s.k === d && s.p) { b += ESH_DAQ * s.p; dq += s.p; }
+    return { d: dq, b: b };
+  }
+  function eXabar() { try { window.dispatchEvent(new CustomEvent('ball-eshit')); } catch (e) {} }
+  /* yozilmagan daqiqalarni jurnalga yozish */
+  function eYoz(s) {
+    s = s || eSt();
+    if (!s.p) return;
+    qosh(['xm', s.pt || Date.now(), 0, s.p]);
+    s.p = 0; eSaqla(s); eXabar(); olov();
+  }
+  /* tinglangan ms ni qo'shish: har to'liq daqiqa — ball */
+  function eQosh(ms) {
+    if (!(ms > 0) || !LS) return;
+    var t = Date.now(), d = kun(t), s = eSt(), yangi = 0;
+    if (s.k !== d) { eYoz(s); s = { k: d, s: 0, p: 0, pt: 0 }; }
+    s.s += ms;
+    while (s.s >= 60000) { s.s -= 60000; s.p++; s.pt = t; yangi++; }
+    eSaqla(s);
+    if (s.p >= 5) eYoz(s); else if (yangi) eXabar();
+  }
   function eshit(a) {
     if (!a || a.__ball || !LS) return;
     a.__ball = 1;
-    var oxir = 0;
-    setInterval(function () {
-      var t = Date.now(), ijro = !a.paused && !a.ended && a.readyState >= 3;
-      if (ijro && oxir) {
-        var s = null; try { s = JSON.parse(LS.getItem(KE) || 'null'); } catch (e) {}
-        if (!s || s.k !== kun(t)) s = { k: kun(t), s: 0, n: 0 };
-        s.s += Math.min(t - oxir, 70000);
-        if (s.s >= ESH) { s.s -= ESH; if (s.n < ESH_MAX) { s.n++; qosh(['xe', t, 0]); olov(); } }
-        try { LS.setItem(KE, JSON.stringify(s)); } catch (e) {}
+    eYoz();                                              /* oldingi safar yozilmay qolgani */
+    var P = null, ACC = 0, tm = 0;                       /* P — oxirgi kuzatuv { s: manba, c: joy (s), r: tezlik, t: soat } */
+    function topla(maj) { if (ACC >= 5000 || (maj && ACC > 0)) { var x = ACC; ACC = 0; eQosh(x); } }
+    function kuz(maj) {
+      var t = Date.now(), c = +a.currentTime || 0, src = a.currentSrc || a.src || '';
+      if (P && P.s === src && c > P.c) {
+        var ms = Math.min((c - P.c) * 1000 / P.r, t - P.t + 1500);
+        if (ms > 0) ACC += ms;
       }
-      oxir = ijro ? t : 0;
-    }, 5000);
+      P = !a.paused && !a.ended ? { s: src, c: c, r: Math.max(0.25, +a.playbackRate || 1), t: t } : null;
+      topla(maj);
+    }
+    ['timeupdate', 'play', 'playing', 'seeking', 'ratechange'].forEach(function (h) { a.addEventListener(h, function () { kuz(); }); });
+    /* to'xtadi: hisob darhol; keyingi audio 4 s ichida boshlanmasa — jurnalga (o'ynash ro'yxatida har audio oxirida yozilmasin) */
+    ['pause', 'ended'].forEach(function (h) {
+      a.addEventListener(h, function () { kuz(true); clearTimeout(tm); tm = setTimeout(function () { if (a.paused) eYoz(); }, 4000); });
+    });
+    setInterval(function () { kuz(); }, 5000);
+    document.addEventListener('visibilitychange', function () { kuz(true); if (document.hidden) eYoz(); });
+    window.addEventListener('pagehide', function () { kuz(true); eYoz(); });
+  }
+  /* bugungi tinglash belgisi: el ichiga — tanga, «+B», «N дақ.»; 0 bo'lsa yashirin; bosilsa «Баллар» oynasi (data-bq) */
+  function eshitBelgi(el) {
+    if (!el || !LS) return;
+    ecss();
+    el.classList.add('be'); el.setAttribute('data-bq', ''); el.setAttribute('role', 'button'); el.tabIndex = 0;
+    var chiz = function () {
+      var x = eshBugun();
+      el.hidden = !x.d || !faol();
+      var ru = window.Profil ? Profil.til === 'ru' : L('til') === 'ru';   /* dars sahifasida ru.js qobiq lug'atini ishlatmaydi — matn shu yerda */
+      el.innerHTML = '<i aria-hidden="true">' + TANGA + '</i><b>+' + x.b + '</b><small>' + x.d + (ru ? ' мин' : ' дақ.') + '</small>';
+      el.setAttribute('aria-label', ru ? 'Сегодня прослушано: ' + x.d + ' мин, ' + x.b + ' б.' : 'Бугун тинглаш: ' + x.d + ' дақиқа, ' + x.b + ' балл');
+    };
+    chiz();
+    window.addEventListener('ball-eshit', chiz);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) chiz(); });
+  }
+  function ecss() {
+    if (document.getElementById('be-css')) return;
+    var s = document.createElement('style'); s.id = 'be-css';
+    s.textContent = '.be{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px 0 3px;box-sizing:border-box;border-radius:13px;background:linear-gradient(180deg,#fffbe8,#ffe9a8);' +
+      'box-shadow:0 0 0 1px rgba(226,154,0,.5);color:#8a4f00;font:700 13px/1 system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+      '.be[hidden]{display:none}.be i{display:block;width:20px;height:20px}.be i svg{display:block;width:100%;height:100%}.be b{font-weight:800}.be small{font-size:11.5px;font-weight:600;color:#a0712a}';
+    (document.head || document.documentElement).appendChild(s);
   }
   /* «Баллар» oynasi — nimaga qancha ball (28.11.2026); yangi qoidagacha — necha kun qolgani. [data-bq] bosilsa ochiladi.
      01.12.2026 (foydalanuvchi skrinshot bilan: «bu bo'limni yaxshila» → taklif → «qil»): guruhlar ilova bo'limlari bo'yicha (o'quvchi «qayerda
@@ -1045,7 +1123,7 @@
     ['mashq', 'Тўғри топилган сўз', '', '+10'],
     ['soz', 'Сўз «Биламан»га чиқса', '', '+50'],
     ['Эшитиш'],
-    ['eshit', 'Ҳар 5 дақиқа тинглаш', 'Кунига 200 баллгача', '+10'],
+    ['eshit', 'Ҳар дақиқа тинглаш', '', '+5'],
     ['Ҳар куни'],
     ['olov', 'Кунлик олов', 'Кунига 200 балл, камида 100 таси жавоблардан', '+50']
   ];
@@ -1101,6 +1179,12 @@
       el.className = 'bq-ol' + (k.ok ? ' ok' : ''); el.hidden = false;
     });
   }
+  /* «Ҳар дақиқа тинглаш» qatorida bugungi holat (06.12.2026): «Бугун: N дақиқа · +B»; hali tinglanmagan bo'lsa — yo'q */
+  function eHolat() {
+    if (!LS) return '';
+    var x = eshBugun();
+    return x.d ? '<span class="bq-ol"><span class="bq-ot">Бугун: ' + x.d + ' дақиқа · +' + x.b + '</span></span>' : '';
+  }
   function qoida() {
     if (!document.body || document.getElementById('bq-o')) return;
     qcss();
@@ -1112,11 +1196,11 @@
     QR.forEach(function (r) {
       if (r.length === 1) { h += '<div class="bq-h">' + r[0] + '</div>'; return; }
       h += '<div class="bq-r' + (r[4] ? ' ' + r[4] : '') + '"><i aria-hidden="true">' + (QI[r[0]] || '') + '</i><span><b>' + r[1] + '</b>' + (r[2] ? '<small>' + r[2] + '</small>' : '') +
-        (r[0] === 'olov' ? '<span class="bq-ol" hidden></span>' : '') + '</span><em>' + r[3] + '</em></div>';
+        (r[0] === 'olov' ? '<span class="bq-ol" data-o hidden></span>' : r[0] === 'eshit' ? eHolat() : '') + '</span><em>' + r[3] + '</em></div>';
     });
     h += '<ul class="bq-e">' + QE.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o'; d.innerHTML = h + '</div>';
-    holat(d.querySelector('.bq-ol'));
+    holat(d.querySelector('[data-o]'));
     var yop = function () { if (!d.id) return; d.id = ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
     d.querySelector('.bq-x').onclick = yop;
     d.onclick = function (e) { if (e.target === d) yop(); };
@@ -1125,7 +1209,7 @@
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, B: B, TAK: TAK, DAN: DAN };
+  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, B: B, TAK: TAK, DAN: DAN };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:

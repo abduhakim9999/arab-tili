@@ -57,3 +57,4 @@ re:bob nomi yo'q darsda \(1-kitob 3–6\)	05-eshitish.md «Bob nomi faqat bobnin
 re:Ko'chma ma'no\*\* \(so'z matnda boshqa ma'noda\) — yozuvning 1-ma'nosi matndagi ma'no	lugat.md 3b: ko'chma ifoda/ibora — so'zning o'z ma'nosi (06.12.2026)
 Telefon, planshet (sensorli), tor oyna — o'zgarmaydi	docs/texnik/24-kompyuter.md 24.1 «Shart»: yotiq planshet (≥1000×600, sensorli) — kompyuter tartibi (06.12.2026)
 Telefon, planshet — o'zgarmaydi	docs/texnik/24-kompyuter.md 24.1 «Shart» (06.12.2026)
+re:[Hh]ar 5 daqiqa tinglash|Ҳар 5 дақиқа тинглаш	19-mashq-reyting «Эшитиш — har daqiqa»: har daqiqa 5, kuniga 300 (06.12.2026)

@@ -22,6 +22,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 .lh{display:flex;align-items:center;gap:6px;margin:0 -6px 8px}
 .lh a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--ac);text-decoration:none;font-size:26px}
 .lh b{font-size:20px}
+#bes{margin-left:4px}   /* bugungi tinglash bali (06.12.2026; tg.js Ball.eshitBelgi) */
 .gear{margin-left:auto;width:44px;height:44px;border-radius:22px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);display:flex;align-items:center;justify-content:center;cursor:pointer}
 /* 30.11.2026: «Эшитиш» кўрсатмаси ⓘ — созламалар тугмасининг чап ёнида; охиригача кўрилмагунча сариқ нуқта (docs/texnik/20-yoriqnoma.md) */
 .gear.inf{position:relative;border:0;background:none;color:var(--mu)}
@@ -109,7 +110,7 @@ body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(
 </head>
 <body>
 <div class="lw">
-  <div class="lh"><a href="./" id="bk" aria-label="Орқага">‹</a><b>Эшитиш</b><button class="gear inf" id="bi" type="button" aria-label="Қандай ишлатилади — кўрсатма"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg><i></i></button><button class="gear" id="bg" aria-label="Созламалар"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
+  <div class="lh"><a href="./" id="bk" aria-label="Орқага">‹</a><b>Эшитиш</b><span id="bes" hidden></span><button class="gear inf" id="bi" type="button" aria-label="Қандай ишлатилади — кўрсатма"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle cx="12" cy="7.7" r=".7" fill="currentColor"/></svg><i></i></button><button class="gear" id="bg" aria-label="Созламалар"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button></div>
   <button class="e-np" id="np" type="button" aria-label="Дарслар рўйхати"><span class="e-npi" id="npi"></span><span class="e-npt"><b id="stt"></b><small id="npk"></small></span><span class="e-npl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg><span>Дарслар</span></span></button>
   <div class="seg md" id="md"><button data-v="l">Матн</button><button data-v="v">Луғат</button><button data-v="t">Таркиб</button></div>
   <div class="stage" id="st"><i id="stn"></i><div class="e-ls" id="sl"></div></div>
@@ -219,7 +220,7 @@ function oxir(erta){
 }
 A.addEventListener('ended',function(){oxir()});
 A.addEventListener('loadedmetadata',function(){A.playbackRate=O.sp;$('td').textContent=fmt(A.duration)});
-if(window.Ball)Ball.eshit(A);   /* BALL (26.11.2026): har 5 daqiqa tinglash — 10 ball, kuniga 200 gacha (tg.js) */
+if(window.Ball){Ball.eshit(A);if(Ball.eshitBelgi)Ball.eshitBelgi($('bes'))}   /* BALL (06.12.2026): har daqiqa tinglash — 5 ball, kuniga 300 gacha; sarlavha yonida bugungisi (tg.js) */
 A.addEventListener('play',function(){$('ipl').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';$('bpl').setAttribute('aria-label','Тўхтатиш')});
 A.addEventListener('pause',function(){$('ipl').innerHTML='<path d="M8 5v14l11-7z"/>';$('bpl').setAttribute('aria-label','Ижро')});
 $('bpl').onclick=function(){if(A.paused)A.play().catch(function(){});else A.pause()};

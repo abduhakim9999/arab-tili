@@ -458,20 +458,29 @@ MAVZU = [
        c='Қидирувга мавзу номи ёки дарс рақамини ёзинг — «Татбиқ» дарслари чиқади',
        v="Tepadagi qidiruvga mavzu nomini yoki dars raqamini yozing. Masalan, «kalima» deb yozsangiz, «Tatbiq» kitobidagi shu mavzudagi darslar chiqadi, bosib ochasiz.",
        b=[('«kalima»', dict(s='grq', t='gq')), ('darslar chiqadi', dict(s='grq', t='nt')), ('bosib ochasiz', dict(s='grq', t='r1', a='tap', go='gd1'))]),
+  # 06.12.2026 (foydalanuvchi: «Yo'riqnomaniham tuzatib qo'y» → Sarf qadamlari kutib turgani aytilib → «Qil» → matn va narx → «Avval yana bir yaxshilab
+  # tekshirib boshla»): Sarf 02–06.12 da ancha o'zgardi — bosh sahifada «Ўрганиш» / «Боблар» yorliqlari va papkalar, bobda qismlar, qism oynasi
+  # (nomi, sarfi sag'ir), shakl → sarfi kabir (ma'lum | majhul), undagi shakl → «Қандай ясалди». Eski 2 qadam o'rniga 3 ta; eski tayyor-yoriqnoma-sarf tarmog'i o'rniga.
   dict(s='gr', t='sarf', a='tap', go='gs',
-       c='«Сарф» — феъл боблари: очиқ бобни босиб киринг. Феълни арабчаси ёки маъноси билан қидирса ҳам бўлади',
-       v="«Sarf»ni bossangiz, fe'l boblari ochiladi. Har bob o'z namunasi bilan turibdi, ochiq bobni bosib kirasiz. "
-         "Fe'lni arabchasi yoki o'zbekcha ma'nosi bilan qidirib topish ham mumkin.",
-       b=[("o'z namunasi", dict(s='gs', t='its')), ('ochiq bobni', dict(s='gs', t='it1')), ("Fe'lni arabchasi", dict(s='gs', t='q')),
-          ("o'zbekcha ma'nosi", dict(s='gsr', t='res'))]),
-  dict(s='gs', t='it1', a='tap', go='gs1',
-       c='«Қоида»; «Феъллар» — феъл босилса, тўлиқ тусланиши; «Машқ» — 10 савол, тўғри жавобга 10 балл',
-       v="Bob ichida uchta yorliq bor. «Qoida»da bobning qoidasi turadi. «Fe'llar»da shu bobdagi fe'llar turlarga ajratilgan, birortasini bossangiz, "
-         "to'liq tuslanishi ochiladi. «Mashq»da o'nta savol bor. Har to'g'ri javobga o'n bal olasiz, xato qilganlaringiz keyingi mashqlarda yana so'raladi.",
-       b=[('uchta yorliq', dict(s='gs1', t='tbs')), ('«Qoida»da', dict(s='gs1', t='tq', f='tbs')), ('bobning qoidasi', dict(s='gs1', t='tc')),
-          ("«Fe'llar»da", dict(s='gs1', t='tf', f='tbs', a='tap', go='gsf')), ('turlarga ajratilgan', dict(s='gsf', t='jmp')),
-          ('birortasini', dict(s='gsf', t='v1', a='tap', go='gsv')), ('«Mashq»da', dict(s='gsf', t='tm', f='tbs', a='tap', go='gsm')),
-          ("o'n bal", dict(s='gsm', t='go', a='tap', go='gsq')), ('xato qilganlaringiz', dict(s='gsq', t='q'))]),
+       c='«Сарф»: «Ўрганиш» — асослардан бошлаб дарслар, «Боблар» — феъл боблари папкаларда. Яшил тугма — давом этиш',
+       v="«Sarf»da ikki yorliq bor. «O'rganish»da sarf asoslardan boshlab dars-ba-dars o'rgatiladi, «Boblar»da esa fe'l boblari papkalarga jamlangan. "
+         "Yashil kartadagi tugma birinchi darsdan boshlaydi, keyin esa oxirgi qolgan joyingizga olib boradi.",
+       b=[('ikki yorliq', dict(s='gs', t='htb')), ("«O'rganish»da", dict(s='gs', t='ls')), ("«Boblar»da", dict(s='gs', t='tb', f='htb', a='tap', go='gsb')),
+          ('papkalarga', dict(s='gsb', t='pap')), ('Yashil kartadagi', dict(s='gsb', t='dv')), ('oxirgi qolgan', dict(s='gs2', t='dv'))]),
+  dict(s='gsb', t='b1', a='tap', go='gs1',
+       c='Бобда: «Қоида» — боб қоидаси ва қисмлари; «Феъллар» — қисмларга ажратилган; «Машқ» — 10 савол, янги саволга тўғри жавоб — 10 балл',
+       v="Bob ichida uchta yorliq bor. «Qoida»da shu bobning qoidasi va undagi qismlar turadi, «Fe'llar»da bob fe'llari qismlarga ajratilgan: "
+         "solim, mahmuz va boshqalar. «Mashq»da o'nta savol bor, yangi savolga to'g'ri javob o'n bal beradi.",
+       b=[('uchta yorliq', dict(s='gs1', t='tbs')), ('«Qoida»da', dict(s='gs1', t='tq', f='tbs')), ('undagi qismlar', dict(s='gs1', t='qs')),
+          ("«Fe'llar»da", dict(s='gs1', t='tf', f='tbs', a='tap', go='gsf')), ('qismlarga ajratilgan', dict(s='gsf', t='qs')),
+          ('«Mashq»da', dict(s='gsf', t='tm', f='tbs', a='tap', go='gsm')), ("o'n bal", dict(s='gsm', t='go', a='tap', go='gsq'))]),
+  dict(s='gsf', t='q1', a='tap', go='gst',
+       c='Қисмни босинг — номи ва сарфи сағир. Шаклни босинг — тўлиқ тусланиши; ундаги шаклни — «Қандай ясалди»',
+       v="Qismni bossangiz, uning oynasi ochiladi: avval nomi, keyin sarfi sag'ir jadvali. Jadvaldagi shaklni bossangiz, to'liq tuslanishi chiqadi: "
+         "o'ngda ma'lum, chapda majhul. U yerdagi shaklni bossangiz, qanday yasalgani qadamlari bilan ko'rsatiladi.",
+       b=[('avval nomi', dict(s='gst', t='nm')), ("sarfi sag'ir", dict(s='gst2', t='ssg')), ('Jadvaldagi shaklni', dict(s='gst2', t='c0', a='tap', go='gsk')),
+          ("o'ngda ma'lum", dict(s='gsk', t='mal')), ('chapda majhul', dict(s='gsk', t='maj')), ('U yerdagi shaklni', dict(s='gsk', t='td', a='tap', go='gsy')),
+          ('qanday yasalgani', dict(s='gsy', t='yb'))]),
   dict(s='gr', t='nahv', a='tap', go='gn',
        c='«Эъроб аломатлари» жадвали: «Сўз турига кўра» ва «Ҳолат бўйича»',
        v="«E'rob alomatlari» bo'limida jadval bor: raf, nasb, jar va jazm har biri o'z rangida. «So'z turiga ko'ra» yorlig'ida har so'z turi holatlarda "
@@ -859,6 +868,12 @@ HOLAT = """([k, v, ijro]) => { let j = -1; M.forEach((x, i) => { if (j < 0 && x[
 def ssenariy_esh(br, U, tema, ish, til):
     pg = sahifa(br, tema, til); R = {}; xato = []; pref = TIL[til]['pref']
     pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
+    # 06.12.2026: «Эшитиш»da «Луғат» yo'lagi vaqtincha o'chiq (tinglash.html LUGAT_OVOZ = 0) — bu ko'rsatma hali «Луғат»ni aytadi. Ko'rsatma matni
+    # foydalanuvchi qaroriga qadar o'zgarmaydi: ekranlar avvalgidek «Луғат» yo'lagi bilan olinadi (faqat shu ssenariyda). Kalit yoqilsa yoki ko'rsatma
+    # qayta yozilsa — shu qatorlar olib tashlanadi.
+    _tg = open('tinglash.html', encoding='utf-8').read()
+    if 'var LUGAT_OVOZ=0' in _tg:
+        pg.route('**/tinglash.html*', lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=_tg.replace('var LUGAT_OVOZ=0', 'var LUGAT_OVOZ=1')))
 
     def ol(nom, nishon, kut=500):
         pg.wait_for_timeout(kut)
@@ -1029,23 +1044,39 @@ def ssenariy_gram(br, U, tema, ish, til):
     pg.goto(U + 'qoidalar.html#v'); pg.wait_for_selector('.tk-dv'); pg.wait_for_timeout(1300)
     assert 'Давом эттириш' in pg.inner_text('.tk-dv'), 'Татбиқ: «Давом эттириш» chiqmadi'
     ol('gv2', {'dv': '.tk-dv', 'tz': 'a.tk-bk .q-tzb', 'b2': 'a.tk-bk:has(.q-tzb)'})
-    # --- «Сарф»: boblar, qidiruv, 1-bob yorliqlari, fe'l oynasi, «Машқ»
-    pg.goto(U + 'sarf.html'); pg.wait_for_selector('.tl a.it'); pg.wait_for_timeout(1300)
-    ol('gs', {'q': '.srch', 'it1': '.tl a.it[href="#b1"]', 'its': '*.tl a.it'})
-    pg.fill('#q', 'сотмоқ'); pg.wait_for_selector('#qr .vb')
-    ol('gsr', {'q': '.srch', 'res': '#qr'})
-    pg.fill('#q', ''); pg.click('.tl a.it[href="#b1"]'); pg.wait_for_selector('#tbs')
+    # --- «Сарф» (06.12.2026 qayta): bosh sahifa — «Ўрганиш» / «Боблар» yorliqlari, papkalar, yashil tugma («Бошлаш», 1-dars ochilgach «Давом этиш»);
+    #     1-bob — «Қоида» (qismlar), «Феъллар», «Машқ»; qism oynasi (#tp) — nomi, sarfi sag'ir; shakl → sarfi kabir (#sh), undagi shakl → «Қандай ясалди» (#ysm)
+    pg.goto(U + 'sarf.html'); pg.wait_for_selector('#htb'); pg.wait_for_timeout(1300)
+    assert 'Бошлаш' in pg.inner_text('.hgo'), 'Сарф: yashil tugma «Бошлаш» emas'
+    ol('gs', {'htb': '#htb', 'tb': '#htb button[data-t=b]', 'ls': '#hc', 'dv': '.hgo'})
+    pg.click('#htb button[data-t=b]'); pg.wait_for_selector('details.pap')
+    ol('gsb', {'pap': 'details.pap[data-k=sm] > summary', 'dv': '.hgo', 'b1': 'a.it[href="#b1"]'})
+    pg.click('a.it[href="#b1"]'); pg.wait_for_selector('#tbs')
     T = {'tbs': '#tbs', 'tq': '#tbs button[data-t=q]', 'tf': '#tbs button[data-t=f]', 'tm': '#tbs button[data-t=m]'}
-    ol('gs1', dict(T, tc='#tc .card'), 900)
-    pg.click('#tbs button[data-t=f]'); pg.wait_for_selector('#vl .vr')
-    ol('gsf', dict(T, jmp='#jmp', v1='#vl .vr'))
-    pg.click('#vl .vr'); pg.wait_for_selector('#sh.on')
-    ol('gsv', {'bx': '#sbx'}, 900)
-    pg.click('#sh .bh .x'); pg.wait_for_timeout(500)
+    pg.evaluate("[...document.querySelectorAll('#tc .trl > *')].slice(0, 4).forEach(e => e.dataset.qm = 1)")      # qismlar ro'yxati boshi (ekranga sig'adigani)
+    ol('gs1', dict(T, qs='*#tc .card:first-child h3, #tc .trl > [data-qm]'), 900)
+    pg.click('#tbs button[data-t=f]'); pg.wait_for_selector('#tc .tk')
+    pg.evaluate("[...document.querySelectorAll('#tc .tk')].slice(0, 3).forEach(e => e.dataset.qm = 1)")
+    ol('gsf', dict(T, qs='*#tc .tk[data-qm]', q1='#tc .tk'))
+    pg.click('#tc .tk'); pg.wait_for_selector('#tp .ssq [data-i="0"]')
+    ol('gst', {'nm': '#tp .card.nm'}, 900)
+    sur('#tp .ssg', 70)
+    ol('gst2', {'ssg': '#tp .ssg', 'c0': '#tp .ssq [data-i="0"]'})
+    pg.click('#tp .ssq [data-i="0"]'); pg.wait_for_selector('#sh.on td.f')
+    pg.evaluate("[...document.querySelectorAll('#sh th')].forEach(t => { const x = t.textContent; if (/маълум/.test(x)) t.dataset.qm = 'mal'; if (/мажҳул/.test(x)) t.dataset.qm = 'maj' })")
+    ol('gsk', {'mal': '#sh th[data-qm=mal]', 'maj': '#sh th[data-qm=maj]', 'td': '#sh td.f[data-x="0"]'}, 900)
+    pg.click('#sh td.f[data-x="0"]'); pg.wait_for_selector('#ysm.on .yb')
+    ol('gsy', {'yb': '#ysm .yb'}, 700)
+    pg.evaluate("yClose(); closeSh()"); pg.wait_for_timeout(300)
+    pg.goto(U + 'sarf.html#b1'); pg.wait_for_selector('#tbs'); pg.wait_for_timeout(400)
     pg.click('#tbs button[data-t=m]'); pg.wait_for_selector('#qst')
-    ol('gsm', dict(T, card='#tc .card', go='#qst'))
+    ol('gsm', dict(T, go='#qst'))
     pg.click('#qst'); pg.wait_for_selector('#tc .card.q')
     ol('gsq', {'q': '#tc .card.q'}, 700)
+    pg.goto(U + 'sarf.html#d1'); pg.wait_for_timeout(1000)                 # 1-dars ochildi → bosh sahifada «Давом этиш: 1-дарс»
+    pg.goto(U + 'sarf.html'); pg.wait_for_selector('#htb'); pg.wait_for_timeout(1000)
+    assert 'Давом этиш' in pg.inner_text('.hgo'), 'Сарф: yashil tugma «Давом этиш» bo`lmadi'
+    ol('gs2', {'dv': '.hgo'})
     # --- «Наҳв»: ikki yorliq
     pg.goto(U + 'nahv.html'); pg.wait_for_selector('#tA'); pg.wait_for_timeout(1200)
     ol('gn', {'leg': '#lg', 'tabs': '.nv-tabs', 't1': '#tA', 't2': '#tB', 'c1': '#pA section.nv-c'})

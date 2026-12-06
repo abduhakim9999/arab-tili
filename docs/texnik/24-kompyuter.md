@@ -28,6 +28,7 @@ Shart o'sha (24.1). Faqat CSS, har sahifaning o'z `<style>` oxirida «KOMPYUTER�
 - **Грамматика** (`qoidalar.html`): ustun 900px (sarlavha qatori ham).
 - **Сарф** (`src/sarf/sarf.tpl.html` → `build_sarf.py`): ustun 960px; «Ўрганиш» darslari va bob papkasidagi qismlar (`.it` li ro'yxatlar) 2 ustunda.
 - **Йўриқнома** (`yoriqnoma.html`): 1100px, bo'limlar (`.c`) CSS ustunlarida 2 tadan; sarlavha va mundarija (`.toc`) — butun en.
-- **Феъллар** (`feellar.html`): 960px, qismlar 4 ustunda. **Эъроб аломатлари** (`nahv.html`): 760px.
-- O'zgarmagan: Эшитиш (`tinglash.html` — pleyer o'rtada), Рейтинг, Яна, Созламалар (ro'yxat — tor ustun qulay; chap menyu bor), fe'l sahifasi (`fel.html`), imtihon/mashg'ulot ekranlari.
+- **Феъллар** (`feellar.html`): 960px, qismlar 4 ustunda. **Эъроб аломатлари** (`nahv.html`) — o'zgarmaydi (06.12.2026: 760px da jadval nomlari bilan kataklar orasi ochilib ketdi — telefon eni jadvalga qulay; ramka baribir kattalashtiradi).
+- O'zgarmagan: Эъроб аломатлари, Эшитиш (`tinglash.html` — pleyer o'rtada), Рейтинг, Яна, Созламалар (ro'yxat — tor ustun qulay; chap menyu bor), fe'l sahifasi (`fel.html`), imtihon/mashg'ulot ekranlari.
 - Sinov (06.12.2026, Playwright 1920×950, Z 1.4): 6 sahifa — xato 0, ko'rinish rasmda tekshirildi.
+- Tekshiruv (06.12.2026, foydalanuvchi: «Ha tuzatib qil»): Firefox 155 va WebKit 26 (Safari) — dars (panel, so'z bosish), bosh sahifa, Сарф, Машқ; Chromium — Татбиқ kitobi (#v, #v1), Сарф bob va qism sahifasi, Машқ mashg'uloti, dars «Эъроб» yorlig'i; tungi rejim — dars, bosh sahifa, Сарф, Машқ: hammasi joyida, xato 0.

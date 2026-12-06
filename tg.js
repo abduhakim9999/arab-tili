@@ -1224,7 +1224,7 @@
   var SN = /\/sinov-[^\/]*$/.test(location.pathname);
   var R = {
     soz: { mp4: 'vsoz-afa19627.mp4', p: 'vsoz-f7d7ec6e.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:54' },   /* 30.11.2026: 2-sahna — «Асосий» */
-    ball: { mp4: 'vball-747c9937.mp4', p: 'vball-5edbadf7.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:26',   /* 30.11.2026: 28.11 dagi qoida */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
+    ball: { mp4: 'vball-59f8d5b7.mp4', p: 'vball-2defd337.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:29',   /* 06.12.2026: tinglash har daqiqa 5, reytingda o'z ball tarkibi va o'z atrofi (6-nusxa, docs/ball-video.md) */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
       kq: SN ? 'reyting-sinov-qol' : 'reyting-qol' }
   };
   var LS = null; try { LS = window.localStorage; } catch (e) {}

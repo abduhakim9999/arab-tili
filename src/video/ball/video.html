@@ -138,8 +138,7 @@ i{font-style:normal}
   <div style="position:absolute;left:0;right:0;top:112px;text-align:center;font-size:112px;font-weight:800;color:#fff;line-height:1" id="rgt">0:00</div>
   <div style="position:absolute;left:0;right:0;top:238px;text-align:center;font-size:38px;font-weight:700;color:var(--mut)">тинглаш</div>
 </div>
-<div class="note h" id="g10" style="top:1080px"><span class="chip y" style="font-size:70px;padding:10px 44px">10 балл</span></div>
-<div class="note h" id="g200" style="top:1230px"><span class="chip k" style="font-size:44px">кунига 200 баллгача</span></div>
+<div class="note h" id="g10" style="top:1080px"><span class="chip y" style="font-size:70px;padding:10px 44px">5 балл</span></div>
 
 <!-- S6: olov -->
 <div class="note h" id="o100" style="top:930px"><span class="chip y" style="font-size:40px">200 дан камида 100 таси — жавоблардан</span></div>
@@ -180,12 +179,12 @@ i{font-style:normal}
 <div class="sr h" id="r3" style="top:624px;height:100px"><span>Сўз «биламан» бўлса</span><em>+50</em></div>
 <div class="sr h" id="r4" style="top:736px;height:100px"><span>Дарс ўтилса</span><em>+100</em></div>
 <div class="sr h" id="r5" style="top:848px;height:100px"><span>Боб / китоб якуни</span><em>+200 / +500</em></div>
-<div class="sr h" id="r6" style="top:960px;height:100px"><span>5 дақиқа тинглаш</span><em>10</em></div>
+<div class="sr h" id="r6" style="top:960px;height:100px"><span>Ҳар дақиқа тинглаш</span><em>5</em></div>
 <div class="sr h" id="r7" style="top:1072px;height:100px;border-color:rgba(244,210,122,.75);background:rgba(244,210,122,.14)"><span>Кунига 200 балл 🔥</span><em>+50</em></div>
 <div class="big h" id="f3" style="top:1220px;font-size:68px;color:#fff;line-height:1.25">Ҳар куни озгина —<br><span style="color:var(--gold)">олов ўчмайди</span></div>
 <div class="note h" id="f4" style="top:1430px"><span class="ar" style="font-size:92px;color:var(--gold)">نُورُ الطَّالِبِ</span><div style="font-size:32px;font-weight:700;color:var(--mut);margin-top:2px">Машқ · Рейтинг</div></div>
 
-<div id="ttl"><span class="h" id="T1">Балл қандай йиғилади?</span><span class="h" id="T2">Янги савол — 10 балл</span><span class="h" id="T3">Сўз «биламан» бўлса — яна 50</span><span class="h" id="T4">Дарс ўтилди — 100 балл</span><span class="h" id="T4b">Боб якуни — 200, китоб — 500</span><span class="h" id="T5">Тинглаш — ҳар 5 дақиқада 10</span><span class="h" id="T6">Олов — кунига 200 балл</span><span class="h" id="T7">Рейтинг · Ҳафта</span><span class="h" id="T8">Рейтинг · Сўзлар</span><span class="h" id="T9">Хулоса</span></div>
+<div id="ttl"><span class="h" id="T1">Балл қандай йиғилади?</span><span class="h" id="T2">Янги савол — 10 балл</span><span class="h" id="T3">Сўз «биламан» бўлса — яна 50</span><span class="h" id="T4">Дарс ўтилди — 100 балл</span><span class="h" id="T4b">Боб якуни — 200, китоб — 500</span><span class="h" id="T5">Тинглаш — ҳар дақиқада 5</span><span class="h" id="T6">Олов — кунига 200 балл</span><span class="h" id="T7">Рейтинг · Ҳафта</span><span class="h" id="T8">Рейтинг · Сўзлар</span><span class="h" id="T9">Хулоса</span></div>
 <div id="seg"></div>
 <div id="hl"><span>Нур ут-толиб · Рейтинг</span><span>Баллар</span></div>
 <div id="wm" class="h"><span class="chip">ҚОРАЛАМА · овозсиз (айтиладиган матн пастда)</span></div>
@@ -361,12 +360,12 @@ function build() {
   spot(E.esh.play, c[0] + .2, c[1] - .3, 40, 4);                                // ▶ tugmasi (olish.py: #bpl)
   dim(c[1] - .3, .2);
   pop('#rg', c[1] - .15, .5, 0); M.to('#rgp', { strokeDashoffset: 0, duration: 1.5, ease: 'none' }, c[1] + .15);
-  const cn = { v: 0 }; M.to(cn, { v: 300, duration: 1.5, ease: 'none', onUpdate: () => { const s = Math.round(cn.v / 5) * 5; $('#rgt').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, c[1] + .15);
+  /* 06.12.2026: har daqiqa — 5 ball, chegarasiz (avval 5 daqiqa — 10, kuniga 200 gacha) */
+  const cn = { v: 0 }; M.to(cn, { v: 60, duration: 1.5, ease: 'none', onUpdate: () => { const s = Math.round(cn.v); $('#rgt').textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); } }, c[1] + .15);
   pop('#g10', c[2] + .05, .5, 0); sfx('chime', c[2] + .05, .7);
-  pop('#g200', c[3] + .15, .45, .5);
 
   /* ================= S6: olov ================= */
-  t = S('S6'); sink(['#rg', '#g10', '#g200'], t - .3, .28, -40);
+  t = S('S6'); sink(['#rg', '#g10'], t - .3, .28, -40);
   c = C.k6a.c; title('#T6', t + .1);
   cutTo('mq150', null, t);
   const SR = [257, 8, 118, 69];
@@ -408,9 +407,11 @@ function build() {
   tapD(ctr(E.mq200.navrey), c[0] + 1.0); scr('rey', c[0] + 1.12, .25); cam([0, 0, 390, 330], c[0] + 1.3, .7);
   spot(E.rey.hafta, c[1] - .05, c[2] - .2, 20, 2);
   spot(E.rey.vq, c[2], c[3] - .2, 10, 5);
-  spot(E.rey.bir, c[3], c[4] - .45, 14, 1);
-  cam(E.rey.men, c[4] - .35, .75, 40, 2.41); spot(E.rey.men, c[4] + .4, C.k7.e + .35, 18, 2);
-  halo(E.rey.men, c[5] + .3, 18, 3);
+  /* 06.12.2026: kirganda ro'yxatda o'z atrofi — «birinchi bo'lish» — tepadagilar tugmasi; «Бу ҳафта сиз» kartochkasi; o'z qatori ro'yxatda */
+  cam([0, 120, 390, 330], c[3] - .3, .7); spot(E.rey.tp, c[3] + .1, c[4] - .4, 14, 2);
+  cam(E.rey.tf, c[4] - .3, .7, 30); spot(E.rey.tf, c[4] + .2, c[5] - .4, 16, 2);
+  cam(E.rey.ls, c[5] - .3, .75, 24); spot(E.rey.men, c[5] + .3, C.k7.e + .35, 18, 2);
+  halo(E.rey.menz, c[6] + .1, 8, 3);
 
   /* ================= S8: Рейтинг · Сўзлар ================= */
   t = S('S8'); cam([0, 0, 390, 330], t - .1, .7);

@@ -29,13 +29,13 @@ TXT = {
  # S4b — «Боб якуни» +200, «Китоб якуни» +500 (30.11.2026)
  'k4b': "Bobning hamma darslarini o'tganingizdan keyin |«Bob yakuni» imtihoni ochiladi. |Uni birinchi marta sakson foiz bilan topshirsangiz, |ikki yuz ball olasiz. |Butun kitobni yakunlovchi «Kitob yakuni» imtihoni esa |besh yuz ball beradi.",
  # S5 — tinglash
- 'k5': "Tinglash ham hisobda: |har besh daqiqa tinglash — |o'n ball, |kuniga ikki yuz ballgacha.",
+ 'k5': "Tinglash ham hisobda: |har bir daqiqa tinglash — |besh ball.",   # 06.12.2026: har daqiqa 5, chegarasiz (avval «har besh daqiqa — o'n, kuniga ikki yuzgacha»)
  # S6 — olov (kunlik 200)
  'k6a': "«Mashq» sahifasining tepasida |bugungi ballingiz turadi. |U ikki yuzga yetsa — |olov yonadi |va yana ellik ball qo'shiladi.",
  'k6c': "Faqat bir shart bor: |shu ikki yuzning kamida yuztasi |savollarga bergan javoblaringizdan kelishi kerak. |Faqat tinglashning o'zi bilan olov yonmaydi.",   # 30.11.2026: olov sharti — 100 tasi javoblardan
  'k6b': "Bu olov gulxanga o'xshaydi: |har kuni o'tin tashlab tursangiz — yonaveradi, |bir kun qoldirsangiz — o'chadi. |O'tini — kuniga ikki yuz ball.",
  # S7 — Рейтинг · Ҳафта
- 'k7': "Yig'ilgan ballar «Reyting»dagi |«Hafta» ro'yxatida ko'rinadi. |Har dushanba hisob noldan boshlanadi — |har hafta birinchi bo'lish imkoni bor. |Pastda o'z o'rningiz |va keyingi o'ringacha necha ball qolgani turadi.",
+ 'k7': "Yig'ilgan ballar «Reyting»dagi |«Hafta» ro'yxatida ko'rinadi. |Har dushanba hisob noldan boshlanadi — |har hafta birinchi bo'lish imkoni bor. |Tepada qaysi ishdan qancha ball olganingiz turadi. |Ro'yxatda esa o'z o'rningiz va yoningizdagilar, |keyingi o'ringacha necha ball qolgani ham yozilgan.",   # 06.12.2026: «Бу ҳафта сиз» kartochkasi, kirganda o'z atrofi, o'z qatori ro'yxatda
  # S8 — Рейтинг · Сўзлар
  'k8': "Yonidagi «So'zlar» ro'yxati |ballni emas, nechta so'z bilishingizni ko'rsatadi. |U dushanbada o'chmaydi — |bilgan so'zingiz o'zingizda qoladi.",
  # S9 — xulosa

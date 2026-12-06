@@ -20,6 +20,11 @@ B = os.path.join(ROOT, 'src', 'build')
 OUT = os.path.join(ROOT, 'data')
 HK = re.compile('[ً-ْٰ]')          # harakatlar
 dec = json.JSONDecoder()
+# 06.12.2026, foydalanuvchi: «lug'atni aytilishida xato bo'layotgan edi, noto'g'ri aytilyapti ko'p joyda. Hozircha ovozlarni
+# hammasini o'chirib turamiz lug'atda. Keyin men o'zimning ovozim bilan boshqatdan qilamiz». False — lug'at so'zlariga ovoz ulanmaydi
+# (`au`, darslar.json `lv` chiqmaydi): Машқ kartasi va dars «Машқ»idagi ovoz tugmasi, «Эшитинг» savoli, «Луғат» ro'yxatidagi ovoz
+# o'chadi. Eshitishdagi «Луғат» yo'lagi — tinglash.html `LUGAT_OVOZ`. mp3 fayllar joyida (v*.mp3). Yoqish — ikkalasida 1/True.
+LUGAT_OVOZ = False
 
 
 def plain(s):
@@ -271,7 +276,7 @@ def main():
         VOC = grab(s, 'VOC') or []
         U = UNITS[L['u']]
         # --- lug'at
-        vt = (LIST.get(n) or {}).get('v') or {}
+        vt = ((LIST.get(n) or {}).get('v') or {}) if LUGAT_OVOZ else {}
         vseg = {}
         for seg in vt.get('m', []):
             if seg[1] == 'ar':

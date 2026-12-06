@@ -57,6 +57,8 @@ Qoidalar to'qnashsa: grammatikada — grammatika fayli; texnikada — `docs/texn
   | Луғат arabchasi vaqfsiz: Hijozi ovozi + IPA (`ipa.py`), avtomat fonema tekshiruvi (`phcheck.py`) | 2–5, 7, 8, 9, 10, 11, 12, 13, 14, 15, 99 | 1, 6 (+ yangi darslar shu usulda) |
   | IPA harfi lotin harfi bo'lib o'qilishi tekshiruvi (`listen/ipa_tekshir.py`; arabcha bo'lmagan so'z — bo'g'inli IPA) | 2–5, 10, 11, 12, 13, 14, 15, 99 | 7, 8, 9 (kliplari repoda yo'q) |
   | Луғат o'zbekchasida «jam» aytilmaydi (faqat ma'no; `ovoz.py voc_uz`) | yangi darslardan | 7, 8, 9 da «jam» qolgan — qayta yasalmaydi |
+  | **Lug'at ovozi vaqtincha o'chiq** (06.12.2026, foydalanuvchi: talaffuz ko'p joyda xato — «keyin men o'zimning ovozim bilan boshqatdan qilamiz»; kalit `ajrat.py` / `tinglash.html` `LUGAT_OVOZ`, `docs/texnik/05-eshitish.md`) | hamma darslarda o'chiq (`ish/lugat-mano`, tayyor, joylanmagan) | foydalanuvchi o'z ovozini yozgach — hamma darslar Луғат ovozi qayta, keyin kalit yoqiladi |
+  | Lug'at: matndagi ma'no algoritmi va yashil belgi tekshiruvi (`docs/qoidalar/lugat.md` 3b; `lugat_mano_tekshir.py`) | hamma darslar — 06.12.2026 tekshiruvi (`ish/lugat-mano`, tayyor, joylanmagan) | yangi darslar — `lugat.md` 7-bo'lim 5-qadam |
   | Pleyer ko'rinishi, sahifa siljitgichi (`shell.js`) | hamma darslar | — |
   | Abzas bo'sh joyi bosilsa o'qiydi; Таркибда o'qilayotgan gap legenda ostida qolmaydi (`shell.js`) | hamma darslar | — |
   | Bo'sh joy bosilsa — belgilangan narsa bekor (o'qimaydi); har gap kartasida ▶ (`tarkib3.js`, `docs/tarkib-korinishi.md` 12) | hamma «Нур ут-толиб» darslari (saytda — 19.11.2026) | — (ruscha 1–12 — saytda, 23.11.2026) |

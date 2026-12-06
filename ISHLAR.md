@@ -7,8 +7,8 @@ Oxirgi joylash: v379 · 06.12.2026 16:38 · tayyor dd596fb2e8f5ff671170bce4216ca
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| reyting-atrof | ishda | 06.12.2026 18:23 | Рейтинг: ўз қатори битта — рўйхатда, пастга ёпишиб туради (пастдаги алоҳида қатор олинди) | reyting.html | — |
 | eshitish-ball | tayyor | 06.12.2026 18:09 | Эшитиш: 300 лик кунлик чегарани олиб ташлаш | tg.js | — |
-| reyting-atrof | tayyor | 06.12.2026 18:18 | Рейтинг: киришда ўз ўрни атрофи (±2), тепадагилар тугма билан | reyting.html | — |
 | planshet-ekran | joylandi v379 | 06.12.2026 16:38 | Planshet va kompyuterda Telegram mini ilova to'liq ekranda ochiladi | tg.js | — |
 | sarf-bosh | joylandi v379 | 06.12.2026 16:38 | Sarf bosh sahifasi: ixcham karta, Давом этиш — oxirgi joy, «/» o'rniga so'z va katakchalar | sarf.html | — |
 | planshet-keng | joylandi v379 | 06.12.2026 16:38 | Planshet yotqizilganda (≥1000px) kompyuter tartibi | shell.js | — |

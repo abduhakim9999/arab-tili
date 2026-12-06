@@ -7,4 +7,5 @@ Oxirgi joylash: v378 · 06.12.2026 12:13 · tayyor 107d8a966aeb94202e57db3981890
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| planshet-ekran | ishda | 06.12.2026 14:17 | Planshet va kompyuterda Telegram mini ilova to'liq ekranda ochiladi | tg.js | — |
 | lugat-mano | joylandi v378 | 06.12.2026 12:13 | Lug'at: matndagi ma'no birinchi (algoritm), yashil belgi xatolari; lug'at ovozlari o'chirildi | data/lugat.json | — |

@@ -7,6 +7,7 @@ Oxirgi joylash: v377 · 06.12.2026 09:56 · tayyor b826c3306cee382be09087ac8e919
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| lugat-mano | ishda | 06.12.2026 11:34 | Lug'at: matndagi ma'no birinchi (algoritm), yashil belgi xatolari; lug'at ovozlari o'chirildi | data/lugat.json | — |
 | gap-tarjima | joylandi v377 | 06.12.2026 09:56 | «Гап таржимаси» savollarini tozalash: har darsda ko'pi bilan 1 ta, tabiiy variantlar, takror va so'z ma'nosi savollari olib tashlanadi | src/build/savol-tuzatish.json | — |
 | kompyuter-tartib | joylandi v377 | 06.12.2026 09:56 | Kompyuterda dars sahifasi va bosh sahifa tartibi: o'ngda so'z paneli, chapda menyu, o'ng ustun | shell.css | — |
 | kompyuter-sahifalar | joylandi v377 | 06.12.2026 09:56 | Kompyuter tartibi: Машқ, Грамматика, Сарф, Эшитиш va boshqa sahifalar | qobiq.js | — |

@@ -569,15 +569,22 @@
         P + '.lgd{top:calc(52px + var(--tgt))!important}' + P + '.nv-tabs{top:calc(6px + var(--tgt))!important}' +       /* Таркиб ranglari, Эъроб аломатлари */
         P + '#lyd .ly-in{padding-top:calc(var(--tgt) + 6px)!important}' +      /* «Белгиланганларни ёдлаш» (shell.js) */
         P + '.qs-in{padding-top:calc(var(--tgt) + 10px)!important}' +         /* Йўриқнома o'ynatkichi (qollanma.js) */
-        P + '.sh .bh{padding-top:max(12px,var(--tgt))!important}';             /* Сарф to'liq ekranli oynasi */
+        P + '.sh .bh{padding-top:max(12px,var(--tgt))!important}' +            /* Сарф to'liq ekranli oynasi */
+        'html.tg-fs.kd #sh{top:calc(16px + var(--tgt))!important}' +            /* yotiq planshet (kompyuter tartibi, 24): dars so'z paneli, */
+        '@media (min-width:1000px) and (min-height:600px) and (pointer:coarse){html.tg-fs.kq .q-nav{padding-top:calc(22px + var(--tgt))!important}' +   /* chap menyu, */
+        'html.tg-fs.kq body:not(.y-ses) .y-cta{top:calc(24px + var(--tgt))!important}html.tg-fs.kq body:not(.y-ses) .y-yon{top:calc(94px + var(--tgt))!important}}';   /* bosh sahifa o'ng ustuni */
       (document.head || H).appendChild(st);
-      var rang = function () {                /* tasma rangi — uning ostida chap chetdagi narsaning (to'liq qoplaydigan) foni: butun enli tasma ostida — o'sha rang, */
-        raf = 0;                              /* tor ustun (planshetda 560px) ostida — sahifa foni */
-        if (!bar || !T) return;
-        var el = document.elementFromPoint(2, T + 1), c = '';
-        for (; el && el.nodeType === 1 && !c; el = el.parentElement) {
-          var b = getComputedStyle(el).backgroundColor || '', m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(b) || /\/\s*([\d.]+)\s*\)/.exec(b);
-          if (b && b !== 'transparent' && (!m || +m[1] > .9)) c = b;
+      var rang = function () {                /* tasma rangi — uning ostida chap chetdagi aylanadigan narsaning (to'liq qoplaydigan) foni: butun enli tasma */
+        raf = 0;                              /* ostida — o'sha rang, tor ustun (planshetda 560px) ostida — sahifa foni; qotirilgan (fixed) narsalar — */
+        if (!bar || !T) return;               /* kompyuter menyusi, siljitgich, oynalar — hisobga olinmaydi */
+        var ls = document.elementsFromPoint ? document.elementsFromPoint(2, T + 1) : [document.elementFromPoint(2, T + 1)], c = '';
+        for (var i = 0; i < ls.length && !c; i++) {
+          var el = ls[i], q = el, fx = false;
+          for (; q && q.nodeType === 1; q = q.parentElement) if (getComputedStyle(q).position === 'fixed') { fx = true; break; }
+          for (; !fx && el && el.nodeType === 1 && !c; el = el.parentElement) {
+            var b = getComputedStyle(el).backgroundColor || '', m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(b) || /\/\s*([\d.]+)\s*\)/.exec(b);
+            if (b && b !== 'transparent' && (!m || +m[1] > .9)) c = b;
+          }
         }
         bar.style.background = c;
       };

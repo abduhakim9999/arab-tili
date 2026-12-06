@@ -367,7 +367,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 /* KOMPYUTER (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»): chapda menyu (qobiq.js, html.kq),
    o'rtada yo'l (darslar 2 ustunda), o'ngda ustun .y-yon — «Бошлаш» tugmasi, «Бугун», «Рейтинг». Foizlar: .y-w — body eni (menyusiz qismi), fixed — oyna eni. */
 .y-yon{display:none}
-@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+@media (min-width:1000px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (min-height:600px) and (pointer:coarse){
 html.kq body:not(.y-ses){--yM:min(720px,calc(100% - 372px));--yL:max(24px,calc((100% - var(--yM) - 324px) / 2))}
 html.kq body:not(.y-ses) .y-w{max-width:none;width:var(--yM);margin-left:var(--yL);margin-right:0}
 html.kq body:not(.y-ses) .y-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}

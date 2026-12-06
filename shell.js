@@ -1495,12 +1495,12 @@ document.addEventListener('click', function (e) {
 })();
 
 /* KOMPYUTER — dars sahifasi (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»):
-   keng oyna (≥1000px) + sichqoncha — html.kd (shell.css): so'z bir bosilganda izohi o'ngdagi panelda (op), oyna ochilmaydi, sahifa siljimaydi (zoVis);
-   uzoq bosish, ‹ ›, ✕ — avvalgidek. Telefon, planshet — o'zgarmaydi. */
+   keng oyna (≥1000px) + sichqoncha yoki yotiq planshet (≥1000×600, 06.12.2026) — html.kd (shell.css): so'z bir bosilganda izohi o'ngdagi panelda (op), oyna ochilmaydi, sahifa siljimaydi (zoVis);
+   uzoq bosish, ‹ ›, ✕ — avvalgidek. Telefon, tik planshet — o'zgarmaydi. */
 (function () {
   var tx = document.getElementById('tx'), H = document.documentElement;
   if (!tx || !document.getElementById('sh') || typeof window.op !== 'function' || !window.matchMedia) return;
-  var mq = matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine)');
+  var mq = matchMedia('(min-width: 1000px) and (hover: hover) and (pointer: fine), (min-width: 1000px) and (min-height: 600px) and (pointer: coarse)');
   function q() { H.classList.toggle('kd', mq.matches); }
   q();
   if (mq.addEventListener) mq.addEventListener('change', q); else if (mq.addListener) mq.addListener(q);

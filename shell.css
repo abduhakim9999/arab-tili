@@ -309,7 +309,7 @@ html.til-ar .zo-uz,html:not(.til-ar) .zo-ar{display:none}
 @media (prefers-reduced-motion:reduce){#tx .svq.och .svq-i{animation:none}#tx .svq-b,#tx .svq-b svg{transition:none}}
 
 /* KOMPYUTER — dars sahifasi (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»). html.kd — shell.js qo'yadi
-   (keng oyna ≥1000px + sichqoncha). Matn chapda (--kM), o'ngda doimiy so'z paneli (#sh, --kP); bosilgan so'z izohi shu yerda, oyna ochilmaydi.
+   (keng oyna ≥1000px + sichqoncha yoki yotiq planshet ≥1000×600). Matn chapda (--kM), o'ngda doimiy so'z paneli (#sh, --kP); bosilgan so'z izohi shu yerda, oyna ochilmaydi.
    «Луғат» / «Эъроб» yorlig'ida panel yo'q — ustun o'rtada. Foizlar: oqimdagida — body eni, fixed'da — oyna eni (ikkalasi bir xil). */
 html.kd{--kG:min(1180px,calc(100% - 48px));--kP:380px;--kM:calc(var(--kG) - var(--kP) - 24px);--kL:calc((100% - var(--kG)) / 2)}
 html.kd body:has(#p1.hide){--kL:calc((100% - var(--kM)) / 2)}

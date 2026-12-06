@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""data/ fayllarini tekshiradi (brauzersiz, tez) — deploy.sh har joylashdan oldin chaqiradi.
+"""data/ fayllarini va Eshitish/sarlavhadagi bob nomini (faqat bobning 1-darsida) tekshiradi (brauzersiz, tez) — deploy.sh har joylashdan oldin chaqiradi.
     python3 src/build/tekshir_data.py
 Xato bo'lsa chiqish kodi 1. Batafsil: docs/texnik.md 14."""
 import sys, os, json
@@ -51,6 +51,38 @@ if bor != set(d['n'] for d in D):
 esk = [d['n'] for d in D if not os.path.exists(d['sahifa']) or manba_xesh(open(d['sahifa'], encoding='utf-8').read()) != d['h']]
 if esk:
     X.append("dars ma'lumoti o'zgargan, data/ eskirgan: %s" % esk)
+
+# Bosh qismda bob nomi faqat bobning 1-darsida — Eshitish (Матн, Таркиб, Луғат) va dars sahifasi HDR
+# (06.12.2026, foydalanuvchi: «Vahdaning birinchi darsida … aytiladigan, yoziladigan qilgan. Qolgan darslarda
+# yozilmaydi ham, aytilmaydi ham» → «bundan keyin to'g'ri bo'lsin»; qoida — docs/texnik/05-eshitish.md «Bosh qism»)
+import re
+BOBD = {}
+for d in D:
+    BOBD.setdefault(d['bob'], []).append(d['n'])
+ICH = {d['n'] for d in D if d['n'] != min(BOBD[d['bob']])}      # bobning 1-darsi emas
+bobq = lambda x: x[1] == 'h' and len(x) > 5 and re.match(r'\d+-боб', x[5] or '')
+try:
+    tg = open('tinglash.html', encoding='utf-8').read()
+    LIST = json.JSONDecoder().raw_decode(tg, re.search(r'var LIST\s*=\s*', tg).end())[0]
+except Exception as e:
+    LIST = []; X.append("tinglash.html LIST o'qilmadi: %s" % e)
+for o in LIST:
+    n, hm = o['n'], [x for x in o['m'] if x[1] == 'h']
+    for nom, t in (('Матн', o), ('Таркиб', o.get('t')), ('Луғат', o.get('v'))):
+        if not t:
+            continue
+        if n in ICH and any(bobq(x) for x in t['m']):
+            X.append("Эшитиш %d-dars %s: bob nomi bor — u faqat bobning 1-darsida aytiladi" % (n, nom))
+        th = [x for x in t['m'] if x[1] == 'h']
+        # Луғат yo'lagida bosh qism bitta bo'lak (yozuvsiz) bo'lishi mumkin — Матн dagidan ancha uzun bo'lsa, ichida bob nomi bor
+        if n in ICH and nom != 'Матн' and hm and th and th[-1][3] > hm[-1][3] + 0.5:
+            X.append("Эшитиш %d-dars %s: bosh qism (%.2f s) Матн dagidan (%.2f s) uzun — bob nomi qolgan bo'lishi mumkin" % (n, nom, th[-1][3], hm[-1][3]))
+for d in D:
+    if d['n'] in ICH and os.path.exists(d['sahifa']):
+        s = open(d['sahifa'], encoding='utf-8').read()
+        m = re.search(r'HDR\s*=\s*\{', s)
+        if m and re.search(r'"u":\s*"\d+-боб', s[m.start():m.start() + 600]):
+            X.append("%s: sarlavhada bob nomi bor — u faqat bobning 1-darsida" % d['sahifa'])
 if X:
     print("data/ XATO:"); [print('  -', x) for x in X]
     print("Yechim: python3 src/build/ajrat.py (repo ildizidan), keyin qayta joylash.")

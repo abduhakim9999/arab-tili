@@ -20,3 +20,14 @@
 - **Chapdagi menyu** (`qobiq.js`, hamma qobiq sahifasi — yol, takror, qoidalar, reyting, yana, sozlamalar): `html.kq` (`Qobiq.nav()`) + shu @media — pastki 5 tugma chapda 232px menyu (tepada «نُورُ الطَّالِبِ»), `body` 232px o'ngga suriladi; imtihon/mashg'ulotda (`body.y-ses`, `body.tq-ses`) menyu yashirin, surish yo'q. O'rtaga qo'yilgan fixed qatorlar (`.r-me` reyting «Сиз», `.lg-ts`, `.s-ok` xabarlar) — menyusiz qismning o'rtasiga (`left: calc(50% + 116px)`).
 - **Bosh sahifa** (`yol.html` «KOMPYUTER»): o'rtada yo'l `.y-w` (`--yM = min(720px, …)`), darslar bob ichida 2 ustunda (`.y-pn` grid; bob kartasi, «Боб якуни» — butun en; yo'l chizig'i yo'q); o'ngda 300px ustun: «Бошлаш · N-дарс» (`.y-cta` — o'sha element, joyi o'zgargan) va `.y-yon` (JS bilan): «Бугун» — ўтилган дарс (`yol-xulosa.o`), билган сўз (`takror-xulosa.bilgan`), бугунги машқ («Машқ» tugmasidagi son, qobiq.js) + «Машқни бошлаш»; «Рейтинг» — bu haftadagi o'rin (`reyting-kesh2` `d.h.o`; yo'q bo'lsa «Рейтингни кўриш»). Dars/imtihon oynasi (`.y-sh`) — pastdan emas, o'rtada. Ruscha: `src/ru/lugat-qobiq.txt` («Kompyuter: bosh sahifa o'ng ustuni») → `python3 src/ru/build.py --index`.
 - **Sinov (05.12.2026, Playwright):** 1920×950 (ekran 1080, ramka Z 1.4) va 1366×650 (ramkasiz): 1, 12, 97-dars — panel, so'z bosish (haqiqiy sichqoncha), «Луғат»/«Эъроб» — ustun o'rtada; yol — 3 ustun; takror, qoidalar, reyting, yana, sozlamalar — chap menyu; ruscha yol va ru1 — matn ruscha; telefon 390×844 — o'zgarmagan; xato 0.
+
+## 24.2. Boshqa sahifalar (06.12.2026, foydalanuvchi: «Qilaver»)
+
+Shart o'sha (24.1). Faqat CSS, har sahifaning o'z `<style>` oxirida «KOMPYUTER» bloki; telefon o'zgarmaydi.
+- **Машқ** (`takror.html`): bosh ko'rinishda (`#app.w:has(>.tq-c)`) ikki ustun — chapda «Бугунги машқ», eslatma, «Луғат»; o'ngda statistika (`.tq-c`); 1040px. Mashg'ulot (`body.tq-ses`) va boshqa ko'rinishlar — o'zgarmagan.
+- **Грамматика** (`qoidalar.html`): ustun 900px (sarlavha qatori ham).
+- **Сарф** (`src/sarf/sarf.tpl.html` → `build_sarf.py`): ustun 960px; «Ўрганиш» darslari va bob papkasidagi qismlar (`.it` li ro'yxatlar) 2 ustunda.
+- **Йўриқнома** (`yoriqnoma.html`): 1100px, bo'limlar (`.c`) CSS ustunlarida 2 tadan; sarlavha va mundarija (`.toc`) — butun en.
+- **Феъллар** (`feellar.html`): 960px, qismlar 4 ustunda. **Эъроб аломатлари** (`nahv.html`): 760px.
+- O'zgarmagan: Эшитиш (`tinglash.html` — pleyer o'rtada), Рейтинг, Яна, Созламалар (ro'yxat — tor ustun qulay; chap menyu bor), fe'l sahifasi (`fel.html`), imtihon/mashg'ulot ekranlari.
+- Sinov (06.12.2026, Playwright 1920×950, Z 1.4): 6 sahifa — xato 0, ko'rinish rasmda tekshirildi.

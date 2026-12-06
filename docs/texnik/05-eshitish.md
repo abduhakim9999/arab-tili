@@ -40,6 +40,13 @@
 - Таркиб: `RATE=-10% CLR=1 python3 src/build/tkbuild.py NN` (репо илдизидан; `--dry` — матн). Овоз Hamed (бепул). Тартиб: бош қисм → гап → ҳар сўз: сўзнинг ўзи — 0.35с — эъроби → мутааллиқ → жумла эъроби. Экранда арабча эъроб, остида ўзбекча Таркиб. **Ўзбекча Таркиб тўлиқ (02.11.2026, фойдаланувчи қарори):** асосий қатор + унинг «↳» изоҳлари + жумла изоҳи (jm) — арабча эъроб билан бир хил маълумот; арабчада бор, ўзбекчада йўқ нарса (масалан «بِـ«عَلَى»» сабаби) саҳифа Таркибига «↳» бўлиб қўшилади. Овоз ўзгармаса — `SU=1 python3 src/build/tkbuild.py NN` (фақат ўзбекча қатор янгиланади, кредит кетмайди). ElevenLabs'да ~20 000 белги/дарс — фақат алоҳида рухсат билан.
 - Генератордаги арабча эъроб хатолари: «صِفَةٌ مَجْرُورَةٌ وَعَلَامَةُ جَرِّهَا» (муаннас); «اسْمٌ مَجْرُورٌ» икки марта ёзилмасин; أَدَاةُ/لَا النَّافِيَةُ — «لَا مَحَلَّ لَهَا».
 
+### Lug'at ovozi vaqtincha o'chiq (06.12.2026)
+Foydalanuvchi: «lug'atni aytilishida xato bo'layotgan edi, noto'g'ri aytilyapti ko'p joyda. Hozircha ovozlarni hammasini o'chirib turamiz lug'atda. Keyin men o'zimning ovozim bilan boshqatdan qilamiz».
+- Kalit ikki joyda: `src/build/ajrat.py` `LUGAT_OVOZ = False` (`data/lugat.json` da `au`, `data/darslar.json` da `lv` chiqmaydi → Машқ kartasi va dars «Машқ»idagi ovoz tugmasi, «Эшитинг ва маъносини топинг» savoli, «Луғат» ro'yxatidagi ovoz yo'q) va `tinglash.html` `LUGAT_OVOZ=0` (Eshitishda «Луғат» yo'lagi hamma darsda yashirin — `vh` kabi; `?t=v` bilan ochilsa ham «Матн»).
+- mp3 fayllar (`v*.mp3`) va `tinglash.html` dagi vaqtlar joyida — qaytarish: ikkala kalitni yoqib `ajrat.py`. Yangi ovoz (foydalanuvchining o'z ovozi) yozilganda — yangi fayl va vaqtlar, keyin yoqiladi.
+- O'quvchi jurnalidagi eski «Эшитинг» javoblari so'z darajasida qoladi; yangi «Эшитинг» kartasi yasalmaydi.
+- O'chiq turganda yangi darsga «Луғат» yo'lagi yasalmaydi (pullik ovoz behuda ketmasin) — «Матн» va «Таркиб» avvalgidek.
+
 ### Луғат tinglash qoidasi
 (28.11.2026 da `01-sayt-joylash.md` dan ko'chirildi — ovoz va Eshitish qoidasi faqat shu yerda, `docs/qoidalar/README.md`.)
 - 11.11.2026, foydalanuvchi; 7, 8, 9-darslar — `listen/lugat2.py N`:

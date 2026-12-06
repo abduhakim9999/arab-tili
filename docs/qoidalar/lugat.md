@@ -41,7 +41,7 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
 - Lozim fe'l (نَزَلَ) va nosix (كَانَ) belgisiz bo'ladi.
 
 ## 3. Ma'no
-- **Matndagi ma'no** birinchi turadi va katta yoziladi. Katta lug'atlardagi boshqa muhim ma'nolar (`y`) uning tagida kichik va kulrang bo'ladi. Ma'no bittadan ko'p bo'lsa, raqamlanadi.
+- **Matndagi ma'no** birinchi turadi va katta yoziladi (qaysi ma'no «matndagi» — 3b algoritmi). Katta lug'atlardagi boshqa muhim ma'nolar (`y`) uning tagida kichik va kulrang bo'ladi. Ma'no bittadan ko'p bo'lsa, raqamlanadi.
 - Ot `ال`siz, fe'l «-моқ» bilan yoziladi. Testda fe'l moziyda so'raladi («-ди», `lugat-moziy.json`).
 - Jar harfi bo'lsa, ma'no boshida uning o'zbekcha jufti turadi: «(...га)», «(...да)», «(...дан)», «(...ҳақида)», «(...учун)», «(...билан)».
   - Jar harfi o'zbekchada «-ни» bo'lib tushsa, «(...ни)» yoziladi: حَافَظَ عَلَى → «(...ни) сақламоқ».
@@ -74,6 +74,23 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - Bosh kartadagi eski o'quvchi natijasi o'z ma'nosida qoldi: وَ — «ва, ҳам», فَـ — «чунки».
 - **Jar harflari** (فِي، مِنْ، عَلَى…) bu qoidaga kirmaydi. Ularning misoli qisqa birikmada tushunarli, fe'llarning to'q sariq belgisi ham shu misollarga tayanadi.
 
+## 3b. Matndagi ma'noni tanlash — algoritm (06.12.2026)
+Asos — foydalanuvchi (96-dars طَلَبٌ kartasi skrinshoti bilan: ma'no «талаб қилиш, излаш», tarjimada «Илм {ўрганиш} учун»): «Matndagi ma'no birinchi navbatda qilinishi kerak, lekin matnda umuman ko'chma ma'nodagi boshqa narsa aytilgan bo'lsa, tabiiyki bu so'zning ma'nosi emas u. Mana bundaylarga o'zini ma'nosi qo'yiladi. Shuni bir algoritmlashtir».
+
+Har so'zda:
+1. **Tarjimadagi o'rnini topish** — ustoz tarjimasida shu so'zni bergan bo'lak (yashil, 4-bo'lim). Tarjima o'zgartirilmaydi.
+2. **Savol: bu bo'lak so'zning o'z ma'nosimi?** — katta lug'atlarda shu so'zning (iborasiz, yolg'iz) ma'nolari orasida bormi yoki shu ma'noda ishlatilishi mashhurmi.
+   - **Ha** — bu matndagi ma'no, **1-ma'no shu**: طَلَبُ الْعِلْمِ → «ўрганиш (илм ўрганиш)»; رَغْمَ → «(...га) қарамасдан»; عَادِيٌّ → «нормал». Boshqa ma'nolar pastda (`y`, kichik kulrang; kitob yozuvida — raqamli ro'yxatda keyin).
+   - **Yo'q** — tarjima butun iborani beradi (أَهْلاً وَسَهْلاً → «Хуш келибсиз», مَا شَاءَ اللَّهُ → «Э қойил», مَعَ السَّلَامَةِ → «Омон бўлинг»), ko'chma ifoda (أَقْرَضَ الْأَلْفَاظَ → «сўз киритди», اِبْنُ الْوَطَنِ → «фуқаро») yoki ustoz gapni boshqacha tuzgan (تَبْلُغُ → «бўлса», أَعْطَى مَعَانِيَ → «олиб кирди») — **so'zning o'z ma'nosi** turadi, matnda ishlatilganiga eng yaqini (أَحْسَنْتَ «Барака топ» — «яхши қилмоқ (бажармоқ)», «яхшилик қилмоқ» emas). Yashil — baribir tarjimadagi o'rni.
+3. **Matndagi ma'no ro'yxatda bor-u, birinchi emas** — birinchiga o'tadi (6 طَالِبٌ «талаба», 72 اِعْتَقَدَ «ўйламоқ», 73 كَامِلٌ «тўлиқ»).
+4. **So'z shakli** (majhul, ko'plik…) — o'zak so'zning ma'nosi; shakl ma'nosi kerak bo'lsa `y` da: «(мажҳул: تُوجَدُ) бор бўлмоқ, топилмоқ» (70 وَجَدَ, 70 شَفَى).
+5. **Karta bitta** — so'z boshqa darslarga `ay` bilan bog'langan bo'lsa, 1-ma'no kartaning ma'nosi; shu darsda boshqa ma'no bo'lsa — `asl` bilan alohida yozuv (1-bo'lim; 3 جِنْسِيَّةٌ: «1.фуқаролик» va «2.миллат» — ikki yozuv, har biri o'z gapi bilan).
+6. **Yashil faqat shu so'z** (+ o'z qo'shimchasi) — qo'shni so'zlar kirmaydi: «ва» (وَ), «эса», «Шунда» (فَ), fe'l olmoshi «у», «яъни»; tarjimada yo'q bo'lsa — belgisiz (4-holat).
+
+**Tekshiruv** — `python3 src/build/lugat_mano_tekshir.py [dars …]` (`ajrat.py` dan keyin). Elak: yashil bo'lak 1-ma'noga o'xshamaydi (MANO), matndagi ma'no 2-o'rinda (TARTIB), belgi ortiqcha keng (KENG). Chiqqan har yozuvni Claude yuqoridagi savol bilan o'ylab ko'radi: xato — tuzatiladi (yangi darsda `vocNN.py`; eski darsda `src/build/lugat_mano.py` — `MANO`/`BELGI`), to'g'ri — `src/build/lugat-mano-ok.json` ga sababi bilan. Natija 0 «shubhali» bo'lishi kerak.
+
+**06.12.2026 tekshiruvi** (2047 yozuv, `src/build/lugat_mano.py`): ma'no — 96 طَلَبٌ; 71 رَغْمٌ; 72 عَادِيٌّ، أَحْسَنَ، اِعْتَقَدَ; 73 كَامِلٌ، أَسْمَرُ، صُلْبٌ; 6 طَالِبٌ، طَالِبَةٌ (ruschasi ham); 70 وَجَدَ (`y`); 3 جِنْسِيَّةٌ (49) — misol va karta gapi «фуқаролигинг» gapiga; yashil belgi — 83 yozuv: noto'g'ri so'zda (93 أَمْسَكَ «иккаловини» → «ушлади», رَأَى, إِنَاءٌ/قَصْعَةٌ; 73 كَثِيرٌ، لَحْمٌ «яъни гўшти»), tarjimada yo'q (91 إِنَّ, 96 هُوَ, 97 قَدْ), qolgani ortiqcha keng (ва, эса, у, Шунда…). Ko'rib chiqilib to'g'ri topilgan 191 yozuv — `lugat-mano-ok.json` (iboralar, qayta tuzilgan gap, sinonim, so'z shakli).
+
 ## 4. Misol
 - **Bitta misol.** U dars matnidan olinadi; matndagi gapning qisqartirilgan bo'lagi ham bo'lishi mumkin.
 - Ustida chiziq va sarlavha turadi:
@@ -93,7 +110,7 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
 - **Yashil belgi har so'zda tahlil qilib qo'yiladi** (29.11.2026, foydalanuvchi: «kelajakda xato bo'lib qolmasligi uchun har bitta so'zni tahlil qilib keyin qo'yadigan bo'lish kerak»; sabab — 99-darsda تَبْلُغُ tarjimadagi «бўлса» ga belgilangan edi, takror kartasi esa ildiz bo'yicha ikkinchi yarmidagi «етиши»ni — boshqa fe'l (تَصِلُ) tarjimasini — belgilardi). Mexanik (so'z o'rni, tartibi yoki ildizi bo'yicha) belgilanmaydi. Yashil — **shu so'z ustoz tarjimasining qayerida berilgani**. To'rt holat:
   1. **Tarjimada aynan o'sha so'z bor** — o'sha belgilanadi (so'z + uning qo'shimchasi). Gapda so'z bir necha marta kelsa — har biri o'z tarjimasiga.
   2. **Ma'no bir xil, ustoz gapni boshqacha tuzgan** — o'rnini bosgan so'z belgilanadi: تَبْلُغُ → «…юз доллар {бўлса}…». Lug'aviy ma'no («етмоқ») tepada turibdi — o'quvchi ikkalasini birga ko'radi.
-  3. **Ko'chma ma'no** (so'z matnda boshqa ma'noda) — yozuvning 1-ma'nosi matndagi ma'no, tarjimada o'sha belgilanadi; lug'aviy ma'no pastda kichik kulrang (3-bo'lim). Masalan, 99-dars اِبْنٌ: «(юрт) фарзанди — фуқаро», pastda «ўғил», tarjimada «{фуқаро}ларига».
+  3. **Ko'chma ma'no yoki ibora** — 3b savoli: tarjimadagi bo'lak so'zning o'z ma'nosi bo'lsa — u 1-ma'no; bo'lmasa — so'zning o'z ma'nosi turadi, yashil baribir tarjimadagi o'rni. Masalan, 99-dars اِبْنٌ: ma'no «фарзанд; (юрт) фарзанди — фуқаро», pastda «ўғил», tarjimada «{фуқаро}ларига».
   4. **So'z tarjimada umuman yo'q** — tarjimada belgi yo'q, faqat arabcha so'z yashil.
   - **Tarjima o'zgartirilmaydi** (foydalanuvchi: «buni ustoz tarjima qilgan-ku»). Boshqa so'zning tarjimasi (ma'nosi yaqin bo'lsa ham) belgilanmaydi.
   - **Qo'shimcha izoh qatori yo'q** (o'sha kuni sinab ko'rilgan «сўзма-сўз: …» qatori olib tashlandi — foydalanuvchi: «matnni ko'rib, pastdagi ma'noda qaysi joyda kelyapganini bilayotgan odamni chalg'itadi»); bosganda chiqadigan oyna ham yo'q — lug'aviy ma'no yozuvning o'zida.
@@ -123,6 +140,7 @@ Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
   - Gap 14 so'zdan uzun bo'lsa, vergulgacha qisqartiriladi. Tarjima `TR` dan olinadi.
   - Ruscha darsda tarjima `src/ru/dNN.json` dan olinadi.
   - Kitob misollari o'chirilmaydi.
+- **Matndagi ma'no va belgi tuzatishi (06.12.2026):** `src/build/lugat_mano.py` — `MANO` (ma'no N.html VOC ga; 96 — `voc96.py` da ham; ruscha `src/ru/d06.json`), `MZ` (`lugat-moziy.json`), `BELGI` (`lugat-belgi.json` ga qator — `lugat_belgi.py` qo'llaydi). Qayta ishlatilsa buzilmaydi; tartib: `lugat_mano.py` → `lugat_belgi.py` → `ajrat.py`.
 - **Yashil belgilar (29.11.2026):** `src/build/lugat-belgi.json` — Claude tahlili natijasi (yozuv raqami, misolning belgisiz arabchasi, belgilangan arabcha va tarjima), `src/build/lugat_belgi.py` qo'llaydi (N.html va outputs). Tarjima matnini o'zgartirmaydi — faqat belgilar; belgisiz matn mos kelmasa tegmaydi.
 - Diqqat: `kitob_hamma.py` yoki `vocNN.py` qayta ishga tushirilsa, keyin `lugat_jar.py`, `lugat_misol.py`, `lugat_harf.py`, `lugat_yangi_mano.py` va oxirida `lugat_belgi.py` ham ishga tushiriladi. Hammasi qayta ishlatilsa hech narsani buzmaydi. Sabab: `ay` bilan bog'langan qator yozuvni bog'langan so'zdan oladi.
 
@@ -137,6 +155,8 @@ Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
 2. Misol matndan olinganmi? «МИСОЛ» chiqadigan yozuvlar ro'yxati: `node` + Playwright bilan sahifadagi `.la-mt` sanaladi. Namuna skriptlar — `src/build/scratchpad/lt/`.
 3. Jar harfli misolda `{^…}` ikkala tomonda ham bormi: arabchada harf, tarjimada qo'shimcha.
 4. **Har yozuvning yashil belgisi tahlil qilinganmi** (4-bo'lim, to'rt holat): ko'rinadigan misolda arabcha so'z `{…}` bilan, tarjimada uning o'rni `{…}` bilan (yoki 4-holat — tarjimada yo'q). Yangi dars lug'atida `vocNN.py` `uzm` bilan qo'yiladi; har biri qo'lda o'ylab tekshiriladi — tarjimaning ЎЗ moslashi (`TR`) yordamchi, lekin hal qiluvchi emas.
+
+5. **Matndagi ma'no va yashil belgi** (3b): `python3 src/build/lugat_mano_tekshir.py NN` — 0 «shubhali» qolguncha; har chiqqanini o'ylab tuzatish yoki `lugat-mano-ok.json` ga sababi bilan.
 
 ## 8. Holat va qolgan ish
 **29.11.2026 tekshiruvi** (foydalanuvchi: «hamma darslarni lug'atini bir xil qilish kerak … eski versiyada qolib ketganlari bor»): 29 dars, 1932 yozuv.

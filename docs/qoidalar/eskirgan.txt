@@ -54,3 +54,4 @@ darsning 1–2 «tuzoqli» gapi	23-savollar.md «Таржима йўналиши
 re:bob o'zbekchasi[^\t]*qayta	05-eshitish.md «Bob nomi faqat bobning 1-darsida»: bob ichidagi darsda bob nomi aytilmaydi ham, yozilmaydi ham (06.12.2026)
 bismillah(+bob) qismi	05-eshitish.md «Bob nomi faqat bobning 1-darsida» — bob ichidagi darsda bosh qism: bismillah + dars raqami (06.12.2026)
 re:bob nomi yo'q darsda \(1-kitob 3–6\)	05-eshitish.md «Bob nomi faqat bobning 1-darsida» — bob nomi faqat bobning 1-darsida, qolgan hamma darsda yo'q (06.12.2026)
+re:Ko'chma ma'no\*\* \(so'z matnda boshqa ma'noda\) — yozuvning 1-ma'nosi matndagi ma'no	lugat.md 3b: ko'chma ifoda/ibora — so'zning o'z ma'nosi (06.12.2026)

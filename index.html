@@ -239,7 +239,7 @@ body{margin:0;color:var(--tx);font-family:system-ui,-apple-system,sans-serif;pad
       <dt>ТИЛ</dt><dd><span class="lng"><button type="button" data-l="uz">&#8291;Ўзбекча&#8291;</button><button type="button" data-l="ru">&#8291;Русский&#8291;</button></span></dd>
       <dt>КИТОБ</dt><dd><bdi class="ar" dir="rtl">نُورُ الطَّالِبِ</bdi></dd>
       <dt>МУАЛЛИФ</dt><dd>Қаҳрамон устоз</dd>
-      <dt>ВЕРСИЯ</dt><dd id="vinfo">v380 · 06.12.2026, 18:29</dd>
+      <dt>ВЕРСИЯ</dt><dd id="vinfo">v381 · 06.12.2026, 22:33</dd>
       <dt>ЙЎРИҚНОМА</dt><dd><a href="yoriqnoma.html">📖 Иловадан фойдаланиш</a></dd>
       <dt>АЛОҚА</dt><dd>Хато ёки таклиф бўлса: <a href="https://t.me/Arabtilihivar_bot">@Arabtilihivar_bot</a></dd>
     </dl>
@@ -300,7 +300,7 @@ function pnCard(){
 }
 function srCard(){
   var b=null;try{b=(JSON.parse(localStorage.getItem("sarf-holat")||"{}")||{}).b1}catch(e){}
-  var txt=b&&b.best!=null?"1-боб · машқ "+b.best+"%":"Боблар · тусланиш · машқ";
+  var txt=b&&b.best!=null?"1-боб · машқ "+b.best+"%":"Ўрганиш · боблар · машқ";
   return '<a class="cd an" style="animation-delay:.14s" href="sarf.html"><span class="cib cv" style="--cvl:#E6EEF8">'+cov('ص','#2E5E9A','#1F4673','<path d="M26 43h18M26 48h18M26 53h11" stroke="#F3D58C" stroke-width="2" stroke-linecap="round" opacity=".75"/>')+'</span><span class="aw">الصَّرْفُ</span><div class="n">Сарф</div><div class="sp"></div><div class="bar"><i style="width:'+(b&&b.best!=null?b.best:0)+'%"></i></div></a>';
 }
 function heroCard(last,avg){

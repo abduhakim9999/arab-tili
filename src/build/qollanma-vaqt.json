@@ -106,15 +106,13 @@
  "erob-f3624378.mp3": {
   "javobingizni": 4310
  },
- "esh-1c4697b0.mp3": {
-  "grammatik tahlilini": 9530,
-  "so'zlari va ma'nosi": 6030,
-  "«Lug'at»": 5010,
-  "«Matn»": 2810,
-  "«Tarkib»": 7990
- },
  "esh-2bc5d125.mp3": {
   "tinglayverasiz": 5750
+ },
+ "esh-463ee03b.mp3": {
+  "grammatik tahlilini": 5790,
+  "«Matn»": 2290,
+  "«Tarkib»": 4290
  },
  "esh-47cbdd1f.mp3": {
   "Chiziqni surib": 10590,
@@ -146,12 +144,6 @@
   "o'qiladi: avval": 5770,
   "o'zbekcha tarjimasi": 7416
  },
- "gram-0161f53e.mp3": {
-  "Fe'lni arabchasi": 7250,
-  "o'z namunasi": 3290,
-  "o'zbekcha ma'nosi": 8430,
-  "ochiq bobni": 5350
- },
  "gram-1a6b7067.mp3": {
   "eng tepada": 1630,
   "kitob matni": 3650,
@@ -168,24 +160,18 @@
   "«Mundarija»": 6490,
   "«Tez orada»": 17150
  },
- "gram-323e4db6.mp3": {
-  "tepadagi «i»": 5130
- },
- "gram-4eb0c1c3.mp3": {
-  "«Nahv»": 9970,
-  "«Sarf»": 7110,
-  "«Tatbiq» kitobi": 11010
- },
- "gram-58beb537.mp3": {
-  "«E'rob alomatlari»": 10490,
-  "«Eshitish»": 14210,
-  "«Sarf»": 7010,
-  "«Tatbiq» kitobi": 15050
- },
  "gram-615f693a.mp3": {
   "kirish videosi": 4790,
   "videoning uzunligi": 9870,
   "yo'l bo'ylab": 2270
+ },
+ "gram-666f3733.mp3": {
+  "Yashil kartadagi": 9890,
+  "ikki yorliq": 770,
+  "oxirgi qolgan": 13350,
+  "papkalarga": 8230,
+  "«Boblar»da": 6630,
+  "«O'rganish»da": 2230
  },
  "gram-82922540.mp3": {
   "asl alomati": 16050,
@@ -200,21 +186,28 @@
   "darslar chiqadi": 8590,
   "«kalima»": 4970
  },
- "gram-a2675f9a.mp3": {
-  "birortasini": 8450,
-  "bobning qoidasi": 3230,
-  "o'n bal": 14690,
-  "turlarga ajratilgan": 6910,
-  "uchta yorliq": 970,
-  "xato qilganlaringiz": 15410,
-  "«Fe'llar»da": 5010,
-  "«Mashq»da": 11690,
-  "«Qoida»da": 1850
+ "gram-c67aa232.mp3": {
+  "Jadvaldagi shaklni": 6570,
+  "U yerdagi shaklni": 12570,
+  "avval nomi": 2970,
+  "chapda majhul": 11010,
+  "o'ngda ma'lum": 9990,
+  "qanday yasalgani": 14170,
+  "sarfi sag'ir": 4490
  },
  "gram-e5065912.mp3": {
   "«E'rob alomatlari»": 10840,
   "«Sarf»": 7320,
   "«Tatbiq» kitobi": 13240
+ },
+ "gram-f84d92e4.mp3": {
+  "o'n bal": 16370,
+  "qismlarga ajratilgan": 8390,
+  "uchta yorliq": 910,
+  "undagi qismlar": 4890,
+  "«Fe'llar»da": 6690,
+  "«Mashq»da": 12690,
+  "«Qoida»da": 2440
  },
  "lugat-20bd99eb.mp3": {
   "So'zni bossangiz": 4810,

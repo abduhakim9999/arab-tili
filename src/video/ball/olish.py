@@ -66,15 +66,16 @@ def main():
             assert not yoq, '%s: nishon topilmadi: %s' % (nom, yoq)
             print('ekran', nom, flush=True)
 
-        # ---- «Рейтинг»: bu hafta 280 ball (kecha 30, bugun 200 + seriya 50)
+        # ---- «Рейтинг»: bu hafta 280 ball (kecha 30, bugun 200 + seriya 50). 06.12.2026: tepada «Бу ҳафта сиз» (.r-tf), ro'yxatda kirganda
+        #      o'z atrofi (5-o'rin: 3–7) va «↑ Тепадагиларни кўриш» (#tp); o'z qatori ro'yxatning o'zida (.r-r.men; pastdagi .r-me endi yo'q)
         pg = sahifa(jurnal(20, 3), {'bilgan': 46, 'must': 0, 'jami': 60})
         pg.goto(U + 'reyting.html'); pg.wait_for_selector('.r-r'); pg.wait_for_timeout(1500)
         pg.evaluate("(()=>{const n=document.getElementById('nm'); if(n) n.style.display='none';})()")      # «Намуна…» izohi faqat ko'rish manzilida chiqadi
         ol(pg, 'rey', {'seg': '.r-sg', 'hafta': '.r-sg button[data-t="h"]', 'sozlar': '.r-sg button[data-t="w"]', 'vq': '#vq',
-                       'bir': '.r-r.p1', 'ls': '#ls', 'men': '.r-me', 'nav': '.q-nav'})
+                       'tf': '.r-tf', 'tp': '#tp', 'ls': '#ls', 'men': '.r-r.men', 'menz': '.r-r.men small', 'nav': '.q-nav'})
         pg.click('.r-sg button[data-t="w"]'); pg.wait_for_timeout(900)
         pg.evaluate("(()=>{const n=document.getElementById('nm'); if(n) n.style.display='none';})()")
-        ol(pg, 'reys', {'seg': '.r-sg', 'sozlar': '.r-sg button[data-t="w"]', 's2': '#s2', 'men': '.r-me'})
+        ol(pg, 'reys', {'seg': '.r-sg', 'sozlar': '.r-sg button[data-t="w"]', 's2': '#s2', 'men': '.r-r.men'})
         pg.context.close()
 
         # ---- «Машқ» bosh ko'rinishi: bugun 150 va 200 ball
@@ -104,7 +105,7 @@ def main():
         for _ in range(40):                                                         # birinchi savol — oddiy harakat savoli bo'lsin (videoda eng tushunarlisi)
             if not pg.evaluate('!!QZ[0].t'): break
             pg.evaluate('qstart()'); pg.wait_for_timeout(150)
-        assert not pg.evaluate('!!QZ[0].t'), 'birinchi savol harakat savoli chiqmadi'
+        # 06.12.2026: 03.12 dagi «таржима йўналиши»dan keyin 1-darsda harakat savoli birinchi bo'lib chiqmasligi mumkin — boshqa tur ham bo'laveradi
         k = pg.evaluate(TOGRI)
         ol(pg, 'dq1', {'box': '.qbox', 'qo': '.qo', 'ok': '.qo button[data-x="%d"]' % k}, 1000)
         pg.click('.qo button[data-x="%d"]' % k)
@@ -156,12 +157,18 @@ def main():
         # jurnal(), xulosa kabi), oxirgi savol va natija esa ilovaning o'zida o'tadi: «Қабул қилинди» va haqiqiy «+200» tabrigi
         pg.click('.y-o button, .y-g [data-n]'); pg.wait_for_timeout(500)
         N = pg.evaluate("""() => { const k = Object.keys(localStorage).find(x => /-yak$/.test(x)); if (!k) return 0;
-            const x = JSON.parse(localStorage.getItem(k)), N = x.s.length; x.i = N - 1; x.n = N - 1; x.tog = N - 4; x.xato = []; x.dr = {};
+            const x = JSON.parse(localStorage.getItem(k)), N = x.s.length;
+            const j = x.s.map((q, n) => n).filter(n => x.s[n] && !x.s[n].lug).pop();    /* 06.12.2026: oxirgi savol lug'at savoli bo'lmasin (boshqa ko'rinish) */
+            if (j != null && j !== N - 1) { const t = x.s[j]; x.s[j] = x.s[N - 1]; x.s[N - 1] = t; }
+            x.i = N - 1; x.n = N - 1; x.tog = N - 4; x.xato = []; x.dr = {};
             localStorage.setItem(k, JSON.stringify(x)); return N; }""")
         assert N > 10, 'saqlangan imtihon topilmadi'
         uyga(); pg.evaluate("document.querySelector('%s').scrollIntoView({block:'center'})" % YLI); pg.click(YLI); pg.wait_for_timeout(1000)
-        assert pg.evaluate(VARAQ, 'Давом|ошлаш'), 'davom tugmasi topilmadi'
-        pg.click('[data-qol3=yb]'); pg.wait_for_selector('.y-o button, .y-g [data-n]')
+        assert pg.evaluate(VARAQ, 'Давом'), 'davom tugmasi topilmadi'      # 06.12.2026: varaqda «Ҳа, бошидан бошлаш» ham bor — u tanlanmasin
+        pg.click('[data-qol3=yb]')
+        try: pg.wait_for_selector('.y-o button, .y-g [data-n]', timeout=8000)
+        except Exception:
+            pg.screenshot(path='/tmp/olish_debug.png'); open('/tmp/olish_debug.html', 'w').write(pg.evaluate("document.querySelector('#app, main, body').innerHTML.slice(0, 6000)")); raise
         pg.click('.y-o button, .y-g [data-n]'); pg.wait_for_selector('#kn'); pg.click('#kn')
         pg.wait_for_selector('.y-nt'); pg.evaluate('scrollTo(0,0)')
         pg.evaluate("document.querySelectorAll('.y-in > section.y-c:not(.y-nt)').forEach(e => e.remove())")   # «Дарслар бўйича» — holat surilgani uchun to'liq emas (faqat oxirgi savol), videoda ko'rsatilmaydi
@@ -189,10 +196,11 @@ def main():
         ol(pg, 'dx2', {'box': '.qbox', 'no': '.qo button[data-x="%d"]' % x, 'ok': '.qo button[data-x="%d"]' % k, 'res': '#qf'}, 400)
         pg.context.close()
 
-        # ---- «Эшитиш»
-        pg = sahifa()
+        # ---- «Эшитиш» (06.12.2026: bugun 23 daqiqa tinglangan — sarlavha yonida «+115 · 23 дақ.», #bes)
+        ej = json.dumps({'v': 1, 'j': [['xm', MS - 3000000 + i * 300000, 0, 5] for i in range(4)] + [['xm', MS - 600000, 0, 3]]})
+        pg = sahifa(ej)
         pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_timeout(2500)
-        ol(pg, 'esh', {'play': '#bpl'}, 300)
+        ol(pg, 'esh', {'play': '#bpl', 'bes': '#bes'}, 300)
         pg.context.close()
         br.close()
     assert not xato, 'sahifa xatosi: %s' % xato[:5]

@@ -64,7 +64,7 @@ var DN=0;
 function darsBlok(){var D=DATA.darslar,dn=ST.dars||{},n=D.l.length;
   var h='<p class="note pp">'+D.jami+' дарс · асослардан бошлаб</p><div>';   /* «Ўрганиш» yorlig'i (05.12.2026) — sarlavha yorliqning o'zi */
   D.l.forEach(function(L){h+='<a class="it" href="#d'+L.n+'"><div class="nb">'+L.n+'</div><div class="md">'+A(L.ar)+'<small><b>'+L.t+'</b> · '+L.s+'</small>'+
-    (dn[L.n]?'<span class="pg ok">✓ Ўтилди</span>':'<span class="pg">Очиқ</span>')+'</div></a>'});
+    (dn[L.n]?'<span class="pg ok">✓ Ўтилди</span>':'')+'</div></a>'});
   if(D.jami>n)h+='<div class="it lk"><div class="nb">'+(n+1)+'–<br>'+D.jami+'</div><div class="md"><b class="dt">'+(n+1)+'–'+D.jami+'-дарслар</b><small>тез орада</small></div></div>';
   return h+'</div>'}
 /* so'z: [ ] ichidagi bo'lak — qo'shimcha harf (.af, harf ulanishi — seg) */
@@ -85,7 +85,7 @@ function qismlar(){var Q=DATA.darslar.qism;
     (gi==Q.length-1?'<p class="note">Қисмни босинг — номи, сарфи сағири, ўзгаришлари ва феъллари очилади.</p>':'')+'</div>'}).join('')}
 function dars(n){
   var D=DATA.darslar,L=D.l.filter(function(x){return x.n==n})[0];if(!L)return home();
-  DN=n;var o='',op=0;
+  DN=n;ST.lp='d'+n;save();var o='',op=0;
   function cl(){if(op){o+='</div>';op=0}}
   L.b.forEach(function(b,i){var k=b[0];
     if(k=='h'){cl();o+='<div class="card dr"><h3>'+b[1]+'</h3>';op=1;return}
@@ -105,8 +105,8 @@ function dars(n){
     else if(k=='daraxt')o+=daraxt();
   });
   cl();
-  if(L.q&&L.q.length)o+='<div class="card dm"><h3>Машқ</h3>'+L.q.map(function(q,i){
-    return '<div class="q" id="dmi'+i+'"><div class="qt">'+(i+1)+' / '+L.q.length+' · '+q[0]+'</div>'+(q[1]?'<div class="qa">'+A(q[1])+'</div>':'')+
+  if(L.q&&L.q.length)o+='<div class="card dm"><h3>Машқ</h3>'+kat(L.q.length,'dmk')+L.q.map(function(q,i){
+    return '<div class="q" id="dmi'+i+'"><div class="qt">'+(i+1)+'-савол · '+q[0]+'</div>'+(q[1]?'<div class="qa">'+A(q[1])+'</div>':'')+
       '<div class="op">'+shuffle(q[2].map(function(t,j){return [t,j]})).map(function(x){return '<button data-ok="'+(x[1]?0:1)+'" onclick="dmA(this,'+i+')">'+arx(x[0])+'</button>'}).join('')+'</div>'+
       '<div class="ex" hidden>'+arx(q[3])+'</div></div>'}).join('')+'<div id="dmd">'+(ST.dars&&ST.dars[n]?'<p class="dmf">✓ Ўтилган дарс</p>':'')+'</div></div>';
   var nx=D.l.filter(function(x){return x.n==n+1})[0];
@@ -114,19 +114,26 @@ function dars(n){
   $('#app').innerHTML='<div class="top"><a class="bk" href="#">‹</a><div class="tt"><h1>'+A(L.ar)+'</h1><p>'+n+'-дарс · '+L.t+' · Ўрганиш</p></div></div>'+o;
 }
 function dmA(b,i){var w=$('#dmi'+i);if(!w||w.classList.contains('dn'))return;w.classList.add('dn');
-  var ok=b.getAttribute('data-ok')=='1';b.classList.add(ok?'ok':'no');
+  var ok=b.getAttribute('data-ok')=='1';b.classList.add(ok?'ok':'no');var k=document.querySelectorAll('#dmk i')[i];if(k)k.className=ok?'ok':'no';
   if(!ok)[].forEach.call(w.querySelectorAll('button'),function(x){if(x.getAttribute('data-ok')=='1')x.classList.add('ok')});
   w.querySelector('.ex').hidden=false;
   if(document.querySelectorAll('.dm .q').length==document.querySelectorAll('.dm .q.dn').length){ST.dars=ST.dars||{};ST.dars[DN]=1;save();
     $('#dmd').innerHTML='<p class="dmf">✓ Дарс тугади</p>'}}
 /* ---------- bosh sahifa ---------- */
 function home(){
-  var h='<div class="top"><a class="bk" href="./">‹</a><div class="tt"><h1>Сарф</h1><p>Ўрганиш · феъл боблари · машқ</p></div></div>';
-  var nv=0;LS.forEach(function(L){nv+=L.verbs.length+L.models.length});
-  var last=LS.filter(function(x){return x.id==ST.last})[0]||LS[0],p0=ST[last.id]||{};
+  var h='<div class="top"><a class="bk" href="./">‹</a><div class="tt"><h1>Сарф</h1></div></div>';
+  /* bosh karta (06.12.2026; foydalanuvchi skrinshoti: «nimani takomillashtirsak bo'ladi» → maket → «Qil»): 4 ta raqam katagi («очиқ боб», «боб жами», «феъл»,
+     «машқ —») olib tashlandi; «N дарсдан M таси ўтилди» + chiziq — birorta dars o'tilmagan bo'lsa chiqmaydi («3/20» kabi «/» yozuvi ishlatilmaydi).
+     «Давом этиш» — oxirgi ochilgan joy: ST.lp = 'dN' («Ўрганиш» darsi, dars() qo'yadi) yoki bob id (lesson() qo'yadi); eski o'quvchida — ST.last (bob);
+     hech narsa ochilmagan bo'lsa — «Бошлаш: 1-дарс». */
+  var D=DATA.darslar,dn=D.l.filter(function(x){return (ST.dars||{})[x.n]}).length,lp=ST.lp||ST.last||'';
+  var dl=D.l.filter(function(x){return 'd'+x.n==lp})[0],bl=!dl&&LS.filter(function(x){return x.id==lp})[0],go;
+  if(dl)go='▶ Давом этиш: '+dl.n+'-дарс <a-r>'+A(dl.ar)+'</a-r>';
+  else if(bl)go='▶ Давом этиш: '+bl.n+' '+A(bl.m);
+  else{dl=D.l[0];go='▶ Бошлаш: '+dl.n+'-дарс '+A(dl.ar)}
   h+='<div class="hero2"><div class="ha ar">عِلْمُ الصَّرْفِ</div>'+
-    '<div class="hs"><div><b>'+LS.length+'</b><span>очиқ боб</span></div><div><b>22</b><span>боб жами</span></div><div><b>'+nv+'</b><span>феъл</span></div><div><b>'+(p0.best!=null?p0.best+'%':'—')+'</b><span>машқ</span></div></div>'+
-    '<a class="hgo" href="#'+last.id+'">▶ '+(p0.tab?'Давом этиш':'Бошлаш')+': '+last.n+' '+A(last.m)+'</a></div>';
+    (dn?'<div class="hp"><span>'+D.jami+' дарсдан '+dn+' таси ўтилди</span><div class="hpb"><i style="width:'+Math.max(3,Math.round(dn*100/D.jami))+'%"></i></div></div>':'')+
+    '<a class="hgo" href="#'+(dl?'d'+dl.n:bl.id)+'">'+go.replace(/<\/?a-r>/g,'')+'</a></div>';
   /* ikki yorliq (05.12.2026, docs/sarf-reja.md 3.1, 3.13; foydalanuvchi: «o'rganish bilan fe'llar qo'shilib ketgan… fe'llar papka bo'lib…
      alohida bo'lsa» → maket → «Qil»): «Ўрганиш» — darslar ketma-ket; «Боблар» — qidiruv, takror va 22 bob papkalari. Birinchi kirishda «Ўрганиш»,
      keyin oxirgi tanlangani (ST.htab). */
@@ -139,7 +146,7 @@ function htab(t){ST.htab=t;save();
   [].forEach.call(document.querySelectorAll('#htb button'),function(x){x.classList.toggle('on',x.getAttribute('data-t')==t)});
   var el=$('#hc');
   if(t=='o'){el.innerHTML=darsBlok();return}
-  var h='<div class="srch"><input id="q" type="search" placeholder="Феъл қидириш: باع، يضرب، сотмоқ…" autocomplete="off"></div><div id="qr"></div>';
+  var h='<div class="srch"><input id="q" type="search" placeholder="Феъл қидириш: بَاعَ ёки сотмоқ" autocomplete="off"><p class="note hz">Ҳаракатсиз ёзсангиз ҳам топади</p></div><div id="qr"></div>';
   var due=(ST.err||[]).length;
   var eL=LS[0].id;(ST.err||[]).some(function(e){if(typeof e[0]=='string'){eL=e[0].split('/')[0];return true}});
   if(due)h+='<a class="it rv" href="#'+eL+'/m"><div class="nb">↻</div><div class="md"><b>Такрор</b><small>Хато қилинган '+due+' та шакл сизни кутяпти</small></div></a>';
@@ -154,12 +161,12 @@ function papkalar(){
   var P=ST.pap||{};
   function op(k,d){return (P[k]!=null?P[k]:d)?' open':''}
   function lk(x){var n=/^\d/.test(x[0]);   /* mujarrad: raqam + namuna; mazid/ruboiy: masdar nomi + vazn, namunasi kichik */
-    return '<div class="it lk">'+(n?'<div class="nb">'+x[0].replace('-','-<br>')+'</div>':'')+'<div class="md">'+(n?A(x[2])+'<small class="vz">'+A(x[1])+' · тез орада</small>':A(x[3])+'<small class="vz">'+A(x[1])+' · '+A(x[2])+'</small><small>'+x[0]+' · тез орада</small>')+'</div></div>'}
+    return '<div class="it lk">'+(n?'<div class="nb">'+x[0].replace(/-.*/,'')+'</div>':'')+'<div class="md">'+(n?A(x[2])+'<small class="vz">'+A(x[1])+' · тез орада</small>':A(x[3])+'<small class="vz">'+A(x[1])+' · '+A(x[2])+'</small><small>'+x[0]+' · тез орада</small>')+'</div></div>'}
   function pap(g,lev){
-    var h='<details class="pap'+(lev?' ic':'')+'" data-k="'+g.k+'"'+op(g.k,g.k=='sm')+'><summary><span class="pt"><b class="ar">'+g.ar+'</b><small>'+g.n+(g.m?' · '+g.m:'')+'</small></span><span class="pc">'+(g.s||(g.b||[]).length)+' боб</span></summary><div class="pb">';
+    var h='<details class="pap'+(lev?' ic':'')+'" data-k="'+g.k+'"'+op(g.k,g.k=='sm')+'><summary><span class="pc">'+(g.s||(g.b||[]).length)+' боб</span><b class="ar pn">'+g.ar+'</b><small class="ps">'+g.n+(g.m?' · '+g.m:'')+'</small></summary><div class="pb">';
     if(g.k=='sm')LS.forEach(function(L){var p=ST[L.id]||{},nv=L.verbs.length+L.models.length;
-      h+='<a class="it" href="#'+L.id+'"><div class="nb">'+L.n.replace('-','-<br>')+'</div><div class="md">'+A(L.m)+'<small class="vz">'+A(L.ar)+'</small>'+
-        '<small>'+nv+' феъл · '+qsoni(L)+' қисм</small>'+(p.best!=null?'<span class="pg">Машқ: '+p.best+'%</span>':'<span class="pg">Очиқ</span>')+'</div></a>'});
+      h+='<a class="it" href="#'+L.id+'"><div class="nb">'+L.n.replace(/-.*/,'')+'</div><div class="md">'+A(L.m)+'<small class="vz">'+A(L.ar)+'</small>'+
+        '<small>'+nv+' феъл · '+qsoni(L)+' қисм</small>'+(p.best!=null?'<span class="pg">Машқ: '+p.best+'%</span>':'')+'</div></a>'});
     (g.b||[]).forEach(function(x){h+=lk(x)});
     (g.sub||[]).forEach(function(x){h+=pap(x,1)});
     return h+'</div></details>'}
@@ -180,7 +187,7 @@ function search(q,el){
 var CUR=null,TAB='q';
 function lesson(id,sub){
   var L=LS.filter(function(x){return x.id==id})[0];if(!L)return home();
-  CUR=L;ST.last=id;save();var p=ST[id]||{};TAB=sub=='m'?'m':(sub=='t'||sub=='f'||/^q-/.test(sub||'')?'f':(p.tab||'q'));if(TAB=='j'||TAB=='t')TAB='f';
+  CUR=L;ST.last=id;ST.lp=id;save();var p=ST[id]||{};TAB=sub=='m'?'m':(sub=='t'||sub=='f'||/^q-/.test(sub||'')?'f':(p.tab||'q'));if(TAB=='j'||TAB=='t')TAB='f';
   var h='<div class="top"><a class="bk" href="#">‹</a><div class="tt"><h1>'+L.n+': '+A(L.m)+'</h1><p>'+A(L.ar)+' · '+L.uz+'</p></div></div>'+
     '<div class="tbs" id="tbs">'+[['q','Қоида'],['f','Феъллар'],['m','Машқ']].map(function(t){return '<button data-t="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div id="tc"></div>';
   $('#app').innerHTML=h;
@@ -437,7 +444,7 @@ function feellar(el){
      ichidagilar ko'rinsin: Solim haqidagi muhim o'rganiladigan narsalar, keyin Solim fe'llar» → maket → «Qil»): tepadagi tugmachalar (#jmp) va ochiq
      kartalar o'rniga — turlar ro'yxati; tur bosilsa — tur oynasi (tpOpen): dars, sarfi sag'ir, fe'llar. Qidiruv avvalgidek. */
   var G=groups(),tot=0;G.forEach(function(g){tot+=1+g.v.length});
-  el.innerHTML='<div class="srch"><input id="q2" type="search" placeholder="Қидириш: باع، يضرب، сотмоқ…" autocomplete="off"></div><div id="vl"></div>';
+  el.innerHTML='<div class="srch"><input id="q2" type="search" placeholder="Қидириш: بَاعَ ёки сотмоқ" autocomplete="off"></div><div id="vl"></div>';
   $('#q2').oninput=function(){if(this.value.trim())search(this.value,$('#vl'));else list()};
   function list(){
     var pg='';$('#vl').innerHTML='<div class="tkl">'+G.map(function(g){var sh=/^(salim|mudoaf|mahmuz)/.test(g.m.t),gh=qGr(sh,pg);pg=sh?'s':'m';
@@ -754,7 +761,7 @@ function qT(t){return t.replace(/қайси қисмдан/g,'қайси тур�
 function qkod(q){var x=(CUR&&CUR.id)+'|'+qT(q.t)+'|'+q.a+'|'+q.s,h=5381;for(var i=0;i<x.length;i++)h=((h<<5)+h+x.charCodeAt(i))|0;return (h>>>0).toString(36)}
 function qshow(el){
   var q=Q.qs[Q.i];Q.t0=Date.now();
-  var h='<div class="card q"><div class="pr"><i style="width:'+(Q.i*100/Q.qs.length)+'%"></i></div><div class="qt">'+(Q.i+1)+' / '+Q.qs.length+(q.rv?' · ↻ такрор':'')+' · '+q.t+'</div>'+
+  var h='<div class="card q">'+qkat()+'<div class="qt">'+(Q.i+1)+'-савол'+(q.rv?' · ↻ такрор':'')+' · '+q.t+'</div>'+
     '<div class="qa ar">'+(q.da||q.a)+'</div><div class="qs">'+(/[؀-ۿ]/.test(q.ds||q.s)?arw(esc(q.ds||q.s)):esc(q.ds||q.s))+'</div>'+
     '<div class="op">'+q.o.map(function(o,i){return '<button data-i="'+i+'">'+o.h+'</button>'}).join('')+'</div><div id="qx"></div></div>';
   el.innerHTML=h;
@@ -765,15 +772,19 @@ function qshow(el){
     if(key){var at=-1;E.forEach(function(e,j){if(e.join('|')==key)at=j});
       if(ok&&at>=0)E.splice(at,1);if(!ok&&at<0)E.push(q.e);save()}
     if(!ok){b.classList.add('no');Q.mis.push(q)}else Q.ok++;
+    q.r=ok?1:-1;var kk=el.querySelectorAll('#qkt i')[Q.i];if(kk)kk.className=ok?'ok':'no';
     if(window.Ball)Ball.yoz('xs'+qkod(q),ok,Date.now()-(Q.t0||Date.now()),b);
     $('#qx').innerHTML='<div class="ex">'+(ok?'✓ Тўғри. ':'✗ Нотўғри. ')+q.x+'</div><button class="sbtn full" style="margin-top:10px" id="qn">'+(Q.i+1<Q.qs.length?'Кейинги ›':'Натижа')+'</button>';
     $('#qn').onclick=function(){Q.i++;if(Q.i<Q.qs.length)qshow(el);else qres(el)};
   }});
 }
+/* katakchalar (06.12.2026): har savolga bitta katak — q.r: 1 to'g'ri, -1 xato; hozirgisi .cur */
+function kat(n,id){var h='';for(var i=0;i<n;i++)h+='<i></i>';return '<div class="kt" id="'+id+'">'+h+'</div>'}
+function qkat(){return '<div class="kt" id="qkt">'+Q.qs.map(function(x,j){return '<i'+(x.r?' class="'+(x.r>0?'ok':'no')+'"':j==Q.i?' class="cur"':'')+'></i>'}).join('')+'</div>'}
 function qres(el){
   var pc=Math.round(Q.ok*100/Q.qs.length),p=ST[CUR.id]=ST[CUR.id]||{};
   if(p.best==null||pc>p.best)p.best=pc;save();
-  el.innerHTML='<div class="card res"><div class="sc">'+pc+'%</div><p>'+Q.ok+' / '+Q.qs.length+' тўғри</p>'+
+  el.innerHTML='<div class="card res"><div class="sc">'+pc+'%</div>'+qkat()+'<p>'+Q.qs.length+' тадан '+Q.ok+' таси тўғри</p>'+
     (Q.mis.length?'<div style="text-align:left">'+Q.mis.map(function(q){return '<div class="izoh"><p>'+q.x+'</p></div>'}).join('')+'<p class="note">Хато қилинганлари кейинги машқларда яна сўралади.</p></div>':'<p>Барака топинг! Ҳаммаси тўғри.</p>')+
     '<button class="sbtn full" id="qa">Яна бир марта</button></div>';
   $('#qa').onclick=function(){Q={qs:mkQ(),i:0,ok:0,mis:[]};qshow(el)};

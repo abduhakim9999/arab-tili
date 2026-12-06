@@ -364,6 +364,28 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-tzb{font-size:12.5px}.y-tz svg,.y-tzb svg{width:13px;height:13px}
 .y-sp.y-sq{margin:4px 10px 14px;font-size:13px;text-align:center}
 .y-yx .no{color:var(--y-no)}.y-yx .ok{color:var(--y-ok)}.y-yx .iz{color:var(--mu);font-size:13.5px}
+/* KOMPYUTER (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»): chapda menyu (qobiq.js, html.kq),
+   o'rtada yo'l (darslar 2 ustunda), o'ngda ustun .y-yon — «Бошлаш» tugmasi, «Бугун», «Рейтинг». Foizlar: .y-w — body eni (menyusiz qismi), fixed — oyna eni. */
+.y-yon{display:none}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine){
+html.kq body:not(.y-ses){--yM:min(720px,calc(100% - 372px));--yL:max(24px,calc((100% - var(--yM) - 324px) / 2))}
+html.kq body:not(.y-ses) .y-w{max-width:none;width:var(--yM);margin-left:var(--yL);margin-right:0}
+html.kq body:not(.y-ses) .y-pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px}
+html.kq body:not(.y-ses) .y-pn>.y-bk,html.kq body:not(.y-ses) .y-pn>.qf{grid-column:1/-1}
+html.kq body:not(.y-ses) .y-pn .y-li::before,html.kq body:not(.y-ses) .y-pn .y-li::after{display:none}
+html.kq body:not(.y-ses) .y-cta,html.kq body:not(.y-ses) .y-yon{--aM:min(720px,calc(100% - 604px));--aL:max(24px,calc((100% - 556px - var(--aM)) / 2));left:calc(232px + var(--aL) + var(--aM) + 24px);width:300px;max-width:none;transform:none}
+html.kq body:not(.y-ses) .y-cta{top:24px;bottom:auto}
+html.kq body:not(.y-ses) .y-yon{display:flex;flex-direction:column;gap:14px;position:fixed;top:94px;z-index:5}
+html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
+}
+.y-yk{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--sh)}
+.y-yk h2{margin:0;font-size:16px}
+.y-ys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center}
+.y-ys div{background:var(--bg);border-radius:12px;padding:10px 4px;display:flex;flex-direction:column;gap:2px}
+.y-ys b{font-size:22px;line-height:1.2}.y-ys small{font-size:12px;line-height:1.25;color:var(--mu)}
+.y-yb{display:block;text-align:center;padding:12px;border-radius:12px;background:var(--ac);color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+.y-yr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:var(--tint);color:var(--tx);text-decoration:none;font-size:15px}
+.y-yr b{color:var(--ac)}
 </style>
 </head>
 <body>
@@ -1582,6 +1604,31 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
   }
 
   yukla();
+})();
+/* KOMPYUTER — o'ng ustun (05.12.2026; docs/texnik/24-kompyuter.md «Kompyuter tartibi»): ko'rinishi faqat keng oynada (CSS). Sonlar — yol / takror
+   xulosalaridan va «Машқ» tugmasidagi sondan (qobiq.js), reyting — oxirgi ro'yxat keshidan (reyting.html); yo'q bo'lsa — 0 / havola. */
+(function () {
+  var a = document.createElement('aside'), sn = /\/sinov-[^\/]*$/.test(location.pathname);
+  a.className = 'y-yon'; document.body.appendChild(a);
+  function J(k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (e) { return {}; } }
+  function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return '&#' + c.charCodeAt(0) + ';'; }); }
+  function chiz() {
+    var y = J(sn ? 'yol-sinov-xulosa' : 'yol-xulosa'), t = J(sn ? 'takror-sinov-xulosa' : 'takror-xulosa'), r = (J('reyting-kesh2').d || {}).h || {};
+    var nb = document.querySelector('#q-nav a[data-q="takror"] .i b'), mq = nb ? nb.textContent : '0';
+    a.innerHTML = '<section class="y-yk"><h2>Бугун</h2><div class="y-ys">' +
+      '<div><b>' + e(y.o || 0) + '</b><small>Ўтилган дарс</small></div>' +
+      '<div><b>' + e(t.bilgan || 0) + '</b><small>Билган сўз</small></div>' +
+      '<div><b>' + e(mq) + '</b><small>Бугунги машқ</small></div></div>' +
+      '<a class="y-yb" href="takror.html">Машқни бошлаш</a></section>' +
+      '<section class="y-yk"><h2>Рейтинг</h2>' + (r.o ?
+        '<a class="y-yr" href="reyting.html"><span>Бу ҳафта</span><span><b>' + e(r.o) + '</b><span>-ўрин</span></span></a>' :
+        '<a class="y-yr" href="reyting.html"><span>Рейтингни кўриш</span><span aria-hidden="true">›</span></a>') + '</section>';
+  }
+  chiz();
+  setTimeout(chiz, 1500);
+  addEventListener('pageshow', chiz);
+  addEventListener('storage', chiz);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) chiz(); });
 })();
 </script>
 </body>

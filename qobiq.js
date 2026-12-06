@@ -55,9 +55,9 @@
     '.q-nav .i b{position:absolute;right:2px;top:-3px;min-width:18px;height:18px;box-sizing:border-box;padding:0 5px;border-radius:9px;background:#c99434;color:#2B1D00;font-size:11px;font-weight:700;line-height:18px;text-align:center}' +
     '.q-nav a:focus-visible{outline:2px solid var(--ac);outline-offset:-4px;border-radius:18px}' +
     'body.y-ses .q-nav,body.tq-ses .q-nav{display:none}' +
-    /* KOMPYUTER (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»): keng oyna + sichqoncha —
+    /* KOMPYUTER (05.12.2026, foydalanuvchi: maket → «Qil»; docs/texnik/24-kompyuter.md «Kompyuter tartibi»): keng oyna + sichqoncha yoki yotiq planshet —
        pastki tugmalar chapdagi menyuga aylanadi (html.kq — nav() qo'yadi), sahifa o'ngga suriladi; imtihon/mashg'ulotda menyu yashirin */
-    '@media (min-width:1000px) and (hover:hover) and (pointer:fine){' +
+    '@media (min-width:1000px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (min-height:600px) and (pointer:coarse){' +
     'html.kq body{padding-left:232px}html.kq body.y-ses,html.kq body.tq-ses{padding-left:0}' +
     'html.kq .q-nav{left:0;top:0;bottom:0;transform:none;width:232px;max-width:none;height:auto;border-radius:0;box-shadow:none;border-right:1px solid var(--bd);flex-direction:column;align-items:stretch;gap:4px;padding:22px 14px}' +
     'html.kq .q-nav::before{content:"نُورُ الطَّالِبِ";direction:rtl;text-align:right;font:700 28px/1.6 "DarsNaskh","Noto Naskh Arabic",serif;color:var(--em2,#0c5e3f);padding:0 10px 16px}' +

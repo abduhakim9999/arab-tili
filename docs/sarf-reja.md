@@ -259,6 +259,16 @@ Yakuniy bosqichda yasaladi (5-bo'lim, 7-bosqich; 03.12.2026 — ilgari «Ўрг�
 ### 4.5. Qulayliklar — taklif, hali qaror emas
 Tasrifni ovoz bilan yodlash rejimi (shakllar yashirilib); istalgan shaklni qidirganda bobi, turi va siyg'asi chiqishi (qidiruv va `sarf-idx.json` bor — kengaytiriladi); darslardagi fe'ldan sarf jadvaliga havola (`sarflink.js` bor — boblar ko'paygani sari o'zi kengayadi).
 
+### 4.6. Bosh sahifa — ko'rinish (06.12.2026)
+Foydalanuvchi skrinshot bilan: «Bu oynada nimani takomillashtirsak bo'ladi, g'alati emasmi?» → kamchiliklar ro'yxati → maket → «Qilaver» + «(3.20) degani tushunarsiz», «/ mana shuni nazarda tutgan edim» → «Qil»:
+- Yashil karta ixcham: sarlavha, «N дарсдан M таси ўтилди» + chiziq (birorta dars o'tilmagan bo'lsa — chiqmaydi), «Давом этиш». To'rt raqam katagi («очиқ боб», «боб жами», «феъл», «машқ —») yo'q.
+- «Давом этиш» — oxirgi ochilgan joy: «Ўрганиш» darsi bo'lsa «N-дарс» + arabcha nomi, bob bo'lsa bob va uning oxirgi yorlig'i; hech narsa ochilmagan bo'lsa — «Бошлаш: 1-дарс».
+- «/» bilan yoziladigan son ishlatilmaydi: «3/20» → gap bilan; mashqda «3 / 10» → «3-савол» + katakchalar (to'g'ri — yashil, xato — qizil, qolgani bo'sh); natija — «10 тадан 7 таси тўғри».
+- «Очиқ» yozuvi yo'q (dars va bob qatorlarida): tayyorida yozuv yo'q yoki «✓ Ўтилди» / «Машқ: N%», tayyor emasida — «тез орада».
+- Papka sarlavhasi bitta qatorda: «›», «N боб», arabcha nom; o'zbekchasi tagida. Ichidagi boblar — ramkasiz qatorlar, raqam doirada («1-<br>боб» bo'linishi yo'q).
+- Qidiruvda arabcha harakat bilan, tagida «Ҳаракатсиз ёзсангиз ҳам топади».
+- Fe'llar orasidagi «–» qoladi (foydalanuvchi «chiziqcha» deganda «/» ni nazarda tutgan).
+
 ## 5. Ish navbati
 
 Har ish alohida chat va o'z `tayyor-…` tarmog'ida; ovoz kerak bo'lsa narxi oldin aytiladi; ko'rinish o'zgarsa avval chizma.
@@ -318,6 +328,7 @@ Keyin — 2-bosqich (maketi 05.12.2026 da ko'rsatilgan), so'ng jadvaldagi tartib
 
 ## 8. Tarix
 
+- 06.12.2026: bosh sahifa ko'rinishi — ixcham karta, «Давом этиш» oxirgi joyga, «/» o'rniga gap va katakchalar, «Очиқ» yo'q (4.6; `ish/sarf-bosh`).
 - 05.12.2026 (kechroq): Sarf bosh sahifasida «Ўрганиш» / «Боблар» yorliqlari; 22 bob to'rt papkada, mazid — qo'shilgan harf soni bo'yicha kichik papkalar, masdar nomi bilan (3.1).
 - 05.12.2026 (kech): K1 va K2 — «Ўрганиш» 1–3-darslar sahifada, har bilim bitta joyda («Ўрганиш» / «Қоида» / qism oynasi «Ўзгаришлари» / «Қандай ясалди»), bir xil atamalar (3.6, 3.13).
 - 05.12.2026: yetti qismning nomi va bo'linishi — uch tadqiqot (2.2), qaror «Етти қисм», Саҳиҳ 3 + Мўътал 4, «тур» → «қисм», kirish darslari 1–3 (3.13); 4.1 qayta raqamlandi (18-dars 3-o'ringa, 3–17 → 4–18); navbatga K1–K3 (5).

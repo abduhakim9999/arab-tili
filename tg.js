@@ -116,7 +116,7 @@
         st = document.createElement('style');
         st.textContent = 'html.kq-yopiq{overflow:hidden}html.kq-yopiq body{visibility:hidden}' +
           '.kq{position:fixed;inset:0;z-index:2147483647;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;' +
-          'padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;' +
+          'padding:calc(20px + var(--tgt,env(safe-area-inset-top))) 20px calc(20px + env(safe-area-inset-bottom));box-sizing:border-box;overflow-y:auto;' +
           'background:#fbf8f1;color:#1f2a24;font:17px/1.4 system-ui,-apple-system,sans-serif;-webkit-user-select:none;user-select:none}' +
           '.kq-i{width:76px;height:76px;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,.18)}' +
           '.kq-b{font-size:20px;font-weight:700}.kq-m{margin:0;min-height:1.4em;text-align:center;font-size:15px;color:#6b6f66}' +
@@ -342,7 +342,7 @@
         if (bar || !document.body) return;
         bar = document.createElement('button'); bar.type = 'button'; bar.className = 'upd-bar';
         bar.textContent = '\u21bb Янги версия тайёр \u00b7 Янгилаш';
-        bar.style.cssText = 'position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);' +
+        bar.style.cssText = 'position:fixed;top:calc(10px + var(--tgt,env(safe-area-inset-top,0px)));left:50%;transform:translateX(-50%);' +
           'z-index:2147483000;border:0;border-radius:999px;padding:10px 18px;background:#167a4f;color:#fff;' +
           'font:600 15px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer';
         bar.addEventListener('click', function () { rlAt = Date.now(); goOn(); location.reload(); });
@@ -549,11 +549,78 @@
     addEventListener('pageshow', function () { if (b) set(0); });
   })();
 
+  /* PLANSHETDA TO'LIQ EKRAN (06.12.2026, foydalanuvchi iPad skrinshoti bilan: «Planshetda kichik ochilyapgan ekan tog'irlasa boladimi» →
+     «Qaysi biri yaxshi bolsa qil»; docs/texnik/25-planshet.md). Telegram planshetda mini ilovani kichik suzuvchi oynada ochadi — Telegram 8.0+
+     da requestFullscreen bilan butun ekranga. Faqat planshet: platform ios/android va ekranning kichik tomoni ≥ 600px; telefon va kompyuter
+     (tdesktop, macos, web) — o'zgarmaydi. Foydalanuvchi to'liq ekrandan o'zi chiqsa — shu ochilishda qayta majburlanmaydi (sessionStorage).
+     To'liq ekranda Telegram tugmalari (yopish/orqaga, ⋯) sahifa ustida turadi: html.tg-fs, --tgt = safeAreaInset.top + contentSafeAreaInset.top —
+     sahifa shuncha pastdan boshlanadi; tepada tasma #tg-fs (rangi tagidagi narsadan olinadi — yashil tasma ostida yashil); yopishqoq qatorlar
+     va to'liq ekranli oynalar tepasi ham shuncha past (yangi yopishqoq qator yoki to'liq ekranli oyna qo'shilsa — shu ro'yxatga). */
+  function tolaEkran(w) {
+    try {
+      var s = window.screen || {}, H = document.documentElement, SK = 'tg-fs-chiqdi';
+      if (!(w.platform === 'ios' || w.platform === 'android') || Math.min(s.width || 0, s.height || 0) < 600) return;
+      if (!w.isVersionAtLeast || !w.isVersionAtLeast('8.0') || typeof w.requestFullscreen !== 'function' || !w.onEvent) return;
+      var fs = !!w.isFullscreen, bar = null, raf = 0, T = 0, P = 'html.tg-fs ';
+      var st = document.createElement('style');
+      st.textContent = 'html.tg-fs{padding-top:var(--tgt);scroll-padding-top:var(--tgt)}' +
+        '#tg-fs{display:none}' + P + '#tg-fs{display:block;position:fixed;left:0;right:0;top:0;height:var(--tgt);z-index:8;pointer-events:none;background:var(--bg,#fbf8f1)}' +
+        P + '.lq,' + P + 'body.lo2 .tabs,' + P + '.y-bb,' + P + '.y-biw,' + P + '.tbs{top:var(--tgt)!important}' +   /* dars «Луғат» qidiruvi, yol bob tasmasi, Сарф yorliqlari */
+        P + '.lgd{top:calc(52px + var(--tgt))!important}' + P + '.nv-tabs{top:calc(6px + var(--tgt))!important}' +       /* Таркиб ranglari, Эъроб аломатлари */
+        P + '#lyd .ly-in{padding-top:calc(var(--tgt) + 6px)!important}' +      /* «Белгиланганларни ёдлаш» (shell.js) */
+        P + '.qs-in{padding-top:calc(var(--tgt) + 10px)!important}' +         /* Йўриқнома o'ynatkichi (qollanma.js) */
+        P + '.sh .bh{padding-top:max(12px,var(--tgt))!important}' +            /* Сарф to'liq ekranli oynasi */
+        'html.tg-fs.kd #sh{top:calc(16px + var(--tgt))!important}' +            /* yotiq planshet (kompyuter tartibi, 24): dars so'z paneli, */
+        '@media (min-width:1000px) and (min-height:600px) and (pointer:coarse){html.tg-fs.kq .q-nav{padding-top:calc(22px + var(--tgt))!important}' +   /* chap menyu, */
+        'html.tg-fs.kq body:not(.y-ses) .y-cta{top:calc(24px + var(--tgt))!important}html.tg-fs.kq body:not(.y-ses) .y-yon{top:calc(94px + var(--tgt))!important}}';   /* bosh sahifa o'ng ustuni */
+      (document.head || H).appendChild(st);
+      var rang = function () {                /* tasma rangi — uning ostida chap chetdagi aylanadigan narsaning (to'liq qoplaydigan) foni: butun enli tasma */
+        raf = 0;                              /* ostida — o'sha rang, tor ustun (planshetda 560px) ostida — sahifa foni; qotirilgan (fixed) narsalar — */
+        if (!bar || !T) return;               /* kompyuter menyusi, siljitgich, oynalar — hisobga olinmaydi */
+        var ls = document.elementsFromPoint ? document.elementsFromPoint(2, T + 1) : [document.elementFromPoint(2, T + 1)], c = '';
+        for (var i = 0; i < ls.length && !c; i++) {
+          var el = ls[i], q = el, fx = false;
+          for (; q && q.nodeType === 1; q = q.parentElement) if (getComputedStyle(q).position === 'fixed') { fx = true; break; }
+          for (; !fx && el && el.nodeType === 1 && !c; el = el.parentElement) {
+            var b = getComputedStyle(el).backgroundColor || '', m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(b) || /\/\s*([\d.]+)\s*\)/.exec(b);
+            if (b && b !== 'transparent' && (!m || +m[1] > .9)) c = b;
+          }
+        }
+        bar.style.background = c;
+      };
+      var kech = function () { if (!raf && T) raf = requestAnimationFrame(rang); };
+      var tepa = function () {
+        var a = w.safeAreaInset || {}, b = w.contentSafeAreaInset || {};
+        T = fs ? Math.round((+a.top || 0) + (+b.top || 0)) : 0;
+        if (T) H.style.setProperty('--tgt', T + 'px'); else H.style.removeProperty('--tgt');
+        H.classList.toggle('tg-fs', !!T);
+        if (T && !bar && document.body) { bar = document.createElement('div'); bar.id = 'tg-fs'; document.body.appendChild(bar); }
+        kech();
+      };
+      w.onEvent('fullscreenChanged', function () {
+        if (fs && !w.isFullscreen) { try { sessionStorage.setItem(SK, '1'); } catch (e) {} }   /* o'zi chiqdi */
+        fs = !!w.isFullscreen; tepa();
+      });
+      w.onEvent('fullscreenFailed', function (e) { if (e && e.error === 'ALREADY_FULLSCREEN') { fs = true; tepa(); } });   /* keyingi sahifada */
+      w.onEvent('safeAreaChanged', tepa);
+      w.onEvent('contentSafeAreaChanged', tepa);
+      addEventListener('resize', tepa);
+      addEventListener('load', kech);
+      document.addEventListener('scroll', kech, { capture: true, passive: true });
+      document.addEventListener('click', function () { setTimeout(kech, 350); }, true);   /* oyna ochildi/yopildi, ko'rinish almashdi */
+      if (!document.body) document.addEventListener('DOMContentLoaded', tepa);
+      tepa();
+      var chiq = ''; try { chiq = sessionStorage.getItem(SK) || ''; } catch (e) {}
+      if (!fs && !chiq) w.requestFullscreen();
+    } catch (e) {}
+  }
+
   function start() {
     var w = window.Telegram && Telegram.WebApp;
     if (!w || !w.initData) return;          /* oddiy brauzer */
     W = w;
     try { w.ready(); w.expand(); } catch (e) {}
+    tolaEkran(w);
     if (w.BackButton) {
       try {
         if (HOME) { w.BackButton.show(); w.BackButton.onClick(orqa); }
@@ -633,7 +700,7 @@
     if (box) return box;
     box = document.createElement('div');
     box.setAttribute('role', 'status');
-    box.style.cssText = 'position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:100;' +
+    box.style.cssText = 'position:fixed;left:50%;top:calc(10px + var(--tgt,env(safe-area-inset-top)));transform:translateX(-50%);z-index:100;' +
       'background:var(--cd,#fff);color:var(--tx,#1e2a26);border:1px solid var(--bd,#e0dccf);border-radius:999px;padding:6px 8px 6px 14px;' +
       'font:600 13.5px/1.3 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;white-space:nowrap;' +
       'align-items:center;gap:10px;max-width:calc(100vw - 24px)';
@@ -833,7 +900,7 @@
       '@keyframes btM{0%{transform:scale(0) rotate(-35deg)}60%{transform:scale(1.15) rotate(8deg)}100%{transform:none}}' +
       '@keyframes btQ{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:.85;transform:translate(var(--x),108vh) rotate(var(--r))}}' +
       /* toast: so'z «Биламан»ga chiqdi */
-      '.bk{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top,0px));z-index:2147483001;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:92vw;padding:7px 16px 7px 7px;box-sizing:border-box;border-radius:999px;' +
+      '.bk{position:fixed;left:50%;top:calc(12px + var(--tgt,env(safe-area-inset-top,0px)));z-index:2147483001;pointer-events:none;display:flex;align-items:center;gap:10px;max-width:92vw;padding:7px 16px 7px 7px;box-sizing:border-box;border-radius:999px;' +
       'background:linear-gradient(180deg,#fffbef,#ffe8a6);box-shadow:0 10px 28px rgba(0,0,0,.22),0 0 0 1.5px rgba(230,160,20,.6);color:#5a3900;font:700 14.5px/1.25 ' + F + ';white-space:nowrap;' +
       'transform:translate(-50%,-150%);opacity:0;transition:transform .45s cubic-bezier(.2,1.35,.4,1),opacity .25s}.bk.on{transform:translate(-50%,0);opacity:1}.bk.ket{transform:translate(-50%,-60%);opacity:0}' +
       '.bk-m{flex:none;width:36px;height:36px;border-radius:50%;background:' + ZM + ';display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -2px 0 rgba(0,0,0,.12)}.bk-m svg{width:22px;height:22px}' +

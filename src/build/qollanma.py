@@ -369,11 +369,11 @@ MAVZU = [
        b=[('dars qatorini', dict(t='np', a='tap', go='eshd')), ('kitoblar, boblar', dict(s='eshd', t='dl')), ('Keraklisini', dict(s='eshd', t='dr', f='dl')),
           ('xira', dict(s='eshdt', t='tz', f='dl'))]),
   dict(s='esh', t='md', a='look', z=1.3,
-       c='«Матн» — дарснинг ўзи, «Луғат» — сўзлар ва маъноси, «Таркиб» — ҳар гапнинг грамматик таҳлили',
-       v="Har darsda uchtagacha yo'lak bor. «Matn» — darsning o'zi. «Lug'at» — dars so'zlari va ma'nosi. «Tarkib» esa har gapning grammatik tahlilini o'qib beradi. "
-         "Ba'zi darslarda hamma yo'lak hali tayyor emas.",
-       b=[('«Matn»', dict(t='mdl', f='md', z=1.3)), ("«Lug'at»", dict(t='mdv', f='md', z=1.3, a='tap', go='eshv')), ("so'zlari va ma'nosi", dict(s='eshv', t='st')),
-          ('«Tarkib»', dict(s='eshv', t='mdt', f='md', z=1.3, a='tap', go='esht')), ('grammatik tahlilini', dict(s='esht', t='st'))]),
+       # 06.12.2026: «Луғат» yo'lagi vaqtincha o'chiq (tinglash.html LUGAT_OVOZ; foydalanuvchi o'z ovozi bilan qaytaradi) — qadam ikki yo'lakka
+       # (foydalanuvchi: «Ha» — hozir to'g'rilash). «Луғат» qaytganda shu qadam yana yoziladi.
+       c='«Матн» — дарснинг ўзи, «Таркиб» — ҳар гапнинг грамматик таҳлили',
+       v="Har darsda ikki yo'lak bor: «Matn» — darsning o'zi, «Tarkib» esa har gapning grammatik tahlilini o'qib beradi.",
+       b=[('«Matn»', dict(t='mdl', f='md', z=1.3)), ('«Tarkib»', dict(t='mdt', f='md', z=1.3, a='tap', go='esht')), ('grammatik tahlilini', dict(s='esht', t='st'))]),
   dict(s='esh', t='bpl', f='ctl', a='look',
        c='Катта тугма — бошлаш ва тўхтатиш; ёнида — олдинги ва кейинги гап. Гап босилса, ўшандан ўқийди',
        v="Katta tugma o'qishni boshlaydi va to'xtatadi. Yonidagi tugmalar oldingi va keyingi gapga o'tkazadi. Ro'yxatdagi istalgan gapni bossangiz, o'sha gapdan o'qiydi. "
@@ -399,7 +399,7 @@ MAVZU = [
        c='Дарс саҳифаси тепасидаги 🎧 орқали очилади. Тинглаш учун балл бор. Бу кўрсатма — тепадаги ⓘ',
        v="Bu bo'lim dars sahifasi tepasidagi quloqchin belgisidan ochiladi. Tinglagan vaqtingiz uchun bal ham qo'shiladi. "
          "Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
-       b=[('bal ham', dict(s='esh', t='st')), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),
+       b=[('bal ham', dict(s='esh', t='bes', z=1.6)), ('tepadagi «i»', dict(s='esh', t='bi', z=1.6))]),   # 06.12.2026: bugungi ball belgisi (#bes)
  ])),
  # 30.11.2026 (6 ta joyning to'rtinchisi — darsning «Луғат» yorlig'i; yorliq ochib ko'rilgach matn ko'rsatildi → «Qil»). «Машқ»dagi «Луғат»
  # ko'rsatmasidan (`lugat`) boshqa: bu yerda so'z shakllari, misol qutisi, «шу дарсда», «билмайман» belgisi, guruhlar, qidiruv. Ekranlar — ssenariy_dlug().
@@ -868,13 +868,6 @@ HOLAT = """([k, v, ijro]) => { let j = -1; M.forEach((x, i) => { if (j < 0 && x[
 def ssenariy_esh(br, U, tema, ish, til):
     pg = sahifa(br, tema, til); R = {}; xato = []; pref = TIL[til]['pref']
     pg.on('pageerror', lambda e: xato.append(str(e)[:200]))
-    # 06.12.2026: «Эшитиш»da «Луғат» yo'lagi vaqtincha o'chiq (tinglash.html LUGAT_OVOZ = 0) — bu ko'rsatma hali «Луғат»ni aytadi. Ko'rsatma matni
-    # foydalanuvchi qaroriga qadar o'zgarmaydi: ekranlar avvalgidek «Луғат» yo'lagi bilan olinadi (faqat shu ssenariyda). Kalit yoqilsa yoki ko'rsatma
-    # qayta yozilsa — shu qatorlar olib tashlanadi.
-    _tg = open('tinglash.html', encoding='utf-8').read()
-    if 'var LUGAT_OVOZ=0' in _tg:
-        pg.route('**/tinglash.html*', lambda r: r.fulfill(status=200, content_type='text/html; charset=utf-8', body=_tg.replace('var LUGAT_OVOZ=0', 'var LUGAT_OVOZ=1')))
-
     def ol(nom, nishon, kut=500):
         pg.wait_for_timeout(kut)
         pg.screenshot(path=os.path.join(ish, '%s%s-%s.png' % (pref, tema, nom)))
@@ -884,13 +877,18 @@ def ssenariy_esh(br, U, tema, ish, til):
 
     def holat(k, v, ijro=True): assert pg.evaluate(HOLAT, [k, v, ijro]), 'Эшитиш: bo`lak topilmadi: %s %s' % (k, v)
 
-    pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_selector('#sl .e-r'); pg.wait_for_timeout(1500)
+    pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_selector('#sl .e-r')
+    # 06.12.2026: bugun 23 daqiqa tinglangan — sarlavha yonida «+115 · 23 дақ.» (tg.js Ball.eshitBelgi, #bes; oxirgi qadam «bal ham» shuni ko'rsatadi)
+    pg.evaluate("""() => { const k = 'takror-j', o = JSON.parse(localStorage.getItem(k) || '{"v":1,"j":[]}'), n = Date.now();
+        (o.j = o.j || []).push(['xm', n - 3000000, 0, 5], ['xm', n - 2700000, 0, 5], ['xm', n - 2400000, 0, 5], ['xm', n - 2100000, 0, 5], ['xm', n - 600000, 0, 3]);
+        localStorage.setItem(k, JSON.stringify(o)); }""")
+    pg.reload(); pg.wait_for_selector('#sl .e-r'); pg.wait_for_timeout(1500)
     try: pg.wait_for_function('A.readyState >= 1', timeout=8000)
     except Exception: pass
     assert pg.evaluate("cm()") == 'l', 'Эшитиш: Матн yo`lagi emas'
     # 02.12.2026: yangi ko'rinish — dars qatori (#np) va «Дарслар» varag'i (#dsh), gaplar ro'yxati (#sl .e-r; o'qilayotgani .on), tezlik (#bsp) va takror (#brp)
     i3 = pg.evaluate("M.findIndex(x => x[1] === 'ar' && String(x[0]) === '3')")
-    K = {'st': '#st', 'sa': '#sl .e-r.on .st-ar', 'su': '#sl .e-r.on .st-uz', 'np': '#np', 'md': '#md', 'mdl': '#md [data-v=l]', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]',
+    K = {'st': '#st', 'sa': '#sl .e-r.on .st-ar', 'su': '#sl .e-r.on .st-uz', 'np': '#np', 'md': '#md', 'mdl': '#md [data-v=l]', 'mdt': '#md [data-v=t]', 'bes': '#bes',
          'ctl': '*.pg, .ctl', 'bpl': '#bpl', 'bp': '#bp', 'bn': '#bn', 'bsp': '#bsp', 'brp': '#brp', 'rg': '.pg', 'bg': '#bg', 'bi': '#bi', 'r3': '#sl .e-r[data-i="%d"]' % i3}
     holat('ar', 1); ol('esh', K, 900)
     holat('uz', 1); ol('eshuz', {'st': '#st', 'su': '#sl .e-r.on .st-uz'}, 700)
@@ -901,8 +899,6 @@ def ssenariy_esh(br, U, tema, ish, til):
     pg.evaluate("(function () { var d = document.getElementById('dl'), r = d.querySelector('.e-dr.tz'); d.scrollTop = r.offsetTop - d.clientHeight / 2; })()")
     ol('eshdt', {'dl': '#dl', 'tz': '#dl .e-dr.tz'}, 500)                                    # ovozi yo'q dars — xira, «Тез орада»
     pg.click('#dc'); pg.wait_for_timeout(500)
-    pg.click('#md [data-v=v]'); pg.wait_for_timeout(500); holat('ar', 2)
-    ol('eshv', {'st': '#st', 'mdv': '#md [data-v=v]', 'mdt': '#md [data-v=t]', 'md': '#md'})
     pg.click('#md [data-v=t]'); pg.wait_for_timeout(500); holat('ar', '1-0.0')
     ol('esht', {'st': '#st', 'mdt': '#md [data-v=t]', 'md': '#md'})
     pg.click('#md [data-v=l]'); pg.wait_for_timeout(500); holat('ar', 1)

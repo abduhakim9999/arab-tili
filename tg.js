@@ -1100,8 +1100,10 @@
       var x = eshBugun(), tola = x.b >= ESH_KUN;
       el.hidden = !x.d || !faol();
       el.classList.toggle('be-t', tola);
-      el.innerHTML = '<i aria-hidden="true">' + TANGA + '</i><b>+' + x.b + '</b><small>' + x.d + ' дақ.</small>';
-      el.setAttribute('aria-label', 'Бугун тинглаш: ' + x.d + ' дақиқа, ' + x.b + ' балл' + (tola ? ' (кунлик чегара)' : ''));
+      var ru = window.Profil ? Profil.til === 'ru' : L('til') === 'ru';   /* dars sahifasida ru.js qobiq lug'atini ishlatmaydi — matn shu yerda */
+      el.innerHTML = '<i aria-hidden="true">' + TANGA + '</i><b>+' + x.b + '</b><small>' + x.d + (ru ? ' мин' : ' дақ.') + '</small>';
+      el.setAttribute('aria-label', ru ? 'Сегодня прослушано: ' + x.d + ' мин, ' + x.b + ' б.' + (tola ? ' (дневной предел)' : '')
+        : 'Бугун тинглаш: ' + x.d + ' дақиқа, ' + x.b + ' балл' + (tola ? ' (кунлик чегара)' : ''));
     };
     chiz();
     window.addEventListener('ball-eshit', chiz);
@@ -1206,11 +1208,11 @@
     QR.forEach(function (r) {
       if (r.length === 1) { h += '<div class="bq-h">' + r[0] + '</div>'; return; }
       h += '<div class="bq-r' + (r[4] ? ' ' + r[4] : '') + '"><i aria-hidden="true">' + (QI[r[0]] || '') + '</i><span><b>' + r[1] + '</b>' + (r[2] ? '<small>' + r[2] + '</small>' : '') +
-        (r[0] === 'olov' ? '<span class="bq-ol" hidden></span>' : r[0] === 'eshit' ? eHolat() : '') + '</span><em>' + r[3] + '</em></div>';
+        (r[0] === 'olov' ? '<span class="bq-ol" data-o hidden></span>' : r[0] === 'eshit' ? eHolat() : '') + '</span><em>' + r[3] + '</em></div>';
     });
     h += '<ul class="bq-e">' + QE.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
     var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o'; d.innerHTML = h + '</div>';
-    holat(d.querySelector('.bq-ol'));
+    holat(d.querySelector('[data-o]'));
     var yop = function () { if (!d.id) return; d.id = ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
     d.querySelector('.bq-x').onclick = yop;
     d.onclick = function (e) { if (e.target === d) yop(); };

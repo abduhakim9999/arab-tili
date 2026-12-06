@@ -73,6 +73,24 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-bq .i{flex:none;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:19px;background:color-mix(in srgb,#f2b330 20%,transparent)}
 .r-bq .t{flex:1;min-width:0}.r-bq b{display:block;font-size:15px;line-height:1.3}.r-bq small{display:block;font-size:12.5px;line-height:1.35;color:var(--mu)}
 .r-bq .a{flex:none;font-size:22px;color:var(--mu)}
+/* «Бу ҳафта сиз» — o'z ball tarkibi (06.12.2026, foydalanuvchi: «reytingga kirgan paytda nimadan qanaqa ball olgani ko'rinsin. Kirishi bilan
+   u qancha nima olganini, oxirgi marta qancha olganini biladigan» → «Qil»; takror.js Takror.tafsil — ball() bilan bir xil hisob) */
+.r-tf{margin:0 0 12px;padding:12px 14px 0;border:1px solid var(--bd);border-radius:16px;background:var(--cd);box-shadow:var(--sh)}
+.r-th{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.r-th>span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.r-th>b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.r-th>b small{font-size:12.5px;font-weight:600;color:var(--mu)}
+.r-tb{display:flex;gap:2px;height:8px;margin:8px 0 10px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--mu) 14%,transparent)}
+.r-tb i{display:block;min-width:4px}
+.r-tg{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:4px 0 0}
+.r-tc{display:flex;align-items:flex-start;gap:7px;min-width:0;font-size:13.5px;line-height:1.25}
+.r-tc>i{flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%}
+.r-tc>span{flex:1;min-width:0}.r-tc small{display:block;font-size:11.5px;color:var(--mu)}
+.r-tc>b{flex:none;font-weight:800;font-variant-numeric:tabular-nums}.r-tc.z{color:var(--mu)}.r-tc.z>b{font-weight:600}
+.k-s{background:#4f8fe6}.k-m{background:#2fa064}.k-e{background:#9b6ee0}.k-b{background:#e3a008}.k-o{background:#ef7a2a}
+.r-tl{display:flex;flex-wrap:wrap;gap:2px 14px;margin:10px 0 0;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.r-tl b{color:var(--tx);font-variant-numeric:tabular-nums}.r-tl .p{color:#c77800}
+.r-tq{display:flex;align-items:center;gap:8px;width:calc(100% + 28px);margin:10px -14px 0;padding:10px 14px;box-sizing:border-box;border:0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);border-radius:0 0 16px 16px;background:none;color:var(--ac);font:inherit;font-size:14px;font-weight:700;text-align:left}
+.r-tq span{flex:1}.r-tq .a{font-size:20px;line-height:1;color:var(--mu)}
 </style>
 </head>
 <body>
@@ -114,7 +132,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var R = J(SN ? 'yol-sinov' : 'yol', null), RD = (R && R.d) || {};   /* «dars o'tildi» bonusi faqat o'tilgan darsga (server — api/_rey.js otgan, 26.11.2026) */
     var RY = (R && R.y) || {};                         /* «Боб якуни» / «Китоб якуни» bonusi — faqat o'tilganiga (server — api/_rey.js yakOt, 28.11.2026) */
     var opt = { otgan: function (n) { return !!(RD[n] && +RD[n].b >= 80); }, yak: function (k) { return !!(RY[k] && +RY[k].b >= 80); } };
-    return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && x.bilgan) || 0, hb: hb };   /* s — мустаҳкам (23.11.2026), b — билган (26.11.2026) */
+    return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && x.bilgan) || 0, hb: hb, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026), b — билган (26.11.2026) */
+  }
+  /* «Бу ҳафта сиз» kartochkasi: jami, rangli tasma, 5 tur (0 bo'lsa xira), bugun va oxirgi ball; pastda «Нимага қанча балл?» */
+  var TUR = [['s', 'Саволлар'], ['m', 'Машқ'], ['e', 'Эшитиш'], ['b', 'Бонуслар'], ['o', 'Олов']], TURN = { s: 'Савол', m: 'Машқ', e: 'Эшитиш', b: 'Бонус' };
+  function soat(t) {                                   /* Toshkent vaqti: bugun — «15:42», kecha — «кеча 15:42», undan oldin — «04.12» */
+    var x = new Date(t + 5 * 36e5), n = new Date(Date.now() + 5 * 36e5), k = Math.floor(t / 864e5 + 5 / 24), kn = Math.floor(Date.now() / 864e5 + 5 / 24);
+    var hm = ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2);
+    return k === kn ? hm : k === kn - 1 ? '<span>кеча</span> ' + hm : ('0' + x.getUTCDate()).slice(-2) + '.' + ('0' + (x.getUTCMonth() + 1)).slice(-2);
+  }
+  function tarkib(m) {
+    if (!window.Takror || !Takror.tafsil) return '';
+    var x = Takror.tafsil(m.j, m.hb, 0, m.opt, Date.now()), h = '<section class="r-tf" aria-label="Бу ҳафта сизнинг балларингиз"><div class="r-th"><span>Бу ҳафта сиз</span><b>' + x.jami + ' <small>балл</small></b></div>';
+    h += x.jami ? '<div class="r-tb" aria-hidden="true">' + TUR.map(function (t) { return x[t[0]] ? '<i class="k-' + t[0] + '" style="flex:' + x[t[0]] + '"></i>' : ''; }).join('') + '</div>' : '<div style="height:8px"></div>';
+    h += '<div class="r-tg">' + TUR.map(function (t) {
+      var v = x[t[0]];
+      return '<span class="r-tc' + (v ? '' : ' z') + '"><i class="k-' + t[0] + '"></i><span>' + t[1] + (t[0] === 'e' && x.daq ? '<small>' + x.daq + ' дақиқа</small>' : '') + '</span><b>' + v + '</b></span>';
+    }).join('') + '</div>';
+    var o = x.oxir;
+    h += '<div class="r-tl"><span><span>Бугун</span> <b class="p">+' + x.bugun + '</b></span>' +
+      (o ? '<span><span>Охирги:</span> <b class="p">+' + o[1] + '</b> <span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</span>' : '') + '</div>';
+    return h + '<button class="r-tq" type="button" data-bq><span>Нимага қанча балл?</span><i class="a" aria-hidden="true">›</i></button></section>';
   }
   function vaqt(hb) {                                  /* «Янгиланишига N кун» — keyingi dushanba 00:00 gacha */
     var q = hb + 7 * 864e5 - Date.now(); if (q <= 0) return '';
@@ -152,7 +190,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var oz = -1; rows.forEach(function (r, i) { if (r.men) oz = i; });
     $('nm').innerHTML = nm ? '<p class="r-nm">' + esc(nm) + '</p>' : '';
     var qk = window.Ball && Ball.qoldi ? Ball.qoldi() : 0;   /* «Ҳафта»da — «Нимага қанча балл?» (28.11.2026) */
-    $('rbq').innerHTML = T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
+    var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m) : '';   /* 06.12.2026 — o'z ball tarkibi */
+    $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
       (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
     /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
     var h = rows.slice(0, 50).map(function (r, k) {

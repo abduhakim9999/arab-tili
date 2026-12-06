@@ -303,7 +303,7 @@ function yarat(o) {
      - so'z «биламан»ga yetsa — BILAN (50), har so'zga bir marta (eskisidagi kabi hisob);
      - dars «Машқ»i birinchi marta 80% dan o'tsa — OTDI (100): yozuv xo<dars>, darsga bir marta (opt.otgan berilsa — faqat haqiqatan
        o'tilgan dars, serverda yol.d[n].b >= 80);
-     - «Эшитиш» (tinglash.html va dars audiosi): har 5 daqiqa tinglash — yozuv xe, ESH (10), kuniga ko'pi bilan ESH_MAX (20 ta = 200 ball);
+     - «Эшитиш» (tinglash.html va dars audiosi): 06.12.2026 gacha — har 5 daqiqa tinglash, yozuv xe, ESH (10), kuniga ESH_MAX (20 ta); endi — xm (pastda);
      - umumiy kunlik chegara YO'Q;
      - kunlik seriya: kunida kamida SER (200) ball yig'ilgan kun — +SER_B (50); ketma-ket shunday kunlar — «🔥 N кун» (seriya()).
      28.11.2026 QO'SHIMCHA (foydalanuvchi: «ballni ko'paytirmoqchi bo'luvchilar ishlab o'tiraversa bo'ladimi?» → «1 kundan keyin ball beradigan

@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-s2 button[aria-pressed="true"]{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);font-weight:800}
 .r-w{max-width:560px;margin:0 auto;padding:14px 16px calc(176px + env(safe-area-inset-bottom,0px));box-sizing:border-box}
 .r-nm{margin:0 8px 10px;font-size:12.5px;line-height:1.45;color:var(--mu);text-align:center}
-.r-ls{background:var(--cd);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);overflow:hidden}
+.r-ls{background:var(--cd);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);overflow:hidden;overflow:clip}   /* clip — o'z qatori (sticky) ishlashi uchun (hidden scroll-konteyner yasaydi) */
 .r-r{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px 8px 12px;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent)}
 .r-r:first-child{border-top:0}
 .r-r .o,.r-me .o{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:color-mix(in srgb,var(--mu) 13%,transparent);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:var(--mu);font-variant-numeric:tabular-nums}
@@ -59,12 +59,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-r.p1{margin:6px;padding-left:6px;padding-right:10px;border-radius:14px;background:color-mix(in srgb,#f6dc94 26%,transparent)}.r-r.p1+.r-r{border-top:0}
 .r-r .t1{background:linear-gradient(145deg,#f8dc7c,#d9a83a 62%,#b9862a)}.r-r .t2{background:linear-gradient(145deg,#eef1f3,#b9c1c8 62%,#9aa3ab)}.r-r .t3{background:linear-gradient(145deg,#f0b48a,#c27a48 62%,#a2602f)}
 .r-r.men{background:color-mix(in srgb,var(--ac) 9%,transparent)}
+/* o'z qatori — bitta (06.12.2026, foydalanuvchi: «pastda ham yana ko'rsatib turibdi-ku, o'shan bilan keluvini bitta qilvorsa» → «Qil»):
+   ro'yxatdagi joyida turadi, ekrandan chiqsa — pastga (yoki tepaga) yopishib turadi; ism ostida «N-ўринга X балл қолди». Avvalgi pastdagi
+   alohida qator (.r-me) faqat o'z qatori ro'yxatda yo'q bo'lsa (kirmagan, hali bali yo'q) chiqadi */
+.r-ls .r-r.men{position:sticky;z-index:3;top:calc(8px + var(--tgt,env(safe-area-inset-top,0px)));bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:4px 6px;padding-left:6px;padding-right:10px;border-top:0;border-radius:14px;
+  background:color-mix(in srgb,var(--ac) 9%,var(--cd));box-shadow:inset 0 0 0 2px var(--ac),0 4px 14px rgba(10,30,20,.12)}
+.r-ls .r-r.men+.r-r{border-top:0}
+.r-r.men .n{flex-direction:column;align-items:flex-start;gap:0}.r-r.men .n b{display:flex;align-items:center;gap:6px;max-width:100%;font-weight:650}
+.r-r.men .n small{display:block;max-width:100%;font-size:12.5px;line-height:1.3;font-weight:500;color:var(--mu);white-space:normal}
+.r-r.men .s{color:var(--ac);font-weight:800}
+@media (min-width:1000px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (min-height:600px) and (pointer:coarse){html.kq .r-ls .r-r.men{bottom:16px}}
 /* kirganda — o'z atrofi; tepadagilar shu tugma bilan (06.12.2026) */
 .r-tp{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 8px;width:100%;min-height:52px;padding:8px 16px;box-sizing:border-box;border:0;background:none;color:var(--ac);font:inherit;font-size:14.5px;font-weight:700}
 .r-tp small{font-size:12.5px;font-weight:500;color:var(--mu)}
 .r-uz{padding:2px 0 6px;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);text-align:center;font-size:18px;line-height:1;letter-spacing:.3em;color:var(--mu)}
 .r-bs{padding:22px 16px;text-align:center;color:var(--mu);font-size:14.5px}
-.r-me{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:536px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ac) 8%,var(--cd));border:2px solid var(--ac);box-shadow:0 6px 20px rgba(10,30,20,.16)}
+.r-me[hidden]{display:none}.r-me{position:fixed;z-index:19;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));width:calc(100% - 24px);max-width:536px;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:color-mix(in srgb,var(--ac) 8%,var(--cd));border:2px solid var(--ac);box-shadow:0 6px 20px rgba(10,30,20,.16)}
 .r-me .av{width:40px;height:40px;flex-shrink:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
 .r-me .t{flex:1;min-width:0;display:flex;flex-direction:column}
 .r-me .t b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -192,15 +202,23 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       if (!SERV) nm = 'Бошқа ўқувчилар натижаси тез орада кўринади.';   /* server bir marta javob bergan bo'lsa — yangisi kelguncha faqat o'zi */
     }
     var oz = -1; rows.forEach(function (r, i) { if (r.men) oz = i; });
+    var izoh = (function () {                         /* o'z qatori izohi */
+      if (!kirgan && !SN && !window.KORISH) return '<a href="' + SN + 'yana.html">Telegram орқали киринг</a> — рейтингга қўшиласиз';
+      if (oz > 0) { var ol = rows[oz - 1]; return oz + '-ўринга ' + (ol.b - me.b + 1) + ' ' + bir + ' қолди'; }
+      if (so && so.ol != null) return (so.o - 1) + '-ўринга ' + Math.max(1, so.ol - me.b + 1) + ' ' + bir + ' қолди';
+      if (oz === 0) return 'Биринчи ўриндасиз!';
+      return T === 'h' ? (window.Takror && Takror.REY && Takror.REY.DAN && Date.now() >= Takror.REY.DAN ? 'Тўғри жавоблар ва тинглаш — балл' : 'Тўғри жавоб — балл') : T === 'b' ? 'Билган сўзларингиз' : 'Мустаҳкам сўзларингиз';
+    })();
     $('nm').innerHTML = nm ? '<p class="r-nm">' + esc(nm) + '</p>' : '';
     var qk = window.Ball && Ball.qoldi ? Ball.qoldi() : 0;   /* «Ҳафта»da — «Нимага қанча балл?» (28.11.2026) */
     var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m) : '';   /* 06.12.2026 — o'z ball tarkibi */
     $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
       (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
     /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
-    var qator = function (r, o) {                      /* o — o'rin (1 dan) */
-      return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 ? ' p1' : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
-        '<span class="n"><span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '') + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span></div>';
+    var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */
+      var nm = '<span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '');
+      return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
+        '<span class="n">' + (r.men ? '<b>' + nm + '</b><small>' + izoh + '</small>' : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span></div>';
     };
     /* 06.12.2026 (foydalanuvchi: «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi; kirishi bilan
        boshqalarni ko'ryapti, motivatsiyasi tushib ketishi mumkin» → A variant → «Qil»): kirganda ro'yxatda faqat o'quvchining atrofi —
@@ -223,14 +241,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     if (tepa > 0) h = '<button class="r-tp" type="button" id="tp"><b>↑ Тепадагиларни кўриш</b><small>' + (tepa > 1 ? '1–' + tepa + '-ўринлар' : '1-ўрин') + '</small></button>' + h;
     $('ls').innerHTML = h || '<div class="r-bs">' + (rows.length ? 'Ҳозирча шулар' : T === 's' ? 'Ҳали ҳеч кимда мустаҳкам сўз йўқ' : 'Ҳали ҳеч ким йўқ') + '</div>';
     if ($('tp')) $('tp').onclick = function () { OCH[T] = true; chiz(); };
-    /* o'z qatori — pastda doim ko'rinadi */
-    var izoh;
-    if (!kirgan && !SN && !window.KORISH) izoh = '<a href="' + SN + 'yana.html">Telegram орқали киринг</a> — рейтингга қўшиласиз';
-    else if (oz > 0) { var ol = rows[oz - 1]; izoh = (oz) + '-ўринга ' + (ol.b - me.b + 1) + ' ' + bir + ' қолди'; }
-    else if (so && so.ol != null) izoh = (so.o - 1) + '-ўринга ' + Math.max(1, so.ol - me.b + 1) + ' ' + bir + ' қолди';
-    else if (oz === 0) izoh = 'Биринчи ўриндасиз!';
-    else izoh = T === 'h' ? (window.Takror && Takror.REY && Takror.REY.DAN && Date.now() >= Takror.REY.DAN ? 'Тўғри жавоблар ва тинглаш — балл' : 'Тўғри жавоб — балл') : T === 'b' ? 'Билган сўзларингиз' : 'Мустаҳкам сўзларингиз';
-    $('me').innerHTML = '<span class="o">' + (oz > -1 ? oz + 1 : so ? so.o : '–') + '</span><span class="av a0" aria-hidden="true">' + esc(bosh(me.n)) + '</span>' +
+    /* pastdagi alohida qator — faqat o'z qatori ro'yxatda yo'q bo'lsa (06.12.2026) */
+    var bor = !!$('ls').querySelector('.r-r.men');
+    $('me').hidden = bor;
+    if (!bor) $('me').innerHTML = '<span class="o">' + (oz > -1 ? oz + 1 : so ? so.o : '–') + '</span><span class="av a0" aria-hidden="true">' + esc(bosh(me.n)) + '</span>' +
       '<span class="t"><b>' + (m.n ? esc(m.n) + '⁣' : 'Сиз') + '</b><small>' + izoh + '</small></span><span class="s">' + me.b + ' <small>' + bir + '</small></span>';
   }
   function tanla(t) { T = t; if (t !== 'h') S2 = t; try { sessionStorage.setItem('reyting-t', T); } catch (e) {} chiz(); }

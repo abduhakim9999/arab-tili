@@ -537,7 +537,15 @@
       return r;
     };
   })();
-  if (au && window.Ball && /^dars\d+-holat$/.test((document.querySelector('script[data-key]') || { getAttribute: function () { return ''; } }).getAttribute('data-key') || '')) Ball.eshit(au);   /* dars audiosini tinglash ham «Эшитиш» bali (har 5 daqiqa; fiqh — yo'q) */
+  if (au && window.Ball && /^dars\d+-holat$/.test((document.querySelector('script[data-key]') || { getAttribute: function () { return ''; } }).getAttribute('data-key') || '')) {
+    Ball.eshit(au);   /* dars audiosini tinglash ham «Эшитиш» bali (har daqiqa — 5, 06.12.2026; fiqh — yo'q) */
+    /* bugungi tinglash bali — pleyer ustki chetida, darsda audio birinchi marta qo'yilgach (06.12.2026; tg.js Ball.eshitBelgi) */
+    if (Ball.eshitBelgi) au.addEventListener('play', function bq() {
+      au.removeEventListener('play', bq);
+      var pq = document.querySelector('.pbar'); if (!pq || pq.querySelector('.be')) return;
+      var bs = document.createElement('span'); bs.hidden = true; pq.appendChild(bs); Ball.eshitBelgi(bs);
+    });
+  }
   function stars(el) {
     if (!el.animate) return;
     for (var i = 0; i < 10; i++) {

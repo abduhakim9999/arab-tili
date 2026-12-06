@@ -315,12 +315,13 @@ function yarat(o) {
        opt.yak(kalit) — serverda yol.y[kalit].b >= 80;
      - seriya kuni: kamida SER (200) ball VA shundan kamida SER_J (100) tasi «Эшитиш»dan boshqa (javob, bonus) — faqat tinglash bilan olov yonmaydi.
      06.12.2026 «ЭШИТИШ» — HAR DAQIQA (foydalanuvchi: «har minutiga beradigan qilsak», «ball kam emasmi, biroz ko'tarsak» → taklif → «Qil»):
-     - yozuv xm: [ 'xm', vaqt, 0, daqiqa ] — har to'liq daqiqa ESH_DAQ (5) ball; tinglash bali kuniga ko'pi bilan ESH_KUN (300 = 60 daqiqa);
-     - eski xe yozuvlari (har biri 5 daqiqa — ESH (10), kuniga ESH_MAX (20) ta) avvalgidek hisoblanadi, kunlik ESH_KUN ga xm bilan birga kiradi.
+     - yozuv xm: [ 'xm', vaqt, 0, daqiqa ] — har to'liq daqiqa ESH_DAQ (5) ball, kunlik chegara YO'Q (foydalanuvchi: «300 lik limitni ol,
+       ortiqcha narsa kerakmas, tushunarli bo'lsin»);
+     - eski xe yozuvlari (har biri 5 daqiqa — ESH (10), kuniga ESH_MAX (20) ta) avvalgidek hisoblanadi.
      Yozuvlar takror jurnalida (takror-j; baza.js bilan serverga — birlashtirish, tozalash, ruscha profil avvalgidek). */
   var REY = { TZ: 5 * 3600000, KUN_MAX: 200, TEZ: 700, BILDI: 3, YANGI: 5,
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
-    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_KUN: 300, SER: 200, SER_J: 100, SER_B: 50 };
+    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, SER: 200, SER_J: 100, SER_B: 50 };
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
   function saralangan(jurnal) {
@@ -354,7 +355,7 @@ function yarat(o) {
   function tez(e) { return e[3] != null && e[3] > 0 && e[3] < REY.TEZ; }
   function savolmi(k) { var c = k.charAt(1); return k.charAt(0) === 'x' && (c === 'd' || c === 's'); }   /* xd — dars/bob/kitob savoli, xs — Сарф */
   function kunHisob(jurnal, opt) {
-    var j = saralangan(jurnal), kb = {}, W = {}, xo = {}, xy = {}, ec = {}, ep = {}, K = {}, E = {}, C = {}, M = {}, O = null, sb = {}, st = {},
+    var j = saralangan(jurnal), kb = {}, W = {}, xo = {}, xy = {}, ec = {}, K = {}, E = {}, C = {}, M = {}, O = null, sb = {}, st = {},
       otg = opt && opt.otgan, yak = opt && opt.yak, dan = boshi(opt);
     j.forEach(function (e) {
       var k = e[0], t = e[1], d = tkun(t), b = 0, eb = 0, dq = 0, tr = 'm', m = /^w(\d+)[auos]$/.exec(k);
@@ -370,14 +371,11 @@ function yarat(o) {
       } else if (k2 === 'xy') {                             /* «Боб якуни» / «Китоб якуни» birinchi marta o'tildi (28.11.2026) */
         var kl = k.slice(2); tr = 'b';
         if (!xy[kl]) { xy[kl] = 1; if (!yak || yak(kl)) b += kl.charAt(0) === 'K' ? REY.KITOB : REY.BOB; }
-      } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10), xm — N daqiqa (har biri 5); kuniga ESH_KUN gacha */
-        var q = 0, mn = 0; tr = 'e';
-        if (k === 'xe') { if ((ec[d] || 0) < REY.ESH_MAX) { ec[d] = (ec[d] || 0) + 1; q = REY.ESH; mn = 5; } }
-        else { mn = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); q = REY.ESH_DAQ * mn; }
-        if (q) {
-          var qq = Math.min(q, REY.ESH_KUN - (ep[d] || 0));
-          if (qq > 0) { ep[d] = (ep[d] || 0) + qq; b += qq; eb = qq; dq = Math.round(mn * qq / q); }
-        }
+      } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10, kuniga 20 ta), xm — N daqiqa (har biri 5, chegarasiz) */
+        tr = 'e';
+        if (k === 'xe') { if ((ec[d] || 0) < REY.ESH_MAX) { ec[d] = (ec[d] || 0) + 1; eb = REY.ESH; dq = 5; } }
+        else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = REY.ESH_DAQ * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5) */
+        b += eb;
       } else if (savolmi(k)) {                              /* savol: kunning birinchi javobi; birinchi marta — B, keyin — TAK (28.11.2026) */
         tr = 's';
         if (!sb[k + '|' + d]) {

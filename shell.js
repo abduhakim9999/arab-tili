@@ -1100,6 +1100,250 @@ document.addEventListener('click', function (e) {
   tuz(); olch();
 })();
 
+/* --- «Белгиланганларни ёдлаш» — dars «Луғат»ida belgilangan so'zlarni yodlash (06.12.2026; foydalanuvchi: «lug'at bo'limida bilmagan so'zlar
+   belgilanadi … o'shalar ustida lug'at bo'limi ichida o'zi o'rganib yodlab qolish uchun bitta mashq» → «O'zing o'ylab qil»;
+   docs/texnik/15-yol-soz-bazasi.md «Белгиланганларни ёдлаш»). Qidiruv ostida tugma — kamida bitta «Билмайман» belgisi bo'lsa (sanog'i belgi bilan
+   birga o'zgaradi; qidiruvda yashirin). Ichida 2 bosqich: 1) Ёдлаш — ikki tomonli karta («Машқ» kartasidek: A — so'z va dars gapi arabcha,
+   B — ma'no va gap tarjimasi, har biri o'z joyida; karta bosilsa aylanadi, yana bosilsa qaytadi), «Билмадим» — so'z 3 kartadan keyin qaytadi,
+   «Билдим» — chiqadi; 2) Текширув — «Маъноси?», 4 variant (qolganlari shu dars lug'atidan, fe'lga — avval fe'l ma'nolari), xato — oxirida qayta.
+   Hech narsa yozilmaydi: belgi, daraja, jurnal, ball o'zgarmaydi (daraja faqat «Машқ»da turli kunlarda o'zgaradi; ball yo'q — belgi qo'yib-olib
+   ball yig'ilmasin). Ma'lumot ro'yxat qatorlaridan (yuqoridagi A ko'rinish) — ekrandagidek; ruschada ru.js o'giradi (src/ru/lugat-umumiy.txt).
+   Telefon «орқага» — tg.js OYNA «#lyd». */
+(function () {
+  var p2 = document.getElementById('p2'), sc = document.querySelector('script[data-key]');
+  if (!p2 || typeof VOC === 'undefined' || !window.MutationObserver || !sc || !/^dars\d+-holat$/.test(sc.getAttribute('data-key') || '')) return;
+  var BM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11a1 1 0 0 1 1 1V21l-6.5-4.2L5.5 21V4.5a1 1 0 0 1 1-1z" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/></svg>';
+  var AR = 'font-family:"DarsNaskh","Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;direction:rtl;';
+  var css = document.createElement('style');
+  css.textContent =
+    ':root{--lyr:#b3261e;--lyg:#13865a;--lyj:#c0570f}' +
+    '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lyr:#f0a39b;--lyg:#7fd4ad;--lyj:#f2a35e}}:root[data-theme="dark"]{--lyr:#f0a39b;--lyg:#7fd4ad;--lyj:#f2a35e}' +
+    '#p2 .ly0{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;margin:12px 0 6px;padding:12px 12px 12px 14px;border:1px solid color-mix(in srgb,var(--lyr) 24%,var(--bd));border-radius:16px;background:color-mix(in srgb,var(--lyr) 6%,var(--cd));color:var(--tx);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '#p2 .ly0[hidden],#p2 .lq.on~.ly0{display:none}' +
+    '#p2 .ly0i{width:40px;height:40px;flex:none;border-radius:12px;background:color-mix(in srgb,var(--lyr) 13%,transparent);color:var(--lyr);display:flex;align-items:center;justify-content:center}#p2 .ly0i svg{width:20px;height:20px}' +
+    '#p2 .ly0t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}#p2 .ly0t b{font-size:16px;font-weight:600}#p2 .ly0t small{font-size:13.5px;color:var(--mu)}' +
+    '#p2 .ly0>svg{width:20px;height:20px;flex:none;color:var(--mu)}' +
+    'html.ly-on,html.ly-on body{overflow:hidden}' +
+    '#lyd{position:fixed;inset:0;z-index:10000;display:flex;justify-content:center;background:var(--bg);color:var(--tx);overscroll-behavior:contain}' +
+    '#lyd .ly-in{display:flex;flex-direction:column;width:100%;max-width:560px;height:100%;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 6px) 16px calc(env(safe-area-inset-bottom,0px) + 14px)}' +
+    '#lyd .ly-h{display:flex;align-items:center;gap:8px;min-height:50px}' +
+    '#lyd .ly-x{width:44px;height:44px;margin-left:-10px;padding:0;border:0;border-radius:12px;background:none;color:var(--mu);display:flex;align-items:center;justify-content:center;cursor:pointer}#lyd .ly-x svg{width:22px;height:22px}' +
+    '#lyd .ly-t{flex:1;min-width:0;font-size:15px;font-weight:600}#lyd .ly-n{font-size:15px;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums}' +
+    '#lyd .ly-bar{height:6px;margin:2px 0 14px;border-radius:3px;background:color-mix(in srgb,var(--mu) 16%,transparent);overflow:hidden}#lyd .ly-bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ac);transition:width .3s}' +
+    '#lyd .ly-b{flex:1;min-height:0;display:flex;flex-direction:column;overflow-y:auto}' +
+    '#lyd .ly-k{flex:1 0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;box-sizing:border-box;padding:22px 18px;border:1px solid var(--bd);border-radius:22px;background:var(--cd);text-align:center;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}' +
+    '#lyd .ly-k.ly-ts{flex:0 0 auto;min-height:0;padding:16px 16px 18px;cursor:default}' +
+    '#lyd .ly-2{display:grid;width:100%;align-items:center}#lyd .ly-2>div{grid-area:1/1;min-width:0}' +
+    '#lyd .ly-k.sa .ly-vb,#lyd .ly-k.sb .ly-va{visibility:hidden}' +
+    '#lyd .ly-q{margin-bottom:6px;font-size:18px;font-weight:700}' +
+    '#lyd .ly-w{' + AR + 'font-size:40px;line-height:1.6}#lyd .ly-ts .ly-w{font-size:34px}' +
+    '#lyd .ly-m{font-size:24px;line-height:1.35;font-weight:700;color:var(--ac)}#lyd .ly-m div+div{margin-top:6px}' +
+    '#lyd .ly-gx{margin-top:22px;padding:0 4px;box-sizing:border-box}#lyd .ly-ts .ly-gx{margin-top:14px}' +
+    '#lyd .ly-gx::before{content:"";display:block;width:44px;height:2px;margin:0 auto 14px;border-radius:1px;background:currentColor;opacity:.14}' +
+    '#lyd .ly-gp{' + AR + 'font-size:23px;line-height:1.85}#lyd .ly-ts .ly-gp{font-size:21px}' +
+    '#lyd .ly-gt{font-size:16px;line-height:1.5}#lyd .ly-tr{display:none;margin-top:8px;padding-top:8px;border-top:1px solid var(--bd);font-size:15px;line-height:1.5}#lyd .ly-k.och .ly-tr{display:block}' +
+    '#lyd .la-g{color:var(--ac);background:var(--tint,rgba(15,122,79,.1));border-radius:5px;padding:0 2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
+    '#lyd .la-jr,#lyd .la-ju,#lyd .la-p.jr{color:var(--lyj)}#lyd .la-j,#lyd .la-p{font-size:.7em;white-space:nowrap}#lyd .la-jm,#lyd .la-im{margin:0 .35em;font-size:.85em;color:var(--mu)}#lyd .la-im{font-family:inherit}' +
+    '#lyd .ly-v{display:flex;flex-direction:column;gap:10px;margin-top:14px}' +
+    '#lyd .ly-o{min-height:52px;padding:12px 16px;border:1px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--tx);font:inherit;font-size:16px;line-height:1.35;text-align:left;cursor:pointer}' +
+    '#lyd .ly-o.to{border-color:var(--lyg);background:color-mix(in srgb,var(--lyg) 13%,var(--cd))}#lyd .ly-o.xa{border-color:var(--lyr);background:color-mix(in srgb,var(--lyr) 11%,var(--cd))}#lyd .ly-v.bit .ly-o{pointer-events:none}' +
+    '#lyd .ly-f{display:flex;gap:10px;padding-top:14px}#lyd .ly-f:empty{display:none}' +
+    '#lyd .ly-bt{flex:1;min-height:52px;padding:0 12px;border:1px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--tx);font:inherit;font-size:16px;font-weight:600;cursor:pointer}' +
+    '#lyd .ly-bt.ly-ha{border-color:var(--ac);background:var(--ac);color:var(--bg)}' +
+    '#lyd .ly-end{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px 8px;text-align:center}' +
+    '#lyd .ly-ok{width:72px;height:72px;border-radius:50%;background:color-mix(in srgb,var(--lyg) 15%,transparent);color:var(--lyg);display:flex;align-items:center;justify-content:center}#lyd .ly-ok svg{width:36px;height:36px}' +
+    '#lyd .ly-end h3{margin:6px 0 0;font-size:22px}#lyd .ly-end p{max-width:340px;margin:0;font-size:15px;line-height:1.5;color:var(--mu)}';
+  document.head.appendChild(css);
+
+  function aralash(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function tozala(el) {                                /* ma'no raqami, «янги маъно», «шу дарсда», qidiruv belgisi — kartaga kerak emas */
+    [].forEach.call(el.querySelectorAll('.la-n,.lg-ym,.la-hmt,.vno'), function (x) { x.parentNode.removeChild(x); });
+    [].forEach.call(el.querySelectorAll('mark'), function (m) { m.outerHTML = m.innerHTML; });
+    return el;
+  }
+  function soz(g) {                                    /* ro'yxat qatoridan karta ma'lumoti (ekrandagidek) */
+    var w = g.querySelector('.hd .vw'), mn = g.querySelector('.hd .mn');
+    if (!w || !mn) return null;
+    var md = [].filter.call(mn.children, function (d) { return !d.classList.contains('vno') && !d.classList.contains('la-y'); }),
+      hm = md.filter(function (d) { return d.classList.contains('la-hm'); });
+    if (hm.length) md = hm;                            /* bog'lovchi harf — shu darsdagi ma'nosi */
+    var m = md.map(function (d) { return tozala(d.cloneNode(true)).innerHTML.trim(); }).filter(Boolean);
+    if (!m.length) return null;
+    var mt = md.map(function (d) { return tozala(d.cloneNode(true)).textContent.replace(/[⁣​]/g, '').replace(/\s+/g, ' ').trim(); }).join('; ');
+    var eb = g.querySelector('.eb:not(.la-yo)'), a2 = eb && eb.querySelector('.ar2'), ex = eb && eb.querySelector('.ex');
+    return { k: w.textContent + '|' + mt, w: w.innerHTML, a: /^\u0627?\u0644\u0644\u0647(\u0645)?$/.test(w.textContent.replace(/[^\u0621-\u064A]/g, '')), m: m, mt: mt, ga: a2 ? a2.innerHTML : '', gt: ex ? ex.innerHTML : '',
+      f: /моқ(?![а-яёўқғҳ])|ть(ся)?(?![а-яё])/i.test(mt) ? 'f' : /ҳарф|юклама|предлог|союз|частиц/i.test(mt) ? 'h' : 'i' };   /* tur: fe'l («-моқ», ruscha «-ть»), harf, ism — variantlar shu turdan */
+  }
+  function qatorlar(faqatB) {                          /* bazaga kiradigan qatorlar (belgi tugmasi bor); faqatB — belgilanganlari */
+    var L = [], bor = {};
+    [].forEach.call(p2.querySelectorAll('.g'), function (g) {
+      var b = g.querySelector('.hd .bm');
+      if (!b || (faqatB && b.getAttribute('aria-pressed') !== 'true')) return;
+      var s = soz(g); if (s && !bor[s.k]) { bor[s.k] = 1; L.push(s); }
+    });
+    return L;
+  }
+
+  /* tugma — qidiruv ostida */
+  var KO = null, tq = null;
+  function tugma() {
+    tq = null;
+    var n = p2.querySelectorAll('.g .hd .bm[aria-pressed="true"]').length, lq = p2.querySelector('.lq');
+    if (!KO) {
+      if (!n) return;
+      KO = document.createElement('button');
+      KO.type = 'button'; KO.className = 'ly0';
+      KO.innerHTML = '<span class="ly0i">' + BM + '</span><span class="ly0t"><b>Белгиланганларни ёдлаш</b><small></small></span>' +
+        '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      KO.addEventListener('click', och);
+    }
+    if (KO.parentNode !== p2 || (lq ? KO.previousElementSibling !== lq : p2.firstElementChild !== KO)) p2.insertBefore(KO, lq ? lq.nextSibling : p2.firstChild);
+    if (n) { var t = qatorlar(true).length; if (KO._n !== t) { KO._n = t; KO.querySelector('small').textContent = t + ' та сўз'; } }   /* _n — ru.js o'girgan matnni qayta yozib aylanib qolmasin */
+    KO.hidden = !n;
+  }
+  new MutationObserver(function () { if (!tq) tq = setTimeout(tugma, 60); }).observe(p2, { childList: true, subtree: true, attributes: true, attributeFilter: ['aria-pressed'] });
+
+  /* mashq oynasi */
+  var D = null, S = null, TM = 0;
+  function el(s) { return D.querySelector(s); }
+  function och() {
+    var L = qatorlar(true);
+    if (!L.length) return;
+    if (!D) {
+      D = document.createElement('div');
+      D.id = 'lyd'; D.setAttribute('role', 'dialog'); D.setAttribute('aria-modal', 'true'); D.setAttribute('aria-label', 'Белгиланганларни ёдлаш');
+      D.innerHTML = '<div class="ly-in"><div class="ly-h"><button type="button" class="ly-x" aria-label="Ёпиш"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+        '<div class="ly-t"></div><div class="ly-n"></div></div><div class="ly-bar"><i></i></div><div class="ly-b"></div><div class="ly-f"></div></div>';
+      D.addEventListener('click', bos);
+    }
+    S = { L: L, H: qatorlar(false) };
+    document.body.appendChild(D);
+    document.documentElement.classList.add('ly-on');
+    boshla1();
+  }
+  function yop() {
+    clearTimeout(TM);
+    if (D && D.parentNode) D.parentNode.removeChild(D);
+    document.documentElement.classList.remove('ly-on');
+    S = null;
+  }
+  function sarlavha(t, n, jami) {
+    el('.ly-t').textContent = t;
+    el('.ly-n').textContent = jami ? n + ' / ' + jami : '';
+    el('.ly-bar i').style.width = (jami ? 100 * n / jami : 100) + '%';
+  }
+  function karta(s, test) {
+    return '<div class="ly-k sa' + (test ? ' ly-ts' : '') + '">' + (test ? '<div class="ly-q">Маъноси?</div>' : '') +
+      '<div class="ly-2"><div class="ly-va"><div class="ly-w" lang="ar">' + s.w + '</div></div>' +
+      (test ? '' : '<div class="ly-vb"><div class="ly-m">' + s.m.map(function (x) { return '<div>' + x + '</div>'; }).join('') + '</div></div>') + '</div>' +
+      (s.ga ? '<div class="ly-gx ly-2"><div class="ly-va"><div class="ly-gp" lang="ar">' + s.ga + '</div>' + (test && s.gt ? '<div class="ly-tr">' + s.gt + '</div>' : '') + '</div>' +
+        (test ? '' : '<div class="ly-vb"><div class="ly-gt">' + s.gt + '</div></div>') + '</div>' : '') + '</div>';
+  }
+  function aylan(k, f) {                               /* takror.html aylan() bilan bir xil harakat */
+    var kam = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!k.animate || kam) { f(); return; }
+    if (k._ay) return; k._ay = 1;
+    var P = 'perspective(1400px) ', a = k.animate([{ transform: P + 'rotateY(0deg)' }, { transform: P + 'rotateY(90deg)' }], { duration: 170, easing: 'cubic-bezier(.4,0,1,1)', fill: 'forwards' });
+    a.onfinish = function () {
+      f();
+      var b = k.animate([{ transform: P + 'rotateY(-90deg)' }, { transform: P + 'rotateY(0deg)' }], { duration: 240, easing: 'cubic-bezier(0,0,.2,1)' });
+      a.cancel(); b.onfinish = function () { k._ay = 0; };
+    };
+  }
+  /* 1-bosqich: kartalar */
+  function boshla1() { S.b = 1; S.Q = aralash(S.L.slice()); S.ok = 0; kart1(); }
+  function kart1() {
+    if (!S.Q.length) { boshla2(); return; }
+    S.och = false;
+    sarlavha('1-босқич · Ёдлаш', S.ok, S.L.length);
+    el('.ly-b').innerHTML = karta(S.Q[0], false);
+    el('.ly-b').scrollTop = 0;
+    el('.ly-f').innerHTML = '<button type="button" class="ly-bt" data-a="ag">Таржимасини кўриш</button>';
+  }
+  function ag() {
+    var k = el('.ly-k'); if (!k) return;
+    aylan(k, function () {
+      var a = k.classList.contains('sa'); k.classList.toggle('sa', !a); k.classList.toggle('sb', a);
+      if (!S.och) { S.och = true; el('.ly-f').innerHTML = '<button type="button" class="ly-bt" data-a="yoq">Билмадим</button><button type="button" class="ly-bt ly-ha" data-a="ha">Билдим</button>'; }
+    });
+  }
+  function baho(bildi) {
+    var s = S.Q.shift();
+    if (bildi) S.ok++; else S.Q.splice(Math.min(3, S.Q.length), 0, s);   /* bilmagani 3 kartadan keyin qaytadi */
+    kart1();
+  }
+  /* 2-bosqich: «Маъноси?» */
+  function boshla2() {
+    S.b = 2; S.Q = aralash(S.L.slice()); S.ok = 0; S.xs = null;
+    if (S.H.length < 2) { tamom(); return; }           /* variant yo'q — tekshiruvsiz */
+    S.xs = {};
+    sav2();
+  }
+  function variantlar(s) {
+    var bor = {}, V = [];
+    bor[s.mt] = 1;
+    aralash(S.H.slice()).forEach(function (x) { if (!bor[x.mt] && !x.a) { bor[x.mt] = 1; V.push(x); } });   /* «اللّٰه» noto'g'ri variant bo'lib chiqmaydi */
+    V.sort(function (a, b) { return (b.f === s.f) - (a.f === s.f); });   /* bir turdagilar oldin */
+    return aralash(V.slice(0, 3).concat([s]));
+  }
+  function sav2() {
+    if (!S.Q.length) { tamom(); return; }
+    var s = S.Q[0];
+    sarlavha('2-босқич · Текширув', S.ok, S.L.length);
+    el('.ly-b').innerHTML = karta(s, true) + '<div class="ly-v"></div>';
+    el('.ly-b').scrollTop = 0;
+    el('.ly-f').innerHTML = '';
+    var v = el('.ly-v');
+    variantlar(s).forEach(function (x) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'ly-o'; b.textContent = x.mt; b._t = x === s;
+      v.appendChild(b);
+    });
+  }
+  function javob(b) {
+    var v = el('.ly-v'); if (!v || v.classList.contains('bit')) return;
+    v.classList.add('bit'); el('.ly-k').classList.add('och');
+    var s = S.Q.shift();
+    if (b._t) {
+      b.classList.add('to'); S.ok++;
+      sarlavha('2-босқич · Текширув', S.ok, S.L.length);
+      TM = setTimeout(function () { if (S && S.b === 2) sav2(); }, s.gt ? 1100 : 700);
+    } else {
+      b.classList.add('xa'); S.xs[s.k] = 1; S.Q.push(s);   /* xato — oxirida qayta */
+      [].forEach.call(v.children, function (x) { if (x._t) x.classList.add('to'); });
+      el('.ly-f').innerHTML = '<button type="button" class="ly-bt ly-ha" data-a="dv">Давом этиш</button>';
+    }
+  }
+  function tamom() {
+    S.b = 3;
+    var x = S.xs ? Object.keys(S.xs).length : -1;
+    sarlavha('Тайёр', 0, 0);
+    el('.ly-b').innerHTML = '<div class="ly-end"><div class="ly-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
+      '<h3>' + S.L.length + ' та сўз ёдланди</h3>' +
+      (x === 0 ? '<p>Текширувда ҳаммасини биринчи уринишда топдингиз.</p>' : x > 0 ? '<p>Текширувда ' + x + ' та сўзда хато бўлди — улар қайта сўралди.</p>' : '') +
+      '<p>Белгилар ўрнида қолади. Дарс ўтилгач, бу сўзлар «Машқ»да кунма-кун такрорланади.</p></div>';
+    el('.ly-f').innerHTML = '<button type="button" class="ly-bt" data-a="qayta">Яна бир марта</button><button type="button" class="ly-bt ly-ha" data-a="yop">Луғатга қайтиш</button>';
+  }
+  function bos(e) {
+    if (!S) return;
+    var t = e.target.closest('button'), a = t && t.getAttribute('data-a');
+    if (t && t.classList.contains('ly-x')) { yop(); return; }
+    if (t && t.classList.contains('ly-o')) { javob(t); return; }
+    if (!t && S.b === 1 && e.target.closest('.ly-k')) { ag(); return; }
+    if (a === 'ag') ag();
+    else if (a === 'ha' || a === 'yoq') baho(a === 'ha');
+    else if (a === 'dv') sav2();
+    else if (a === 'qayta') { S.L = qatorlar(true); if (S.L.length) boshla1(); else yop(); }
+    else if (a === 'yop') yop();
+  }
+  document.addEventListener('keydown', function (e) {
+    if (!S || !D || !D.parentNode) return;
+    if (e.key === 'Escape') { e.preventDefault(); yop(); }
+    else if (S.b === 1 && (e.key === ' ' || e.key === 'Enter') && !(e.target.closest && e.target.closest('button'))) { e.preventDefault(); ag(); }
+  });
+  tugma();
+})();
+
 /* --- «Билмайман» belgisi so'z oynasida (14.11.2026, foydalanuvchi: «Сўзларни саралаш» o'rniga — matndagi so'z bosilganda yoki Луғатda belgilansin) ---
    Matndagi so'z lug'at yozuviga harakatsiz yozuvi bo'yicha bog'lanadi (ar, qavsdagi, ko'plik, muannas, fe'l shakllari; «ال» va «وَ/فَ/بِ/لِ/كَ» oldi qo'shimchasiz).
    Topilsa — oyna tepasida «Билмайман» tugmasi (so'z bazasi «soz»: b ↔ k, darsning Луғат belgisi bilan bir xil). Topilmasa — tugma yo'q (to'qilmaydi). */

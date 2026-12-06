@@ -464,6 +464,7 @@
   var OYNA = [
     ['.qsl', function () { if (window.Qollanma) Qollanma.yop(); }, 1],
     ['#vo', function (e) { e.querySelector('.vo-x').click(); }],                                     /* yo'riqnoma videosi (Vid.och, shu faylning oxirida) */
+    ['#lyd', function (e) { e.querySelector('.ly-x').click(); }],                                    /* dars «Луғат»: «Белгиланганларни ёдлаш» (shell.js; 06.12.2026) */
     ['.tour', function (e) { var x = e.querySelector('.tx'); if (x) x.click(); else e.remove(); }],   /* dars turi */
     ['#ysm.on', function (e) { if (window.yClose) yClose(); else e.classList.remove('on'); }],          /* sarf.html: shakl qanday yasalgani oynasi (03.12.2026) — jadval oynasidan oldin yopiladi */
     ['html:not(.kd) #sh.on', function (e) { e.classList.remove('on'); }],                                 /* dars: so'z / izoh oynasi (kompyuterda — panel, oyna emas: html.kd) */

@@ -7,6 +7,7 @@ Oxirgi joylash: v380 · 06.12.2026 18:32 · tayyor 094f3c675d46c7101168cec00ff25
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| yoriqnoma-sarf | ishda | 06.12.2026 20:19 | Йўриқнома «Грамматика»: Сарф қадамлари ҳозирги кўринишга (Фарруҳ овози) | src/build/qollanma.py | — |
 | ball-video | tayyor | 06.12.2026 18:58 | «Баллар» видеоси: 6-нусха | src/video/ball | — |
 | eshitish-ball | joylandi v380 | 06.12.2026 18:32 | Эшитиш: 300 лик кунлик чегарани олиб ташлаш | tg.js | — |
 | reyting-atrof | joylandi v380 | 06.12.2026 18:32 | Рейтинг: ўз қатори битта — рўйхатда, пастга ёпишиб туради (пастдаги алоҳида қатор олинди) | reyting.html | — |

@@ -8,7 +8,7 @@ Oxirgi joylash: v376 · 05.12.2026 22:06 · tayyor 968e397e989d7607322099812bdda
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | bob-nomi | ishda | 06.12.2026 09:21 | Eshitish: bob nomi faqat bobning 1-darsida (8, 9, 11, 12, 14, 15, 99, 100 dan olib tashlash) + tekshiruv | tinglash.html, 8.html, 9.html, 11.html, 12.html, 14.html, 15.html, 99.html, 100.html, data/, src/build/tekshir_data.py, docs/texnik/05-eshitish.md | — |
-| lugat-yodlash | ishda | 06.12.2026 09:24 | Dars «Луғат»ида belgilangan so'zlarni yodlash mashqi | shell.js | — |
+| lugat-yodlash | ishda | 06.12.2026 09:26 | Dars «Луғат»ида belgilangan so'zlarni yodlash mashqi | shell.js, tg.js, src/ru/lugat-umumiy.txt, docs/texnik/15-yol-soz-bazasi.md | — |
 | gap-tarjima | tayyor | 05.12.2026 22:54 | «Гап таржимаси» savollarini tozalash: har darsda ko'pi bilan 1 ta, tabiiy variantlar, takror va so'z ma'nosi savollari olib tashlanadi | src/build/savol-tuzatish.json | — |
 | kompyuter-tartib | tayyor | 05.12.2026 23:21 | Kompyuterda dars sahifasi va bosh sahifa tartibi: o'ngda so'z paneli, chapda menyu, o'ng ustun | shell.css | — |
 | kompyuter-sahifalar | tayyor | 06.12.2026 07:12 | Kompyuter tartibi: Машқ, Грамматика, Сарф, Эшитиш va boshqa sahifalar | qobiq.js | — |

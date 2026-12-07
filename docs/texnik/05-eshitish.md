@@ -46,7 +46,7 @@ Foydalanuvchi: «ovozli tarjimada … qaysi biri muhim» → ikkalasi qoladi, ya
 - Tartib: bosh qism (Матн yo'lagidan) → har gap arabcha tartibda bo'lak-bo'lak: **arabcha bo'lak** (dars ovozi `aNN-*.mp3` dan `TM` so'z vaqtlari bo'yicha qirqiladi — bepul; ovoz balandligi gap bo'yicha −18 LUFS) → 0,5 s → **o'zbekcha bo'lak** (ElevenLabs Davronbek, `eleven_v4`, lotin matn; `listen/sNN/L-k.mp3`; Матн o'zbekchasidagi ishlov: `UZF` + −18 LUFS) → 0,9 s (gap oxirida 1,0 s). «Синхрон»i yo'q (bitta bo'lakli) gap — Матн yo'lagidagi arabcha + o'zbekchasi.
 - Yig'ish: `python3 -I src/build/scratchpad/listen/mksx.py NN` → `sNN-xxxxxxxx.mp3` (eskisi o'chadi), `tinglash.html` `LIST[n].s` = `{f, m, l}`; bo'lak kaliti `"L-k"`, ekranda arabcha bo'lak + o'zbekchasi ({…} belgisiz), so'zlovchi — gapning 1-bo'lagida.
 - O'zbekcha bo'lak matni: `src/build/sinxron/NN.json` «sx» dan — ( ) olinadi, { } [ ] belgisi olinib so'zi qoladi, oxiridagi «—» vergulga.
-- Tekshiruv: o'zbekcha bo'laklar `align/in/qNNs-L-k.uz.mp3` → `align.yml` whisper (`align/out/…whisper.json`).
+- Tekshiruv: o'zbekcha bo'laklar `align/in/qNNs-L-k.uz.mp3` → `align.yml` whisper (`align/out/…whisper.json`) — **10 tadan ko'p bo'lmasin**: `align/run.py` har fayl uchun modelni qayta yuklaydi, 98-darsning 39 bo'lagi 40 daqiqalik chegaradan oshib, ish bekor bo'ldi (07.12.2026; keyin faqat ЎЗ 11, 14, 16 o'tkazildi). 98 sinxron bo'laklari whisper'dan o'tmagan — foydalanuvchi tinglab tekshiradi.
 - `tinglash.html`: `Матн / Луғат / Таркиб / Синхрон` tugmasi (`data-v="s"`, `trk`, `cm`, `MN`, `?t=s`); `L.s` yo'q darsda tugma chiqmaydi.
 - 98-dars: 39 o'zbekcha bo'lak (924 kredit) + 5 bitta bo'lakli gap (1, 7, 11, 13, 18), 3:47.
 

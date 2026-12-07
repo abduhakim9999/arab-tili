@@ -7,6 +7,6 @@ Oxirgi joylash: v382 · 07.12.2026 20:47 · tayyor dd52e7950409b248df09f8e07e098
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| tarjima-sinxron | tayyor | 07.12.2026 21:24 | 98-dars: Сўзма-сўз / Маъноси / Синхрон таржима кўриниши | shell.js | — |
+| tarjima-sinxron | tayyor | 07.12.2026 21:31 | 98-dars: Сўзма-сўз / Маъноси / Синхрон таржима кўриниши | shell.js | — |
 | 98-kitob | joylandi v382 | 07.12.2026 20:47 | 98-dars: kitob lug'ati (2286–2303), ustoz tarjimasi, fao atf, кўч. qoidasi | 98.html | — |
 | tarjima-variant | joylandi v382 | 07.12.2026 20:47 | Tarjima savollarida to'g'ri bo'lib qoladigan noto'g'ri variantlar (11 لَدَيْنَا va b.) | src/build/savol-tuzatish.json | — |

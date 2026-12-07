@@ -22,4 +22,4 @@ Foydalanuvchi: lug'aviy (o'rganish uchun qulay) va ma'noli (chiroyli) tarjima; k
 - Sinov: `node --check`, `sinxron_tekshir.py 98` — OK. Brauzer sinovi (Playwright) bu chatda ruxsat bo'lmadi — foydalanuvchi sinov sahifasida ko'radi.
 - Keyingi: foydalanuvchi ko'rgach tuzatish; boshqa darslar — so'ralganda (CLAUDE.md «Qilinmay qolganlar»); Eshitishda sinxron rejim — keyin, ovoz narxi bilan.
 - «Маъноси» tozalandi (07.12.2026, foydalanuvchi tasdig'i): 98-dars 4, 5, 11, 12, 14, 15, 16, 17-gap `TR` (va `scratchpad/d98/data98.py`), `tinglash.html` Матн yozuvlari; ЎЗ ovozi qayta — 11, 14, 16 (`almash98.py --ch 11,14,16`, 247 kredit; `--fin` align natijasidan keyin).
-- Eshitishda «Синхрон» yo'lagi — `docs/texnik/05-eshitish.md` «Синхрон».
+- Eshitishdagi «Синхрон» ovoz yo'lagi yasalib, o'sha kuni olib tashlandi (foydalanuvchi: «ovoz bitta bo'lsin … to'liq tarjima, to'liq ovoz bilan») — `docs/texnik/05-eshitish.md`. Sinxron faqat ko'rinishda (matn) qoladi.

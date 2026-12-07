@@ -43,12 +43,10 @@
     '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:800}' +
-    /* «Синхрон»: arabchada har bo'lak boshida raqam (.tjn) */
-    '.tjn{display:none}#tx.tj-sx:not(.hidetr) .ln.tj-bor .ws span[data-i]{position:relative}' +
-    '#tx.tj-sx:not(.hidetr):not(.tartib) .ln.tj-bor .tjn{display:block;position:absolute;top:-5px;right:-7px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--ac);color:var(--cd);font:700 10px/15px system-ui,-apple-system,sans-serif;font-style:normal;text-align:center;pointer-events:none;z-index:3}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
-    '.sx{display:flex;flex-direction:column;margin-top:8px;padding-top:2px;border-top:1px dashed var(--bd)}' +
-    '.sx-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px 6px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    '.sx{display:flex;flex-direction:column;margin:0 0 2px}' +
+    '.r1.sxr1{margin-top:4px;padding-top:8px;border-top:1px solid var(--bd)}' +
+    '.sx-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:2px 6px 8px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.sx-r+.sx-r{border-top:1px solid var(--bd);border-radius:0}' +
     '.sx-r.on{border-radius:10px}' +
     '.sx-n{flex:0 0 22px;height:22px;margin-top:2px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 12px/22px system-ui,-apple-system,sans-serif;text-align:center}' +
@@ -130,10 +128,35 @@
       var q = h.querySelector('.q3') || h; b.style.color = getComputedStyle(q).color;
     });
   }
+  /* «Синхрон»: arabcha bo'lak — tagida o'zbekchasi, keyingi bo'lak — tagida o'zbekchasi …, oxirida to'liq tarjima (.tr)
+     (07.12.2026, foydalanuvchi: «har gapni tagida bo'lgan yaxshimasmi sinxron tarjima?» → «Qil»; raqamlar olib tashlandi).
+     «Таркиб»da matn yaxlit (ramka va chiziqlar butun gapga). Joylash DOM ni o'zgartiradi — tur yoki «Таркиб» almashsa build() qayta chizadi. */
+  function sxJoy() {
+    var tb = tx.classList.contains('tartib');
+    [].forEach.call(tx.querySelectorAll('.ln'), function (ln, i) {
+      var bl = SX[i]; if (!bl) return;
+      ln.classList.add('tj-bor');
+      if (tb || ln.querySelector('.sxr1')) return;
+      var r0 = ln.querySelector('.r1'), ws0 = r0 && r0.querySelector('.ws'); if (!ws0) return;
+      var sp = {}, bor = {}, oxir = r0, wsL = ws0;
+      [].forEach.call(ln.querySelectorAll('.ws span[data-i]'), function (e) { sp[+e.getAttribute('data-i').split('-')[1]] = e });
+      bl.forEach(function (r, n) {
+        var ws = ws0;
+        if (n) { var rr = document.createElement('div'); rr.className = 'r1 sxr1'; ws = document.createElement('div'); ws.className = 'ws'; rr.appendChild(ws); oxir.parentNode.insertBefore(rr, oxir.nextSibling); oxir = rr }
+        r[0].forEach(function (j) { if (sp[j]) { ws.appendChild(sp[j]); bor[j] = 1 } });
+        wsL = ws;
+        var d = document.createElement('div'); d.className = 'sx';
+        d.innerHTML = '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span>' + (/^[\u0600-\u06FF]/.test(r[2] || '') ? '<span class="sx-v" style="display:block">' + vaz(r[2]) + '</span>' : '') + '</span></button>';
+        oxir.parentNode.insertBefore(d, oxir.nextSibling); oxir = d;
+      });
+      Object.keys(sp).forEach(function (j) { if (!bor[j]) wsL.appendChild(sp[j]) });   /* bo'lakka kirmay qolgan so'z bo'lsa — oxirgisiga */
+      [].forEach.call(ln.querySelectorAll('.r1'), function (r) { if (r !== r0 && !r.classList.contains('sxr1') && !r.querySelector('.ws span[data-i]')) r.remove() });
+    });
+  }
   function chiz() {
     /* oldingi guruhlarni yechish: so'zlar o'z joyiga, keyin qo'shilganlar o'chadi */
     [].forEach.call(tx.querySelectorAll('.tjj'), function (g) { var w = g.querySelector('.tjw'); while (w && w.firstChild) g.parentNode.insertBefore(w.firstChild, g); g.remove() });
-    [].forEach.call(tx.querySelectorAll('.sx,.tjg,.tjn'), function (e) { e.remove() });
+    [].forEach.call(tx.querySelectorAll('.tjg'), function (e) { e.remove() });   /* .sx — sxJoy joylashi bilan; yangisi build() dan keyin */
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
@@ -147,6 +170,7 @@
       nodes.forEach(function (n) { w.appendChild(n) }); g.appendChild(w);
       var t = document.createElement('div'); t.className = 'tjg2'; t.innerHTML = html; g.appendChild(t); return g;
     }
+    if (tur == 'sx') sxJoy();   /* guruhlashdan oldin — jar harfi va majrur bir bo'lakda qoladi */
     var sp = [].slice.call(tx.querySelectorAll('.ws span[data-i]')), olingan = {};
     sp.forEach(function (s, n) {
       var k = s.getAttribute('data-i'); if (olingan[k]) return;
@@ -167,25 +191,12 @@
       var m = YASH[plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, '')]; guruh([h], m ? esc(m) : '&nbsp;', 'tjh');
     });
     rang();
-    if (tur == 'sx') {
-      [].forEach.call(tx.querySelectorAll('.ln'), function (ln, i) {
-        var bl = SX[i]; if (!bl) return;
-        ln.classList.add('tj-bor');
-        bl.forEach(function (r, n) { var w = ln.querySelector('.ws span[data-i="' + i + '-' + r[0][0] + '"]'); if (w) { var m = document.createElement('i'); m.className = 'tjn'; m.textContent = n + 1; w.appendChild(m) } });
-        var h = '<div class="sx">';
-        bl.forEach(function (r, n) {
-          h += '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-n">' + (n + 1) + '</span><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span>' + (/^[\u0600-\u06FF]/.test(r[2] || '') ? '<span class="sx-v" style="display:block">' + vaz(r[2]) + '</span>' : '') + '</span></button>';
-        });
-        var trE = ln.querySelector('.tr');   /* bo'laklar — to'liq tarjimadan oldin */
-        if (trE) trE.insertAdjacentHTML('beforebegin', h + '</div>'); else ln.insertAdjacentHTML('beforeend', h + '</div>');
-      });
-    }
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);
   }
   function qoy(t) {
     tur = t; try { localStorage.setItem(K, t) } catch (e) { }
     [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on'), function (x) { x.classList.remove('on') });
-    chiz();
+    if (typeof window.build == 'function') window.build(); else chiz();   /* joylash o'zgaradi — toza chizish */
   }
 
   tx.addEventListener('click', function (ev) {
@@ -202,6 +213,6 @@
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', chiz);
   wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sx.rev'), function (x) { x.classList.remove('rev') }); if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });
-  wrap('bol', function () { yozuv(); requestAnimationFrame(function () { rang(); if (window.T3 && T3.relayout) T3.relayout() }) });
+  wrap('bol', function () { yozuv(); if (tur == 'sx' && Object.keys(SX).length && typeof window.build == 'function') window.build(); requestAnimationFrame(function () { rang(); if (window.T3 && T3.relayout) T3.relayout() }) });
   chiz();
 })();

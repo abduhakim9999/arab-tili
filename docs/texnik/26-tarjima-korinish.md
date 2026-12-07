@@ -10,7 +10,7 @@ Foydalanuvchi: lug'aviy (o'rganish uchun qulay) va ma'noli (chiroyli) tarjima; k
 
 ## Ishlashi
 - Tur «Таржима» tugmasida (07.12.2026, foydalanuvchi: «tugmalar ko'payib qalashib ketdi» → «oddiy bosib o'chirsa, bosib turganda tarjima yo'nalishini ko'rsatsin»; alohida qator olib tashlandi): oddiy bosish — yoqish/o'chirish (`ttr`, avvalgidek); bosib turish (450 ms) yoki «▾» — ro'yxat `.tjp` (Маъноси · Сўзма-сўз · Синхрон; tarjima o'chiq bo'lsa tanlash uni yoqadi); tugma tepasida qizil yozuv `.tj-l` — hozirgi tur. Tanlov `localStorage` «tj-tur» (`sz` / `mano` / `sx`, sukut — `mano`), hamma darslarga umumiy.
-- **Сўзма-сўз** — har `.ck` ostida `.tr` yashiriladi, o'rniga so'z kartalari (`.sz-w`): arabcha so'z (Ҳаракат tugmasiga bo'ysunadi) + shu matndagi ma'nosi (`SZ`). Karta bosilsa — matndagi so'z yonadi (`hl`).
+- **Сўзма-сўз** — har `.ck` ostida `.tr` yashiriladi, o'rniga so'z kartalari (`.sz-w`): arabcha so'z (Ҳаракат tugmasiga bo'ysunadi) + shu matndagi ma'nosi (`SZ`); `SZ` da «+» — jar harfi: keyingi so'z bilan bitta karta («فِي نَجَاحِي» — «муваффақиятимга»), bosilsa ikkalasi yonadi. Karta bosilsa — matndagi so'z yonadi (`hl`).
 - **Маъноси** — hozirgi ko'rinish (o'zgarmagan).
 - **Синхрон** — `SX` si bor gapda `.tr` yashiriladi, `.ln` oxiriga bo'laklar (`.sx-r`): raqam, o'zbekcha bo'lak, vazifasi. Bosilsa — arabchadagi bo'lak so'zlari yonadi. `SX` yo'q gapda «Маъноси» qoladi.
 - «Таржима» o'chiq (`hidetr`) bo'lsa — ma'no/bo'lak xira; birinchi bosish ochadi (`.rev`), `ttr()` qayta yopadi.

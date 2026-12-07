@@ -3,6 +3,7 @@
 
 Manba: src/build/sinxron/N.json — {"sx": {"gap": [[[so'z indekslari], "o'zbekcha bo'lak", "vazifasi"], ...]},
                                      "sz": {"gap": ["1-so'zning shu matndagi ma'nosi", ...]}}
+                                     («+» — jar harfi: keyingi so'z bilan bitta karta, ma'nosi o'sha so'zda)
 Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
 
   python3 src/build/sinxron_tekshir.py 98          # faqat tekshiradi
@@ -56,6 +57,8 @@ def tekshir_sz(sz, uz):
         for t in g:
             if not t.strip():
                 xato.append('sz %s: bo\'sh ma\'no' % k)
+        if g and g[-1] == '+':
+            xato.append('sz %s: «+» (jar harfi) gap oxirida — keyingi so\'z yo\'q' % k)
     return xato
 
 

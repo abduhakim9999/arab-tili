@@ -99,10 +99,17 @@
       [].forEach.call(tx.querySelectorAll('.ck'), function (ck) {
         var sp = ck.querySelectorAll('.ws span[data-i]'); if (!sp.length) return;
         var h = '<div class="sz">';
+        /* SZ da «+» — jar harfi: keyingi so'z bilan bitta karta («فِي نَجَاحِي» — «муваффақиятимга»; 07.12.2026) */
+        var qol = '', qk = [];
         [].forEach.call(sp, function (s) {
           var k = s.getAttribute('data-i'), p = k.split('-'), f = soz(k), v = (f[0] || '').split('~')[0], g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
-          h += '<button type="button" class="sz-w" data-k="' + k + '"><span class="sz-a">' + (harakatli() ? v : plain(v)) + '</span><span class="sz-g">' + esc(g) + '</span></button>';
+          var a = harakatli() ? v : plain(v);
+          if (g == '+') { qol += a + ' '; qk.push(k); return }
+          qk.push(k);
+          h += '<button type="button" class="sz-w" data-k="' + qk.join(',') + '"><span class="sz-a">' + qol + a + '</span><span class="sz-g">' + esc(g) + '</span></button>';
+          qol = ''; qk = [];
         });
+        if (qol) h += '<button type="button" class="sz-w" data-k="' + qk.join(',') + '"><span class="sz-a">' + qol + '</span><span class="sz-g"></span></button>';
         ck.insertAdjacentHTML('beforeend', h + '</div>');
       });
     } else if (tur == 'sx') {
@@ -132,7 +139,7 @@
     [].forEach.call(tx.querySelectorAll('.sz-w.on,.sx-r.on'), function (x) { x.classList.remove('on') });
     if (on) { [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on'), function (x) { x.classList.remove('on') }); return }
     b.classList.add('on');
-    if (b.classList.contains('sz-w')) { var p = b.getAttribute('data-k').split('-'); hl(+p[0], [+p[1]]) }
+    if (b.classList.contains('sz-w')) { var ks = b.getAttribute('data-k').split(','); hl(+ks[0].split('-')[0], ks.map(function (k) { return +k.split('-')[1] })) }
     else hl(+b.getAttribute('data-l'), b.getAttribute('data-w').split(',').map(Number));
   });
 

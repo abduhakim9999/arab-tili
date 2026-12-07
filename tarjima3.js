@@ -34,8 +34,9 @@
     /* uzun ma'no bir qatorda — ustun kengayadi (07.12.2026, foydalanuvchi skrinshoti: «чунки яхшилигингиз» ikki qatorga bo'lingan edi) */
     /* yashirin so'z arabcha qatorda, ma'nosi pastki ma'nolar qatorida (07.12.2026) */
     '#tx.tartib.nv:not(.hidetr) .tjj.tjh{align-self:stretch;justify-content:flex-end}#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjw{flex:1;justify-content:center}' +
-    /* «Таркиб» + «Таржима»: gap tarjimasi ko'rinmaydi — ma'no so'zlar tagida (07.12.2026, foydalanuvchi: «tarkibda shundoqham pastida ma'no bo'lsa tarjimani qo'shmasakchi») */
-    '#tx.tartib:not(.hidetr) .ln .tr,#tx.tartib:not(.hidetr) .sx{display:none!important}' +
+    /* «Таркиб»da gap tarjimasi umuman chiqmaydi (xirasi ham) — «Таржима» u yerda faqat so'zlar ma'nosini yoqadi (07.12.2026, foydalanuvchi:
+       «tarkibda shundoqham pastida ma'no bo'lsa tarjimani qo'shmasakchi» → «tarkibga kirganda tarjima chiqmasligi kerak» → «Qil») */
+    '#tx.tartib .ln .tr,#tx.tartib .sx{display:none!important}' +
     /* tugmalar: o'ngdan chapga — Ҳаракат · Таржима ‖ Таркиб; «Таркиб» oldida ajratgich (07.12.2026, foydalanuvchi: «faqat o'ngdan chapga») */
     '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +

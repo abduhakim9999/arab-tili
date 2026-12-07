@@ -32,9 +32,11 @@
     '.sx-r.on{border-radius:10px}' +
     '.sx-n{flex:0 0 22px;height:22px;margin-top:2px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 12px/22px system-ui,-apple-system,sans-serif;text-align:center}' +
     '.sx-m{flex:1;min-width:0}' +
-    '.sx-u{font-size:calc(var(--fs,22px) * .68);line-height:1.5;font-weight:600}' +
+    '.sx-u{font-size:calc(var(--fs,22px) * .68);line-height:1.5;font-weight:500}' +
     '.sx-v{margin-top:2px;font-size:12px;line-height:1.35;color:var(--mu)}' +
-    '.sx-b{color:var(--ac);background:rgba(15,118,110,.13);border-radius:6px;padding:0 4px}' +
+    /* bog'lovchi — faqat qalin (07.12.2026: rangli fon tarkib ranglari bilan adashmasin, «→ «чунки»» takrori olindi; ostida — arabcha harfi) */
+    '.sx-b{font-weight:800}' +
+    '.sx-h{font-family:var(--tj-af,inherit);font-size:1.25em;line-height:1;color:var(--tx);unicode-bidi:isolate}' +
     '.sx-q{color:var(--mu);font-weight:500}' +
     '.sx-i{color:var(--mu);font-weight:500;font-style:italic}' +
     '#tx.hidetr .sz:not(.rev) .sz-g,#tx.hidetr .sx:not(.rev) .sx-u{filter:blur(5px);user-select:none}';
@@ -89,18 +91,21 @@
       .replace(/\[([^\]]*)\]/g, '<span class="sx-q">[$1]</span>')
       .replace(/\(([^)]*)\)/g, '<span class="sx-i">($1)</span>');
   }
+  /* vazifa yozuvi: boshidagi arabcha harf («فَـ · сабаб») arabcha shriftda */
+  function vaz(t) { var m = /^([\u0600-\u06FF]+)\s*·\s*(.*)$/.exec(t); return m ? '<span class="sx-h" dir="rtl">' + m[1] + '</span> · ' + esc(m[2]) : esc(t) }
   function soz(k) { var p = k.split('-'); return (D[+p[0]][1].split('/')[+p[1]] || '').split('|') }
   function harakatli() { return typeof show == 'undefined' || show }
 
   function chiz() {
     [].forEach.call(tx.querySelectorAll('.sz,.sx'), function (e) { e.remove() });
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
+    var s0 = tx.querySelector('.ws span[data-i]');
+    if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
     tx.classList.toggle('tj-sz', tur == 'sz');
     tx.classList.toggle('tj-sx', tur == 'sx');
     if (lab) lab.textContent = nomi(tur);
     if (tur == 'sz') {
       var s0 = tx.querySelector('.ws span[data-i]');
-      if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
       [].forEach.call(tx.querySelectorAll('.ck'), function (ck) {
         var sp = ck.querySelectorAll('.ws span[data-i]'); if (!sp.length) return;
         var h = '<div class="sz">';
@@ -123,7 +128,7 @@
         ln.classList.add('tj-bor');
         var h = '<div class="sx">';
         bl.forEach(function (r, n) {
-          h += '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-n">' + (n + 1) + '</span><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span><span class="sx-v" style="display:block">' + esc(r[2]) + '</span></span></button>';
+          h += '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-n">' + (n + 1) + '</span><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span><span class="sx-v" style="display:block">' + vaz(r[2]) + '</span></span></button>';
         });
         ln.insertAdjacentHTML('beforeend', h + '</div>');
       });

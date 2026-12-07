@@ -35,7 +35,7 @@ Matn ostida tarjima uch ko'rinishda («Таржима» tugmasini bosib turish y
 Bo'laklash qoidasi:
 1. Har bo'lak — o'zi qisqa gap; orqaga qaytib tarjima qilinmaydi.
 2. Fe'l arabchada boshida bo'lsa — birinchi bo'lakda aytiladi, aniqlovchi bo'lak keyin «—» bilan ulanadi («Мукофотга сазовор бўлдим — Қуръони Карим бўйича.»).
-3. Yangi bo'lak vazifasiga mos bog'lovchi bilan boshlanadi (sahifada yashil, bo'lak yonida vazifasi yoziladi):
+3. Yangi bo'lak vazifasiga mos bog'lovchi bilan boshlanadi. Sahifada bog'lovchi **qalin** (rang va fon yo'q — tarkib ranglari, masalan nasb yashili bilan adashmasin); bo'lak ostida — **arabcha harfi va vazifasi**: «فَـ · сабаб», «لَكِنَّ · истидрок», «وَ · маътуф» (bog'lovchining o'zi ostida takrorlanmaydi; 07.12.2026, foydalanuvchi: «yashil bilan belgilab qo'yganing nima sababdan? … yaxshilab izlanib yaxshi yechimni tanla»):
 
 | Arabchada | Vazifa | Bog'lovchi |
 |---|---|---|

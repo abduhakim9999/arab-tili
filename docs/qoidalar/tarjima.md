@@ -25,3 +25,28 @@ Yagona manba — o'zbekcha tarjima yozilishi va dars matnini tekshirish qoidalar
 - Hujjatda harakat yo'q bo'lsa yoki ovozda aniq eshitilmasa — so'z harakati mashhur lug'atdan tekshiriladi (Lisonul-arab, as-Sihoh, al-Mu'jam al-vasit); zamonaviy keng tarqalgan o'qilishga tayanilmaydi.
 - Ma'no harakatga qarab o'zgarsa (بِطَالَةٌ — ishsizlik, بَطَالَةٌ — botirlik) — lug'atdagisi qo'yiladi; ovoz yoki hujjat bilan farq qilsa — `yangi-dars` 3-qadamida aytiladi.
 - Ovozda ikki xil o'qilishi mumkin bo'lgan so'zni (majhul/ma'lum, tanvin, g'ayri munsarif) bepul fonema tekshiruvi bilan solishtirish mumkin: `listen/ctcscore.py` (nomzod talaffuzlar CTC bo'yicha; 99-darsda ishlatildi). Vaqf qilingan so'z oxiri ovozdan bilinmaydi — grammatikaga qarab qo'yiladi.
+
+## 4. Uch xil tarjima ko'rinishi; «Синхрон» bo'laklash (07.12.2026, foydalanuvchi: «sinxron tarjima … oxiriga aytgandan keyin oxiridan tarjima qilsa sinxronda qolib ketadi … iloji boricha mayda gap qilib tarjima qilib ketiladi»; «ketma-ket qilishni boshlaymiz»)
+Matn ostida tarjima uch ko'rinishda (sahifadagi tugma; kod — `tarjima3.js`, `docs/texnik/26-tarjima-korinish.md`):
+- **Сўзма-сўз** — har so'z tagida lug'aviy ma'nosi (dars ma'lumotidagi so'z ma'nosi, alohida yozilmaydi).
+- **Маъноси** — ustoz tarjimasi (`TR`), o'zgarmaydi.
+- **Синхрон** — sinxron tarjimon usuli: gap tugashini kutmay, arabcha tartibda har bo'lak darhol o'zbekchaga o'giriladi (`SX`). Ma'lumoti — Claude taklifi; foydalanuvchi ko'rib tuzattiradi, ustoz tarjimasi o'rniga turmaydi.
+
+Bo'laklash qoidasi:
+1. Har bo'lak — o'zi qisqa gap; orqaga qaytib tarjima qilinmaydi.
+2. Fe'l arabchada boshida bo'lsa — birinchi bo'lakda aytiladi, aniqlovchi bo'lak keyin «—» bilan ulanadi («Мукофотга сазовор бўлдим — Қуръони Карим бўйича.»).
+3. Yangi bo'lak vazifasiga mos bog'lovchi bilan boshlanadi (sahifada yashil, bo'lak yonida vazifasi yoziladi):
+
+| Arabchada | Vazifa | Bog'lovchi |
+|---|---|---|
+| وَ | маътуф | «Яна…», «ва…» |
+| الَّذِي، الَّتِي، مَا | исм мавсул | «қайсики…», «нимаики…» |
+| فَـ (сабаб), لِأَنَّ | таълил | «Чунки…» |
+| فَـ (натижа, хулоса) | атф | «Демак…», «Шу боис…» |
+| لَكِنَّ | истидрок | «Лекин…» |
+| إِذَا، لَمَّا | шарт, вақт | «Қачонки…» |
+| أَنَّ («айтди, билди»дан кейин) | — | «Шундайки…» |
+
+4. Bitta bo'lakli qisqa gapga «Синхрон» yozilmaydi — u gapda «Маъноси» ko'rinadi.
+5. Qavslar: [ ] — arabchada yo'q, ma'no uchun qo'shilgan so'z (o'qiladi); ( ) — izoh (o'qilmaydi).
+6. Bo'laklar gapning hamma so'zini tartib bilan, takrorsiz qamrab oladi (`python3 src/build/sinxron_tekshir.py N`).

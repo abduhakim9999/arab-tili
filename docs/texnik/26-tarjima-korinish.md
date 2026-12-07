@@ -1,0 +1,23 @@
+# 26. Tarjima ko'rinishi — «Сўзма-сўз» / «Маъноси» / «Синхрон» (07.12.2026, sinov — 98-dars)
+
+Foydalanuvchi: lug'aviy (o'rganish uchun qulay) va ma'noli (chiroyli) tarjima; keyin «sinxron tarjima … iloji boricha mayda gap qilib tarjima qilib ketiladi» → «ketma-ket qilishni boshlaymiz … orada chiqqan xatolarni to'g'rilab ketaveramiz». Mazmun qoidasi — `docs/qoidalar/tarjima.md` 4. Rasm (maket) — claude.ai «98-dars 5-gap: tarjima ko'rinishlari».
+
+## Fayllar
+- `tarjima3.js` — umumiy kod (dars sahifasida `tarkib3.js` dan keyin ulanadi). Ma'lumot: `D` (so'z ma'nosi — 4-maydon), `TR` (ustoz tarjimasi), `window.SX`.
+- `src/build/sinxron/N.json` — sinxron bo'laklar manbasi: `{"gap": [[[so'z indekslari], "o'zbekcha", "vazifasi"], …]}`; `{…}` — bog'lovchi (yashil), `[…]` — qo'shilgan so'z, `(…)` — izoh.
+- `src/build/sinxron_tekshir.py N [--yoz]` — tekshiruv (bo'laklar hamma so'zni tartib bilan, takrorsiz qamraydi; kamida 2 bo'lak; qavs jufti) va `N.html` ga `<script>window.SX=…</script><script src="tarjima3.js">` qo'yish (qayta ishga tushirsa — almashtiradi).
+- `sw.js` FILES ga `tarjima3.js` qo'shildi; ruscha tugma matni — `src/ru/lugat-qobiq.txt`.
+
+## Ishlashi
+- «Ҳаракат / Таржима / Таркиб» qatori ostida uchta tugma; tanlov `localStorage` «tj-tur» (`sz` / `mano` / `sx`, sukut — `mano`), hamma darslarga umumiy.
+- **Сўзма-сўз** — har `.ck` ostida `.tr` yashiriladi, o'rniga so'z kartalari (`.sz-w`): arabcha so'z (Ҳаракат tugmasiga bo'ysunadi) + ma'nosi. Karta bosilsa — matndagi so'z yonadi (`hl`).
+- **Маъноси** — hozirgi ko'rinish (o'zgarmagan).
+- **Синхрон** — `SX` si bor gapda `.tr` yashiriladi, `.ln` oxiriga bo'laklar (`.sx-r`): raqam, o'zbekcha bo'lak, vazifasi. Bosilsa — arabchadagi bo'lak so'zlari yonadi. `SX` yo'q gapda «Маъноси» qoladi.
+- «Таржима» o'chiq (`hidetr`) bo'lsa — ma'no/bo'lak xira; birinchi bosish ochadi (`.rev`), `ttr()` qayta yopadi.
+- `build()` (Ҳаракат tugmasi) va `ttr()` o'ralgan (`wrap`) — qayta chizadi; keyin `T3.relayout`.
+- Kartalar `<button>` — `tarkib3.js` ning «bo'sh joy bosilsa bekor» tutqichi ularni o'tkazib yuboradi.
+
+## Holat
+- 98-dars: 13 gap (2, 3, 4, 5, 6, 8, 9, 10, 12, 14, 15, 16, 17), 39 bo'lak; 7, 11, 13, 18 — bitta bo'lak, «Синхрон» yo'q.
+- Sinov: `node --check`, `sinxron_tekshir.py 98` — OK. Brauzer sinovi (Playwright) bu chatda ruxsat bo'lmadi — foydalanuvchi sinov sahifasida ko'radi.
+- Keyingi: foydalanuvchi ko'rgach tuzatish; boshqa darslar — so'ralganda (CLAUDE.md «Qilinmay qolganlar»); Eshitishda sinxron rejim — keyin, ovoz narxi bilan.

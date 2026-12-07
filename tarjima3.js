@@ -21,11 +21,11 @@
     '.tjp .tj-n{flex:0 0 20px;height:20px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 11px/20px system-ui,-apple-system,sans-serif;text-align:center}' +
     '.tjp button.on .tj-n{background:var(--ac);color:var(--cd)}' +
     '#tx.tj-sz .tr,#tx.tj-sx .ln.tj-bor .tr{display:none}' +
-    '.sz{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);direction:rtl}' +
-    '.sz-w{display:flex;flex-direction:column;align-items:center;gap:1px;max-width:48%;padding:5px 9px 7px;border:1px solid var(--bd);border-radius:10px;background:none;font:inherit;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '.sz-a{font-family:var(--tj-af,inherit);font-size:calc(var(--fs,22px) * .8);line-height:1.55;direction:rtl}' +
-    '.sz-g{font-size:12.5px;line-height:1.3;color:var(--mu);text-align:center;direction:ltr;unicode-bidi:isolate}' +
-    '.sz-w.on,.sx-r.on{background:rgba(234,88,12,.13);border-color:rgba(234,88,12,.45)}' +
+    /* «Сўзма-сўз» — ma'no matnning o'zida, har so'z tagida (07.12.2026, foydalanuvchi: «tepada ham arabcha, pastda ham arabcha … muqobillashtirib yuborsa») */
+    '#tx.tj-sz .ws{column-gap:10px}' +
+    '#tx.tj-sz .ws span[data-i]>.tjg{display:block!important;max-width:8.5em;margin:-6px auto 6px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font:500 12.5px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--mu)!important;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:normal;cursor:inherit}' +
+    '#tx.tj-sz.hidetr .ws span[data-i]:not(.tjr)>.tjg{filter:blur(5px)}' +
+    '.sx-r.on{background:rgba(234,88,12,.13)}' +
     '.sx{display:flex;flex-direction:column;margin-top:8px;padding-top:2px;border-top:1px dashed var(--bd)}' +
     '.sx-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px 6px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.sx-r+.sx-r{border-top:1px solid var(--bd);border-radius:0}' +
@@ -39,7 +39,7 @@
     '.sx-h{font-family:var(--tj-af,inherit);font-size:1.25em;line-height:1;color:var(--tx);unicode-bidi:isolate}' +
     '.sx-q{color:var(--mu);font-weight:500}' +
     '.sx-i{color:var(--mu);font-weight:500;font-style:italic}' +
-    '#tx.hidetr .sz:not(.rev) .sz-g,#tx.hidetr .sx:not(.rev) .sx-u{filter:blur(5px);user-select:none}';
+    '#tx.hidetr .sx:not(.rev) .sx-u{filter:blur(5px);user-select:none}';
   document.head.appendChild(st);
 
   /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
@@ -97,7 +97,7 @@
   function harakatli() { return typeof show == 'undefined' || show }
 
   function chiz() {
-    [].forEach.call(tx.querySelectorAll('.sz,.sx'), function (e) { e.remove() });
+    [].forEach.call(tx.querySelectorAll('.sx,.tjg'), function (e) { e.remove() });
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
@@ -105,22 +105,11 @@
     tx.classList.toggle('tj-sx', tur == 'sx');
     if (lab) lab.textContent = nomi(tur);
     if (tur == 'sz') {
-      var s0 = tx.querySelector('.ws span[data-i]');
-      [].forEach.call(tx.querySelectorAll('.ck'), function (ck) {
-        var sp = ck.querySelectorAll('.ws span[data-i]'); if (!sp.length) return;
-        var h = '<div class="sz">';
-        /* SZ da «+» — jar harfi: keyingi so'z bilan bitta karta («فِي نَجَاحِي» — «муваффақиятимга»; 07.12.2026) */
-        var qol = '', qk = [];
-        [].forEach.call(sp, function (s) {
-          var k = s.getAttribute('data-i'), p = k.split('-'), f = soz(k), v = (f[0] || '').split('~')[0], g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
-          var a = harakatli() ? v : plain(v);
-          if (g == '+') { qol += a + ' '; qk.push(k); return }
-          qk.push(k);
-          h += '<button type="button" class="sz-w" data-k="' + qk.join(',') + '"><span class="sz-a">' + qol + a + '</span><span class="sz-g">' + esc(g) + '</span></button>';
-          qol = ''; qk = [];
-        });
-        if (qol) h += '<button type="button" class="sz-w" data-k="' + qk.join(',') + '"><span class="sz-a">' + qol + '</span><span class="sz-g"></span></button>';
-        ck.insertAdjacentHTML('beforeend', h + '</div>');
+      /* har so'z ichiga ma'no (.tjg; tarkib3 so'z matnini q3 dan oladi — ta'sir qilmaydi). SZ «+» — jar harfi: ma'no keyingi so'zda («муваффақиятимга») */
+      [].forEach.call(tx.querySelectorAll('.ws span[data-i]'), function (s) {
+        var k = s.getAttribute('data-i'), p = k.split('-'), f = soz(k), g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
+        if (!g || g == '+') return;
+        var e = document.createElement('span'); e.className = 'tjg'; e.textContent = g; s.appendChild(e);
       });
     } else if (tur == 'sx') {
       [].forEach.call(tx.querySelectorAll('.ln'), function (ln, i) {
@@ -142,19 +131,19 @@
   }
 
   tx.addEventListener('click', function (ev) {
-    var b = ev.target.closest('.sz-w,.sx-r'); if (!b) return;
+    if (tur == 'sz' && tx.classList.contains('hidetr')) { var w = ev.target.closest('.ws span[data-i]'); if (w) w.classList.add('tjr') }
+    var b = ev.target.closest('.sx-r'); if (!b) return;
     var blk = b.parentNode;
     if (tx.classList.contains('hidetr') && !blk.classList.contains('rev')) { blk.classList.add('rev'); return }
     var on = b.classList.contains('on');
-    [].forEach.call(tx.querySelectorAll('.sz-w.on,.sx-r.on'), function (x) { x.classList.remove('on') });
+    [].forEach.call(tx.querySelectorAll('.sx-r.on'), function (x) { x.classList.remove('on') });
     if (on) { [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on'), function (x) { x.classList.remove('on') }); return }
     b.classList.add('on');
-    if (b.classList.contains('sz-w')) { var ks = b.getAttribute('data-k').split(','); hl(+ks[0].split('-')[0], ks.map(function (k) { return +k.split('-')[1] })) }
-    else hl(+b.getAttribute('data-l'), b.getAttribute('data-w').split(',').map(Number));
+    hl(+b.getAttribute('data-l'), b.getAttribute('data-w').split(',').map(Number));
   });
 
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', chiz);
-  wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sz.rev,.sx.rev'), function (x) { x.classList.remove('rev') }) });
+  wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sx.rev,.tjr'), function (x) { x.classList.remove('rev'); x.classList.remove('tjr') }) });
   chiz();
 })();

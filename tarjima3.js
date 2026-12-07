@@ -73,8 +73,10 @@
       pop.appendChild(e);
     });
     document.body.appendChild(pop);
-    var r = tt.getBoundingClientRect(), w = pop.offsetWidth;
-    pop.style.top = Math.round(r.bottom + 6) + 'px';
+    /* tugma pastda tursa (pastki panel) — ro'yxat tepaga ochiladi (07.12.2026, foydalanuvchi skrinshoti) */
+    var r = tt.getBoundingClientRect(), w = pop.offsetWidth, ph = pop.offsetHeight;
+    var tepa = r.top + r.height / 2 > window.innerHeight / 2;
+    pop.style.top = Math.round(tepa ? Math.max(8, r.top - ph - 10) : r.bottom + 6) + 'px';
     pop.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2))) + 'px';
   }
   function yop() { if (pop) { pop.remove(); pop = null } }

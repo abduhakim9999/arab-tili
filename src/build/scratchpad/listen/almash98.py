@@ -4,7 +4,8 @@ Butun faylni qayta yig'ish o'rniga (mk98.py — eski TM / hdr yo'llari) eski l98
 almashtiriladi (mk98 ishlovi: UZF + −18 LUFS), qolgan hamma bo'lak joyida qoladi, keyingi vaqtlar surilib boradi.
 1-qadam (repo ildizidan):  python3 -I src/build/scratchpad/listen/almash98.py      → yangi lNN fayli, LIST (f, m, l), l98.json,
    NN.html UZT (o, w — o'zgarmagan qatorlar surilgan), align/in/u98-N.uz.* (o'zgargan qatorlar) + q98-N.uz.mp3 (whisper tekshiruvi)
-2-qadam (align.yml natijasidan keyin):  ... almash98.py --fin   → o'zgargan qatorlar UZT.w"""
+2-qadam (align.yml natijasidan keyin):  ... almash98.py --fin   → o'zgargan qatorlar UZT.w
+Faqat ba'zi qatorlar: ikkala qadamga ham  --ch 11,14,16  (07.12.2026, «Маъноси» tozalanganda)."""
 import os, sys, json, re, subprocess, hashlib, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from build_t import run, dur, lufs, cut, concat, SR
@@ -12,6 +13,8 @@ from lat import lat
 R = os.path.abspath(os.path.join(HERE, '../../../..')); os.chdir(R)
 N = 98
 CH = [2, 3, 6, 7, 11, 12, 13, 14, 15, 16, 17, 18]
+if '--ch' in sys.argv:                              # 07.12.2026: faqat shu qatorlar (masalan --ch 11,14,16 — «Маъноси» tozalanganda)
+    CH = [int(x) for x in sys.argv[sys.argv.index('--ch') + 1].split(',')]
 TGT = -18.0
 UZF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,atempo=0.95')

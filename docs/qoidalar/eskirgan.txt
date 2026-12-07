@@ -65,3 +65,4 @@ jar harfi — qo'shimcha («-га», «-ни», «-даги»)	tarjima.md 4: jar
 sahifada yashil, bo'lak yonida vazifasi yoziladi	tarjima.md 4.3: bog'lovchi qalin, ostida arabcha harfi va vazifasi (07.12.2026)
 jar harfi — keyingi so'z bilan bitta kartada	tarjima.md 4: «Сўзма-сўз» matn ichida; jar harfi ostida ma'no yo'q, keyingi so'zda (07.12.2026)
 Matn ostida tarjima uch ko'rinishda	tarjima.md 4: ikki ko'rinish (Синхрон, Маъноси), so'zma-so'z — «Таркиб» ichida (07.12.2026)
+jar harfi ostiga ma'no yozilmaydi	tarjima.md 4: jar harfi + majrur — bitta guruh, bitta ma'no, qo'shimcha harf rangida (07.12.2026)

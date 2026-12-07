@@ -68,3 +68,4 @@ Matn ostida tarjima uch ko'rinishda	tarjima.md 4: ikki ko'rinish (Синхрон
 jar harfi ostiga ma'no yozilmaydi	tarjima.md 4: jar harfi + majrur — bitta guruh, bitta ma'no, qo'shimcha harf rangida (07.12.2026)
 yashirin so'z tagida ham — qavsda	Yashirin so'z tagida ma'no faqat o'zbekchada aytilsa — docs/qoidalar/tarjima.md 4 (07.12.2026)
 qizil «Синхрон» yozuvi — faqat sinxronda	qizil yozuv: «Синхрон» / «Таркиб»da «Сўзма-сўз» — docs/texnik/26-tarjima-korinish.md (07.12.2026)
+SX si bor gapda `.tr` yashiriladi	26-tarjima-korinish.md: «Синхрон»да тўлиқ таржима бўлаклар остида қолади (07.12.2026)

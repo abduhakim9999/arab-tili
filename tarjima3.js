@@ -20,7 +20,9 @@
     '.tjp button i{flex:0 0 14px;font-style:normal}' +
     '.tjp .tj-n{flex:0 0 20px;height:20px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 11px/20px system-ui,-apple-system,sans-serif;text-align:center}' +
     '.tjp button.on .tj-n{background:var(--ac);color:var(--cd)}' +
-    '#tx.tj-sx .ln.tj-bor .tr{display:none}' +
+    /* «Синхрон»da bo'laklar ostida to'liq tarjima — kichikroq, xiraroq (07.12.2026, foydalanuvchi: «har bitta sinxronda gapni tagiga ma'nosini qo'ysa» → «Qil»;
+       ЎЗ ovozi o'qiydigan matn ekranda tursin, o'zbekcha so'z yonishi ham shunda) */
+    '#tx.tj-sx .ln.tj-bor .tr{font-size:calc(var(--fs,22px) * .6);opacity:.8}' +
     /* so'zma-so'z ma'no — «Таркиб» ichida (07.12.2026, foydalanuvchi: «so'zma-so'z tarjimani tarkibni ichiga tiqib qo'ysak … tarjima yoqilgan paytda»):
        «Таркиб» + «Таржима» yoqiq — har so'z tagida: arabcha → ma'no (.tjg) → vazifa (data-s) */
     '.ws span[data-i]>.tjg{display:none}' +
@@ -110,7 +112,7 @@
       .replace(/\[([^\]]*)\]/g, '<span class="sx-q">[$1]</span>')
       .replace(/\(([^)]*)\)/g, '<span class="sx-i">($1)</span>');
   }
-  /* vazifa yozuvi: boshidagi arabcha harf («فَـ · сабаб») arabcha shriftda */
+  /* vazifa yozuvi: boshidagi arabcha harf («فَـ · сабаб») arabcha shriftda; faqat bog'lovchida chiqadi — «мубтадо ва хабар» kabilar «Таркиб»da bor (07.12.2026) */
   function vaz(t) { var m = /^([\u0600-\u06FF]+)\s*·\s*(.*)$/.exec(t); return m ? '<span class="sx-h" dir="rtl">' + m[1] + '</span> · ' + esc(m[2]) : esc(t) }
   function soz(k) { var p = k.split('-'); return (D[+p[0]][1].split('/')[+p[1]] || '').split('|') }
   /* qizil yozuv: «Таркиб»da — «Сўзма-сўз», aks holda faqat «Синхрон»da; to'liq tarjimada yozilmaydi */
@@ -172,9 +174,10 @@
         bl.forEach(function (r, n) { var w = ln.querySelector('.ws span[data-i="' + i + '-' + r[0][0] + '"]'); if (w) { var m = document.createElement('i'); m.className = 'tjn'; m.textContent = n + 1; w.appendChild(m) } });
         var h = '<div class="sx">';
         bl.forEach(function (r, n) {
-          h += '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-n">' + (n + 1) + '</span><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span><span class="sx-v" style="display:block">' + vaz(r[2]) + '</span></span></button>';
+          h += '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-n">' + (n + 1) + '</span><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span>' + (/^[\u0600-\u06FF]/.test(r[2] || '') ? '<span class="sx-v" style="display:block">' + vaz(r[2]) + '</span>' : '') + '</span></button>';
         });
-        ln.insertAdjacentHTML('beforeend', h + '</div>');
+        var trE = ln.querySelector('.tr');   /* bo'laklar — to'liq tarjimadan oldin */
+        if (trE) trE.insertAdjacentHTML('beforebegin', h + '</div>'); else ln.insertAdjacentHTML('beforeend', h + '</div>');
       });
     }
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);

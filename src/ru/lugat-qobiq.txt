@@ -1310,11 +1310,11 @@ Telegram орқали киринг
 1-ўрин
 = 1-е место
 
-# ---------- Таржима кўриниши (tarjima3.js, 07.12.2026; docs/texnik/26-tarjima-korinish.md)
+# ---------- Таржима кўриниши (tarjima3.js, 07.12.2026; docs/texnik/26-tarjima-korinish.md) — «Маъноси» kaliti lugat-umumiy «Маъноси?» bilan bir (norm «?» ni olib tashlaydi), shuning uchun tarjimasi bir xil: «Значение»
 Сўзма-сўз
 = Дословно
 Маъноси
-= По смыслу
+= Значение
 Синхрон
 = Синхронно
 «Таркиб» ёқиқ: таржима сўзлар тагида. Гап таржимаси — «Таркиб» ўчганда.

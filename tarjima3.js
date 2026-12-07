@@ -18,6 +18,8 @@
     '.tjp button{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}' +
     '.tjp button.on{color:var(--ac);font-weight:600;background:rgba(15,118,110,.1)}' +
     '.tjp button i{flex:0 0 14px;font-style:normal}' +
+    '.tjp .tj-n{flex:0 0 20px;height:20px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 11px/20px system-ui,-apple-system,sans-serif;text-align:center}' +
+    '.tjp button.on .tj-n{background:var(--ac);color:var(--cd)}' +
     '#tx.tj-sz .tr,#tx.tj-sx .ln.tj-bor .tr{display:none}' +
     '.sz{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);direction:rtl}' +
     '.sz-w{display:flex;flex-direction:column;align-items:center;gap:1px;max-width:48%;padding:5px 9px 7px;border:1px solid var(--bd);border-radius:10px;background:none;font:inherit;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -40,7 +42,8 @@
 
   /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
      bosib turish yoki «▾» — tur ro'yxati; tepasida qizil yozuv — hozirgi tur */
-  var TUR = [['mano', 'Маъноси'], ['sz', 'Сўзма-сўз'], ['sx', 'Синхрон']];
+  /* tartib — o'rganish yo'li (07.12.2026, foydalanuvchi: «birinchi so'zma-so'z, keyin sinxron, oxirida to'liq tarjima») */
+  var TUR = [['sz', 'Сўзма-сўз'], ['sx', 'Синхрон'], ['mano', 'Маъноси']];
   function nomi(t) { for (var i = 0; i < TUR.length; i++) if (TUR[i][0] == t) return TUR[i][1]; return '' }
   var tt = document.getElementById('tt'), lab = null, pop = null;
   if (tt) {
@@ -65,7 +68,7 @@
     TUR.forEach(function (b) {
       var e = document.createElement('button'); e.type = 'button'; e.setAttribute('role', 'menuitem');
       e.className = b[0] == tur ? 'on' : '';
-      e.innerHTML = '<i>' + (b[0] == tur ? '✓' : '') + '</i>' + b[1];
+      e.innerHTML = '<i>' + (b[0] == tur ? '✓' : '') + '</i><b class="tj-n">' + (TUR.indexOf(b) + 1) + '</b>' + b[1];
       e.onclick = function (ev) { ev.stopPropagation(); yop(); if (typeof hidetr != 'undefined' && hidetr) window.ttr(); qoy(b[0]) };
       pop.appendChild(e);
     });

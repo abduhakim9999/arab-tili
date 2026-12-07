@@ -519,16 +519,16 @@
         "t": "v",
         "s": "Белгиланган сўз таржимада қандай бўлади?",
         "o": [
-          "Сен",
+          "Сени",
           "Ўзингнинг",
           "Сенга"
         ],
         "j": "Ўзингнинг",
         "yt": 1,
-        "iz": "أَنْتِ — жар ўриндаги كِ («сенинг») нинг таъкиди, шунинг учун таржимада «сен» эмас, «ўзингнинг» бўлади: «Ўзингнинг аҳволинг-чи қандай?».",
+        "iz": "أَنْتِ — жар ўриндаги كِ («сенинг») нинг таъкиди, шунинг учун таржимада «ўзингнинг» бўлади: «Ўзингнинг аҳволинг-чи қандай?».",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: ta'kid zamirga ergashadi — «сен» emas, «ўзингнинг».",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: ta'kid zamirga ergashadi — «сен» emas, «ўзингнинг». | 07.12.2026 (foydalanuvchi 11-dars لَدَيْنَا skrinshoti: «Бизнинг» ham to'g'ri tarjima — «Tog'irla va bundan keyin bo'lmasin»; 23-savollar.md «Tartib» 4 «tarjima variantlari»): «Сен» noto'g'ri variant emas edi («Сен-чи, аҳволинг қандай?» ham to'g'ri o'zbekcha) → «Сени».",
         "z": "a"
       },
       "3-3": {
@@ -1541,7 +1541,7 @@
         "t": "v",
         "s": "Белгиланган сўз таржимада қандай бўлади?",
         "o": [
-          "Оилам",
+          "Оиламда",
           "Оиламнинг",
           "Оилани"
         ],
@@ -1550,7 +1550,7 @@
         "iz": "أُسْرَتِي — музофун илайҳ, ўзбекчада музофун илайҳ «-нинг» олиб олдинга ўтади, ي эса «-м» бўлади: «оиламнинг (сурати)».",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: izofa: muzofun ilayh → «-нинг».",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: izofa: muzofun ilayh → «-нинг». | 07.12.2026 (foydalanuvchi 11-dars لَدَيْنَا skrinshoti: «Бизнинг» ham to'g'ri tarjima — «Tog'irla va bundan keyin bo'lmasin»; 23-savollar.md «Tartib» 4 «tarjima variantlari»): «Оилам» noto'g'ri variant emas edi (o'zbekchada «-нинг» tushib qolishi mumkin: «оилам сурати») → «Оиламда».",
         "z": "o"
       },
       "5-2": {
@@ -1826,7 +1826,7 @@
         "t": "v",
         "s": "Белгиланган сўз таржимада қандай бўлади?",
         "o": [
-          "Пайғамбар",
+          "Пайғамбардан",
           "Пайғамбарнинг",
           "Пайғамбарга"
         ],
@@ -1835,7 +1835,7 @@
         "iz": "الرَّسُولِ — أُسْرَةُ нинг музофун илайҳи, ўзбекчада музофун илайҳ «-нинг» олиб олдинга ўтади: «Пайғамбарнинг (с.а.в.) оиласи».",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: izofa: muzofun ilayh → «-нинг»."
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: izofa: muzofun ilayh → «-нинг». | 07.12.2026 (foydalanuvchi 11-dars لَدَيْنَا skrinshoti: «Бизнинг» ham to'g'ri tarjima — «Tog'irla va bundan keyin bo'lmasin»; 23-savollar.md «Tartib» 4 «tarjima variantlari»): «Пайғамбар» noto'g'ri variant emas edi («Пайғамбар оиласи» — to'g'ri o'zbekcha) → «Пайғамбардан»."
       },
       "3-1": {
         "t": "v",
@@ -2798,16 +2798,16 @@
         "t": "v",
         "s": "Белгиланган сўз таржимада қандай бўлади?",
         "o": [
-          "Бизнинг",
+          "Биздан",
           "Бизда",
           "Бизни"
         ],
         "j": "Бизда",
         "yt": 1,
-        "iz": "لَدَى («ҳузурида, -да») — макон зарфи, نَا («биз») — музофун илайҳ, ўзбекчада иккаласи бир сўз бўлади: «бизда».",
+        "iz": "لَدَى («ҳузурида, -да») — макон зарфи, نَا («биз») — музофун илайҳ, ўзбекчада иккаласи бир сўз бўлади: «бизда» (гап «Бизнинг … бор» деб ҳам таржима қилинади).",
         "bq": 2,
         "qv": 1,
-        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: zarf + zamir → bitta so'z.",
+        "sabab": "03.12.2026 (foydalanuvchi: «Savollarni tog'irlayapgandik qolganlarini qilamiz» → «Qil ruhsat»; 23-savollar.md «Таржима йўналиши», 1-dars namunasi bo'yicha): Асосий — tarjimada: zarf + zamir → bitta so'z. | 07.12.2026 (foydalanuvchi 11-dars لَدَيْنَا skrinshoti: «Бизнинг» ham to'g'ri tarjima — «Tog'irla va bundan keyin bo'lmasin»; 23-savollar.md «Tartib» 4 «tarjima variantlari»): «Бизнинг» noto'g'ri variant emas edi («Бизнинг чиройли квартирамиз бор» ham to'g'ri) → «Биздан».",
         "z": "l"
       },
       "4-1": {

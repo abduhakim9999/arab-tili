@@ -74,6 +74,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 /* 26.11.2026: za'kar / muannas — so'zdan ajralgan kichik kulrang yorliq (jinsAj); kartada ma'no tagida, ro'yxat va testda ma'no oxirida */
 .jn,.tq-jn{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--mu);background:color-mix(in srgb,var(--mu) 11%,transparent);border-radius:999px;padding:0 8px;white-space:nowrap;vertical-align:1px;margin-left:2px}
 .tq-jn{display:table;font-size:13px;padding:2px 11px;margin:10px auto 2px;vertical-align:0}
+.tq-kc{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mu);background:color-mix(in srgb,var(--mu) 11%,transparent);border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:2px}
 .tq-jn+div{margin-top:14px}
 /* 23.11.2026: bitta ma'noning variantlari — har biri o'z qatorida, orasida qisqa chiziq (bitta gapga o'xshamasin); misol tarjimasi ham */
 .tq-mv>div+div::before,.tq-tv>span+span::before{content:'';display:block;width:26px;height:2px;border-radius:1px;background:currentColor;opacity:.22;margin:7px auto 6px}
@@ -1233,9 +1234,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     return '<div class="tq-m">' + a.map(function (p) {
       var jn = jinsAj(p), jb = jn.g ? jnC(jn.g, 'tq-jn') : '';   /* za'kar/muannas — ma'no tagida alohida yorliq (26.11.2026, yuqorida jinsAj) */
       if (jn.g) p = jn.t.replace(/[\s;,]+$/, '');
-      var nm = /^(\d+)\.\s*/.exec(p), q = variant(nm ? p.slice(nm[0].length) : p), topdi = false;
+      var nm = /^(\d+)\.\s*/.exec(p), kc = /^\s*кўч\.\s*/.exec(nm ? p.slice(nm[0].length) : p), q = variant((nm ? p.slice(nm[0].length) : p).slice(kc ? kc[0].length : 0)), topdi = false;   /* «кўч.» — ko'chma ma'no yorlig'i (07.12.2026, lugat.md 3b) */
       var h = q.map(function (v, i) {
-        var x = (i === 0 && nm ? nm[1] + '. ' : '') + esc(v);
+        var x = (i === 0 && nm ? nm[1] + '. ' : '') + (i === 0 && kc ? '<span class="tq-kc">кўч.</span>' : '') + esc(v);
         if (!bor && /\.{2,3}/.test(x)) { topdi = true; x = x.replace(/\(?\.{2,3}[^\s,;()⁣]*\)?/, function (m) { var o = m.charAt(0) === '(' && m.slice(-1) !== ')' ? '(' : ''; if (o) m = m.slice(1); return o + M + '<span class="tq-ph">' + M + m.replace(/^\((.*)\)$/, '$1') + M + '</span>' + M; });   /* «(...нинг бошидан) ўтди» — ochilgan qavs belgidan tashqarida (23.11.2026) */ }   /* belgi o'zi ajratib turadi — qavssiz («...га»), qator sig'adi */
         return q.length > 1 ? M + x + M : x;
       });

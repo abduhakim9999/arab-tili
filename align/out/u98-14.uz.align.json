@@ -1,77 +1,92 @@
 [
 {
-"text": "Sizlardan",
+"text": "Ikkovingizdan",
 "start": 0.04,
-"end": 0.52
+"end": 0.88
+},
+{
+"text": "menga",
+"start": 0.98,
+"end": 1.22
 },
 {
 "text": "mukofot",
-"start": 0.58,
-"end": 1.0
+"start": 1.28,
+"end": 1.7
 },
 {
-"text": "istamayman.",
-"start": 1.06,
-"end": 1.64
+"text": "kerak",
+"start": 1.76,
+"end": 2.02
+},
+{
+"text": "emas.",
+"start": 2.1,
+"end": 2.4
 },
 {
 "text": "Chunki",
-"start": 1.96,
-"end": 2.26
+"start": 2.76,
+"end": 3.06
 },
 {
-"text": "yaxshiliklaringiz",
-"start": 2.5,
-"end": 3.34
+"text": "menga",
+"start": 3.36,
+"end": 3.62
 },
 {
-"text": "koʻp,",
-"start": 3.4,
-"end": 3.64
+"text": "qilgan",
+"start": 3.68,
+"end": 3.96
+},
+{
+"text": "yaxshiligingiz",
+"start": 4.02,
+"end": 4.72
+},
+{
+"text": "koʻp.",
+"start": 4.78,
+"end": 5.06
 },
 {
 "text": "Allohga",
-"start": 4.02,
-"end": 4.4
+"start": 5.52,
+"end": 5.92
 },
 {
-"text": "hamdlar",
-"start": 4.48,
-"end": 4.88
-},
-{
-"text": "boʻlsin!",
-"start": 4.92,
-"end": 5.26
+"text": "shukr!",
+"start": 6.0,
+"end": 6.26
 },
 {
 "text": "Lekin",
-"start": 5.76,
-"end": 6.08
+"start": 6.86,
+"end": 7.18
 },
 {
-"text": "men",
-"start": 6.4,
-"end": 6.56
-},
-{
-"text": "sizlardan",
-"start": 6.6,
-"end": 7.1
-},
-{
-"text": "boshqa",
-"start": 7.22,
-"end": 7.5
-},
-{
-"text": "narsa",
-"start": 7.56,
+"text": "sizdan",
+"start": 7.46,
 "end": 7.8
 },
 {
-"text": "istayman.",
+"text": "menga",
 "start": 7.86,
+"end": 8.1
+},
+{
+"text": "boshqa",
+"start": 8.16,
 "end": 8.46
+},
+{
+"text": "narsa",
+"start": 8.52,
+"end": 8.76
+},
+{
+"text": "kerak.",
+"start": 8.82,
+"end": 9.32
 }
 ]

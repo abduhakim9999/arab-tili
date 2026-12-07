@@ -2,56 +2,61 @@
 {
 "text": "Alloh",
 "start": 0.06,
-"end": 0.38
+"end": 0.4
 },
 {
 "text": "seni",
-"start": 0.46,
-"end": 0.68
+"start": 0.48,
+"end": 0.7
 },
 {
 "text": "afv",
-"start": 0.78,
-"end": 0.96
-},
-{
-"text": "etsin,",
-"start": 1.02,
-"end": 1.34
-},
-{
-"text": "senga",
-"start": 1.76,
-"end": 2.02
-},
-{
-"text": "hayotingda",
-"start": 2.1,
-"end": 2.7
-},
-{
-"text": "va",
-"start": 2.82,
-"end": 2.9
-},
-{
-"text": "oʻqishingda",
-"start": 3.12,
-"end": 3.62
-},
-{
-"text": "muvaffaqiyat",
-"start": 3.76,
-"end": 4.48
-},
-{
-"text": "ato",
-"start": 4.54,
-"end": 4.72
+"start": 0.82,
+"end": 1.0
 },
 {
 "text": "etsin!",
-"start": 4.84,
-"end": 5.34
+"start": 1.08,
+"end": 1.38
+},
+{
+"text": "Va",
+"start": 1.82,
+"end": 1.9
+},
+{
+"text": "senga",
+"start": 1.98,
+"end": 2.24
+},
+{
+"text": "hayotingda",
+"start": 2.3,
+"end": 2.92
+},
+{
+"text": "va",
+"start": 3.18,
+"end": 3.24
+},
+{
+"text": "oʻqishingda",
+"start": 3.4,
+"end": 3.92
+},
+{
+"text": "muvaffaqiyat",
+"start": 4.26,
+"end": 4.96
+},
+{
+"text": "ato",
+"start": 5.02,
+"end": 5.18
+},
+{
+"text": "etsin!",
+"start": 5.3,
+"end": 5.78
 }
 ]

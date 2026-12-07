@@ -25,3 +25,28 @@ Yagona manba — o'zbekcha tarjima yozilishi va dars matnini tekshirish qoidalar
 - Hujjatda harakat yo'q bo'lsa yoki ovozda aniq eshitilmasa — so'z harakati mashhur lug'atdan tekshiriladi (Lisonul-arab, as-Sihoh, al-Mu'jam al-vasit); zamonaviy keng tarqalgan o'qilishga tayanilmaydi.
 - Ma'no harakatga qarab o'zgarsa (بِطَالَةٌ — ishsizlik, بَطَالَةٌ — botirlik) — lug'atdagisi qo'yiladi; ovoz yoki hujjat bilan farq qilsa — `yangi-dars` 3-qadamida aytiladi.
 - Ovozda ikki xil o'qilishi mumkin bo'lgan so'zni (majhul/ma'lum, tanvin, g'ayri munsarif) bepul fonema tekshiruvi bilan solishtirish mumkin: `listen/ctcscore.py` (nomzod talaffuzlar CTC bo'yicha; 99-darsda ishlatildi). Vaqf qilingan so'z oxiri ovozdan bilinmaydi — grammatikaga qarab qo'yiladi.
+
+## 4. Tarjima ko'rinishlari (Синхрон, Маъноси; so'zma-so'z — «Таркиб»da); «Синхрон» bo'laklash (07.12.2026, foydalanuvchi: «sinxron tarjima … oxiriga aytgandan keyin oxiridan tarjima qilsa sinxronda qolib ketadi … iloji boricha mayda gap qilib tarjima qilib ketiladi»; «ketma-ket qilishni boshlaymiz»)
+Gap ostida tarjima ikki ko'rinishda — **Синхрон** va **Маъноси** («Таржима» tugmasini bosib turish); **so'zma-so'z ma'no — «Таркиб» ichida**: «Таркиб» va «Таржима» yoqiq bo'lsa har so'z tagida arabcha → ma'no → vazifasi (07.12.2026, foydalanuvchi: «har bitta so'z qaysiga tegishligini ko'rsatish kerak … so'zma-so'z tarjimani tarkibni ichiga tiqib qo'ysak … bu yerda faqat ikki xil tarjima: sinxron va tarjima» → «Qil»;  kod — `tarjima3.js`, `docs/texnik/26-tarjima-korinish.md`):
+- **So'zma-so'z ma'no** («Таркиб»da; yashirin so'z tagida ham — qavsda: «(бу)») — har arabcha so'z tagida **shu matndagi bitta ma'nosi** (`SZ`; 07.12.2026, foydalanuvchi: «bu yer lug'at o'rganadigan joy emas — matnda qaysi ma'noda kelganini bilish kerak; chiroyli tarjima bo'lishga harakat»). Avval ustoz tarjimasiga qaraladi — u qaysi so'zni ishlatgan bo'lsa, o'shani olinadi; lug'atdagi bir necha ma'no («қандай, нима», «сазовор бўлдинг, қўлга киритдинг») yozilmaydi. Ketma-ket o'qilganda ma'no chiroyli chiqadigan shakl tanlanadi: mavsul — «шундайки», fe'l — ustozdagi zamon va shaxsda, jar harfi va majrur — bitta guruh (shibhu jumla; qatorda ajralmaydi), tagida bitta ma'no; harf bergan qo'shimcha harf rangida, `{…}` («мукофотлари{ни}»; foydalanuvchi: «n ikkita joyda bo'lib qoladi-ku … jar harfi bilan majrurni bitta qilib, bitta joyda ko'rsatib» → «Qil») («فِي نَجَاحِي» — «муваффақиятимга»; foydalanuvchi: «-га муваффақиятим desa gap chiqmaydi»; ma'lumotda «+»), atf so'zi ham ma'tufun alayhning qo'shimchasini oladi («ва мукофотга»), izofada mudofun ilayh ustoz tarjimasidagi bog'lovchi bilan («ҳадис бўйича», «нотиқлик бўйича», «Пайғамбаримизнинг»; foydalanuvchi: «izofa bo'lyapti-ku … notiqlik bo'yicha mukofotni bo'lishi kerak»; sifatli birikmada — o'zbekchadagi oxirgi so'zda: «Қуръони · Карим бўйича», «маълумотлар бўйича · умумий»; so'zning yolg'iz ma'nosi — «Луғат»da va so'z oynasida), atf و — so'z bilan birga («ва мукофот»).
+- **Маъноси** — ustoz tarjimasi (`TR`), boshidan oxirigacha silliq o'qiladigan eng chiroyli tarjima (07.12.2026, foydalanuvchi: «ma'nosi degan kartada endi lug'aviy … so'zlar kerakmi? … eng chiroyli ma'no tarjima qilinib qo'yilishi kerak» → ro'yxat → «Qil»): «луғ. …» qavsi yozilmaydi (u — «Сўзма-сўз»da); muqobil so'zlardan («(сизлардан)», «(кечирсин)») bittasi qoladi; ma'no uchun qo'shilgan so'z («менга қилган», «мени», «ҳаққимга») qavssiz yoziladi va ovozda o'qiladi; «(с.а.в.)» kabi odobiy izoh qoladi. Arabcha ibora o'zbekcha tabiiy muqobili bilan («бошимизни баланд қилдинг» → «юзимизни ёруғ қилдинг»). Ustoz so'zi asos; o'zgarish foydalanuvchi tasdig'i bilan. Lug'at misollaridagi «луғ.» qavslari qoladi — u yerda so'z ma'nosini ko'rsatadi.
+- **Синхрон** — sinxron tarjimon usuli: gap tugashini kutmay, arabcha tartibda har bo'lak darhol o'zbekchaga o'giriladi (`SX`). Ma'lumoti — Claude taklifi; foydalanuvchi ko'rib tuzattiradi, ustoz tarjimasi o'rniga turmaydi.
+
+Bo'laklash qoidasi:
+1. Har bo'lak — o'zi qisqa gap; orqaga qaytib tarjima qilinmaydi.
+2. Fe'l arabchada boshida bo'lsa — birinchi bo'lakda aytiladi, aniqlovchi bo'lak keyin «—» bilan ulanadi («Мукофотга сазовор бўлдим — Қуръони Карим бўйича.»).
+3. Yangi bo'lak vazifasiga mos bog'lovchi bilan boshlanadi. Sahifada bog'lovchi **qalin** (rang va fon yo'q — tarkib ranglari, masalan nasb yashili bilan adashmasin); bo'lak ostida — **arabcha harfi va vazifasi**: «فَـ · сабаб», «لَكِنَّ · истидрок», «وَ · маътуф» (bog'lovchining o'zi ostida takrorlanmaydi; 07.12.2026, foydalanuvchi: «yashil bilan belgilab qo'yganing nima sababdan? … yaxshilab izlanib yaxshi yechimni tanla»):
+
+| Arabchada | Vazifa | Bog'lovchi |
+|---|---|---|
+| وَ | маътуф | «Яна…», «ва…» |
+| الَّذِي، الَّتِي، مَا | исм мавсул | «қайсики…», «нимаики…» |
+| فَـ (сабаб), لِأَنَّ | таълил | «Чунки…» |
+| فَـ (натижа, хулоса) | атф | «Демак…», «Шу боис…» |
+| لَكِنَّ | истидрок | «Лекин…» |
+| إِذَا، لَمَّا | шарт, вақт | «Қачонки…» |
+| أَنَّ («айтди, билди»дан кейин) | — | «Шундайки…» |
+
+4. Bitta bo'lakli qisqa gapga «Синхрон» yozilmaydi — u gapda «Маъноси» ko'rinadi.
+5. Qavslar: [ ] — arabchada yo'q, ma'no uchun qo'shilgan so'z (o'qiladi); ( ) — izoh (o'qilmaydi).
+6. Bo'laklar gapning hamma so'zini tartib bilan, takrorsiz qamrab oladi (`python3 src/build/sinxron_tekshir.py N`).

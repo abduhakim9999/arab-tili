@@ -1005,6 +1005,7 @@ document.addEventListener('click', function (e) {
     '@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #p2 .g.la .la-g{color:#7fd4ad}}:root[data-theme="dark"] #p2 .g.la .la-g{color:#7fd4ad}' +   /* tungi rejimda yashil o'qilsin (27.11.2026) */   /* sahifadagi «.g span:last-child{15px}» ga tushmasin */
     '#p2 .g.la .mn{font-size:17px;font-weight:500}#p2 .g.la .mn .vno,#p2 .g.la .mn .la-y{font-weight:400}#p2 .g.la .mn .la-y{font-size:13.5px}' +
     '#p2 .g.la .la-n{color:var(--mu);font-weight:400;margin-right:5px}' +   /* ma'no raqami oddiy kulrang (foydalanuvchi: rangli doiracha shart emas) */
+    '#p2 .g.la .la-kc{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mu);background:color-mix(in srgb,var(--mu) 11%,transparent);border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:2px}' +   /* ko'chma ma'no yorlig'i «кўч.» (07.12.2026, lugat.md 3b) */
     '#p2 .g.la .mn .vno{display:none}' +                                     /* so'z tartib raqami ko'rsatilmaydi — ma'no raqami bilan aralashmasin */
     '#p2 .g.la .la-yi{display:inline-block;margin:3px 12px 0 0}' +   /* asosiy ma'no kattaroq */
     '#p2 .g.la .hd.st{flex-wrap:wrap}#p2 .g.la .hd.st .la-w{flex:1 1 0;max-width:none}#p2 .g.la .hd.st .mn{order:3;flex:1 0 100%;padding:0 0 0 40px}';
@@ -1029,6 +1030,9 @@ document.addEventListener('click', function (e) {
         if (i === e.hm) d.insertAdjacentHTML('beforeend', ' <span class="la-hmt">шу дарсда</span>');
       });
       if (ko) md.forEach(function (d) { d.innerHTML = '<span class="la-n">' + (++k) + '.</span>' + d.innerHTML.replace(/^\s*\d+\.\s*/, '').replace(/;\s*$/, ''); });
+      /* 07.12.2026 (foydalanuvchi: «ko'chma ma'noda keltirilgan bo'lsa — ko'chmaligini bildirib yozib ketish kerak»; lugat.md 3b): so'zning o'z ma'nosi
+         birinchi, matndagi ko'chma ma'no tagida xuddi shunday kattalikda — ma'lumotda «кўч. …», ekranda kichik kulrang «кўч.» yorlig'i */
+      md.forEach(function (d) { d.innerHTML = d.innerHTML.replace(/^((?:<span class="la-n">[^<]*<\/span>)?)\s*кўч\.\s*/, '$1<span class="la-kc">кўч.</span>'); });
       if (yy.length) mn.insertAdjacentHTML('beforeend', '<div class="la-y">' + yy.map(function (x) { return '<span class="la-yi">' + (ko ? '<span class="la-n">' + (++k) + '.</span>' : '') + x + '</span>'; }).join('') + '</div>');
       if (e && e.q && KOR) g.insertAdjacentHTML('beforeend', '<div class="la-q">қоралама</div>');
       var qs = ar.innerHTML.split(/\s+(مؤ\.|ج)\s+/), w = document.createElement('div'), f = '';

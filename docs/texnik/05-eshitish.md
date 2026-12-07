@@ -41,6 +41,15 @@
 - Таркиб: `RATE=-10% CLR=1 python3 src/build/tkbuild.py NN` (репо илдизидан; `--dry` — матн). Овоз Hamed (бепул). Тартиб: бош қисм → гап → ҳар сўз: сўзнинг ўзи — 0.35с — эъроби → мутааллиқ → жумла эъроби. Экранда арабча эъроб, остида ўзбекча Таркиб. **Ўзбекча Таркиб тўлиқ (02.11.2026, фойдаланувчи қарори):** асосий қатор + унинг «↳» изоҳлари + жумла изоҳи (jm) — арабча эъроб билан бир хил маълумот; арабчада бор, ўзбекчада йўқ нарса (масалан «بِـ«عَلَى»» сабаби) саҳифа Таркибига «↳» бўлиб қўшилади. Овоз ўзгармаса — `SU=1 python3 src/build/tkbuild.py NN` (фақат ўзбекча қатор янгиланади, кредит кетмайди). ElevenLabs'да ~20 000 белги/дарс — фақат алоҳида рухсат билан.
 - Генератордаги арабча эъроб хатолари: «صِفَةٌ مَجْرُورَةٌ وَعَلَامَةُ جَرِّهَا» (муаннас); «اسْمٌ مَجْرُورٌ» икки марта ёзилмасин; أَدَاةُ/لَا النَّافِيَةُ — «لَا مَحَلَّ لَهَا».
 
+### «Синхрон» yo'lagi (07.12.2026; sinov — 98-dars)
+Foydalanuvchi: «ovozli tarjimada … qaysi biri muhim» → ikkalasi qoladi, yangi ish — sinxron → «Qil unda». Mazmun — `docs/qoidalar/tarjima.md` 4, sahifadagi ko'rinish — `docs/texnik/26-tarjima-korinish.md`.
+- Tartib: bosh qism (Матн yo'lagidan) → har gap arabcha tartibda bo'lak-bo'lak: **arabcha bo'lak** (dars ovozi `aNN-*.mp3` dan `TM` so'z vaqtlari bo'yicha qirqiladi — bepul; ovoz balandligi gap bo'yicha −18 LUFS) → 0,5 s → **o'zbekcha bo'lak** (ElevenLabs Davronbek, `eleven_v4`, lotin matn; `listen/sNN/L-k.mp3`; Матн o'zbekchasidagi ishlov: `UZF` + −18 LUFS) → 0,9 s (gap oxirida 1,0 s). «Синхрон»i yo'q (bitta bo'lakli) gap — Матн yo'lagidagi arabcha + o'zbekchasi.
+- Yig'ish: `python3 -I src/build/scratchpad/listen/mksx.py NN` → `sNN-xxxxxxxx.mp3` (eskisi o'chadi), `tinglash.html` `LIST[n].s` = `{f, m, l}`; bo'lak kaliti `"L-k"`, ekranda arabcha bo'lak + o'zbekchasi ({…} belgisiz), so'zlovchi — gapning 1-bo'lagida.
+- O'zbekcha bo'lak matni: `src/build/sinxron/NN.json` «sx» dan — ( ) olinadi, { } [ ] belgisi olinib so'zi qoladi, oxiridagi «—» vergulga.
+- Tekshiruv: o'zbekcha bo'laklar `align/in/qNNs-L-k.uz.mp3` → `align.yml` whisper (`align/out/…whisper.json`).
+- `tinglash.html`: `Матн / Луғат / Таркиб / Синхрон` tugmasi (`data-v="s"`, `trk`, `cm`, `MN`, `?t=s`); `L.s` yo'q darsda tugma chiqmaydi.
+- 98-dars: 39 o'zbekcha bo'lak (924 kredit) + 5 bitta bo'lakli gap (1, 7, 11, 13, 18), 3:47.
+
 ### Lug'at ovozi vaqtincha o'chiq (06.12.2026)
 Foydalanuvchi: «lug'atni aytilishida xato bo'layotgan edi, noto'g'ri aytilyapti ko'p joyda. Hozircha ovozlarni hammasini o'chirib turamiz lug'atda. Keyin men o'zimning ovozim bilan boshqatdan qilamiz».
 - Kalit ikki joyda: `src/build/ajrat.py` `LUGAT_OVOZ = False` (`data/lugat.json` da `au`, `data/darslar.json` da `lv` chiqmaydi → Машқ kartasi va dars «Машқ»idagi ovoz tugmasi, «Эшитинг ва маъносини топинг» savoli, «Луғат» ro'yxatidagi ovoz yo'q) va `tinglash.html` `LUGAT_OVOZ=0` (Eshitishda «Луғат» yo'lagi hamma darsda yashirin — `vh` kabi; `?t=v` bilan ochilsa ham «Матн»).

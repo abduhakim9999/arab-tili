@@ -61,3 +61,4 @@ re:[Hh]ar 5 daqiqa tinglash|Ҳар 5 дақиқа тинглаш	19-mashq-reytin
 re:yashil baribir tarjimadagi o'rni\. Masalan, 99-dars	lugat.md 3b: ko'chma ma'no bo'lsa o'z ma'nosidan keyin «кўч. …» ham (07.12.2026)
 dars ma'lumotidagi so'z ma'nosi, alohida yozilmaydi	tarjima.md 4: «Сўзма-сўз» — shu matndagi bitta ma'no (SZ), ustoz tarjimasiga qarab (07.12.2026)
 jar harfi — qo'shimcha («-га», «-ни», «-даги»)	tarjima.md 4: jar harfi keyingi so'z bilan bitta kartada, qo'shimcha so'zga qo'shiladi (07.12.2026)
+Маъноси** — ustoz tarjimasi (`TR`), o'zgarmaydi	tarjima.md 4: «Маъноси» — silliq, eng chiroyli tarjima: луғ. yo'q, muqobildan bittasi, qo'shilgan so'z qavssiz (07.12.2026)

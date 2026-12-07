@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
 """«Синхрон» tarjima bo'laklarini tekshirish va darsga qo'yish (07.12.2026).
 
-Manba: src/build/sinxron/N.json — {"gap": [[[so'z indekslari], "o'zbekcha bo'lak", "vazifasi"], ...]}
+Manba: src/build/sinxron/N.json — {"sx": {"gap": [[[so'z indekslari], "o'zbekcha bo'lak", "vazifasi"], ...]},
+                                     "sz": {"gap": ["1-so'zning shu matndagi ma'nosi", ...]}}
 Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
 
   python3 src/build/sinxron_tekshir.py 98          # faqat tekshiradi
   python3 src/build/sinxron_tekshir.py 98 --yoz    # tekshiradi va N.html ga window.SX + tarjima3.js qo'yadi
 
 Tekshiruv: bo'laklar gapning hamma so'zini tartib bilan, takrorsiz qamrab oladi; kamida 2 bo'lak;
-{ } va [ ] juft; bo'sh matn yo'q.
+{ } va [ ] juft; bo'sh matn yo'q; «sz» — har gapda so'zlar soniga teng, bo'sh ma'no yo'q
+(mazmuni — faqat matndagi bitta ma'no, lug'at ro'yxati emas: docs/qoidalar/tarjima.md 4).
 """
 import json
 import re
@@ -45,21 +47,36 @@ def tekshir(n, sx, uz):
     return xato
 
 
+def tekshir_sz(sz, uz):
+    xato = []
+    for k, g in sz.items():
+        i = int(k)
+        if i >= len(uz) or len(g) != uz[i]:
+            xato.append('sz %s: %d ma\'no, gapda %s so\'z' % (k, len(g), uz[i] if i < len(uz) else '?'))
+        for t in g:
+            if not t.strip():
+                xato.append('sz %s: bo\'sh ma\'no' % k)
+    return xato
+
+
 def main():
     n = sys.argv[1]
     yoz = '--yoz' in sys.argv
-    sx = json.load(open(os.path.join(ROOT, 'src/build/sinxron/%s.json' % n), encoding='utf-8'))
+    j = json.load(open(os.path.join(ROOT, 'src/build/sinxron/%s.json' % n), encoding='utf-8'))
+    sx, sz = j.get('sx', {}), j.get('sz', {})
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
-    xato = tekshir(n, sx, d_sozlar(html))
+    uz = d_sozlar(html)
+    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz)
     for x in xato:
         print('XATO', x)
     if xato:
         sys.exit(1)
-    print('%s: %d gap, %d bo\'lak — OK' % (n, len(sx), sum(len(v) for v in sx.values())))
+    print('%s: %d gap, %d bo\'lak; so\'zma-so\'z — %d gap — OK' % (n, len(sx), sum(len(v) for v in sx.values()), len(sz)))
     if not yoz:
         return
-    blok = '<script>window.SX=%s</script><script src="tarjima3.js"></script>' % json.dumps(sx, ensure_ascii=False, separators=(',', ':'))
+    js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
+    blok = '<script>window.SX=%s;window.SZ=%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz))
     if 'src="tarjima3.js"' in html:
         html = re.sub(r'<script>window\.SX=.*?</script><script src="tarjima3\.js"></script>', lambda m: blok, html, flags=re.S)
     else:

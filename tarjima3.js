@@ -1,10 +1,11 @@
 /* Таржима кўриниши: «Сўзма-сўз» / «Маъноси» / «Синхрон» (07.12.2026, sinov — 98-dars).
    Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
-   Ma'lumot: D (so'z ma'nosi — 4-maydon), TR (ustoz tarjimasi), window.SX (sinxron bo'laklar, src/build/sinxron/N.json). */
+   Ma'lumot: TR (ustoz tarjimasi), window.SX (sinxron bo'laklar) va window.SZ (har so'zning shu matndagi bitta ma'nosi) — src/build/sinxron/N.json;
+   SZ yo'q so'zda — D ning 4-maydoni (lug'at ma'nosi). */
 (function () {
   var tx = document.getElementById('tx');
   if (!tx || typeof D == 'undefined' || typeof TR == 'undefined') return;
-  var SX = window.SX || {}, K = 'tj-tur', tur = 'mano';
+  var SX = window.SX || {}, SZ = window.SZ || {}, K = 'tj-tur', tur = 'mano';
   try { tur = localStorage.getItem(K) || 'mano' } catch (e) { }
   if (['sz', 'mano', 'sx'].indexOf(tur) < 0) tur = 'mano';
 
@@ -99,7 +100,7 @@
         var sp = ck.querySelectorAll('.ws span[data-i]'); if (!sp.length) return;
         var h = '<div class="sz">';
         [].forEach.call(sp, function (s) {
-          var k = s.getAttribute('data-i'), f = soz(k), v = (f[0] || '').split('~')[0], g = (f[3] || '').replace(/^!/, '');
+          var k = s.getAttribute('data-i'), p = k.split('-'), f = soz(k), v = (f[0] || '').split('~')[0], g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
           h += '<button type="button" class="sz-w" data-k="' + k + '"><span class="sz-a">' + (harakatli() ? v : plain(v)) + '</span><span class="sz-g">' + esc(g) + '</span></button>';
         });
         ck.insertAdjacentHTML('beforeend', h + '</div>');

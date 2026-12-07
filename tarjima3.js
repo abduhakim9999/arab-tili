@@ -13,7 +13,7 @@
   st.textContent =
     '#tt{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
     '#tt .tj-l{position:absolute;top:-6px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:var(--bg);color:var(--hl);font:600 10px/13px system-ui,-apple-system,sans-serif;white-space:nowrap;pointer-events:none}' +
-    '#tt .tj-v{display:inline-block;margin:-9px -4px -9px 2px;padding:9px 6px;color:var(--mu);font-size:12px}' +
+    '#tt .tj-l:empty{display:none}' +
     '.tjp{position:fixed;z-index:60;min-width:170px;padding:6px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);box-shadow:0 8px 24px rgba(0,0,0,.18)}' +
     '.tjp button{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}' +
     '.tjp button.on{color:var(--ac);font-weight:600;background:rgba(15,118,110,.1)}' +
@@ -53,13 +53,13 @@
   document.head.appendChild(st);
 
   /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
-     bosib turish yoki «▾» — tur ro'yxati; tepasida qizil yozuv — hozirgi tur */
+     bosib turish — tur ro'yxati; tepasida qizil yozuv — faqat «Синхрон» bo'lsa */
   /* tartib — o'rganish yo'li (07.12.2026, foydalanuvchi: «birinchi so'zma-so'z, keyin sinxron, oxirida to'liq tarjima») */
   var TUR = [['sx', 'Синхрон'], ['mano', 'Маъноси']];
   function nomi(t) { for (var i = 0; i < TUR.length; i++) if (TUR[i][0] == t) return TUR[i][1]; return '' }
   var tt = document.getElementById('tt'), lab = null, pop = null;
   if (tt) {
-    tt.insertAdjacentHTML('beforeend', '<span class="tj-v" aria-label="Таржима тури">▾</span><span class="tj-l"></span>');
+    tt.insertAdjacentHTML('beforeend', '<span class="tj-l"></span>');   /* «▾» olib tashlandi (07.12.2026, foydalanuvchi: «bosib turadigan bo'lsin») */
     lab = tt.querySelector('.tj-l');
     tt.onclick = null; tt.removeAttribute('onclick');
     var tm = null, lp = false, x0 = 0, y0 = 0;
@@ -70,7 +70,6 @@
     tt.addEventListener('contextmenu', function (e) { e.preventDefault() });
     tt.addEventListener('click', function (e) {
       if (lp) { lp = false; return }
-      if (e.target.closest('.tj-v')) { pop ? yop() : och(); return }
       yop(); window.ttr();
     });
   }
@@ -123,7 +122,7 @@
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
     tx.classList.toggle('tj-sx', tur == 'sx');
-    if (lab) lab.textContent = nomi(tur);
+    if (lab) lab.textContent = tur == 'sx' ? nomi(tur) : '';   /* yozuv faqat «Синхрон»da; to'liq tarjimada yozilmaydi */
     /* har so'z tagida ma'no (.tjg; ko'rinishi CSS da — «Таркиб» + «Таржима»; tarkib3 so'z matnini q3 dan oladi).
        SZ «+» — jar harfi: keyingi so'z bilan bitta guruh, ma'no guruh tagida, {…} — harf bergan qo'shimcha (harf rangida) */
     function guruh(nodes, html, cls) {

@@ -7,7 +7,7 @@
   if (!tx || typeof D == 'undefined' || typeof TR == 'undefined') return;
   var SX = window.SX || {}, SZ = window.SZ || {}, K = 'tj-tur', tur = 'mano';
   try { tur = localStorage.getItem(K) || 'mano' } catch (e) { }
-  if (['sz', 'mano', 'sx'].indexOf(tur) < 0) tur = 'mano';
+  if (['mano', 'sx'].indexOf(tur) < 0) tur = 'mano';   /* «sz» (Сўзма-сўз) 07.12.2026 dan alohida tur emas — «Таркиб» ichida */
 
   var st = document.createElement('style');
   st.textContent =
@@ -20,11 +20,12 @@
     '.tjp button i{flex:0 0 14px;font-style:normal}' +
     '.tjp .tj-n{flex:0 0 20px;height:20px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 11px/20px system-ui,-apple-system,sans-serif;text-align:center}' +
     '.tjp button.on .tj-n{background:var(--ac);color:var(--cd)}' +
-    '#tx.tj-sz .tr,#tx.tj-sx .ln.tj-bor .tr{display:none}' +
-    /* «Сўзма-сўз» — ma'no matnning o'zida, har so'z tagida (07.12.2026, foydalanuvchi: «tepada ham arabcha, pastda ham arabcha … muqobillashtirib yuborsa») */
-    '#tx.tj-sz .ws{column-gap:10px}' +
-    '#tx.tj-sz .ws span[data-i]>.tjg{display:block!important;max-width:8.5em;margin:-6px auto 6px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font:500 12.5px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--mu)!important;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:normal;cursor:inherit}' +
-    '#tx.tj-sz.hidetr .ws span[data-i]:not(.tjr)>.tjg{filter:blur(5px)}' +
+    '#tx.tj-sx .ln.tj-bor .tr{display:none}' +
+    /* so'zma-so'z ma'no — «Таркиб» ichida (07.12.2026, foydalanuvchi: «so'zma-so'z tarjimani tarkibni ichiga tiqib qo'ysak … tarjima yoqilgan paytda»):
+       «Таркиб» + «Таржима» yoqiq — har so'z tagida: arabcha → ma'no (.tjg) → vazifa (data-s) */
+    '.ws span[data-i]>.tjg{display:none}' +
+    '#tx.tartib:not(.hidetr) .ws{column-gap:10px}' +
+    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg{display:block!important;max-width:8.5em;margin:-6px auto 1px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font:500 13px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--tx)!important;opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:normal;cursor:inherit}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     '.sx{display:flex;flex-direction:column;margin-top:8px;padding-top:2px;border-top:1px dashed var(--bd)}' +
     '.sx-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px 6px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -45,7 +46,7 @@
   /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
      bosib turish yoki «▾» — tur ro'yxati; tepasida qizil yozuv — hozirgi tur */
   /* tartib — o'rganish yo'li (07.12.2026, foydalanuvchi: «birinchi so'zma-so'z, keyin sinxron, oxirida to'liq tarjima») */
-  var TUR = [['sz', 'Сўзма-сўз'], ['sx', 'Синхрон'], ['mano', 'Маъноси']];
+  var TUR = [['sx', 'Синхрон'], ['mano', 'Маъноси']];
   function nomi(t) { for (var i = 0; i < TUR.length; i++) if (TUR[i][0] == t) return TUR[i][1]; return '' }
   var tt = document.getElementById('tt'), lab = null, pop = null;
   if (tt) {
@@ -101,17 +102,15 @@
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
-    tx.classList.toggle('tj-sz', tur == 'sz');
     tx.classList.toggle('tj-sx', tur == 'sx');
     if (lab) lab.textContent = nomi(tur);
-    if (tur == 'sz') {
-      /* har so'z ichiga ma'no (.tjg; tarkib3 so'z matnini q3 dan oladi — ta'sir qilmaydi). SZ «+» — jar harfi: ma'no keyingi so'zda («муваффақиятимга») */
-      [].forEach.call(tx.querySelectorAll('.ws span[data-i]'), function (s) {
-        var k = s.getAttribute('data-i'), p = k.split('-'), f = soz(k), g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
-        if (!g || g == '+') return;
-        var e = document.createElement('span'); e.className = 'tjg'; e.textContent = g; s.appendChild(e);
-      });
-    } else if (tur == 'sx') {
+    /* har so'z ichiga ma'no (.tjg; ko'rinishi CSS da — «Таркиб» + «Таржима»; tarkib3 so'z matnini q3 dan oladi). SZ «+» — jar harfi: ma'no keyingi so'zda */
+    [].forEach.call(tx.querySelectorAll('.ws span[data-i]'), function (s) {
+      var k = s.getAttribute('data-i'), p = k.split('-'), f = soz(k), g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
+      if (!g || g == '+') return;
+      var e = document.createElement('span'); e.className = 'tjg'; e.textContent = g; s.appendChild(e);
+    });
+    if (tur == 'sx') {
       [].forEach.call(tx.querySelectorAll('.ln'), function (ln, i) {
         var bl = SX[i]; if (!bl) return;
         ln.classList.add('tj-bor');
@@ -131,7 +130,6 @@
   }
 
   tx.addEventListener('click', function (ev) {
-    if (tur == 'sz' && tx.classList.contains('hidetr')) { var w = ev.target.closest('.ws span[data-i]'); if (w) w.classList.add('tjr') }
     var b = ev.target.closest('.sx-r'); if (!b) return;
     var blk = b.parentNode;
     if (tx.classList.contains('hidetr') && !blk.classList.contains('rev')) { blk.classList.add('rev'); return }
@@ -144,6 +142,7 @@
 
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', chiz);
-  wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sx.rev,.tjr'), function (x) { x.classList.remove('rev'); x.classList.remove('tjr') }) });
+  wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sx.rev'), function (x) { x.classList.remove('rev') }); if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });
+  wrap('bol', function () { if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });
   chiz();
 })();

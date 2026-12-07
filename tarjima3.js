@@ -25,16 +25,24 @@
        «Таркиб» + «Таржима» yoqiq — har so'z tagida: arabcha → ma'no (.tjg) → vazifa (data-s) */
     '.ws span[data-i]>.tjg{display:none}' +
     '#tx.tartib:not(.hidetr) .ws{column-gap:10px}' +
-    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg{display:block!important;max-width:8.5em;margin:-6px auto 1px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font:500 13px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--tx)!important;opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:normal;cursor:inherit}' +
+    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg{display:block!important;margin:-6px auto 1px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font:500 13px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--tx)!important;opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;cursor:inherit}' +
     /* jar harfi + majrur — bitta guruh, tagida bitta ma'no, qo'shimcha harf rangida (.tjj/.tjw/.tjg2/.tjs); yashirin so'z — «(бу)» (.tjh) */
     '.tjj,.tjw{display:contents}.tjj>.tjg2{display:none}' +
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh),#tx.tartib.nv:not(.hidetr) .tjj.tjh{display:flex;flex-direction:column;align-items:center}' +
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjw,#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjw{display:flex;align-items:center;gap:4px}' +
-    '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2,#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjg2{display:block;max-width:10em;margin:-6px auto 1px;font:500 13px/1.25 system-ui,-apple-system,sans-serif;color:var(--tx);opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:normal}' +
+    '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2,#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjg2{display:block;margin:-6px auto 1px;font:500 13px/1.25 system-ui,-apple-system,sans-serif;color:var(--tx);opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap}' +
+    /* uzun ma'no bir qatorda — ustun kengayadi (07.12.2026, foydalanuvchi skrinshoti: «чунки яхшилигингиз» ikki qatorga bo'lingan edi) */
+    /* yashirin so'z arabcha qatorda, ma'nosi pastki ma'nolar qatorida (07.12.2026) */
+    '#tx.tartib.nv:not(.hidetr) .tjj.tjh{align-self:stretch;justify-content:flex-end}#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjw{flex:1;justify-content:center}' +
+    /* «Таркиб» + «Таржима»: gap tarjimasi ko'rinmaydi — ma'no so'zlar tagida (07.12.2026, foydalanuvchi: «tarkibda shundoqham pastida ma'no bo'lsa tarjimani qo'shmasakchi») */
+    '#tx.tartib:not(.hidetr) .ln .tr,#tx.tartib:not(.hidetr) .sx{display:none!important}' +
+    /* tugmalar: o'ngdan chapga — Ҳаракат · Таржима ‖ Таркиб; «Таркиб» oldida ajratgich (07.12.2026, foydalanuvchi: «faqat o'ngdan chapga») */
+    '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
+    '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:800}' +
     /* «Синхрон»: arabchada har bo'lak boshida raqam (.tjn) */
     '.tjn{display:none}#tx.tj-sx:not(.hidetr) .ln.tj-bor .ws span[data-i]{position:relative}' +
-    '#tx.tj-sx:not(.hidetr) .ln.tj-bor .tjn{display:block;position:absolute;top:-5px;right:-7px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--ac);color:var(--cd);font:700 10px/15px system-ui,-apple-system,sans-serif;font-style:normal;text-align:center;pointer-events:none;z-index:3}' +
+    '#tx.tj-sx:not(.hidetr):not(.tartib) .ln.tj-bor .tjn{display:block;position:absolute;top:-5px;right:-7px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--ac);color:var(--cd);font:700 10px/15px system-ui,-apple-system,sans-serif;font-style:normal;text-align:center;pointer-events:none;z-index:3}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     '.sx{display:flex;flex-direction:column;margin-top:8px;padding-top:2px;border-top:1px dashed var(--bd)}' +
     '.sx-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:8px 6px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -53,7 +61,7 @@
   document.head.appendChild(st);
 
   /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
-     bosib turish — tur ro'yxati; tepasida qizil yozuv — faqat «Синхрон» bo'lsa */
+     bosib turish — tur ro'yxati; tepasida qizil yozuv — «Синхрон», «Таркиб»da «Сўзма-сўз» */
   /* tartib — o'rganish yo'li (07.12.2026, foydalanuvchi: «birinchi so'zma-so'z, keyin sinxron, oxirida to'liq tarjima») */
   var TUR = [['sx', 'Синхрон'], ['mano', 'Маъноси']];
   function nomi(t) { for (var i = 0; i < TUR.length; i++) if (TUR[i][0] == t) return TUR[i][1]; return '' }
@@ -76,6 +84,7 @@
   function och() {
     yop();
     pop = document.createElement('div'); pop.className = 'tjp'; pop.setAttribute('role', 'menu');
+    if (tx.classList.contains('tartib')) pop.insertAdjacentHTML('beforeend', '<div class="tjp-iz">«Таркиб» ёқиқ: таржима сўзлар тагида. Гап таржимаси — «Таркиб» ўчганда.</div>');
     TUR.forEach(function (b) {
       var e = document.createElement('button'); e.type = 'button'; e.setAttribute('role', 'menuitem');
       e.className = b[0] == tur ? 'on' : '';
@@ -103,10 +112,14 @@
   /* vazifa yozuvi: boshidagi arabcha harf («فَـ · сабаб») arabcha shriftda */
   function vaz(t) { var m = /^([\u0600-\u06FF]+)\s*·\s*(.*)$/.exec(t); return m ? '<span class="sx-h" dir="rtl">' + m[1] + '</span> · ' + esc(m[2]) : esc(t) }
   function soz(k) { var p = k.split('-'); return (D[+p[0]][1].split('/')[+p[1]] || '').split('|') }
+  /* qizil yozuv: «Таркиб»da — «Сўзма-сўз», aks holda faqat «Синхрон»da; to'liq tarjimada yozilmaydi */
+  function yozuv() { if (lab) lab.textContent = tx.classList.contains('tartib') ? 'Сўзма-сўз' : tur == 'sx' ? nomi(tur) : '' }
   function harakatli() { return typeof show == 'undefined' || show }
 
-  /* yashirin (maҳzuf) so'zlar ma'nosi — harakatsiz yozuv bo'yicha */
-  var YASH = { 'هذا': '(бу)', 'هذه': '(бу)', 'هو': '(у)', 'هي': '(у)', 'انا': '(мен)', 'أنا': '(мен)', 'انت': '(сен)', 'أنت': '(сен)', 'نحن': '(биз)', 'هم': '(улар)', 'كائن': '(бор)', 'موجود': '(бор)', 'استقر': '(бор)', 'ثابت': '(бор)' };
+  /* yashirin (maҳzuf) so'zlar ma'nosi — harakatsiz yozuv bo'yicha; faqat o'zbekchada aytiladiganlari */
+  var YASH = { 'هذا': '(бу)', 'هذه': '(бу)', 'هو': '(у)', 'هي': '(у)', 'انا': '(мен)', 'أنا': '(мен)', 'انت': '(сен)', 'أنت': '(сен)', 'نحن': '(биз)', 'هم': '(улар)' };
+  /* o'zbekchada aytilmaydigan yashirin so'z (كَائِنٌ، مَوْجُودٌ، اِسْتَقَرَّ…) — tagida ma'no yo'q, faqat o'rni (07.12.2026, foydalanuvchi: A;
+     qoida — docs/qoidalar/tarjima.md 4: ma'no faqat o'zbekcha tarjimada o'sha so'z bo'lsa) */
   /* guruh tagidagi qo'shimcha — o'sha jar harfining rangida */
   function rang() {
     [].forEach.call(tx.querySelectorAll('.tjs'), function (b) {
@@ -122,7 +135,7 @@
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
     tx.classList.toggle('tj-sx', tur == 'sx');
-    if (lab) lab.textContent = tur == 'sx' ? nomi(tur) : '';   /* yozuv faqat «Синхрон»da; to'liq tarjimada yozilmaydi */
+    yozuv();
     /* har so'z tagida ma'no (.tjg; ko'rinishi CSS da — «Таркиб» + «Таржима»; tarkib3 so'z matnini q3 dan oladi).
        SZ «+» — jar harfi: keyingi so'z bilan bitta guruh, ma'no guruh tagida, {…} — harf bergan qo'shimcha (harf rangida) */
     function guruh(nodes, html, cls) {
@@ -146,9 +159,9 @@
       if (!g) return;
       var e = document.createElement('span'); e.className = 'tjg'; e.textContent = g.replace(/[{}]/g, ''); s.appendChild(e);
     });
-    /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi */
+    /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {
-      var m = YASH[plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, '')]; if (m) guruh([h], esc(m), 'tjh');
+      var m = YASH[plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, '')]; guruh([h], m ? esc(m) : '&nbsp;', 'tjh');
     });
     rang();
     if (tur == 'sx') {
@@ -185,6 +198,6 @@
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', chiz);
   wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sx.rev'), function (x) { x.classList.remove('rev') }); if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });
-  wrap('bol', function () { requestAnimationFrame(function () { rang(); if (window.T3 && T3.relayout) T3.relayout() }) });
+  wrap('bol', function () { yozuv(); requestAnimationFrame(function () { rang(); if (window.T3 && T3.relayout) T3.relayout() }) });
   chiz();
 })();

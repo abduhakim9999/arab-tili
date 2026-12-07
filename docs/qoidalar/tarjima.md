@@ -27,7 +27,7 @@ Yagona manba — o'zbekcha tarjima yozilishi va dars matnini tekshirish qoidalar
 - Ovozda ikki xil o'qilishi mumkin bo'lgan so'zni (majhul/ma'lum, tanvin, g'ayri munsarif) bepul fonema tekshiruvi bilan solishtirish mumkin: `listen/ctcscore.py` (nomzod talaffuzlar CTC bo'yicha; 99-darsda ishlatildi). Vaqf qilingan so'z oxiri ovozdan bilinmaydi — grammatikaga qarab qo'yiladi.
 
 ## 4. Uch xil tarjima ko'rinishi; «Синхрон» bo'laklash (07.12.2026, foydalanuvchi: «sinxron tarjima … oxiriga aytgandan keyin oxiridan tarjima qilsa sinxronda qolib ketadi … iloji boricha mayda gap qilib tarjima qilib ketiladi»; «ketma-ket qilishni boshlaymiz»)
-Matn ostida tarjima uch ko'rinishda (sahifadagi tugma; kod — `tarjima3.js`, `docs/texnik/26-tarjima-korinish.md`):
+Matn ostida tarjima uch ko'rinishda («Таржима» tugmasini bosib turish yoki «▾»; kod — `tarjima3.js`, `docs/texnik/26-tarjima-korinish.md`):
 - **Сўзма-сўз** — har so'z tagida lug'aviy ma'nosi (dars ma'lumotidagi so'z ma'nosi, alohida yozilmaydi).
 - **Маъноси** — ustoz tarjimasi (`TR`), o'zgarmaydi.
 - **Синхрон** — sinxron tarjimon usuli: gap tugashini kutmay, arabcha tartibda har bo'lak darhol o'zbekchaga o'giriladi (`SX`). Ma'lumoti — Claude taklifi; foydalanuvchi ko'rib tuzattiradi, ustoz tarjimasi o'rniga turmaydi.

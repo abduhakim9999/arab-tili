@@ -9,7 +9,7 @@ Foydalanuvchi: lug'aviy (o'rganish uchun qulay) va ma'noli (chiroyli) tarjima; k
 - `sw.js` FILES ga `tarjima3.js` qo'shildi; ruscha tugma matni — `src/ru/lugat-qobiq.txt`.
 
 ## Ishlashi
-- «Ҳаракат / Таржима / Таркиб» qatori ostida uchta tugma; tanlov `localStorage` «tj-tur» (`sz` / `mano` / `sx`, sukut — `mano`), hamma darslarga umumiy.
+- Tur «Таржима» tugmasida (07.12.2026, foydalanuvchi: «tugmalar ko'payib qalashib ketdi» → «oddiy bosib o'chirsa, bosib turganda tarjima yo'nalishini ko'rsatsin»; alohida qator olib tashlandi): oddiy bosish — yoqish/o'chirish (`ttr`, avvalgidek); bosib turish (450 ms) yoki «▾» — ro'yxat `.tjp` (Маъноси · Сўзма-сўз · Синхрон; tarjima o'chiq bo'lsa tanlash uni yoqadi); tugma tepasida qizil yozuv `.tj-l` — hozirgi tur. Tanlov `localStorage` «tj-tur» (`sz` / `mano` / `sx`, sukut — `mano`), hamma darslarga umumiy.
 - **Сўзма-сўз** — har `.ck` ostida `.tr` yashiriladi, o'rniga so'z kartalari (`.sz-w`): arabcha so'z (Ҳаракат tugmasiga bo'ysunadi) + ma'nosi. Karta bosilsa — matndagi so'z yonadi (`hl`).
 - **Маъноси** — hozirgi ko'rinish (o'zgarmagan).
 - **Синхрон** — `SX` si bor gapda `.tr` yashiriladi, `.ln` oxiriga bo'laklar (`.sx-r`): raqam, o'zbekcha bo'lak, vazifasi. Bosilsa — arabchadagi bo'lak so'zlari yonadi. `SX` yo'q gapda «Маъноси» qoladi.

@@ -10,9 +10,13 @@
 
   var st = document.createElement('style');
   st.textContent =
-    '.tjm{display:flex;gap:4px;padding:4px;margin:0 0 10px;background:var(--bd);border-radius:12px}' +
-    '.tjm button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:var(--mu);font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '.tjm button.on{background:var(--cd);color:var(--ac);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}' +
+    '#tt{position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}' +
+    '#tt .tj-l{position:absolute;top:-6px;left:50%;transform:translateX(-50%);padding:0 5px;border-radius:6px;background:var(--bg);color:var(--hl);font:600 10px/13px system-ui,-apple-system,sans-serif;white-space:nowrap;pointer-events:none}' +
+    '#tt .tj-v{display:inline-block;margin:-9px -4px -9px 2px;padding:9px 6px;color:var(--mu);font-size:12px}' +
+    '.tjp{position:fixed;z-index:60;min-width:170px;padding:6px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);box-shadow:0 8px 24px rgba(0,0,0,.18)}' +
+    '.tjp button{display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--tx);font:inherit;font-size:15px;text-align:left;cursor:pointer}' +
+    '.tjp button.on{color:var(--ac);font-weight:600;background:rgba(15,118,110,.1)}' +
+    '.tjp button i{flex:0 0 14px;font-style:normal}' +
     '#tx.tj-sz .tr,#tx.tj-sx .ln.tj-bor .tr{display:none}' +
     '.sz{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--bd);direction:rtl}' +
     '.sz-w{display:flex;flex-direction:column;align-items:center;gap:1px;max-width:48%;padding:5px 9px 7px;border:1px solid var(--bd);border-radius:10px;background:none;font:inherit;color:var(--tx);cursor:pointer;-webkit-tap-highlight-color:transparent}' +
@@ -33,15 +37,45 @@
     '#tx.hidetr .sz:not(.rev) .sz-g,#tx.hidetr .sx:not(.rev) .sx-u{filter:blur(5px);user-select:none}';
   document.head.appendChild(st);
 
-  /* tugmalar — «Ҳаракат / Таржима / Таркиб» qatori ostida */
-  var box = document.createElement('div');
-  box.className = 'tjm';
-  [['sz', 'Сўзма-сўз'], ['mano', 'Маъноси'], ['sx', 'Синхрон']].forEach(function (b) {
-    var e = document.createElement('button'); e.type = 'button'; e.setAttribute('data-t', b[0]); e.textContent = b[1];
-    e.onclick = function () { qoy(b[0]) }; box.appendChild(e);
-  });
-  var tt = document.getElementById('tt'), bar = tt && tt.parentNode;
-  if (bar && bar.parentNode) bar.parentNode.insertBefore(box, bar.nextSibling); else tx.parentNode.insertBefore(box, tx);
+  /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
+     bosib turish yoki «▾» — tur ro'yxati; tepasida qizil yozuv — hozirgi tur */
+  var TUR = [['mano', 'Маъноси'], ['sz', 'Сўзма-сўз'], ['sx', 'Синхрон']];
+  function nomi(t) { for (var i = 0; i < TUR.length; i++) if (TUR[i][0] == t) return TUR[i][1]; return '' }
+  var tt = document.getElementById('tt'), lab = null, pop = null;
+  if (tt) {
+    tt.insertAdjacentHTML('beforeend', '<span class="tj-v" aria-label="Таржима тури">▾</span><span class="tj-l"></span>');
+    lab = tt.querySelector('.tj-l');
+    tt.onclick = null; tt.removeAttribute('onclick');
+    var tm = null, lp = false, x0 = 0, y0 = 0;
+    var bekor = function () { if (tm) { clearTimeout(tm); tm = null } };
+    tt.addEventListener('pointerdown', function (e) { lp = false; x0 = e.clientX; y0 = e.clientY; bekor(); tm = setTimeout(function () { tm = null; lp = true; och() }, 450) });
+    tt.addEventListener('pointermove', function (e) { if (tm && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) bekor() });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { tt.addEventListener(n, bekor) });
+    tt.addEventListener('contextmenu', function (e) { e.preventDefault() });
+    tt.addEventListener('click', function (e) {
+      if (lp) { lp = false; return }
+      if (e.target.closest('.tj-v')) { pop ? yop() : och(); return }
+      yop(); window.ttr();
+    });
+  }
+  function och() {
+    yop();
+    pop = document.createElement('div'); pop.className = 'tjp'; pop.setAttribute('role', 'menu');
+    TUR.forEach(function (b) {
+      var e = document.createElement('button'); e.type = 'button'; e.setAttribute('role', 'menuitem');
+      e.className = b[0] == tur ? 'on' : '';
+      e.innerHTML = '<i>' + (b[0] == tur ? '✓' : '') + '</i>' + b[1];
+      e.onclick = function (ev) { ev.stopPropagation(); yop(); if (typeof hidetr != 'undefined' && hidetr) window.ttr(); qoy(b[0]) };
+      pop.appendChild(e);
+    });
+    document.body.appendChild(pop);
+    var r = tt.getBoundingClientRect(), w = pop.offsetWidth;
+    pop.style.top = Math.round(r.bottom + 6) + 'px';
+    pop.style.left = Math.round(Math.max(8, Math.min(window.innerWidth - w - 8, r.left + r.width / 2 - w / 2))) + 'px';
+  }
+  function yop() { if (pop) { pop.remove(); pop = null } }
+  document.addEventListener('click', function (e) { if (pop && !e.target.closest('.tjp') && !e.target.closest('#tt')) yop() }, true);
+  window.addEventListener('scroll', yop, { passive: true });
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
   function matn(s) {
@@ -57,7 +91,7 @@
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
     tx.classList.toggle('tj-sz', tur == 'sz');
     tx.classList.toggle('tj-sx', tur == 'sx');
-    [].forEach.call(box.children, function (b) { b.classList.toggle('on', b.getAttribute('data-t') == tur) });
+    if (lab) lab.textContent = nomi(tur);
     if (tur == 'sz') {
       var s0 = tx.querySelector('.ws span[data-i]');
       if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);

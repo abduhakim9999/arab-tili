@@ -30,7 +30,8 @@ TXT = {
  # qiyin so'z (23.11.2026, ilovada: 4+ xato, hali biladigan emas — bo'sh chiziqlar qizg'ish, «Билмаганларим» boshida; tayyor-lugat-qiyin)
  'k5b': "Ko'p xato qilingan so'zning |bo'sh chiziqlari qizarib turadi |va u «Bilmaganlarim»ning boshiga chiqadi.",
  # S6 — Луғатdagi ikki belgi
- 'k6': "«Lug'at»da har so'z yonida ikki belgi bor. |Aniq bilgan so'zingizga |«bilaman» belgisini bosing — |so'z darhol «bilaman» bo'ladi. |Unutgan so'zingizga |«bilmayman» belgisini bosing — |so'z yo'lni boshidan o'tadi.",
+ # 08.12.2026 kech (`ish/yoriqnoma-belgi`; foydalanuvchi: «Ha yangilanadi» → matn ko'rsatildi → «Qil»): ✓ bosilganda belgi tekshiruvi savoli
+ 'k6': "«Lug'at»da har so'z yonida ikki belgi bor. |Aniq bilgan so'zingizga |«bilaman» belgisini bosing: |bitta savol chiqadi. |To'g'ri topsangiz, |so'z darhol «bilaman» bo'ladi. |Adashsangiz, «o'rganyapman»da qoladi. |Unutgan so'zingizga |«bilmayman» belgisini bosing: |so'z yo'lni boshidan o'tadi.",
  # S7 — мустаҳкам
  'k7': "Mustahkam so'z |boshqa so'ralmaydi |va «Reyting»da hisoblanadi.",
  # S8 — xulosa

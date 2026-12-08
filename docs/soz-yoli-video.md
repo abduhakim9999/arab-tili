@@ -29,7 +29,7 @@ Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta sa
 - Kunlar ketma-ket bo'lishi shart emas: o'quvchi bir kun kirmasa, hisob saqlanadi.
 - Bir kunda necha marta to'g'ri topsa ham — 1 kun sanaladi.
 - So'zning hamma kartalari (ma'nosi, arabchasi, ovozi) — bitta hisob.
-- O'zi ✓ «Биламан» bosgan so'z: 7 kundan keyin 1-tekshiruv, yana 21 kundan keyin 2-tekshiruv → 28-kunda Мустаҳкам (2 savol).
+- O'zi ✓ «Биламан» bosgan so'z: darhol bitta tekshiruv savoli (08.12.2026 kech — to'g'ri bo'lsa «Рейтинг → Билган»da darhol sanaladi, xato bo'lsa belgi olinadi, Ўрганяпман); 7 kundan keyin 1-tekshiruv, yana 21 kundan keyin 2-tekshiruv → 28-kunda Мустаҳкам.
 
 ## 4. Xato qilsa
 
@@ -47,14 +47,14 @@ Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta sa
 
 | Belgi | Nima qiladi |
 |---|---|
-| ✓ Биламан | so'z darhol Биламан; ostida «7 кундан кейин «Такрор»да сўралади» |
+| ✓ Биламан | bitta variantli savol (belgi tekshiruvi, 08.12.2026 kech): to'g'ri — so'z Биламан, «Рейтинг → Билган»da darhol sanaladi, 7 kunlik tekshiruv o'z kunida; xato — belgi olinadi, Ўрганяпман. Oldin belgilanib tekshirilmaganlar — «Барча сўзлар» tepasidagi «Текшириш» |
 | 🔖 Билмайман | istalgan pog'onadan (Мустаҳкам ham) — Билмайман, yo'l boshidan |
 
 ## 6. Bilish kerak bo'lgan mayda narsalar
 - Kunlik chegara yo'q (26.11.2026): dars o'tilgan kuni («Эъроб»dagi «Асосий» savollarning hammasi yechilganda; 29.11.2026 gacha — 80%) uning hamma yangi so'zi «Бугунги машқ»ga tushadi; tartib — Мустаҳкамга чиқади → Биламан текшируви → Ўрганяпман → Янги сўзлар.
 - «Такрор» bo'sh bo'lsa — «кейингиси N кундан кейин» yozuvi chiqadi.
 - «Луғат» qatorida «N кундан кейин «Такрор»да сўралади» — keyingi tekshiruvgacha qolgan kun (1-tekshiruvdan keyin 21 dan sanaydi).
-- «Рейтинг» → «Сўзлар» — faqat Мустаҳкам so'zlar sanaladi.
+- «Рейтинг» → «Сўзлар» — ikki ro'yxat: «Билган» (tekshirilgan биламан + мустаҳкам; o'zi belgilagan, tekshirilmagani — qatorda «+N кутяпти») va «Мустаҳкам» (`docs/texnik/19-mashq-reyting.md`).
 - Fe'l shakllari «Машқ»da so'ralmaydi — ular Сарфning o'z mashqida.
 
 ## 7. Video ssenariy (ekrandagi yozuv — kirilcha; ovoz matni — Farruh)
@@ -67,7 +67,8 @@ Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta sa
 | 4 | Текширув (27.11.2026 gacha «Такрор») | 3-kun → +7 → 10-kun → +21 → 31-kun → мустаҳкам | «Endi so'z «Bugungi mashq»da tekshiriladi: yetti kundan keyin va yana yigirma bir kundan keyin. Ikkalasida ham to'g'ri topsangiz — so'z «mustahkam» bo'ladi.» |
 | 5 | Хато қилсангиз | ✕ → chiziqlar bo'shaydi; биламан ✕ → ўрганяпман, 2 chiziq; эртасига ✓ → биламан | «Xato qilsangiz-chi? «O'rganyapman»dagi so'z hisobni noldan boshlaydi. «Bilaman»dagi so'z esa «o'rganyapman»ga tushadi — lekin ikki chizig'i to'la qoladi. Ertasi kuni to'g'ri topsangiz, yana «bilaman».» |
 | 5b | Qiyin so'z | ✕✕✕✕ → bo'sh chiziqlar qizg'ish → «Билмаганларим» boshida | «Ko'p xato qilingan so'zning bo'sh chiziqlari qizarib turadi va u «Bilmaganlarim»ning boshiga chiqadi.» |
-| 6 | Икки белги | «Луғат» qatorlari: ✓ bosiladi → биламан; 🔖 bosiladi → билмайман | ««Lug'at»da har so'z yonida ikki belgi bor. Aniq bilgan so'zingizga «bilaman» belgisini bosing — so'z darhol «bilaman» bo'ladi. Unutgan so'zingizga «bilmayman» belgisini bosing — so'z yo'lni boshidan o'tadi.» |
+| 6 | Икки белги | «Луғат» qatorlari: ✓ bosiladi → savol kartasi («Маъноси?», سَلَامٌ, 4 variant) → barmoq «омонлик»ni bosadi, yashil → karta ketadi, qator биламан; «адашсангиз — ўрганяпман» yozuvi; 🔖 bosiladi → билмайман | ««Lug'at»da har so'z yonida ikki belgi bor. Aniq bilgan so'zingizga «bilaman» belgisini bosing: bitta savol chiqadi. To'g'ri topsangiz, so'z darhol «bilaman» bo'ladi. Adashsangiz, «o'rganyapman»da qoladi. Unutgan so'zingizga «bilmayman» belgisini bosing: so'z yo'lni boshidan o'tadi.» (08.12.2026 kech) |
 | 7 | Мустаҳкам | ko'k karta, «бошқа сўралмайди», Рейтинг · Сўзлар +1 | «Mustahkam so'z boshqa so'ralmaydi va «Reyting»da hisoblanadi.» |
 | 8 | Хулоса | 1 → 2 → 3 → 10 → 31-kun, «5 та савол», «1 ойда — мустаҳкам» | «Xatosiz: birinchi, ikkinchi, uchinchi, o'ninchi va o'ttiz birinchi kun. Atigi besh savol — va so'z bir oyda mustahkam bo'ladi. Har kuni ozgina — so'zlar sizniki.» |
 - **So'z qatori ilovadagi yangi ko'rinishda (08.12.2026; `ish/soz-yoli-qator`; foydalanuvchi: «Uniyam to'g'irla»):** video kadrma-kadr ko'rib chiqildi — so'z kartasi («Кўрсатиш» / «Билдим») unda yo'q (chizma: qator, zina, kunlar), ovoz matni ham tugma nomlarini aytmaydi; eskirgani — «Луғат» qatorining chizmasi: xira ✓ / 🔖 belgilar, 6-sahnada «✓ биламан · 🔖 билмайман» tushuntirish satri, arabchasi chapda. Ilovada 26.11 va 08.12.2026 dan qator boshqacha (`takror.html` «Барча сўзлар»). `video.html` `.row`: tepada ingichka tasma — chapda daraja chiziqlari (yonida daraja nomi — ilovada yo'q, video izohi), o'ngda yozuvli «Биламан» (ko'k) / «Билмайман» (qizil) tugmalari; arabchasi o'ngda, ma'nosi ostida chapda; 6-sahnada tushuntirish satri olib tashlandi, bosilgan tugma to'ladi. Ovoz o'zgarmadi (kredit ketmadi) — `k6` dagi «ikki belgi» yozuvli tugmalarga ham to'g'ri keladi. Yig'ish: `prep.py` → `render.py test` (11 kadr ko'rildi) → `render.py all` → 720×1280, `libx264 -crf 27 -preset slow`, AAC 128k mono. Ilovada `vsoz-a4864dc2.mp4` (1:54, 4,0 MB), rasm `vsoz-4cd8286a.jpg` (9,3-soniya); eski `vsoz-728ef4d9.mp4`, `vsoz-a4fadd2a.jpg` o'chirildi (`tg.js` `Vid`).
+- **6-sahna — belgi tekshiruvi (08.12.2026 kech; `ish/yoriqnoma-belgi`; ✓ «Биламан» bosilganda variantli savol chiqadigan bo'ldi → foydalanuvchi: «Ha yangilanadi» → matn ko'rsatildi → «Qil»):** `k6` qayta — Farruh, `eleven_v4`, flow `SfgrO737TtJzsFcZA15V`, bittadan nusxa, **282 kredit** (18,2 s); «|» qadamlari 6 tadan 9 taga, vaqtlari — ElevenLabs so'z vaqtlaridan (`cue.json`, chet jimlik 0). `video.html` S6: ✓ bosilgach savol kartasi (`#tq` — «Маъноси?», سَلَامٌ, 4 variant bir qatorda; `#S6` z-index 5 — zinapoya ustida), barmoq «омонлик»ni bosadi (yashil), karta ketib qator «биламан»ga o'tadi; «Adashsangiz…» da «адашсангиз — ўрганяпман» yozuvi (`#nad`); 🔖 qismi c[7]–c[9] ga surildi. Yig'ish: `prep.py` → `render.py test` (S6 kadrlari ko'rildi) → `render.py all` → 720×1280, `libx264 -crf 27 -preset slow`, AAC 128k mono. Ilovada `vsoz-d8687017.mp4` (1:58, 4,2 MB), rasm `vsoz-be735e75.jpg` (9,3-soniya); eski `vsoz-a4864dc2.mp4`, `vsoz-4cd8286a.jpg` o'chirildi (`tg.js` `Vid`).

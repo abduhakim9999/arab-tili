@@ -72,8 +72,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-m{font-size:21px;line-height:1.4;font-weight:600}
 .tq-m div+div{margin-top:2px}
 /* 26.11.2026: za'kar / muannas — so'zdan ajralgan kichik kulrang yorliq (jinsAj); kartada ma'no tagida, ro'yxat va testda ma'no oxirida */
-.jn,.tq-jn{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--mu);background:color-mix(in srgb,var(--mu) 11%,transparent);border-radius:999px;padding:0 8px;white-space:nowrap;vertical-align:1px;margin-left:2px}
-.tq-jn{display:table;font-size:13px;padding:2px 11px;margin:10px auto 2px;vertical-align:0}
+/* 08.12.2026 (ish/variant-aniq; foydalanuvchi: «muzakkar muannas katta yozilib turishi menimcha kerak emas, kichkina qanaqadir hoshiyami nimadir
+   qilib» → «Yaxshilab qil»): jins belgisi — kichik, ingichka hoshiyali, fonsiz (avval kulrang to'ldirilgan, qalinroq yozuv). Dars «Луғат»ida ham
+   shunday (shell.js #p2 .jn). Variant tugmalarida belgi YO'Q (jinsV) */
+.jn,.tq-jn{display:inline-block;font-size:10.5px;line-height:1.45;font-weight:500;letter-spacing:.01em;color:var(--mu);background:none;border:1px solid color-mix(in srgb,var(--mu) 38%,transparent);border-radius:6px;padding:0 5px;white-space:nowrap;vertical-align:1px;margin-left:3px}
+.tq-jn{display:table;font-size:11.5px;padding:0 7px;margin:8px auto 2px;vertical-align:0}
 .tq-kc{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;color:var(--mu);background:color-mix(in srgb,var(--mu) 11%,transparent);border-radius:999px;padding:0 7px;margin-right:6px;vertical-align:2px}
 .tq-jn+div{margin-top:14px}
 /* 23.11.2026: bitta ma'noning variantlari — har biri o'z qatorida, orasida qisqa chiziq (bitta gapga o'xshamasin); misol tarjimasi ham */
@@ -197,15 +200,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-vo button{justify-content:center;min-height:56px;padding:5px 12px;text-align:center;transition:opacity .2s,border-color .15s,background-color .15s}
 .tq-o.tq-vo button .uz{padding:5px 0;text-align:center;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
 .tq-vo button b{font-size:27px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
-/* 08.12.2026 (ish/variant-aniq; foydalanuvchi skrinshoti: «shu yerni yaxshilash imkoni bormi» → «tuzat va ko'rsat»): jins belgisi (.tq-vj; jinsV)
-   hamma variantda BIR XIL joyda: ikki ustunda (.k2) — doim ma'no ostida, alohida qatorda; bir ustunda — ma'no yonida (qator keng — sig'adi; ostiga
-   tushirilsa past ekranda to'rtinchi variant pastki tasma ostida qolardi). Avval ikki ustunda yonida turib, sig'masagina pastga tushardi — bitta
-   variant (skrinshotda — to'g'risi) ko'rinishi bilan ajralib qolardi. «музаккар ва муаннас» ikki ustunda tugmadan chiqib ketardi — endi ikki
-   alohida belgi (360 px da bir qatorda; torroq ekranda ikki qatorga tushadi, tugmadan chiqmaydi) */
 .tq-vo.k2 button{padding:5px 8px}
-.tq-vo button .uz .tq-vj{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-left:8px;vertical-align:2px}
-.tq-vo.k2 button .uz .tq-vj{display:flex;margin:5px 0 0}
-.tq-vo button .uz .tq-vj .jn{margin:0;vertical-align:0;font-size:11.5px;line-height:1.6;padding:0 6px;letter-spacing:0}
 .tq-vo button:active:not(:disabled){transform:scale(.985)}
 .tq-vo button:disabled{cursor:default}
 .tq-vo.tg button:not(.ok):not(.no)>*{opacity:.45}
@@ -1070,13 +1065,10 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       return esc(a) + ' ' + jnC(j.g) + esc(z);
     }).join('');
   }
-  /* 08.12.2026 (ish/variant-aniq): variant tugmasida jins belgisi DOIM ma'no ostida, alohida qatorda — hamma variantda bir xil ko'rinish
-     («музаккар ва муаннас» — ikki belgi; CSS .tq-vj). Bitta ma'noda ikki xil jins (kam) yoki belgi yo'q — avvalgidek (jinsH) */
-  function jinsV(s) {
-    var j = jinsAj(s);
-    if (!j.g) return jinsH(s);
-    return esc(j.t.replace(/[\s;,]+$/, '')) + '<span class="tq-vj">' + (j.g === 'ik' ? jnC('мз') + jnC('мн') : jnC(j.g)) + '</span>';
-  }
+  /* 08.12.2026 (ish/variant-aniq; foydalanuvchi: «muzakkar muannas katta yozilib turishi menimcha kerak emas» → «Yaxshilab qil»): variant
+     tugmasida jins belgisi yo'q — faqat ma'no. Belgi variantlarni ajratmaydi: faqat jinsi bilan farq qiladigan ikki variant birga chiqmaydi
+     (takror.js variant(): ma'no bo'lagi qavssiz solishtiriladi, olmoshlar — asosi bo'yicha). Jinsi javobdan keyin kartaning orqa tomonida */
+  function jinsV(s) { return esc(jinsAj(s).t.replace(/[\s;,]+$/, '').replace(/\s{2,}/g, ' ')); }
   function manoT(r) { return mano1(r).replace(/\s*\([^()]*(?:ҳарфи|частица)[^()]*\)/g, '').replace(/\s*-\s*[^()]*(?:ҳарфи|частица).*$/, ''); }   /* harf ma'nosi — turi yozilmagan holda (ruschada «(частица джарр)») */
   function yalang(x) { return plain(x).replace(/[.\sـ؟?]/g, ''); }
   function sof(x) { return x.replace(/\((мз|мн)\)/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -1555,10 +1547,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function sozV(bosh_, kh, V, yon, n, t) {
     var uz = V.ops.length > 4 ? 34 : 20;                /* qisqa variantlar — ikki ustun (6 variantda ikki qatorga sig'adigani ham: bir ustunda ekrandan chiqib ketardi) */
     /* 08.12.2026 (ish/variant-aniq): olmosh kartasida chalg'ituvchilar matni — V.mt (to'g'ri javobning qo'shimchasida: «у(нда)» → «улар(да)»;
-       takror.js «OLMOSH variantlari»). Ikki ustun — belgisiz matn uzunligi bo'yicha (jins belgisi ikki ustunda ostida — kenglik olmaydi);
-       belgili variantda matn bir qatorga sig'sin — 16 belgigacha (4 variantda; avvalgi «belgisi bilan 20» ga yaqin) */
+       takror.js «OLMOSH variantlari»). Ikki ustun — ko'rinadigan matn (jins belgisisiz, jinsV) uzunligi bo'yicha */
     var mt = V.arab ? [] : V.ops.map(function (o, i) { return V.mt ? V.mt[i] : Takror.vMatn(o); });
-    var k2 = V.arab || mt.every(function (m) { var j = jinsAj(m); return j.t.length <= (j.g && V.ops.length <= 4 ? 16 : uz); });
+    var k2 = V.arab || mt.every(function (m) { return jinsAj(m).t.length <= uz; });
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="vo">' + V.ops.map(function (o, i) {
       return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">\u2063' + jinsV(mt[i]) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
     }).join('') + '</div></div>';

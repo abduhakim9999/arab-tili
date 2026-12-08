@@ -86,3 +86,4 @@ re:o'zi belgilagan(i| so'z)? ham darhol	19-mashq-reyting «Билган reytingi
 re:«Биламан» deb o'zi belgilagan so'z ham\s+darhol sanaladi	19-mashq-reyting «Билган reytingi — faqat TEKSHIRILGAN so'zlar» (08.12.2026)
 re:`rey:(ru:)?b`[^`]{0,40}билган|rey:bx —	19-mashq-reyting: «Билган» kaliti rey:v, belgi rey:vx (08.12.2026)
 re:«Машқ» kartalari \(`w…`, `q…`\) o'zgarmadi — har to'g'ri javob 10 \(so'z vaqti kelganda chiqadi\)\.	19-mashq-reyting «Машқ kartasi bali — kunning birinchi javobi» (08.12.2026; 14.12.2026 dan)
+yo'riqnomada hali ESKI karta	20-yoriqnoma: «Такрорлаш» ko'rsatmasi variantli kartaga moslandi (08.12.2026)

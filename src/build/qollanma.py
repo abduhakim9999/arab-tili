@@ -73,16 +73,16 @@ MAVZU = [
        v="Хато qilsangiz, qo'rqmang, qilgan mehnatingiz yo'qolmaydi. «Bilaman»dagi so'z bir pog'ona pastga tushadi, lekin ikki chizig'i saqlanib qoladi. «O'rganyapman»dagi so'z esa hisobni boshidan boshlaydi.",
        b=[('«Bilaman»dagi', dict(ch='x1')), ("ikki chizig'i", dict(ch='x2')), ("«O'rganyapman»dagi", dict(ch='x3'))]),
   dict(s='mashq', t='go', f='band', a='look',
-       c='Ҳар куни «Машқ» бўлимида «Бугунги машқ»ни ишланг — керакли сўзлар ўзи шу ерга тушади',
-       r='Каждый день в разделе «Упражнение» проходите «Упражнение на сегодня» — нужные слова сами попадают сюда',
+       c='Ҳар куни «Луғат» бўлимида «Бугунги машқ»ни ишланг — керакли сўзлар ўзи шу ерга тушади',
+       r='Каждый день в разделе «Словарь» проходите «Упражнение на сегодня» — нужные слова сами попадают сюда',
        v="Demak, har kuni bitta ish: «Mashq» bo'limidagi «Bugungi mashq»ni ishlash. Kerakli so'zlarni dastur o'zi tanlab beradi.",
        b=[('Kerakli', dict(t='gr', f='band'))]),
  ])),
  ('takror', dict(nom='Такрорлаш', nomr='Повторение', keyingi='lugat', qadam=[
   dict(s='bosh', t='mashq', f='nav', a='tap', go='mashq',
-       c='«Машқ»ни босинг. Устидаги сон — бугунги машқлар',
-       r='Нажмите «Упражнение». Число над ним — задания на сегодня',
-       v="Pastdagi «Mashq» tugmasini bosing. Ustidagi kichik raqam bugun nechta so'z sizni kutayotganini ko'rsatadi.",
+       c='«Луғат»ни босинг. Устидаги сон — бугунги машқлар',
+       r='Нажмите «Словарь». Число над ним — задания на сегодня',
+       v="Pastdagi «Lug'at» tugmasini bosing. Ustidagi kichik raqam bugun nechta so'z sizni kutayotganini ko'rsatadi.",
        b=[('Ustidagi', dict(s='mashq', t='badge', f='badge', z=1.9))]),
   dict(s='mashq', t='gr', f='band', a='look',
        c='Бугунги сўзлар шу тартибда келади: мустаҳкамга чиқадиганлар, «биламан» текшируви, «ўрганяпман», янги сўзлар',
@@ -100,19 +100,27 @@ MAVZU = [
        c='Сўз чиқади. Маъносини ичингизда эслаб кўринг',
        r='Появится слово. Вспомните про себя, что оно значит',
        v="Ekranda so'z chiqadi. Shoshilmang, ma'nosini avval ichingizda eslab ko'ring."),
-  dict(s='savol', t='ko', a='tap', go='javob',
-       c='«Кўрсатиш»ни босинг — маъноси очилади. Ўзингиз эслагани билан солиштиринг',
-       r='Нажмите «Показать» — откроется значение. Сравните со своим ответом',
-       v="Keyin «Ko'rsatish»ni bosing. Karta ag'darilib, to'g'ri ma'no ko'rinadi. O'zingiz eslagan bilan solishtiring.",
-       b=[("to'g'ri ma'no", dict(s='javob', t='mano', f=['mano', 'j0', 'j1']))]),
-  dict(s='javob', t='j1', f=['mano', 'j0', 'j1'], a='tap', n='ok',
-       c='Тўғри эслаган бўлсангиз — «Билдим»',
-       r='Если вспомнили правильно — «Помню»',
-       v="To'g'ri eslagan bo'lsangiz, «Bildim»ni bosing. So'z bir qadam oldinga siljiydi."),
-  dict(s='javob', t='j0', f=['mano', 'j0', 'j1'], a='tap', n='no',
-       c='Эслай олмаган бўлсангиз — «Билмадим»',
-       r='Если не вспомнили — «Не помню»',
-       v="Eslay olmagan bo'lsangiz, «Bilmadim»ni bosing. Hech gap yo'q: so'z «o'rganyapman»da qoladi va keyinroq yana so'raladi."),
+  # 08.12.2026 (foydalanuvchi: «Qilaver yaxshilab»): so'z kartasi variantli (docs/texnik/14-takror-malumot.md) — «Кўрсатиш» / «Билдим» / «Билмадим»
+  # o'rniga: variantni tanlash → to'g'risi yashil, karta aylanadi → bilmasa «Билмадим». Natija kartasi (n) endi zarbda — ovozdagi so'z bilan chiqadi.
+  dict(s='savol', t='vo', f=['soz', 'vo'], a='look',
+       c='Пастда тўртта вариант, биттаси тўғри. Тўғри деб билганингизни босинг',
+       r='Внизу четыре варианта, верный — один. Нажмите тот, который считаете правильным',
+       v="Pastda to'rtta javob turibdi, ulardan faqat bittasi to'g'ri. O'ylab ko'rib, to'g'ri deb bilganingizni bosing.",
+       b=[("O'ylab ko'rib", dict(t='to', f=['soz', 'vo'], a='tap', go='javob'))]),
+  dict(s='javob', t='ok', f=['mano', 'vo'], a='look',
+       c='Топсангиз — жавоб яшил бўлади, карта айланиб таржимасини кўрсатади. Сўз бир қадам олдинга силжийди',
+       r='Угадали — ответ зелёный, карточка переворачивается и показывает перевод. Слово продвигается на шаг',
+       v="Topgan bo'lsangiz, javobingiz yashil rangga kiradi, karta esa ag'darilib, so'zning tarjimasini ko'rsatadi. "
+         "So'z bir qadam oldinga siljiydi va keyingi so'z o'zi chiqadi.",
+       b=[("ag'darilib", dict(t='mano', f=['mano', 'vo'])), ('bir qadam', dict(t='ok', f=['mano', 'vo'], n='ok'))]),
+  dict(s='savol2', t='vo', f=['vo', 'bm'], a='look',
+       c='Билмасангиз, тахмин қилманг — «Билмадим»ни босинг. Тўғри жавоб кўрсатилади, сўз кейинроқ яна сўралади',
+       r='Не знаете — не гадайте, нажмите «Не помню». Покажут верный ответ, а слово спросят ещё раз',
+       v="Javobni bilmasangiz, taxmin qilib o'tirmang, pastdagi «Bilmadim»ni bosing. Ilova to'g'ri javobni yashil rangda ko'rsatadi. "
+         "Adashib, noto'g'ri javobni bossangiz ham shunday bo'ladi. Hech gap yo'q: so'z «o'rganyapman»da qoladi va birozdan keyin yana so'raladi. "
+         "«Keyingi»ni bosib, davom etasiz.",
+       b=[('pastdagi «Bilmadim»ni', dict(t='bm', f=['vo', 'bm'], a='tap', go='bilm', n='no')), ('yashil rangda', dict(s='bilm', t='ok', f=['mano', 'vo'])),
+          ('«Keyingi»ni', dict(s='bilm', t='kn', f=['vo', 'kn']))]),
   dict(s='tamom', t='band', a='look',
        c='Ҳаммаси тугагач — «Бугунга тамом». Эртага яна шу ердан давом этасиз',
        r='Когда всё пройдено — «На сегодня всё». Завтра продолжите отсюда',
@@ -120,8 +128,8 @@ MAVZU = [
  ])),
  ('lugat', dict(nom='Луғат', nomr='Словарь', qadam=[
   dict(s='tamom', t='lugat', a='tap', go='lugat',
-       c='«Машқ» ичидаги «Луғат» — ўтган дарсларингизнинг ҳамма сўзлари шу ерда',
-       r='«Словарь» в разделе «Упражнение» — здесь все слова пройденных уроков',
+       c='«Луғат» ичидаги «Барча сўзлар» — ўтган дарсларингизнинг ҳамма сўзлари шу ерда',
+       r='«Все слова» в разделе «Словарь» — здесь все слова пройденных уроков',
        v="«Mashq» bo'limidagi «Lug'at»ni oching. O'tgan darslaringizdagi hamma so'z shu yerda jamlangan."),
   dict(s='lugat', t='sonlar', a='look',
        c='Тепадаги зина — ҳар поғонада нечта сўз борлиги',
@@ -201,8 +209,8 @@ MAVZU = [
          "to'g'ri topmaguningizcha.",
        b=[("to'g'ri javobni", dict(t='ok', f='qf')), ('Tashvishlanmang', dict(t='asos', f='qkz'))]),
   dict(s='easos', t='kd', a='look',
-       c='«Асосий тугади ✓» — дарс ўтилди, сўзлари «Машқ»га тушди',
-       r='«Основной пройден ✓» — урок пройден, слова попали в «Упражнение»',
+       c='«Асосий тугади ✓» — дарс ўтилди, сўзлари «Луғат»га тушди',
+       r='«Основной пройден ✓» — урок пройден, слова попали в «Словарь»',
        v="«Asosiy» savollarning hammasini yechib bo'lsangiz, «Asosiy tugadi» degan karta chiqadi. Bu dars o'tildi, uning so'zlari esa "
          "«Mashq»ga tushdi degani. Shundan keyin «Mustahkamlash» va «Chuqur» savollarini davom ettirasiz.",
        b=[('Shundan keyin', dict(t='dv'))]),
@@ -345,8 +353,8 @@ MAVZU = [
        b=[('yana bir marta', dict(t='nbosh', f='nav', a='tap', go='bkitob')), ("kitoblar ro'yxati", dict(s='bkitob', t='sb')),
           ('Birinchi kitob oxiridagi', dict(s='boxir', t='kn')), ('shu ishni', dict(s='boxir', t='kn', a='tap', go='bkitob2'))]),
   dict(s='bbosh', t='nav', a='look',
-       c='Пастда: «Машқ» — кунлик такрор, «Рейтинг» — баллар, «Грамматика», «Яна». Бу кўрсатма — тепадаги ⓘ да',
-       r='Внизу: «Упражнение» — повторение, «Рейтинг» — баллы, «Грамматика» — правила, «Ещё» — настройки. Этот показ — ⓘ сверху',
+       c='Пастда: «Луғат» — кунлик такрор, «Рейтинг» — баллар, «Грамматика», «Яна». Бу кўрсатма — тепадаги ⓘ да',
+       r='Внизу: «Словарь» — повторение, «Рейтинг» — баллы, «Грамматика» — правила, «Ещё» — настройки. Этот показ — ⓘ сверху',
        v="Pastdagi qolgan tugmalar: «Mashq» — kunlik takror, «Reyting» — ballaringiz, «Grammatika» — qoidalar va videolar, «Yana» — sozlamalar. "
          "Har birining o'z ko'rsatmasi bor. Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
        b=[('«Mashq»', dict(t='nmashq', f='nav')), ('«Reyting»', dict(t='nrey', f='nav')), ('«Grammatika»', dict(t='ngram', f='nav')),
@@ -427,8 +435,8 @@ MAVZU = [
        v="Ba'zi so'zlarning bir necha ma'nosi bor. Ular raqamlab yozilgan, shu darsda ishlatilgani esa «shu darsda» deb belgilangan.",
        b=[('shu darsda ishlatilgani', dict(t='hm', f='row'))]),
   dict(s='dl', t='bm3', f='r3', a='look',
-       c='Чапдаги белги — «билмайман»: босинг — сўз «билмайман» поғонасига ўтади ва «Машқ»да бошидан ўрганилади',
-       r='Значок слева — «не знаю»: нажмите — слово перейдёт на ступень «не знаю» и в «Упражнении» учится заново',
+       c='Чапдаги белги — «билмайман»: босинг — сўз «билмайман» поғонасига ўтади ва «Луғат»да бошидан ўрганилади',
+       r='Значок слева — «не знаю»: нажмите — слово перейдёт на ступень «не знаю» и в «Словаре» учится заново',
        v="Chapdagi belgi — «bilmayman» belgisi. So'zni unutgan bo'lsangiz, uni bosing: belgi qizaradi va so'z «bilmayman» pog'onasiga o'tadi, "
          "«Mashq»da u boshidan o'rganiladi. Qayta bossangiz, belgi olinadi.",
        b=[('uni bosing', dict(t='bm3', f='r3', a='tap', go='dlb1')), ('belgi qizaradi', dict(s='dlb1', t='bm3', f='r3')), ('Qayta bossangiz', dict(s='dlb1', t='bm3', f='r3', a='tap', go='dl'))]),
@@ -439,8 +447,8 @@ MAVZU = [
          "Pastda yopiq turgan «Avval o'rganilgan» bo'limida siz allaqachon biladigan so'zlar turadi. Uni bossangiz, ochiladi.",
        b=[('Pastda yopiq', dict(s='dlg2', t='lgo')), ('Uni bossangiz', dict(s='dlg2', t='lgo', a='tap', go='dlg3'))]),
   dict(s='dl', t='lq', a='look',
-       c='Қидирув — ўзбекча ёки арабча. Дарс ўтилгач сўзлар «Машқ»га ўзи тушади. Бу кўрсатма — қидирув ёнидаги ⓘ',
-       r='Поиск — по-русски или по-арабски. После урока слова попадут в «Упражнение». Показ — ⓘ у поиска',
+       c='Қидирув — ўзбекча ёки арабча. Дарс ўтилгач сўзлар «Луғат»га ўзи тушади. Бу кўрсатма — қидирув ёнидаги ⓘ',
+       r='Поиск — по-русски или по-арабски. После урока слова попадут в «Словарь». Показ — ⓘ у поиска',
        v="Tepadagi qidiruvga o'zbekcha yoki arabcha yozib, kerakli so'zni tez topasiz. Dars so'zlari darsni o'tganingizdan keyin «Mashq»ga o'zi tushadi. "
          "Bu ko'rsatmani qayta ko'rish uchun qidiruv yonidagi «i» belgisini bosing.",
        b=[("kerakli so'zni", dict(s='dlq', t='lq')), ('tez topasiz', dict(s='dlq', t='r')), ("Dars so'zlari", dict(s='dl', t='rows')),
@@ -576,6 +584,11 @@ RECT = """(q) => {
 # kirish so'ralmaydi (KORISH), tasodif har safar bir xil (savollar tartibi o'zgarmasin)
 BOSH = ("window.KORISH=true;(function(){var a=20261114;Math.random=function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);"
         "t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};})();")
+# 08.12.2026: so'z kartasi variantli — ssenariy to'g'ri variantni bilishi kerak. Sahifa kodiga tegilmaydi: `Takror` o'rnatilayotganda yarat() o'raladi,
+# har variant() natijasi window.__V da qoladi (i — to'g'ri variant raqami). Faqat shu brauzerda (rasm olishda).
+BOSH += ("(function(){var T;try{Object.defineProperty(window,'Takror',{configurable:true,enumerable:true,get:function(){return T;},set:function(v){T=v;"
+         "try{var y=v&&v.yarat;if(y&&!y.__q){v.yarat=function(){var E=y.apply(this,arguments),f=E&&E.variant;"
+         "if(f)E.variant=function(){var V=f.apply(E,arguments);window.__V=V;return V;};return E;};v.yarat.__q=1;}}catch(e){}}});}catch(e){}})();")
 
 
 def kirish():
@@ -592,6 +605,15 @@ def sahifa(br, tema, til, yol='{"d":{"1":{"b":90}}}', ls=None):
                         ''.join("try{localStorage.setItem(%s,%s)}catch(e){}" % (json.dumps(('ru-' if til == 'ru' else '') + k), json.dumps(v)) for k, v in (ls or {}).items()))
     ctx.route('**/api/**', lambda r: r.abort())
     return ctx.new_page()
+
+
+# 08.12.2026: so'z kartasidagi to'g'ri variant — window.__V (BOSH dagi o'ram) bo'yicha; harf turi kartasida (variant() dan o'tmaydi) __V yo'q —
+# birinchi variant bosiladi (xato bo'lsa so'z keyinroq qayta so'raladi; 1-dars so'zlarida bunday karta chiqmaydi).
+TOGRI_BELGI = """() => { const bs = [...document.querySelectorAll('#vo button')], V = window.__V;
+  if (!V || !V.ops || V.ops.length !== bs.length || !bs[V.i]) return false; bs[V.i].setAttribute('data-qol', 'to'); return true; }"""
+TOGRI_BOS = """() => { const bs = [...document.querySelectorAll('#vo button')], V = window.__V; window.__V = null;
+  if (!bs.length || bs[0].disabled) return false;
+  (V && V.ops && V.ops.length === bs.length && bs[V.i] ? bs[V.i] : bs[0]).click(); return true; }"""
 
 
 def takror_ochish(pg, U):
@@ -646,18 +668,32 @@ def ssenariy(br, U, tema, ish, til):
     takror_ochish(pg, U)
     ol('mashq', {'go': '#go', 'band': '*.mq-h', 'lugat': '.mq-bs', 'gr': '*.mq-gr', 'badge': '.q-nav a[href$="takror.html"] .i b'})      # 26.11.2026: bitta «Бугунги машқ» (23.11 dagi «Ўрганиш» / «Такрор» birlashdi)
     pg.click('#go')
-    ol('savol', {'soz': '.tq-c', 'ko': '#ko', 'gr': '.tq-gr'})
-    pg.click('#ko')
-    ol('javob', {'mano': '.tq-m', 'j1': '#j1', 'j0': '#j0'})
-    # mashg'ulot oxirigacha — hamma kartaga «Кўрсатиш» → «Билдим»
-    for _ in range(600):
-        pg.wait_for_timeout(120)
-        if pg.query_selector('#ko'): bos(pg, '#ko'); pg.wait_for_timeout(120)
-        if pg.query_selector('#j1'): bos(pg, '#j1'); continue
-        if not pg.query_selector('#ko'): break
+    # 08.12.2026: variantli karta. 1-so'z — to'g'ri variant bosiladi («javob»: yashil, karta aylangan; to'g'ridan keyin 1,5 s da o'zi o'tib
+    # ketmasin — shu vaqtga qo'yilgan taymer rasm olinguncha ushlab turiladi), 2-so'z — «Билмадим» («bilm»), qolgani — to'g'ri variant.
+    pg.wait_for_selector('#vo button')
+    assert pg.evaluate(TOGRI_BELGI), '«Бугунги машқ»: to`g`ri variant topilmadi (window.__V yo`q)'
+    ol('savol', {'soz': '.tq-c', 'vo': '#vo', 'to': '#vo [data-qol=to]', 'bm': '#bm', 'gr': '.tq-gr'})
+    pg.evaluate("window.__st=window.setTimeout;window.setTimeout=function(f,ms){if(ms===1500||ms===1000)return 0;return window.__st.apply(window,arguments);}")
+    pg.click('#vo [data-qol=to]'); pg.wait_for_selector('#vo button.ok')
+    assert pg.evaluate("document.querySelector('#vo [data-qol=to]').classList.contains('ok')"), '«Бугунги машқ»: bosilgan variant to`g`ri emas'
+    ol('javob', {'mano': '*#kk .tq-sl .tq-2 > div', 'ok': '#vo button.ok', 'vo': '#vo', 'soz': '.tq-c', 'kn': '#kn'}, 1700)   # 1,45 s — «+10» uchib ketguncha
+    pg.evaluate("window.setTimeout=window.__st")
+    pg.click('#kn'); pg.wait_for_selector('#vo button:not([disabled])')
+    ol('savol2', {'soz': '.tq-c', 'vo': '#vo', 'bm': '#bm'})
+    pg.click('#bm'); pg.wait_for_selector('#vo button.ok')
+    ol('bilm', {'mano': '*#kk .tq-sl .tq-2 > div', 'ok': '#vo button.ok', 'vo': '#vo', 'kn': '#kn'}, 1100)
+    pg.click('#kn')
+    # mashg'ulot oxirigacha — har kartada to'g'ri variant («Билмадим» bosilgan so'z oxirida qayta so'raladi — u ham to'g'ri topiladi)
+    for _ in range(900):
+        pg.wait_for_timeout(110)
+        if pg.query_selector('#kn'): bos(pg, '#kn'); continue
+        if pg.query_selector('#vo button:not([disabled])'):
+            if not pg.evaluate(TOGRI_BOS): pg.wait_for_timeout(150)
+            continue
+        if pg.query_selector('#go') or pg.query_selector('.mq-h'): break
     pg.wait_for_timeout(700); pg.evaluate('scrollTo(0,0)')
     ol('tamom', {'band': '.mq-h', 'lugat': '.mq-bs'})
-    pg.click('.mq-lg'); pg.wait_for_timeout(1000)
+    pg.click('.mq-bs'); pg.wait_for_timeout(1000)                # 08.12.2026: «Барча сўзлар» qatori (avvalgi «Луғат» kartasi .mq-lg)
     # 27.11.2026 (zarblar): avval ✓ dan oldingi ekran; سَلَامٌ (shakli yo'q) qatori belgilanadi — ✓ uning ustida bosiladi
     assert pg.evaluate("""() => { const r = [...document.querySelectorAll('.lg-r')].find(e => e.textContent.includes('سَلَام'));
         if (!r) return false; r.setAttribute('data-qol', 's'); return true; }"""), 'Луғат: سَلَامٌ topilmadi'

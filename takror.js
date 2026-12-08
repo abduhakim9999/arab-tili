@@ -146,7 +146,48 @@ function vMatn(r) {
   var u = ((r.tur === 'fel' ? r.uz : (r.km || r.uz)) || [])[0] || '';
   return (u.match(/(^|[\s;,])\d+\./g) || []).length > 1 ? u : u.replace(/^\d+\.\s*/, '');
 }
-function bolak(u) {                                       /* bitta ma'no satri → solishtiriladigan bo'laklar (qismlar() bilan bir xil) */
+/* ---- OLMOSH variantlari (08.12.2026, `ish/variant-aniq`; foydalanuvchi skrinshoti — «...هَا» kartasi, gapi «…أَدْرُسُ فِيهَا…», variantlar
+   «у(нда)», «улар(нинг)», «сиз(га)», «улар иккови»: «shu yerni yaxshilash imkoni bormi» → taklif → «Mendagilardan kelib chiqib tuzat va ko'rsat»).
+   Bog'langan olmosh kartasida ma'no gapga mos (26.11.2026: qavsdagi qo'shimcha matn bo'yicha — «у(нда)» ← فِيهَا). Chalg'ituvchilar esa o'z
+   yozuvidagi qo'shimcha bilan chiqardi («улар(нинг)», «сиз(га)») — gapdagi jar harfiga qarab, olmoshni bilmasdan ham topsa bo'lardi. Endi:
+     - chalg'ituvchi olmosh TO'G'RI JAVOBNING qo'shimchasi va uslubida ko'rsatiladi: «у(нда)» → «улар(да)», «сиз(да)», «улар иккови(да)»;
+       «сенинг ...» → «менинг ...», «унинг ...»; qo'shimchasiz «мен» → «у», «улар». To'g'ri javob matni o'zgarmaydi (lug'atdagidek);
+     - olmoshning «kimligi» — asosi + jinsi: «у» музаккар (ـهُ) va «у» муаннас (ـهَا) — ikki xil javob (jins belgisi tugmada ko'rinadi).
+       Shuning uchun EGIZAGI (asosi bir, jinsi boshqa: ـهَا ↔ ـهُ, ـكَ ↔ ـكِ) doim variantlarda — eng ko'p adashtiriladigani shu; avval u
+       «ma'nosi bir xil» deb umuman chiqmasdi. Asosi bir va jinsi ajratmaydigan juft (ـِي ↔ ـنِي) — bitta javob, birga chiqmaydi;
+     - olmosh kartasiga olmosh bo'lmagan «zamir» yozuvi («...مَا — зоида ҳарфи») variant bo'lmaydi.
+   Ruscha rejimda (yozuvda `uzA` bor) ma'no tayyor ruscha («вы; вас, вам») — matn o'zgartirilmaydi; egizak qoidasi ishlaydi (asos va jins —
+   o'zbekcha asldan). Matn — yarat().variant natijasida `mt` (variantlar tartibida); sahifa shuni chizadi (takror.html sozV). */
+var OLM = ['улар иккови', 'сиз иккингиз', 'сизлар', 'улар', 'мен', 'сен', 'биз', 'сиз', 'у'];
+var OLK = { 'ни': 'n', 'и': 'n', 'нинг': 'g', 'инг': 'g', 'га': 'd', 'нга': 'd', 'да': 'l', 'нда': 'l', 'дан': 'c', 'ндан': 'c' };
+var OLQ = { n: ['ни', 'ни', 'и'], g: ['нинг', 'нинг', 'инг'], d: ['га', 'нга', 'га'], l: ['да', 'нда', 'да'], c: ['дан', 'ндан', 'дан'] };   /* [odatdagi, «у», «мен» / «сен»] */
+function olmQ(b, q) { return OLQ[q][b === 'у' ? 1 : b === 'мен' || b === 'сен' ? 2 : 0]; }
+/* ma'no satri → { b: asos («у»), q: kelishik ('' | n | g | d | l | c), u: uslub ('q' — qavsli «у(нда)», 't' — to'liq «унинг», '' — qo'shimchasiz),
+   j: jins ('' | мз | мн | ik), oxir: « ...» } yoki null (olmosh emas). Birinchi bo'lak (vergulgacha) — olmosh; qolgani («, сиз иккингиз») — izoh. */
+function vOlmosh(t) {
+  var j = '', s = String(t || '').replace(/^\d+\.\s*/, '').replace(/\(([^()]*?)[\s.,…]*(мз|мн)(?:\s*,\s*(мн))?\)/g, function (z, p, a, b) {
+    j = b || (j && j !== a) ? 'ik' : a;                    /* «(мз)», «(га.мз)», «(... .мз, мн)» — jins olinadi, qavsdagi qo'shimcha qoladi */
+    return p ? '(' + p + ')' : '';
+  });
+  var bosh = s.split(/[,;]/)[0].replace(/\s+/g, ' ').trim().toLowerCase(), ox = /\s*(?:\.{2,}|…)$/.exec(bosh), b = '', q = '', u = '', i, k;
+  if (ox) bosh = bosh.slice(0, ox.index);
+  var m = /^(.+?)\s*\(([^()]+)\)$/.exec(bosh);
+  if (m) { b = m[1]; q = OLK[m[2].trim()]; u = 'q'; if (!q || OLM.indexOf(b) < 0) return null; }
+  else if (OLM.indexOf(bosh) >= 0) b = bosh;
+  else {
+    for (i = 0; i < OLM.length && !b; i++) for (k in OLQ) if (OLM[i] + olmQ(OLM[i], k) === bosh) { b = OLM[i]; q = k; u = 't'; break; }
+    if (!b) return null;
+  }
+  return { b: b, q: q, u: u, j: j, oxir: ox ? ' ...' : '' };
+}
+function olmR(r) {                                         /* lug'at yozuvi → olmosh (asos va jins o'zbekcha matndan: ruschada — `uzA`) */
+  return r && r.tur === 'zamir' ? vOlmosh(r.uzA ? r.uzA[0] : vMatn(r)) : null;
+}
+function olmBir(a, b) { return a.b === b.b && (!a.j || !b.j || a.j === b.j || a.j === 'ik' || b.j === 'ik'); }   /* bitta javob: asosi bir, jinsi ajratmaydi */
+function olmYoz(p, n) {                                    /* p olmoshi n (to'g'ri javob) ning kelishigi va uslubida; jinsi — o'ziniki */
+  return p.b + (!n.q ? '' : n.u === 't' ? olmQ(p.b, n.q) : '(' + olmQ(p.b, n.q) + ')') + n.oxir + (p.j ? ' (' + (p.j === 'ik' ? 'мз, мн' : p.j) + ')' : '');
+}
+function bolak(u) {                                      /* bitta ma'no satri → solishtiriladigan bo'laklar (qismlar() bilan bir xil) */
   var o = [];
   String(u || '').replace(/\([^()]*\)/g, ' ').split(/(?:^|\s)\d+\.\s*|[;,]/).forEach(function (q) {
     q = q.toLowerCase().replace(/\.{2,}|…|[«»"!?]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -362,7 +403,8 @@ function yarat(o) {
     }
 
     /* ---- VARIANTLAR (08.12.2026) ----
-       variant(karta, soni) → { ops: [lug'at yozuvlari], i: to'g'risining o'rni, arab: variantlar arabchami } yoki null (variant topilmadi).
+       variant(karta, soni) → { ops: [lug'at yozuvlari], i: to'g'risining o'rni, arab: variantlar arabchami, mt: [ko'rsatiladigan matnlar] — faqat
+       olmosh kartasida (tepada «OLMOSH variantlari»; bo'lmasa — vMatn) } yoki null (variant topilmadi).
        Kartalar: a / o — variantlar ma'no (vMatn), u — arabcha so'z (r.ar). Shakl kartasi (s — harf turi) variantlarini sahifa o'zi tuzadi.
        TO'G'RI JAVOB BITTA bo'lishi shart — shuning uchun chalg'ituvchi:
          - shu so'zning oilasidan emas (asl / ay bo'yicha bitta so'z, harakatsiz yozilishi bir xil yozuvlar) va shakllari kesishmaydi
@@ -390,7 +432,7 @@ function yarat(o) {
         var t = vMatn(r), y = yalangA(r.ar);
         if (!t || !y) return;
         var q = bolak(t);
-        VB.hov.push({ r: r, t: t, n: vNorm(t), q: q, w: vSoz(q), y: y, sh: vShakl(r), s: vSinf(r), ms: manosizR(r), qv: /\(/.test(t) });
+        VB.hov.push({ r: r, t: t, n: vNorm(t), q: q, w: vSoz(q), y: y, sh: vShakl(r), s: vSinf(r), ms: manosizR(r), qv: /\(/.test(t), ol: olmR(r) });
       });
       return VB;
     }
@@ -410,9 +452,12 @@ function yarat(o) {
       rnd = rnd || Math.random; soni = soni || 4;
       var V = vIndeks(), r = c.n.r, arab = c.tur === 'u', s0 = vSinf(r), y0 = yalangA(r.ar), tart = VSINF[s0];
       var oz = {}, TQ = {}, SH = {};                        /* so'zning o'z oilasi, hamma ma'no bo'laklari, hamma shakllari */
+      var P0 = arab ? null : olmR(r);                        /* olmosh kartasi (tepada «OLMOSH variantlari») */
       c.n.m.concat([r]).forEach(function (x) {
+        var fx = String(x.asl || x.id);
         vOila(x).forEach(function (z) {
           if (oz[z.id]) return;
+          if (P0 && String(z.asl || z.id) !== fx) { var pz = olmR(z); if (pz && !olmBir(P0, pz)) return; }   /* faqat harakatsiz yozilishi bir xil BOSHQA olmosh (ـكَ ↔ ـكِ) — oila emas, egizak; `asl` bo'yicha bitta so'z (ـِي 1- va 2-darsda) — oila */
           oz[z.id] = 1;
           hamQism(z).forEach(function (p) { TQ[p] = 1; });
           vShakl(z).forEach(function (f) { SH[f] = 1; });
@@ -423,22 +468,33 @@ function yarat(o) {
       function yaqin(d, a1, a2, a3) { return d === r.d ? a1 : kitobD[d] === kitobD[r.d] ? (Math.abs(d - r.d) <= 2 ? a2 : a3) : 0; }
       var nom = [];
       V.hov.forEach(function (h) {
-        var x = h.r, i, b;
+        var x = h.r, i, b, po = P0 ? h.ol : null;
         if (oz[x.id]) return;
-        for (i = 0; i < h.sh.length; i++) if (SH[h.sh[i]]) return;                 /* shakli kesishadi */
-        if (arab) { var oq = vOilaQ(x); for (b in TQ) if (oq[b]) return; }           /* bu so'z ham shu ma'noni beradi */
-        else { for (i = 0; i < h.q.length; i++) if (TQ[h.q[i]]) return; if (vOzak(h.w, W0)) return; }   /* bu ma'no shu so'zning ma'nolaridan biri yoki o'zakdoshi */
+        if (po) { if (olmBir(P0, po)) return; }                                      /* olmosh ↔ olmosh: javob — asos + jins (shakl va ma'no bo'lagi emas) */
+        else {
+          if (P0 && h.s === 'z') return;                                             /* olmosh kartasiga olmosh bo'lmagan «zamir» yozuvi — variant emas */
+          for (i = 0; i < h.sh.length; i++) if (SH[h.sh[i]]) return;                 /* shakli kesishadi */
+          if (arab) { var oq = vOilaQ(x); for (b in TQ) if (oq[b]) return; }           /* bu so'z ham shu ma'noni beradi */
+          else { for (i = 0; i < h.q.length; i++) if (TQ[h.q[i]]) return; if (vOzak(h.w, W0)) return; }   /* bu ma'no shu so'zning ma'nolaridan biri yoki o'zakdoshi */
+        }
         var si = tart.indexOf(h.s), b_ = si ? -30 - 5 * si : 0, ox = vOxsh(y0, h.y);
+        if (po && po.b === P0.b) b_ += 100;                                          /* egizagi (asosi bir, jinsi boshqa) — doim variantlarda */
         if (arab) b_ += 6 * ox + (faol[x.d] || akt[x.id] ? 2.5 : 0) + yaqin(x.d, 2, 1.5, 0.5) + rnd() * 2.5;
         else b_ += 3 * ox + yaqin(x.d, 3, 2, 1) - Math.min(3, Math.abs(h.t.length - l0) / 6) + (h.qv === qv0 ? 0.5 : 0) + (ms0 && h.ms ? 10 : 0) + rnd() * 3;
         if (s0 === 'i' && h.s === 'i') b_ += ((x.mn ? 1 : 0) === sf0 ? 1 : 0) + ((x.jam && x.jam.length ? 1 : 0) === jm0 ? 0.5 : 0);
         nom.push({ h: h, b: b_ });
       });
       nom.sort(function (p, q) { return q.b - p.b; });
-      var ol = [], QQ = {}, NN = {}, YY = {}, i, j, ok;
+      var ol = [], QQ = {}, NN = {}, YY = {}, PP = [], i, j, ok;
       NN[vNorm(t0)] = 1; bolak(t0).forEach(function (p) { QQ[p] = 1; });
       for (i = 0; i < nom.length && ol.length < soni - 1; i++) {
-        var h = nom[i].h;
+        var h = nom[i].h, po = P0 ? h.ol : null;
+        if (po) {                                              /* olmoshlar o'zaro: asosi bir va jinsi ajratmaydigan ikkitasi birga chiqmaydi */
+          for (ok = true, j = 0; ok && j < PP.length; j++) if (olmBir(PP[j], po)) ok = false;
+          if (!ok) continue;
+          PP.push(po); ol.push(h.r);
+          continue;
+        }
         ok = arab || !NN[h.n];
         for (j = 0; ok && j < h.sh.length; j++) if (YY[h.sh[j]]) ok = false;
         if (!arab) for (j = 0; ok && j < h.q.length; j++) if (QQ[h.q[j]]) ok = false;
@@ -449,7 +505,9 @@ function yarat(o) {
       if (!ol.length) return null;
       var ops = [r].concat(ol), t;
       for (i = ops.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); t = ops[i]; ops[i] = ops[j]; ops[j] = t; }
-      return { ops: ops, i: ops.indexOf(r), arab: arab };
+      var V1 = { ops: ops, i: ops.indexOf(r), arab: arab };
+      if (P0 && !r.uzA) V1.mt = ops.map(function (x) { var p = x === r ? null : olmR(x); return p ? olmYoz(p, P0) : vMatn(x); });   /* chalg'ituvchi olmoshlar — to'g'ri javobning qo'shimchasida (ruschada — o'z matni) */
+      return V1;
     }
 
     return {

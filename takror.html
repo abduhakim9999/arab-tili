@@ -197,6 +197,15 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-vo button{justify-content:center;min-height:56px;padding:5px 12px;text-align:center;transition:opacity .2s,border-color .15s,background-color .15s}
 .tq-o.tq-vo button .uz{padding:5px 0;text-align:center;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
 .tq-vo button b{font-size:27px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+/* 08.12.2026 (ish/variant-aniq; foydalanuvchi skrinshoti: «shu yerni yaxshilash imkoni bormi» → «tuzat va ko'rsat»): jins belgisi (.tq-vj; jinsV)
+   hamma variantda BIR XIL joyda: ikki ustunda (.k2) — doim ma'no ostida, alohida qatorda; bir ustunda — ma'no yonida (qator keng — sig'adi; ostiga
+   tushirilsa past ekranda to'rtinchi variant pastki tasma ostida qolardi). Avval ikki ustunda yonida turib, sig'masagina pastga tushardi — bitta
+   variant (skrinshotda — to'g'risi) ko'rinishi bilan ajralib qolardi. «музаккар ва муаннас» ikki ustunda tugmadan chiqib ketardi — endi ikki
+   alohida belgi (360 px da bir qatorda; torroq ekranda ikki qatorga tushadi, tugmadan chiqmaydi) */
+.tq-vo.k2 button{padding:5px 8px}
+.tq-vo button .uz .tq-vj{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:3px;margin-left:8px;vertical-align:2px}
+.tq-vo.k2 button .uz .tq-vj{display:flex;margin:5px 0 0}
+.tq-vo button .uz .tq-vj .jn{margin:0;vertical-align:0;font-size:11.5px;line-height:1.6;padding:0 6px;letter-spacing:0}
 .tq-vo button:active:not(:disabled){transform:scale(.985)}
 .tq-vo button:disabled{cursor:default}
 .tq-vo.tg button:not(.ok):not(.no)>*{opacity:.45}
@@ -1061,6 +1070,13 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       return esc(a) + ' ' + jnC(j.g) + esc(z);
     }).join('');
   }
+  /* 08.12.2026 (ish/variant-aniq): variant tugmasida jins belgisi DOIM ma'no ostida, alohida qatorda — hamma variantda bir xil ko'rinish
+     («музаккар ва муаннас» — ikki belgi; CSS .tq-vj). Bitta ma'noda ikki xil jins (kam) yoki belgi yo'q — avvalgidek (jinsH) */
+  function jinsV(s) {
+    var j = jinsAj(s);
+    if (!j.g) return jinsH(s);
+    return esc(j.t.replace(/[\s;,]+$/, '')) + '<span class="tq-vj">' + (j.g === 'ik' ? jnC('мз') + jnC('мн') : jnC(j.g)) + '</span>';
+  }
   function manoT(r) { return mano1(r).replace(/\s*\([^()]*(?:ҳарфи|частица)[^()]*\)/g, '').replace(/\s*-\s*[^()]*(?:ҳарфи|частица).*$/, ''); }   /* harf ma'nosi — turi yozilmagan holda (ruschada «(частица джарр)») */
   function yalang(x) { return plain(x).replace(/[.\sـ؟?]/g, ''); }
   function sof(x) { return x.replace(/\((мз|мн)\)/g, '').replace(/\s+/g, ' ').trim().toLowerCase(); }
@@ -1188,11 +1204,15 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     qD = Math.max(qD, qT - qol);
     if (qD + qol > qT) qT = qD + qol;
     qW = qT ? Math.round(qD * 100 / qT) : 0;
-    var bosh_ = '<div class="tq-st"><button id="yop" aria-label="Ёпиш">✕</button><button id="orq" aria-label="Олдинги карта"' + (TAR.length ? '' : ' disabled') + '>' + ORQ + '</button>' +
-      '<div class="tq-pr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + qW +
-      '"><i id="qpi" style="width:' + eski + '%"></i></div><span aria-label="Бажарилди">' + qD + ' / ' + qT + '</span></div>';
-    /* 26.11.2026 (C chizma): qaysi guruh ketayapti va undan nechtasi bajarildi; guruh almashsa sanoq yangidan (umumiy sanoq kabi orqaga qaytmaydi) */
+    /* 08.12.2026 (ish/variant-aniq; foydalanuvchi skrinshoti — «4 / 112» ostida «4 / 91»; taklif: «tepada faqat chiziq qolsin, son faqat guruh
+       nomi yonida» → «tuzat»): ustma-ust ikki «N / M» chalkashtirardi. Guruh qatori bor paytda umumiy son yozilmaydi — umumiy yo'lni chiziq
+       ko'rsatadi (soni — aria-valuetext da), son esa bitta: guruh yonida («Бугунги машқ» kartasidagi guruh sonlari bilan bir xil). Guruhsiz
+       holatda (bo'lsa) — avvalgidek umumiy son */
     var g = bgx && x.gr;
+    var bosh_ = '<div class="tq-st"><button id="yop" aria-label="Ёпиш">✕</button><button id="orq" aria-label="Олдинги карта"' + (TAR.length ? '' : ' disabled') + '>' + ORQ + '</button>' +
+      '<div class="tq-pr" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + qW + '" aria-valuetext="' + qD + ' / ' + qT +
+      '"><i id="qpi" style="width:' + eski + '%"></i></div>' + (g ? '' : '<span aria-label="Бажарилди">' + qD + ' / ' + qT + '</span>') + '</div>';
+    /* 26.11.2026 (C chizma): qaysi guruh ketayapti va undan nechtasi bajarildi; guruh almashsa sanoq yangidan (umumiy sanoq kabi orqaga qaytmaydi) */
     if (g) {
       var gq = bgx.gr[g] || 0;
       /* 26.11.2026: har guruh o'z sanog'ini saqlaydi — oxirgi qaytariqlarda guruhlar almashib kelsa ham «0 / N»dan boshlanmaydi;
@@ -1534,9 +1554,13 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      «Арабчаси?» (bo'lmasa «Маъноси?»), 4 variant; «Мустаҳкамга чиқади» (21 kun) — o'shaning o'zi 6 variant bilan. */
   function sozV(bosh_, kh, V, yon, n, t) {
     var uz = V.ops.length > 4 ? 34 : 20;                /* qisqa variantlar — ikki ustun (6 variantda ikki qatorga sig'adigani ham: bir ustunda ekrandan chiqib ketardi) */
-    var k2 = V.arab || V.ops.every(function (o) { return Takror.vMatn(o).length <= uz; });
+    /* 08.12.2026 (ish/variant-aniq): olmosh kartasida chalg'ituvchilar matni — V.mt (to'g'ri javobning qo'shimchasida: «у(нда)» → «улар(да)»;
+       takror.js «OLMOSH variantlari»). Ikki ustun — belgisiz matn uzunligi bo'yicha (jins belgisi ikki ustunda ostida — kenglik olmaydi);
+       belgili variantda matn bir qatorga sig'sin — 16 belgigacha (4 variantda; avvalgi «belgisi bilan 20» ga yaqin) */
+    var mt = V.arab ? [] : V.ops.map(function (o, i) { return V.mt ? V.mt[i] : Takror.vMatn(o); });
+    var k2 = V.arab || mt.every(function (m) { var j = jinsAj(m); return j.t.length <= (j.g && V.ops.length <= 4 ? 16 : uz); });
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="vo">' + V.ops.map(function (o, i) {
-      return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">\u2063' + jinsH(Takror.vMatn(o)) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
+      return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">\u2063' + jinsV(mt[i]) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
     }).join('') + '</div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмадим</button>');
     sigdir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);

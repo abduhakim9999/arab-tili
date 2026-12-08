@@ -88,6 +88,13 @@ import subprocess
 _ib = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ibora_tekshir.py')], capture_output=True, text=True)
 if _ib.returncode:
     X.append(_ib.stdout.strip())
+# takror kartasidagi gap tarjimasida so'z ma'nosi belgilanadi (src/build/karta-gap.json; docs/qoidalar/lugat.md 4a; 08.12.2026)
+try:
+    _kt = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karta_tarjima_tekshir.js')], capture_output=True, text=True)
+    if _kt.returncode:
+        X.append(_kt.stdout.strip())
+except FileNotFoundError:
+    print("ogohlantirish: node yo'q — karta tarjimasi tekshirilmadi")
 if X:
     print("data/ XATO:"); [print('  -', x) for x in X]
     print("Yechim: python3 src/build/ajrat.py (repo ildizidan), keyin qayta joylash.")

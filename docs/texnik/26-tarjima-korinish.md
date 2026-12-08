@@ -4,7 +4,7 @@ Foydalanuvchi: lug'aviy (o'rganish uchun qulay) va ma'noli (chiroyli) tarjima; k
 
 ## Fayllar
 - `tarjima3.js` — umumiy kod (dars sahifasida `tarkib3.js` dan keyin ulanadi). Ma'lumot: `TR` (ustoz tarjimasi), `window.SX` (sinxron bo'laklar), `window.SZ` (har so'zning shu matndagi ma'nosi; yo'q so'zda — `D` 4-maydoni).
-- `src/build/sinxron/N.json` — manba: `{"sx": {"gap": [[[so'z indekslari], "o'zbekcha", "vazifasi"], …]}, "sz": {"gap": ["so'zning matndagi ma'nosi", …]}}`; `{…}` — bog'lovchi (qalin, `.sx-b`; vazifa boshida arabcha harf «فَـ · сабаб» — `vaz()`, `.sx-h`), `[…]` — qo'shilgan so'z, `(…)` — izoh.
+- `src/build/sinxron/N.json` — manba: `{"sx": {"gap": [[[so'z indekslari], "o'zbekcha", "vazifasi"], …]}, "sz": {"gap": ["so'zning matndagi ma'nosi", …]}}`; `{…}` — bog'lovchi (qalin, `.sx-b`; vazifa boshida arabcha harf «فَـ · сабаб» — `vaz()`, `.sx-h`), `[…]` — qo'shilgan so'z, `(…)` — izoh. `sz` da `{…}` — rangli qo'shimcha (`bez(g, k, kh)` → `b.tjs[data-hk][data-q]`; `data-q`: `m` — `.q3m`, `b` — birinchi `.q3` (`{…<}`, jar guruhida oddiy `{…}` — harf so'zi), `o` — oxirgi `.q3` (`{…>}`); rangni `rang()` `.q3` dan oladi; qoida — `docs/qoidalar/tarjima.md` 4, 08.12.2026).
 - `src/build/sinxron_tekshir.py N [--yoz]` — tekshiruv (bo'laklar hamma so'zni tartib bilan, takrorsiz qamraydi; kamida 2 bo'lak; qavs jufti; `sz` — gapdagi so'zlar soniga teng) va `N.html` ga `<script>window.SX=…;window.SZ=…</script><script src="tarjima3.js">` qo'yish (qayta ishga tushirsa — almashtiradi).
 - `sw.js` FILES ga `tarjima3.js` qo'shildi; ruscha tugma matni — `src/ru/lugat-qobiq.txt`.
 

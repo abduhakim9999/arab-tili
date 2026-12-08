@@ -122,11 +122,27 @@
   /* o'zbekchada aytilmaydigan yashirin so'z (كَائِنٌ، مَوْجُودٌ، اِسْتَقَرَّ…) — tagida ma'no yo'q, faqat o'rni (07.12.2026, foydalanuvchi: A;
      qoida — docs/qoidalar/tarjima.md 4: ma'no faqat o'zbekcha tarjimada o'sha so'z bo'lsa) */
   /* guruh tagidagi qo'shimcha — o'sha jar harfining rangida */
+  /* rangli qo'shimcha: data-q — m (asosiy bo'lak, .q3m), b (boshdagi bo'lak — jar harfi), o (oxirgi bo'lak — olmosh) */
   function rang() {
     [].forEach.call(tx.querySelectorAll('.tjs'), function (b) {
       var h = tx.querySelector('.ws span[data-i="' + b.getAttribute('data-hk') + '"]'); if (!h) return;
-      var q = h.querySelector('.q3') || h; b.style.color = getComputedStyle(q).color;
+      var qs = h.querySelectorAll('.q3'), sel = b.getAttribute('data-q');
+      var q = sel == 'o' ? qs[qs.length - 1] : sel == 'b' ? qs[0] : (h.querySelector('.q3m') || qs[0]);
+      b.style.color = getComputedStyle(q || h).color;
     });
+  }
+  /* ma'nodagi {…} — arabcha holatni bildiradigan o'zbekcha qo'shimcha, so'z rangida (08.12.2026, foydalanuvchi: «o'zbekcha so'zlarni ham tarkib
+     bo'yicha ranglariga moslashsa» → faqat qo'shimcha → «o'zbekcha ifodalasa bo'ladiganlarini qilamiz»): {ни} — asosiy bo'lak rangi,
+     {дан<} — boshdagi jar harfi (بِ، لِ، مِنْ…), {им>} — oxiridagi olmosh; jar guruhida oddiy {га} — jar harfi so'zining rangi */
+  function bez(g, k, kh) {
+    var o = '', re = /\{([^}]*)\}/g, m, i = 0;
+    while ((m = re.exec(g))) {
+      o += esc(g.slice(i, m.index)); i = re.lastIndex;
+      var t = m[1], z = t.slice(-1), sel = 'm', key = k;
+      if (z == '<' || z == '>') { t = t.slice(0, -1); sel = z == '<' ? 'b' : 'o' } else if (kh) { key = kh; sel = 'b' }
+      o += '<b class="tjs" data-hk="' + key + '" data-q="' + sel + '">' + esc(t) + '</b>';
+    }
+    return o + esc(g.slice(i));
   }
   /* «Синхрон»: arabcha bo'lak — tagida o'zbekchasi, keyingi bo'lak — tagida o'zbekchasi …, oxirida to'liq tarjima (.tr)
      (07.12.2026, foydalanuvchi: «har gapni tagida bo'lgan yaxshimasmi sinxron tarjima?» → «Qil»; raqamlar olib tashlandi).
@@ -180,11 +196,11 @@
         if (!nx || np[0] != p[0] || nx.parentNode != s.parentNode) return;
         var ng = SZ[np[0]] && SZ[np[0]][+np[1]] != null ? SZ[np[0]][+np[1]] : (soz(nk)[3] || '').replace(/^!/, '');
         olingan[nk] = 1;
-        guruh([s, nx], esc(ng).replace(/\{([^}]*)\}/g, '<b class="tjs" data-hk="' + k + '">$1</b>'));
+        guruh([s, nx], bez(ng, nk, k));
         return;
       }
       if (!g) return;
-      var e = document.createElement('span'); e.className = 'tjg'; e.textContent = g.replace(/[{}]/g, ''); s.appendChild(e);
+      var e = document.createElement('span'); e.className = 'tjg'; e.innerHTML = bez(g, k); s.appendChild(e);
     });
     /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {

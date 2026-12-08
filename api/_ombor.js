@@ -78,4 +78,4 @@ function ip(req) {
   return x.split(',')[0].trim() || 'nomalum';
 }
 
-module.exports = { bor: bor, ol: ol, yoz: yoz, chegara: chegara, ip: ip };
+module.exports = { bor: bor, ol: ol, yoz: yoz, chegara: chegara, ip: ip, xesh: xesh };

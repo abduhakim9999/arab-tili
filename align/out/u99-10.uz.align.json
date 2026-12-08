@@ -2,51 +2,41 @@
 {
 "text": "Ular",
 "start": 0.04,
-"end": 0.28
+"end": 0.32
 },
 {
 "text": "ana",
-"start": 0.4,
-"end": 0.56
+"start": 0.5,
+"end": 0.64
 },
 {
 "text": "shu",
-"start": 0.62,
-"end": 0.7
+"start": 0.72,
+"end": 0.82
 },
 {
 "text": "sohalarda",
-"start": 0.78,
-"end": 1.32
+"start": 0.9,
+"end": 1.48
 },
 {
 "text": "ijod",
-"start": 1.38,
-"end": 1.62
+"start": 1.6,
+"end": 1.88
 },
 {
-"text": "qilayotgan,",
-"start": 1.66,
-"end": 2.24
-},
-{
-"text": "yangilik",
-"start": 2.48,
-"end": 2.96
-},
-{
-"text": "yaratayotgan",
-"start": 3.0,
-"end": 3.62
+"text": "qilayotgan",
+"start": 1.92,
+"end": 2.42
 },
 {
 "text": "kishilarga",
-"start": 3.7,
-"end": 4.16
+"start": 2.5,
+"end": 2.98
 },
 {
 "text": "beriladi.",
-"start": 4.22,
-"end": 4.82
+"start": 3.04,
+"end": 3.72
 }
 ]

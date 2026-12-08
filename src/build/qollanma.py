@@ -73,16 +73,16 @@ MAVZU = [
        v="Хато qilsangiz, qo'rqmang, qilgan mehnatingiz yo'qolmaydi. «Bilaman»dagi so'z bir pog'ona pastga tushadi, lekin ikki chizig'i saqlanib qoladi. «O'rganyapman»dagi so'z esa hisobni boshidan boshlaydi.",
        b=[('«Bilaman»dagi', dict(ch='x1')), ("ikki chizig'i", dict(ch='x2')), ("«O'rganyapman»dagi", dict(ch='x3'))]),
   dict(s='mashq', t='go', f='band', a='look',
-       c='Ҳар куни «Машқ» бўлимида «Бугунги машқ»ни ишланг — керакли сўзлар ўзи шу ерга тушади',
-       r='Каждый день в разделе «Упражнение» проходите «Упражнение на сегодня» — нужные слова сами попадают сюда',
-       v="Demak, har kuni bitta ish: «Mashq» bo'limidagi «Bugungi mashq»ni ishlash. Kerakli so'zlarni dastur o'zi tanlab beradi.",
+       c='Ҳар куни «Луғат» бўлимида «Бугунги машқ»ни ишланг — керакли сўзлар ўзи шу ерга тушади',
+       r='Каждый день в разделе «Словарь» проходите «Упражнение на сегодня» — нужные слова сами попадают сюда',
+       v="Demak, har kuni bitta ish: «Lug'at» bo'limidagi «Bugungi mashq»ni ishlash. Kerakli so'zlarni dastur o'zi tanlab beradi.",
        b=[('Kerakli', dict(t='gr', f='band'))]),
  ])),
  ('takror', dict(nom='Такрорлаш', nomr='Повторение', keyingi='lugat', qadam=[
   dict(s='bosh', t='mashq', f='nav', a='tap', go='mashq',
-       c='«Машқ»ни босинг. Устидаги сон — бугунги машқлар',
-       r='Нажмите «Упражнение». Число над ним — задания на сегодня',
-       v="Pastdagi «Mashq» tugmasini bosing. Ustidagi kichik raqam bugun nechta so'z sizni kutayotganini ko'rsatadi.",
+       c='Пастдаги «Луғат»ни босинг. Устидаги сон — бугунги сўзлар',
+       r='Нажмите «Словарь». Число над ним — слова на сегодня',
+       v="Pastdagi «Lug'at» tugmasini bosing. Ustidagi kichik raqam bugun nechta so'z sizni kutayotganini ko'rsatadi.",
        b=[('Ustidagi', dict(s='mashq', t='badge', f='badge', z=1.9))]),
   dict(s='mashq', t='gr', f='band', a='look',
        c='Бугунги сўзлар шу тартибда келади: мустаҳкамга чиқадиганлар, «биламан» текшируви, «ўрганяпман», янги сўзлар',
@@ -120,9 +120,9 @@ MAVZU = [
  ])),
  ('lugat', dict(nom='Луғат', nomr='Словарь', qadam=[
   dict(s='tamom', t='lugat', a='tap', go='lugat',
-       c='«Машқ» ичидаги «Луғат» — ўтган дарсларингизнинг ҳамма сўзлари шу ерда',
-       r='«Словарь» в разделе «Упражнение» — здесь все слова пройденных уроков',
-       v="«Mashq» bo'limidagi «Lug'at»ni oching. O'tgan darslaringizdagi hamma so'z shu yerda jamlangan."),
+       c='Статистикадаги «Барча сўзлар» — ўтган дарсларингизнинг ҳамма сўзлари шу ерда',
+       r='«Все слова» в статистике — здесь все слова пройденных уроков',
+       v="Statistikaning tepasidagi «Barcha so'zlar»ni oching. O'tgan darslaringizdagi hamma so'z shu yerda jamlangan."),
   dict(s='lugat', t='sonlar', a='look',
        c='Тепадаги зина — ҳар поғонада нечта сўз борлиги',
        r='Лесенка сверху — сколько слов на каждой ступени',
@@ -138,10 +138,10 @@ MAVZU = [
        v="So'zning yonida ko'pligi va muannasi, tagida ma'nosi yozilgan. So'zni bossangiz, uni o'qib ham beradi.",
        b=[('tagida', dict(t='mn', f='row2')), ("So'zni bossangiz", dict(t='a1', f='row2', a='tap', fx='ovoz'))]),
   dict(s='lugat', t=['ab', 'bm'], f='row', a='look',
-       c='✓ — аниқ билган сўзингиз: {M} кундан кейин «Бугунги машқ»да текширилади. 🔖 — унутганингиз: сўз йўлни бошидан ўтади',
-       r='✓ — слово, которое точно знаете: через {Mk} его проверят в «Упражнении на сегодня». 🔖 — забытое: слово пройдёт путь заново',
-       v="Tepada ikki belgi bor. So'zni aniq bilsangiz, «bilaman» belgisini bosing: yetti kundan keyin u bir tekshiriladi. Unutgan bo'lsangiz, «bilmayman» belgisini bosing: so'z yo'lni boshidan o'tadi.",
-       b=[('«bilaman» belgisini', dict(t='absal', f='rowsal', a='tap', go='lugatab')), ('yetti kundan', dict(s='lugatab', t='ts')), ('Unutgan', dict(s='lugatab', t='bm', f='row'))]),
+       c='«✓ Биламан» — аниқ билган сўзингиз: {M} кундан кейин «Бугунги машқ»да текширилади. «🔖 Билмайман» — унутганингиз: сўз йўлни бошидан ўтади',
+       r='«✓ Знаю» — слово, которое точно знаете: через {Mk} его проверят в «Упражнении на сегодня». «🔖 Не знаю» — забытое: слово пройдёт путь заново',
+       v="Har so'zning tepasida ikki tugma bor. So'zni aniq bilsangiz, ko'k «Bilaman» tugmasini bosing: yetti kundan keyin u bir tekshiriladi. Unutgan bo'lsangiz, qizil «Bilmayman» tugmasini bosing: so'z yo'lni boshidan o'tadi.",
+       b=[('ko\'k «Bilaman»', dict(t='absal', f='rowsal', a='tap', go='lugatab')), ('yetti kundan', dict(s='lugatab', t='ts')), ('Unutgan', dict(s='lugatab', t='bm', f='row'))]),
   dict(s='lugat2', t='q', a='tap', go='lugatq',
        c='Қидириш — арабча ёки ўзбекча. Остидаги тугмалар сўз турини ажратади: исм, феъл, ҳарф',
        r='Поиск — по-арабски или по-русски. Кнопки под ним разделяют слова по видам: имена, глаголы, частицы',
@@ -201,10 +201,10 @@ MAVZU = [
          "to'g'ri topmaguningizcha.",
        b=[("to'g'ri javobni", dict(t='ok', f='qf')), ('Tashvishlanmang', dict(t='asos', f='qkz'))]),
   dict(s='easos', t='kd', a='look',
-       c='«Асосий тугади ✓» — дарс ўтилди, сўзлари «Машқ»га тушди',
-       r='«Основной пройден ✓» — урок пройден, слова попали в «Упражнение»',
+       c='«Асосий тугади ✓» — дарс ўтилди, сўзлари «Луғат»га тушди',
+       r='«Основной пройден ✓» — урок пройден, слова попали в «Словарь»',
        v="«Asosiy» savollarning hammasini yechib bo'lsangiz, «Asosiy tugadi» degan karta chiqadi. Bu dars o'tildi, uning so'zlari esa "
-         "«Mashq»ga tushdi degani. Shundan keyin «Mustahkamlash» va «Chuqur» savollarini davom ettirasiz.",
+         "«Lug'at» bo'limiga tushdi degani. Shundan keyin «Mustahkamlash» va «Chuqur» savollarini davom ettirasiz.",
        b=[('Shundan keyin', dict(t='dv'))]),
   dict(s='dmashq', t='qkc', z=1.6, a='look',
        c='✕ — истаган пайтда чиқасиз. Қайта кирсангиз: «Давом этиш» ёки «Бошидан бошлаш»',
@@ -345,11 +345,11 @@ MAVZU = [
        b=[('yana bir marta', dict(t='nbosh', f='nav', a='tap', go='bkitob')), ("kitoblar ro'yxati", dict(s='bkitob', t='sb')),
           ('Birinchi kitob oxiridagi', dict(s='boxir', t='kn')), ('shu ishni', dict(s='boxir', t='kn', a='tap', go='bkitob2'))]),
   dict(s='bbosh', t='nav', a='look',
-       c='Пастда: «Машқ» — кунлик такрор, «Рейтинг» — баллар, «Грамматика», «Яна». Бу кўрсатма — тепадаги ⓘ да',
-       r='Внизу: «Упражнение» — повторение, «Рейтинг» — баллы, «Грамматика» — правила, «Ещё» — настройки. Этот показ — ⓘ сверху',
-       v="Pastdagi qolgan tugmalar: «Mashq» — kunlik takror, «Reyting» — ballaringiz, «Grammatika» — qoidalar va videolar, «Yana» — sozlamalar. "
+       c='Пастда: «Луғат» — сўзлар ва кунлик машқ, «Рейтинг» — баллар, «Грамматика», «Яна». Бу кўрсатма — тепадаги ⓘ да',
+       r='Внизу: «Словарь» — слова и повторение, «Рейтинг» — баллы, «Грамматика» — правила, «Ещё» — настройки. Этот показ — ⓘ сверху',
+       v="Pastdagi qolgan tugmalar: «Lug'at» — so'zlaringiz va kunlik mashq, «Reyting» — ballaringiz, «Grammatika» — qoidalar va videolar, «Yana» — sozlamalar. "
          "Har birining o'z ko'rsatmasi bor. Bu ko'rsatmani qayta ko'rish uchun tepadagi «i» belgisini bosing.",
-       b=[('«Mashq»', dict(t='nmashq', f='nav')), ('«Reyting»', dict(t='nrey', f='nav')), ('«Grammatika»', dict(t='ngram', f='nav')),
+       b=[("«Lug'at»", dict(t='nmashq', f='nav')), ('«Reyting»', dict(t='nrey', f='nav')), ('«Grammatika»', dict(t='ngram', f='nav')),
           ('«Yana»', dict(t='nyana', f='nav')), ('tepadagi «i»', dict(t='bi', z=1.6))]),
  ])),
  # 30.11.2026 (6 ta joyning uchinchisi — «Эшитиш», tinglash.html; bo'lim ochib ko'rilgach matn ko'rsatildi → «Qil»). til='uz': bo'limning o'zi
@@ -427,10 +427,10 @@ MAVZU = [
        v="Ba'zi so'zlarning bir necha ma'nosi bor. Ular raqamlab yozilgan, shu darsda ishlatilgani esa «shu darsda» deb belgilangan.",
        b=[('shu darsda ishlatilgani', dict(t='hm', f='row'))]),
   dict(s='dl', t='bm3', f='r3', a='look',
-       c='Чапдаги белги — «билмайман»: босинг — сўз «билмайман» поғонасига ўтади ва «Машқ»да бошидан ўрганилади',
-       r='Значок слева — «не знаю»: нажмите — слово перейдёт на ступень «не знаю» и в «Упражнении» учится заново',
+       c='Чапдаги белги — «билмайман»: босинг — сўз «билмайман» поғонасига ўтади ва «Луғат» бўлимида бошидан ўрганилади',
+       r='Значок слева — «не знаю»: нажмите — слово перейдёт на ступень «не знаю» и в разделе «Словарь» учится заново',
        v="Chapdagi belgi — «bilmayman» belgisi. So'zni unutgan bo'lsangiz, uni bosing: belgi qizaradi va so'z «bilmayman» pog'onasiga o'tadi, "
-         "«Mashq»da u boshidan o'rganiladi. Qayta bossangiz, belgi olinadi.",
+         "pastdagi «Lug'at» bo'limida u boshidan o'rganiladi. Qayta bossangiz, belgi olinadi.",
        b=[('uni bosing', dict(t='bm3', f='r3', a='tap', go='dlb1')), ('belgi qizaradi', dict(s='dlb1', t='bm3', f='r3')), ('Qayta bossangiz', dict(s='dlb1', t='bm3', f='r3', a='tap', go='dl'))]),
   dict(s='dlg', t='lgh', a='look',
        c='Тепада — «Ўрганиладиган сўзлар», пастда ёпиқ «Аввал ўрганилган» — биладиган сўзларингиз; босилса очилади',
@@ -439,9 +439,9 @@ MAVZU = [
          "Pastda yopiq turgan «Avval o'rganilgan» bo'limida siz allaqachon biladigan so'zlar turadi. Uni bossangiz, ochiladi.",
        b=[('Pastda yopiq', dict(s='dlg2', t='lgo')), ('Uni bossangiz', dict(s='dlg2', t='lgo', a='tap', go='dlg3'))]),
   dict(s='dl', t='lq', a='look',
-       c='Қидирув — ўзбекча ёки арабча. Дарс ўтилгач сўзлар «Машқ»га ўзи тушади. Бу кўрсатма — қидирув ёнидаги ⓘ',
-       r='Поиск — по-русски или по-арабски. После урока слова попадут в «Упражнение». Показ — ⓘ у поиска',
-       v="Tepadagi qidiruvga o'zbekcha yoki arabcha yozib, kerakli so'zni tez topasiz. Dars so'zlari darsni o'tganingizdan keyin «Mashq»ga o'zi tushadi. "
+       c='Қидирув — ўзбекча ёки арабча. Дарс ўтилгач сўзлар «Луғат» бўлимига ўзи тушади. Бу кўрсатма — қидирув ёнидаги ⓘ',
+       r='Поиск — по-русски или по-арабски. После урока слова попадут в раздел «Словарь». Показ — ⓘ у поиска',
+       v="Tepadagi qidiruvga o'zbekcha yoki arabcha yozib, kerakli so'zni tez topasiz. Dars so'zlari darsni o'tganingizdan keyin pastdagi «Lug'at» bo'limiga o'zi tushadi. "
          "Bu ko'rsatmani qayta ko'rish uchun qidiruv yonidagi «i» belgisini bosing.",
        b=[("kerakli so'zni", dict(s='dlq', t='lq')), ('tez topasiz', dict(s='dlq', t='r')), ("Dars so'zlari", dict(s='dl', t='rows')),
           ('qidiruv yonidagi', dict(s='dl', t='li', z=1.6))]),
@@ -657,7 +657,7 @@ def ssenariy(br, U, tema, ish, til):
         if not pg.query_selector('#ko'): break
     pg.wait_for_timeout(700); pg.evaluate('scrollTo(0,0)')
     ol('tamom', {'band': '.mq-h', 'lugat': '.mq-bs'})
-    pg.click('.mq-lg'); pg.wait_for_timeout(1000)
+    pg.click('.mq-bs'); pg.wait_for_timeout(1000)
     # 27.11.2026 (zarblar): avval ✓ dan oldingi ekran; سَلَامٌ (shakli yo'q) qatori belgilanadi — ✓ uning ustida bosiladi
     assert pg.evaluate("""() => { const r = [...document.querySelectorAll('.lg-r')].find(e => e.textContent.includes('سَلَام'));
         if (!r) return false; r.setAttribute('data-qol', 's'); return true; }"""), 'Луғат: سَلَامٌ topilmadi'

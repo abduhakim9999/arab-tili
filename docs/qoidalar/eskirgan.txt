@@ -88,4 +88,4 @@ re:`rey:(ru:)?b`[^`]{0,40}билган|rey:bx —	19-mashq-reyting: «Билга
 re:«Машқ» kartalari \(`w…`, `q…`\) o'zgarmadi — har to'g'ri javob 10 \(so'z vaqti kelganda chiqadi\)\.	19-mashq-reyting «Машқ kartasi bali — kunning birinchi javobi» (08.12.2026; 14.12.2026 dan)
 yo'riqnomada hali ESKI karta	20-yoriqnoma: «Такрорлаш» ko'rsatmasi variantli kartaga moslandi (08.12.2026)
 rangli tasma (tur ulushi), 5 tur	19-mashq-reyting «Бу ҳафта сиз» kartochkasi: tasma — keyingi o'ringacha yo'l, nol turlar bitta satrda (08.12.2026)
-4 variantda hammasi ≤ 20 belgi	14-takror-malumot «Olmosh variantlari, jins belgisi joyi, bitta sanoq» (08.12.2026): belgisiz matn ≤ 20, belgili variantda ≤ 16
+4 variantda hammasi ≤ 20 belgi	14-takror-malumot «Variantlar tekshiruvi …» (08.12.2026): belgisiz matn ≤ 20, belgili variantda ≤ 16

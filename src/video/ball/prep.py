@@ -20,7 +20,7 @@ TXT = {
  # S1 — savol
  'k1': "Reytingda yuqoriga qanday chiqiladi? |Javob oddiy: |qancha ko'p shug'ullansangiz — |shuncha ko'p ball.",
  # S2 — to'g'ri javob 10
- 'k2a': "Har bir yangi savolga birinchi marta to'g'ri javob bersangiz, |o'n ball olasiz. |Bu darsdagi «E'rob»da ham, |«Bob yakuni»da ham, |«Sarf»da ham shunday. |«Mashq»dagi so'z kartalari ham har to'g'ri javobga o'n ball beradi.",   # 30.11.2026: 28.11 dagi qoida — yangi savol 10
+ 'k2a': "Har bir yangi savolga birinchi marta to'g'ri javob bersangiz, |o'n ball olasiz. |Bu darsdagi «E'rob»da ham, |«Bob yakuni»da ham, |«Sarf»da ham shunday. |«Lug'at»dagi so'z kartalari ham har to'g'ri javobga o'n ball beradi.",   # 30.11.2026: 28.11 dagi qoida — yangi savol 10
  'k2b': "Avval yechgan savolingizni keyingi kunlarda yana yechsangiz, |endi uch ball beriladi, |chunki asosiy ball yangi narsani o'rganganingiz uchun beriladi. |Хато qilsangiz, ball ayrilmaydi. |Bitta savol esa kuniga faqat bir marta ball beradi.",   # 30.11.2026: takror savol — 3
  # S3 — so'z «биламан» +50
  'k3': "So'zni uch kun to'g'ri topsangiz, |u «bilaman» pog'onasiga ko'tariladi. |Mukofoti — yana ellik ball.",
@@ -31,7 +31,7 @@ TXT = {
  # S5 — tinglash
  'k5': "Tinglash ham hisobda: |har bir daqiqa tinglash — |besh ball.",   # 06.12.2026: har daqiqa 5, chegarasiz (avval «har besh daqiqa — o'n, kuniga ikki yuzgacha»)
  # S6 — olov (kunlik 200)
- 'k6a': "«Mashq» sahifasining tepasida |bugungi ballingiz turadi. |U ikki yuzga yetsa — |olov yonadi |va yana ellik ball qo'shiladi.",
+ 'k6a': "«Lug'at» sahifasining tepasida |bugungi ballingiz turadi. |U ikki yuzga yetsa — |olov yonadi |va yana ellik ball qo'shiladi.",
  'k6c': "Faqat bir shart bor: |shu ikki yuzning kamida yuztasi |savollarga bergan javoblaringizdan kelishi kerak. |Faqat tinglashning o'zi bilan olov yonmaydi.",   # 30.11.2026: olov sharti — 100 tasi javoblardan
  'k6b': "Bu olov gulxanga o'xshaydi: |har kuni o'tin tashlab tursangiz — yonaveradi, |bir kun qoldirsangiz — o'chadi. |O'tini — kuniga ikki yuz ball.",
  # S7 — Рейтинг · Ҳафта

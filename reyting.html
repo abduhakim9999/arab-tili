@@ -92,19 +92,30 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 /* «Бу ҳафта сиз» — o'z ball tarkibi (06.12.2026, foydalanuvchi: «reytingga kirgan paytda nimadan qanaqa ball olgani ko'rinsin. Kirishi bilan
    u qancha nima olganini, oxirgi marta qancha olganini biladigan» → «Qil»; takror.js Takror.tafsil — ball() bilan bir xil hisob) */
 .r-tf{margin:0 0 12px;padding:12px 14px 0;border:1px solid var(--bd);border-radius:16px;background:var(--cd);box-shadow:var(--sh)}
-.r-th{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.r-th{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:24px}
 .r-th>span{font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
-.r-th>b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.r-th>b small{font-size:12.5px;font-weight:600;color:var(--mu)}
-.r-tb{display:flex;gap:2px;height:8px;margin:8px 0 10px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--mu) 14%,transparent)}
-.r-tb i{display:block;min-width:4px}
-.r-tg{display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;margin:4px 0 0}
-.r-tc{display:flex;align-items:flex-start;gap:7px;min-width:0;font-size:13.5px;line-height:1.25}
-.r-tc>i{flex:none;width:9px;height:9px;margin-top:4px;border-radius:50%}
-.r-tc>span{flex:1;min-width:0}.r-tc small{display:block;font-size:11.5px;color:var(--mu)}
-.r-tc>b{flex:none;font-weight:800;font-variant-numeric:tabular-nums}.r-tc.z{color:var(--mu)}.r-tc.z>b{font-weight:600}
+/* 08.12.2026 (foydalanuvchi: «shu statistikani yaxshiroq ko'rsatadigan varianting bormi, yaxshilashlik kerak» → chizma → «Qil»): o'rin kartaning o'zida;
+   tasma — keyingi o'ringacha yo'l (to'lgani — ball nimadan, bo'sh qismi — qolgani); faqat bali bor turlar qator (kattasi tepada), nollari bitta
+   «Ҳали йўқ» satrida; «Бугун» — olovgacha qancha qolgani */
+.r-to{flex:none;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--ac) 12%,transparent);color:var(--ac);font-size:12.5px;font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.r-tj{display:flex;align-items:baseline;gap:6px;margin:2px 0 0}
+.r-tj>b{font-size:30px;line-height:1.15;font-weight:800;font-variant-numeric:tabular-nums}
+.r-tj>small{font-size:13.5px;font-weight:600;color:var(--mu)}
+.r-tj>span{margin-left:auto;font-size:12.5px;color:var(--mu)}.r-tj>span b{color:#c77800;font-variant-numeric:tabular-nums}
+.r-tb{display:flex;gap:2px;height:10px;margin:8px 0 0;border-radius:5px;overflow:hidden;background:color-mix(in srgb,var(--mu) 14%,transparent)}
+.r-tb i{display:block;min-width:4px}.r-tb .k-q{min-width:0;background:none}
+.r-tk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.r-tk b{flex:none;display:flex;align-items:center;gap:3px;font-weight:600;font-variant-numeric:tabular-nums}
+.r-tg{margin:10px 0 0;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent)}
+.r-tc{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 0;font-size:14.5px;line-height:1.25}
+.r-tc>i{flex:none;width:9px;height:9px;border-radius:50%}
+.r-tc>span{min-width:0}.r-tc small{font-size:12px;color:var(--mu)}
+.r-tc>b{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums}
+.r-tz{margin:0;padding:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--mu)}
 .k-s{background:#4f8fe6}.k-m{background:#2fa064}.k-e{background:#9b6ee0}.k-b{background:#e3a008}.k-o{background:#ef7a2a}
-.r-tl{display:flex;flex-wrap:wrap;gap:2px 14px;margin:10px 0 0;font-size:12.5px;line-height:1.35;color:var(--mu)}
+.r-tl{display:flex;flex-direction:column;gap:3px;margin:8px 0 0;padding:9px 0 0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);font-size:12.5px;line-height:1.35;color:var(--mu)}
 .r-tl b{color:var(--tx);font-variant-numeric:tabular-nums}.r-tl .p{color:#c77800}
+.r-tl .f{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:13px;color:var(--tx)}.r-tl .f i{font-style:normal}.r-tl .f.ok{font-weight:700;color:#c77800}
 .r-tq{display:flex;align-items:center;gap:8px;width:calc(100% + 28px);margin:10px -14px 0;padding:10px 14px;box-sizing:border-box;border:0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);border-radius:0 0 16px 16px;background:none;color:var(--ac);font:inherit;font-size:14px;font-weight:700;text-align:left}
 .r-tq span{flex:1}.r-tq .a{font-size:20px;line-height:1;color:var(--mu)}
 </style>
@@ -151,24 +162,34 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && (x.tb != null ? x.tb : x.bilgan)) || 0,
       kut: x && x.tb != null ? Math.max(0, (x.bilgan || 0) - x.tb) : 0, hb: hb, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan); kut — o'zi belgilagan, hali tekshirilmagan so'zlar */
   }
-  /* «Бу ҳафта сиз» kartochkasi: jami, rangli tasma, 5 tur (0 bo'lsa xira), bugun va oxirgi ball; pastda «Нимага қанча балл?» */
+  /* «Бу ҳафта сиз» kartochkasi (06.12.2026; 08.12.2026 dan yangi ko'rinish — foydalanuvchi: «shu statistikani yaxshiroq ko'rsatadigan varianting
+     bormi» → chizma → «Qil»): jami va o'rin; tasma — keyingi o'ringacha yo'l (to'lgan qismi tur ranglarida, bo'sh qismi — qolgan ball; o'rin
+     noma'lum yoki 1-o'rin — faqat tarkib); bali bor turlar qator bo'lib (kattasi tepada), nollari bitta «Ҳали йўқ» satrida; bugungi olovgacha
+     qolgani (takror.js kunlik — «Луғат» sarlavhasi va «Нимага қанча балл» oynasi bilan bir xil hisob va so'zlar) va oxirgi ball; pastda
+     «Нимага қанча балл?». joy — chiz() dan: { o: o'rni, k: keyingi o'rin, q: unga qolgan ball, b: undagi o'quvchi bali } yoki null */
   var TUR = [['s', 'Саволлар'], ['m', 'Луғат'], ['e', 'Эшитиш'], ['b', 'Бонуслар'], ['o', 'Олов']], TURN = { s: 'Савол', m: 'Луғат', e: 'Эшитиш', b: 'Бонус' };
   function soat(t) {                                   /* Toshkent vaqti: bugun — «15:42», kecha — «кеча 15:42», undan oldin — «04.12» */
     var x = new Date(t + 5 * 36e5), n = new Date(Date.now() + 5 * 36e5), k = Math.floor(t / 864e5 + 5 / 24), kn = Math.floor(Date.now() / 864e5 + 5 / 24);
     var hm = ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2);
     return k === kn ? hm : k === kn - 1 ? '<span>кеча</span> ' + hm : ('0' + x.getUTCDate()).slice(-2) + '.' + ('0' + (x.getUTCMonth() + 1)).slice(-2);
   }
-  function tarkib(m) {
+  var BAYROQ = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg>';
+  function tarkib(m, joy) {
     if (!window.Takror || !Takror.tafsil) return '';
-    var x = Takror.tafsil(m.j, m.hb, 0, m.opt, Date.now()), h = '<section class="r-tf" aria-label="Бу ҳафта сизнинг балларингиз"><div class="r-th"><span>Бу ҳафта сиз</span><b>' + x.jami + ' <small>балл</small></b></div>';
-    h += x.jami ? '<div class="r-tb" aria-hidden="true">' + TUR.map(function (t) { return x[t[0]] ? '<i class="k-' + t[0] + '" style="flex:' + x[t[0]] + '"></i>' : ''; }).join('') + '</div>' : '<div style="height:8px"></div>';
-    h += '<div class="r-tg">' + TUR.map(function (t) {
-      var v = x[t[0]];
-      return '<span class="r-tc' + (v ? '' : ' z') + '"><i class="k-' + t[0] + '"></i><span>' + t[1] + (t[0] === 'e' && x.daq ? '<small>' + x.daq + ' дақиқа</small>' : '') + '</span><b>' + v + '</b></span>';
-    }).join('') + '</div>';
-    var o = x.oxir;
-    h += '<div class="r-tl"><span><span>Бугун</span> <b class="p">+' + x.bugun + '</b></span>' +
-      (o ? '<span><span>Охирги:</span> <b class="p">+' + o[1] + '</b> <span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</span>' : '') + '</div>';
+    var t = Date.now(), x = Takror.tafsil(m.j, m.hb, 0, m.opt, t), q = joy && joy.q > 0 ? joy.q : 0;
+    var bor = TUR.filter(function (u) { return x[u[0]] > 0; }).sort(function (a, b) { return x[b[0]] - x[a[0]]; }), yoq = TUR.filter(function (u) { return !(x[u[0]] > 0); });
+    var h = '<section class="r-tf" aria-label="Бу ҳафта сизнинг балларингиз"><div class="r-th"><span>Бу ҳафта сиз</span>' + (joy && joy.o ? '<em class="r-to">' + joy.o + '-ўрин</em>' : '') + '</div>' +
+      '<div class="r-tj"><b>' + x.jami + '</b><small>балл</small><span><span>Бугун</span> <b>+' + x.bugun + '</b></span></div>';
+    if (x.jami || q) h += '<div class="r-tb" aria-hidden="true">' + bor.map(function (u) { return '<i class="k-' + u[0] + '" style="flex:' + x[u[0]] + '"></i>'; }).join('') + (q ? '<i class="k-q" style="flex:' + q + '"></i>' : '') + '</div>';
+    var kap = q ? joy.k + '-ўринга ' + q + ' балл қолди' : joy && joy.o === 1 ? 'Биринчи ўриндасиз!' : '';
+    if (kap) h += '<div class="r-tk"><span>' + kap + '</span>' + (q && joy.b != null ? '<b>' + BAYROQ + joy.b + '</b>' : '') + '</div>';
+    h += '<div class="r-tg">' + bor.map(function (u) {
+      return '<div class="r-tc"><i class="k-' + u[0] + '"></i><span>' + u[1] + '</span>' + (u[0] === 'e' && x.daq ? '<small>' + x.daq + ' дақиқа</small>' : '') + '<b>' + x[u[0]] + '</b></div>';
+    }).join('') + (yoq.length ? '<p class="r-tz"><span>Ҳали йўқ:</span> ' + yoq.map(function (u) { return '<span>' + u[1] + '</span>'; }).join(' · ') + '</p>' : '') + '</div>';
+    var o = x.oxir, k = Takror.kunlik ? Takror.kunlik(m.j, t, t >= Takror.REY.DAN ? null : { dan: 0 }) : null, f = '', OL = '<i aria-hidden="true">🔥</i>';
+    if (k) f = k.ok ? '<span class="f ok">' + (k.seriya > 1 ? '' : OL) + '<span>Бугун ёнди ✓</span>' + (k.seriya > 1 ? '<span>🔥 ' + k.seriya + ' кун кетма-кет</span>' : '') + '</span>'
+      : '<span class="f">' + OL + '<span>' + (k.bugun >= k.chegara ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугунги оловга яна ' + (k.chegara - k.bugun) + ' балл') + '</span></span>';
+    if (f || o) h += '<div class="r-tl">' + f + (o ? '<span><span>Охирги:</span> <b class="p">+' + o[1] + '</b> <span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</span>' : '') + '</div>';
     return h + '<button class="r-tq" type="button" data-bq><span>Нимага қанча балл?</span><i class="a" aria-hidden="true">›</i></button></section>';
   }
   function vaqt(hb) {                                  /* «Янгиланишига N кун» — keyingi dushanba 00:00 gacha */
@@ -216,19 +237,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     })();
     $('nm').innerHTML = nm ? '<p class="r-nm">' + esc(nm) + '</p>' : '';
     var qk = window.Ball && Ball.qoldi ? Ball.qoldi() : 0;   /* «Ҳафта»da — «Нимага қанча балл?» (28.11.2026) */
-    var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m) : '';   /* 06.12.2026 — o'z ball tarkibi */
-    $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
-      (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
-    /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
-    var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */
-      var nm = '<span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '');
-      return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
-        '<span class="n">' + (r.men ? '<b>' + nm + '</b><small>' + izoh + '</small>' : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span></div>';
-    };
-    /* 06.12.2026 (foydalanuvchi: «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi; kirishi bilan
-       boshqalarni ko'ryapti, motivatsiyasi tushib ketishi mumkin» → A variant → «Qil»): kirganda ro'yxatda faqat o'quvchining atrofi —
-       2 ta yuqoridagi, o'zi, 2 ta pastdagi; tepasida «↑ Тепадагиларни кўриш» (bosilsa — 1-o'rindan hammasi). 1–3-o'rinda bo'lsa — butun ro'yxat.
-       50 dan pastda — server atrofi (api/reyting.js «at»); o'zi telefondagi bali bilan, o'rni — atrofdagilar bo'yicha */
     var at = null, a0 = 0;
     if (so) {
       var sa = (sv && sv[T].at) || [];
@@ -236,6 +244,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       a0 = Math.min.apply(null, [so.o].concat(at.map(function (x) { return x.o; })));
       at.push(me); at.sort(function (a, b) { return b.b - a.b || (a.men ? -1 : b.men ? 1 : 0); });
     }
+    /* 08.12.2026: o'rin va keyingi o'ringacha qolgani — kartada (ro'yxat ma'lum bo'lsa: server shu haftaniki yoki namuna) */
+    var joy = null;
+    if (T === 'h' && (sv || NAMUNA)) {
+      if (oz > 0) joy = { o: oz + 1, k: oz, q: rows[oz - 1].b - me.b + 1, b: rows[oz - 1].b };
+      else if (oz === 0) joy = { o: 1 };
+      else if (so) joy = { o: at ? a0 + at.indexOf(me) : so.o, k: so.o - 1, q: so.ol != null ? Math.max(1, so.ol - me.b + 1) : 0, b: so.ol };
+    }
+    var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m, joy) : '';   /* 06.12.2026 — o'z ball tarkibi */
+    var izQ = tf && joy && (joy.q > 0 || joy.o === 1) ? '' : izoh;   /* «N-ўринга X балл қолди» kartada tursa — o'z qatorida takrorlanmaydi */
+    $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
+      (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
+    /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
+    var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */
+      var nm = '<span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '');
+      return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
+        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izQ ? '<small>' + izQ + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span></div>';
+    };
+    /* (at, a0 — yuqorida, karta uchun ham kerak) 06.12.2026 (foydalanuvchi: «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi; kirishi bilan
+       boshqalarni ko'ryapti, motivatsiyasi tushib ketishi mumkin» → A variant → «Qil»): kirganda ro'yxatda faqat o'quvchining atrofi —
+       2 ta yuqoridagi, o'zi, 2 ta pastdagi; tepasida «↑ Тепадагиларни кўриш» (bosilsa — 1-o'rindan hammasi). 1–3-o'rinda bo'lsa — butun ro'yxat.
+       50 dan pastda — server atrofi (api/reyting.js «at»); o'zi telefondagi bali bilan, o'rni — atrofdagilar bo'yicha */
     var h = '', tepa = 0;
     if (!OCH[T] && at) { tepa = a0 - 1; h = at.map(function (r, k) { return qator(r, a0 + k); }).join(''); }
     else if (!OCH[T] && oz > 2) { tepa = oz - 2; h = rows.slice(oz - 2, oz + 3).map(function (r, k) { return qator(r, oz - 1 + k); }).join(''); }

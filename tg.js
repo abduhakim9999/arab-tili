@@ -676,8 +676,23 @@
       fetch(STAT_URL, { method: 'POST', mode: 'no-cors', keepalive: true, body: JSON.stringify(d) }).catch(function () {});
     } catch (e) {}
   }
+  /* kunlik kirish — o'z bazamizga ham (08.12.2026; ega uchun «Статистика» sahifasi, docs/texnik/28-statistika.md): qurilma kuniga bir marta.
+     Google Sheets'ga yozish (yuqoridagi stat) o'zgarmadi — «Ҳозир» va umumiy son hamon o'sha yerdan. */
+  function kir() {
+    if (navigator.webdriver || /Headless|bot|crawl|spider|Lighthouse/i.test(navigator.userAgent) || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname)) return;
+    try {
+      var kn = String(Math.floor((Date.now() + 18000000) / 86400000));     /* Toshkent kuni */
+      if (localStorage.getItem('stat-kir') === kn) return;
+      var u = (W && W.initDataUnsafe && W.initDataUnsafe.user) || tgUser(), k = localStorage.getItem('baza-kod') || '';
+      var o = { amal: 'kir', tg: u || localStorage.getItem('baza-tg') ? 1 : 0 };
+      if (/^[a-z0-9]{20,64}$/.test(k)) o.kod = k; else o.u = u ? 'tg' + u.id : webId();
+      fetch(/(^|\.)vercel\.app$/.test(location.hostname) ? '/api/stat' : 'https://nurut-tolib.vercel.app/api/stat',
+        { method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true, body: JSON.stringify(o) })
+        .then(function (r) { if (r.ok) try { localStorage.setItem('stat-kir', kn); } catch (e) {} }).catch(function () {});
+    } catch (e) {}
+  }
   function statStart() {
-    stat('open');
+    stat('open'); kir();
     setInterval(function () { if (!document.hidden) stat('ping'); }, 60000);
   }
 

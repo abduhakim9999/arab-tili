@@ -90,3 +90,5 @@ yo'riqnomada hali ESKI karta	20-yoriqnoma: «Такрорлаш» ko'rsatmasi va
 rangli tasma (tur ulushi), 5 tur	19-mashq-reyting «Бу ҳафта сиз» kartochkasi: tasma — keyingi o'ringacha yo'l, nol turlar bitta satrda (08.12.2026)
 4 variantda hammasi ≤ 20 belgi	14-takror-malumot «Variantlar tekshiruvi …» (08.12.2026): variant tugmasida jins belgisi yo'q, matn ≤ 20
 re:So'z tarjimada umuman yo'q\*\* — tarjimada belgi yo'q	lugat.md 4 (Луғат misoli) va 4a: takror kartasida so'z ma'nosi tarjimada ko'rinadi (08.12.2026)
+Ko'rish sahifasi — keyin (bot buyrug'i yoki yopiq sahifa	28-statistika: ega uchun «Статистика» sahifasi bor (08.12.2026)
+yozuvlar `stat:xd:<YYYY-MM-DD>` (Toshkent kuni) ga qo'shiladi	28-statistika: kalitlar stat:x2:* / stat:ox2 (08.12.2026)

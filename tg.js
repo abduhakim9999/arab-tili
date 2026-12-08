@@ -1119,8 +1119,8 @@
     ['dars', 'Дарс ўтилса', '«Эъроб»да «Асосий» тўлиқ ёки 80%', '+100'],
     ['bob', '«Боб якуни»', 'Биринчи марта 80%', '+200'],
     ['kitob', '«Китоб якуни»', 'Биринчи марта 80%', '+500'],
-    ['Машқ'],
-    ['mashq', 'Тўғри топилган сўз', '', '+10'],
+    ['Луғат'],   /* 08.12.2026: pastki tugma «Машқ» → «Луғат» */
+    ['mashq', 'Тўғри топилган сўз', 'Куннинг биринчи жавобида', '+10'],   /* 08.12.2026: xato qilingan kuni qayta topilgani ball bermaydi (takror.js REY.QAT — 14.12.2026 dan) */
     ['soz', 'Сўз «Биламан»га чиқса', '', '+50'],
     ['Эшитиш'],
     ['eshit', 'Ҳар дақиқа тинглаш', '', '+5'],
@@ -1223,8 +1223,8 @@
   if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname);
   var R = {
-    soz: { mp4: 'vsoz-afa19627.mp4', p: 'vsoz-f7d7ec6e.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:54' },   /* 30.11.2026: 2-sahna — «Асосий» */
-    ball: { mp4: 'vball-59f8d5b7.mp4', p: 'vball-2defd337.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:29',   /* 06.12.2026: tinglash har daqiqa 5, reytingda o'z ball tarkibi va o'z atrofi (6-nusxa, docs/ball-video.md) */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
+    soz: { mp4: 'vsoz-728ef4d9.mp4', p: 'vsoz-a4fadd2a.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:54' },   /* 30.11.2026: 2-sahna — «Асосий» */
+    ball: { mp4: 'vball-b0946c64.mp4', p: 'vball-13618145.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:29',   /* 06.12.2026: tinglash har daqiqa 5, reytingda o'z ball tarkibi va o'z atrofi (6-nusxa, docs/ball-video.md) */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
       kq: SN ? 'reyting-sinov-qol' : 'reyting-qol' }
   };
   var LS = null; try { LS = window.localStorage; } catch (e) {}

@@ -7916,5 +7916,166 @@
         "11-1": 2
       }
     }
+  },
+  "16": {
+    "tur": {
+      "1-1": {
+        "t": "v",
+        "s": "Белгиланган сўз таржимада қандай бўлади?",
+        "o": [
+          "Қаерда",
+          "Қаерга",
+          "Қаердан"
+        ],
+        "j": "Қаерга",
+        "yt": 1,
+        "iz": "أَيْنَ — إِلَى сабаб жар ўринда, إِلَى «-га» маъносини бергани учун إِلَى أَيْنَ таржимада «қаерга» бўлади, ёлғиз أَيْنَ эса «қаерда».",
+        "bq": 2,
+        "qv": 1,
+        "z": "ay",
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Асосий — tarjimada: jar harfi + ism istifhom → «қаерга» (96-dars qolipi, 1-kitobda birinchi)."
+      },
+      "3-1": {
+        "t": "v",
+        "s": "Белгиланган сўзнинг гапдаги вазифаси нима?",
+        "o": [
+          "Мафъулун биҳ",
+          "Тамйиз",
+          "Ҳол"
+        ],
+        "j": "Тамйиз",
+        "iz": "وَجْبَةً — сўроқ كَمْ нинг тамйизи бўлгани учун бирлик ва насб қилинган, у «нечта» нима ҳақида сўралаётганини аниқлаб беради.",
+        "bq": 2,
+        "qv": 1,
+        "z": "km",
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Асосий — vazifa: كَمْ ning tamyizi (11-dars qolipi); كَمْ ning o'zi so'ralmadi — vazifasi ixtilofli (maf'ul / maf'ulun mutlaq)."
+      },
+      "4-1": {
+        "t": "v",
+        "s": "Белгиланган сўзнинг гапдаги вазифаси нима?",
+        "o": [
+          "Мубтадо",
+          "Мафъулун биҳ",
+          "Тамйиз"
+        ],
+        "j": "Мафъулун биҳ",
+        "yt": 1,
+        "iz": "ثَلَاثَ — آكُلُ нинг мафъулун биҳи бўлгани учун насб қилинган, ўзи وَجَبَاتٍ га музоф.",
+        "bq": 2,
+        "qv": 1,
+        "z": "th",
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Асосий — vazifa: son (3–10) maf'ul bo'lib, ma'dudga muzof; yt — shu qatorda keyin tarjima kartasi bor."
+      },
+      "4-2": {
+        "t": "v",
+        "s": "Белгиланган сўз таржимада қандай бўлади?",
+        "o": [
+          "маҳаллар",
+          "маҳал",
+          "маҳалларнинг"
+        ],
+        "j": "маҳал",
+        "yt": 1,
+        "iz": "وَجَبَاتٍ — ثَلَاثَ га музофун илайҳ, 3–10 дан кейин арабчада жам ва мажрур бўлса ҳам, ўзбекчада сондан кейин бирлик келгани учун «3 маҳал» деб таржима қилинади.",
+        "bq": 2,
+        "qv": 1,
+        "z": "th",
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Асосий — tarjimada: arabcha jam' (3–10 dan keyin) o'zbekchada birlik; «маҳалларнинг» — muzofun ilayh «-нинг» tuzog'i."
+      },
+      "5-4": {
+        "t": "v",
+        "s": "Белгиланган феълнинг фоили қайси?",
+        "o": [
+          "Яширин замир (أَنَا)",
+          "Олдидаги أَنَا",
+          "Фоили йўқ"
+        ],
+        "j": "Яширин замир (أَنَا)",
+        "iz": "آكُلُ — фоили тагидаги яширин أَنَا замири, олдидаги أَنَا эса мубтадо, феъл ва фоилдан иборат жумла унинг хабари бўлиб, раф ўринда.",
+        "bq": 2,
+        "qv": 1,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Асосий — fo'il: mubtado أَنَا va fe'ldagi yashirin أَنَا farqi (jumla xabar, kitob 92); tuzoq — «Олдидаги أَنَا»."
+      },
+      "5-5": {
+        "t": "v",
+        "s": "Белгиланган сўзнинг гапдаги вазифаси нима?",
+        "o": [
+          "Тамйиз",
+          "Мафъулун биҳ",
+          "Мубтадо"
+        ],
+        "j": "Мафъулун биҳ",
+        "iz": "وَجْبَةً — آكُلُ нинг мафъулун биҳи бўлгани учун насб қилинган, 3-қатордаги وَجْبَةً эса كَمْ нинг тамйизи эди.",
+        "bq": 2,
+        "qv": 1,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Асосий — vazifa: bir so'z ikki joyda ikki vazifada (3-1 tamyiz, 5-5 maf'ul) — farqni o'rgatadi."
+      },
+      "8-2": {
+        "t": "s",
+        "p": "الدَّجَاجَ",
+        "s": "Белгиланган сўз қайси сўзга маътуф? Ўша сўзни босинг",
+        "j": "8-1",
+        "iz": "الدَّجَاجَ — وَ орқали اللَّحْمَ га маътуф бўлгани учун у каби насб қилинган.",
+        "qv": 2,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — «Жуфтини топ» (ma'tuf → ma'tuf alayh); tuzoq — آكُلُ va keyingi ma'tuflar."
+      },
+      "9-3": {
+        "t": "x",
+        "x": "وَالْفَاكِهَةُ",
+        "iz": "Тўғриси وَالْفَاكِهَةَ — السَّمَكَ га маътуф бўлгани учун у каби насб қилинган, аломати фатҳа.",
+        "qv": 2,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — 5-bosqich «Хатони топ» (4 so'zli qator, boshqa savol yo'q); ma'tufda zamma — rostdan qilinadigan xato."
+      },
+      "11-0": {
+        "t": "v",
+        "s": "Белгиланган сўзнинг раф аломати қайси?",
+        "o": [
+          "Замма",
+          "و",
+          "ن"
+        ],
+        "j": "و",
+        "iz": "سِتُّونَ — маҳзуф мубтадо (وَزْنِي) нинг хабари бўлгани учун раф қилинган, ўнликлар жамъ музаккар солимга мулҳақ бўлгани учун раф аломати و, насб ва жарда эса ي (سِتِّينَ).",
+        "bq": 3,
+        "qv": 2,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — o'nliklar alomati (kitob 27: و ikkinchi darajali alomat) 1-kitobda birinchi; tuzoq — «Замма» (oxirida ن fathali)."
+      },
+      "11-4": {
+        "t": "v",
+        "s": "Белгиланган сўз қайси сўздан таъкид?",
+        "o": [
+          "وَزْنُ дан",
+          "كَ дан",
+          "Яширин замирдан"
+        ],
+        "j": "كَ дан",
+        "iz": "أَنْتَ — وَزْنُكَ даги كَ замирини таъкидлагани учун у каби жар ўринда, таржимада «ўзингнинг», 8-қатордаги أَنْتَ эса феълдаги яширин замирдан таъкид эди.",
+        "bq": 3,
+        "qv": 3,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Чуқур — ta'kid muttasil majrur zamirga («Alfiya»), holati ergashgan so'zdan (jar o'rinda) — 15-dars 2-4 dagi yashirin zamirdan ta'kidga qiyos."
+      },
+      "2-1": {
+        "t": "v",
+        "s": "Белгиланган шибҳи жумла нимага мутааллиқ?",
+        "o": [
+          "Маҳзуф феълга",
+          "Маҳзуф хабарга",
+          "إِلَى га"
+        ],
+        "j": "Маҳзуф феълга",
+        "iz": "اَلْمَطْعَمِ — إِلَى сабаб жар қилинган, жавобда саволдаги феъл такрорланмагани учун шибҳи жумла маҳзуф феълга мутааллиқ: (أَذْهَبُ) إِلَى الْمَطْعَمِ.",
+        "bq": 4,
+        "qv": 3,
+        "sabab": "08.12.2026 (16-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Чуқур — javobda fe'l hazfi (Ibn Hishom «Mug'niy»; grammatika fayli 7, 16-dars); variantda boshqa qatordagi تَذْهَبُ yo'q («Qolip» 10)."
+      }
+    },
+    "kir": {
+      "qv": {
+        "4-3": 2,
+        "5-6": 2,
+        "11-1": 2,
+        "12-1": 2
+      }
+    }
   }
 }

@@ -20,15 +20,15 @@
   "nechta dars": 10910,
   "rasmli karta": 6510
  },
- "bosh-7849b339.mp3": {
-  "tepadagi «i»": 14550,
-  "«Grammatika»": 6210,
-  "«Mashq»": 2050,
-  "«Reyting»": 4130,
-  "«Yana»": 8830
- },
  "bosh-7fe2d1c2.mp3": {
   "navbatdagi darsni": 4450
+ },
+ "bosh-8a1924d8.mp3": {
+  "tepadagi «i»": 15790,
+  "«Grammatika»": 7350,
+  "«Lug'at»": 2050,
+  "«Reyting»": 5270,
+  "«Yana»": 10190
  },
  "bosh-d6d0d4e2.mp3": {
   "Hamma boblar": 5650,
@@ -42,19 +42,13 @@
   "shu ishni": 10210,
   "yana bir marta": 3970
  },
- "dlug-177a2be6.mp3": {
-  "qaysi harf": 7210
- },
- "dlug-37a689a4.mp3": {
-  "Qayta bossangiz": 11270,
-  "belgi qizaradi": 5230,
+ "dlug-0513a634.mp3": {
+  "Qayta bossangiz": 12650,
+  "belgi qizaradi": 5190,
   "uni bosing": 4170
  },
- "dlug-51a014ee.mp3": {
-  "Dars so'zlari": 5910,
-  "kerakli so'zni": 3550,
-  "qidiruv yonidagi": 12110,
-  "tez topasiz": 4450
+ "dlug-177a2be6.mp3": {
+  "qaysi harf": 7210
  },
  "dlug-7702e709.mp3": {
   "shu darsda ishlatilgani": 4530
@@ -74,8 +68,14 @@
   "tarjimadagi": 7270,
   "«Matnda»": 2430
  },
- "erob-117fdf61.mp3": {
-  "Shundan keyin": 9550
+ "dlug-f1d53f92.mp3": {
+  "Dars so'zlari": 5670,
+  "kerakli so'zni": 3450,
+  "qidiruv yonidagi": 12890,
+  "tez topasiz": 4310
+ },
+ "erob-3688ba2d.mp3": {
+  "Shundan keyin": 10050
  },
  "erob-57dec37d.mp3": {
   "butun": 7670,
@@ -213,6 +213,11 @@
   "So'zni bossangiz": 4810,
   "tagida": 2810
  },
+ "lugat-3b68c37d.mp3": {
+  "Unutgan": 8790,
+  "ko'k «Bilaman»": 4030,
+  "yetti kundan": 6210
+ },
  "lugat-3c92a99f.mp3": {
   "Ostidagi": 4470
  },
@@ -228,11 +233,6 @@
   "Chiziqlari qizg'ish": 9890,
   "So'zni to'g'ri": 2830,
   "uchalasi": 6870
- },
- "lugat-98de2c8e.mp3": {
-  "Unutgan": 7830,
-  "yetti kundan": 5210,
-  "«bilaman» belgisini": 3410
  },
  "lugat-e220eb5f.mp3": {
   "guruhlarga": 2530
@@ -317,14 +317,23 @@
   "uch kun": 2850,
   "«bilaman»ga": 4730
  },
- "soz-bbc5c303.mp3": {
-  "Kerakli": 5210
+ "soz-f28ad59f.mp3": {
+  "Kerakli": 5310
  },
- "takror-21503d57.mp3": {
-  "to'g'ri ma'no": 3610
+ "takror-2c77911a.mp3": {
+  "ag'darilib": 4010,
+  "bir qadam": 7450
  },
- "takror-2b67c4e6.mp3": {
-  "Ustidagi": 2810
+ "takror-68a9fc42.mp3": {
+  "Ustidagi": 2690
+ },
+ "takror-86cf7d39.mp3": {
+  "pastdagi «Bilmadim»ni": 2970,
+  "yashil rangda": 6630,
+  "«Keyingi»ni": 17450
+ },
+ "takror-a9cfd035.mp3": {
+  "O'ylab ko'rib": 3430
  },
  "yana-05db940f.mp3": {
   "tepadagi «i»": 16310,

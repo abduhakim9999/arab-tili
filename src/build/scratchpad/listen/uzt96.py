@@ -19,6 +19,8 @@ SAY = {8: {2: 'Ha, bu shajara. Bu paygʻambarning, sollallohu alayhi va sallam, 
        11: {5: 'Oʻsha kvartirada nechta xona bor?', 6: 'Oʻsha kvartirada besh ta xona bor.', 7: 'Oʻsha kvartira qaysi qavatda?',
             8: 'Oʻsha kvartira beshin chi qavatda.', 9: 'Oʻsha kvartirani koʻrmoqchiman.', 10: 'Marhamat, koʻring! Mana bu oʻsha kvartira.'},
        13: {10: 'Soat yetti da boraman.'},
+       16: {3: 'Bir kunda nechta mahal taomlanasan?', 4: 'Uch mahal taomlanaman. Ular nonushta, tushlik va kechki ovqat.', 7: 'Tushlikda nima yeysan?',
+            8: 'Goʻsht, tovuq goʻshti, guruch va non yeyman. Oʻzing-chi, nima yeysan?', 10: 'Vazning qancha?', 11: 'Oltmish kilo. Oʻzingning vazning-chi, qancha?', 12: 'Yuz kilo.'},
        3: {6: 'Ha, men pokistonlikman. Oʻzingning millatingchi nima?'},
        12: {11: 'Menga kotyol, suv isitgich, va oyna, koʻzgu, kerak. Mebellarni koʻrishni istayman.', 12: 'Marhamat, koʻring!'}}.get(N, {})
 NOV = {3: {6: [6]}}.get(N, {})   # 3-dars 6-qator: «(ёки. фуқаролигинг(из) қаер)» ichma-ich qavs — «қаер)?» shell.js da so'z bo'lib sanaladi, ovozda yo'q

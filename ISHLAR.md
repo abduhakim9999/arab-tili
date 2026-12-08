@@ -7,8 +7,8 @@ Oxirgi joylash: v385 · 08.12.2026 12:56 · tayyor f53d801ae72321f36c17dd1c5a6b1
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| reyting-karta | ishda | 08.12.2026 13:01 | Рейтинг «Бу ҳафта сиз» kartasi: o'rin, keyingi o'ringacha chiziq, nol turlar bitta satrda, bugungi olov | reyting.html | — |
 | 70-ovoz-matn | tayyor | 08.12.2026 12:55 | 70-dars: ovozda yo'q 2 qator va bir gap matndan olib tashlash | 70.html | — |
+| reyting-karta | tayyor | 08.12.2026 13:08 | Рейтинг «Бу ҳафта сиз» kartasi: o'rin, keyingi o'ringacha chiziq, nol turlar bitta satrda, bugungi olov | reyting.html | — |
 | mashaalloh | joylandi v385 | 08.12.2026 12:56 | مَا شَاءَ اللّٰهُ tarjimasi (98 Таркиб ma'no) + o'zbekcha ma'no qatori rangsiz, och fonli | tarjima3.js | — |
 | 16-dars | joylandi v385 | 08.12.2026 12:56 | 16-dars | 16.html, tinglash.html, index.html, data/ | — |
 | mashq-variant | joylandi v385 | 08.12.2026 12:56 | «Машқ» kartalari variantli (o'zini baholash o'rniga test): 4/6 variant, «Билмайман»; «Билган» reytingi — faqat tekshirilgan so'zlar | takror.html, takror.js, reyting.html, api/_rey.js, api/reyting.js | malumot |

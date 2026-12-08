@@ -662,6 +662,24 @@
     try { document.cookie = 'statid=' + r + '; max-age=63072000; path=/; SameSite=Lax'; } catch (e) {}
     return r;
   }
+  /* Ismsiz brauzer birinchi kuni sanalmaydi (08.12.2026, foydalanuvchi: «Brauzerlar bu claude orqali kirishlar … yozmaydigan qilsachi» → «Hop»;
+     docs/texnik/08-bot.md): Claude ilovasi ichida ochilgan havola har safar yangi brauzer bo'lib, jadvalga bir martalik «(браузер)» qatori
+     bo'lib tushardi. Shu brauzer birinchi ko'rilgan kun (Toshkent) — yozilmaydi, keyingi kunlari qaytib kelsa — yoziladi.
+     Telegram, oldin Telegram orqali kirgan qurilma (stat-tg) va kodli (akkauntli) qurilma — avvalgidek darhol.
+     Eski brauzer (stat-id shu o'zgarishdan oldin bor) — birinchi kun «0», ya'ni darhol sanaladi. Webid ham shu kungacha yaratilmaydi. */
+  function yangiBrauzer() {
+    var kn = String(Math.floor((Date.now() + 18000000) / 86400000)), b = '';
+    try { b = localStorage.getItem('stat-bir') || ''; } catch (e) {}
+    if (!b) { var c = /(?:^|; )statbir=(\d+)/.exec(document.cookie); if (c) b = c[1]; }
+    if (!b) {
+      var eski = ''; try { eski = localStorage.getItem('stat-id') || ''; } catch (e) {}
+      b = eski || /(?:^|; )statid=/.test(document.cookie) ? '0' : kn;
+    }
+    try { localStorage.setItem('stat-bir', b); } catch (e) {}
+    try { document.cookie = 'statbir=' + b + '; max-age=63072000; path=/; SameSite=Lax'; } catch (e) {}
+    return b === kn;
+  }
+  function kodli() { try { return /^[a-z0-9]{20,64}$/.test(localStorage.getItem('baza-kod') || ''); } catch (e) { return false; } }
   function stat(t) {
     if (!STAT_URL) return;
     /* avtomatik brauzer (Claude sinovi, bot) va kompyuterdagi nusxa statistikaga yozilmaydi (05.11.2026) */
@@ -674,6 +692,7 @@
       } else {
         var o = null; try { o = JSON.parse(localStorage.getItem('stat-tg') || 'null'); } catch (e) {}
         if (o && o.id) d = o;                       /* shu qurilmada oldin Telegram orqali kirgan */
+        else if (!kodli() && yangiBrauzer()) return; /* ismsiz brauzer — birinchi kuni yozilmaydi (yuqorida) */
         else d = { id: webId(), fn: '', ln: '', un: '' };
       }
       d.t = t; d.p = (location.pathname.split('/').pop() || 'index.html').replace('.html', '');
@@ -689,7 +708,10 @@
       if (localStorage.getItem('stat-kir') === kn) return;
       var u = (W && W.initDataUnsafe && W.initDataUnsafe.user) || tgUser(), k = localStorage.getItem('baza-kod') || '';
       var o = { amal: 'kir', tg: u || localStorage.getItem('baza-tg') ? 1 : 0 };
-      if (/^[a-z0-9]{20,64}$/.test(k)) o.kod = k; else o.u = u ? 'tg' + u.id : webId();
+      if (/^[a-z0-9]{20,64}$/.test(k)) o.kod = k;
+      else if (u) o.u = 'tg' + u.id;
+      else if (!localStorage.getItem('stat-tg') && yangiBrauzer()) return;   /* ismsiz brauzer — birinchi kuni yo'q (stat-kir yozilmaydi: ertaga yana uriniladi) */
+      else o.u = webId();
       fetch(/(^|\.)vercel\.app$/.test(location.hostname) ? '/api/stat' : 'https://nurut-tolib.vercel.app/api/stat',
         { method: 'POST', headers: { 'Content-Type': 'text/plain' }, keepalive: true, body: JSON.stringify(o) })
         .then(function (r) { if (r.ok) try { localStorage.setItem('stat-kir', kn); } catch (e) {} }).catch(function () {});

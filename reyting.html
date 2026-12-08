@@ -13,7 +13,9 @@
    Ikki ro'yxat: «Ҳафта» — shu hafta bali (dushanba 00:00, Toshkent vaqti, 0 dan; takror.js Takror.ball) va «Сўзлар» — jami biladigan so'z
    (23.11.2026 dan — faqat «мустаҳкам» so'zlar: takror-xulosa.must; server — api/_rey.js bilgan(), «Такрор»da tekshirilgan so'zlar).
    26.11.2026 (foydalanuvchi: «so'zlarni ichida 2 ta kategoriya»): «Сўзлар» ichida ikki tugma — «Билган» (биламан + мустаҳкам, takror-xulosa.bilgan;
-   o'zi belgilagani ham darhol) va «Мустаҳкам»; har biri o'z soni bo'yicha saralanadi, avval «Билган» ochiladi. T: 'h' | 'b' | 's'. Ism — o'quvchi o'zi yozgani («Яна» → Аккаунт, localStorage «ism»).
+   o'zi belgilagani ham darhol — 08.12.2026 gacha; endi faqat TEKSHIRILGAN so'zlar: javoblari bilan «биламан» bo'lgan yoki o'zi belgilab 7 kunlik
+   tekshiruvdan o'tgan — takror-xulosa.tb, takror.js tasdiq(); «Машқ» variantli bo'lgani bilan birga, foydalanuvchi qarorni Claude'ga qoldirdi)
+   va «Мустаҳкам»; har biri o'z soni bo'yicha saralanadi, avval «Билган» ochiladi. T: 'h' | 'b' | 's'. Ism — o'quvchi o'zi yozgani («Яна» → Аккаунт, localStorage «ism»).
    Boshqalar ro'yxati — server (/api/reyting, keyingi bosqich). Server javob bermasa: ko'rish/sinov manzilida — namuna ro'yxat (belgisi bilan),
    asosiy saytda — faqat o'quvchining o'zi va «тез орада» yozuvi. */
 var SN = /\/sinov-[^\/]*$/.test(location.pathname) ? 'sinov-' : '';
@@ -146,7 +148,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var R = J(SN ? 'yol-sinov' : 'yol', null), RD = (R && R.d) || {};   /* «dars o'tildi» bonusi faqat o'tilgan darsga (server — api/_rey.js otgan, 26.11.2026) */
     var RY = (R && R.y) || {};                         /* «Боб якуни» / «Китоб якуни» bonusi — faqat o'tilganiga (server — api/_rey.js yakOt, 28.11.2026) */
     var opt = { otgan: function (n) { return !!(RD[n] && +RD[n].b >= 80); }, yak: function (k) { return !!(RY[k] && +RY[k].b >= 80); } };
-    return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && x.bilgan) || 0, hb: hb, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026), b — билган (26.11.2026) */
+    return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && (x.tb != null ? x.tb : x.bilgan)) || 0,
+      kut: x && x.tb != null ? Math.max(0, (x.bilgan || 0) - x.tb) : 0, hb: hb, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan); kut — o'zi belgilagan, hali tekshirilmagan so'zlar */
   }
   /* «Бу ҳафта сиз» kartochkasi: jami, rangli tasma, 5 tur (0 bo'lsa xira), bugun va oxirgi ball; pastda «Нимага қанча балл?» */
   var TUR = [['s', 'Саволлар'], ['m', 'Машқ'], ['e', 'Эшитиш'], ['b', 'Бонуслар'], ['o', 'Олов']], TURN = { s: 'Савол', m: 'Машқ', e: 'Эшитиш', b: 'Бонус' };
@@ -201,6 +204,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       rows = kirgan ? [me] : [];
       if (!SERV) nm = 'Бошқа ўқувчилар натижаси тез орада кўринади.';   /* server bir marta javob bergan bo'lsa — yangisi kelguncha faqat o'zi */
     }
+    /* 08.12.2026: «Билган»da o'zi «Биламан» deb belgilagan so'z tekshiruvdan o'tgach sanaladi — faqat shunday so'zi bor o'quvchiga bir qator izoh */
+    if (!nm && T === 'b' && m.kut > 0 && kirgan) nm = 'Ўзингиз «Биламан» деб белгилаган ' + m.kut + ' та сўз ' + (window.Takror && Takror.SOZ ? Takror.SOZ.kutish : 7) + ' кунлик текширувдан ўтгач қўшилади.';
     var oz = -1; rows.forEach(function (r, i) { if (r.men) oz = i; });
     var izoh = (function () {                         /* o'z qatori izohi */
       if (!kirgan && !SN && !window.KORISH) return '<a href="' + SN + 'yana.html">Telegram орқали киринг</a> — рейтингга қўшиласиз';

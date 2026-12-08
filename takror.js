@@ -32,8 +32,17 @@
                       // kuni uning hamma yangi so'zi «Машқ»ga tushadi; avvalgi 10 / 15 / 20 va «Яна N та сўз» olib tashlandi)
     bildi: 3,         // «биламан»: turli kunlarda ketma-ket shuncha to'g'ri javob
     kutish: 7,        // «биламан»dan keyin «Такрор»da 1-tekshiruvgacha kun
-    kutish2: 21       // 1-tekshiruvdan keyin 2-tekshiruvgacha kun (to'g'ri → «мустаҳкам»)
+    kutish2: 21,      // 1-tekshiruvdan keyin 2-tekshiruvgacha kun (to'g'ri → «мустаҳкам»)
+    qattiq: 1797188400000   // 14.12.2026 00:00 (Toshkent, dushanba) — shu vaqtdan: xato qilingan kuni qayta topilgan javob o'sha kunga sanalmaydi (pastda birlik())
   };
+  /* 08.12.2026 — «KUNNING BIRINCHI JAVOBI HAL QILADI» so'z kartasida ham (variantli javob bilan birga; foydalanuvchi: «o'ylab eng yaxshisini
+     topib qilaver»). Sabab: xato javobdan keyin to'g'ri javob ko'rsatiladi va so'z shu mashq oxirida yana so'raladi — endi u variantdan
+     tanlanadi, ya'ni hozirgina ko'rilgan javobni bosish kifoya; shu «to'g'ri» kun sanalsa, so'zni bilmasdan ham uch kunda «биламан» qilib
+     (va har kuni +10 olib) bo'lardi — variantli javobning ma'nosi qolmasdi. Foydalanuvchining 28.11.2026 dagi savollar qoidasi («xato qilingan
+     kuni qayta to'g'ri topilsa — ball yo'q: to'g'ri javob ko'rsatilgan») so'z kartasiga ham: xato qilingan kuni qayta topilgan javob —
+     takror (o'sha kungi mashqni tugatadi), lekin chiziq to'lmaydi (birlik: k = shu kun) va ball bermaydi (kunHisob). Ertasi birinchi urinishda
+     topilsa — sanaladi. Tekshiruvlarda (7 / 21 kun) avval ham shunday edi. Hafta o'rtasida reyting aralashmasin deb — dushanbadan (SOZ.qattiq =
+     REY.QAT); undan oldingi javoblar avvalgi qoida bilan qoladi (o'tgan natijalar o'zgarmaydi). */
 
   /* Birlik holati (so'z yoki mashq savoli). evs — shu birlik javoblari [kartaId, t, baho], a / b — «Биламан» / «Билмайман» bosilgan
      vaqt (eski yozuvlarda 1 — eng boshida), kun — vaqt → kun raqami. Natija:
@@ -57,7 +66,7 @@
       if (v === 1) {
         x.no++;
         if (x.g || x.m) { x.d = cfg.bildi - 1; x.k = kun(t); x.g = 0; x.h = 0; x.m = 0; x.oz = 0; }   // биламан/мустаҳкам → ўрганяпман 2/3
-        else { x.d = 0; x.k = null; }                                                       // ўрганяпман → 0/3 (belgi bo'lsa — билмайман)
+        else { x.d = 0; x.k = t >= (cfg.qattiq || Infinity) ? kun(t) : null; }              // ўрганяпман → 0/3 (belgi bo'lsa — билмайман); qattiq dan: shu kun sanalmaydi
         continue;
       }
       x.ok++; x.bl = false;
@@ -316,7 +325,7 @@ function yarat(o) {
       }
       if (!x) return null;
       var o2 = rej === 't' ? h.T : navbatO(h);
-      return { k: karta(x, rej), u: x, yangi: !x.x.n && rej !== 't', qoldi: o2.length, gr: guruhi(x, rej) };   /* «янги» belgisi — «Биламан» tekshiruvida emas (26.11.2026) */
+      return { k: karta(x, rej), u: x, yangi: !x.x.n && rej !== 't', qayta: !!(x.x.n && x.x.lb === 1 && kun(x.x.lt) === h.bug), qoldi: o2.length, gr: guruhi(x, rej) };   /* qayta — bugun xato topilgan so'z yana so'ralyapti (08.12.2026: kartada «қайта» yorlig'i) */   /* «янги» belgisi — «Биламан» tekshiruvida emas (26.11.2026) */
     }
 
     /* «N та» — birliklar: so'zlar va savollar soni */
@@ -487,6 +496,7 @@ function yarat(o) {
      Yozuvlar takror jurnalida (takror-j; baza.js bilan serverga — birlashtirish, tozalash, ruscha profil avvalgidek). */
   var REY = { TZ: 5 * 3600000, KUN_MAX: 200, TEZ: 700, BILDI: 3, YANGI: 5,
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
+    QAT: SOZ.qattiq,                                       /* 14.12.2026 00:00 (Toshkent) — «Машқ» kartasida ham kunning birinchi javobi hal qiladi (yuqorida SOZ.qattiq izohi) */
     B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, SER: 200, SER_J: 100, SER_B: 50 };
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
@@ -527,7 +537,7 @@ function yarat(o) {
       var k = e[0], t = e[1], d = tkun(t), b = 0, eb = 0, dq = 0, tr = 'm', m = /^w(\d+)[auos]$/.exec(k);
       if (m) {
         var x = W[m[1]] = W[m[1]] || { d: 0, k: null, bor: false };
-        if (e[2] === 1) { x.d = 0; x.k = null; }
+        if (e[2] === 1) { x.d = 0; x.k = t >= REY.QAT ? d : null; }   /* QAT dan: xato qilingan kuni qayta topilgani kun sanalmaydi (birlik() kabi) */
         else { if (d !== x.k) { x.k = d; x.d++; } if (x.d >= REY.BILDI && !x.bor) { x.bor = true; b += REY.BILAN; } }
       }
       var k2 = k.slice(0, 2);
@@ -548,7 +558,10 @@ function yarat(o) {
           sb[k + '|' + d] = 1;
           if (e[2] === 3 && !tez(e)) { b += st[k] ? REY.TAK : REY.B; st[k] = 1; }
         }
-      } else if (e[2] === 3 && !tez(e) && !kb[k + '|' + d]) { kb[k + '|' + d] = 1; b += REY.B; }
+      } else {                                              /* «Машқ» kartasi: QAT gacha — kartaning shu kundagi birinchi TO'G'RI javobi; QAT dan — so'zning shu kundagi BIRINCHI javobi (xatodan keyin qayta topilgani — ball yo'q) */
+        var yq = t >= REY.QAT, kk = (yq && m ? 'w' + m[1] : k) + '|' + d, tg = e[2] === 3 && !tez(e);
+        if (!kb[kk] && (yq || tg)) { kb[kk] = 1; if (tg) b += REY.B; }
+      }
       if (b && t >= dan) {
         K[d] = (K[d] || 0) + b; if (eb) { E[d] = (E[d] || 0) + eb; M[d] = (M[d] || 0) + dq; }
         var c = C[d] = C[d] || {}; c[tr] = (c[tr] || 0) + b;

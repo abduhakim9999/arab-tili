@@ -185,7 +185,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-kw{display:flex;flex-direction:column;min-height:46vh;min-height:min(calc(100dvh - 204px - env(safe-area-inset-bottom,0px)),700px)}
 .tq-gr+.tq-kw{min-height:46vh;min-height:min(calc(100dvh - 228px - env(safe-area-inset-bottom,0px)),700px)}
 .tq-kw>.tq-k{flex:1 0 auto;min-height:0;margin-bottom:10px}
-.tq-kv.tq-kt{padding-bottom:8px}
+.tq-kv{position:relative}
+.tq-kv.tq-kt{padding-bottom:10px}
+.tq-kv .tq-ay{position:absolute;right:14px;bottom:10px;height:20px}   /* aylanish belgisi burchakda — joy olmaydi, javobdan keyin chiqqanda hech narsa surilmaydi */
 .tq-kv:not(.och) .tq-ay{visibility:hidden}
 .tq-kv.och{cursor:pointer}
 .tq-kv .tq-sl .tq-wq{font-size:40px}
@@ -193,15 +195,35 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-kv .tq-gx::before{margin-bottom:10px}
 .tq-vo.k2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .tq-vo button{justify-content:center;min-height:56px;padding:5px 12px;text-align:center;transition:opacity .2s,border-color .15s,background-color .15s}
-.tq-vo button .uz{padding:5px 0;text-align:center;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
-.tq-vo button b{font-size:27px;line-height:1.55}
+.tq-o.tq-vo button .uz{padding:5px 0;text-align:center;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+.tq-vo button b{font-size:27px;line-height:1.55;min-width:0;overflow-wrap:anywhere}
 .tq-vo button:active:not(:disabled){transform:scale(.985)}
 .tq-vo button:disabled{cursor:default}
-.tq-vo.tg button:not(.ok):not(.no){opacity:.45}
+.tq-vo.tg button:not(.ok):not(.no)>*{opacity:.45}
 .tq-vo button.ok .uz,.tq-vo button.ok b{color:var(--tq-ok);font-weight:700}
 .tq-vo button.no .uz,.tq-vo button.no b{color:var(--tq-no)}
 .tq-vo button.ok b,.tq-vo button.no b{font-weight:400}
 .tq-bx{color:var(--mu)}
+.tq-l em.qy{color:var(--mu);background:color-mix(in srgb,var(--mu) 12%,transparent)}
+/* past ekran (kichik telefon, Telegram oynasi): karta va variantlar ixchamroq — to'rt variant ham surmasdan ko'rinsin */
+@media (max-height:700px){
+body.tq-ses .tq-st{margin:2px 0 8px}
+.tq-kv.tq-kt{padding:10px 14px 10px}
+.tq-kv.tq-kt .tq-l{min-height:32px}
+.tq-kv.tq-kt>.tq-f{padding:2px 0 6px}
+.tq-kv .tq-sl .tq-wq{font-size:34px}
+.tq-kv .tq-sl .tq-vb .tq-m{font-size:24px}
+.tq-kv .tq-gx{margin-top:8px}
+.tq-kv .tq-gx::before{margin-bottom:6px}
+.tq-kv .tq-gx .tq-gp{font-size:20px;line-height:1.7}
+.tq-kv .tq-gx .tq-gt{font-size:14.5px;line-height:1.4}
+.tq-kv .tq-gx .tq-gd{margin-top:4px}
+.tq-kw>.tq-k{margin-bottom:8px}
+.tq-vo{gap:6px}
+.tq-vo button{min-height:50px}
+.tq-o.tq-vo button .uz{font-size:15.5px;padding:3px 0}
+.tq-vo button b{font-size:24px}
+}
 
 /* ёрлиқлар: Такрор / Луғат */
 /* луғат: сўз базаси */
@@ -742,7 +764,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     FAOL.forEach(function (d) { f[d] = 1; });
     men = S.filter(function (x) { return f[x.r.d] || AKT[x.r.id] || OTD[x.r.d] && (W.b[x.r.id] || W.a[x.r.id] || x.ok + x.no > 0); });   /* 25.11.2026: o'tilmagan dars so'zi — yo'q */
     var tb = 0;                                          /* «Билган» reytingi: tekshirilgan so'zlar (takror.js tasdiq(), 08.12.2026) */
-    men.forEach(function (x) { c[x.st]++; if (x.qy) qy++; if (Takror.tasdiq(x.x)) tb++; });
+    men.forEach(function (x) { c[x.st]++; if (x.qy) qy++; if (Takror.tasdiq ? Takror.tasdiq(x.x) : x.st === 'g' || x.st === 'm') tb++; });   /* tasdiq yo'q — takror.js ning eski nusxasi (sw.js fayllarni alohida yangilaydi) */
     return { men: men, c: c, qy: qy, tb: tb };
   }
   /* Йўриқнома ўйнаткичи (qollanma.js; docs/texnik.md 20): [data-qol] босилса — скрипт биринчи марта юкланади, кейин мавзу очилади */
@@ -1457,12 +1479,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var sl = '<div class="tq-sl">' + qat(sA, sB) + '</div>';
     var kartaH = function (kv) {
       return '<section class="tq-c tq-k tq-kt' + (kv ? ' tq-kv' : '') + ' tq-t' + t + ' tq-s' + yon + '" id="kk"><div class="tq-l"><span class="tq-q">' + sorov + '</span>' +
-        (x.yangi ? '<em>янги</em>' : '') + sp + '</div><div class="tq-f">' + sl + pan + '</div><div class="tq-ay">' + AYL + '</div></section>';
-    };
+        (x.yangi ? '<em>янги</em>' : x.qayta ? '<em class="qy">қайта</em>' : '') + sp + '</div><div class="tq-f">' + sl + pan + '</div><div class="tq-ay">' + AYL + '</div></section>';
+    };   /* «қайта» (08.12.2026) — bugun xato topilgan so'z yana so'ralyapti: bu javob takror, kun hisobiga va ballga kirmaydi (takror.js SOZ.qattiq) */
     /* 08.12.2026: javob — variant tanlash (sozV, pastda). «Мустаҳкамга чиқади» tekshiruvida (oxirgi, 21 kunlik) 6 variant, qolganida 4 */
-    var V = E.variant(cur, x.gr === 'm' ? 6 : 4);
+    var V = E.variant ? E.variant(cur, x.gr === 'm' ? 6 : 4) : null;   /* E.variant yo'q — telefonda takror.js ning eski nusxasi qolgan (sw.js fayllarni alohida yangilaydi) */
     if (V) { sozV(bosh_, kartaH(true), V, yon, n, t); return; }
-    app.innerHTML = bosh_ + kartaH(false);              /* variant topilmasa (butun lug'at bilan bo'lmaydi) — avvalgidek o'zini baholash */
+    app.innerHTML = bosh_ + kartaH(false);              /* variant topilmasa (butun lug'at bilan bo'lmaydi) yoki takror.js eski bo'lsa — avvalgidek o'zini baholash */
     tugma('<button class="tq-b tq-b1" id="ko">Кўрсатиш</button>');
     sigdir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
     if (t === 'o') { document.getElementById('pl').onclick = function () { ovoz(n.au); }; ovoz(n.au); }
@@ -1496,7 +1518,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      Qiyinlik daraja bilan o'sadi: ўрганяпман — kun sayin «Маъноси?» → «Арабчаси?» (takror.js karta()), 4 variant; «Биламан текшируви» (7 kun) —
      «Арабчаси?» (bo'lmasa «Маъноси?»), 4 variant; «Мустаҳкамга чиқади» (21 kun) — o'shaning o'zi 6 variant bilan. */
   function sozV(bosh_, kh, V, yon, n, t) {
-    var k2 = V.arab || V.ops.every(function (o) { return Takror.vMatn(o).length <= 20; });   /* qisqa variantlar — ikki ustun */
+    var uz = V.ops.length > 4 ? 34 : 20;                /* qisqa variantlar — ikki ustun (6 variantda ikki qatorga sig'adigani ham: bir ustunda ekrandan chiqib ketardi) */
+    var k2 = V.arab || V.ops.every(function (o) { return Takror.vMatn(o).length <= uz; });
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="vo">' + V.ops.map(function (o, i) {
       return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">' + jinsH(Takror.vMatn(o)) + '</span>') + '</button>';
     }).join('') + '</div></div>';
@@ -1570,7 +1593,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      Билдим / Билмадим» o'rniga (foydalanuvchi: «har bir savol variantli»). Xato «билмайман» belgisini qo'ymaydi (javob() izohi) */
   function shaklK(bosh_, x) {
     var n = cur.n, r = n.r, ht = harfTuri(r), ops = harfVar(r), tugadi = false, kart = cur;
-    app.innerHTML = bosh_ + '<div class="tq-kw"><section class="tq-c tq-k tq-kv"><div class="tq-l"><span class="tq-q">' + SHS.t + '</span>' + (x.yangi ? '<em>янги</em>' : '') + '</div>' +
+    app.innerHTML = bosh_ + '<div class="tq-kw"><section class="tq-c tq-k tq-kv"><div class="tq-l"><span class="tq-q">' + SHS.t + '</span>' + (x.yangi ? '<em>янги</em>' : x.qayta ? '<em class="qy">қайта</em>' : '') + '</div>' +
       '<div class="tq-f"><div class="ar tq-w" lang="ar">' + esc(r.ar) + '</div><div class="mq-s">' + jinsH(manoT(r)) + '</div></div></section>' +
       '<div class="tq-o tq-vo k2" id="vo">' + ops.map(function (o, i) { return '<button data-n="' + i + '"><span class="uz">' + esc(o) + '</span></button>'; }).join('') + '</div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмайман</button>');

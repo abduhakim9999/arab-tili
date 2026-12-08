@@ -35,11 +35,11 @@ module.exports = async (req, res) => {
     const hb = Rey.hisob(null).hb, i = kod ? Rey.id(kod) : '';
     const K = { h: Rey.hk(hb, til), s: Rey.sk(til), b: Rey.bk(til) }, T = ['h', 's', 'b'];
     if (kod) {
-      // rey:bx — «Билган» ro'yxati (26.11.2026) qo'shilgandan beri bu o'quvchi hisoblanganmi: yo'q bo'lsa, saqlashni kutmay bir marta hisoblaymiz
-      const [bor, bx] = await Rey.redis([['HEXISTS', 'rey:ism', i], ['HEXISTS', 'rey:bx', i]]);
+      // rey:vx — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v; avval rey:bx — 26.11.2026) bu o'quvchi hisoblanganmi: yo'q bo'lsa, saqlashni kutmay bir marta hisoblaymiz
+      const [bor, bx] = await Rey.redis([['HEXISTS', 'rey:ism', i], ['HEXISTS', 'rey:vx', i]]);
       if (!bor || !bx) {
         const d = await hujjat(kod).catch(function () { return null; });
-        if (d && d.v === 1) { await Rey.yangila(kod, d); await Rey.redis([['HSET', 'rey:bx', i, 1]]); }
+        if (d && d.v === 1) { await Rey.yangila(kod, d); await Rey.redis([['HSET', 'rey:vx', i, 1]]); }
       }
     }
     const q = T.map(function (t) { return ['ZREVRANGE', K[t], 0, TOP - 1, 'WITHSCORES']; });

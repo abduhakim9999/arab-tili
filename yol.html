@@ -835,7 +835,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       if (E) try {
         var xk = SINOV ? 'takror-sinov-xulosa' : 'takror-xulosa', ox = null, nx = E.xulosa(hozir());
         try { ox = JSON.parse(L(xk) || 'null'); } catch (e) {}
-        if (ox && ox.v === 1) { nx.bilgan = ox.bilgan; nx.must = ox.must; nx.jami = ox.jami; }   /* bular — takror.html hisobi (menHisob), u ochilganda yangilanadi */
+        if (ox && ox.v === 1) { nx.bilgan = ox.bilgan; nx.must = ox.must; nx.jami = ox.jami; if (ox.tb != null) nx.tb = ox.tb; }   /* bular — takror.html hisobi (menHisob), u ochilganda yangilanadi */
         LS(xk, JSON.stringify(nx)); yangi = nx.qoldi;
       } catch (e) {}
       var d = ns.length === 1 ? D.filter(function (x) { return x.n === ns[0]; })[0] : null, HT = ['m', 'g', 'o', 'b'];

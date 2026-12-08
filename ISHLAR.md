@@ -7,7 +7,7 @@ Oxirgi joylash: v388 · 08.12.2026 16:55 · tayyor 8069abacc227f312530bc90afeef5
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| lugat-qaytish | ishda | 08.12.2026 16:56 | «Луғат»ga kirganda mashq o'zi ochilib qolishi va «orqaga» darslarga chiqarishi — tuzatish | takror.html | — |
+| lugat-qaytish | tayyor | 08.12.2026 17:06 | «Луғат»ga kirganda mashq o'zi ochilib qolishi va «orqaga» darslarga chiqarishi — tuzatish | takror.html | — |
 | statistika | joylandi v388 | 08.12.2026 16:55 | Admin «Статистика» sahifasi (faqat egaga): kunlik faollar, qaytish, darslar bo'yicha, qiyin savollar | api/_stat.js, api/stat.js, api/soz.js, api/_ombor.js, statistika.html, tg.js, yana.html | malumot |
 | karta-surish | joylandi v388 | 08.12.2026 16:55 | Takror savol kartasini barmoq bilan surib oldingi/keyingi savolga o'tish | takror.html | — |
 | 99-tarjima | joylandi v388 | 08.12.2026 16:55 | 99-dars: tarjima ko'rinishi (Синхрон / Маъноси, so'zma-so'z Таркиб ichida) — 98 andozasi | 99.html | — |

@@ -8,6 +8,7 @@ Oxirgi joylash: v386 · 08.12.2026 13:21 · tayyor bf4eee2a0dc9270b9010cd8dcdb0a
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | variant-aniq | ishda | 08.12.2026 13:34 | Variantli karta: olmosh variantlarida bir xil qo'shimcha va egizak variant, jins belgisi doim ostida, bitta hisoblagich | takror.html, takror.js | — |
+| soz-yoli-qator | ishda | 08.12.2026 13:48 | «Сўз йўли» videosi — so'z qatori ilovadagi yangi ko'rinishda (yozuvli «Биламан» / «Билмайман» tugmalari; rasm qayta, ovoz o'zgarmaydi) | src/video/sozyoli/, tg.js | — |
 | ball-video-8 | tayyor | 08.12.2026 13:44 | «Баллар ва рейтинг» videosi — yangi «Бу ҳафта сиз» kartochkasi va variantli karta (rasm qayta, ovoz o'zgarmaydi) | src/video/ball/, tg.js | — |
 | 70-ovoz-matn | joylandi v386 | 08.12.2026 13:21 | 70-dars: ovozda yo'q 2 qator va bir gap matndan olib tashlash | 70.html | — |
 | reyting-karta | joylandi v386 | 08.12.2026 13:21 | Рейтинг «Бу ҳафта сиз» kartasi: o'rin, keyingi o'ringacha chiziq, nol turlar bitta satrda, bugungi olov | reyting.html | — |

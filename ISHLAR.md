@@ -7,6 +7,7 @@ Oxirgi joylash: v382 · 07.12.2026 20:47 · tayyor dd52e7950409b248df09f8e07e098
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| soat | ishda | 08.12.2026 08:14 | «Соат» bo'limi — soatni to'liq o'rgatish (7 daraja, mashq), Грамматика + 15-dars ostida karta | soat.html | — |
 | tarjima-sinxron | tayyor | 08.12.2026 08:10 | 98-dars: Сўзма-сўз / Маъноси / Синхрон таржима кўриниши | shell.js | — |
 | dars-14-15 | tayyor | 08.12.2026 08:12 | 14–15-dars lug'ati yangi hujjat bo'yicha (يَوْمٌ, حَيَاةٌ, يَوْمِيٌّ; raqamlar) | 14.html | — |
 | 98-kitob | joylandi v382 | 07.12.2026 20:47 | 98-dars: kitob lug'ati (2286–2303), ustoz tarjimasi, fao atf, кўч. qoidasi | 98.html | — |

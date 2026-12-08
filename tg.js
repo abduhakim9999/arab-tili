@@ -487,6 +487,10 @@
     return null;
   }
   var GU = false, TASH = 0;                    /* GU — tarixda oyna holati bor; TASH — o'zimiz qilgan history.back() (popstate e'tiborsiz) */
+  /* 08.12.2026: sahifa oyna ochiq paytda o'zi qayta yuklansa (yangi versiya), tarixdagi {orqa:1} holat qoladi, GU esa yo'qolardi — telefon
+     «orqaga» tugmasi oynani (takror.html mashg'ulotini) yopmay, bir bosish «yo'qolib», keyingisi sahifadan chiqarardi. Endi holat tanib olinadi:
+     oyna ochiq bo'lsa «orqaga» uni yopadi, yopiq bo'lsa ortiqcha holat birinchi bosishda olib tashlanadi (tekshir()). */
+  try { GU = !!(history.state && history.state.orqa); } catch (e) {}
   function tekshir() {
     var o = ochiqOyna(false);
     if (o && !GU) { try { history.pushState({ orqa: 1 }, ''); GU = true; } catch (e) {} }

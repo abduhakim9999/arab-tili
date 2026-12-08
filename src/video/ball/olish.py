@@ -96,11 +96,11 @@ def main():
         #      (to'g'ri javobda 1,5 s da o'zi o'tadi). Avval: «Кўрсатиш» (#ko) → «Билдим» (#j1)
         pg = sahifa(jurnal(4), h=KH)
         pg.goto(U + 'takror.html'); pg.wait_for_selector('#go'); pg.wait_for_timeout(1200)
-        pg.click('#go'); pg.wait_for_selector('#vo button'); pg.wait_for_timeout(500)
-        assert pg.evaluate("""() => { const bs = [...document.querySelectorAll('#vo button')], V = window.__V;
+        pg.click('#go'); pg.wait_for_selector('#tqv button'); pg.wait_for_timeout(500)
+        assert pg.evaluate("""() => { const bs = [...document.querySelectorAll('#tqv button')], V = window.__V;
           if (!V || !V.ops || V.ops.length !== bs.length || !bs[V.i]) return false; bs[V.i].setAttribute('data-vt', '1'); return true; }"""), 'karta: to`g`ri variant topilmadi (window.__V yo`q)'
-        ol(pg, 'karta1', {'kart': '.tq-c', 'vo': '#vo', 'tv': '#vo button[data-vt]'}, 400)
-        pg.click('#vo button[data-vt]')
+        ol(pg, 'karta1', {'kart': '.tq-c', 'vo': '#tqv', 'tv': '#tqv button[data-vt]'}, 400)
+        pg.click('#tqv button[data-vt]')
         ol(pg, 'karta2', {'kart': '.tq-c'}, 850)                                    # to'g'risi yashil, karta orqasi
         ol(pg, 'karta3', {'kart': '.tq-c'}, 1900)                                   # keyingi karta
         pg.context.close()

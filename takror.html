@@ -583,8 +583,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     Promise.all([f('lugat.json'), f('mashq.json'), f('darslar.json')]).then(function (a) {
       D = { l: a[0].s, m: a[1].s, d: a[2].s };
       qur();
-      var mr = mash();
-      if (mr && navbat()) { document.body.classList.add('tq-ses'); keyingi(); } else bosh();
+      /* 08.12.2026 (foydalanuvchi: «lug'atga kirsam mashqqa kirib ketyapti … chiqishni bossam darslarga chiqyapti»): mashg'ulot faqat sahifa
+         O'ZI qayta yuklanganda (yangi versiya — tg.js location.reload()) davom etadi. «Луғат»ga yangidan kirilganda (tugma, «орқага/олдинга»)
+         eski belgi o'chiriladi va bosh ko'rinish ochiladi — ilgari belgi ✕ bosilmaguncha qolib, har kirishda mashq o'zi ochilardi. */
+      var mr = mash(), qy = false;
+      try { var nv = performance.getEntriesByType('navigation')[0]; qy = !!nv && nv.type === 'reload'; } catch (e) {}
+      if (mr && qy && navbat()) { document.body.classList.add('tq-ses'); keyingi(); } else bosh();
     }).catch(function () {
       app.innerHTML = '<div class="tq-er">Маълумот юкланмади. Интернетни текширинг.<br><button class="tq-b" id="qy">Қайта уриниш</button></div>';
       document.getElementById('qy').onclick = yukla;
@@ -1646,13 +1650,15 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
        takror.js «OLMOSH variantlari»). Ikki ustun — ko'rinadigan matn (jins belgisisiz, jinsV) uzunligi bo'yicha */
     var mt = V.arab ? [] : V.ops.map(function (o, i) { return V.mt ? V.mt[i] : Takror.vMatn(o); });
     var k2 = V.arab || mt.every(function (m) { return jinsAj(m).t.length <= uz; });
-    app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="vo">' + V.ops.map(function (o, i) {
+    /* Variantlar qutisi — id «tqv» (08.12.2026 gacha «vo» edi: tg.js da «vo» — yo'riqnoma videosi oynasi; «orqaga» bosilganda tg.js variantlarni
+       video deb yopmoqchi bo'lib xato berar, mashg'ulot yopilmay, keyingi bosish darslarga chiqarardi — foydalanuvchi: «chiqishni bossam darslarga chiqyapti») */
+    app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="tqv">' + V.ops.map(function (o, i) {
       return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">\u2063' + jinsV(mt[i]) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
     }).join('') + '</div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмадим</button>');
     sigdir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
     if (t === 'o') { document.getElementById('pl').onclick = function () { ovoz(n.au); }; ovoz(n.au); }
-    var kk = document.getElementById('kk'), vo = document.getElementById('vo'), kw = kk.parentNode, tugadi = false, kart = cur;
+    var kk = document.getElementById('kk'), vo = document.getElementById('tqv'), kw = kk.parentNode, tugadi = false, kart = cur;
     function ochiq(k) { k.classList.remove('tq-s' + yon); k.classList.add('tq-s' + (yon === 'a' ? 'b' : 'a'), 'och'); }
     function jv(nn) {                                   /* nn — tanlangan variant raqami; -1 — «Билмадим» */
       if (tugadi || cur !== kart) return;
@@ -1721,9 +1727,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var n = cur.n, r = n.r, ht = harfTuri(r), ops = harfVar(r), tugadi = false, kart = cur;
     app.innerHTML = bosh_ + '<div class="tq-kw"><section class="tq-c tq-k tq-kv"><div class="tq-l"><span class="tq-q">' + SHS.t + '</span>' + (x.yangi ? '<em>янги</em>' : x.qayta ? '<em class="qy">қайта</em>' : '') + '</div>' +
       '<div class="tq-f"><div class="ar tq-w" lang="ar">' + esc(r.ar) + '</div><div class="mq-s">' + jinsH(manoT(r)) + '</div></div></section>' +
-      '<div class="tq-o tq-vo k2" id="vo">' + ops.map(function (o, i) { return '<button data-n="' + i + '"><span class="uz">' + esc(o) + '</span></button>'; }).join('') + '</div></div>';
+      '<div class="tq-o tq-vo k2" id="tqv">' + ops.map(function (o, i) { return '<button data-n="' + i + '"><span class="uz">' + esc(o) + '</span></button>'; }).join('') + '</div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмадим</button>');
-    var vo = document.getElementById('vo');
+    var vo = document.getElementById('tqv');
     function jv(nn) {                                   /* nn — tanlangan variant; -1 — «Билмадим» */
       if (tugadi || cur !== kart) return;
       tugadi = true;
@@ -1790,7 +1796,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     if (!document.body.classList.contains('tq-ses') || e.metaKey || e.ctrlKey || e.altKey || document.documentElement.classList.contains('kq-yopiq')) return;
     if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.getElementById('orq')) { e.preventDefault(); if (e.key === 'ArrowLeft') orqaga(); else oldinga(); return; }
     if (TK >= 0) return;
-    var vo = document.getElementById('vo'), kn = document.getElementById('kn'), b;
+    var vo = document.getElementById('tqv'), kn = document.getElementById('kn'), b;
     if (kn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); kn.click(); return; }
     if (vo && /^[1-6]$/.test(e.key)) { b = vo.querySelectorAll('button')[+e.key - 1]; if (b && !b.disabled) b.click(); }
   });

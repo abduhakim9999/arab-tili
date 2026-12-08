@@ -609,9 +609,9 @@ def sahifa(br, tema, til, yol='{"d":{"1":{"b":90}}}', ls=None):
 
 # 08.12.2026: so'z kartasidagi to'g'ri variant — window.__V (BOSH dagi o'ram) bo'yicha; harf turi kartasida (variant() dan o'tmaydi) __V yo'q —
 # birinchi variant bosiladi (xato bo'lsa so'z keyinroq qayta so'raladi; 1-dars so'zlarida bunday karta chiqmaydi).
-TOGRI_BELGI = """() => { const bs = [...document.querySelectorAll('#vo button')], V = window.__V;
+TOGRI_BELGI = """() => { const bs = [...document.querySelectorAll('#tqv button')], V = window.__V;
   if (!V || !V.ops || V.ops.length !== bs.length || !bs[V.i]) return false; bs[V.i].setAttribute('data-qol', 'to'); return true; }"""
-TOGRI_BOS = """() => { const bs = [...document.querySelectorAll('#vo button')], V = window.__V; window.__V = null;
+TOGRI_BOS = """() => { const bs = [...document.querySelectorAll('#tqv button')], V = window.__V; window.__V = null;
   if (!bs.length || bs[0].disabled) return false;
   (V && V.ops && V.ops.length === bs.length && bs[V.i] ? bs[V.i] : bs[0]).click(); return true; }"""
 
@@ -670,24 +670,24 @@ def ssenariy(br, U, tema, ish, til):
     pg.click('#go')
     # 08.12.2026: variantli karta. 1-so'z — to'g'ri variant bosiladi («javob»: yashil, karta aylangan; to'g'ridan keyin 1,5 s da o'zi o'tib
     # ketmasin — shu vaqtga qo'yilgan taymer rasm olinguncha ushlab turiladi), 2-so'z — «Билмадим» («bilm»), qolgani — to'g'ri variant.
-    pg.wait_for_selector('#vo button')
+    pg.wait_for_selector('#tqv button')
     assert pg.evaluate(TOGRI_BELGI), '«Бугунги машқ»: to`g`ri variant topilmadi (window.__V yo`q)'
-    ol('savol', {'soz': '.tq-c', 'vo': '#vo', 'to': '#vo [data-qol=to]', 'bm': '#bm', 'gr': '.tq-gr'})
+    ol('savol', {'soz': '.tq-c', 'vo': '#tqv', 'to': '#tqv [data-qol=to]', 'bm': '#bm', 'gr': '.tq-gr'})
     pg.evaluate("window.__st=window.setTimeout;window.setTimeout=function(f,ms){if(ms===1500||ms===1000)return 0;return window.__st.apply(window,arguments);}")
-    pg.click('#vo [data-qol=to]'); pg.wait_for_selector('#vo button.ok')
-    assert pg.evaluate("document.querySelector('#vo [data-qol=to]').classList.contains('ok')"), '«Бугунги машқ»: bosilgan variant to`g`ri emas'
-    ol('javob', {'mano': '*#kk .tq-sl .tq-2 > div', 'ok': '#vo button.ok', 'vo': '#vo', 'soz': '.tq-c', 'kn': '#kn'}, 1700)   # 1,45 s — «+10» uchib ketguncha
+    pg.click('#tqv [data-qol=to]'); pg.wait_for_selector('#tqv button.ok')
+    assert pg.evaluate("document.querySelector('#tqv [data-qol=to]').classList.contains('ok')"), '«Бугунги машқ»: bosilgan variant to`g`ri emas'
+    ol('javob', {'mano': '*#kk .tq-sl .tq-2 > div', 'ok': '#tqv button.ok', 'vo': '#tqv', 'soz': '.tq-c', 'kn': '#kn'}, 1700)   # 1,45 s — «+10» uchib ketguncha
     pg.evaluate("window.setTimeout=window.__st")
-    pg.click('#kn'); pg.wait_for_selector('#vo button:not([disabled])')
-    ol('savol2', {'soz': '.tq-c', 'vo': '#vo', 'bm': '#bm'})
-    pg.click('#bm'); pg.wait_for_selector('#vo button.ok')
-    ol('bilm', {'mano': '*#kk .tq-sl .tq-2 > div', 'ok': '#vo button.ok', 'vo': '#vo', 'kn': '#kn'}, 1100)
+    pg.click('#kn'); pg.wait_for_selector('#tqv button:not([disabled])')
+    ol('savol2', {'soz': '.tq-c', 'vo': '#tqv', 'bm': '#bm'})
+    pg.click('#bm'); pg.wait_for_selector('#tqv button.ok')
+    ol('bilm', {'mano': '*#kk .tq-sl .tq-2 > div', 'ok': '#tqv button.ok', 'vo': '#tqv', 'kn': '#kn'}, 1100)
     pg.click('#kn')
     # mashg'ulot oxirigacha — har kartada to'g'ri variant («Билмадим» bosilgan so'z oxirida qayta so'raladi — u ham to'g'ri topiladi)
     for _ in range(900):
         pg.wait_for_timeout(110)
         if pg.query_selector('#kn'): bos(pg, '#kn'); continue
-        if pg.query_selector('#vo button:not([disabled])'):
+        if pg.query_selector('#tqv button:not([disabled])'):
             if not pg.evaluate(TOGRI_BOS): pg.wait_for_timeout(150)
             continue
         if pg.query_selector('#go') or pg.query_selector('.mq-h'): break

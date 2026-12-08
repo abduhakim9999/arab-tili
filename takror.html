@@ -186,6 +186,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
    (bosh barmoq yetadigan joyda), sig'masa sahifa suriladi. Karta (.tq-kv) javobgacha old tomoni bilan turadi — bosib ochib bo'lmaydi; javobdan
    keyin o'zi aylanadi. .k2 — qisqa variantlar ikki ustunda; .tg — javob berilgan: to'g'risi yashil, tanlangan xato qizil, qolgani xira. */
 .tq-kw{display:flex;flex-direction:column;min-height:46vh;min-height:min(calc(100dvh - 204px - env(safe-area-inset-bottom,0px)),700px)}
+body.tq-ses #app{overflow-x:clip}               /* 08.12.2026 (ish/karta-surish): surilayotgan karta ekrandan chiqqanda sahifa yonga kengaymasin */
 .tq-gr+.tq-kw{min-height:46vh;min-height:min(calc(100dvh - 228px - env(safe-area-inset-bottom,0px)),700px)}
 .tq-kw>.tq-k{flex:1 0 auto;min-height:0;margin-bottom:10px}
 .tq-kv{position:relative}
@@ -1187,7 +1188,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     clearTimeout(tmq); toxta();
     var x = navbat();
     if (!x) { bosh(); return; }
-    cur = x.k; t0 = Date.now();
+    cur = x.k; t0 = Date.now(); KID++;
     /* 21.11.2026 (foydalanuvchi qarori, A variant): o'ngdagi son — tashqaridagi «N та» bilan bir xil birlikda: tugagan so'z/savol / jami
        («12 / 39»). Bir so'z bugungi hamma kartasi tugagandagina sanaladi (E.bugun().jami kamayadi); yangi karta endi bir marta so'raladi
        (takror.js learning_steps), shuning uchun har to'g'ri javob odatda bittaga oshiradi. Noto'g'ri javobda son ham, chiziq ham joyida;
@@ -1236,26 +1237,46 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      faqat ko'rish uchun (yana bossa — yana oldingisi); qo'yilgan baho pastda yozuv bo'lib turadi (Билдим / Билмадим, variantli kartada
      Тўғри / Нотўғри), o'zgartirib bo'lmaydi; ovoz tugmasi ishlaydi. «Давом этиш» (telefon «орқага»si ham — tg.js OYNA) — hozirgi karta
      o'z holatida qaytadi (DOM saqlanadi; ko'rishga ketgan vaqt javob vaqtiga qo'shilmaydi). Tarix — oxirgi 30 karta, bosh() tozalaydi. */
-  var TAR = [], TK = -1, SAQ = null;
+  var TAR = [], TK = -1, SAQ = null, KID = 0;        /* KID — ekranga chiqqan kartaning tartib raqami (keyingi()); tarix yozuvi qaysi kartaniki ekani */
+  /* 08.12.2026 (ish/karta-surish): javob berilgan hozirgi kartaning nusxasi tarixning oxirida turadi — u ko'rsatilmaydi (karta ekranda turibdi;
+     avval ← birinchi bosilganda xuddi shu karta qayta chiqardi, surishda «hech narsa bo'lmadi»dek ko'rinardi). Ko'rsa bo'ladigan yozuvlar soni: */
+  function oxir() { return TAR.length - (TAR.length && TAR[TAR.length - 1].c === KID ? 1 : 0); }
   var ORQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   function kartaEl() { return app.querySelector('.tq-kw') || app.querySelector('section.tq-c'); }   /* 08.12.2026: so'z kartasi — o'rami bilan (karta + variantlar) */
   function tarixga(ok, v, el) {                        /* v: 'b' — Билдим / Билмадим (variantli kartaning «Билмадим» tugmasi ham), 't' — variant tanlangan; el — saqlanadigan nusxa (bo'lmasa — ekrandagi karta) */
     var s = el || kartaEl();
     if (!s) return;
-    TAR.push({ h: s.outerHTML, ok: ok, v: v, au: cur && cur.n ? cur.n.au : null });
+    TAR.push({ h: s.outerHTML, ok: ok, v: v, au: cur && cur.n ? cur.n.au : null, c: KID });
     if (TAR.length > 30) TAR.shift();
   }
   function orqaga() {
-    if (!TAR.length || TK === 0) return;
+    var n = oxir();
+    if (!n || TK === 0) return;
     var s = kartaEl();
     if (TK < 0) {                                      /* hozirgi karta saqlanadi — tugmalari, ochilgani, vaqti bilan */
       clearTimeout(tmq);
       SAQ = { s: s, b: [].slice.call(bar.childNodes), hid: bar.hidden, t: Date.now() };
-      TK = TAR.length;
+      TK = n;
     }
     toxta();
     if (s) s.remove();
-    var e = TAR[--TK];
+    tarixKarta(TAR[--TK]);
+  }
+  /* 08.12.2026 (ish/karta-surish): «oldinga» — kartani chapga surish va → tugmasi uchun. Tarix ko'rilayotgan bo'lsa — keyingi (yangiroq)
+     karta, oxirgisidan keyin «Давом этиш»; hozirgi karta javob berilgan bo'lsa — «Кейинги». Javobsiz kartada — hech narsa (o'tkazib bo'lmaydi) */
+  function oldinga() {
+    if (TK >= 0) {
+      if (TK + 1 >= oxir()) { davom(); return; }
+      toxta();
+      var s = kartaEl();
+      if (s) s.remove();
+      tarixKarta(TAR[++TK]);
+      return;
+    }
+    var kn = document.getElementById('kn');
+    if (kn) kn.click();
+  }
+  function tarixKarta(e) {
     app.insertAdjacentHTML('beforeend', e.h);
     var k = kartaEl(), kt = k.classList.contains('tq-kt') ? k : k.querySelector('.tq-kt');
     if (kt) kt.addEventListener('click', function (ev) { if (!ev.target.closest('button,a,input')) yonAlmash(kt); });
@@ -1275,9 +1296,82 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     bar.innerHTML = ''; SAQ.b.forEach(function (n) { bar.appendChild(n); }); bar.hidden = SAQ.hid;
     t0 += Date.now() - SAQ.t;
     TK = -1; SAQ = null;
-    document.getElementById('orq').disabled = !TAR.length;
+    document.getElementById('orq').disabled = !oxir();
     window.scrollTo(0, 0);
   }
+
+  /* 08.12.2026 (ish/karta-surish; foydalanuvchi skrinshoti — 98-dars «Биламан текшируви» kartasi: «oldingi savolga qo'l bilan mundoq qilib
+     sursa bo'ladigan qilsa bo'lmadimi» → yo'nalish, ko'rinish va joy so'raldi → «hammasini qil»): kartani barmoq bilan surish.
+     O'ngga — oldingi karta (← bilan bir xil, faqat ko'rish); chapga — oldinga (oldinga(): tarixda keyingisi / «Давом этиш» / javob
+     berilgan kartada «Кейинги»). Karta barmoq ortidan siljiydi; eni ⅓ dan ko'p yoki tez silkitilsa — o'sha tomonga ketadi, yangisi
+     qarama-qarshi tomondan kiradi. Yo'li yo'q tomonga (birinchi karta — o'ngga, javobsiz karta — chapga) karta ozgina cho'zilib qaytadi.
+     Surish faqat kartaning ustidan (variantlar ham karta qismi); ekran chetidan (28 px) boshlangani — tg.js niki (orqaga / bosh sahifa),
+     telefon tizimining chetdan «орқага» ishorasi ham shu — tegilmaydi. Tik surish — oddiy aylantirish. Surishdan keyingi «bosish» o'tkazib
+     yuboriladi (variant tasodifan tanlanmasin, karta aylanmasin); surish boshlansa javobdan keyingi o'zi o'tib ketish to'xtaydi (karta
+     bosilgandagidek). Faqat asosiy mashg'ulotda (#orq bor) — «Қўшимча машқ»da yo'q. «Ҳаракатни камайтириш»da — siljishsiz, darhol */
+  (function () {
+    var x0 = 0, y0 = 0, t0s = 0, on = false, lock = 0, dx = 0, el = null, yol = [false, false], band = false, tosiq = 0;
+    function kam() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+    function mumkin(d) { return d > 0 ? oxir() > 0 && TK !== 0 : TK >= 0 || !!document.getElementById('kn'); }
+    function qoy(k, v, ms) {
+      k.style.transition = ms ? 'transform ' + ms + 'ms cubic-bezier(.2,.7,.3,1),opacity ' + ms + 'ms linear' : 'none';
+      k.style.transform = v ? 'translateX(' + v + 'px)' : '';
+      k.style.opacity = v ? String(Math.max(.3, 1 - Math.abs(v) / innerWidth)) : '';
+    }
+    function tozaS(k) { k.style.transition = k.style.transform = k.style.opacity = ''; }
+    document.addEventListener('touchstart', function (e) {
+      on = false;
+      if (band || e.touches.length > 1 || !document.body.classList.contains('tq-ses') || !document.getElementById('orq')) return;
+      var t = e.touches[0], k = kartaEl();
+      if (!k || !k.contains(e.target) || t.clientX <= 28 || t.clientX >= innerWidth - 28) return;
+      el = k; x0 = t.clientX; y0 = t.clientY; t0s = Date.now(); on = true; lock = 0; dx = 0;
+    }, { passive: true });
+    document.addEventListener('touchmove', function (e) {
+      if (!on) return;
+      var t = e.touches[0], mx = t.clientX - x0, my = t.clientY - y0;
+      if (!lock) {
+        if (Math.abs(mx) < 10 && Math.abs(my) < 10) return;
+        lock = Math.abs(mx) > Math.abs(my) * 1.2 ? 1 : 2;
+        if (lock === 1) { clearTimeout(tmq); yol = [mumkin(1), mumkin(-1)]; }
+      }
+      if (lock !== 1) { on = false; return; }
+      if (e.cancelable) e.preventDefault();
+      dx = yol[mx > 0 ? 0 : 1] ? mx : (mx > 0 ? 1 : -1) * Math.min(Math.abs(mx) * .2, 44);   /* yo'li yo'q tomonga — cho'ziladi, xolos */
+      qoy(el, dx);
+    }, { passive: false });
+    function tugadi() {
+      if (!on) return;
+      on = false;
+      if (lock !== 1) return;
+      tosiq = Date.now();
+      var d = dx > 0 ? 1 : -1, v = Math.abs(dx) / Math.max(1, Date.now() - t0s);
+      if (yol[d > 0 ? 0 : 1] && (Math.abs(dx) > innerWidth / 3 || (v > .45 && Math.abs(dx) > 40))) ket(el, d);
+      else { var k = el; qoy(k, 0, 200); setTimeout(function () { if (!on || el !== k) tozaS(k); }, 230); }
+    }
+    function ket(k, d) {
+      band = true;
+      function otish() {
+        band = false;
+        if (!k.isConnected) return;                    /* surish orasida boshqa yo'l bilan o'tib ketilgan */
+        tozaS(k);
+        if (d > 0) orqaga(); else oldinga();
+        var y = kartaEl();
+        if (!y || y === k || kam() || !document.body.classList.contains('tq-ses')) return;   /* mashg'ulot tugadi — «Луғат» sahifasi */
+        qoy(y, -d * Math.round(innerWidth * .3)); y.style.opacity = '0';
+        y.getBoundingClientRect();
+        qoy(y, 0, 220);
+        setTimeout(function () { tozaS(y); }, 260);
+      }
+      if (kam()) { otish(); return; }
+      qoy(k, d * (innerWidth + 40), 170);
+      setTimeout(otish, 170);
+    }
+    document.addEventListener('touchend', tugadi);
+    document.addEventListener('touchcancel', tugadi);
+    document.addEventListener('click', function (e) {
+      if (e.isTrusted && Date.now() - tosiq < 400 && document.body.classList.contains('tq-ses')) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  })();
 
   /* 23.11.2026 (foydalanuvchi: «2 ta ma'noni ko'rsatyapti, lekin bitta gapdek bo'lib qolgan», «yaxshisini qil»): vergul / nuqtali vergul
      bilan yozilgan variantlardan biri 2+ so'zli bo'lsa («олиб келди (борди), сабаб бўлди») — har biri o'z qatorida, orasida qisqa chiziq
@@ -1690,9 +1784,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     });
   }
 
-  /* 08.12.2026: kompyuterda klaviatura — 1…6 variantni tanlaydi, Enter / bo'sh joy — «Кейинги» (tarix ko'rilayotganda — yo'q) */
+  /* 08.12.2026: kompyuterda klaviatura — 1…6 variantni tanlaydi, Enter / bo'sh joy — «Кейинги» (tarix ko'rilayotganda — yo'q);
+     ← / → — kartani surish kabi (ish/karta-surish): ← oldingi karta, → oldinga (oldinga()). Faqat asosiy mashg'ulotda (#orq bor) */
   document.addEventListener('keydown', function (e) {
-    if (!document.body.classList.contains('tq-ses') || TK >= 0 || e.metaKey || e.ctrlKey || e.altKey || document.documentElement.classList.contains('kq-yopiq')) return;
+    if (!document.body.classList.contains('tq-ses') || e.metaKey || e.ctrlKey || e.altKey || document.documentElement.classList.contains('kq-yopiq')) return;
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && document.getElementById('orq')) { e.preventDefault(); if (e.key === 'ArrowLeft') orqaga(); else oldinga(); return; }
+    if (TK >= 0) return;
     var vo = document.getElementById('vo'), kn = document.getElementById('kn'), b;
     if (kn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); kn.click(); return; }
     if (vo && /^[1-6]$/.test(e.key)) { b = vo.querySelectorAll('button')[+e.key - 1]; if (b && !b.disabled) b.click(); }

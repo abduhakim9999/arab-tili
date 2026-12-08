@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Статистика</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c5e3f">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="shell.css">
+<script>
+/* «Статистика» — faqat ega (admin) uchun (08.12.2026; docs/texnik/28-statistika.md). Ma'lumot — /api/stat («admin»): har o'quvchining ismi,
+   faol kunlari (bo'limlar bilan) va o'tgan darslari; hamma son shu sahifada sanaladi. Ega o'zi sanalmaydi. Sahifa faqat o'zbekcha, oflayn saqlanmaydi. */
+document.write('<script src="tg.js" data-key="" data-home="yana.html"><\/script><script src="baza.js"><\/script><script src="qobiq.js"><\/script>');
+</script>
+<style>
+@font-face{font-family:"DarsNaskh";src:url(naskh.woff)}
+body{margin:0;background-color:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-tap-highlight-color:transparent}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+.ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;direction:rtl;unicode-bidi:isolate;font-size:20px;line-height:1.5}
+.s-bk{display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin-left:-10px;border-radius:50%;color:#fff;text-decoration:none}
+.s-hz{font-size:12.5px;font-weight:700;color:#0c5e3f;background:#f6dc94;padding:6px 11px;border-radius:999px;white-space:nowrap}
+.s-c{background:var(--cd);border:1.5px solid var(--bd);border-radius:18px;padding:15px 15px 16px;margin:0 0 12px}
+.s-c h2{margin:0;font-size:16.5px;font-weight:700;line-height:1.3}
+.s-ch{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.s-mu{font-size:12.5px;color:var(--mu);line-height:1.45}
+.s-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.s-k{background:var(--cd);border:1.5px solid var(--bd);border-radius:16px;padding:11px 12px 12px;min-width:0}
+.s-k b{display:block;font-size:27px;line-height:1.15;font-weight:700}
+.s-k span{display:block;font-size:12.5px;color:var(--mu)}
+.s-k i{display:block;font-style:normal;font-size:11.5px;font-weight:700;color:var(--ac);min-height:17px}
+.s-k i.pa{color:#b4472f}
+.s-in{background:var(--tint);border-radius:12px;padding:9px 6px;text-align:center}
+.s-in b{display:block;font-size:22px;font-weight:700;line-height:1.2}
+.s-gr{display:flex;align-items:flex-end;gap:5px;height:132px;margin-top:12px}
+.s-gr div{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.s-gr em{font-style:normal;font-size:10.5px;color:var(--mu);line-height:1.4}
+.s-gr u{display:block;width:100%;border-radius:4px 4px 2px 2px;background:var(--ac);opacity:.38;min-height:2px}
+.s-gr div:last-child u{opacity:1}
+.s-gx{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mu);margin-top:5px}
+.s-ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;margin-top:10px}
+.s-ln b{font-weight:700}
+.s-ln u{grid-column:1/3;display:block;height:8px;border-radius:4px;background:var(--ac);min-width:3px}
+.s-ln u.z{background:var(--hl)}
+.s-eh{font-size:13px;line-height:1.45;color:#7a4a10;background:rgba(201,148,52,.18);border-radius:11px;padding:8px 11px;margin-top:12px}
+:root[data-theme="dark"] .s-eh{color:var(--au1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .s-eh{color:var(--au1)}}
+.s-q{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--bd);font-size:14px;line-height:1.4}
+.s-q:first-of-type{border-top:0}
+.s-q>span{min-width:0}
+.s-q b{white-space:nowrap;text-align:right;font-size:14px}
+.s-q b small{display:block;font-weight:400;font-size:11.5px;color:var(--mu)}
+.s-q b.q1{color:#b4472f}
+details{margin-top:10px}
+summary{min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:700;color:var(--ac);cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"›";margin-left:6px;font-size:18px;transform:rotate(90deg)}
+details[open] summary:after{transform:rotate(-90deg)}
+.s-is{display:flex;flex-wrap:wrap;gap:6px}
+.s-is span{font-size:13px;background:var(--tint);border-radius:999px;padding:4px 10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s-is span small{color:var(--mu);margin-left:4px}
+.s-bt{display:block;width:100%;min-height:46px;margin-top:6px;border:1.5px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--ac);font-size:15px;font-weight:700}
+.s-bo{text-align:center;padding:48px 16px;color:var(--mu);font-size:15px;line-height:1.55}
+.s-bo b{display:block;color:var(--tx);font-size:18px;margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="q-hd"><div class="q-hr"><a class="s-bk" href="yana.html" aria-label="Орқага"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1>Статистика</h1></div><span class="s-hz" id="hz" hidden></span></div></header>
+<main class="q-w" id="app"><div class="s-bo">Юкланмоқда…</div></main>
+<script>
+(function () {
+  if (window.Qobiq) Qobiq.nav('yana');
+  var API = /(^|\.)vercel\.app$/.test(location.hostname) ? '/api/stat' : 'https://nurut-tolib.vercel.app/api/stat';
+  var app = document.getElementById('app'), R = null, MQ = null;
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function sana(d) { var x = new Date(d * 86400000); return ('0' + x.getUTCDate()).slice(-2) + '.' + ('0' + (x.getUTCMonth() + 1)).slice(-2); }
+  function foiz(a, b) { return b ? Math.round(a * 100 / b) : 0; }
+  function bosh(sar, matn) { app.innerHTML = '<div class="s-bo"><b>' + esc(sar) + '</b>' + esc(matn || '') + '</div>'; }
+  function sor(o) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(o) })
+      .then(function (r) { return r.json().then(function (j) { j.status = r.status; return j; }); });
+  }
+  function kod() { return window.Baza && Baza.kod ? Baza.kod() : ''; }
+
+  function ol(urin) {
+    var k = kod();
+    if (!k) {
+      if (!urin) return setTimeout(function () { ol(1); }, 1800);      /* Telegram ichida kod bulutdan biroz keyin keladi */
+      return bosh('Аввал киринг', '«Яна» бўлимида Telegram орқали киринг, кейин бу саҳифани қайта очинг.');
+    }
+    sor({ amal: 'admin', kod: k }).then(function (j) {
+      if (j.status === 403) { try { localStorage.removeItem('stat-adm'); } catch (e) {} return bosh('Бу саҳифа фақат эга учун', ''); }
+      if (!j.ok) return bosh('Статистика олинмади', j.xato === 'ulanmagan' ? 'Омбор уланмаган.' : 'Бироздан кейин қайта уриниб кўринг.');
+      try { localStorage.setItem('stat-adm', '1'); } catch (e) {}
+      R = j;
+      if (!j.tarix) return yigish(k);                                  /* birinchi ochilish — tarix jurnallardan yig'iladi */
+      chiz();
+      fetch('data/mashq.json').then(function (r) { return r.json(); }).then(function (m) { MQ = m; chiz(); }).catch(function () {});
+    }).catch(function () { bosh('Интернет йўқ', 'Уланиб, саҳифани қайта очинг.'); });
+  }
+
+  /* tarixni yig'ish: server hujjatlarni bo'lak-bo'lak o'qiydi, «cur» 0 bo'lguncha */
+  function yigish(k) {
+    var n = 0, qadam = 0;
+    function bir(cur) {
+      bosh('Тарих йиғиляпти…', 'Ўқувчилар журналидан ўтган кунлар ҳисобланмоқда · ' + n + ' та ўқувчи. Саҳифани ёпманг.');
+      sor({ amal: 'tarix', kod: k, cur: cur }).then(function (j) {
+        if (!j.ok) return bosh('Тарих йиғилмади', 'Саҳифани қайта очинг — қолган жойидан давом этади.');
+        n += j.n || 0; qadam++;
+        if (j.cur !== '0' && qadam < 400) return bir(j.cur);
+        ol(1);
+      }).catch(function () { bosh('Интернет узилди', 'Саҳифани қайта очинг.'); });
+    }
+    bir('0');
+  }
+
+  function chiz() {
+    var B = R.bugun, U = R.u.filter(function (u) { return !u.m; });
+    U.forEach(function (u) {
+      u.d = Object.keys(u.k).map(Number).sort(function (a, b) { return a - b; });
+      u.f = u.d.length ? u.d[0] : null; u.l = u.d.length ? u.d[u.d.length - 1] : null;
+    });
+    var F = U.filter(function (u) { return u.f != null; });                 /* kamida bir kun mashq qilganlar */
+    function faol(d) { return F.filter(function (u) { return u.k[d]; }); }
+    function oraliq(a, b, bit) { return F.filter(function (u) { for (var d = a; d <= b; d++) if (u.k[d] && (!bit || (u.k[d] & bit))) return true; return false; }).length; }
+    function ism(u) { return esc(u.n || 'Исмсиз'); }
+    var bug = faol(B), haf = oraliq(B - 6, B), oldH = oraliq(B - 13, B - 7), oy = oraliq(B - 29, B), h = '';
+
+    /* 1. bugun / hafta / oy */
+    var farq = haf - oldH;
+    h += '<div class="s-3">' +
+      '<div class="s-k"><span>Бугун</span><b>' + bug.length + '</b><i></i></div>' +
+      '<div class="s-k"><span>7 кун</span><b>' + haf + '</b><i' + (farq < 0 ? ' class="pa"' : '') + '>' + (farq ? (farq > 0 ? '▲ ' : '▼ ') + Math.abs(farq) + ' олдинги 7 кундан' : '') + '</i></div>' +
+      '<div class="s-k"><span>30 кун</span><b>' + oy + '</b><i></i></div></div>';
+    var kb = R.kir[B], izoh = 'Фаол ўқувчи — шу куни камида битта саволга жавоб берган ёки дарс тинглаган. Ўзингиз саналмайсиз.';
+    if (kb) izoh += ' Бугун сайтни очганлар: ' + kb[0] + ' та аккаунт, ' + kb[1] + ' та исмсиз браузер.';
+    if (R.sh) izoh += ' Эски жадвалда: жами ' + R.sh.jami + ', бугун ' + R.sh.bugun + '.';
+    h += '<p class="s-mu" style="margin:0 4px 14px">' + izoh + '</p>';
+
+    /* 2. kunlik faollar — 14 kun */
+    var G = [], mx = 1;
+    for (var d = B - 13; d <= B; d++) { var c = faol(d).length; G.push(c); if (c > mx) mx = c; }
+    h += '<section class="s-c"><div class="s-ch"><h2>Кунлик фаоллар</h2><span class="s-mu">охирги 14 кун</span></div><div class="s-gr" role="img" aria-label="Охирги 14 кунда кунлик фаол ўқувчилар: ' + G.join(', ') + '">' +
+      G.map(function (c) { return '<div><em>' + (c || '') + '</em><u style="height:' + Math.round(c * 100 / mx) + 'px"></u></div>'; }).join('') +
+      '</div><div class="s-gx"><span>' + sana(B - 13) + '</span><span>' + sana(B - 7) + '</span><span>бугун</span></div>' +
+      (bug.length ? '<details><summary>Бугун фаоллар · ' + bug.length + '</summary><div class="s-is">' + bug.map(function (u) { return '<span>' + ism(u) + '</span>'; }).join('') + '</div></details>' : '') + '</section>';
+
+    /* 3. qaytish */
+    function qayt(kun, bir) {
+      var q = F.filter(function (u) { return u.f <= B - kun; }), n = q.filter(function (u) { return bir ? !!u.k[u.f + 1] : u.l >= u.f + kun; }).length;
+      return '<div class="s-in"><b>' + (q.length ? foiz(n, q.length) + '%' : '—') + '</b><span class="s-mu">' + (bir ? 'эртасига' : kun + ' кундан кейин ҳам') + '<br>' + q.length + ' кишидан</span></div>';
+    }
+    h += '<section class="s-c"><h2>Қайтиш</h2><p class="s-mu" style="margin:2px 0 10px">Биринчи марта машқ қилганларнинг нечтаси яна келди</p><div class="s-3" style="margin:0">' + qayt(1, 1) + qayt(7) + qayt(30) + '</div></section>';
+
+    /* 4. qayerda tashlab ketyapti */
+    var Q = [];
+    if (R.sh && R.sh.jami > U.length) Q.push(['Сайтни очган (эски жадвал)', R.sh.jami]);
+    Q.push(['Аккаунт очган', U.length], ['Машқ қилган', F.length]);
+    var eng = 0;
+    U.forEach(function (u) { u.o.forEach(function (n) { if (n < 70 && n > eng) eng = n; }); });
+    for (var n = 1; n <= eng; n++) Q.push([n + '-дарсни ўтган', U.filter(function (u) { return u.o.indexOf(n) > -1; }).length]);
+    var asos = Q[0][1] || 1, yoq = 0, yoqI = 0;
+    for (var i = 1; i < Q.length; i++) if (Q[i - 1][1] - Q[i][1] > yoq) { yoq = Q[i - 1][1] - Q[i][1]; yoqI = i; }
+    var k2 = U.filter(function (u) { return u.o.some(function (x) { return x >= 70; }); }).length;
+    h += '<section class="s-c"><h2>Қаерда ташлаб кетяпти</h2><div class="s-ln">' + Q.map(function (q, i) {
+      return '<span>' + q[0] + '</span><b>' + q[1] + '</b><u' + (i === yoqI ? ' class="z"' : '') + ' style="width:' + Math.max(1, foiz(q[1], asos)) + '%"></u>';
+    }).join('') + '</div>' + (yoqI ? '<p class="s-eh">Энг кўп йўқотиш: «' + Q[yoqI - 1][0] + '» → «' + Q[yoqI][0] + '» · ' + yoq + ' киши</p>' : '') +
+      (k2 ? '<p class="s-mu" style="margin:10px 0 0">2-китоб дарсларидан ўтганлар: ' + k2 + ' киши</p>' : '') + '</section>';
+
+    /* 5. bo'limlar — 7 kun */
+    var BL = [['Луғат', 1], ['Эъроб', 2], ['Эшитиш', 8], ['Сарф', 4]].map(function (b) { return [b[0], oraliq(B - 6, B, b[1])]; }), bm = 1;
+    BL.forEach(function (b) { if (b[1] > bm) bm = b[1]; });
+    h += '<section class="s-c"><div class="s-ch"><h2>Бўлимлар</h2><span class="s-mu">7 кунда, ўқувчи</span></div><div class="s-ln">' + BL.map(function (b) {
+      return '<span>' + b[0] + '</span><b>' + b[1] + '</b><u style="width:' + Math.max(1, foiz(b[1], bm)) + '%"></u>';
+    }).join('') + '</div></section>';
+
+    /* 6. eng qiyin savollar: birinchi javobi to'g'ri bo'lganlar ulushi (kamida 5 kishi javob bergan savol) */
+    var S = Object.keys(R.x).map(function (k) { var v = R.x[k]; return { k: k, n: v[2], f: v[2] ? v[3] / v[2] : 1 }; })
+      .filter(function (s) { return s.n >= 5; }).sort(function (a, b) { return a.f - b.f || b.n - a.n; });
+    function savol(k) {
+      var m = /^xd(\d+):(.+)$/.exec(k), t = m[1] + '-дарс';
+      if (!MQ) return t;
+      var q = (MQ.t || []).filter(function (x) { return String(x.d) === m[1] && x.k === m[2]; })[0], eski = false;
+      if (!q) { q = (MQ.s || []).filter(function (x) { return String(x.d) === m[1] && x.k === m[2]; })[0]; eski = true; }
+      if (!q) return t + ' · савол ўзгарган';
+      var w = q.gap && q.gap[q.w] ? q.gap[q.w][0] : '';
+      return t + ' · ' + esc(eski || !q.s ? 'Охирги ҳаракати?' : q.s) + (w ? ' <span class="ar" lang="ar">' + esc(w) + '</span>' : '');
+    }
+    function sq(s) { return '<div class="s-q"><span>' + savol(s.k) + '</span><b' + (s.f < .5 ? ' class="q1"' : '') + '>' + Math.round(s.f * 100) + '%<small>' + s.n + ' кишидан</small></b></div>'; }
+    h += '<section class="s-c"><div class="s-ch"><h2>Энг қийин саволлар</h2><span class="s-mu">' + R.savolKun + ' кун</span></div>';
+    if (!S.length) h += '<p class="s-mu" style="margin:8px 0 0">Ҳали етарли жавоб йиғилмади (ҳар саволга камида 5 киши керак).</p>';
+    else h += '<p class="s-mu" style="margin:2px 0 4px">Биринчи уринишда тўғри топганлар улуши</p>' + S.slice(0, 5).map(sq).join('') +
+      (S.length > 5 ? '<details><summary>Яна ' + Math.min(25, S.length - 5) + ' та</summary>' + S.slice(5, 30).map(sq).join('') + '</details>' : '');
+    h += '</section>';
+
+    /* 7. uxlab qolganlar */
+    var uy = F.filter(function (u) { return B - u.l >= 7 && B - u.l <= 30; }).sort(function (a, b) { return b.l - a.l; }),
+      ket = F.filter(function (u) { return B - u.l > 30; }).length;
+    h += '<section class="s-c"><h2>Ухлаб қолганлар</h2><div style="display:flex;align-items:baseline;gap:8px;margin-top:4px"><b style="font-size:27px;line-height:1.2">' + uy.length + '</b><span class="s-mu">ўқувчи 7–30 кундан бери машқ қилмади</span></div>' +
+      (ket ? '<p class="s-mu" style="margin:4px 0 0">30 кундан ортиқ келмаганлар: ' + ket + ' киши</p>' : '') +
+      (uy.length ? '<details><summary>Рўйхат</summary><div class="s-is">' + uy.map(function (u) { return '<span>' + ism(u) + '<small>' + (B - u.l) + ' кун</small></span>'; }).join('') + '</div></details>' : '') + '</section>';
+
+    var vq = new Date(R.t + 18000000);
+    h += '<p class="s-mu" style="text-align:center;margin:16px 0 4px">Янгиланди: ' + sana(B) + ' ' + ('0' + vq.getUTCHours()).slice(-2) + ':' + ('0' + vq.getUTCMinutes()).slice(-2) + ' · ' + U.length + ' та аккаунт</p>' +
+      '<button class="s-bt" id="qy" type="button">Тарихни қайта йиғиш</button>';
+    app.innerHTML = h;
+    document.getElementById('qy').onclick = function () { yigish(kod()); };
+    var hz = document.getElementById('hz');
+    if (R.sh) { hz.textContent = 'Ҳозир ' + R.sh.hozir.length; hz.hidden = false; hz.title = R.sh.hozir.join(', '); }
+  }
+
+  ol(0);
+})();
+</script>
+</body>
+</html>

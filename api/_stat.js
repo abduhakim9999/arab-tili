@@ -1,22 +1,33 @@
-// Savol statistikasi (26.11.2026, 4-tekshiruv; foydalanuvchi: «hozir yig'ilsin, ko'rish keyin»; docs/texnik/23-savollar.md «Statistika»).
-// «Эъроб» savollariga (dars sahifasi, «Боб якуни», «Китоб якуни», «Хатолар устида ишлаш») har javob o'quvchining takror jurnalida bor:
-// [«xd<dars>:<qator>-<so'z>», vaqt, 3 (to'g'ri) | 1 (xato), ms] — tg.js Ball.yoz yozadi. Har saqlashda (api/soz.js) shu o'quvchining hali
-// sanalmagan xd yozuvlari kun bo'yicha yig'indiga qo'shiladi:
-//   stat:xd:<YYYY-MM-DD> (HASH; kun — Toshkent vaqti), maydonlar: <kalit>|j — javoblar soni, <kalit>|t — to'g'ri, <kalit>|b — birinchi javob
-//   (o'quvchi shu kalitga STAT_DAN dan beri birinchi marta javob berdi), <kalit>|bt — birinchi javobi to'g'ri;
-//   stat:oxir (HASH) — o'quvchi (Rey.id) → sanalgan eng oxirgi yozuv vaqti (ruscha profil — id + ':ru').
-// Kalitda savol turi yo'q (qator-so'z): savol o'zgargan kundan oldingi va keyingi kunlar alohida o'qiladi (o'zgarish sanasi — git, data/mashq.json).
-// Faqat yig'indi: kod, ism, o'quvchi raqami maydonlarda yo'q. Ko'rish sahifasi — keyin. Ombor ulanmagan bo'lsa — hech narsa qilmaydi.
-// Bilib qo'yish: bir o'quvchining ikki saqlashi bir vaqtda kelsa, o'sha yozuvlar ikki marta sanalishi mumkin (saqlash orasi daqiqalar — kam);
-// boshqa qurilmadagi eski (oxirdan oldingi vaqtli) yozuv birlashganda sanalmay qolishi mumkin.
+// Statistika hisobi (26.11.2026 — savol statistikasi; 08.12.2026 — ega uchun «Статистика» sahifasi: docs/texnik/28-statistika.md).
+// «_» bilan boshlangan fayl Vercel'da alohida funksiya emas — api/soz.js (har saqlashda) va api/stat.js (ko'rish, tarixni yig'ish) ishlatadi.
+//
+// 1) SAVOLLAR. «Эъроб» savollariga (dars sahifasi, «Боб якуни», «Китоб якуни», «Хатолар устида ишлаш») har javob o'quvchining takror jurnalida bor:
+//    [«xd<dars>:<qator>-<so'z>» yoki «…~<n>» (bir so'zga bir necha savol), vaqt, 3 (to'g'ri) | 1 (xato), ms] — tg.js Ball.yoz yozadi.
+//    Hali sanalmagan yozuvlar kun bo'yicha yig'indiga qo'shiladi:
+//      stat:x2:<YYYY-MM-DD> (HASH; kun — Toshkent vaqti), maydonlar: <kalit>|j — javoblar soni, <kalit>|t — to'g'ri, <kalit>|b — birinchi javob
+//      (o'quvchi shu kalitga STAT_DAN dan beri birinchi marta javob berdi), <kalit>|bt — birinchi javobi to'g'ri;
+//      stat:ox2 (HASH) — o'quvchi (sid) → sanalgan eng oxirgi yozuv vaqti (ruscha profil — sid + ':ru').
+//    08.12.2026: kalitlar stat:xd:* / stat:oxir → stat:x2:* / stat:ox2. Eski filtr «~n» li kalitni (28.11.2026 dan savollarning ko'pi) o'tkazmasdi —
+//    yangi kalitlarda hamma o'quvchi jurnalidan boshidan sanaladi (saqlashda yoki api/stat.js «tarix»da). Eski kalitlar o'qilmaydi.
+//    Kalitda savol turi yo'q: savol o'zgargan kundan oldingi va keyingi kunlar alohida o'qiladi (o'zgarish sanasi — git, data/mashq.json).
+// 2) O'QUVCHI XULOSASI (08.12.2026). stat:u (HASH): sid → JSON {n: ism, k: {<kun raqami>: bo'limlar}, o: [o'tilgan darslar], t: hisoblangan vaqt}.
+//    Kun raqami — Toshkent kuni (takror.js tkun bilan bir xil); bo'limlar — bitlar: 1 «Луғат» (so'z kartasi), 2 «Эъроб» (xd), 4 «Сарф» (xs),
+//    8 «Эшитиш» (xe / xm), 16 boshqa. Har saqlashda butun jurnaldan qaytadan hisoblanadi (bitta HSET) — jurnal to'liq, shuning uchun tarix ham chiqadi.
+//    sid — sha256("baza:" + kod) boshidagi 20 belgi (hujjat kalitining boshi: tarixni yig'ishda kodsiz, kalitdan olinadi). Kod ko'rinmaydi.
+// Ombor ulanmagan bo'lsa — hech narsa qilmaydi. Bilib qo'yish: bir o'quvchining ikki saqlashi bir vaqtda kelsa, savol yozuvlari ikki marta
+// sanalishi mumkin (saqlash orasi daqiqalar — kam); boshqa qurilmadagi eski (oxirdan oldingi vaqtli) yozuv birlashganda sanalmay qolishi mumkin.
 const Rey = require('./_rey.js');
+const Ombor = require('./_ombor.js');
 
 const STAT_DAN = Date.UTC(2026, 10, 26, 19);            // 27.11.2026 00:00 (Toshkent) — yangi savollar (yangi turlar, 2–4-tekshiruv) shundan
+const BOSH = Date.UTC(2026, 9, 1);                      // bundan eski vaqtli yozuv — xato soat (sayt 10.2026 da ochilgan)
 const TZ = 5 * 3600000;
-const KALIT = /^xd\d{1,3}:\d{1,3}-\d{1,3}$/;
+const KALIT = /^xd\d{1,3}:\d{1,3}-\d{1,3}(~\d{1,2})?$/;
 const KO_P = 4000;                                       // bitta saqlashda ko'pi bilan shuncha yozuv (qolgani — keyingi saqlashda)
 
 function kun(t) { return new Date(t + TZ).toISOString().slice(0, 10); }
+function tkun(t) { return Math.floor((t + TZ) / 86400000); }
+function sid(kod) { return Ombor.xesh('baza', kod).slice(0, 20); }
 
 // jurnal → hali sanalmagan (vaqti > oxir) xd yozuvlari: {Q: {kun: {maydon: son}}, oxir: yangi oxir}
 function hisobla(j, oxir, hozir) {
@@ -39,22 +50,60 @@ function hisobla(j, oxir, hozir) {
   return { Q: Q, oxir: yangi };
 }
 
-// o'quvchi hujjati saqlanganda (api/soz.js)
-async function yangila(kod, d) {
-  if (!Rey.bor() || !d || typeof d !== 'object') return;
-  const i = Rey.id(kod), hozir = Date.now();
-  const P = [['', d.j]];
-  if (d.ru && typeof d.ru === 'object' && !Array.isArray(d.ru)) P.push([':ru', d.ru.j]);
-  const [ox] = await Rey.redis([['HMGET', 'stat:oxir'].concat(P.map(function (p) { return i + p[0]; }))]);
-  const q = [];
-  P.forEach(function (p, k) {
-    const eski = +((ox || [])[k] || 0), r = hisobla(p[1], eski, hozir);
-    Object.keys(r.Q).forEach(function (kn) {
-      Object.keys(r.Q[kn]).forEach(function (f) { q.push(['HINCRBY', 'stat:xd:' + kn, f, r.Q[kn][f]]); });
-    });
-    if (r.oxir > eski) q.push(['HSET', 'stat:oxir', i + p[0], r.oxir]);
-  });
-  if (q.length) await Rey.redis(q);
+// jurnal kaliti → bo'lim biti (xo — dars o'tildi, xy — imtihon: javoblar bilan birga keladi, o'zi sanalmaydi)
+function bit(k) {
+  const a = k.slice(0, 2);
+  if (a === 'xd') return 2;
+  if (a === 'xs') return 4;
+  if (k === 'xe' || k === 'xm') return 8;
+  if (a === 'xo' || a === 'xy') return 0;
+  return /^w\d+[auos]$/.test(k) ? 1 : 16;
+}
+function otilgan(y) {                                    // yol.d → 80% dan o'tilgan darslar raqami
+  const o = [], D = y && y.d && typeof y.d === 'object' ? y.d : {};
+  Object.keys(D).forEach(function (n) { if (/^\d{1,3}$/.test(n) && D[n] && +D[n].b >= 80) o.push(+n); });
+  return o;
 }
 
-module.exports = { yangila: yangila, hisobla: hisobla, STAT_DAN: STAT_DAN };
+// o'quvchi hujjati → xulosa (yuqorida 2). Ruscha profil ham shu o'quvchiga qo'shiladi.
+function xulosa(d, hozir) {
+  const k = {}, ru = d.ru && typeof d.ru === 'object' && !Array.isArray(d.ru) ? d.ru : null;
+  [d.j, ru && ru.j].forEach(function (j) {
+    (Array.isArray(j) ? j : []).forEach(function (e) {
+      if (!Array.isArray(e) || typeof e[0] !== 'string' || typeof e[1] !== 'number' || !(e[1] >= BOSH && e[1] <= hozir + 300000)) return;
+      const b = bit(e[0]); if (!b) return;
+      const kn = tkun(e[1]); k[kn] = (k[kn] || 0) | b;
+    });
+  });
+  const o = {};
+  otilgan(d.yol).concat(otilgan(ru && ru.yol)).forEach(function (n) { o[n] = 1; });
+  return { n: Rey.tozaIsm(d.ism && d.ism.n), k: k, o: Object.keys(o).map(Number).sort(function (a, b) { return a - b; }), t: hozir };
+}
+
+// bitta o'quvchi uchun buyruqlar: ox — stat:ox2 dagi [o'zbekcha, ruscha] oxirgi vaqtlar
+function buyruqlar(i, d, ox, hozir) {
+  const q = [], P = [['', d.j]];
+  if (d.ru && typeof d.ru === 'object' && !Array.isArray(d.ru)) P.push([':ru', d.ru.j]);
+  P.forEach(function (p, n) {
+    const eski = +((ox || [])[n] || 0), r = hisobla(p[1], eski, hozir);
+    Object.keys(r.Q).forEach(function (kn) {
+      Object.keys(r.Q[kn]).forEach(function (f) { q.push(['HINCRBY', 'stat:x2:' + kn, f, r.Q[kn][f]]); });
+    });
+    if (r.oxir > eski) q.push(['HSET', 'stat:ox2', i + p[0], r.oxir]);
+  });
+  q.push(['HSET', 'stat:u', i, JSON.stringify(xulosa(d, hozir))]);
+  return q;
+}
+
+// hujjat sanaladimi: zaxira nusxa («kod + eski», ichida «ar») va bo'sh hujjat — yo'q
+function hujjatmi(d) { return !!d && typeof d === 'object' && !Array.isArray(d) && d.v === 1 && d.ar === undefined; }
+
+// o'quvchi hujjati saqlanganda (api/soz.js)
+async function yangila(kod, d) {
+  if (!Rey.bor() || !hujjatmi(d)) return;
+  const i = sid(kod);
+  const [ox] = await Rey.redis([['HMGET', 'stat:ox2', i, i + ':ru']]);
+  await Rey.redis(buyruqlar(i, d, ox, Date.now()));
+}
+
+module.exports = { yangila: yangila, hisobla: hisobla, xulosa: xulosa, buyruqlar: buyruqlar, hujjatmi: hujjatmi, sid: sid, tkun: tkun, kun: kun, bit: bit, STAT_DAN: STAT_DAN };

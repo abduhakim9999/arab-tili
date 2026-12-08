@@ -75,3 +75,4 @@ bo'lak-bo'lak (`sxJoy()`	26-tarjima-korinish.md: Синхрон — блокла
 harf bergan qo'shimcha harf rangida	tarjima.md 4: ўзбекча маъно рангсиз, оч фонли ойнада (08.12.2026 кеч)
 qo'shimcha — arabcha so'z (bo'lagi) rangida	tarjima.md 4: ўзбекча маъно рангсиз (08.12.2026 кеч)
 `b.tjs` harf rangida	26-tarjima-korinish.md: маъно рангсиз (08.12.2026 кеч)
+Ibora ham so'zma-so'z: مَا شَاءَ	tarjima.md 4: тайёр ибора — iboralar.json (08.12.2026)

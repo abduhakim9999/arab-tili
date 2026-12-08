@@ -277,6 +277,10 @@ function item(L,txt,cls,w,d,lst){
   var hr=href(L.n);if(!hr){txt='<span class="sn">\u2063скоро\u2063</span>';cls='';w=0;lst=false}
   return '<a class="it an'+(lst?' lst':'')+(hr?'':' soon')+'" style="animation-delay:'+d+'s"'+(hr?' href="'+hr+'"':'')+'>'+icn(L.n)+'<div class="mid"><div class="ar">'+L.ar+'</div><div class="t">'+L.uz+'</div>'+((txt||lst)?'<div class="pg'+cls+'">'+(lst?'<span class="lsb">▶ Давом этиш</span>':'')+txt+'</div>':'')+(w?'<div class="bar"><i style="width:'+w+'%"></i></div>':'')+'</div>'+(ESH.indexOf(+L.n)>=0&&!RUL?'<span class="esh" data-d="'+L.n+'" role="link" aria-label="Эшитиш">'+IH+'</span>':'')+'</a>';
 }
+/* «Соат» (08.12.2026; docs/texnik/27-soat.md): 15-dars ostida — dars emas, soat.html ga havola (dars raqami, xarita, natija o'zgarmaydi) */
+function soatRow(d){var o={};try{o=JSON.parse(localStorage.getItem("soat-holat")||"{}")||{}}catch(e){}var n=0;for(var k in (o.d||{}))if(o.d[k].b>=80)n++;
+  return '<a class="it an" style="animation-delay:'+d+'s" href="soat.html"><div class="icw"><div class="ic" style="--icl:#FDF0DC;--icd:#3a2a12"><svg width="50" height="50" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#fff" stroke="#B86E00" stroke-width="4.5"/><path d="M32 34V20M32 34l10 6" stroke="#0F7A4F" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="34" r="2.6" fill="#0F7A4F"/></svg></div><b>'+(window.TIL==="ru"?"часы":"соат")+'</b></div><div class="mid"><div class="ar">كَمِ السَّاعَةُ؟</div><div class="t">'+(window.TIL==="ru"?"Часы по-арабски · 7 уровней":"Соатни ўрганиш · 7 даража")+'</div>'+(n?'<div class="pg ok">✓ '+n+' / 7</div>':'')+'</div></a>';
+}
 /* Феъллар (natijalar feellar.html'dan) */
 function cov(ch,c1,c2,m){return '<svg class="cov" viewBox="0 0 64 64" aria-hidden="true"><rect x="12" y="6" width="40" height="52" rx="5" fill="'+c1+'"/><rect x="12" y="6" width="7" height="52" rx="3" fill="'+c2+'"/><rect x="24" y="12" width="22" height="24" rx="4" fill="none" stroke="#F3D58C" stroke-width="2.2"/><text x="35" y="29" text-anchor="middle" font-size="21" fill="#F3D58C" font-family="DarsNaskh,serif">'+ch+'</text>'+m+'</svg>'}
 var FNS=10,FCL=null;
@@ -357,7 +361,7 @@ function render(cloud){
     if(i==0||LESSONS[i-1].u!==L.u){if(BH[bk])BH[bk]+='</div></div></div>';var nu=LESSONS.filter(function(x){return x.u===L.u}).length;
       BH[bk]+='<div class="ug" data-u="'+L.u+'" style="--uc:'+(U?U[3]:'#eee')+'"><div class="unit an" style="animation-delay:'+(.1+j*.05).toFixed(2)+'s" onclick="this.parentNode.classList.toggle(\'op\')">'+(U?(UICO[L.u]?'<span class="uic" style="background:'+U[3]+'">'+UICO[L.u]+'</span>':'')+'<span class="ut"><span class="un">'+U[0]+'</span><span class="uc">'+nu+' дарс</span></span><span class="ua">'+U[1]+'</span>':'<span class="un">БОШҚА ДАРСЛАР</span>')+'<span class="chev">›</span></div><div class="ugl"><div class="ugi">'}
     var isL=String(L.n)===last;if(isL)BL[bk]=L;
-    BH[bk]+=item(L,isL?txt:'',cls,isL?w:0,(.12+j*.05).toFixed(2),isL);
+    BH[bk]+=item(L,isL?txt:'',cls,isL?w:0,(.12+j*.05).toFixed(2),isL);if(+L.n===15)BH[bk]+=soatRow((.14+j*.05).toFixed(2));
   });
   BO.forEach(function(bk){if(BH[bk])BH[bk]+='</div></div></div>';
     var ou=BL[bk]?BL[bk].u:null;if(!ou){var f=LESSONS.filter(function(x){var U=UNITS[x.u];return (U?U[4]:'0')===bk});ou=f.length?f[0].u:null}

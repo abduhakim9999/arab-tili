@@ -24,7 +24,7 @@
   if (!LSs || !window.fetch) return;
   var set0 = Storage.prototype.setItem, rem0 = Storage.prototype.removeItem;      /* tg.js o'ragan bo'lishi mumkin — zanjir saqlanadi */
   var KEYS = { 'soz': 1, 'takror-j': 1, 'yol': 1, 'yol-xato': 1, 'ism': 1 }, KODRE = /^[a-z0-9]{20,64}$/;
-  var GEN = /^(dars\d+-holat|sarf-holat|fl200_(best|mist|t)|sozlama|sozlama-q|til|dars-uz|dars-tezlik|izoh-til|tinglash-(opt|mode|dars)|fe-pref|fe-tour|takror-qol|reyting-qol|erob-qol|matn-qol|bosh-qol|esh-qol|dlug-qol|gram-qol|yana-qol|oxirgi-dars)$/;   /* tg.js bilan bir xil */
+  var GEN = /^(dars\d+-holat|sarf-holat|soat-holat|fl200_(best|mist|t)|sozlama|sozlama-q|til|dars-uz|dars-tezlik|izoh-til|tinglash-(opt|mode|dars)|fe-pref|fe-tour|takror-qol|reyting-qol|erob-qol|matn-qol|bosh-qol|esh-qol|dlug-qol|gram-qol|yana-qol|oxirgi-dars)$/;   /* tg.js bilan bir xil */
   var PGEN = /^(dars\d+-holat|oxirgi-dars)$/;          /* ruscha profilning «ls» qismi (tg.js Profil ajratadigan GEN kalitlari) */
   var XOM = window.Profil && window.Profil.xom;         /* haqiqiy kalitlar bilan — ikkala profil («…» va «ru-…») bir vaqtda o'qiladi */
   function PR() { return window.Profil ? window.Profil.p() : ''; }      /* joriy profil oldi: '' | 'ru-' */
@@ -145,7 +145,7 @@
     for (var k in (o.ls || {})) {
       var x = o.ls[k], f = p + k, cur = L(f);
       if (x.v == null ? cur !== null : cur !== x.v) { S(f, x.v); ozg = true; }
-      if (L(f + '-t') !== null || /^(dars\d+-holat|sarf-holat)$/.test(k)) { if (x.v != null && +L(f + '-t') !== x.t) S(f + '-t', String(x.t)); }
+      if (L(f + '-t') !== null || /^(dars\d+-holat|sarf-holat|soat-holat)$/.test(k)) { if (x.v != null && +L(f + '-t') !== x.t) S(f + '-t', String(x.t)); }
       if (+vt[f] !== x.t) { vt[f] = x.t; vtO = true; }
     }
     if (vtO) S('baza-vt', JSON.stringify(vt));

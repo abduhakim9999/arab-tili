@@ -164,6 +164,10 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
   /* «Феъллар» (200 fe'l) — 14.11.2026 ilovadan olib tashlandi (foydalanuvchi qarori); fe'llar va ovozlari saqlangan: fq/ (docs/texnik.md 7) */
   /* 02.12.2026 (foydalanuvchi: «Эъроб аломатлари qil»): «Наҳв» → «Эъроб аломатлари» — ichida faqat jadval (nahv — butun ilm, nomi katta va'da berardi) */
   var NAHV = { h: 'nahv.html', n: 'Эъроб аломатлари', a: 'عَلَامَاتُ الْإِعْرَابِ', l: '#E3F2EA', s: cov('ن', '#0F7A4F', '#0A5236', QT), t: 'Сўз тури ва ҳолат бўйича жадвал' };
+  /* 08.12.2026 (foydalanuvchi: «soatlarni o'rganib to'liq o'rganadigan bo'lish kerak» → «Qilaver yaxshisida»): «Соат» — soat.html, 7 daraja (docs/texnik/27-soat.md) */
+  var sh = J('soat-holat') || {}, shn = 0; for (var shk in (sh.d || {})) if (sh.d[shk].b >= 80) shn++;
+  var SOATK = { h: 'soat.html', n: 'Соат', a: 'كَمِ السَّاعَةُ؟', l: '#FDF0DC', s: cov('', '#B86E00', '#8A5200', '<circle cx="35" cy="24" r="8.5" fill="none" stroke="#F3D58C" stroke-width="2.2"/><path d="M35 24v-5.5M35 24l4 2.6" stroke="#F3D58C" stroke-width="2" stroke-linecap="round"/>' + QT),
+      t: shn ? shn + ' / 7 даража ✓' : 'Соатни арабча айтиш · 7 даража' };
   /* «Эшитиш» kartasi 02.12.2026 da olindi (foydalanuvchi: «bu yerda ortiqcha») — unga dars sahifasi tepasidagi 🎧 orqali kiriladi */
 
   /* «Татбиқ» kitobi: boblar — Claude taklifi (kitobda bob yo'q), 21.11.2026 qayta ko'rildi: 4-bob ikkiga bo'lindi (тусланиш / мабний феъл ва
@@ -226,12 +230,12 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 
   function bosh() {
     var h = (RU ? '' : '<div class="g-sr">' + SR + '<input id="gq" type="search" placeholder="Мавзу қидириш" autocomplete="off" aria-label="Мавзу қидириш"></div>') +
-      '<div class="g-tl">' + karta(SARF, '') + karta(NAHV, '') + '</div>';
+      '<div class="g-tl">' + karta(SARF, '') + karta(NAHV, '') + karta(SOATK, '') + '</div>';
     if (RU) h += '<a class="q-rw" id="gru" style="margin-top:20px"><span class="t"><span class="n">Татбиқ</span></span>' + CH + '</a>';
     else h += '<div id="gnt" hidden></div><a class="g-vk" id="gvk" href="#v"><span class="kt">' + muq() + '</span>' +
       '<span class="t"><b>Татбиқ</b><span class="ar" lang="ar">' + KN + '</span><small>Араб тили грамматикаси</small><small>1-жилд · ' + YI + ' боб · ' + jami + ' дарс</small></span>' + CHV + '</a>';
     app.innerHTML = h;
-    if (RU) { [].forEach.call(app.querySelectorAll('.k-c, #gru'), function (a) { if (!/nahv\.html$/.test(a.getAttribute('href') || '')) Qobiq.tez(a); }); return; }
+    if (RU) { [].forEach.call(app.querySelectorAll('.k-c, #gru'), function (a) { if (!/(nahv|soat)\.html$/.test(a.getAttribute('href') || '')) Qobiq.tez(a); }); return; }
     /* qidiruv: mavzu nomi yoki dars raqami bo'yicha; natija — ro'yxat, video kartasi o'rnida */
     var q = document.getElementById('gq'), nt = document.getElementById('gnt'), vk = document.getElementById('gvk');
     q.oninput = function () {

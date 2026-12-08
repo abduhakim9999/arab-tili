@@ -735,8 +735,9 @@
   if (window.__fs) return; window.__fs = 1;
   var d = document, st = d.createElement('style');
   st.textContent = '#fsbar{position:fixed;left:0;top:0;height:3px;width:0;background:var(--ac,#2f6fd6);z-index:60;pointer-events:none;transition:width .1s}' +
-    '#fsth{position:fixed;right:0;width:18px;height:52px;border-radius:9px 0 0 9px;background:var(--ac,#2f6fd6);z-index:61;opacity:0;transition:opacity .25s;touch-action:none;cursor:grab}' +
-    '#fsth.on{opacity:.9}#fsth::before{content:"";position:absolute;left:-14px;right:0;top:-10px;bottom:-10px}' +
+    /* 08.12.2026: yashirin tutqich bosishni o'zi olmaydi — ilgari ko'rinmas holda ham o'ng chetdagi tugmalarni (dars tepasidagi «?» ning o'ng yarmi) to'sardi */
+    '#fsth{position:fixed;right:0;width:18px;height:52px;border-radius:9px 0 0 9px;background:var(--ac,#2f6fd6);z-index:61;opacity:0;transition:opacity .25s;touch-action:none;cursor:grab;pointer-events:none}' +
+    '#fsth.on{opacity:.9;pointer-events:auto}#fsth::before{content:"";position:absolute;left:-14px;right:0;top:-10px;bottom:-10px}' +
     '#fsbub{position:fixed;right:30px;z-index:61;background:#222;color:#fff;font:500 14px/1.3 system-ui,sans-serif;padding:8px 12px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}' +
     '#fsbub small{display:block;font-weight:400;font-size:11px;opacity:.75}#fsbub.on{opacity:1}';
   d.head.appendChild(st);

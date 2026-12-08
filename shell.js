@@ -1482,7 +1482,7 @@ document.addEventListener('click', function (e) {
   var JNR = /(\s*)\(((?:[^()]*?[.\s,])??)(мз|мн|м\.|ж\.)(?:\s*,\s*(мн|ж\.))?\)/g,   /* «(мз)», «(га.мз)», «(мз, мн)», ruscha «(м.)», «(м., ж.)» */
     BOR = /\((?:[^()]*?[.\s,])?(?:мз|мн|м\.|ж\.)(?:\s*,\s*(?:мн|ж\.))?\)/, RU = document.documentElement.lang === 'ru';
   var css = document.createElement('style');
-  css.textContent = '#p2 .jn{display:inline-block;font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:.02em;color:var(--mu);background:color-mix(in srgb,var(--mu) 11%,transparent);border-radius:999px;padding:0 8px;margin-left:2px;white-space:nowrap;vertical-align:1px}';
+  css.textContent = '#p2 .jn{display:inline-block;font-size:10.5px;line-height:1.45;font-weight:500;letter-spacing:.01em;color:var(--mu);background:none;border:1px solid color-mix(in srgb,var(--mu) 38%,transparent);border-radius:6px;padding:0 5px;margin-left:3px;white-space:nowrap;vertical-align:1px}';   /* 08.12.2026: kichik, ingichka hoshiyali (takror.html .jn bilan bir xil; foydalanuvchi: «kichkina … hoshiya») */
   document.head.appendChild(css);
   var NOM = RU ? { 'мз': '\u2063м. р.\u2063', 'мн': '\u2063ж. р.\u2063', ik: '\u2063м. и ж. р.\u2063' } :   /* ruschasi tayyor — ru.js qayta o'girmasin (U+2063; joyla 26.11.2026: «м» MISS) */
     { 'мз': 'музаккар', 'мн': 'муаннас', ik: 'музаккар ва муаннас' };

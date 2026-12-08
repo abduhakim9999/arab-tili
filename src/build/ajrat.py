@@ -163,6 +163,47 @@ def karta_gapi(kg, lines, r):
     return {'k': 0, 'i': [[bi, st, en]]}
 
 
+def karta_gap_qoy(o, lines, r):
+    """08.12.2026 (foydalanuvchi skrinshoti — لَكِنَّنِي kartasi, tarjimasi «Лекин сиздан бошқа нарса керак.» — «matndagi ma'nosida ham men
+    degan so'z yo'q», «ha shunday qil va boshqa darslarda ham … keyingi darslarda ham»): kartadagi gap tarjimasida so'zning ma'nosi ko'rinib,
+    belgilanishi shart. Erkin tarjimada ko'rinmasa — src/build/karta-gap.json: id → {"t": tarjima ({…} — so'z ma'nosi, yashil),
+    "g": arabcha gap ({…} — ajratiladigan harflar; berilmasa — avtomat tanlangan gap qoladi)}. Gap dars matnida topilsa — dars gapi
+    (ruscha tarjimasi o'sha qatordan), topilmasa — alohida gap (r['x'] ga qo'shilmaydi). Tekshiruv — src/build/karta_tarjima_tekshir.js."""
+    g = r.get('g')
+    if o.get('g'):
+        ws = o['g'].split()
+        bi = next(i for i, w in enumerate(ws) if '{' in w)
+        w0 = ws[bi]; st = w0.index('{'); en = w0.index('}') - 1
+        ws = [re.sub(r'[{}]', '', w) for w in ws]
+        pl = lambda x: re.sub(r'[^\u0621-\u064A]', '', plain(x))
+        T = [pl(w) for w in ws]
+        g = None
+        for li, ln in enumerate(lines):
+            L = [pl(w[0]) for w in ln['w']]
+            for s0 in range(len(L) - len(T) + 1):
+                if L[s0:s0 + len(T)] == T:
+                    g = gap_yasa(ln, li, s0, s0 + len(T) - 1, [[s0 + bi, st, en]])
+                    break
+            if g:
+                break
+        if not g:
+            g = {'a': ws, 'i': [[bi, st, en]]}
+    if not g:
+        sys.exit("TO'XTA: karta-gap.json %s — kartada gap yo'q, \"g\" bering" % r['id'])
+    t = o['t']
+    if '{' not in t:
+        sys.exit("TO'XTA: karta-gap.json %s — tarjimada {…} (so'z ma'nosi) yo'q" % r['id'])
+    g['tr'] = re.sub(r'[{}]', '', t)
+    g['tm'] = [[m, 'g'] for m in re.findall(r'\{([^{}]+)\}', t)]
+    k = 0                                         # karta (takror.html trAniq) har belgini oldingisidan keyin birinchi uchragan joydan qidiradi — o'sha joy {…} bo'lsin
+    for m in re.finditer(r'\{([^{}]+)\}', t):
+        joy = len(re.sub(r'[{}]', '', t[:m.start()]))
+        if g['tr'].find(m.group(1), k) != joy:
+            sys.exit("TO'XTA: karta-gap.json %s — «%s» oldinroq ham uchraydi, karta boshqa joyni belgilaydi (so'zni o'zgartiring)" % (r['id'], m.group(1)))
+        k = joy + len(m.group(1))
+    return g
+
+
 def qavs_joy(raw):
     """Misoldagi {…} (jar belgisi {^…} emas) o'rinlari: [[so'z, boshi, oxiri], …] — belgilarsiz so'zdagi oraliq."""
     out = []
@@ -247,6 +288,7 @@ def main():
             egasi[v] = k
         LOCK[t + 'n'] = max([LOCK[t + 'n']] + [v + 1 for v in LOCK[t].values()])
     TUZ = json.load(open(os.path.join(B, 'lugat-tuzatish.json'), encoding='utf-8'))
+    KGAP = json.load(open(os.path.join(B, 'karta-gap.json'), encoding='utf-8'))   # takror kartasi gapi/tarjimasi — qo'lda (08.12.2026, karta_gap_qoy)
     MZ = json.load(open(os.path.join(B, 'lugat-moziy.json'), encoding='utf-8'))   # fe'lning testdagi o'tgan zamon ma'nosi (18.11.2026)
     GUR = json.load(open(os.path.join(B, 'qoida-guruh.json'), encoding='utf-8'))
 
@@ -426,6 +468,8 @@ def main():
                 g = gap_tanla(r, lines)
                 if g:
                     r['g'] = qavs_tuzat(g, xb)
+            if str(r['id']) in KGAP:
+                r['g'] = karta_gap_qoy(KGAP[str(r['id'])], lines, r)
         # --- qoida kartalari
         Q = grab(s, 'QT') or {}
         for k, v in Q.items():

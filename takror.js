@@ -18,7 +18,7 @@
 
    08.12.2026 (foydalanuvchi: «hamma bosib yuborsa, bilmaganlarni ham bosib yuborish mumkinmi … har bir savol variantli bo'lgani yaxshi
    emasmi?» → taklif va chizma → «o'ylab eng yaxshisini topib qilaver»): so'z kartasida baho o'quvchining «Билдим / Билмадим»idan emas,
-   tanlangan variantdan — to'g'ri variant = 3, xato variant yoki «Билмайман» tugmasi = 1 (jurnal va karta raqamlari o'zgarmadi).
+   tanlangan variantdan — to'g'ri variant = 3, xato variant yoki «Билмадим» tugmasi = 1 (jurnal va karta raqamlari o'zgarmadi).
    Variantlarni shu modul tanlaydi (yarat().variant — pastda «VARIANTLAR»); sahifa faqat chizadi. «Билган» reytingiga o'zi «Биламан» deb
    belgilagan so'z 1-tekshiruvdan o'tgachgina kiradi (birlik().oz, hisob().tasdiq). */
 (function (root, factory) {

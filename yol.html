@@ -415,6 +415,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     k1b2: { r: '#C9561C', kr: 'k-hovli', uz: 'Оила' },
     k1b3: { r: '#D9822B', kr: 'k-uy', uz: 'Уй-жой' },
     k1b4: { r: '#D69A2D', kr: 'k-kundalik', uz: 'Кундалик ҳаёт' },
+    k1b5: { r: '#B8642A', kr: 'k-taom', uz: 'Таом ва ичимлик' },
     k2b1: { r: '#5FA332', kr: 'k-tog', uz: 'Соғлиқни сақлаш' },
     k2b2: { r: '#2FA06A', kr: 'k-daryo', uz: 'Дам олиш' },
     k2b6: { r: '#7F9C2C', kr: 'k-shahar', uz: 'Касблар' },
@@ -841,7 +842,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       var d = ns.length === 1 ? D.filter(function (x) { return x.n === ns[0]; })[0] : null, HT = ['m', 'g', 'o', 'b'];
       var h = '<div class="y-tc"><div class="ok">' + IC.ok + '</div>' +
         '<small>' + (d ? d.n + '-дарс ўтилди · ' + R.d[d.n].b + '%' : ns.length + ' та дарс ўтилди') + '</small>' +
-        '<h2>' + j + ' та сўз «Машқ»га тушди</h2>' +
+        '<h2>' + j + ' та сўз «Луғат»га тушди</h2>' +
         '<div class="y-tl" aria-hidden="true">' + HT.map(function (k) { return c[k] ? '<u class="' + k + '" style="flex:' + c[k] + '"></u>' : ''; }).join('') + '</div>' +
         '<div class="y-tg">' + HT.map(function (k) { return c[k] ? '<div class="' + k + '"><b>' + c[k] + '</b><span>' + DRN[k] + '</span></div>' : ''; }).join('') + '</div>' +
         (yangi ? '<p>' + (eski && yangi > eski ? 'Бугунги машқ: ' + eski + ' → ' + yangi + ' та' : 'Бугунги машқ: ' + yangi + ' та') + '</p>' : '<p></p>') +
@@ -943,7 +944,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       /* qs — oynadagi qisqa qator, iz — ⓘ ichidagi batafsil. «Навбати келмаган» — yo'lda navbati yetmagan dars (o'qish va eshitish ochiq). */
       var qs = '', iz = '';
       if (s.imt) qs = 'Имтиҳон орқали ўтилган.';
-      else if (s.ot) iz = 'Дарс сўзлари «Машқ» бўлимидаги «Луғат»га тушди: «Ўрганиш»да ҳар куни такрорланади.';
+      else if (s.ot) iz = 'Дарс сўзлари «Луғат»га тушди: «Бугунги машқ»да такрорланади.';
       else if (s.op && KIR.indexOf(n) >= 0) {   /* kirishli dars (29.11.2026, 1-kitob): «Асосий»нинг hammasi yechilsa (savol.js) */
         qs = 'Ўтиш: «Асосий» саволларнинг ҳаммаси.';
         iz = 'Дарсдаги «Эъроб»нинг «Асосий» саволларини ҳаммасини ечсангиз, кейинги дарс очилади, дарс сўзлари «Луғат»га ўзи тушади. Хато қилсангиз, савол қайта берилади.';
@@ -1354,7 +1355,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
   function yakVaraq(kl) {
     var b = yakTop(kl), y = yakHolat(kl), sv = yakSaqlangan(kl), h,
         iz = (b.kitob ? 'Китобдаги' : 'Бобдаги') + ' ҳамма дарсларнинг «Эъроб» саволлари аралаш берилади. Хато қилсангиз, тўғри жавоб ва изоҳ дарҳол чиқади; охирида умумий натижа, ' +
-             'дарслар бўйича натижа ва хатолар кўрсатилади. ' + YAK + '% — қабул. Сўз саволлари йўқ — сўзлар «Машқ» бўлимида.';
+             'дарслар бўйича натижа ва хатолар кўрсатилади. ' + YAK + '% — қабул. Сўз саволлари йўқ — сўзлар «Луғат» бўлимида.';
     h = varaqBosh('<span class="y-md ex">' + (b.kitob ? IC.kubok : IC.qalqon) + '</span>', y.n + ' САВОЛ · ' + YAK + '% — ҚАБУЛ' + (y.r && y.r.b >= YAK ? yorliq('ok', IC.ok + 'Қабул қилинди', iz) : ''),
       yakNom(kl), esc(b.nom), iz);
     if (y.r) h += varaqNatija(y.r);

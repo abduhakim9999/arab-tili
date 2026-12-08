@@ -162,14 +162,10 @@ var OLM = ['улар иккови', 'сиз иккингиз', 'сизлар', '
 var OLK = { 'ни': 'n', 'и': 'n', 'нинг': 'g', 'инг': 'g', 'га': 'd', 'нга': 'd', 'да': 'l', 'нда': 'l', 'дан': 'c', 'ндан': 'c' };
 var OLQ = { n: ['ни', 'ни', 'и'], g: ['нинг', 'нинг', 'инг'], d: ['га', 'нга', 'га'], l: ['да', 'нда', 'да'], c: ['дан', 'ндан', 'дан'] };   /* [odatdagi, «у», «мен» / «сен»] */
 function olmQ(b, q) { return OLQ[q][b === 'у' ? 1 : b === 'мен' || b === 'сен' ? 2 : 0]; }
-/* ma'no satri → { b: asos («у»), q: kelishik ('' | n | g | d | l | c), u: uslub ('q' — qavsli «у(нда)», 't' — to'liq «унинг», '' — qo'shimchasiz),
-   j: jins ('' | мз | мн | ik), oxir: « ...» } yoki null (olmosh emas). Birinchi bo'lak (vergulgacha) — olmosh; qolgani («, сиз иккингиз») — izoh. */
-function vOlmosh(t) {
-  var j = '', s = String(t || '').replace(/^\d+\.\s*/, '').replace(/\(([^()]*?)[\s.,…]*(мз|мн)(?:\s*,\s*(мн))?\)/g, function (z, p, a, b) {
-    j = b || (j && j !== a) ? 'ik' : a;                    /* «(мз)», «(га.мз)», «(... .мз, мн)» — jins olinadi, qavsdagi qo'shimcha qoladi */
-    return p ? '(' + p + ')' : '';
-  });
-  var bosh = s.split(/[,;]/)[0].replace(/\s+/g, ' ').trim().toLowerCase(), ox = /\s*(?:\.{2,}|…)$/.exec(bosh), b = '', q = '', u = '', i, k;
+/* bitta bo'lak: «у(нда)», «унинг», «улар иккови», «менинг ...» → { b: asos, q: kelishik ('' | n | g | d | l | c), u: uslub ('q' — qavsli
+   «у(нда)», 't' — to'liq «унинг», '' — qo'shimchasiz), oxir: « ...» } yoki null (olmosh emas) */
+function olmBolak(x) {
+  var bosh = String(x).replace(/\s+/g, ' ').trim().toLowerCase(), ox = /\s*(?:\.{2,}|…)$/.exec(bosh), b = '', q = '', u = '', i, k;
   if (ox) bosh = bosh.slice(0, ox.index);
   var m = /^(.+?)\s*\(([^()]+)\)$/.exec(bosh);
   if (m) { b = m[1]; q = OLK[m[2].trim()]; u = 'q'; if (!q || OLM.indexOf(b) < 0) return null; }
@@ -178,7 +174,20 @@ function vOlmosh(t) {
     for (i = 0; i < OLM.length && !b; i++) for (k in OLQ) if (OLM[i] + olmQ(OLM[i], k) === bosh) { b = OLM[i]; q = k; u = 't'; break; }
     if (!b) return null;
   }
-  return { b: b, q: q, u: u, j: j, oxir: ox ? ' ...' : '' };
+  return { b: b, q: q, u: u, oxir: ox ? ' ...' : '' };
+}
+/* ma'no satri → olmBolak (birinchi bo'lak, vergulgacha) + j: jins ('' | мз | мн | ik) + kop: keyingi bo'laklarda ham kelishik bor («уни, унга,
+   унда» — bir necha kelishik sanab yozilgan: variantlarni bitta qo'shimchaga moslab bo'lmaydi); «, сиз иккингиз» kabi izoh — kop emas */
+function vOlmosh(t) {
+  var j = '', s = String(t || '').replace(/^\d+\.\s*/, '').replace(/\(([^()]*?)[\s.,…]*(мз|мн)(?:\s*,\s*(мн))?\)/g, function (z, p, a, b) {
+    j = b || (j && j !== a) ? 'ik' : a;                    /* «(мз)», «(га.мз)», «(... .мз, мн)» — jins olinadi, qavsdagi qo'shimcha qoladi */
+    return p ? '(' + p + ')' : '';
+  });
+  var qs = s.split(/[,;]/), o = olmBolak(qs[0]), i, z;
+  if (!o) return null;
+  o.j = j;
+  for (i = 1; i < qs.length; i++) { z = olmBolak(qs[i]); if (z && z.q) o.kop = 1; }
+  return o;
 }
 function olmR(r) {                                         /* lug'at yozuvi → olmosh (asos va jins o'zbekcha matndan: ruschada — `uzA`) */
   return r && r.tur === 'zamir' ? vOlmosh(r.uzA ? r.uzA[0] : vMatn(r)) : null;
@@ -187,7 +196,7 @@ function olmBir(a, b) { return a.b === b.b && (!a.j || !b.j || a.j === b.j || a.
 function olmYoz(p, n) {                                    /* p olmoshi n (to'g'ri javob) ning kelishigi va uslubida; jinsi — o'ziniki */
   return p.b + (!n.q ? '' : n.u === 't' ? olmQ(p.b, n.q) : '(' + olmQ(p.b, n.q) + ')') + n.oxir + (p.j ? ' (' + (p.j === 'ik' ? 'мз, мн' : p.j) + ')' : '');
 }
-function bolak(u) {                                      /* bitta ma'no satri → solishtiriladigan bo'laklar (qismlar() bilan bir xil) */
+function bolak(u) {                                       /* bitta ma'no satri → solishtiriladigan bo'laklar (qismlar() bilan bir xil) */
   var o = [];
   String(u || '').replace(/\([^()]*\)/g, ' ').split(/(?:^|\s)\d+\.\s*|[;,]/).forEach(function (q) {
     q = q.toLowerCase().replace(/\.{2,}|…|[«»"!?]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -506,7 +515,7 @@ function yarat(o) {
       var ops = [r].concat(ol), t;
       for (i = ops.length - 1; i > 0; i--) { j = Math.floor(rnd() * (i + 1)); t = ops[i]; ops[i] = ops[j]; ops[j] = t; }
       var V1 = { ops: ops, i: ops.indexOf(r), arab: arab };
-      if (P0 && !r.uzA) V1.mt = ops.map(function (x) { var p = x === r ? null : olmR(x); return p ? olmYoz(p, P0) : vMatn(x); });   /* chalg'ituvchi olmoshlar — to'g'ri javobning qo'shimchasida (ruschada — o'z matni) */
+      if (P0 && !P0.kop && !r.uzA) V1.mt = ops.map(function (x) { var p = x === r ? null : olmR(x); return p ? olmYoz(p, P0) : vMatn(x); });   /* chalg'ituvchi olmoshlar — to'g'ri javobning qo'shimchasida (ruschada — o'z matni) */
       return V1;
     }
 

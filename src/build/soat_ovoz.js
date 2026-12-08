@@ -62,7 +62,7 @@ if (cmd === 'tts') {
   });
   const f = path.join(ROOT, 'soat-data.js');
   let s = fs.readFileSync(f, 'utf8');
-  s = s.replace(/OV: \{[^\n]*\}/, 'OV: ' + JSON.stringify(OV));
+  s = s.replace(/OV: \{[^\n]*?\}(?= \};\n)/, 'OV: ' + JSON.stringify(OV));
   fs.writeFileSync(f, s);
   console.log(Object.keys(OV).length, 'овоз;', yoq, 'йўқ');
 } else if (cmd === 'waqf') {

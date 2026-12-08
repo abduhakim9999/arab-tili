@@ -7,6 +7,7 @@ Oxirgi joylash: v387 · 08.12.2026 15:04 · tayyor fb2fd57218a677bcfb3f5da03a466
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| karta-surish | ishda | 08.12.2026 15:43 | Takror savol kartasini barmoq bilan surib oldingi/keyingi savolga o'tish | takror.html | — |
 | ball-video-8 | joylandi v387 | 08.12.2026 15:04 | «Баллар ва рейтинг» videosi — yangi «Бу ҳафта сиз» kartochkasi va variantli karta (rasm qayta, ovoz o'zgarmaydi) | src/video/ball/, tg.js | — |
 | soz-yoli-qator | joylandi v387 | 08.12.2026 15:04 | «Сўз йўли» videosi — so'z qatori ilovadagi yangi ko'rinishda (yozuvli «Биламан» / «Билмайман» tugmalari; rasm qayta, ovoz o'zgarmaydi) | src/video/sozyoli/, tg.js | — |
 | karta-tarjima | joylandi v387 | 08.12.2026 15:04 | Takror kartasi: gap tarjimasida so'z ma'nosi ko'rinsin (98 karta), ي/نا dagi jins belgisi olib tashlanadi | takror.html | — |

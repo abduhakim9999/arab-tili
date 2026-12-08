@@ -57,7 +57,7 @@ function bit(k) {
   if (a === 'xs') return 4;
   if (k === 'xe' || k === 'xm') return 8;
   if (a === 'xo' || a === 'xy') return 0;
-  return /^w\d+[auos]$/.test(k) ? 1 : 16;
+  return /^w\d+[auosb]$/.test(k) ? 1 : 16;   // b — belgi tekshiruvi (08.12.2026 kech; takror.js)
 }
 function otilgan(y) {                                    // yol.d → 80% dan o'tilgan darslar raqami
   const o = [], D = y && y.d && typeof y.d === 'object' ? y.d : {};

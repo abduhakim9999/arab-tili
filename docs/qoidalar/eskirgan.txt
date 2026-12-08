@@ -72,3 +72,6 @@ SX si bor gapda `.tr` yashiriladi	26-tarjima-korinish.md: «Синхрон»да
 har bo'lak boshidagi so'zga raqam (`i.tjn`	26-tarjima-korinish.md: Синхрон бўлак-бўлак, рақамлар олинди (07.12.2026)
 Sahifada bog'lovchi **qalin**	tarjima.md 4: синхрон матни бир хил кўринишда (08.12.2026)
 bo'lak-bo'lak (`sxJoy()`	26-tarjima-korinish.md: Синхрон — блоклар (08.12.2026)
+harf bergan qo'shimcha harf rangida	tarjima.md 4: ўзбекча маъно рангсиз, оч фонли ойнада (08.12.2026 кеч)
+qo'shimcha — arabcha so'z (bo'lagi) rangida	tarjima.md 4: ўзбекча маъно рангсиз (08.12.2026 кеч)
+`b.tjs` harf rangida	26-tarjima-korinish.md: маъно рангсиз (08.12.2026 кеч)

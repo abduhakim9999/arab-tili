@@ -27,12 +27,12 @@
        «Таркиб» + «Таржима» yoqiq — har so'z tagida: arabcha → ma'no (.tjg) → vazifa (data-s) */
     '.ws span[data-i]>.tjg{display:none}' +
     '#tx.tartib:not(.hidetr) .ws{column-gap:10px}' +
-    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg{display:block!important;margin:-6px auto 1px!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;font:500 13px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--tx)!important;opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;cursor:inherit}' +
-    /* jar harfi + majrur — bitta guruh, tagida bitta ma'no, qo'shimcha harf rangida (.tjj/.tjw/.tjg2/.tjs); yashirin so'z — «(бу)» (.tjh) */
+    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg{display:block!important;margin:-4px auto 2px!important;padding:1px 6px!important;border:0!important;border-radius:6px!important;background:var(--bg)!important;font:500 13px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--tx)!important;opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;cursor:inherit}' +
+    /* jar harfi + majrur — bitta guruh, tagida bitta ma'no (rangsiz, 08.12.2026 kech) (.tjj/.tjw/.tjg2/.tjs); yashirin so'z — «(бу)» (.tjh) */
     '.tjj,.tjw{display:contents}.tjj>.tjg2{display:none}' +
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh),#tx.tartib.nv:not(.hidetr) .tjj.tjh{display:flex;flex-direction:column;align-items:center}' +
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjw,#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjw{display:flex;align-items:center;gap:4px}' +
-    '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2,#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjg2{display:block;margin:-6px auto 1px;font:500 13px/1.25 system-ui,-apple-system,sans-serif;color:var(--tx);opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap}' +
+    '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2,#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjg2{display:block;margin:-4px auto 2px;padding:1px 6px;border-radius:6px;background:var(--bg);font:500 13px/1.25 system-ui,-apple-system,sans-serif;color:var(--tx);opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap}' +
     /* uzun ma'no bir qatorda — ustun kengayadi (07.12.2026, foydalanuvchi skrinshoti: «чунки яхшилигингиз» ikki qatorga bo'lingan edi) */
     /* yashirin so'z arabcha qatorda, ma'nosi pastki ma'nolar qatorida (07.12.2026) */
     '#tx.tartib.nv:not(.hidetr) .tjj.tjh{align-self:stretch;justify-content:flex-end}#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjw{flex:1;justify-content:center}' +
@@ -42,7 +42,7 @@
     /* tugmalar: o'ngdan chapga — Ҳаракат · Таржима ‖ Таркиб; «Таркиб» oldida ajratgich (07.12.2026, foydalanuvchi: «faqat o'ngdan chapga») */
     '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
-    '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:800}' +
+    '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:inherit}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     /* blok — o'ng chetdan tekis (arabcha ham, o'zbekcha ham), och fonli oyna (08.12.2026, foydalanuvchi: «harflar o'ngga chapga surilib ketishini to'g'rilasa … oyna ichiga olib qo'ysa» → «Qil») */
     '.sxk{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;margin:0 0 8px 8px;padding:2px 10px 6px;border-radius:12px;background:var(--bg);vertical-align:top}' +
@@ -113,7 +113,10 @@
      qoida — docs/qoidalar/tarjima.md 4: ma'no faqat o'zbekcha tarjimada o'sha so'z bo'lsa) */
   /* guruh tagidagi qo'shimcha — o'sha jar harfining rangida */
   /* rangli qo'shimcha: data-q — m (asosiy bo'lak, .q3m), b (boshdagi bo'lak — jar harfi), o (oxirgi bo'lak — olmosh) */
+  /* 08.12.2026 (kech) dan o'chiq — o'zbekcha ma'no rangsiz, har biri och fonli oynada (foydalanuvchi: «o'zbekchadagi ranglar ko'zni chalg'ityapti» → «Ha, to'g'rilar»);
+     {…} belgilari ma'lumotda qoladi */
   function rang() {
+    return;
     [].forEach.call(tx.querySelectorAll('.tjs'), function (b) {
       var h = tx.querySelector('.ws span[data-i="' + b.getAttribute('data-hk') + '"]'); if (!h) return;
       var qs = h.querySelectorAll('.q3'), sel = b.getAttribute('data-q');

@@ -644,7 +644,7 @@ def ssenariy(br, U, tema, ish, til):
     pg.goto(U + 'yol.html'); pg.wait_for_selector('.q-nav'); pg.wait_for_timeout(1200)
     ol('bosh', {'mashq': '.q-nav a[href$="takror.html"]', 'nav': '.q-nav', 'boshla': '.y-b'})
     takror_ochish(pg, U)
-    ol('mashq', {'go': '#go', 'band': '*.mq-h', 'lugat': '.mq-lg', 'gr': '*.mq-gr', 'badge': '.q-nav a[href$="takror.html"] .i b'})      # 26.11.2026: bitta «Бугунги машқ» (23.11 dagi «Ўрганиш» / «Такрор» birlashdi)
+    ol('mashq', {'go': '#go', 'band': '*.mq-h', 'lugat': '.mq-bs', 'gr': '*.mq-gr', 'badge': '.q-nav a[href$="takror.html"] .i b'})      # 26.11.2026: bitta «Бугунги машқ» (23.11 dagi «Ўрганиш» / «Такрор» birlashdi)
     pg.click('#go')
     ol('savol', {'soz': '.tq-c', 'ko': '#ko', 'gr': '.tq-gr'})
     pg.click('#ko')
@@ -656,7 +656,7 @@ def ssenariy(br, U, tema, ish, til):
         if pg.query_selector('#j1'): bos(pg, '#j1'); continue
         if not pg.query_selector('#ko'): break
     pg.wait_for_timeout(700); pg.evaluate('scrollTo(0,0)')
-    ol('tamom', {'band': '.mq-h', 'lugat': '.mq-lg'})
+    ol('tamom', {'band': '.mq-h', 'lugat': '.mq-bs'})
     pg.click('.mq-lg'); pg.wait_for_timeout(1000)
     # 27.11.2026 (zarblar): avval ✓ dan oldingi ekran; سَلَامٌ (shakli yo'q) qatori belgilanadi — ✓ uning ustida bosiladi
     assert pg.evaluate("""() => { const r = [...document.querySelectorAll('.lg-r')].find(e => e.textContent.includes('سَلَام'));

@@ -145,11 +145,20 @@ MAVZU = [
        r='Рядом со словом — множественное число и женский род, ниже — значение. Нажмите на слово — оно прозвучит',
        v="So'zning yonida ko'pligi va muannasi, tagida ma'nosi yozilgan. So'zni bossangiz, uni o'qib ham beradi.",
        b=[('tagida', dict(t='mn', f='row2')), ("So'zni bossangiz", dict(t='a1', f='row2', a='tap', fx='ovoz'))]),
+  # 08.12.2026 kech (`ish/yoriqnoma-belgi`; foydalanuvchi: «Ha yangilanadi» → matn ko'rsatildi → «Qil»): ✓ bosilganda belgi tekshiruvi savoli
+  # (takror.html «BELGI TEKSHIRUVI») — to'g'ri topilsa «Билган»ga darrov; oldin belgilanganlar uchun — «Текшириш» qatori (keyingi qadam)
   dict(s='lugat', t=['ab', 'bm'], f='row', a='look',
-       c='«✓ Биламан» — аниқ билган сўзингиз: {M} кундан кейин «Бугунги машқ»да текширилади. «🔖 Билмайман» — унутганингиз: сўз йўлни бошидан ўтади',
-       r='«✓ Знаю» — слово, которое точно знаете: через {Mk} его проверят в «Упражнении на сегодня». «🔖 Не знаю» — забытое: слово пройдёт путь заново',
-       v="Har so'zning tepasida ikki tugma bor. So'zni aniq bilsangiz, ko'k «Bilaman» tugmasini bosing: yetti kundan keyin u bir tekshiriladi. Unutgan bo'lsangiz, qizil «Bilmayman» tugmasini bosing: so'z yo'lni boshidan o'tadi.",
-       b=[('ko\'k «Bilaman»', dict(t='absal', f='rowsal', a='tap', go='lugatab')), ('yetti kundan', dict(s='lugatab', t='ts')), ('Unutgan', dict(s='lugatab', t='bm', f='row'))]),
+       c='«✓ Биламан» — битта савол чиқади: тўғри топсангиз, «Билган»га дарров қўшилади. «🔖 Билмайман» — сўз йўлни бошидан ўтади',
+       r='«✓ Знаю» — появится один вопрос: ответите верно — слово сразу попадёт в «Знаю». «🔖 Не знаю» — слово пройдёт путь заново',
+       v="Har so'zning tepasida ikki tugma bor. So'zni aniq bilsangiz, ko'k «Bilaman» tugmasini bosing. Shu zahoti bitta savol chiqadi: to'g'ri topsangiz, so'z «Reyting»dagi «Bilgan» ro'yxatiga darrov qo'shiladi, yetti kundan keyin esa yana bir bor tekshiriladi. Unutgan bo'lsangiz, qizil «Bilmayman» tugmasini bosing: so'z yo'lni boshidan o'tadi.",
+       b=[('ko\'k «Bilaman»', dict(t='absal', f='rowsal', a='tap', go='lugattk')), ('bitta savol', dict(s='lugattk', t='vo')),
+          ("to'g'ri topsangiz", dict(s='lugattk', t='to', a='tap', go='lugattko')), ('«Bilgan»', dict(s='lugattko', t='ok')),
+          ('yetti kundan', dict(s='lugatab', t='ts')), ('Unutgan', dict(s='lugatab', t='bm', f='row'))]),
+  dict(s='lugattb', t='tk', a='look',
+       c='Олдин белгилаган, ҳали текширилмаган сўзлар бўлса — тепада «Текшириш»: ҳаммасини бир йўла текширасиз',
+       r='Есть отмеченные, но ещё не проверенные слова — сверху «Проверить»: проверите все сразу',
+       v="Oldin «Bilaman» deb belgilab qo'ygan so'zlaringiz bo'lsa, ro'yxat tepasida «Tekshirish» tugmasi chiqadi. Uni bossangiz, hammasini bir yo'la tekshirib olasiz.",
+       b=[('«Tekshirish»', dict(t='tkb')), ('bossangiz', dict(t='tkb', a='tap', go='lugattk'))]),
   dict(s='lugat2', t='q', a='tap', go='lugatq',
        c='Қидириш — арабча ёки ўзбекча. Остидаги тугмалар сўз турини ажратади: исм, феъл, ҳарф',
        r='Поиск — по-арабски или по-русски. Кнопки под ним разделяют слова по видам: имена, глаголы, частицы',
@@ -588,7 +597,8 @@ BOSH = ("window.KORISH=true;(function(){var a=20261114;Math.random=function(){a|
 # har variant() natijasi window.__V da qoladi (i — to'g'ri variant raqami). Faqat shu brauzerda (rasm olishda).
 BOSH += ("(function(){var T;try{Object.defineProperty(window,'Takror',{configurable:true,enumerable:true,get:function(){return T;},set:function(v){T=v;"
          "try{var y=v&&v.yarat;if(y&&!y.__q){v.yarat=function(){var E=y.apply(this,arguments),f=E&&E.variant;"
-         "if(f)E.variant=function(){var V=f.apply(E,arguments);window.__V=V;return V;};return E;};v.yarat.__q=1;}}catch(e){}}});}catch(e){}})();")
+         "if(f)E.variant=function(){var V=f.apply(E,arguments);window.__V=V;return V;};var g=E&&E.tekshir;"
+         "if(g)E.tekshir=function(){var x=g.apply(E,arguments);if(x&&x.V)window.__V=x.V;return x;};return E;};v.yarat.__q=1;}}catch(e){}}});}catch(e){}})();")   # tekshir — belgi tekshiruvi (08.12.2026 kech)
 
 
 def kirish():
@@ -701,9 +711,25 @@ def ssenariy(br, U, tema, ish, til):
     ol('lugat', {'sonlar': '*.lg-hb', 'sx': '.lg-l .lg-r .lg-p', 'ab': '.lg-l .lg-r .lg-ab', 'bm': '.lg-l .lg-r .lg-bm', 'row': '.lg-l .lg-r',
                  'soz': '*.lg-l:first-of-type .lg-r:nth-child(-n+2) .lg-a', 'row2': '*.lg-l:first-of-type .lg-r:nth-child(-n+2)',
                  'mn': '.lg-l .lg-r .lg-mn', 'a1': '.lg-l .lg-r .lg-a', 'absal': '[data-qol=s] .lg-ab', 'rowsal': '[data-qol=s]'})
-    pg.click('[data-qol=s] .lg-ab')                   # ✓ → «биламан»; pastda bildirishnoma (2,6 s)
+    # 08.12.2026 kech: ✓ → belgi tekshiruvi savoli (takror.html «BELGI TEKSHIRUVI») → to'g'ri variant → ro'yxat, pastda bildirishnoma (4 s)
+    pg.click('[data-qol=s] .lg-ab'); pg.wait_for_selector('#tqv button')
+    assert pg.evaluate(TOGRI_BELGI), 'Луғат: belgi tekshiruvida to`g`ri variant topilmadi'
+    ol('lugattk', {'soz': '.tq-c', 'vo': '#tqv', 'to': '#tqv [data-qol=to]', 'gr': '.tq-gr'})
+    pg.evaluate("window.__st=window.setTimeout;window.setTimeout=function(f,ms){if(ms===1500||ms===1000)return 0;return window.__st.apply(window,arguments);}")
+    pg.click('#tqv [data-qol=to]'); pg.wait_for_selector('#tqv button.ok')
+    assert pg.evaluate("document.querySelector('#tqv [data-qol=to]').classList.contains('ok')"), 'Луғат: belgi tekshiruvida bosilgan variant to`g`ri emas'
+    ol('lugattko', {'ok': '#tqv button.ok', 'vo': '#tqv', 'soz': '.tq-c', 'mano': '*#kk .tq-sl .tq-2 > div'}, 1200)
+    pg.evaluate("window.setTimeout=window.__st")
+    pg.click('#kn'); pg.wait_for_selector('#lts:not([hidden])')
     ol('lugatab', {'ts': '#lts', 'bm': '.lg-l .lg-r .lg-bm', 'row': '.lg-l .lg-r', 'hbg': '.lg-hb[data-h="g"]'}, 600)
-    pg.wait_for_timeout(3200); pg.evaluate('scrollTo(0,0)')
+    pg.wait_for_timeout(4300)
+    # «Текшириш» qatori: yana bir so'z ✓ bilan belgilanadi, savolda ✕ — belgi qoladi, tekshirilmagan; qator chiqadi. Keyin «Текшириш» → to'g'ri
+    pg.evaluate('scrollTo(0,0)'); pg.click('.lg-l .lg-r .lg-ab[aria-pressed="false"]'); pg.wait_for_selector('#tqv button'); pg.click('#yop')
+    pg.wait_for_selector('.lg-tk'); pg.evaluate('scrollTo(0,0)')
+    ol('lugattb', {'tk': '.lg-tk', 'tkb': '#tkb'}, 500)
+    pg.click('#tkb'); pg.wait_for_selector('#tqv button')
+    assert pg.evaluate(TOGRI_BOS), 'Луғат: «Текшириш»da to`g`ri variant topilmadi'
+    pg.wait_for_selector('#kn'); pg.click('#kn'); pg.wait_for_timeout(4300); pg.evaluate('scrollTo(0,0)')
     ol('lugat2', {'sonlar': '*.lg-hb', 'q': '#lq', 'tur': '.lg-ch', 'fel': '.lg-ch button[data-t="f"]', 'hbo': '.lg-hb[data-h="o"]'})
     pg.fill('#lq', 'درس'); pg.wait_for_timeout(500); pg.evaluate('scrollTo(0,0)')   # arabcha qidiruv (ikkala tilda bir xil topadi)
     ol('lugatq', {'q': '#lq', 'tur': '.lg-ch', 'row': '.lg-l .lg-r'})

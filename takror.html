@@ -95,6 +95,10 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-sf{flex:none;white-space:nowrap}
 .tq-sf i{font-style:normal;color:var(--mu);margin:0 .3em;font-size:.6em}
 .tq-sf small{font-size:.55em;color:var(--mu);margin-left:.25em}
+/* 08.12.2026 (foydalanuvchi skrinshoti: «jam xuddi so'zga qo'shilib ketgandek»; lug'at kitoblaridagidek yonma-yon qoladi, «judayam o'ziga tortadigan rang bo'lmasin»):
+   belgili shakl («ج» ko'plik, «مؤ.» muannas) — tiresiz, belgi ingichka kulrang doirada, shaklning o'zi kichikroq va kulrang; so'ralgan so'z katta va qora qoladi */
+.tq-sf.tq-sj{font-size:.72em;color:var(--mu);margin-inline-start:.55em}
+.tq-sf.tq-sj small{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:1.75em;height:1.75em;padding:0 .35em .15em;border:1px solid var(--bd);border:1px solid color-mix(in srgb,var(--mu) 40%,transparent);border-radius:1em;font-size:.62em;line-height:1;margin:0;margin-inline-end:.5em;vertical-align:.3em}
 .tq-r .tq-wq{font-size:32px}
 /* fe'l bilan keladigan harf (sila) va unga mos joylar — bitta rangda */
 .tq-pp{display:inline-block;font-size:24px;line-height:1.5;padding:0 12px 3px;border-radius:10px;background:var(--tq-phb);color:var(--tq-ph)}
@@ -1421,6 +1425,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   /* 21.11.2026 (foydalanuvchi: «мозий, музорий, амр deb yozish shart emas, bir xil ko'rinishda»): so'z qatori o'ngdan chapga — so'ralgan so'z,
      keyin fe'lning qolgan shakllari yoki ismning «ال» bilan shakli (qavsda), «ج» ko'pligi, «مؤ.» muannasi — hammasi bir xil kattalikda, chiziqcha bilan.
      oc — qolganlari «Кўрсатиш»da ko'rinadi (joyi oldindan ajratilgan, so'z qimirlamaydi). Sig'masa — sigdir(). */
+  /* 08.12.2026 (foydalanuvchi): belgili shakl («ج», «مؤ.») — tiresiz, kichikroq va kulrang, belgisi doirada (.tq-sj); fe'l shakllari va «ال» shakli avvalgidek */
   /* «إِلَى alohidaroq tursin — ..га ma'nosi shundan» (21.11.2026): fe'l bilan keladigan harf oxirgi shakldan ajratiladi
      («تَأْدِيَةٌ إِلَى ..», «مُحَافَظَةٌ (عَلَى ..)» → «إِلَى ..»; 22.11.2026: «(هُ)», «(هُ مِنْ ..)» ham — maf'ul belgisi, gapda faqat harfi qidiriladi); kartada o'z rangida (.tq-pp) — ma'nodagi «..га» va gapdagi إِلَيْهِ ham shu rangda. */
   function sila(r) {
@@ -1441,7 +1446,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (r.mn) q.push(['مؤ.', r.mn]);
     }
     return '<div class="tq-wq ar" lang="ar" dir="rtl"><span class="tq-sf">' + esc(r.ar) + '</span>' + (r.mq && !f ? '<span class="tq-sf' + (oc ? ' tq-oc' : '') + '"><small>(مؤ.)</small></span>' : '') + q.map(function (x) {
-      return '<span class="tq-sf' + (oc ? ' tq-oc' : '') + '"><i>–</i>' + (x[0] ? '<small>' + x[0] + '</small>' : '') + esc(x[1]) + '</span>';
+      return '<span class="tq-sf' + (x[0] ? ' tq-sj' : '') + (oc ? ' tq-oc' : '') + '">' + (x[0] ? '<small>' + x[0] + '</small>' : '<i>–</i>') + esc(x[1]) + '</span>';
     }).join('') + '</div>';
   }
   /* 26.11.2026 (foydalanuvchi: «ikkita maf'ul deb yozib qo'ygan yaxshimi? rang bilan bezash shart emas, alohida tursa bo'ldi», «qil»): «(هُ هُ)» belgisi ostida oddiy kulrang yozuv — faqat ikki maf'ulli fe'llarda */

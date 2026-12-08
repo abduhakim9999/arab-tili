@@ -44,20 +44,13 @@
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:800}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
-    '.sx{display:flex;flex-direction:column;margin:0 0 2px}' +
-    '.r1.sxr1{margin-top:4px;padding-top:8px;border-top:1px solid var(--bd)}' +
-    '.sx-r{display:flex;gap:10px;align-items:flex-start;width:100%;padding:2px 6px 8px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
-    '.sx-r+.sx-r{border-top:1px solid var(--bd);border-radius:0}' +
+    '.sxk{display:inline-flex;flex-direction:column;align-items:center;max-width:100%;margin:0 6px 12px;vertical-align:top}' +
+    '.sxa{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;direction:rtl}' +
+    '.sx-r{display:block;direction:ltr;width:100%;margin-top:-4px;padding:2px 6px 4px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.sx-r.on{border-radius:10px}' +
-    '.sx-n{flex:0 0 22px;height:22px;margin-top:2px;border-radius:999px;background:var(--bd);color:var(--mu);font:600 12px/22px system-ui,-apple-system,sans-serif;text-align:center}' +
-    '.sx-m{flex:1;min-width:0}' +
-    '.sx-u{font-size:calc(var(--fs,22px) * .68);line-height:1.5;font-weight:500}' +
-    '.sx-v{margin-top:2px;font-size:12px;line-height:1.35;color:var(--mu)}' +
+    /* .sx-u — <i>: «.ws span» qoidalari (arabcha shrift, so'z bosish) tegmasin */
+    '.sx-u{display:block;font-style:normal;font-weight:500;font-size:calc(var(--fs,22px) * .62);line-height:1.4;font-family:system-ui,-apple-system,sans-serif;text-align:center;direction:ltr;unicode-bidi:isolate}' +
     /* bog'lovchi — faqat qalin (07.12.2026: rangli fon tarkib ranglari bilan adashmasin, «→ «чунки»» takrori olindi; ostida — arabcha harfi) */
-    '.sx-b{font-weight:800}' +
-    '.sx-h{font-family:var(--tj-af,inherit);font-size:1.25em;line-height:1;color:var(--tx);unicode-bidi:isolate}' +
-    '.sx-q{color:var(--mu);font-weight:500}' +
-    '.sx-i{color:var(--mu);font-weight:500;font-style:italic}' +
     '#tx.hidetr .sx:not(.rev) .sx-u{filter:blur(5px);user-select:none}';
   document.head.appendChild(st);
 
@@ -105,13 +98,9 @@
   window.addEventListener('scroll', yop, { passive: true });
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') }
-  function matn(s) {
-    return esc(s).replace(/\{([^}]*)\}/g, '<b class="sx-b">$1</b>')
-      .replace(/\[([^\]]*)\]/g, '<span class="sx-q">[$1]</span>')
-      .replace(/\(([^)]*)\)/g, '<span class="sx-i">($1)</span>');
-  }
-  /* vazifa yozuvi: boshidagi arabcha harf («فَـ · сабаб») arabcha shriftda; faqat bog'lovchida chiqadi — «мубтадо ва хабар» kabilar «Таркиб»da bor (07.12.2026) */
-  function vaz(t) { var m = /^([\u0600-\u06FF]+)\s*·\s*(.*)$/.exec(t); return m ? '<span class="sx-h" dir="rtl">' + m[1] + '</span> · ' + esc(m[2]) : esc(t) }
+  /* sinxron matni bir xil ko'rinishda — qalin/och bo'laklar yo'q (08.12.2026, foydalanuvchi: «to'q rang qilib ba'zi joyini och rang qilish kerak emas, hech nima o'rgatmaydi»);
+     manbadagi {…} (bog'lovchi) va […] (qo'shilgan so'z) belgilari faqat ma'lumotda qoladi */
+  function matn(s) { return esc(String(s).replace(/[{}\[\]]/g, '')) }
   function soz(k) { var p = k.split('-'); return (D[+p[0]][1].split('/')[+p[1]] || '').split('|') }
   /* qizil yozuv: «Таркиб»da — «Сўзма-сўз», aks holda faqat «Синхрон»da; to'liq tarjimada yozilmaydi */
   function yozuv() { if (lab) lab.textContent = tx.classList.contains('tartib') ? 'Сўзма-сўз' : tur == 'sx' ? nomi(tur) : '' }
@@ -144,7 +133,8 @@
     }
     return o + esc(g.slice(i));
   }
-  /* «Синхрон»: arabcha bo'lak — tagida o'zbekchasi, keyingi bo'lak — tagida o'zbekchasi …, oxirida to'liq tarjima (.tr)
+  /* «Синхрон»: har bo'lak — blok (.sxk): tepada arabcha bo'lak, aynan tagida o'zbekchasi; bloklar matndek o'ngdan chapga oqadi, oxirida to'liq tarjima (.tr)
+     (08.12.2026, foydalanuvchi: «har bitta ma'nosini o'z tagiga o'zi bilan bitta qilib qo'yib ketsak … tagiga qarab o'qib ketaveradigan»; vazifa yozuvlari olindi — «Таркиб»da bor)
      (07.12.2026, foydalanuvchi: «har gapni tagida bo'lgan yaxshimasmi sinxron tarjima?» → «Qil»; raqamlar olib tashlandi).
      «Таркиб»da matn yaxlit (ramka va chiziqlar butun gapga). Joylash DOM ni o'zgartiradi — tur yoki «Таркиб» almashsa build() qayta chizadi. */
   function sxJoy() {
@@ -152,21 +142,19 @@
     [].forEach.call(tx.querySelectorAll('.ln'), function (ln, i) {
       var bl = SX[i]; if (!bl) return;
       ln.classList.add('tj-bor');
-      if (tb || ln.querySelector('.sxr1')) return;
+      if (tb || ln.querySelector('.sxk')) return;
       var r0 = ln.querySelector('.r1'), ws0 = r0 && r0.querySelector('.ws'); if (!ws0) return;
-      var sp = {}, bor = {}, oxir = r0, wsL = ws0;
+      var sp = {}, bor = {}, aL = null;
       [].forEach.call(ln.querySelectorAll('.ws span[data-i]'), function (e) { sp[+e.getAttribute('data-i').split('-')[1]] = e });
-      bl.forEach(function (r, n) {
-        var ws = ws0;
-        if (n) { var rr = document.createElement('div'); rr.className = 'r1 sxr1'; ws = document.createElement('div'); ws.className = 'ws'; rr.appendChild(ws); oxir.parentNode.insertBefore(rr, oxir.nextSibling); oxir = rr }
-        r[0].forEach(function (j) { if (sp[j]) { ws.appendChild(sp[j]); bor[j] = 1 } });
-        wsL = ws;
-        var d = document.createElement('div'); d.className = 'sx';
-        d.innerHTML = '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><span class="sx-m"><span class="sx-u" style="display:block">' + matn(r[1]) + '</span>' + (/^[\u0600-\u06FF]/.test(r[2] || '') ? '<span class="sx-v" style="display:block">' + vaz(r[2]) + '</span>' : '') + '</span></button>';
-        oxir.parentNode.insertBefore(d, oxir.nextSibling); oxir = d;
+      bl.forEach(function (r) {
+        var k = document.createElement('div'); k.className = 'sx sxk';
+        var a = document.createElement('div'); a.className = 'sxa'; k.appendChild(a);
+        r[0].forEach(function (j) { if (sp[j]) { a.appendChild(sp[j]); bor[j] = 1 } });
+        k.insertAdjacentHTML('beforeend', '<button type="button" class="sx-r" data-l="' + i + '" data-w="' + r[0].join(',') + '"><i class="sx-u">' + matn(r[1]) + '</i></button>');
+        ws0.appendChild(k); aL = a;
       });
-      Object.keys(sp).forEach(function (j) { if (!bor[j]) wsL.appendChild(sp[j]) });   /* bo'lakka kirmay qolgan so'z bo'lsa — oxirgisiga */
-      [].forEach.call(ln.querySelectorAll('.r1'), function (r) { if (r !== r0 && !r.classList.contains('sxr1') && !r.querySelector('.ws span[data-i]')) r.remove() });
+      Object.keys(sp).forEach(function (j) { if (!bor[j] && aL) aL.appendChild(sp[j]) });   /* bo'lakka kirmay qolgan so'z bo'lsa — oxirgisiga */
+      [].forEach.call(ln.querySelectorAll('.r1'), function (r) { if (r !== r0 && !r.querySelector('.ws span[data-i]')) r.remove() });
     });
   }
   function chiz() {

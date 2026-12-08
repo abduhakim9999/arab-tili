@@ -149,7 +149,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && x.bilgan) || 0, hb: hb, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026), b — билган (26.11.2026) */
   }
   /* «Бу ҳафта сиз» kartochkasi: jami, rangli tasma, 5 tur (0 bo'lsa xira), bugun va oxirgi ball; pastda «Нимага қанча балл?» */
-  var TUR = [['s', 'Саволлар'], ['m', 'Машқ'], ['e', 'Эшитиш'], ['b', 'Бонуслар'], ['o', 'Олов']], TURN = { s: 'Савол', m: 'Машқ', e: 'Эшитиш', b: 'Бонус' };
+  var TUR = [['s', 'Саволлар'], ['m', 'Луғат'], ['e', 'Эшитиш'], ['b', 'Бонуслар'], ['o', 'Олов']], TURN = { s: 'Савол', m: 'Луғат', e: 'Эшитиш', b: 'Бонус' };
   function soat(t) {                                   /* Toshkent vaqti: bugun — «15:42», kecha — «кеча 15:42», undan oldin — «04.12» */
     var x = new Date(t + 5 * 36e5), n = new Date(Date.now() + 5 * 36e5), k = Math.floor(t / 864e5 + 5 / 24), kn = Math.floor(Date.now() / 864e5 + 5 / 24);
     var hm = ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2);

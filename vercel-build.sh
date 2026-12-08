@@ -25,6 +25,7 @@ else
   [ -d fon ] && cp -r fon "$O/"     # bob kartasi rasmlari, «Грамматика»/«Татбиқ» rasmlari (docs/texnik.md 15, 18)
   [ -d qol ] && cp -r qol "$O/"     # yo'riqnoma o'ynatkichi: ekran rasmlari va mavzular (docs/texnik.md 20)
   [ -d data ] && cp -r data "$O/"   # lug'at, mashq, qoida ma'lumot fayllari (docs/texnik.md 14)
+  [ -d soat ] && cp -r soat "$O/"   # «Соат» bo'limi ovozlari (docs/texnik/27-soat.md)
   # sw.js: fiqh fayllari keshlanmaydi
   command -v python3 >/dev/null || { echo 'python3 yo`q — sw.js o`zgarmadi'; exit 0; }
   python3 - "$O/sw.js" <<'E'

@@ -26,6 +26,7 @@
 
 ## Овоз
 - 351 жумла, ҳар бири алоҳида: `soat/<md5[:10]>.mp3` (матн → файл — `soat-data.js` `OV`). Овоз — **ar-SA-HamedNeural** (edge-tts, Таркиб овози, бепул), −10%, гап охирида вақф (`tkbuild.py waqf` + танвин фатҳа «َا», «ةً» → «هْ»).
+- Saytga `vercel-build.sh` `soat/` papkasini ko'chiradi (08.12.2026: avval yo'q edi — v383 da ovoz 404 berdi, v384 da tuzatildi).
 - Ясаш: `node src/build/soat_ovoz.js tts` → `align/tts/soat_*.txt` → push (GitHub `tts.yml`) → `align/out/soat_*.mp3` → `node src/build/soat_ovoz.js yig` (жимлик кесилади, −18 LUFS, 24 кГц моно 48 кбит/с) → `align/tts`, `align/out` даги `soat_*` ўчирилади. Янги жумла қўшилса — шу икки буйруқ (борлари қайта ясалмайди).
 - ElevenLabs'да (Abdullah) ясаш — ҳар жумла алоҳида сўров (351 ойна, ≈ 14 000 кредит): фойдаланувчи Hamed'ни эшитиб, хоҳласа.
 

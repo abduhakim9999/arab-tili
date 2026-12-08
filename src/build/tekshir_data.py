@@ -83,6 +83,11 @@ for d in D:
         m = re.search(r'HDR\s*=\s*\{', s)
         if m and re.search(r'"u":\s*"\d+-боб', s[m.start():m.start() + 600]):
             X.append("%s: sarlavhada bob nomi bor — u faqat bobning 1-darsida" % d['sahifa'])
+# tayyor iboralar so'zma-so'z ma'nosi hamma darslarda bir xil (src/build/iboralar.json; 08.12.2026)
+import subprocess
+_ib = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ibora_tekshir.py')], capture_output=True, text=True)
+if _ib.returncode:
+    X.append(_ib.stdout.strip())
 if X:
     print("data/ XATO:"); [print('  -', x) for x in X]
     print("Yechim: python3 src/build/ajrat.py (repo ildizidan), keyin qayta joylash.")

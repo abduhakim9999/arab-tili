@@ -167,7 +167,7 @@ a:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
   /* 08.12.2026 (foydalanuvchi: «soatlarni o'rganib to'liq o'rganadigan bo'lish kerak» → «Qilaver yaxshisida»): «Соат» — soat.html, 7 daraja (docs/texnik/27-soat.md) */
   var sh = J('soat-holat') || {}, shn = 0; for (var shk in (sh.d || {})) if (sh.d[shk].b >= 80) shn++;
   var SOATK = { h: 'soat.html', n: 'Соат', a: 'كَمِ السَّاعَةُ؟', l: '#FDF0DC', s: cov('', '#B86E00', '#8A5200', '<circle cx="35" cy="24" r="8.5" fill="none" stroke="#F3D58C" stroke-width="2.2"/><path d="M35 24v-5.5M35 24l4 2.6" stroke="#F3D58C" stroke-width="2" stroke-linecap="round"/>' + QT),
-      t: shn ? shn + ' / 7 даража ✓' : 'Соатни арабча айтиш · 7 даража' };
+      t: shn ? shn + (RU ? ' / 7 уровней ✓' : ' / 7 даража ✓') : 'Соатни арабча айтиш · 7 даража' };
   /* «Эшитиш» kartasi 02.12.2026 da olindi (foydalanuvchi: «bu yerda ortiqcha») — unga dars sahifasi tepasidagi 🎧 orqali kiriladi */
 
   /* «Татбиқ» kitobi: boblar — Claude taklifi (kitobda bob yo'q), 21.11.2026 qayta ko'rildi: 4-bob ikkiga bo'lindi (тусланиш / мабний феъл ва

@@ -497,8 +497,8 @@
       document.head.appendChild(st);
     }
     q.className = 'q80' + (ok ? ' ok' : '');
-    q.textContent = ok ? 'Дарс ўтилди ✓ Сўзлари «Машқ» бўлимига қўшилади.' : toliq ? 'Асосий саволларнинг ҳаммаси ечилса, дарс ўтилади ва сўзлари «Машқ» бўлимига қўшилади.' :
-      '80% олсангиз, дарс ўтилади ва сўзлари «Машқ» бўлимига қўшилади.';
+    q.textContent = ok ? 'Дарс ўтилди ✓ Сўзлари «Луғат» бўлимига қўшилади.' : toliq ? 'Асосий саволларнинг ҳаммаси ечилса, дарс ўтилади ва сўзлари «Луғат» бўлимига қўшилади.' :
+      '80% олсангиз, дарс ўтилади ва сўзлари «Луғат» бўлимига қўшилади.';
     el.parentNode.insertBefore(q, el.nextSibling);
     /* BALL (26.11.2026; takror.js REY): dars birinchi marta 80% dan o'tsa — +100 (xo<dars>, darsga bir marta; ilgari o'tilgan bo'lsa — yo'q) */
     if (pr >= 80 && b < 80 && window.Ball) Ball.bonus('xo' + dn, 100, el, { i: 'dars', t: 'Дарс ўтилди!', s: dn + '-дарс' });   /* 28.11.2026: katta tabrik (tg.js katta) */
@@ -1333,7 +1333,7 @@ document.addEventListener('click', function (e) {
     el('.ly-b').innerHTML = '<div class="ly-end"><div class="ly-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>' +
       '<h3>' + S.L.length + ' та сўз ёдланди</h3>' +
       (x === 0 ? '<p>Текширувда ҳаммасини биринчи уринишда топдингиз.</p>' : x > 0 ? '<p>Текширувда ' + x + ' та сўзда хато бўлди — улар қайта сўралди.</p>' : '') +
-      '<p>Белгилар ўрнида қолади. Дарс ўтилгач, бу сўзлар «Машқ»да кунма-кун такрорланади.</p></div>';
+      '<p>Белгилар ўрнида қолади. Дарс ўтилгач, бу сўзлар «Луғат»да кунма-кун такрорланади.</p></div>';
     el('.ly-f').innerHTML = '<button type="button" class="ly-bt" data-a="qayta">Яна бир марта</button><button type="button" class="ly-bt ly-ha" data-a="yop">Луғатга қайтиш</button>';
   }
   function bos(e) {

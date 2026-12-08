@@ -7,5 +7,5 @@ Oxirgi joylash: v390 · 08.12.2026 18:07 · tayyor 92fe9c9354b62734e6a556f5a62d9
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| karta-jam | tayyor | 08.12.2026 18:33 | Takror kartasida jam: tiresiz, (ج) doirada, jam kichikroq kulrang | takror.html | — |
+| karta-jam | tayyor | 08.12.2026 18:42 | Takror kartasida jam: tiresiz, (ج) doirada, jam kichikroq kulrang | takror.html | — |
 | stat-brauzer | joylandi v390 | 08.12.2026 18:07 | Statistika: ismsiz brauzer birinchi kuni yozilmaydi (Claude ilovasidagi bir martalik ochishlar) | tg.js, docs/texnik/08-bot.md, docs/texnik/28-statistika.md | — |

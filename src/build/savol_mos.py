@@ -1,0 +1,218 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""«Эъроб» savollari — javob ↔ tahlil mosligi (ikkinchi, mustaqil tekshiruv; 08.12.2026).
+
+    python3 src/build/savol_mos.py 16          # bitta dars
+    python3 src/build/savol_mos.py             # hamma darslar (faqat XATO / SHUBHA soni)
+
+Foydalanuvchi (08.12.2026): «Ustoz bilan maslahat qilmayman — sen kuchli tekshirish tizimi qil va o'zing qaror qil».
+savol_tekshir.py savolning SHAKLINI tekshiradi (tartib, variantlar, kontekst); bu skript MAZMUNINI —
+har savolning to'g'ri javobi dars tahlilidagi (NN.html: IRB `k`/`s`, TR) bilan bir xilmi va
+noto'g'ri variantlardan biri ham tahlilga ko'ra to'g'ri bo'lib qolmaydimi:
+  1. harakat savoli — to'g'ri variant matndagi so'zning o'zi, holati (раф/насб/жар) tahlildagi bilan bir xil;
+  2. «вазифаси» — javob so'zning tahlildagi vazifasi (`s` va `k` ning 1-qatori), boshqa variant emas;
+  3. «таржимада» — javob shu so'zning tarjima bo'lagida bor, boshqa variant yo'q;
+  4. «Жуфтини топ» / «Сабабчини топ» — tanlangan so'z tahlilda tilga olingan;
+  5. «Хатони топ» — xato shakl so'zning o'zidan faqat harakatda farq qiladi, to'g'ri shakl tahlil holatiga mos;
+  6. qolgan «Нима учун / қайси» savollari — javobning asosiy so'zlari tahlilda bor, boshqa variantniki yo'q;
+  7. izoh — so'z bilan boshlanadi va tahlilga zid holat aytmaydi.
+XATO — tuzatiladi; SHUBHA — Claude o'ylab hal qiladi (to'g'ri bo'lsa `savol-tuzatish.json` → `mos_ok` ga sababi bilan).
+"""
+import sys, os, re, json
+
+ROOT = os.getcwd()
+HK = re.compile('[ً-ْٰـ]')
+dec = json.JSONDecoder()
+Q = json.load(open(os.path.join(ROOT, 'src/build/savol-mos-qoida.json'), encoding='utf-8'))   # qoidalar — kodsiz kengayadi
+VZ = {k: v for k, v in Q['vazifa'].items() if not k.startswith('_')}
+JUFT = {k: v for k, v in Q['juft'].items() if not k.startswith('_')}
+ISTISNO = Q['harakat_istisno']['s']
+OXIR_X = sorted(Q['xato_shakl']['oxir'], key=len, reverse=True)
+SAVOL = Q['savol']
+HOL = {'R': 'раф', 'N': 'насб', 'J': 'жар'}
+STOP = {'бўлгани', 'учун', 'дан', 'га', 'ва', 'бўлиб', 'сўз', 'белгиланган', 'олдидаги', 'яширин', 'замир', 'нинг'}
+
+
+def plain(s):
+    return HK.sub('', s).replace('ٱ', 'ا').replace('آ', 'ا').replace('أ', 'ا').replace('إ', 'ا')
+
+
+def tan(s):
+    return s.replace('ًا', 'اً')
+
+
+def var(s, name):
+    i = s.find('var ' + name + '=')
+    return dec.raw_decode(s[i + len(name) + 5:])[0] if i >= 0 else None
+
+
+def low(s):
+    return s.lower().replace('ё', 'е')
+
+
+def soz(s):
+    """o'zbekcha mazmunli so'zlar (arabcha va qavslar olib)"""
+    s = re.sub(r'[؀-ۿ]+', ' ', low(s))
+    return [w for w in re.findall(r'[а-яўқғҳa-z0-9]+', s) if w not in STOP and len(w) > 1]
+
+
+def dars(n):
+    s = open(os.path.join(ROOT, '%d.html' % n), encoding='utf-8').read()
+    if True:  # D=[...`...`] — JS shablon satr
+        i = s.find('var D=['); j = s.find('\n];\n', i)
+        D = re.findall(r'\[("[^"]*"),`([^`]*)`\]', s[i:j])
+        D = [[json.loads(a), b] for a, b in D]
+    W = [[w.split('|')[0].split('~')[0] for w in t.split('/')] for _, t in D]
+    return W, var(s, 'IRB') or {}, var(s, 'TR') or []
+
+
+def core(w):
+    """so'z o'zagi: old harflar (و ف ب ل ك)، ال va oxirgi ت/ة siz — «وَكَانَتْ» ↔ «كَانَ», «لِأَنَّ» ↔ «أَنَّ»"""
+    w = plain(w)
+    w = re.sub(r'^[وف]', '', w) if len(w) >= 3 else w
+    w = re.sub(r'^[بلك](?=ا)', '', w)
+    w = re.sub(r'^ال', '', w)
+    return re.sub(r'[تة]$', '', w)
+
+
+REFRX = re.compile(r'([؀-ۿ]+)\s+(га маътуф|дан бадал|дан таъкид|нинг сифати|нинг хабари|нинг исми|нинг тамйизи|га музоф|нинг мафъулун|нинг фоили)')
+
+
+def refs(txt):
+    """tahlilda aniq aytilgan bog'lanish so'zlari: «اللَّحْمَ га маътуф» → اللَّحْمَ; «وَزْنُكَ даги كَ дан таъкид» → كَ"""
+    return [core(m.group(1)) for m in REFRX.finditer(txt)]
+
+
+def ktext(e, part=None):
+    k = e.get('k', [])
+    if part:
+        k = [x for x in k if x[0] == part] or k
+    return ' '.join(x[1] for x in k)
+
+
+def tekshir(n, tz, mashq, chiq=True):
+    W, IRB, TR = dars(n)
+    xato, shubha, ok = [], [], 0
+    okset = tz.get('mos_ok', {})
+
+    def X(k, m): xato.append('%d %s: %s' % (n, k, m))
+
+    def S(k, m):
+        if k not in okset: shubha.append('%d %s: %s' % (n, k, m))
+    # 1. harakat savollari
+    for q in mashq:
+        if q.get('d') != n: continue
+        k = q['k']; li, wi = map(int, k.split('-')[:2]); w = W[li][wi]
+        to = [v for v in q['var'] if tan(v[0]) == tan(w)]
+        if len(to) != 1: X(k, 'harakat: matndagi shakl (%s) variantlarda %d marta' % (w, len(to))); continue
+        if to[0][1] != q['t']: X(k, 'harakat: to\'g\'ri variant holati %s, savol %s' % (to[0][1], q['t']))
+        kt = low(ktext(IRB.get(k, {})))
+        h = HOL.get(q['t'])
+        if not any(z in kt for z in ISTISNO):
+            if h and h not in kt: X(k, 'harakat: tahlilda «%s» yo\'q' % h)
+            for o in HOL.values():
+                if o != h and (o + ' қилинган') in kt.split('↳')[0]: X(k, 'harakat: tahlil «%s қилинган» deydi' % o)
+        ok += 1
+    # 2–7. turli savollar
+    for k, t in tz.get('tur', {}).items():
+        base = k.split('~')[0]
+        if t.get('gap'): ok += 1; continue
+        if t['t'] in ('v', 'h', 'f') and not any(z in low(t.get('s', '')) for g in SAVOL.values() if isinstance(g, list) for z in g):
+            S(k, 'yangi savol matni — tekshiruv qoidasi yo\'q, qo\'lda o\'qing va savol-mos-qoida.json «savol» ga qo\'shing')
+        if t['t'] not in ('v', 'h', 'f', 's', 'x', 'b'):
+            S(k, 'yangi savol turi «%s» — tekshiruv qoidasi yo\'q' % t['t'])
+        e = IRB.get(base, {}); kt = low(ktext(e, t.get('p'))); s = low(t.get('s', ''))
+        li, wi = map(int, base.split('-')[:2]); w = W[li][wi]
+        o = [low(x) for x in t.get('o', [])]; j = low(t.get('j', ''))
+        if t['t'] == 'v' and 'вазифаси' in s:
+            first = low(e.get('k', [['', '']])[0][1]) if not t.get('p') else kt
+            nom = [low(x) for x in VZ.get(e.get('s', ''), [])]
+            if not nom and e.get('s'): S(k, 'vazifa: «%s» qoida faylida yo\'q (savol-mos-qoida.json «vazifa» ga qo\'shing)' % e.get('s'))
+            jw_ = set(soz(j))
+            if j.split(' (')[0] not in first and j not in nom and j != low(e.get('s', '')) and not (jw_ and jw_ <= set(soz(first))): X(k, 'vazifa: «%s» tahlilda yo\'q (s=%s)' % (j, e.get('s')))
+            for x in o:
+                if x != j and x.split(' (')[0] in first.split(',')[0]: X(k, 'vazifa: noto\'g\'ri variant «%s» ham tahlilda' % x)
+        elif t['t'] == 'v' and 'таржима' in s:
+            parts = [low(c[0]) for c in (TR[li] if li < len(TR) else []) if wi in c[1]]
+            p = ' '.join(parts)
+            if not p: S(k, 'tarjima: so\'z TR da topilmadi')
+            else:
+                cl = lambda x: re.sub(r'[^а-яўқғҳ0-9 ]', '', x)
+                if cl(j) not in cl(p) and not re.match(r'^\d', p): S(k, 'tarjima: «%s» bo\'lakda yo\'q («%s»)' % (j, p))
+                for x in o:
+                    if x != j and re.search(r'(^|\s)' + re.escape(cl(x)) + r'($|\s)', cl(p)): X(k, 'tarjima: noto\'g\'ri «%s» ham bo\'lakda' % x)
+        elif t['t'] == 's':
+            if not re.match(r'^\d+-\d+', str(t.get('j', ''))): ok += 1; continue   # javob savol.js da tahlildan
+            jl, jw = map(int, t['j'].split('-')[:2]); jk = '%d-%d' % (jl, jw)
+            je = IRB.get(jk, {}); jt = low(ktext(je)); js_ = je.get('s', '')
+            rf = refs(ktext(e, t.get('p')))
+            if rf and 'сабаб' not in low(t.get('s', '')):     # tahlil bog'langan so'zni aniq aytgan — faqat shu to'g'ri
+                cj = core(W[jl][jw])
+                if not any(cj == r or (len(r) > 1 and (r in cj or cj in r)) for r in rf):
+                    X(k, 'juft: tahlilda bog\'langan so\'z %s, javob %s' % ('/'.join(rf), W[jl][jw]))
+                ok += 1; continue
+            if core(W[jl][jw]) not in core(ktext(e, t.get('p'))).replace(' ', '') and core(W[jl][jw]) not in plain(ktext(e, t.get('p'))):
+                sh = low(ktext(e, t.get('p'))); jall = jt + ' ' + low(js_)
+                rol = [r for r in JUFT if r in sh]
+                if not rol: S(k, 'juft: belgilangan so\'z roli qoida faylida yo\'q (savol-mos-qoida.json «juft»)')
+                elif not any(v in jall for r in rol for v in JUFT[r]): X(k, 'juft/sababchi: %s tahlilda tilga olinmagan va roli mos emas' % W[jl][jw])
+        elif t['t'] == 'x':
+            xs = t['x']
+            a_, b_ = plain(xs), plain(w)
+            st = lambda x: next((x[:-len(plain(o))] for o in OXIR_X if x.endswith(plain(o)) and len(x) > len(plain(o)) + 1), x)
+            if a_ != b_ and st(a_) != st(b_) and not any(a_ + o == b_ or b_ + o == a_ for o in OXIR_X): X(k, 'xato shakl harfda ham farq qiladi: %s / %s' % (xs, w))
+            if tan(xs) == tan(w): X(k, 'xato shakl to\'g\'risi bilan bir xil')
+            h = {'ُ': 'раф', 'ٌ': 'раф', 'َ': 'насб', 'ً': 'насб', 'ِ': 'жар', 'ٍ': 'жар'}
+            last = [h[c] for c in tan(w) if c in h]
+            if last and last[-1] not in low(ktext(e)) and not any(z in low(ktext(e)) for z in ISTISNO + ['нуннинг', 'аломати ي', 'аломати ا', 'аломати و']):
+                X(k, 'xato_top: to\'g\'ri shakl holati (%s) tahlilda yo\'q' % last[-1])
+        elif t['t'] in ('v', 'h', 'f'):
+            if 'нечта сўз' in s: ok += 1; continue
+            if not any(z in s for z in ('мутааллиқ', 'таъкид', 'сабаб')):   # bog'lanish so'ralsa — ↳ izohlar ham
+                kt = low(' '.join(x[1] for x in e.get('k', []) if (len(x) < 3 or x[2] != 'n') and (not t.get('p') or x[0] == t.get('p'))))
+            js = soz(j)
+            if t['t'] == 'f':
+                pass
+            elif js and not any(x in kt for x in js):
+                S(k, '«%s» so\'zlari tahlilda yo\'q' % j)
+            for x in o:
+                if x == j: continue
+                xs_ = [y for y in soz(x) if y not in js]
+                if xs_ and all(y in kt for y in xs_): S(k, 'noto\'g\'ri «%s» so\'zlari ham tahlilda' % x)
+            if 'қайси' in s:
+                ar = re.findall(r'[؀-ۿ]+', t.get('j', '')); rf = refs(ktext(e, t.get('p')))
+                if ar and rf and core(ar[0]) not in rf: X(k, 'bog\'lanish: tahlilda %s, javob %s' % ('/'.join(rf), ar[0]))
+                for x in t.get('o', []):
+                    xa = re.findall(r'[؀-ۿ]+', x)
+                    if x != t.get('j') and xa and rf and core(xa[0]) in rf: X(k, 'bog\'lanish: noto\'g\'ri variant %s tahlildagi bilan bir xil' % xa[0])
+        # 7. izoh
+        iz = t.get('iz', '')
+        bosh = [plain(x).replace('ال', '')[:3] for x in (t.get('p'), w) if x]
+        if iz and t['t'] != 'x' and 'нечта сўз' not in s and not any(b and b in plain(iz[:60]).replace('ال', '') for b in bosh):
+            S(k, 'izoh so\'z bilan boshlanmaydi')
+        for hh in HOL.values():
+            m = re.search(hh + r' (қилинган|ўринда)', low(iz))
+            if m and hh not in kt and t['t'] != 'x' and 'эса' not in low(iz): S(k, 'izohda «%s», tahlilda yo\'q' % m.group(0))
+        ok += 1
+    if chiq:
+        for m in xato: print('XATO  ', m)
+        for m in shubha: print('SHUBHA', m)
+    return ok, xato, shubha
+
+
+def main():
+    tz = json.load(open(os.path.join(ROOT, 'src/build/savol-tuzatish.json'), encoding='utf-8'))
+    mq = json.load(open(os.path.join(ROOT, 'data/mashq.json'), encoding='utf-8'))
+    hs = mq['s'] if isinstance(mq, dict) else mq
+    ns = [int(a) for a in sys.argv[1:]] or sorted(int(k) for k in tz if k.isdigit())
+    T = [0, 0, 0]
+    for n in ns:
+        if not os.path.exists(os.path.join(ROOT, '%d.html' % n)): continue
+        ok, x, s = tekshir(n, tz.get(str(n), {}), hs, chiq=len(ns) < 4)
+        T[0] += ok; T[1] += len(x); T[2] += len(s)
+        if len(ns) >= 4 and (x or s): print('%d: XATO %d, SHUBHA %d' % (n, len(x), len(s)))
+    print('Jami: %d savol · XATO %d · SHUBHA %d' % tuple(T))
+
+
+if __name__ == '__main__':
+    main()

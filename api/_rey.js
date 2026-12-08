@@ -2,8 +2,11 @@
 // api/soz.js (har saqlashda yangilaydi) va api/reyting.js (ro'yxatni beradi) ishlatadi.
 // Ombor: Upstash Redis (Vercel Marketplace orqali «arab-tili» loyihasiga ulanadi; env KV_REST_API_URL / KV_REST_API_TOKEN
 // yoki UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN — o'zi qo'yiladi). Ulanmagan bo'lsa — hech narsa qilmaydi (sayt ishlayveradi).
-// Kalitlar: rey:h:<hafta boshi ms> — haftalik ball (ZSET, 3 hafta saqlanadi); rey:m — мустаҳкам so'zlar (ZSET); rey:b — билган so'zlar
-// (биламан + мустаҳкам, ZSET; 26.11.2026); rey:ism — ism (HASH); rey:bx — rey:b uchun bir marta qayta hisoblangan o'quvchilar (HASH, api/reyting.js).
+// Kalitlar: rey:h:<hafta boshi ms> — haftalik ball (ZSET, 3 hafta saqlanadi); rey:m — мустаҳкам so'zlar (ZSET); rey:v — билган so'zlar
+// (tekshirilgan биламан + мустаҳкам, ZSET; 08.12.2026); rey:ism — ism (HASH); rey:vx — rey:v uchun bir marta qayta hisoblangan o'quvchilar (HASH, api/reyting.js).
+// 08.12.2026: «Билган» kaliti rey:b → rey:v (rey:ru:b → rey:ru:v), belgi rey:bx → rey:vx. Qoida o'zgardi (o'zi «Биламан» deb belgilagan so'z
+// tekshiruvdan o'tgachgina sanaladi — pastda bilgan()); rey:b da eski qoida bilan yozilgan, o'shandan beri saqlamagan o'quvchilar raqami qolardi —
+// yangi kalitda hamma 0 dan: har o'quvchi keyingi saqlashida yoki «Рейтинг»ni ochganida qayta hisoblanadi (24.11.2026 dagi rey:s → rey:m kabi). Eski kalitlar o'qilmaydi.
 // 24.11.2026: «Сўзлар» kaliti rey:s → rey:m (rey:ru:s → rey:ru:m). rey:s da 23.11 gacha qoida (биламан ham) bilan yozilgan raqamlar
 // qolib, o'shandan beri saqlamagan o'quvchilarda «219 сўз» kabi chiqib turardi; hozir hammaniki 0 — yangi kalit yo'qotishsiz. Eski kalit o'qilmaydi.
 // Ruscha profil (21.11.2026, foydalanuvchi: ruschada reyting alohida — ruscha o'qiyotganlar o'zaro): hujjatning «ru» qismidan,
@@ -22,7 +25,7 @@ function bor() { return !!(RURL && TOKEN); }
 function id(kod) { return crypto.createHash('sha256').update('rey:' + kod).digest('hex').slice(0, 20); }
 function hk(hb, til) { return (til === 'ru' ? 'rey:ru:h:' : 'rey:h:') + hb; }
 function sk(til) { return til === 'ru' ? 'rey:ru:m' : 'rey:m'; }
-function bk(til) { return til === 'ru' ? 'rey:ru:b' : 'rey:b'; }     // «Сўзлар» → «Билган» (26.11.2026)
+function bk(til) { return til === 'ru' ? 'rey:ru:v' : 'rey:v'; }     // «Сўзлар» → «Билган» (26.11.2026; 08.12.2026 dan rey:v — faqat tekshirilgan so'zlar)
 
 async function redis(cmds) {                            // pipeline: [[cmd, ...args], ...] → [natija, ...]
   const r = await fetch(RURL.replace(/\/$/, '') + '/pipeline', {
@@ -40,13 +43,14 @@ function tozaIsm(n) {
 
 // «Сўзлар» ichida ikki ro'yxat (26.11.2026, foydalanuvchi: «so'zlarni ichida 2 ta kategoriya», «7 kunlik kerakmas»):
 //   m — «Мустаҳкам»: faqat мустаҳкам so'zlar (23.11.2026 qarori: «Такрор»da 7 + 21 kundan keyin ikki tekshiruvdan o'tgan);
-//   b — «Билган»: биламан + мустаҳкам (son faqat o'sadi — so'z мустаҳкам'ga o'tganda kamaymaydi); «Биламан» deb o'zi belgilagan so'z ham
-//       darhol sanaladi (7 kunlik tekshiruvda xato qilsa — ўрганяпман'ga tushib, o'zi chiqadi). takror.html takror-xulosa.bilgan bilan bir xil.
+//   b — «Билган»: биламан + мустаҳкам, faqat TEKSHIRILGANI (08.12.2026; takror.js tasdiq()): javoblari bilan «биламан»ga chiqqan yoki o'zi
+//       «Биламан» deb belgilab, 7 kunlik tekshiruvdan o'tgan so'z. O'zi belgilagan, hali tekshirilmagan so'z sanalmaydi (26.11.2026 dagi
+//       «darhol sanaladi» o'rniga — «Машқ» variantli bo'lishi bilan birga: belgi bilan reytingda ko'tarilib bo'lmasin). takror.html takror-xulosa.tb bilan bir xil.
 // Holat — takror.js Takror.holatlar (sahifa bilan bir xil qoida; kun — Toshkent vaqti)
 function bilgan(d) {
   const W = d.soz || {}, H = Takror.holatlar(Array.isArray(d.j) ? d.j : [], { a: W.a || {}, b: W.b || {} }, -Takror.REY.TZ / 60000, LUG.map(function (r) { return String(r.id); }));
   let m = 0, b = 0;
-  LUG.forEach(function (r) { const x = H[r.id]; if (!x) return; if (x.st === 'm') { m++; b++; } else if (x.st === 'g') b++; });
+  LUG.forEach(function (r) { const x = H[r.id]; if (!x) return; if (x.st === 'm') { m++; b++; } else if (Takror.tasdiq(x)) b++; });
   return { m: m, b: b };
 }
 

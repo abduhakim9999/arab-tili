@@ -44,12 +44,13 @@
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:800}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
-    '.sxk{display:inline-flex;flex-direction:column;align-items:center;max-width:100%;margin:0 6px 12px;vertical-align:top}' +
-    '.sxa{display:flex;flex-wrap:wrap;justify-content:center;gap:0 4px;direction:rtl}' +
-    '.sx-r{display:block;direction:ltr;width:100%;margin-top:-4px;padding:2px 6px 4px;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
+    /* blok — o'ng chetdan tekis (arabcha ham, o'zbekcha ham), och fonli oyna (08.12.2026, foydalanuvchi: «harflar o'ngga chapga surilib ketishini to'g'rilasa … oyna ichiga olib qo'ysa» → «Qil») */
+    '.sxk{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;margin:0 0 8px 8px;padding:2px 10px 6px;border-radius:12px;background:var(--bg);vertical-align:top}' +
+    '.sxa{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:0 4px;direction:rtl}' +
+    '.sx-r{display:block;direction:ltr;width:100%;margin-top:-4px;padding:2px 0 0;border:0;border-radius:10px;background:none;font:inherit;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}' +
     '.sx-r.on{border-radius:10px}' +
     /* .sx-u — <i>: «.ws span» qoidalari (arabcha shrift, so'z bosish) tegmasin */
-    '.sx-u{display:block;font-style:normal;font-weight:500;font-size:calc(var(--fs,22px) * .62);line-height:1.4;font-family:system-ui,-apple-system,sans-serif;text-align:center;direction:ltr;unicode-bidi:isolate}' +
+    '.sx-u{display:block;font-style:normal;font-weight:500;font-size:calc(var(--fs,22px) * .62);line-height:1.4;font-family:system-ui,-apple-system,sans-serif;text-align:right;direction:ltr;unicode-bidi:isolate}' +
     /* bog'lovchi — faqat qalin (07.12.2026: rangli fon tarkib ranglari bilan adashmasin, «→ «чунки»» takrori olindi; ostida — arabcha harfi) */
     '#tx.hidetr .sx:not(.rev) .sx-u{filter:blur(5px);user-select:none}';
   document.head.appendChild(st);

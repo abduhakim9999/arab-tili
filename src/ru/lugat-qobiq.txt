@@ -1315,6 +1315,11 @@ Telegram орқали киринг
 = Бонус
 кеча
 = вчера
+# «Бу ҳафта сиз» yangi ko'rinishi (08.12.2026): nol turlar bitta satrda, bugungi olovgacha qolgani
+Ҳали йўқ:
+= Пока нет:
+Бугунги оловга яна 125 балл
+= До сегодняшнего огня ещё 125 {балл|балла|баллов}
 # «Рейтинг»: kirganda o'z atrofi, tepadagilar tugma bilan (reyting.html, 06.12.2026)
 ↑ Тепадагиларни кўриш
 = ↑ Показать тех, кто выше

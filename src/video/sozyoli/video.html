@@ -38,19 +38,21 @@ i{font-style:normal}
 .stp.b{background:linear-gradient(180deg,#DD5248,#B23229)}.stp.o{background:linear-gradient(180deg,#EDB24A,#C98B21)}
 .stp.g{background:linear-gradient(180deg,#3BB57D,#22875A)}.stp.m{background:linear-gradient(180deg,#5A94EA,#3168BF)}
 .tok{position:absolute;left:0;top:0;z-index:4;height:104px;line-height:104px;padding:0 30px;border-radius:52px;background:#fff;color:var(--ink);border:6px solid var(--o);font-size:66px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.28)}
-/* qahramon so'z kartasi — ilovadagi «Луғат» qatoridek */
+/* qahramon so'z kartasi — ilovadagi «Барча сўзлар» qatoridek (08.12.2026: tepada ingichka tasma — chapda daraja chiziqlari, o'ngda yozuvli
+   «Биламан» / «Билмайман» tugmalari; arabchasi o'ngda, ma'nosi ostida chapda. Chiziqlar yonidagi daraja nomi ilovada yo'q — video izohi) */
 .row{position:absolute;left:70px;right:70px;height:230px;border-radius:38px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.3);box-sizing:border-box;overflow:hidden}
+.row::before{content:"";position:absolute;left:16px;right:0;top:92px;height:2px;background:#EFEBE1}
 .row .acc{position:absolute;left:0;top:0;bottom:0;width:16px;background:var(--o)}
-.row .rw{position:absolute;left:58px;top:16px;font-family:Naskh,serif;font-size:100px;line-height:1.3;direction:rtl}
-.row .rm{position:absolute;left:62px;top:156px;font-size:38px;color:var(--ink2);font-weight:500}
-.row .rb{position:absolute;right:210px;top:62px;display:flex;gap:8px}
-.row .rb i{width:52px;height:26px;border-radius:7px;background:#E9E5DA}
-.row .rs{position:absolute;right:210px;top:104px;width:420px;height:110px}
-.row .rs>div{position:absolute;right:0;top:0;text-align:right;font-size:34px;font-weight:600;color:var(--ink2);line-height:1.25;white-space:nowrap}
-.row .rs>div small{display:block;font-size:27px;font-weight:500;color:#8a978f}
-.row .ic{position:absolute;top:70px;width:76px;height:76px;color:#CFC8BA}
-.row .ic svg{width:100%;height:100%}
-.row .ic1{right:112px}.row .ic2{right:26px}
+.row .rw{position:absolute;right:44px;top:90px;font-family:Naskh,serif;font-size:84px;line-height:1.25;direction:rtl}
+.row .rm{position:absolute;left:58px;top:170px;font-size:38px;color:var(--ink2);font-weight:500}
+.row .rb{position:absolute;left:58px;top:26px;display:flex;gap:8px}
+.row .rb i{width:44px;height:24px;border-radius:7px;background:#E9E5DA}
+.row .rs{position:absolute;left:58px;top:14px;width:430px;height:76px}
+.row .rs>div{position:absolute;left:0;top:0;padding-left:166px;text-align:left;font-size:30px;font-weight:600;color:var(--ink2);line-height:48px;white-space:nowrap}
+.row .rs>div small{display:block;margin-left:-166px;font-size:22px;line-height:24px;font-weight:500;color:#8a978f}
+.row .ic{position:absolute;top:19px;height:54px;display:flex;align-items:center;gap:6px;padding:0 18px 0 12px;border-radius:27px;border:3px solid;box-sizing:border-box;background:#fff;font-size:27px;font-weight:700;white-space:nowrap}
+.row .ic svg{width:34px;height:34px;flex:none}
+.row .ic1{right:262px;color:#2F6FD0;border-color:#2F6FD0}.row .ic2{right:24px;color:#C0392B;border-color:#C0392B}
 .row .x{position:absolute;inset:0;border:8px solid var(--b);border-radius:38px;opacity:0}
 /* S2: dars kartasi */
 .card{position:absolute;border-radius:38px;background:#fff;color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.3);box-sizing:border-box}
@@ -104,8 +106,8 @@ svg.ln{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visibl
     <div class="h" id="hs4" style="color:#22875A">биламан<small>21 кундан кейин «Бугунги машқ»да</small></div>
     <div class="h" id="hs5" style="color:#3168BF">мустаҳкам</div>
   </div>
-  <div class="ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg></div>
-  <div class="ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg></div>
+  <div class="ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg>Биламан</div>
+  <div class="ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg>Билмайман</div>
 </div>
 
 <!-- S1: savol -->
@@ -187,23 +189,19 @@ svg.ln{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:visibl
 
 <!-- S6: «Луғат»dagi ikki belgi -->
 <section class="sc" id="S6">
-  <div class="note h" id="leg" style="top:400px;font-size:36px;font-weight:700;display:flex;justify-content:center;gap:50px">
-    <span style="display:inline-flex;align-items:center;gap:12px"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#9BC1F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg>биламан</span>
-    <span style="display:inline-flex;align-items:center;gap:12px"><svg viewBox="0 0 24 24" width="46" height="46" fill="none" stroke="#F09A92" stroke-width="2" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg>билмайман</span>
-  </div>
-  <div class="row h" id="r1" style="top:500px">
+  <div class="row h" id="r1" style="top:450px">
     <div class="acc"></div><div class="rw">سَلَامٌ</div><div class="rm">омонлик</div>
     <div class="rb"><i></i><i></i><i></i></div>
     <div class="rs"><div id="r1s0">ўрганяпман</div><div class="h" id="r1s1" style="color:#22875A">биламан<small>7 кундан кейин «Бугунги машқ»да</small></div></div>
-    <div class="ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg></div>
-    <div class="ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg></div>
+    <div class="ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg>Биламан</div>
+    <div class="ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg>Билмайман</div>
   </div>
-  <div class="row h" id="r2" style="top:770px">
+  <div class="row h" id="r2" style="top:720px">
     <div class="acc"></div><div class="rw">أَوَّلٌ</div><div class="rm">биринчи</div>
     <div class="rb"><i></i><i></i><i></i></div>
     <div class="rs"><div id="r2s0">ўрганяпман</div><div class="h" id="r2s1" style="color:#B23229">билмайман<small>йўл бошидан</small></div></div>
-    <div class="ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg></div>
-    <div class="ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg></div>
+    <div class="ic ic1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8 5.2-5.6"/></svg>Биламан</div>
+    <div class="ic ic2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M7 3.8h10v16.4l-5-3.6-5 3.6z"/></svg>Билмайман</div>
   </div>
 </section>
 
@@ -392,7 +390,7 @@ function build() {
   M.to('#S5', { y: -120, autoAlpha: 0, duration: .45, ease: 'power2.in' }, t - .1); hide(tk2, t - .1, .3);
   const tk3 = mkTok('سَلَامٌ'), tk4 = mkTok('أَوَّلٌ'); place(tk3, 1, t + .4); place(tk4, 1, t + .4);
   bar('#r1', 0, 'o', t); bar('#r2', 1, 'o', t);
-  rise('#leg', t + .2, .45, 30); rise('#r1', t + .35, .55, 60); rise('#r2', t + .5, .55, 60); sfx('whoosh', t + .35, .6);
+  rise('#r1', t + .35, .55, 60); rise('#r2', t + .5, .55, 60); sfx('whoosh', t + .35, .6);
   M.fromTo(tk3, { autoAlpha: 0, x: SX(1) - 70 }, { autoAlpha: 1, x: SX(1) - 70, duration: .35, immediateRender: false }, t + .8);
   M.fromTo(tk4, { autoAlpha: 0, x: SX(1) + 70, y: SY(1) - 118 }, { autoAlpha: 1, x: SX(1) + 70, y: SY(1) - 118, duration: .35, immediateRender: false }, t + .8);
   const ic = (row, k) => $(row).querySelector('.ic' + k);
@@ -400,12 +398,12 @@ function build() {
   to('#r2', { opacity: .55 }, c[1], .3);
   const i1 = R(ic('#r1', 1)), i2 = R(ic('#r2', 2));
   t = c[2] + .45; tap(i1.left + i1.width / 2, i1.top + i1.height / 2, t, [700, 1300]);
-  to(ic('#r1', 1), { color: COL.m }, t, .2); pulse(ic('#r1', 1), t, 1.3, .4);
+  to(ic('#r1', 1), { backgroundColor: '#2F6FD0', color: '#fff' }, t, .2); pulse(ic('#r1', 1), t, 1.3, .4);
   t = c[3]; bar('#r1', 3, 'g', t); acc('#r1', 'g', t); stat('#r1s0', '#r1s1', t); hop(tk3, 1, 2, t + .05, .7); sfx('chime', t + .1, .7);
   hide('#tap', c[4] - .5, .2);
   to('#r1', { opacity: .55 }, c[4], .3); to('#r2', { opacity: 1 }, c[4], .3);
   t = c[5] + .45; tap(i2.left + i2.width / 2, i2.top + i2.height / 2, t, [700, 1300]);
-  to(ic('#r2', 2), { color: COL.b }, t, .2); pulse(ic('#r2', 2), t, 1.3, .4);
+  to(ic('#r2', 2), { backgroundColor: '#C0392B', color: '#fff' }, t, .2); pulse(ic('#r2', 2), t, 1.3, .4);
   t = c[6] - .2; bar('#r2', 0, 'b', t); acc('#r2', 'b', t); stat('#r2s0', '#r2s1', t); M.to(tk4, { x: SX(0), y: SY(0) - 8, borderColor: COL.b, duration: .7, ease: 'power2.inOut' }, t + .05); sfx('thud', t + .5, .6); stepGlow(0, t + .5);
   hide('#tap', t + .3, .2);
 

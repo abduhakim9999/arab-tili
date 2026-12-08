@@ -8,4 +8,4 @@ Oxirgi joylash: v384 · 08.12.2026 10:01 · tayyor d0665a5a3ab3b4278a819e2a368a4
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | 16-dars | ishda | 08.12.2026 09:58 | 16-dars | 16.html, tinglash.html, index.html, data/ | — |
-| mashaalloh | ishda | 08.12.2026 10:08 | مَا شَاءَ اللّٰهُ tarjimasi (98 Таркиб ma'no) + o'zbekcha ma'no qatori rangsiz, och fonli | tarjima3.js | — |
+| mashaalloh | tayyor | 08.12.2026 10:10 | مَا شَاءَ اللّٰهُ tarjimasi (98 Таркиб ma'no) + o'zbekcha ma'no qatori rangsiz, och fonli | tarjima3.js | — |

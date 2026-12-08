@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, 'ekran'); os.makedirs(OUT, exist_ok=True)
 W, H, DPR = 390, 844, 3
+KH = 600                                                                        # so'z kartasi ekrani balandligi (karta va variantlar yonma-yon — videoda yirik ko'rinadi)
 T0 = datetime.datetime(2026, 12, 2, 14, 0, 0, tzinfo=datetime.timezone.utc)        # 02.12.2026 19:00 Toshkent (chorshanba)
 MS = int(T0.timestamp() * 1000)
 KUN = 86400000
@@ -32,10 +33,15 @@ def jurnal(bugun, kecha=0):
 
 def bosh(j=None, xulosa=None):
     s = "window.KORISH=true;try{localStorage.setItem('kirish-ok','eed39e36');"
+    # 08.12.2026: so'z kartasi variantli — to'g'ri variantni bilish uchun Takror.yarat().variant() o'raladi (natija window.__V da; i — to'g'ri
+    # variant raqami). Sahifa kodiga tegilmaydi — src/build/qollanma.py BOSH dagi o'ramning o'zi
+    s = ("(function(){var T;try{Object.defineProperty(window,'Takror',{configurable:true,enumerable:true,get:function(){return T;},set:function(v){T=v;"
+         "try{var y=v&&v.yarat;if(y&&!y.__q){v.yarat=function(){var E=y.apply(this,arguments),f=E&&E.variant;"
+         "if(f)E.variant=function(){var V=f.apply(E,arguments);window.__V=V;return V;};return E;};v.yarat.__q=1;}}catch(e){}}});}catch(e){}})();") + s
     if j: s += "if(!localStorage.getItem('takror-j'))localStorage.setItem('takror-j',%s);" % json.dumps(j)
     if xulosa: s += "if(!localStorage.getItem('takror-xulosa'))localStorage.setItem('takror-xulosa',%s);" % json.dumps(json.dumps(xulosa))
     # ilovaning o'zi uchiradigan «+10» rasmga tushmasin — videoda alohida chiziladi (aynan shu ko'rinishda)
-    s += "}catch(e){};document.addEventListener('DOMContentLoaded',function(){var c=document.createElement('style');c.textContent='.ball-uch{display:none!important}';document.head.appendChild(c)});"
+    s += "}catch(e){};document.addEventListener('DOMContentLoaded',function(){var c=document.createElement('style');c.textContent='.ball-uch,.bu{display:none!important}';document.head.appendChild(c)});"
     return s
 
 
@@ -68,11 +74,12 @@ def main():
 
         # ---- «Рейтинг»: bu hafta 280 ball (kecha 30, bugun 200 + seriya 50). 06.12.2026: tepada «Бу ҳафта сиз» (.r-tf), ro'yxatda kirganda
         #      o'z atrofi (5-o'rin: 3–7) va «↑ Тепадагиларни кўриш» (#tp); o'z qatori ro'yxatning o'zida (.r-r.men; pastdagi .r-me endi yo'q)
+        #      08.12.2026: kartochka yangi ko'rinishda — o'rin (.r-to) va «N-ўринга X балл қолди» (.r-tk) kartochkada, o'z qatorida izoh yo'q
         pg = sahifa(jurnal(20, 3), {'bilgan': 46, 'must': 0, 'jami': 60})
         pg.goto(U + 'reyting.html'); pg.wait_for_selector('.r-r'); pg.wait_for_timeout(1500)
         pg.evaluate("(()=>{const n=document.getElementById('nm'); if(n) n.style.display='none';})()")      # «Намуна…» izohi faqat ko'rish manzilida chiqadi
         ol(pg, 'rey', {'seg': '.r-sg', 'hafta': '.r-sg button[data-t="h"]', 'sozlar': '.r-sg button[data-t="w"]', 'vq': '#vq',
-                       'tf': '.r-tf', 'tp': '#tp', 'ls': '#ls', 'men': '.r-r.men', 'menz': '.r-r.men small', 'nav': '.q-nav'})
+                       'tf': '.r-tf', 'to': '.r-to', 'tk': '.r-tk', 'tp': '#tp', 'ls': '#ls', 'men': '.r-r.men', 'nav': '.q-nav'})
         pg.click('.r-sg button[data-t="w"]'); pg.wait_for_timeout(900)
         pg.evaluate("(()=>{const n=document.getElementById('nm'); if(n) n.style.display='none';})()")
         ol(pg, 'reys', {'seg': '.r-sg', 'sozlar': '.r-sg button[data-t="w"]', 's2': '#s2', 'men': '.r-r.men'})
@@ -85,15 +92,17 @@ def main():
             ol(pg, nom, {'sr': '.mq-sr', 'band': '.mq-h', 'go': '#go', 'nav': '.q-nav', 'navrey': '.q-nav a[href$="reyting.html"]'})
             pg.context.close()
 
-        # ---- «Машқ» kartasi: savol → javob → keyingi karta (past ekran, 390×600: karta va tugma yonma-yon — videoda yirik ko'rinadi)
-        pg = sahifa(jurnal(4), h=600)
+        # ---- «Луғат» kartasi (08.12.2026 dan variantli): savol va variantlar → to'g'ri variant bosildi (yashil, karta aylangan) → keyingi karta
+        #      (to'g'ri javobda 1,5 s da o'zi o'tadi). Avval: «Кўрсатиш» (#ko) → «Билдим» (#j1)
+        pg = sahifa(jurnal(4), h=KH)
         pg.goto(U + 'takror.html'); pg.wait_for_selector('#go'); pg.wait_for_timeout(1200)
-        pg.click('#go')
-        ol(pg, 'karta1', {'kart': '.tq-c', 'ko': '#ko'}, 900)
-        pg.click('#ko')
-        ol(pg, 'karta2', {'kart': '.tq-c', 'mano': '.tq-m', 'j1': '#j1', 'j0': '#j0'}, 900)
-        pg.click('#j1')
-        ol(pg, 'karta3', {'kart': '.tq-c'}, 1500)                                   # «+10» uchib bo'lgach
+        pg.click('#go'); pg.wait_for_selector('#vo button'); pg.wait_for_timeout(500)
+        assert pg.evaluate("""() => { const bs = [...document.querySelectorAll('#vo button')], V = window.__V;
+          if (!V || !V.ops || V.ops.length !== bs.length || !bs[V.i]) return false; bs[V.i].setAttribute('data-vt', '1'); return true; }"""), 'karta: to`g`ri variant topilmadi (window.__V yo`q)'
+        ol(pg, 'karta1', {'kart': '.tq-c', 'vo': '#vo', 'tv': '#vo button[data-vt]'}, 400)
+        pg.click('#vo button[data-vt]')
+        ol(pg, 'karta2', {'kart': '.tq-c'}, 850)                                    # to'g'risi yashil, karta orqasi
+        ol(pg, 'karta3', {'kart': '.tq-c'}, 1900)                                   # keyingi karta
         pg.context.close()
 
         # ---- dars «Эъроб»i (26.11.2026 gacha «Машқ»): savol → to'g'ri javob → natija. Savol turlari (savol.js): turli savolda to'g'ri variant — o.ok

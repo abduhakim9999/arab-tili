@@ -1435,8 +1435,10 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function gapS(r) {
     var g = r.g, e;
     if (!g) return null;
-    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: e[1], a: e[0], xm: (r.xm || [])[g.k] } : null; }
-    return { w: g.a, i: g.i, tr: g.tr, a: g.a.join(' ') };
+    /* 08.12.2026 (foydalanuvchi: «matndagi ma'nosida ham men degan so'z yo'q» → «ha shunday qil va boshqa darslarda ham»): erkin tarjimada so'z
+       ma'nosi ko'rinmagan kartaga so'zma-so'zroq tarjima — g.tr + g.tm (belgi, xm kabi; src/build/karta-gap.json → ajrat.py karta_gap_qoy) */
+    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: g.tm ? g.tr : e[1], a: e[0], xm: g.tm || (r.xm || [])[g.k] } : null; }
+    return { w: g.a, i: g.i, tr: g.tr, a: g.a.join(' '), xm: g.tm };
   }
   /* 21.11.2026 (foydalanuvchi: «matndagi gapning tarjimasi gapning tagida bo'lsin»): gap bloki — gap, tagida tarjimasi, keyin «N-дарс»
      (26.11.2026 dan — soz() — gap paneli ikki qatlamli, arabchasi va tarjimasi bir joyda). trHtml — tarjima (variantlarga bo'lingan bo'lsa — qatorlab) */

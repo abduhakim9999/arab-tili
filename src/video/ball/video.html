@@ -303,8 +303,9 @@ function build() {
   hi('#h1', c[2] - .05); hi('#h2', c[3] - .05); hi('#h3', c[4] - .05);
   hide('#p10', c[5] - .45, .25); scr('karta1', c[5] - .4, .2); cam(null, c[5] - .4, .01);
   M.to('#vp', { autoAlpha: 1, scale: 1, duration: .4, ease: 'power2.out' }, c[5] - .35); hi('#h5', c[5] - .05);   // «Машқ» so'z kartasi
-  tapD(ctr(E.karta1.ko), c[5] + .6); scr('karta2', c[5] + .7, .2);
-  tapD(ctr(E.karta2.j1), c[5] + 1.6); fly(10, ctr(E.karta2.j1)[0], E.karta2.j1[1] + 4, c[5] + 1.65); scr('karta3', c[5] + 1.9, .25);
+  /* 08.12.2026: so'z kartasi variantli — barmoq to'g'ri variantni bosadi → yashil, karta aylanadi, «+10» → keyingi karta (avval: «Кўрсатиш» → «Билдим») */
+  tapD(ctr(E.karta1.tv), c[5] + .7); scr('karta2', c[5] + .8, .2); fly(10, ctr(E.karta1.tv)[0], E.karta1.tv[1] + 4, c[5] + .82);
+  scr('karta3', c[5] + 2.5, .25);
   /* 2-nusxa (30.11.2026, «do better video»): matnli yorliqlar o'rniga ilovaning o'zi — ertasiga o'sha savol «+3», xato javob — ball ayrilmaydi; yozuvlar ekran ostida */
   c = C.k2b.c; hide(['#h1', '#h2', '#h3', '#h5'], c[0] - .3, .25);
   cutTo('dq1', [0, 0, 390, 500], c[0] + .1); pop('#xd', c[0] + .5, .45, .5);
@@ -407,11 +408,13 @@ function build() {
   tapD(ctr(E.mq200.navrey), c[0] + 1.0); scr('rey', c[0] + 1.12, .25); cam([0, 0, 390, 330], c[0] + 1.3, .7);
   spot(E.rey.hafta, c[1] - .05, c[2] - .2, 20, 2);
   spot(E.rey.vq, c[2], c[3] - .2, 10, 5);
-  /* 06.12.2026: kirganda ro'yxatda o'z atrofi — «birinchi bo'lish» — tepadagilar tugmasi; «Бу ҳафта сиз» kartochkasi; o'z qatori ro'yxatda */
-  cam([0, 120, 390, 330], c[3] - .3, .7); spot(E.rey.tp, c[3] + .1, c[4] - .4, 14, 2);
+  /* 06.12.2026: kirganda ro'yxatda o'z atrofi — «birinchi bo'lish» — tepadagilar tugmasi; «Бу ҳафта сиз» kartochkasi; o'z qatori ro'yxatda.
+     08.12.2026: kartochka yangi ko'rinishda — «keyingi o'ringacha necha ball qolgani» endi kartochkada (.r-tk), o'z qatori ostida emas:
+     ovoz o'zgarmadi, oxirgi gapda kamera kartochkaga qaytib, o'sha satr yoritiladi */
+  cam(E.rey.tp, c[3] - .3, .7, 60, 2.2); spot(E.rey.tp, c[3] + .1, c[4] - .4, 14, 2);
   cam(E.rey.tf, c[4] - .3, .7, 30); spot(E.rey.tf, c[4] + .2, c[5] - .4, 16, 2);
-  cam(E.rey.ls, c[5] - .3, .75, 24); spot(E.rey.men, c[5] + .3, C.k7.e + .35, 18, 2);
-  halo(E.rey.menz, c[6] + .1, 8, 3);
+  cam(E.rey.ls, c[5] - .3, .75, 24); spot(E.rey.men, c[5] + .3, c[6] - .3, 18, 2);
+  cam(E.rey.tf, c[6] - .25, .6, 30); spot(E.rey.tk, c[6] + .3, C.k7.e + .35, 10, 4); halo(E.rey.tk, c[6] + .55, 10, 4);
 
   /* ================= S8: Рейтинг · Сўзлар ================= */
   t = S('S8'); cam([0, 0, 390, 330], t - .1, .7);

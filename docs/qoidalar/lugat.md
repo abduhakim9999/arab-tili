@@ -47,6 +47,7 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
   - Jar harfi o'zbekchada «-ни» bo'lib tushsa, «(...ни)» yoziladi: حَافَظَ عَلَى → «(...ни) сақламоқ».
   - Jar harfisiz fe'lda oddiy «-ни» va «-га» yozilmaydi.
 - **Muzakkar / muannas** (24.11, 26.11.2026): ot jufti farqlanishi kerak bo'lsa (هُوَ / هِيَ، أَنْتَ / أَنْتِ), ma'no oxirida «(мз)» / «(мн)» yoziladi. Ekranda u alohida kichik kulrang yorliq — «музаккар» / «муаннас» bo'lib chiqadi (ruscha «м. р.» / «ж. р.»). Texnikasi — `docs/texnik/14-takror-malumot.md` («Za'kar / muannas yorlig'i»).
+  - **Mutakallim olmoshi — belgisiz** (08.12.2026, foydalanuvchi skrinshoti: لَكِنَّنِي kartasida chalg'ituvchi variant «менинг ... музаккар» edi → «ha shunday qil va boshqa darslarda ham»): ـِي، ـنِي، ـنَا ikki jins uchun bir xil, jufti yo'q — «(мз)» / «(мн)» yozilmaydi. 1-kitob lug'atida gapiruvchiga qarab (Холид — «менинг(мз)», Хавла — «менинг(мн)») yozilgan edi; 1, 2, 5, 6, 7, 9, 74, 94, 98-darslarda olib tashlandi (11 yozuv, ruschasi «мы; нас» ham).
 
 ## 3a. Bog'lovchi harflar — asosiy ma'nolar, misolsiz
 27.11.2026, foydalanuvchi: «fa undan oldingi jumlaga bog'liq … shu sababli / natijada / va / ya'ni kabi ma'nolar bo'lishi mumkin — bunaqa misollarni olib tashlasak, fa ning arablar biladigan ma'nosini bilsa»; «matnda kelgan holati ham qolsin».
@@ -113,10 +114,18 @@ Har so'zda:
   1. **Tarjimada aynan o'sha so'z bor** — o'sha belgilanadi (so'z + uning qo'shimchasi). Gapda so'z bir necha marta kelsa — har biri o'z tarjimasiga.
   2. **Ma'no bir xil, ustoz gapni boshqacha tuzgan** — o'rnini bosgan so'z belgilanadi: تَبْلُغُ → «…юз доллар {бўлса}…». Lug'aviy ma'no («етмоқ») tepada turibdi — o'quvchi ikkalasini birga ko'radi.
   3. **Ko'chma ma'no yoki ibora** — 3b savoli: tarjimadagi bo'lak so'zning o'z ma'nosi bo'lsa — u 1-ma'no; bo'lmasa — so'zning o'z ma'nosi turadi, yashil baribir tarjimadagi o'rni. Ko'chma ma'no bo'lsa — o'z ma'nosidan keyin «кўч. …» ham (3b, 07.12.2026). Masalan, 99-dars اِبْنٌ: ma'no «фарзанд; (юрт) фарзанди — фуқаро», pastda «ўғил», tarjimada «{фуқаро}ларига».
-  4. **So'z tarjimada umuman yo'q** — tarjimada belgi yo'q, faqat arabcha so'z yashil.
+  4. **So'z tarjimada umuman yo'q** — «Луғат» misolida tarjimada belgi yo'q, faqat arabcha so'z yashil. Takror kartasida esa bunday bo'lmaydi — 4a.
   - **Tarjima o'zgartirilmaydi** (foydalanuvchi: «buni ustoz tarjima qilgan-ku»). Boshqa so'zning tarjimasi (ma'nosi yaqin bo'lsa ham) belgilanmaydi.
   - **Qo'shimcha izoh qatori yo'q** (o'sha kuni sinab ko'rilgan «сўзма-сўз: …» qatori olib tashlandi — foydalanuvchi: «matnni ko'rib, pastdagi ma'noda qaysi joyda kelyapganini bilayotgan odamni chalg'itadi»); bosganda chiqadigan oyna ham yo'q — lug'aviy ma'no yozuvning o'zida.
   - **Bir xil hamma joyda:** «Луғат» yorlig'i va takror kartasi bitta belgidan oladi — karta tahlil qilingan misolda (arabchada `{…}` bor) tarjimadagi `{…}` / `{^…}` ni aynan belgilaydi, ildiz bo'yicha qidirmaydi (`takror.html trAniq`, `data/lugat.json` `xm`).
+
+## 4a. Takror kartasidagi gap tarjimasi — so'z ma'nosi ko'rinsin (08.12.2026)
+Foydalanuvchi (لَكِنَّنِي kartasi, orqasida «Лекин сиздан бошқа нарса керак.»): «matndagi ma'nosida ham men degan so'z yo'q» → so'zma-so'z tarjima taklifi → «ha shunday qil va boshqa darslarda ham to'g'rilanadi keyingi darslarda ham».
+- Kartaning orqasidagi gap tarjimasida **so'raladigan so'zning ma'nosi bo'lishi va yashil belgilanishi shart** — o'quvchi javobini tarjimadan topa olsin.
+- Ustoz tarjimasi erkin bo'lib, so'z unda ko'rinmasa (4-holat, ibora, «74-дарс» kabi sarlavha) — **faqat kartaga** so'zma-so'zroq tarjima yoziladi: so'z o'rni saqlanadi, o'zbekcha tabiiy qoladi, ibora — `src/build/iboralar.json` dagi ma'no bilan («Барча ҳамд-сано Аллоҳга!»), kerak bo'lsa erkin tarjimasi qavsda («(Хуш келибсиз!)»). «Луғат» misoli va dars tarjimasi o'zgarmaydi (4: «Tarjima o'zgartirilmaydi»).
+- Kartaga noto'g'ri gap tushgan bo'lsa (so'z bu gapda boshqa ma'noda yoki boshqa so'z topilgan) — to'g'ri gap ham shu yerda beriladi.
+- Joyi — `src/build/karta-gap.json` (id → `t`, ixtiyoriy `g`); texnikasi — `docs/texnik/14-takror-malumot.md` («Karta gapi tarjimasi»). Tekshiruv — `node src/build/karta_tarjima_tekshir.js [NN]` («BELGISIZ: 0»; `tekshir_data.py` ham chaqiradi — har «joyla»da). «Вазифаси?» va zoida harf kartalari tekshirilmaydi.
+- 08.12.2026 da hamma darslarda: 45 karta (1-kitob 16, 2-kitob 29).
 
 ## 5. Ranglar
 | Rang | Nima |
@@ -149,7 +158,7 @@ Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
 ## 6a. Yangi dars lug'ati — qadamlar (`yangi-dars` skilli shu yerga havola qiladi)
 1. `src/build/scratchpad/dNN/vocNN.py` — shu fayldagi 1–4-bo'limlar bo'yicha: hamma so'z, birlik/ko'plik/muannas bitta qatorda, fe'l 4 shakl, boshqaruv faqat matndagi jar harfi bilan, ikki maf'ul — `(هُ هُ)`, matndagi ma'no birinchi, misol matndan; jar harfli misolda `{^…}`.
 2. Sahifa yig'ilgach: `python3 src/build/lugat_jar.py`, `python3 src/build/lugat_misol.py` (`DARSLAR` ga yangi dars raqami qo'shiladi), `python3 src/build/lugat_harf.py` (yangi ma'no chiqsa — `HM` va `KARTA` ga qator, 3a), kerak bo'lsa `src/build/lugat_yangi_mano.py` (8), oxirida `python3 src/build/lugat_belgi.py`. Hammasi qayta ishga tushirilsa ham buzilmaydi.
-3. `python3 src/build/ajrat.py` → `python3 src/build/tekshir_data.py` (xatosiz).
+3. `python3 src/build/ajrat.py` → `node src/build/karta_tarjima_tekshir.js NN` (chiqqan kartalarga — 4a, `karta-gap.json`, yana `ajrat.py`) → `python3 src/build/tekshir_data.py` (xatosiz).
 4. Pastdagi 7-bo'lim tekshiruvi.
 
 ## 7. Yangi dars lug'atini tekshirish

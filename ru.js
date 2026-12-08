@@ -57,6 +57,7 @@
           if (r.km && w[0].length) { if (r.hm != null && w[0][r.hm]) r.km = [w[0][r.hm]]; else delete r.km; }   /* kartadagi ma'no (27.11.2026): bog'lovchi harf — shu ma'noning ruschasi; boshqasi — ruscha uz */   /* fe'l testdagi o'tgan zamon ma'nosi; ruschasi bo'lmasa — ruscha uz */
           if (r.x) r.x.forEach(function (x, i) { if (w[1][i] != null) x[1] = w[1][i]; });
           if (r.g && r.g.tr != null && w[3]) r.g.tr = w[3];   /* takror kartasidagi dars gapi tarjimasi (19.11.2026) */
+          if (r.g && r.g.tm) { delete r.g.tm; if (r.g.k != null || !w[3]) delete r.g.tr; }   /* o'zbekcha karta tarjimasi (karta-gap.json, 08.12.2026) — ruschada o'z tarjimasi */
         });
       },
       mashq: function (j) { (j.s || []).concat(j.t || []).forEach(function (q) { if (RQ[q.id] != null) q.tr = RQ[q.id]; }); }   /* t — turli savollar (26.11.2026) */

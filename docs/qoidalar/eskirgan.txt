@@ -76,3 +76,5 @@ harf bergan qo'shimcha harf rangida	tarjima.md 4: ўзбекча маъно ра
 qo'shimcha — arabcha so'z (bo'lagi) rangida	tarjima.md 4: ўзбекча маъно рангсиз (08.12.2026 кеч)
 `b.tjs` harf rangida	26-tarjima-korinish.md: маъно рангсиз (08.12.2026 кеч)
 Ibora ham so'zma-so'z: مَا شَاءَ	tarjima.md 4: тайёр ибора — iboralar.json (08.12.2026)
+Бош саҳифа · **Машқ**	19-mashq-reyting: pastki tugma «Луғат» (08.12.2026)
+re:Ostida: «Луғат» qatori \(`.mq-lg`	19-mashq-reyting: «Барча сўзлар» statistika ichida (08.12.2026)

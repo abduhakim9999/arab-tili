@@ -20,7 +20,15 @@
    emasmi?» → taklif va chizma → «o'ylab eng yaxshisini topib qilaver»): so'z kartasida baho o'quvchining «Билдим / Билмадим»idan emas,
    tanlangan variantdan — to'g'ri variant = 3, xato variant yoki «Билмадим» tugmasi = 1 (jurnal va karta raqamlari o'zgarmadi).
    Variantlarni shu modul tanlaydi (yarat().variant — pastda «VARIANTLAR»); sahifa faqat chizadi. «Билган» reytingiga o'zi «Биламан» deb
-   belgilagan so'z 1-tekshiruvdan o'tgachgina kiradi (birlik().oz, hisob().tasdiq). */
+   belgilagan so'z 1-tekshiruvdan o'tgachgina kiradi (birlik().oz, hisob().tasdiq).
+
+   08.12.2026 kech (foydalanuvchi: «ba'zi odamlar statistikadan so'z yodlashdan chiqib qoldi … Qahramon 800 qanchadir» → «O'zi bilaman
+   deganlarni ham qo'shish kerakmi yo shunday qolgani yaxshimi» → taklif → «Yaxshi»): BELGI TEKSHIRUVI — «Биламан» bosilganda (yoki
+   «Луғат»dagi «Текшириш» bilan hali tekshirilmagan belgilarga) shu so'zga bitta variantli savol (karta — «Такрор»dagi kabi, karta(u, 't')).
+   Javob jurnalga «w<id>b» kaliti bilan (bKalit — so'z birligi): to'g'ri → oz = 0, «Билган»da darhol sanaladi, 7 kunlik tekshiruv o'z
+   kunida qoladi (h o'zgarmaydi); xato → sahifa belgini oladi, javob oddiy xato bo'lib so'z ўрганяпман 0/3 ga tushadi. Shu kuni shu so'zda
+   xato bo'lgan bo'lsa (x.xk) — to'g'ri javob oz ni olmaydi (bir kunda qayta-qayta tavakkal bosib bo'lmasin). Ball bermaydi (kunHisob,
+   ballEski — «w…b» o'tkaziladi): belgi avval ham ball bermasdi. */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
   else root.Takror = factory();
@@ -50,10 +58,11 @@
      h — 1-tekshiruvdan o'tgan vaqt (0 — hali); m — «мустаҳкам» bo'lgan vaqt; ok / no — to'g'ri / xato javoblar soni; n — javoblar soni;
      t0 — birinchi javob vaqti; lt / lb — oxirgi javob vaqti va bahosi; bl — «Билмайман» belgisi (to'g'ri javobgacha);
      oz — 1: «биламан» o'quvchining o'z belgisidan («Биламан» tugmasi), hali birorta tekshiruvdan o'tmagan (08.12.2026: «Билган» reytingiga
-     kirmaydi — tasdiq() pastda; 1-tekshiruvdan o'tsa yoki javoblar bilan topilsa — 0). */
+     kirmaydi — tasdiq() pastda; 1-tekshiruvdan o'tsa, javoblar bilan topilsa yoki belgi tekshiruvida («w…b», tepada) to'g'ri topsa — 0);
+     xk — oxirgi xato javob kuni (belgi tekshiruvi shu kuni sanalmaydi). */
   function birlik(evs, a, b, kun, cfg) {
     cfg = cfg || SOZ;
-    var x = { st: 'o', d: 0, k: null, g: 0, h: 0, m: 0, oz: 0, ok: 0, no: 0, n: 0, t0: 0, lt: 0, lb: 0, bl: false };
+    var x = { st: 'o', d: 0, k: null, g: 0, h: 0, m: 0, oz: 0, xk: null, ok: 0, no: 0, n: 0, t0: 0, lt: 0, lb: 0, bl: false };
     var e = (evs || []).slice(), i;
     if (b) e.push([null, +b || 1, 'B']);
     if (a) e.push([null, +a || 1, 'A']);
@@ -64,7 +73,7 @@
       if (v === 'A') { if (!x.g && !x.m) { x.g = t; x.h = 0; x.oz = 1; x.bl = false; } continue; }
       x.n++; if (!x.t0) x.t0 = t; x.lt = t; x.lb = v;
       if (v === 1) {
-        x.no++;
+        x.no++; x.xk = kun(t);
         if (x.g || x.m) { x.d = cfg.bildi - 1; x.k = kun(t); x.g = 0; x.h = 0; x.m = 0; x.oz = 0; }   // биламан/мустаҳкам → ўрганяпман 2/3
         else { x.d = 0; x.k = t >= (cfg.qattiq || Infinity) ? kun(t) : null; }              // ўрганяпман → 0/3 (belgi bo'lsa — билмайман); qattiq dan: shu kun sanalmaydi
         continue;
@@ -72,7 +81,10 @@
       x.ok++; x.bl = false;
       if (x.m) continue;
       if (x.g) {
-        if (!x.h) { if (kun(t) >= kun(x.g) + cfg.kutish) { x.h = t; x.oz = 0; } }
+        if (!x.h) {
+          if (kun(t) >= kun(x.g) + cfg.kutish) { x.h = t; x.oz = 0; }
+          else if (x.oz && /b$/.test(e[i][0] || '') && kun(t) !== x.xk) x.oz = 0;   /* belgi tekshiruvi (08.12.2026) — «Билган»ga darhol */
+        }
         else if (kun(t) >= kun(x.h) + cfg.kutish2) x.m = t;
         continue;
       }
@@ -90,7 +102,7 @@
   /* «биламан» birlik «Такрор»da qaysi kuni so'raladi (kun raqami): 1-tekshiruv — g + kutish, 2-si — h + kutish2 */
   function muddat(x, kun, cfg) { cfg = cfg || SOZ; return x.h ? kun(x.h) + cfg.kutish2 : kun(x.g) + cfg.kutish; }
   /* jurnal kartasi → birlik kaliti: w12a / w12u / w12o / w12s → w12; q5 → q5 */
-  function bKalit(id) { var m = /^(w\d+)[auos]$/.exec(id); return m ? m[1] : /^q\d+$/.test(id) ? id : null; }
+  function bKalit(id) { var m = /^(w\d+)[auosb]$/.exec(id);   /* b — belgi tekshiruvi (08.12.2026) */ return m ? m[1] : /^q\d+$/.test(id) ? id : null; }
   /* butun jurnal → {birlik: [javoblar]} (vaqt tartibida) */
   function guruhla(jurnal) {
     var EV = {};
@@ -553,6 +565,16 @@ function yarat(o) {
       kartalar: K, jurnal: J, sozlama: soz,
       javob: function (id, bildi, ms, t) { var e = [id, t, bildi ? 3 : 1, Math.max(0, Math.min(60000, Math.round(ms || 0)))]; qosh(e); return e; },
       keyingi: keyingi, bugun: bugun, ertaga: ertaga, hisob: hisob, variant: variant,
+      /* belgi tekshiruvi kartasi (08.12.2026; tepada): o'zi belgilagan, hali tekshirilmagan (oz), bugun xato qilinmagan so'z — «Такрор» kartasi
+         4 variant bilan; bo'lmasa (kartasi yoki varianti yo'q) — null (belgi avvalgidek 7 kunlik tekshiruvni kutadi) */
+      tekshir: function (id, t) {
+        var u = U['w' + id];
+        if (!u || !u.w) return null;
+        var x = hol(u.nk); u.x = x;
+        if (x.st !== 'g' || !x.oz || x.xk === kun(t)) return null;
+        var k = karta(u, 't'), V = k ? variant(k, 4) : null;
+        return V ? { k: k, u: u, yangi: false, qayta: false, qoldi: 0, gr: 'b', V: V } : null;
+      },
       /* so'z holati — shu jurnal va belgilar bo'yicha (birlik() natijasi); id — lug'at id */
       soz: function (id) { var b = bel(String(id)); return birlik(EV['w' + id], b && b.a, b && b.b, kun, soz); },
       /* bosh sahifa kartasi uchun qisqa hisob (localStorage takror-xulosa) — bosh sahifa takror.js ni yuklamaydi */
@@ -604,7 +626,7 @@ function yarat(o) {
     var j = saralangan(jurnal), kb = {}, kn = {}, W = {}, jami = 0;
     gacha = gacha || Infinity;
     j.forEach(function (e) {
-      if (e[0].charAt(0) === 'x') return;                  /* yangi qoida yozuvlari — eski haftalarga kirmaydi */
+      if (e[0].charAt(0) === 'x' || /^w\d+b$/.test(e[0])) return;   /* yangi qoida yozuvlari — eski haftalarga kirmaydi; w…b — belgi tekshiruvi, ball yo'q */
       var d = tkun(e[1]), ichida = e[1] >= dan && e[1] < gacha, b = 0, m = /^w(\d+)[auos]$/.exec(e[0]);
       if (m) {                                             /* so'z hisobi — ichida bo'lmasa ham yuritiladi (ketma-ketlik oldindan boshlangan bo'lishi mumkin) */
         var x = W[m[1]] = W[m[1]] || { d: 0, k: null, bor: false };
@@ -632,6 +654,7 @@ function yarat(o) {
       otg = opt && opt.otgan, yak = opt && opt.yak, dan = boshi(opt);
     j.forEach(function (e) {
       var k = e[0], t = e[1], d = tkun(t), b = 0, eb = 0, dq = 0, tr = 'm', m = /^w(\d+)[auos]$/.exec(k);
+      if (/^w\d+b$/.test(k)) return;                       /* belgi tekshiruvi (08.12.2026) — ball bermaydi (belgi avval ham bermasdi) */
       if (m) {
         var x = W[m[1]] = W[m[1]] || { d: 0, k: null, bor: false };
         if (e[2] === 1) { x.d = 0; x.k = t >= REY.QAT ? d : null; }   /* QAT dan: xato qilingan kuni qayta topilgani kun sanalmaydi (birlik() kabi) */

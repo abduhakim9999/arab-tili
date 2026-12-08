@@ -5,7 +5,8 @@ almashtiriladi (mk98 ishlovi: UZF + −18 LUFS), qolgan hamma bo'lak joyida qola
 1-qadam (repo ildizidan):  python3 -I src/build/scratchpad/listen/almash98.py      → yangi lNN fayli, LIST (f, m, l), l98.json,
    NN.html UZT (o, w — o'zgarmagan qatorlar surilgan), align/in/u98-N.uz.* (o'zgargan qatorlar) + q98-N.uz.mp3 (whisper tekshiruvi)
 2-qadam (align.yml natijasidan keyin):  ... almash98.py --fin   → o'zgargan qatorlar UZT.w
-Faqat ba'zi qatorlar: ikkala qadamga ham  --ch 11,14,16  (07.12.2026, «Маъноси» tozalanganda)."""
+Faqat ba'zi qatorlar: ikkala qadamga ham  --ch 11,14,16  (07.12.2026, «Маъноси» tozalanganda).
+Boshqa dars: --n 99 --ch 10 (08.12.2026; yangi klip — uNN/uXX.mp3)."""
 import os, sys, json, re, subprocess, hashlib, shutil
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from build_t import run, dur, lufs, cut, concat, SR
@@ -13,12 +14,14 @@ from lat import lat
 R = os.path.abspath(os.path.join(HERE, '../../../..')); os.chdir(R)
 N = 98
 CH = [2, 3, 6, 7, 11, 12, 13, 14, 15, 16, 17, 18]
+if '--n' in sys.argv:                               # 08.12.2026: boshqa dars (99: --n 99 --ch 10)
+    N = int(sys.argv[sys.argv.index('--n') + 1])
 if '--ch' in sys.argv:                              # 07.12.2026: faqat shu qatorlar (masalan --ch 11,14,16 — «Маъноси» tozalanganda)
     CH = [int(x) for x in sys.argv[sys.argv.index('--ch') + 1].split(',')]
 TGT = -18.0
 UZF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,atempo=0.95')
-T = '/tmp/almash98'; os.makedirs(T, exist_ok=True)
+T = '/tmp/almash%d' % N; os.makedirs(T, exist_ok=True)
 dec = json.JSONDecoder()
 pg = open('%d.html' % N, encoding='utf-8').read()
 TR = dec.raw_decode(pg, pg.find('var TR=') + 7)[0]
@@ -48,14 +51,14 @@ if '--fin' not in sys.argv:
         parts += [pc, NEW[li]]; prev = b
     pc = T + '/p%02d.wav' % k
     run(['ffmpeg', '-v', 'error', '-y', '-i', ow, '-af', 'atrim=start=%.3f,asetpts=PTS-STARTPTS' % prev, pc]); parts.append(pc)
-    out = T + '/l98.mp3'; concat(parts, out)
+    out = T + '/l%d.mp3' % N; concat(parts, out)
     # yangi vaqtlar
     sh, M = 0.0, []
     for m in O['m']:
         y = list(m)
         if m[1] == 'uz' and m[0] in CH:
             d = dur(NEW[m[0]]); y[2] = round(m[2] + sh, 2); y[3] = round(m[2] + sh + d, 2); sh += d - (m[3] - m[2])
-        elif m[2] > 15.0:
+        elif sh:                                   # 08.12.2026: faqat almashgan bo'lakdan keyingilari suriladi (avval «> 15 s» — 98 da 2-qator boshda edi)
             y[2] = round(m[2] + sh, 2); y[3] = round(m[3] + sh, 2)
         M.append(y)
     print('farq', round(sh, 2), 's; eski', round(D, 2), 'yangi', round(dur(out), 2))

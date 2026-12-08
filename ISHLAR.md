@@ -8,5 +8,6 @@ Oxirgi joylash: v386 · 08.12.2026 13:21 · tayyor bf4eee2a0dc9270b9010cd8dcdb0a
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | ball-video | ishda | 08.12.2026 13:28 | «Баллар ва рейтинг» videosi — «Бу ҳафта сиз» kartasining yangi ko'rinishi (rasm qayta, ovoz o'zgarmaydi) | src/video/ball/, tg.js | — |
+| variant-aniq | ishda | 08.12.2026 13:34 | Variantli karta: olmosh variantlarida bir xil qo'shimcha va egizak variant, jins belgisi doim ostida, bitta hisoblagich | takror.html, takror.js | — |
 | 70-ovoz-matn | joylandi v386 | 08.12.2026 13:21 | 70-dars: ovozda yo'q 2 qator va bir gap matndan olib tashlash | 70.html | — |
 | reyting-karta | joylandi v386 | 08.12.2026 13:21 | Рейтинг «Бу ҳафта сиз» kartasi: o'rin, keyingi o'ringacha chiziq, nol turlar bitta satrda, bugungi olov | reyting.html | — |

@@ -1536,7 +1536,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var uz = V.ops.length > 4 ? 34 : 20;                /* qisqa variantlar — ikki ustun (6 variantda ikki qatorga sig'adigani ham: bir ustunda ekrandan chiqib ketardi) */
     var k2 = V.arab || V.ops.every(function (o) { return Takror.vMatn(o).length <= uz; });
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="vo">' + V.ops.map(function (o, i) {
-      return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">' + jinsH(Takror.vMatn(o)) + '</span>') + '</button>';
+      return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">\u2063' + jinsH(Takror.vMatn(o)) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
     }).join('') + '</div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмадим</button>');
     sigdir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);

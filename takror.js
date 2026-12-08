@@ -375,8 +375,8 @@ function yarat(o) {
        yaqin darsdan (mavzusi bir), yozilishi o'xshash so'zlar ustun (مَكْتَبٌ ↔ مَكْتَبَةٌ); arabcha variantda — o'quvchi o'tgan
        darslar so'zlari ustun (ko'rmagan so'z o'zi chiqib ketadi); ma'no variantida uzunligi to'g'ri javobga yaqini ustun (uzun-qisqaligi
        sir bermasin). Har safar biroz tasodif — bir so'z qayta so'ralganda variantlar va o'rni boshqacha. */
-    var VB = null, kitobD = {};
-    (o.darslar || []).forEach(function (d) { kitobD[d.n] = d.kitob; });
+    var VB = null, kitobD = {}, TEZ = {};
+    (o.darslar || []).forEach(function (d) { kitobD[d.n] = d.kitob; if (d.tez) TEZ[d.n] = 1; });   /* tez — ruscha rejimda tarjimasi yo'q dars (08.12.2026: uning so'zi variant bo'lmaydi — ma'nosi o'zbekcha qolardi) */
     function vIndeks() {
       if (VB) return VB;
       var all = o.barcha || o.lugat, FAM = {}, YA = {};
@@ -386,7 +386,7 @@ function yarat(o) {
       });
       VB = { FAM: FAM, YA: YA, OQ: {}, hov: [] };
       all.forEach(function (r) {
-        if (!r.tk || r.tur === 'atoqli') return;
+        if (!r.tk || r.tur === 'atoqli' || TEZ[r.d]) return;
         var t = vMatn(r), y = yalangA(r.ar);
         if (!t || !y) return;
         var q = bolak(t);

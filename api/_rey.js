@@ -4,6 +4,9 @@
 // yoki UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN — o'zi qo'yiladi). Ulanmagan bo'lsa — hech narsa qilmaydi (sayt ishlayveradi).
 // Kalitlar: rey:h:<hafta boshi ms> — haftalik ball (ZSET, 3 hafta saqlanadi); rey:m — мустаҳкам so'zlar (ZSET); rey:v — билган so'zlar
 // (tekshirilgan биламан + мустаҳкам, ZSET; 08.12.2026); rey:ism — ism (HASH); rey:vx — rey:v uchun bir marta qayta hisoblangan o'quvchilar (HASH, api/reyting.js).
+// rey:vk — «Билган»da kutayotgan so'zlar soni: o'zi «Биламан» deb belgilagan, hali tekshirilmagan (HASH; ruscha — rey:ru:vk; 08.12.2026 kech —
+// reytingda «708 · +120 кутяпти»); rey:vy — shu qoida bilan (vk bilan) qayta hisoblangan o'quvchilar (HASH; yangila() qo'yadi; api/soz.js «ol» va
+// api/reyting.js — yo'q bo'lsa, saqlashni kutmay bir marta hisoblaydi: ilovani ochgan har o'quvchi ro'yxatga qaytadi).
 // 08.12.2026: «Билган» kaliti rey:b → rey:v (rey:ru:b → rey:ru:v), belgi rey:bx → rey:vx. Qoida o'zgardi (o'zi «Биламан» deb belgilagan so'z
 // tekshiruvdan o'tgachgina sanaladi — pastda bilgan()); rey:b da eski qoida bilan yozilgan, o'shandan beri saqlamagan o'quvchilar raqami qolardi —
 // yangi kalitda hamma 0 dan: har o'quvchi keyingi saqlashida yoki «Рейтинг»ni ochganida qayta hisoblanadi (24.11.2026 dagi rey:s → rey:m kabi). Eski kalitlar o'qilmaydi.
@@ -26,6 +29,8 @@ function id(kod) { return crypto.createHash('sha256').update('rey:' + kod).diges
 function hk(hb, til) { return (til === 'ru' ? 'rey:ru:h:' : 'rey:h:') + hb; }
 function sk(til) { return til === 'ru' ? 'rey:ru:m' : 'rey:m'; }
 function bk(til) { return til === 'ru' ? 'rey:ru:v' : 'rey:v'; }     // «Сўзлар» → «Билган» (26.11.2026; 08.12.2026 dan rey:v — faqat tekshirilgan so'zlar)
+function kk(til) { return til === 'ru' ? 'rey:ru:vk' : 'rey:vk'; }   // «Билган»da kutayotgan (o'zi belgilagan, hali tekshirilmagan) so'zlar soni (08.12.2026 kech)
+const VX = 'rey:vy';                                     // qayta hisoblangan o'quvchilar belgisi (avval rey:vx — vk siz; yuqorida)
 
 async function redis(cmds) {                            // pipeline: [[cmd, ...args], ...] → [natija, ...]
   const r = await fetch(RURL.replace(/\/$/, '') + '/pipeline', {
@@ -49,9 +54,9 @@ function tozaIsm(n) {
 // Holat — takror.js Takror.holatlar (sahifa bilan bir xil qoida; kun — Toshkent vaqti)
 function bilgan(d) {
   const W = d.soz || {}, H = Takror.holatlar(Array.isArray(d.j) ? d.j : [], { a: W.a || {}, b: W.b || {} }, -Takror.REY.TZ / 60000, LUG.map(function (r) { return String(r.id); }));
-  let m = 0, b = 0;
-  LUG.forEach(function (r) { const x = H[r.id]; if (!x) return; if (x.st === 'm') { m++; b++; } else if (Takror.tasdiq(x)) b++; });
-  return { m: m, b: b };
+  let m = 0, b = 0, k = 0;
+  LUG.forEach(function (r) { const x = H[r.id]; if (!x) return; if (x.st === 'm') { m++; b++; } else if (Takror.tasdiq(x)) b++; else if (x.st === 'g') k++; });
+  return { m: m, b: b, k: k };   // k — o'zi belgilagan, hali tekshirilmagan (belgi tekshiruvi yoki 7 kunlik tekshiruvdan o'tsa — b ga o'tadi)
 }
 
 // dars «Машқ»i 80% dan o'tilganmi (yol.d[n].b — yol.html yozadi) — «dars o'tildi» bonusi (xo<dars>) faqat shunda (26.11.2026; takror.js REY)
@@ -68,8 +73,8 @@ function yakOt(d) {
 function hisob(d, t) {
   const hb = Takror.haftaBoshi(t || Date.now());
   const j = Array.isArray(d && d.j) ? d.j.filter(function (e) { return Array.isArray(e) && typeof e[0] === 'string' && typeof e[1] === 'number'; }) : [];
-  const c = d ? bilgan(Object.assign({}, d, { j: j })) : { m: 0, b: 0 };
-  return { hb: hb, h: Takror.ball(j, hb, 0, { otgan: otgan(d), yak: yakOt(d) }), s: c.m, b: c.b, n: tozaIsm(d && d.ism && d.ism.n) };
+  const c = d ? bilgan(Object.assign({}, d, { j: j })) : { m: 0, b: 0, k: 0 };
+  return { hb: hb, h: Takror.ball(j, hb, 0, { otgan: otgan(d), yak: yakOt(d) }), s: c.m, b: c.b, k: c.k, n: tozaIsm(d && d.ism && d.ism.n) };
 }
 
 // o'quvchi hujjati saqlanganda — ro'yxatlarni yangilash
@@ -80,16 +85,25 @@ async function yangila(kod, d) {
     x.h > 0 ? ['ZADD', H, x.h, i] : ['ZREM', H, i],
     ['EXPIRE', H, HAFTA_SAQLA],
     x.s > 0 ? ['ZADD', sk(), x.s, i] : ['ZREM', sk(), i],
-    x.b > 0 ? ['ZADD', bk(), x.b, i] : ['ZREM', bk(), i],
-    ['HSET', 'rey:ism', i, x.n]                          // bo'sh ism ham yoziladi — «bu o'quvchi hisoblangan» belgisi
+    x.b > 0 || x.k > 0 ? ['ZADD', bk(), x.b, i] : ['ZREM', bk(), i],   // kutayotgani bor o'quvchi 0 bilan ham ro'yxatda («0 сўз · +N кутяпти» — yo'qolib qolmasin)
+    x.k > 0 ? ['HSET', kk(), i, x.k] : ['HDEL', kk(), i],
+    ['HSET', 'rey:ism', i, x.n],                         // bo'sh ism ham yoziladi — «bu o'quvchi hisoblangan» belgisi
+    ['HSET', VX, i, 1]
   ];
   const ru = d && d.ru && typeof d.ru === 'object' && !Array.isArray(d.ru) ? d.ru : null;   // ruscha profil — faqat ruschada o'qiganda
   if (ru) {
     const y = hisob(ru), HR = hk(y.hb, 'ru');
     q.push(y.h > 0 ? ['ZADD', HR, y.h, i] : ['ZREM', HR, i], ['EXPIRE', HR, HAFTA_SAQLA], y.s > 0 ? ['ZADD', sk('ru'), y.s, i] : ['ZREM', sk('ru'), i],
-      y.b > 0 ? ['ZADD', bk('ru'), y.b, i] : ['ZREM', bk('ru'), i]);
+      y.b > 0 || y.k > 0 ? ['ZADD', bk('ru'), y.b, i] : ['ZREM', bk('ru'), i], y.k > 0 ? ['HSET', kk('ru'), i, y.k] : ['HDEL', kk('ru'), i]);
   }
   await redis(q);
 }
 
-module.exports = { bor: bor, id: id, hk: hk, sk: sk, bk: bk, redis: redis, hisob: hisob, yangila: yangila, tozaIsm: tozaIsm };
+// shu qoida bilan hali hisoblanmagan bo'lsa (VX yo'q) — hujjatdan bir marta hisoblash (api/soz.js «ol», api/reyting.js); zaxira nusxa — yo'q
+async function birMarta(kod, d) {
+  if (!bor() || !d || d.v !== 1 || d.ar !== undefined || (kod.length > 26 && /eski$/.test(kod))) return;
+  const [bx] = await redis([['HEXISTS', VX, id(kod)]]);
+  if (!bx) await yangila(kod, d);
+}
+
+module.exports = { bor: bor, id: id, hk: hk, sk: sk, bk: bk, kk: kk, VX: VX, redis: redis, hisob: hisob, yangila: yangila, birMarta: birMarta, tozaIsm: tozaIsm };

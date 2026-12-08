@@ -65,7 +65,13 @@ module.exports = async (req, res) => {
       return res.status(200).json({ ok: true, kod: u.kod });
     }
     if (typeof b.kod !== 'string' || !KODRE.test(b.kod)) return res.status(400).json({ ok: false, xato: 'kod' });
-    if (b.amal === 'ol') return res.status(200).json({ ok: true, d: await Ombor.ol('baza', b.kod) });
+    if (b.amal === 'ol') {
+      const d = await Ombor.ol('baza', b.kod);
+      // 08.12.2026 kech: «Билган» yangi qoida bilan hali hisoblanmagan o'quvchi — ilovani ochganda (saqlashni kutmay) bir marta hisoblanadi
+      // (api/_rey.js birMarta; foydalanuvchi: «ba'zi odamlar statistikadan … chiqib qoldi»). Xato o'qishni buzmaydi
+      try { await Rey.birMarta(b.kod, d); } catch (e) {}
+      return res.status(200).json({ ok: true, d: d });
+    }
     if (b.amal === 'tg') {
       const u = tgTekshir(b.init);
       if (!u) return res.status(400).json({ ok: false, xato: 'tg' });

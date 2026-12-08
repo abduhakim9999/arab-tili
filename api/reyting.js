@@ -5,6 +5,7 @@
 //          h — «Ҳафта», s — «Сўзлар · Мустаҳкам», b — «Сўзлар · Билган» (26.11.2026); top — 50 tagacha; o — o'quvchi o'rni (1 dan; 0 — ro'yxatda yo'q), b — bali, ol — bitta yuqoridagi kishining bali.
 //          at — o'quvchi 50 dan pastda bo'lsa: uning atrofi — 2 ta yuqoridagi, o'zi, 2 ta pastdagi [{n, b, o, men?}] (06.12.2026, foydalanuvchi:
 //          «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi» → «Qil»; reyting.html kirganda shu bo'lakni ko'rsatadi).
+//          «b» qatorlarida k — o'quvchining kutayotgan so'zlari (o'zi belgilagan, hali tekshirilmagan; 0 bo'lsa — yo'q; 08.12.2026 kech).
 //          Ombor ulanmagan bo'lsa: {"ok": false, "xato": "ulanmagan"} — sahifa faqat o'quvchining o'zini ko'rsatadi.
 // Kod hech qachon javobda qaytmaydi; boshqa o'quvchilardan faqat ism va ball ko'rinadi.
 const crypto = require('crypto');
@@ -35,11 +36,12 @@ module.exports = async (req, res) => {
     const hb = Rey.hisob(null).hb, i = kod ? Rey.id(kod) : '';
     const K = { h: Rey.hk(hb, til), s: Rey.sk(til), b: Rey.bk(til) }, T = ['h', 's', 'b'];
     if (kod) {
-      // rey:vx — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v; avval rey:bx — 26.11.2026) bu o'quvchi hisoblanganmi: yo'q bo'lsa, saqlashni kutmay bir marta hisoblaymiz
-      const [bor, bx] = await Rey.redis([['HEXISTS', 'rey:ism', i], ['HEXISTS', 'rey:vx', i]]);
+      // Rey.VX (rey:vy) — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v + kutayotganlar rey:vk; avval rey:vx, rey:bx) bu o'quvchi
+      // hisoblanganmi: yo'q bo'lsa, saqlashni kutmay bir marta hisoblaymiz (api/soz.js «ol» ham — ilova ochilganda)
+      const [bor, bx] = await Rey.redis([['HEXISTS', 'rey:ism', i], ['HEXISTS', Rey.VX, i]]);
       if (!bor || !bx) {
         const d = await hujjat(kod).catch(function () { return null; });
-        if (d && d.v === 1) { await Rey.yangila(kod, d); await Rey.redis([['HSET', 'rey:vx', i, 1]]); }
+        if (d && d.v === 1) await Rey.yangila(kod, d);
       }
     }
     const q = T.map(function (t) { return ['ZREVRANGE', K[t], 0, TOP - 1, 'WITHSCORES']; });
@@ -60,12 +62,16 @@ module.exports = async (req, res) => {
     const ro = Object.keys(ids);
     const r2 = ro.length ? await Rey.redis([['HMGET', 'rey:ism'].concat(ro)]) : [];
     const ism = {}; if (ro.length) ro.forEach(function (x, k) { ism[x] = r2[0][k] || ''; });
+    // «Билган»: kutayotgan so'zlar (o'zi belgilagan, hali tekshirilmagan; 08.12.2026 kech — reyting.html «+N кутяпти»)
+    const bi = L.b.map(function (x) { return x[0]; }).concat((A.b || []).map(function (x) { return x[0]; }));
+    const r3 = bi.length ? await Rey.redis([['HMGET', Rey.kk(til)].concat(bi)]) : [];
+    const kut = {}; if (bi.length) bi.forEach(function (x, k) { const v = +(r3[0][k] || 0); if (v > 0) kut[x] = v; });
     tash.forEach(function (t) {
-      M[t].at = A[t].map(function (x) { const e = { n: ism[x[0]] || '', b: x[1], o: x[2] }; if (x[0] === i) e.men = true; return e; });
+      M[t].at = A[t].map(function (x) { const e = { n: ism[x[0]] || '', b: x[1], o: x[2] }; if (x[0] === i) e.men = true; if (t === 'b' && kut[x[0]]) e.k = kut[x[0]]; return e; });
     });
     const top = function (t) {
       return L[t].map(function (x, k) {
-        const e = { n: ism[x[0]] || '', b: x[1] }; if (kod && x[0] === i) e.men = true;
+        const e = { n: ism[x[0]] || '', b: x[1] }; if (kod && x[0] === i) e.men = true; if (t === 'b' && kut[x[0]]) e.k = kut[x[0]];
         if (kod && x[0] === i) M[t].o = k + 1;
         return e;
       });

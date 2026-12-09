@@ -1199,6 +1199,14 @@
   tx.addEventListener('click', function (ev) {
     var sh = document.getElementById('sh'); if (sh && sh.classList.contains('on')) return;
     var lb = ev.target.closest('.t3c'); if (lb) { if (lb.t3) lb.t3.scrollIntoView({ block: 'center', behavior: 'smooth' }); return }
+    /* 09.12.2026 (foydalanuvchi: «Unda tuzat»): Таркиб o'chiq paytda so'z, har doim tarjima bo'lagi (.ts) —
+       bosishdan oldin yashil bo'lgan bo'lsa, yana bosilsa belgi o'chadi (hl() pointerup da qayta qo'ygani ham) */
+    var w = ev.target.closest('.ts') || (tartib() ? null : ev.target.closest('.ws span[data-i]'));
+    if (w) {
+      if (w === PD && PDon && Date.now() - ONt > 300) { PDon = false; yop(); return }
+      if (!PDon || w !== PD) ONt = Date.now();
+      if (!tartib()) return;
+    }
     if (!tartib()) return;
     var g = ev.target.closest('.ws span.t3h');
     var e = g ? null : ev.target.closest('.ws span[data-i]');
@@ -1210,6 +1218,9 @@
     if (e) { lgOff(); show(RELS[e.getAttribute('data-i')]); ACT = e; ACTt = Date.now(); return }
     clr();
   });
+  /* bosish boshlanganda so'z / tarjima bo'lagi belgilanganmidi — hl() pointerup da belgini qo'yib ulguradi */
+  var PD = null, PDon = false, ONt = 0;
+  tx.addEventListener('pointerdown', function (ev) { PD = ev.target.closest('.ts,.ws span[data-i]'); PDon = !!PD && PD.classList.contains('on') }, true);
   function yop() {
     clr(); lgOff();
     [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on,.sx-r.on'), function (x) { x.classList.remove('on') });

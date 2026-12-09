@@ -114,3 +114,6 @@ guruh qatori biroz pastga suriladi	tarjima.md 4 «O'zbekcha tartibi»: karta so'
 re:margin-top.{0,40}(karta balandligi|TGM)	texnik/26-tarjima-korinish.md 2a: tgJoy — A/B joy, so'zlar surilmaydi (09.12.2026)
 Таркибda ham bosilgan so'z tarjimadagi jufti kabi och yashil fonda	tarkib-korinishi.md: Таркибda bosilgan so'z foni yo'q (09.12.2026 kech)
 Yashil belgi foni ham faqat arabcha ostida	tarkib-korinishi.md: Таркибda bosilgan so'z foni yo'q (09.12.2026 kech)
+kana / mubtado / ramkadagi so'z / «Қоидалар» qatori bosilsa	tarkib-korinishi.md «Ramka»: ramka ichidagi so'z bosilsa ramka yonmaydi (09.12.2026 kech)
+fe'l ramkasi tepasida, chap burchakda uzuq chegarali	tarkib-korinishi.md: mustatir zamir fe'ldan keyin (09.12.2026 kech)
+guruh faqat «Таркиб»+«Таржима»da ko'rinadi	texnik/26 2: Таркибда joylash Таржима o'chiqda ham bir xil (09.12.2026 kech)

@@ -147,7 +147,8 @@
     '#tx.nv .ln{position:relative}' +
     '#tx.nv .t3pl{position:absolute;top:-11px;left:-5px;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--bd);background:var(--cd);color:var(--ac);display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12);-webkit-tap-highlight-color:transparent}' +
     '#tx.nv .t3pl.on{background:var(--ac);color:var(--cd);border-color:var(--ac)}' +
-    '#tx.nv .t3pl svg{display:block}';
+    '#tx.nv .t3pl svg{display:block}' +
+    '#tx.nv .t3gn{position:absolute;top:-9px;right:12px;z-index:2;min-width:18px;height:17px;padding:0 5px;box-sizing:border-box;border:1px solid var(--bd);border-radius:9px;background:var(--cd);color:var(--mu);font:600 11px/15px system-ui,-apple-system,sans-serif;text-align:center;pointer-events:none;-webkit-user-select:none;user-select:none}';
   document.head.appendChild(st);
 
   /* ===================== yordamchilar ===================== */
@@ -1370,9 +1371,12 @@
   }
   function curL() { var e = tx.querySelector('.ws span.pl'), ln = e && e.closest('.ln'); return ln ? [].indexOf.call(lines(), ln) : -1 }
   function plBtns() {
-    [].forEach.call(tx.querySelectorAll('.t3pl'), function (b) { b.remove() });
+    [].forEach.call(tx.querySelectorAll('.t3pl,.t3gn'), function (b) { b.remove() });
     [].forEach.call(lines(), function (ln, L) {
-      if (lnStart(L) === null || getComputedStyle(ln).display == 'none') return;
+      if (getComputedStyle(ln).display == 'none') return;
+      /* gap raqami (09.12.2026): o'ng yuqori burchakda — gap boshida; raqam = gap tartibi (#gN, data-i); 0 (1-kitobdagi «حِوَارٌ» sarlavhasi) — raqamsiz */
+      if (L) { var n = document.createElement('span'); n.className = 't3gn'; n.textContent = L; ln.appendChild(n) }
+      if (lnStart(L) === null) return;
       var b = document.createElement('button'); b.type = 'button'; b.className = 't3pl'; b.setAttribute('data-l', L); b.setAttribute('aria-label', 'Шу гапни тинглаш');
       b.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>';
       ln.appendChild(b);

@@ -26,7 +26,7 @@
     /* so'zma-so'z ma'no — «Таркиб» ichida (07.12.2026, foydalanuvchi: «so'zma-so'z tarjimani tarkibni ichiga tiqib qo'ysak … tarjima yoqilgan paytda»):
        «Таркиб» + «Таржима» yoqiq — har so'z tagida: arabcha → ma'no (.tjg) → vazifa (data-s) */
     '.ws span[data-i]>.tjg{display:none}' +
-    '#tx.tartib:not(.hidetr) .ws{column-gap:10px}' +
+    '#tx.tartib:not(.hidetr) .ws{column-gap:10px;row-gap:14px}' +   /* qatorlar orasida tarkib3 yorlig'i (til) va simiga joy */
     '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg{display:block!important;margin:-4px auto 2px!important;padding:1px 6px!important;border:0!important;border-radius:6px!important;background:var(--bg)!important;font:500 13px/1.25 system-ui,-apple-system,sans-serif!important;color:var(--tx)!important;opacity:.82;text-align:center;direction:ltr;unicode-bidi:isolate;white-space:nowrap;cursor:inherit}' +
     /* jar harfi + majrur — bitta guruh, tagida bitta ma'no (rangsiz, 08.12.2026 kech) (.tjj/.tjw/.tjg2/.tjs); yashirin so'z — «(бу)» (.tjh) */
     '.tjj,.tjw{display:contents}.tjj>.tjg2{display:none}' +
@@ -289,7 +289,6 @@
   }) : null;
   function tgQoy() {
     tgYop(); GR = [];
-    tx.classList.toggle('tj-tg', Object.keys(TG).length > 0);
     Object.keys(TG).forEach(function (L) {
       (TG[L] || []).forEach(function (g) {
         var a = tx.querySelector('.ws span[data-i="' + L + '-' + g[0] + '"]'), b = tx.querySelector('.ws span[data-i="' + L + '-' + g[1] + '"]');

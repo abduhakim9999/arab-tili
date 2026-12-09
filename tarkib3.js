@@ -615,6 +615,11 @@
   }
   /* ins — doimiy ramka ichidagi so'zga ichkariroq (kichikroq) ramka, ikki chiziq ustma-ust tushmasin */
   function rect(z, c, col, dash, ins) { var o = ins ? -2 : 3, v = ins ? 6 : 3; return '<rect x="' + (z.l - c.left - o) + '" y="' + (z.t - c.top + v) + '" width="' + (z.r - z.l + 2 * o) + '" height="' + (z.b - z.t - 2 * v) + '" rx="' + (ins ? 8 : 10) + '" fill="none" stroke="' + col + '" stroke-width="2"' + (dash ? ' stroke-dasharray="6 4"' : '') + '/>' }
+  /* bog'langan so'z (nishon) nomi — bosilgan bo'lak nomi bo'yicha, shu gapda bo'lsa (09.12.2026, foydalanuvchi: «Muzofga, ahovatlariga ham ustiga yozsa-chi?»
+     → «мутааллақун биҳ» — «Mayli»). Atamalar — grammatika fayli 4.9 (мавсуф, мубдалун минҳу, таъкидланувчи); «маътуфун алайҳ», «мутааллақун биҳ» —
+     kitobda yo'q, nahv kitoblaridagi المعطوف عليه، المتعلَّق به */
+  var TLM = [[/^музофун илайҳ/, 'музоф'], [/сифат/, 'мавсуф'], [/^маътуф/, 'маътуфун алайҳ'], [/^бадал/, 'мубдалун минҳу'], [/^таъкид/, 'таъкидланувчи'], [/^сила/, 'мавсул'], [/^мутааллиқ$/, 'мутааллақун биҳ']];
+  function TLN(lab) { for (var i = 0; i < TLM.length; i++) if (TLM[i][0].test(lab || '')) return TLM[i][1]; return '' }
   function show(rel, again) {
     clr(again); if (!tartib() || !rel) return;
     ykI();
@@ -690,8 +695,9 @@
       }
       WQ.push(k); WX[ti] = k;
     });
-    /* yorug' narsalar: nishon ramkalari va shu gapdagi yonib turgan birliklar (o'zbekchasi bilan; doimiy ramka — masalan, jumla — butunicha yonadi) */
-    if (ln) [].forEach.call(ln.querySelectorAll('.ws > *'), function (u) { if (!u.classList.contains('t3f') && !u.querySelector('.t3f')) return; var r = u.getBoundingClientRect(); if (r.width > 1) LIT.push({ L: r.left - c.left, R: r.right - c.left, T: r.top - c.top, B: r.bottom - c.top, u: 1 }) });
+    /* yorug' narsalar: nishon ramkalari va shu gapdagi yonib turgan birliklar (o'zbekchasi bilan; doimiy ramka — masalan, jumla — butunicha yonadi;
+       ochiq o'zbekcha tartibi guruhi) */
+    if (ln) [].forEach.call(ln.querySelectorAll('.ws > *'), function (u) { if (!u.matches('.t3f,.tjtgon') && !u.querySelector('.t3f,.tjtgon')) return;   /* o'zbekcha tartibi guruhi ham yorug' (tarjima3) */ var r = u.getBoundingClientRect(); if (r.width > 1) LIT.push({ L: r.left - c.left, R: r.right - c.left, T: r.top - c.top, B: r.bottom - c.top, u: 1 }) });
     function ich2(Q, F) { return Q.L < F.R - 2 && Q.R > F.L + 2 && Q.T < F.B - 2 && Q.B > F.T + 2 }
     function litX(F0, x0, x1, y0, y1) { return LIT.some(function (Q) { return Q !== F0 && Q !== FS && !(Q.u && (ich2(Q, FS) || ich2(Q, F0))) && Q.L < Math.max(x0, x1) + 1 && Q.R > Math.min(x0, x1) - 1 && Q.T < Math.max(y0, y1) + 1 && Q.B > Math.min(y0, y1) - 1 }) }
     function litP(P, F0) { for (var i = 1; i < P.length; i++) if (litX(F0, P[i - 1][0], P[i][0], P[i - 1][1], P[i][1])) return true; return false }
@@ -727,9 +733,9 @@
     WQ.forEach(function (k) { if (k.kind == 'yon' && litP(yolP(k, k.sg, sm, 0), k.F)) k.rav = 1 });   /* bir qatorda, orada yorug' narsa — ravoq */
     /* nishon tillari (yorliq) — yo'l hisobidan oldin: boshqa gapga ketgan sim til o'rtada bo'lsa uning ustiga ulanadi */
     (rel.tg || []).forEach(function (te, ti) {
-      var k = WX[ti]; if (!k || !rel.tl || !rel.tl[ti]) return;
+      var k = WX[ti], nm = rel.tl ? rel.tl[ti] : !k || k.x ? '' : TLN(rel.lab); if (!k || !nm) return;
       var TG = Array.isArray(te) ? te.filter(Boolean) : null, cc = TG ? colOf(TG[TG.length - 1]) : te.classList.contains('t3r') && rel.tl ? frC(te) : colOf(te);
-      k.en = { d: mk(rel.tl[ti], cc), F: k.F, m: 0, k: 0 }; k.m = k.en.m = joy(k.en.d.offsetWidth, k.F, k.x && !k.side && !k.rav); if (k.x && !k.side) k.en.k = 1; LS.push(k.en);
+      k.en = { d: mk(nm, cc), F: k.F, m: 0, k: 0 }; k.m = k.en.m = joy(k.en.d.offsetWidth, k.F, k.x && !k.side && !k.rav); if (k.x && !k.side) k.en.k = 1; LS.push(k.en);
     });
     /* bir tomondagi simlar: yuqoridan pastga — yuqoriga ketadiganlar (uzog'i oldin), shu qatordagilar, pastga ketadiganlar (yaqini oldin);
        tik yo'li — yaqini tashqariroqda: bir-birini kesmaydi */

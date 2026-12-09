@@ -14,12 +14,17 @@ Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
 
 Tekshiruv: bo'laklar gapning hamma so'zini tartib bilan, takrorsiz qamrab oladi; kamida 2 bo'lak;
 { } va [ ] juft; bo'sh matn yo'q; «sz» — har gapda so'zlar soniga teng, bo'sh ma'no yo'q
-(mazmuni — faqat matndagi bitta ma'no, lug'at ro'yxati emas: docs/qoidalar/tarjima.md 4).
+(mazmuni — faqat matndagi bitta ma'no, lug'at ro'yxati emas: docs/qoidalar/tarjima.md 4);
+imlo — «o'zak{qo'shimcha}» qo'shilgach to'g'ri so'z chiqsin (imlo_tekshir.py; 09.12.2026: «шу{дан}» → «шун{дан}»,
+docs/qoidalar/tarjima.md 5).
 """
 import json
 import re
 import sys
 import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imlo_tekshir import tekshir_matn  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -81,6 +86,22 @@ def tekshir_sz(sz, uz, ar=None):
     return xato
 
 
+def tekshir_imlo(sx, sz, ym=None):
+    xato = []
+    for k, bl in sx.items():
+        for b in bl:
+            for notogri, togri, nomi in tekshir_matn(b[1]):
+                xato.append('%s: imlo «%s» → «%s» (%s)' % (k, notogri, togri, nomi))
+    for k, g in sz.items():
+        for t in g:
+            for notogri, togri, nomi in tekshir_matn(t):
+                xato.append('sz %s: imlo «%s» → «%s» (%s) — yozuv «%s»' % (k, notogri, togri, nomi, t))
+    for k, t in (ym or {}).items():
+        for notogri, togri, nomi in tekshir_matn(t or ''):
+            xato.append('ym %s: imlo «%s» → «%s» (%s)' % (k, notogri, togri, nomi))
+    return xato
+
+
 def main():
     n = sys.argv[1]
     yoz = '--yoz' in sys.argv
@@ -89,7 +110,7 @@ def main():
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
     uz = d_sozlar(html)
-    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz, d_arab(html))
+    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz, d_arab(html)) + tekshir_imlo(sx, sz, ym)
     for k, v in ym.items():
         m = re.match(r'^(\d+)-(\d+)$', k)
         if not m or int(m.group(1)) >= len(uz) or int(m.group(2)) > uz[int(m.group(1))]:

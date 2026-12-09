@@ -70,6 +70,8 @@
     '.tjtgt{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:15;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:4px 12px;border:1.5px solid var(--ac);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
     /* jar va majrur pillasi so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
+    /* boshqa so'zlar xiralashganda ularning jar-majrur pillasi ham xiralashadi va tarkib3 simi ostida qoladi (sim xira so'zlar ustidan o'tadi, 09.12.2026) */
+    '#tx.tartib:not(.hidetr) .ln.t3dim .tjj:not(.tjh):not(.tjbon):not(.tjtgon)>.tjg2{opacity:.32;z-index:2}' +
     '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
     /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pilla yonidagi kartada) */
     '#tx.tartib:not(.hidetr) .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +

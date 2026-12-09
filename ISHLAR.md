@@ -7,7 +7,7 @@ Oxirgi joylash: v394 · 09.12.2026 11:15 · tayyor 996bb09fd2f73c5f63d2c456f64e8
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| bixayr-zoida | ishda | 09.12.2026 17:21 | بِخَيْرٍ: zoida emas — jar va majrur shibhi jumla (1, 2, 74-dars, savol, lug'at, Eshitish Таркиб) + zoida tekshiruvi | 1.html | — |
+| bixayr-zoida | ishda | 09.12.2026 17:21 | بِخَيْرٍ: zoida emas — jar va majrur shibhi jumla (1, 2, 74-dars, savol, lug'at, Eshitish Таркиб) + zoida tekshiruvi | 1.html | ochish: 1.html#g6 |
 | vav-ustun | tayyor | 09.12.2026 14:55 | So'zma-so'z: و/ف alohida ustun (ma'no o'z tagida); yashirin xabarga (мавжуд), هُنَاكَ — у ерда | tarjima3.js | ochish: 99.html#g21 |
 | korish-havola | tayyor | 09.12.2026 15:32 | Ko'rish havolasi o'zgargan oynani ochadi; ko'rishda kod va yo'riqnoma chiqmaydi | src/build/korish-shim.js, src/build/korish.py, src/build/korish.sh, src/build/ish.py, tg.js | ochish: 99.html#g15 |
 | takror-variant | tayyor | 09.12.2026 16:29 | Lug'at kartasi variantlari: javobni o'z ichiga olgan / iboradagi variant chiqmaydi; hamma kartalar tekshiruvi; «Савол хато?» tugmasi | takror.js, takror.html, api/stat.js, statistika.html, src/build/variant_tekshir.js, src/build/deploy.sh, docs/texnik/14-takror-malumot.md, docs/texnik/28-statistika.md | ochish: takror.html |

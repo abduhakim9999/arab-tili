@@ -947,7 +947,8 @@
   var GJ = { R: ['раф қилинган', 'مَرْفُوعٌ', 'مَرْفُوعَةٌ'], N: ['насб қилинган', 'مَنْصُوبٌ', 'مَنْصُوبَةٌ'], J: ['жар қилинган', 'مَجْرُورٌ', 'مَجْرُورَةٌ'] };
   var GB = { 'َ': ['фатҳага мабний', 'مَبْنِيٌّ عَلَى الْفَتْحِ'], 'ُ': ['заммага мабний', 'مَبْنِيٌّ عَلَى الضَّمِّ'], 'ِ': ['касрага мабний', 'مَبْنِيٌّ عَلَى الْكَسْرِ'], 'ْ': ['сукунга мабний', 'مَبْنِيٌّ عَلَى السُّكُونِ'] };
   var GM = { 'هذا': 'бу', 'هذه': 'бу', 'ذلك': 'ана у', 'تلك': 'ана у', 'انا': 'мен', 'انت': 'сен', 'هو': 'у', 'هي': 'у', 'نحن': 'биз', 'هم': 'улар' };
-  var HZJ = ['жоиз — гапдан маълум бўлгани учун', 'حُذِفَ جَوَازًا لِدَلَالَةِ الْكَلَامِ عَلَيْهِ'];
+  /* kitob iborasi (93-dars): «мазмун тушунарли бўлгани боис … маҳзуф (олиб ташланган)» */
+  var HZJ = ['жоиз — мазмун тушунарли бўлгани боис олиб ташланган', 'حُذِفَ جَوَازًا لِدَلَالَةِ الْكَلَامِ عَلَيْهِ'];
   function ghEnd(t) { var c = String(t).replace(/ا$/, '').slice(-1); return c == 'ٌ' || c == 'ُ' ? 'R' : c == 'ً' || c == 'َ' ? 'N' : c == 'ٍ' || c == 'ِ' ? 'J' : '' }
   function ghInfo(o) {
     if (o.I) return o.I;
@@ -1000,10 +1001,15 @@
     I.lab = { s: 'сифат', h: 'ҳол', x: 'хабар' }[rl] || 'маҳзуф';
     if (vz) I.s.push(['Вазифаси', vz, vzA]);
     if (GJ[I.j]) I.s.push(['Ҳукми', GJ[I.j][0] + (rl == 's' ? ', мавсуфига эргашиб' : ''), GJ[I.j][rl == 's' || rl == 'h' ? 2 : 1]]);
-    I.s.push(['Ҳазфи', kw ? 'вожиб — умумий борлиқни билдиради' : 'гапдан маълум', kw ? 'حُذِفَ وُجُوبًا لِأَنَّهُ كَوْنٌ عَامٌّ' : HZJ[1]]);
+    I.s.push(['Ҳазфи', kw ? 'вожиб — умумий борлиқни билдиради' : HZJ[0], kw ? 'حُذِفَ وُجُوبًا لِأَنَّهُ كَوْنٌ عَامٌّ' : HZJ[1]]);
     return I;
   }
-  function ghGrp(o) { return o.grp ? grpWords(o.L, o.grp[0], o.grp[1]) : [] }
+  function ghGrp(o) {
+    if (!o.grp) return [];
+    var b = o.grp[1], row = LW[o.L] || [];
+    while (row[b] && row[b].harf && row[b + 1]) b++;   /* bo'lak yolg'iz jar harfida tugasa (TKG [i, i]) — majruri bilan (70-dars فِي) */
+    return grpWords(o.L, o.grp[0], b);
+  }
   /* so'zning to'liq harakatli yozuvi (Ҳаракат o'chiq bo'lsa ham) */
   function vt(w) { try { var g = typeof window.get == 'function' && window.get(w.k); if (g && g.v) return g.v } catch (e) { } return wt(w.e) }
   function vtE(e) { var k = e && e.getAttribute && e.getAttribute('data-i'); return k && WD[k] ? vt(WD[k]) : e ? (e.classList.contains('t3h') ? e.textContent : wt(e)) : '' }
@@ -1020,13 +1026,51 @@
       o.rel2 = { src: [o.e], tg: tg, tl: tl, tgf: true, lab: I.lab };
     });
   }
+  /* gapning faraziy ko'rinishi: mahzuf o'z joyida qavsda, yonida bog'langan so'zlar (kitob 92: الطَّالِبُ (كَائِنٌ) فِي الْفَصْلِ) */
+  function ghFaraz(o, ws) {
+    var I = ghInfo(o), row = LW[o.L] || [], a = ws[0].i, b = ws[ws.length - 1].i, lo = a, hi = b, an = [];
+    if (I.own) { var ow = findTxt(o.L, o.i, I.own); if (ow) an.push(ow.i) }
+    an.forEach(function (i) { if (Math.abs(i - a) <= 5 || Math.abs(i - b) <= 5) { lo = Math.min(lo, i); hi = Math.max(hi, i) } });
+    if (!an.length && I.lab == 'хабар') {   /* xabar: eng yaqin mubtado / ism (oldida yoki keyinida, 3 so'zgacha), yonidagi كَانَ / إِنَّ bilan */
+      var mb = null;
+      var mq = /муқаддам|олдинга ўтган/.test(String(o.why || ''));   /* xabar muqaddam — mubtado keyinida */
+      for (var d = 1; d <= 3 && !mb; d++) (mq ? [b + d, a - d] : [a - d, b + d]).forEach(function (i) { var w = row[i]; if (!mb && w && w.mc == 'cm' && !w.tob) mb = w });
+      if (mb) { lo = Math.min(lo, mb.i); hi = Math.max(hi, mb.i); if (row[lo - 1] && row[lo - 1].mc == 'cz') lo--; else if (row[lo] && row[lo].mc != 'cz' && row[hi + 1] && row[hi + 1].mc == 'cz') hi++ }
+      else if (row[a - 1] && row[a - 1].mc == 'cz') lo = a - 1;
+    }
+    var out = [], nw = 0;
+    /* shu joyda mahzuf mubtado ham bo'lsa (وَ(الْأَمْرُ) هَكَذَا) — u ham qavsda, oldin */
+    var gm = GH.filter(function (x) { return x !== o && x.L == o.L && x.i == o.i && x.kind == 'm' })[0], hz = (gm ? '(' + gm.t + ') ' : '') + '(' + o.t + ')';
+    for (var i = lo; i <= hi; i++) {
+      var w = row[i]; if (!w) continue;
+      var t = vt(w).replace(/[:،.؟!]+$/, ''); nw++;
+      if (i == o.i) {
+        var p0 = w.rows.length > 1 && w.rows[0].k == 'h' && /^[وف]/.test(bare(w.rows[0].t)) ? w.rows[0].t : '';   /* «وَ» li so'zda mahzuf «وَ» dan keyin */
+        if (p0 && t.indexOf(p0) == 0) { out.push(p0 + hz + ' ' + t.slice(p0.length)); continue }
+        out.push(hz);
+      }
+      out.push(t);
+    }
+    return nw ? out.join(' ') : '';
+  }
   function ghZ(o) {
     var I = ghInfo(o), B = [], N = [];
     var ws = ghGrp(o);
     if (ws.length && o.kind != 'm') {
-      var ar = '';
-      ws.forEach(function (w) { (w.E.a || []).forEach(function (p) { if (!ar) arPieces(p[1]).forEach(function (q) { if (!ar && q.c == 'm') ar = q.s }) }) });
-      B.push(['Унга мутааллиқ', ws.map(function (w) { return vt(w).replace(/[:،.؟!]+$/, '') }).join(' '), ar]);
+      /* 09.12.2026, foydalanuvchi: «bizni kitobda tarkib qilganda qanday aytilishini olsang bo'ladi … faqat arabcha tarkib turibdi» —
+         qutida majrur / zarf yozuvidagi o'zbekcha kitob iborasi («жар ва мажрур шибҳи жумла бўлиб, … га мутааллиқ»), ostida arabchasi */
+      var ar = '', uz = '';
+      ws.forEach(function (w) {
+        (w.E.a || []).forEach(function (p) { if (!ar) arPieces(p[1]).forEach(function (q) { if (!ar && q.c == 'm') ar = q.s }) });
+        if (!uz) uz = w.nrows.concat(w.rows.map(function (r) { return r.u })).filter(function (u) { return /мутааллиқ/.test(u) && !/маътуф/.test(u) }).map(function (u) { return u.replace(/^.*?ўзи (шибҳи жумла бўлиб)/, '$1') })[0] || '';   /* zarf qatoridan — «ўзи шибҳи жумла бўлиб …» qismi */
+      });
+      if (!uz && o.grp) uz = String(o.grp[2]).replace(/^шибҳи жумла — ?/, 'шибҳи жумла бўлиб, ');
+      var gt = ws.map(function (w) { return vt(w).replace(/[:،.؟!]+$/, '') }).join(' ');
+      uz = uz.replace(/^[؀-ۿً-ْٰ\s]+—\s*/, '');
+      B.push(['Унга мутааллиқ', gt + (uz ? ' — ' + uz : ''), ar]);
+      /* kitob (54, 92-darslar): shibhi jumla yolg'iz to'liq ma'no bermaydi — mahzufga mutaalliq; «жумланинг фаразан кўриниши» */
+      if (I.typ == 'x') N.push('шибҳи жумла (яъни жумлага ўхшаш) ёлғиз ўзидан тўлиқ маъно бермайди, шунинг учун аслида маҳзуф ' + o.t + ' га мутааллиқ (яъни тааллуқли) бўлади');
+      var fz = ghFaraz(o, ws); if (fz) N.push('Гапнинг фаразан кўриниши: ' + fz);
     }
     if (o.kind == 'm') {
       var xe = o.rel && o.rel.tg && o.rel.tg[0], xg = o.grp && GH.filter(function (x) { return x.grp === o.grp && x.kind == 'k' })[0];

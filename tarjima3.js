@@ -70,7 +70,9 @@
     '#tx.tartib:not(.hidetr) .tjtgl{display:block;position:relative;height:8px;margin-bottom:-1px}' +
     '.tjtgk.on>.tjtgl::before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:6px;border:1.5px solid var(--mu);border-bottom:0;border-radius:6px 6px 0 0;opacity:.6}' +
     '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:13;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:5px 14px 7px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);box-shadow:0 4px 14px rgba(20,30,25,.16);font:500 15px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
-    '.tjtgt.on{display:block}.tjtgt i{display:block;font:600 11px/1.4 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
+    /* guruh pillasi (jar va majrur, bitta pilla) so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
+    '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
+    '.tjtgt.on{display:block}.tjtgt div+div{margin-top:4px;padding-top:4px;border-top:1px solid var(--bd)}.tjtgt i{display:block;font:600 11px/1.4 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
     '#tx.tartib:not(.hidetr) .q3.tjvh.tjvk::after,#tx.tartib:not(.hidetr) .q3.tjvk2::before{content:"\\0640"}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
@@ -325,10 +327,23 @@
     if (TGT) TGT.classList.remove('on');
     tgA = null; if (tgMO) tgMO.disconnect();
   }
-  function tgOch(k, t) {
-    k.classList.add('on'); tgA = t; tgT = Date.now();
+  /* bitta pilladagi (.tjbp) so'zning o'z ma'nosi — SZ dan; jar harfi («+») — keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» (09.12.2026, foydalanuvchi:
+     bitta pillada qaysi so'z «халқаро», qaysi «машҳур» ekani ko'rinmaydi → so'z bosilsa pastdagi kartada «СЎЗ МАЪНОСИ» → «Qilchi bir ko'ray») */
+  function tgSoz(t) {
+    var p = (t.getAttribute('data-i') || '').split('-'), z = SZ[p[0]] || [], i = +p[1], m = String(z[i] || ''), h = '';
+    if (m.indexOf('|') > 0) { h = m.slice(0, m.indexOf('|')); m = m.slice(m.indexOf('|') + 1) }
+    if (m == '+') m = String(z[i + 1] || '').replace(/^[^|]*\|/, '');
+    m = m.replace(/[{}\[\]<>]/g, '');
+    return m ? (h ? h + ' · ' : '') + m : '';
+  }
+  function tgOch(k, b, t) {
+    if (k) k.classList.add('on'); tgA = t; tgT = Date.now();
     if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); document.body.appendChild(TGT) }
-    TGT.innerHTML = '<i>ЎЗБЕКЧА ТАРТИБИ</i>' + esc(k._t);
+    var h = '', m = b ? tgSoz(t) : '';
+    if (m) h += '<div><i>СЎЗ МАЪНОСИ</i>' + esc(m) + '</div>';
+    if (k) h += '<div><i>ЎЗБЕКЧА ТАРТИБИ</i>' + esc(k._t) + '</div>';
+    if (!h) return;
+    TGT.innerHTML = h;
     var bar = document.querySelector('.tgbar'), br = bar && bar.getClientRects().length ? bar.getBoundingClientRect() : null;   /* pastki tugmalar ustida (fixed — offsetParent yo'q) */
     TGT.style.bottom = (br ? Math.max(12, window.innerHeight - br.top + 10) : 96) + 'px';
     TGT.classList.add('on');
@@ -343,7 +358,8 @@
     var t = ev.target.closest('.ws span.t3h') || ev.target.closest('.ws span[data-i]');
     if (t && t === tgA) { if (Date.now() - tgT > 300) tgYop(); return }
     tgYop();
-    var k = t && t.closest('.tjtgk'); if (k) tgOch(k, t); else if (t) { tgA = t; tgT = Date.now() }
+    var k = t && t.closest('.tjtgk'), bp = t && t.matches('span[data-i]') && t.closest('.tjbp');
+    if (k || bp) tgOch(k, bp, t); else if (t) { tgA = t; tgT = Date.now() }
   }, true);
   var RO = window.ResizeObserver ? new ResizeObserver(function (es) {
     var o = false; es.forEach(function (e) { if (tekis(e.target)) o = true });

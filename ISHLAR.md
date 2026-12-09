@@ -7,6 +7,7 @@ Oxirgi joylash: v395 · 09.12.2026 19:31 · tayyor e502d82e363494f9419763eb42b1f
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| tarkib-ixcham | ishda | 09.12.2026 20:50 | Таркиб: ном (ёрлиқ)лар ихчам, босилган сўзда яшил фон йўқ, Таржима босиб турилса — меню чиқмайди | tarkib3.js | ochish: 99.html#g9 |
 | ozbekcha-ustida | tayyor | 09.12.2026 19:52 | Таркиб: ЎЗБЕКЧА картаси сўзларни сурмайди — хира қатор устида сузиб туради | tarjima3.js | ochish: 99.html#g9 |
 | korish-havola | joylandi v395 | 09.12.2026 19:31 | Ko'rish havolasi o'zgargan oynani ochadi; ko'rishda kod va yo'riqnoma chiqmaydi | src/build/korish-shim.js, src/build/korish.py, src/build/korish.sh, src/build/ish.py, tg.js | ochish: 99.html#g15 |
 | takror-variant | joylandi v395 | 09.12.2026 19:31 | Lug'at kartasi variantlari: javobni o'z ichiga olgan / iboradagi variant chiqmaydi; hamma kartalar tekshiruvi; «Савол хато?» tugmasi | takror.js, takror.html, api/stat.js, statistika.html, src/build/variant_tekshir.js, src/build/deploy.sh, docs/texnik/14-takror-malumot.md, docs/texnik/28-statistika.md | ochish: takror.html |

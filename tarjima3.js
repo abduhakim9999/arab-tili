@@ -68,11 +68,16 @@
     '#tx.tartib:not(.hidetr) .tjtgk{display:flex;flex-direction:column;max-width:100%}' +
     '#tx.tartib:not(.hidetr) .tjtgr{display:flex;flex-wrap:wrap;column-gap:10px;direction:rtl}' +
     '#tx.tartib:not(.hidetr) .tjtgl{display:block;position:relative;height:8px;margin-bottom:-1px}' +
-    '.tjtgk.on>.tjtgl::before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:6px;border:1.5px solid var(--mu);border-bottom:0;border-radius:6px 6px 0 0;opacity:.6}' +
-    '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:13;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:4px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
+    '.tjtgk.on>.tjtgl::before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:6px;border:2px solid var(--ac);border-bottom:0;border-radius:6px 6px 0 0}' +
+    /* guruh ochiq — e'tibor shunga: guruh so'zlari tarkib3 xiraligidan chiqadi, boshqa gaplar xiralashadi, karta yashil chegarali (09.12.2026, foydalanuvchi:
+       «O'zbekcha tartibdagi chiqyapti, lekin e'tibor berilmayapti, orqa fondagilar xiralashib turishi kerak») */
+    '#tx.tartib.nv .ln.t3dim .ws .tjtgk.on span[data-i]:not(.t3f),#tx.tartib.nv .ln.t3dim .ws .tjtgk.on span.t3h:not(.t3f),#tx.tartib.nv .ln.t3dim .ws .tjtgk.on span.t3h.t3r:not(.t3f){opacity:1}' +
+    '#tx.tartib:not(.hidetr) .tjtgk.on .tjj.tjbon>.tjg2{opacity:.82!important}' +
+    '#tx.tjtg-on .ln:not(.tjtg-ln){opacity:.3;transition:opacity .15s}' +
+    '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:15;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:4px 12px;border:1.5px solid var(--ac);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
     /* jar va majrur pillasi so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
-    '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
+    '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
     /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pastki kartada) */
     '#tx.tartib:not(.hidetr) .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
@@ -314,9 +319,10 @@
     [].forEach.call(tx.querySelectorAll('.tjtgk.on'), function (o) { o.classList.remove('on') });
     if (TGT) TGT.classList.remove('on');
     [].forEach.call(tx.querySelectorAll('.tjj.tjbon'), function (o) { o.classList.remove('tjbon') });
+    tx.classList.remove('tjtg-on'); [].forEach.call(tx.querySelectorAll('.ln.tjtg-ln'), function (o) { o.classList.remove('tjtg-ln') });
     tgA = null; if (tgMO) tgMO.disconnect();
   }
-  /* jar va majrur pillasidagi (.tjj) so'z bosilsa — pastdagi kartada «СЎЗ» va uning o'z ma'nosi (pilla xiralashadi; 09.12.2026): SZ dan; jar harfi («+») —
+  /* jar va majrur pillasidagi (.tjj) so'z bosilsa — pastdagi kartada uning o'z ma'nosi (pilla xiralashadi; 09.12.2026): SZ dan; jar harfi («+») —
      keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» */
   function tgSoz(t) {
     var p = (t.getAttribute('data-i') || '').split('-'), z = SZ[p[0]] || [], i = +p[1], m = String(z[i] || ''), h = '';
@@ -326,15 +332,18 @@
     return m ? (h ? h + ' · ' : '') + m : '';
   }
   function tgOch(k, b, t) {
-    if (k) k.classList.add('on'); tgA = t; tgT = Date.now();
+    if (k) { k.classList.add('on'); tx.classList.add('tjtg-on'); var ln = k.closest('.ln'); if (ln) ln.classList.add('tjtg-ln') }
+    tgA = t; tgT = Date.now();
     if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); document.body.appendChild(TGT) }
-    var h = '', m = b ? tgSoz(t) : '';
-    if (m) h += '<div><i>СЎЗ</i>' + esc(m) + '</div>';
+    var h = '', m = b && !k ? tgSoz(t) : '';   /* ochiq guruh ichida pilla xiralashmaydi — ma'no o'z tagida ko'rinib turadi */
+    if (m) h += '<div>' + esc(m) + '</div>';   /* «СЎЗ» yozuvi yo'q — karta shaklining o'zi ko'rsatib turadi (09.12.2026, foydalanuvchi: «so'z degani kerakmi o'zi») */
     if (k) h += '<div><i>ЎЗБЕКЧА</i>' + esc(k._t) + '</div>';
     if (!h) return;
     TGT.innerHTML = h;
-    var bar = document.querySelector('.tgbar'), br = bar && bar.getClientRects().length ? bar.getBoundingClientRect() : null;   /* pastki tugmalar ustida (fixed — offsetParent yo'q) */
-    TGT.style.bottom = (br ? Math.max(12, window.innerHeight - br.top + 10) : 96) + 'px';
+    /* pastki tugmalar ustida — .tgbar bilan bir xil hisob (shell.css: bottom calc(var(--pbh) + 14px + safe-area)); innerHeight bilan hisoblash telefonda
+       (manzil qatori chiqib-yo'qolganda) kartani tugmalar ortiga tushirardi */
+    var bar = document.querySelector('.tgbar'), bh = bar && bar.getClientRects().length ? bar.offsetHeight : 0;
+    TGT.style.bottom = bh ? 'calc(var(--pbh, 0px) + env(safe-area-inset-bottom, 0px) + ' + (14 + bh + 8) + 'px)' : '24px';
     TGT.classList.add('on');
     /* karta bosilgan so'zni (guruhini) yopsa — sahifa so'zni o'rtaga suradi */
     var el = k || b || t, r = el.getBoundingClientRect(), ct = TGT.getBoundingClientRect().top;

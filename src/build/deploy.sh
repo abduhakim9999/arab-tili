@@ -27,6 +27,9 @@ for TRY in 1 2 3; do
   # dars ma'lumoti mosligi (09.12.2026, foydalanuvchi: «Bundan keyin hato bo'lmasin»): TKG/TKT generatorga mos, qatorli ma'lumot siljimagan
   # (70-dars, 08.12.2026: gaplar olib tashlanganda TKG/TKT eski qolib, 7–17-gaplarda boshqa gapning ramkasi chiqqan) — docs/texnik/09-tekshirish.md
   if [ -f src/build/tkg_tekshir.py ]; then TK=$(python3 src/build/tkg_tekshir.py 2>&1) || { printf '%s\n' "$TK" | grep -v ': mos$'; echo "TO'XTA: dars ma'lumoti mos emas — python3 src/build/tkg_tekshir.py NN (TKG/TKT farqi bo'lsa --yoz)"; exit 9; }; fi
+  # zoida harf (09.12.2026, foydalanuvchi, 1-bob yakuni بِخَيْرٍ: «hammasini to'g'irlaymiz bundan keyin bo'lmaydigan qilib»): tahlildagi har «зоида» —
+  # qoidasi bor joyda (لَيْسَ xabari, بِحَسْبِ, لِمَاذَا…) yoki ixtilofli ruxsat ⚖️ bilan; lug'atdagi «зоида жар ҳарфи» tahlilga mos — docs/texnik/09-tekshirish.md
+  if [ -f src/build/zoida_tekshir.py ]; then ZT=$(python3 src/build/zoida_tekshir.py 2>&1) || { printf '%s\n' "$ZT"; echo "TO'XTA: zoida harf qoidasiz — grammatika fayli 4.6 «Zoida harf sharti», src/build/zoida.json (python3 src/build/zoida_tekshir.py)"; exit 12; }; fi
   # o'zbekcha imlo: so'z + qo'shimcha (09.12.2026, foydalanuvchi, 99-dars: «Nega Shudan deb yozilgan?» → «bundan keyin bunday xato bo'lmaydigan bo'lsin»):
   # «шу{дан}» kabi — olmosh + qo'shimcha orada «н»siz, мен/сен + -ни, к/қ/ғ + -га — docs/qoidalar/tarjima.md 5
   if [ -f src/build/imlo_tekshir.py ]; then IM=$(python3 src/build/imlo_tekshir.py 2>&1) || { printf '%s\n' "$IM"; echo "TO'XTA: o'zbekcha imlo xatosi — manbada tuzating (python3 src/build/imlo_tekshir.py)"; exit 10; }; fi

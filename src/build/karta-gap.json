@@ -1,5 +1,8 @@
 {
  "_izoh": "Takror kartasidagi gap tarjimasi — erkin tarjimada so'z ma'nosi ko'rinmasa (08.12.2026, foydalanuvchi: «matndagi ma'nosida ham men degan so'z yo'q» → «ha shunday qil va boshqa darslarda ham … keyingi darslarda ham»). Kalit — lug'at id; \"t\" — so'zma-so'zroq tarjima, {…} — so'z ma'nosi (kartada yashil); \"g\" (ixtiyoriy) — boshqa arabcha gap, {…} — ajratiladigan harflar. ajrat.py karta_gap_qoy → data/lugat.json g.tr + g.tm. Tekshiruv: node src/build/karta_tarjima_tekshir.js (yangi dars qilinganda ham). Qoida — docs/qoidalar/lugat.md 4a.",
+ "16": {
+  "t": "Яхшилик {билан}ман. Барча ҳамд-сано Аллоҳга!"
+ },
  "17": {
   "t": "{Яхшилик} биланман. Барча ҳамд-сано Аллоҳга!"
  },

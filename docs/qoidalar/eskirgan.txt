@@ -103,3 +103,6 @@ re:o'ngda harf ma'nosi \(harf tagida\), chapda|arabcha o'ngga tekis, harf pillas
 re:Sifatli va izofali birikma — bitta pilla|sifatli/izofali birikma bitta pillada \(`bp`\)|`bp` \(ixtiyoriy	tarjima.md 4 «O'zbekcha tartibi — bosganda»: birlashtirilgan pilla yo'q, hamma guruh bosganda (09.12.2026)
 Guruh qatorda bo'linmaydi (uzun bo'lsa — o'z ichida)	tarjima.md 4 «O'zbekcha tartibi — bosganda»: so'zlar oqadi, qavs har qator bo'lagi ustida (09.12.2026)
 ko'rish/sinov sahifalarida ham	22-kirish-kodi: github.io ko'rish sahifasida kod so'ralmaydi (09.12.2026)
+بِ — зоида жар ҳарфи; خَيْرٍ — хабар	grammatika fayli 4.6: بِخَيْرٍ — jar va majrur shibhi jumla, بِ zoida emas (09.12.2026); zoida harf — src/build/zoida.json (zoida_tekshir.py)
+re:зоида жар ҳарфи \| بِـ \(أَنَا بِخَيْرٍ\)|Zoida jar:\*\* أَنَا بِخَيْرٍ	grammatika fayli 4.1/4.6: أَنَا بِخَيْرٍ dagi بِ — oddiy jar harfi (09.12.2026)
+re:1-dars lug'atida بِ — «маъносиз	lugat: بِخَيْرٍ dagi بِ — «...билан (жар ҳарфи)» (09.12.2026); «маъносиз (зоида жар ҳарфи)» faqat بِحَسْبِ (73)

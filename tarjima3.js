@@ -55,6 +55,19 @@
        «va dan keyingi ma'nosi surilib ketgan … vaning tagida o'ziniki, undan keyingisiniki o'zini tagida bo'lishi kerak» → «Hammasini to'g'irla») */
     '#tx.tartib:not(.hidetr) .q3.tjvh{margin-right:var(--tjmr,0px);margin-left:var(--tjml,4px)}' +
     '#tx.tartib:not(.hidetr) .tjv .tjq{box-sizing:border-box;min-width:var(--tjw,0px);text-align:center}' +
+    /* teskari o'qiladigan guruh — guruhdagi so'z bosilganda ma'nolar tagida qavs va o'zbekcha tartibi (TG; 09.12.2026, foydalanuvchi: «ba'zi so'zlarni
+       teskari o'qish kerak o'zbekchada to'g'ri chiqish uchun» → raqamsiz, faqat o'rni almashadigan guruh → «O'zi bosganda mutaalliq chiqadi-ku, o'shanda
+       chiqadigan qilsa» → «Qil»). Guruh bitta o'ram (.tjtgk) ichida — qatorda bo'linmaydi; o'ram joylashmagan (position yo'q) — so'zlarning
+       offsetParent'i o'zgarmaydi (tarkib3 rowFix); qavs joyi (.tjtgl, 8px) doim bor — bosganda qatorlar sakramaydi, tarkib3 ramkalari joyida.
+       Qavs guruh USTIDA (pastda tarkib3 yorliqlari — «музофун илайҳ», «мутааллиқ»); o'zbekcha tartibi — pastki tugmalar ustidagi xabarda (.tjtgt):
+       matn ustida chiqsa tarkib3 sim va yorliqlarini yopardi (fe'l oldingi qatorda bo'lsa — fe'l–fo'il simi) */
+    '.tjtgk,.tjtgr{display:contents}.tjtgl{display:none}' +
+    '#tx.tartib:not(.hidetr) .tjtgk{display:flex;flex-direction:column;max-width:100%}' +
+    '#tx.tartib:not(.hidetr) .tjtgr{display:flex;flex-wrap:wrap;column-gap:10px;direction:rtl}' +
+    '#tx.tartib:not(.hidetr) .tjtgl{display:block;position:relative;height:8px;margin-bottom:-1px}' +
+    '.tjtgk.on>.tjtgl::before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:6px;border:1.5px solid var(--mu);border-bottom:0;border-radius:6px 6px 0 0;opacity:.6}' +
+    '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:13;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:5px 14px 7px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);box-shadow:0 4px 14px rgba(20,30,25,.16);font:500 15px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
+    '.tjtgt.on{display:block}.tjtgt i{display:block;font:600 11px/1.4 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
     '#tx.tartib:not(.hidetr) .q3.tjvh.tjvk::after,#tx.tartib:not(.hidetr) .q3.tjvk2::before{content:"\\0640"}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
@@ -187,6 +200,7 @@
   }
   function chiz() {
     /* oldingi guruhlarni yechish: so'zlar o'z joyiga, keyin qo'shilganlar o'chadi */
+    [].forEach.call(tx.querySelectorAll('.tjtgk'), function (k) { var r = k.querySelector('.tjtgr'); while (r && r.firstChild) k.parentNode.insertBefore(r.firstChild, k); k.remove() });
     [].forEach.call(tx.querySelectorAll('.tjj'), function (g) { var w = g.querySelector('.tjw'); while (w && w.firstChild) g.parentNode.insertBefore(w.firstChild, g); g.remove() });
     [].forEach.call(tx.querySelectorAll('.tjg'), function (e) { e.remove() });
     [].forEach.call(tx.querySelectorAll('.tjvs'), function (e) { e.classList.remove('tjvs') });   /* .sx — sxJoy joylashi bilan; yangisi build() dan keyin */
@@ -241,6 +255,7 @@
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {
       var m = yashMano(h); guruh([h], m ? esc(m) : '&nbsp;', m ? 'tjh' : 'tjh tjbo');
     });
+    tgQoy();
     rang();
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);
   }
@@ -248,6 +263,7 @@
      qolgani — 2-pilla o'rtasida, pillalar ustun kengligida (--tjw). Pilla kengligi — matni (Range) + padding, chetlar hisobga olinmaydi —
      qayta hisoblansa ham shu son chiqadi (ResizeObserver aylanib qolmaydi). Shrift, harakat, «Таржима» yoqilishi — o'lcham o'zgaradi, qayta hisoblanadi */
   function tekis(u) {
+    if (!u.matches('span.tjvs,.tjj.tjv')) return false;
     var q = u.querySelectorAll('.q3'), c = u.querySelectorAll('.tjq'), h = q[0];
     if (q.length < 2 || c.length != 2 || !h || !h.classList.contains('tjvh') || !c[0].getClientRects().length) return false;
     var hr = h.getBoundingClientRect(), L = 1e9, R = -1e9;
@@ -262,6 +278,56 @@
     qy(h, '--tjmr', mr); qy(h, '--tjml', ml); qy(c[0], '--tjw', W1); qy(c[1], '--tjw', W2);
     return o;
   }
+  /* teskari guruh (TG: {"gap": [[boshi, oxiri, "o'zbekcha tartibi"(, "h" — oldidagi yashirin so'z ham)]]}) — guruh birliklari (.ws ning bevosita bolalari: so'z yoki .tjj) bitta o'ramda
+     (.tjtgk > .tjtgl (qavs, ustida), .tjtgr), o'zbekcha tartibi — .tjtgt (pastda, bitta); guruhdagi so'z bosilganda (tarkib3 dagidek: shu so'z yana bosilsa — yopiladi) .tjtgk.on */
+  var TG = window.TG || {}, tgA = null, tgT = 0, tgMO = window.MutationObserver ? new MutationObserver(function () {
+    if (tgA && !tgA.classList.contains('t3f')) tgYop();   /* tarkib3 belgini tozaladi (clr: bo'sh joy, relayout …) — birga yopiladi */
+  }) : null;
+  function tgQoy() {
+    tgYop();
+    Object.keys(TG).forEach(function (L) {
+      (TG[L] || []).forEach(function (g) {
+        var a = tx.querySelector('.ws span[data-i="' + L + '-' + g[0] + '"]'), b = tx.querySelector('.ws span[data-i="' + L + '-' + g[1] + '"]');
+        if (!a || !b) return;
+        var ws = a.closest('.ws'); if (!ws || b.closest('.ws') !== ws) return;
+        var U = [].filter.call(ws.children, function (e) { return e.matches('span[data-i],.tjj') });
+        var i0 = -1, i1 = -1;
+        U.forEach(function (u, n) { if (u === a || u.contains(a)) i0 = n; if (u === b || u.contains(b)) i1 = n });
+        if (i0 < 0 || i1 < i0) return;
+        if (g[3] == 'h' && i0 > 0 && U[i0 - 1].classList.contains('tjh')) i0--;   /* oldidagi yashirin so'z ham guruhda (كَائِنَةٌ بِالْمَمْلَكَةِ — «… подшоҳлигида бўлган») */
+        var k = document.createElement('div'), r = document.createElement('div');
+        k.className = 'tjtgk'; r.className = 'tjtgr'; k._t = g[2]; ws.insertBefore(k, U[i0]);
+        k.insertAdjacentHTML('beforeend', '<div class="tjtgl"></div>'); k.appendChild(r);
+        U.slice(i0, i1 + 1).forEach(function (e) { r.appendChild(e) });
+      });
+    });
+  }
+  var TGT = null;
+  function tgYop() {
+    [].forEach.call(tx.querySelectorAll('.tjtgk.on'), function (o) { o.classList.remove('on') });
+    if (TGT) TGT.classList.remove('on');
+    tgA = null; if (tgMO) tgMO.disconnect();
+  }
+  function tgOch(k, t) {
+    k.classList.add('on'); tgA = t; tgT = Date.now();
+    if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); document.body.appendChild(TGT) }
+    TGT.innerHTML = '<i>ЎЗБЕКЧА ТАРТИБИ</i>' + esc(k._t);
+    var bar = document.querySelector('.tgbar'), br = bar && bar.getClientRects().length ? bar.getBoundingClientRect() : null;   /* pastki tugmalar ustida (fixed — offsetParent yo'q) */
+    TGT.style.bottom = (br ? Math.max(12, window.innerHeight - br.top + 10) : 96) + 'px';
+    TGT.classList.add('on');
+    if (tgMO) setTimeout(function () { if (tgA === t && t.classList.contains('t3f')) tgMO.observe(t, { attributes: true, attributeFilter: ['class'] }) }, 0);
+  }
+  /* tarkib3 bosish qoidasi bilan bir xil (capture — undan oldin): so'z bosilsa — uning guruhi ochiladi (boshqasi yopiladi), shu so'z 300 ms dan keyin
+     yana bosilsa yoki bo'sh joy bosilsa — yopiladi */
+  tx.addEventListener('click', function (ev) {
+    if (!tx.classList.contains('tartib') || tx.classList.contains('hidetr')) return;
+    var sh = document.getElementById('sh'); if (sh && sh.classList.contains('on')) return;
+    if (ev.target.closest('.t3c')) return;
+    var t = ev.target.closest('.ws span.t3h') || ev.target.closest('.ws span[data-i]');
+    if (t && t === tgA) { if (Date.now() - tgT > 300) tgYop(); return }
+    tgYop();
+    var k = t && t.closest('.tjtgk'); if (k) tgOch(k, t); else if (t) { tgA = t; tgT = Date.now() }
+  }, true);
   var RO = window.ResizeObserver ? new ResizeObserver(function (es) {
     var o = false; es.forEach(function (e) { if (tekis(e.target)) o = true });
     if (o && window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);
@@ -285,7 +351,7 @@
 
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', chiz);
-  wrap('ttr', function () { [].forEach.call(tx.querySelectorAll('.sx.rev'), function (x) { x.classList.remove('rev') }); if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });
-  wrap('bol', function () { yozuv(); if (tur == 'sx' && Object.keys(SX).length && typeof window.build == 'function') window.build(); requestAnimationFrame(function () { rang(); if (window.T3 && T3.relayout) T3.relayout() }) });
+  wrap('ttr', function () { tgYop(); [].forEach.call(tx.querySelectorAll('.sx.rev'), function (x) { x.classList.remove('rev') }); if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });
+  wrap('bol', function () { tgYop(); yozuv(); if (tur == 'sx' && Object.keys(SX).length && typeof window.build == 'function') window.build(); requestAnimationFrame(function () { rang(); if (window.T3 && T3.relayout) T3.relayout() }) });
   chiz();
 })();

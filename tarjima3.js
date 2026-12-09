@@ -51,6 +51,12 @@
     /* арабча сўз ҳам ўнгга — ҳарф пилла устида турсин (пиллалар сўздан кенг бўлса ҳам) */
     '#tx.tartib:not(.hidetr) .ws span.tjvs{text-align:right!important}#tx.tartib:not(.hidetr) .tjj.tjv{align-items:flex-start!important}' +
     '.tjq{display:block;padding:1px 6px;border-radius:6px;background:var(--bg);font-style:normal;opacity:.82;direction:ltr;unicode-bidi:isolate;white-space:nowrap}' +
+    /* har pilla o'z bo'lagi tagida: harf va qolgani — ikki ustun, ustun kengligi arabcha bo'lak va pilladan kattasi (`tekis()`; 09.12.2026, foydalanuvchi:
+       «va dan keyingi ma'nosi surilib ketgan … vaning tagida o'ziniki, undan keyingisiniki o'zini tagida bo'lishi kerak» → «Hammasini to'g'irla») */
+    '#tx.tartib:not(.hidetr) .q3.tjvh{margin-right:var(--tjmr,0px);margin-left:var(--tjml,4px)}' +
+    '#tx.tartib:not(.hidetr) .tjv .tjq{box-sizing:border-box;min-width:var(--tjw,0px);text-align:center}' +
+    /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
+    '#tx.tartib:not(.hidetr) .q3.tjvh.tjvk::after,#tx.tartib:not(.hidetr) .q3.tjvk2::before{content:"\\0640"}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     /* blok — o'ng chetdan tekis (arabcha ham, o'zbekcha ham), och fonli oyna (08.12.2026, foydalanuvchi: «harflar o'ngga chapga surilib ketishini to'g'rilasa … oyna ichiga olib qo'ysa» → «Qil») */
     '.sxk{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;margin:0 0 8px 8px;padding:2px 10px 6px;border-radius:12px;background:var(--bg);vertical-align:top}' +
@@ -118,7 +124,7 @@
   /* yashirin (maҳzuf) so'zlar ma'nosi — harakatsiz yozuv bo'yicha; faqat o'zbekchada aytiladiganlari */
   var YASH = { 'هذا': '(бу)', 'هذه': '(бу)', 'هو': '(у)', 'هي': '(у)', 'انا': '(мен)', 'أنا': '(мен)', 'انت': '(сен)', 'أنت': '(сен)', 'نحن': '(биз)', 'هم': '(улар)' };
   /* umumiy borliq (كَائِنٌ، مَوْجُودٌ، مُسْتَقِرٌّ) — sifat yoki hol bo'lsa «(бўлган)» («давлатлардан бўлган кўпи»); xabar bo'lsa — bo'sh,
-     gap o'zbekchasida «бор» bo'lsa — darsning `YM` ida «(бор)» («гап-ўрин»: `T3.GH` dagi L va i). `YM` umumiysini ham almashtiradi ('' — bo'sh).
+     gap o'zbekchasida «бор» / «мавжуд» bo'lsa — darsning `YM` ida «(бор)» / «(мавжуд)» («гап-ўрин»: `T3.GH` dagi L va i). `YM` umumiysini ham almashtiradi ('' — bo'sh).
      Qoida — docs/qoidalar/tarjima.md 4 (09.12.2026, foydalanuvchi: «kainunning ma'nosi yo'q … o'zbekchada ham ma'no bersa bo'ladi» → «Hammasini tuzat») */
   function yashMano(h) {
     var o = window.T3 && T3.GH && T3.GH()[+h.getAttribute('data-h')], bt = plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, ''), YM = window.YM || {};
@@ -184,6 +190,9 @@
     [].forEach.call(tx.querySelectorAll('.tjj'), function (g) { var w = g.querySelector('.tjw'); while (w && w.firstChild) g.parentNode.insertBefore(w.firstChild, g); g.remove() });
     [].forEach.call(tx.querySelectorAll('.tjg'), function (e) { e.remove() });
     [].forEach.call(tx.querySelectorAll('.tjvs'), function (e) { e.classList.remove('tjvs') });   /* .sx — sxJoy joylashi bilan; yangisi build() dan keyin */
+    [].forEach.call(tx.querySelectorAll('.tjvh'), function (e) { e.classList.remove('tjvh', 'tjvk'); e.style.removeProperty('--tjmr'); e.style.removeProperty('--tjml') });
+    [].forEach.call(tx.querySelectorAll('.tjvk2'), function (e) { e.classList.remove('tjvk2') });
+    if (RO) RO.disconnect();
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
@@ -220,6 +229,14 @@
       var e = document.createElement('span'); e.className = 'tjg' + (hv != null ? ' tjv' : ''); e.innerHTML = hv != null ? ikki(hv, bez(g, k)) : bez(g, k); s.appendChild(e);
       if (hv != null) s.classList.add('tjvs');
     });
+    /* «ҳарф|қолгани» — harf va qolgani o'z pillasi ustida (tekis) */
+    [].forEach.call(tx.querySelectorAll('span.tjvs,.tjj.tjv'), function (u) {
+      var q = u.querySelectorAll('.q3'), h = q[0]; if (!h) return;
+      h.classList.add('tjvh');
+      /* oxirgi harfi keyingisiga qo'shiladigan bo'lsa (ف، ب، ل …) — tatvil; qo'shilmaydiganlar: ا أ إ آ د ذ ر ز و ؤ ة ء ى */
+      if (q[1] && /[\u0626\u0628\u062A-\u062E\u0633-\u063A\u0641-\u0647\u064A]$/.test(plain(h.textContent).replace(/[\u064B-\u0652\u0670]/g, ''))) { h.classList.add('tjvk'); q[1].classList.add('tjvk2') }
+      if (RO) RO.observe(u);
+    });
     /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {
       var m = yashMano(h); guruh([h], m ? esc(m) : '&nbsp;', m ? 'tjh' : 'tjh tjbo');
@@ -227,6 +244,28 @@
     rang();
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);
   }
+  /* harf ustuni: W1 = max(harf, 1-pilla), qolgani ustuni: W2 = max(qolgani, 2-pilla); harf o'z ustuni o'rtasida (q3 chetlari --tjmr/--tjml),
+     qolgani — 2-pilla o'rtasida, pillalar ustun kengligida (--tjw). Pilla kengligi — matni (Range) + padding, chetlar hisobga olinmaydi —
+     qayta hisoblansa ham shu son chiqadi (ResizeObserver aylanib qolmaydi). Shrift, harakat, «Таржима» yoqilishi — o'lcham o'zgaradi, qayta hisoblanadi */
+  function tekis(u) {
+    var q = u.querySelectorAll('.q3'), c = u.querySelectorAll('.tjq'), h = q[0];
+    if (q.length < 2 || c.length != 2 || !h || !h.classList.contains('tjvh') || !c[0].getClientRects().length) return false;
+    var hr = h.getBoundingClientRect(), L = 1e9, R = -1e9;
+    for (var i = 1; i < q.length; i++) { var r = q[i].getBoundingClientRect(); if (r.width) { L = Math.min(L, r.left); R = Math.max(R, r.right) } }
+    if (!(R > L) || !hr.width) return false;
+    function en(e) { var g = document.createRange(), cs = getComputedStyle(e); g.selectNodeContents(e); return g.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) }
+    var ml0 = parseFloat(getComputedStyle(h).marginLeft) || 0, n0 = Math.max(0, hr.left - ml0 - R),
+      gp = parseFloat(getComputedStyle(c[0].parentNode).columnGap) || 4,
+      wH = hr.width, wR = R - L, W1 = Math.max(wH, en(c[0])), W2 = Math.max(wR, en(c[1])),
+      mr = (W1 - wH) / 2, ml = Math.max(0, mr + gp + (W2 - wR) / 2 - n0), o = false;
+    function qy(e, k, v) { v = v.toFixed(1) + 'px'; if (e.style.getPropertyValue(k) != v) { e.style.setProperty(k, v); o = true } }
+    qy(h, '--tjmr', mr); qy(h, '--tjml', ml); qy(c[0], '--tjw', W1); qy(c[1], '--tjw', W2);
+    return o;
+  }
+  var RO = window.ResizeObserver ? new ResizeObserver(function (es) {
+    var o = false; es.forEach(function (e) { if (tekis(e.target)) o = true });
+    if (o && window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);
+  }) : null;
   function qoy(t) {
     tur = t; try { localStorage.setItem(K, t) } catch (e) { }
     [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on'), function (x) { x.classList.remove('on') });

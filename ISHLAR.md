@@ -8,7 +8,7 @@ Oxirgi joylash: v393 · 09.12.2026 10:40 · tayyor 59979e6d7ac003729c96f53730f80
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | vav-alohida | ishda | 09.12.2026 10:56 | So'zma-so'z ma'noda و / فَـ alohida qutichada, ma'nosi gapga qarab | tarjima3.js, 98.html, 99.html, src/build/sinxron/ | — |
-| tarkib-yopish | tayyor | 09.12.2026 10:53 | Таркиб: belgilangan so'zni yana bossa belgi o'chadi | tarkib3.js | — |
+| tarkib-yopish | ishda | 09.12.2026 11:04 | Belgilangan so'z yana bosilsa o'chadi — Таркиб o'chiqda va fiqhda ham | tarkib3.js | — |
 | mahzuf-mano | tayyor | 09.12.2026 10:55 | Yashirin كَائِنٌ tagiga o'zbekcha ma'no (sifat/hol — бўлган, xabar — бор yoki bo'sh) | tarjima3.js | — |
 | olmosh-qoshimcha | tayyor | 09.12.2026 10:56 | So'zma-so'z: olmosh + qo'shimcha (шудан → шундан), tekshiruv | src/build/sinxron/99.json | — |
 | mahzuf-oyna | joylandi v393 | 09.12.2026 10:40 | So'z oynasi: alohida jar harfida mutaalliq, mahzuf so'z (كَائِنٌ) bosiladi va oynasi ochiladi | tarkib3.js, tarjima3.js | o'zbekcha kitob iborasi qo'shilmoqda; 70-dars TKG/TKT, tekshiruv skripti; tekshiruv joylashga |

@@ -7,7 +7,7 @@ Oxirgi joylash: v396 · 09.12.2026 21:48 · tayyor 0a09d2c8e54d33a9cd4f9681df5f0
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| maket | ishda | 09.12.2026 22:06 | Макет: ўзгаришдан олдин «Ҳозир / Янги» расми (src/build/maket.py), maket skilli; joyla ва yangi-dars skillari янгиланади | src/build/maket.py, docs/texnik/09-tekshirish.md, CLAUDE.md | — |
+| maket | ishda | 09.12.2026 22:06 | Макет: ўзгаришдан олдин «Ҳозир / Янги» расми (src/build/maket.py), maket skilli; joyla ва yangi-dars skillari янгиланади | src/build/maket.py, docs/texnik/09-tekshirish.md, CLAUDE.md | ochish: 99.html#g10 |
 | ozbekcha-ustida | joylandi v396 | 09.12.2026 21:48 | Таркиб: ЎЗБЕКЧА картаси сўзларни сурмайди — хира қатор устида сузиб туради | tarjima3.js | ochish: 99.html#g9 |
 | tarkib-ixcham | joylandi v396 | 09.12.2026 21:48 | Таркиб: ном (ёрлиқ)лар ихчам, босилган сўзда яшил фон йўқ, Таржима босиб турилса — меню чиқмайди | tarkib3.js | ochish: 99.html#g9 |
 | tarkib-quti | joylandi v396 | 09.12.2026 21:48 | Таркиб: катта қути ўзбекчаси билан, сим четдан четга, яширин замир феълдан кейин, ичидаги сўз босилса рамка ёнмайди, Таржима ёқилса қаторлар ўзгармайди, «кўпинча» такрорланмайди | tarkib3.js, tarjima3.js | ochish: 99.html#g10 |

@@ -6,11 +6,14 @@ Tarmoqlar: main — sayt (faqat «joyla»); tayyor — joylanishini kutayotgan H
 ish/<nom> — bitta chatning ishi; ish-belgi — ISHLAR.md (ishlar ro'yxati) va WORKING.txt (band-belgi).
 
 Chat (repo ildizidan):
-  python3 src/build/ish.py boshla NOM "nima" [--fayl 100.html,data/] [--ustida BOSHQA] [--malumot]
+  python3 src/build/ish.py boshla NOM "nima" [--fayl 100.html,data/] [--ustida BOSHQA] [--malumot] [--ochish 99.html#g15]
         ro'yxatga «ishda» + ish/NOM tarmog'i (origin/tayyor dan; --ustida — boshqa chatning ish/BOSHQA ustidan).
         Chiqqan ro'yxatda shu ish yoki shu fayl boshqa chatda bo'lsa — foydalanuvchiga ayt.
-  python3 src/build/ish.py saqla ["xabar"]    har muhim qadamdan keyin: commit + ish/NOM ga push (sessiya uzilsa ham ish qoladi)
-  python3 src/build/ish.py qosh ["xabar"]     tugadi: docs/yangi/NOM.md shart; tayyor bilan birlashtirib tayyor ga push, ro'yxatda «tayyor»
+  python3 src/build/ish.py saqla ["xabar"] [--ochish M]   har muhim qadamdan keyin: commit + ish/NOM ga push (sessiya uzilsa ham ish qoladi)
+  python3 src/build/ish.py qosh ["xabar"] [--ochish M]    tugadi: docs/yangi/NOM.md shart; tayyor bilan birlashtirib tayyor ga push, ro'yxatda «tayyor»
+        --ochish — ko'rish havolasi ochadigan joy (09.12.2026, foydalanuvchi: «aynan shu to'g'irlangan oyna ochiladigan qilsa»):
+        sahifa + sahifa biladigan # yoki ?, masalan 99.html#g15 (15-gap), 99.html#t2 («Луғат»), sarf.html#…, soat.html#d3, tinglash.html?d=99.
+        «Belgi» ustunida «ochish: M» bo'lib turadi; berilmasa — --fayl dagi birinchi .html; foydalanuvchiga shu havola beriladi.
   python3 src/build/ish.py holat NOM ishda|tayyor|patch|tashlandi ["izoh"]
   python3 src/build/ish.py royxat
 «joyla» (joyla skilli):
@@ -191,6 +194,43 @@ def ustida(r):
     return m and m[1]
 
 
+OCHISH = re.compile(r'[A-Za-z0-9_.-]+\.html([?#][^\s;|]*)?')
+
+
+def ochish_ol(r):
+    """ko'rish havolasi ochadigan joy: «ochish: M» belgisi, bo'lmasa --fayl dagi birinchi .html (09.12.2026)."""
+    m = re.search(r'(?:^|; )ochish: (\S+)', (r or {}).get('belgi', ''))
+    if m:
+        return m[1]
+    return next((x for x in ((r or {}).get('fayl', '')).split(', ') if OCHISH.fullmatch(x)), '')
+
+
+def ochish_tekshir(m):
+    if m and not OCHISH.fullmatch(m):
+        die("--ochish «%s» — sahifa nomi bilan bo'lsin (masalan 99.html#g15, sarf.html#b1, tinglash.html?d=99)" % m)
+    return m
+
+
+def ochish_belgi(r, m):
+    bl = [x for x in (r.get('belgi', '') or '').split('; ') if x and not x.startswith('ochish:')]
+    r['belgi'] = '; '.join(bl + ['ochish: ' + m])
+
+
+def ochish_yoz(nom, m):
+    def f(b, q):
+        r = toping(q, nom)
+        if not r:
+            return False
+        ochish_belgi(r, m)
+    royxat_yoz(f, 'ochish: %s %s' % (nom, m))
+
+
+def havola(nom, r=None):
+    if r is None:
+        r = toping(royxat_oqi()[1], nom)
+    return KORISH + nom + '/' + ochish_ol(r)
+
+
 def royxat_chiqar(b, q, faqat_faol=True):
     print('Oxirgi joylash: %s · %s · sinx: %s' % (b['v'], b['sana'], b['sinx']))
     if b['sinx'] == 'kutilmoqda':
@@ -247,7 +287,7 @@ def ustma_ust(a, b):
     return a == b or a.startswith(b + '/') or b.startswith(a + '/')
 
 
-def boshla(nom, nima, fayl, ust, malumot):
+def boshla(nom, nima, fayl, ust, malumot, ochish=None):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', nom):
         die("nom faqat kichik lotin harf, raqam va «-» (masalan 101-dars, sarf-tur)")
     br = g('branch', '--show-current')
@@ -283,6 +323,8 @@ def boshla(nom, nima, fayl, ust, malumot):
             bl.append('malumot')
         yangi = dict(nom=nom, holat='ishda', sana=hozir(), nima=nima or (r or {}).get('nima', ''),
                      fayl=', '.join(fl) if fl else (r or {}).get('fayl', ''), belgi='; '.join(bl))
+        if ochish:
+            ochish_belgi(yangi, ochish)
         if r:
             r.update(yangi)
         else:
@@ -293,11 +335,15 @@ def boshla(nom, nima, fayl, ust, malumot):
         print('  DIQQAT: ' + o)
     b, q = royxat_oqi()
     royxat_chiqar(b, q)
+    print("Ko'rish havolasi (saqla dan 1–2 daqiqa keyin): %s%s" % (havola(nom, toping(q, nom)),
+          '' if ochish_ol(toping(q, nom)) else "  ← bosh sahifa; o'zgargan joy ochilsin: --ochish 99.html#g15"))
     print("Ro'yxatda shu ishning o'zi (boshqa nom bilan) bo'lsa — foydalanuvchiga ayt. Har muhim qadamdan keyin: python3 src/build/ish.py saqla")
 
 
-def saqla(xabar, chiqar=True):
+def saqla(xabar, chiqar=True, ochish=None):
     nom = joriy_nom()
+    if ochish:
+        ochish_yoz(nom, ochish)   # push dan oldin — korish.yml yangi joyni o'qisin
     if os.path.exists(gitdir('MERGE_HEAD')):
         die("birlashtirish tugamagan — to'qnashuvni hal qilib `git add --sparse -A && git commit --no-edit`, keyin qayta")
     g('add', '--sparse', '-A')
@@ -307,15 +353,17 @@ def saqla(xabar, chiqar=True):
     if p.returncode:
         die("ish/%s ga push bo'lmadi — boshqa sessiya shu nomda yozganmi?\n%s" % (nom, p.stderr.strip()))
     if chiqar:
-        print('saqlandi: ish/%s %s — ko\'rish (1–2 daqiqada): %s%s/' % (nom, g('rev-parse', '--short', 'HEAD'), KORISH, nom))
+        print('saqlandi: ish/%s %s — ko\'rish (1–2 daqiqada): %s' % (nom, g('rev-parse', '--short', 'HEAD'), havola(nom)))
     return nom
 
 
-def qosh(xabar, majburiy):
+def qosh(xabar, majburiy, ochish=None):
     nom = joriy_nom()
     root = g('rev-parse', '--show-toplevel')
     if not os.path.exists(os.path.join(root, 'docs/yangi/%s.md' % nom)):
         die("docs/yangi/%s.md yo'q — qilingan ishning yozuvi (CLAUDE.md «Oxirgi qilinganlar» o'rniga; namuna — docs/yangi/README.md)" % nom, 2)
+    if ochish:
+        ochish_yoz(nom, ochish)
     b, q = royxat_oqi()
     u = ustida(toping(q, nom))
     if u and not majburiy:
@@ -359,8 +407,10 @@ def qosh(xabar, majburiy):
         else:
             q.append(dict(nom=nom, holat='tayyor', sana=hozir(), nima=xabar or '', fayl='', belgi=''))
     royxat_yoz(f, 'tayyor: ' + nom)
-    print("tayyor ga qo'shildi: %s %s — ro'yxatda «tayyor»; «joyla»ni kutadi.\nKo'rish (1–2 daqiqada): %s%s/ ; hammasi birga: %shammasi/"
-          % (nom, g('rev-parse', '--short', 'HEAD'), KORISH, nom, KORISH))
+    r = toping(royxat_oqi()[1], nom)
+    print("tayyor ga qo'shildi: %s %s — ro'yxatda «tayyor»; «joyla»ni kutadi.\nKo'rish (1–2 daqiqada): %s ; hammasi birga: %shammasi/%s\n"
+          "Foydalanuvchiga shu havola beriladi (o'zgargan joy ochiladi; kod va yo'riqnoma ko'rishda chiqmaydi)."
+          % (nom, g('rev-parse', '--short', 'HEAD'), havola(nom, r), KORISH, ochish_ol(r)))
 
 
 def holat(nom, h, izoh):
@@ -549,15 +599,16 @@ def main():
             return v
         return False if flag else None
     if k == 'boshla':
-        fayl, ust, mal = opt('--fayl'), opt('--ustida'), opt('--malumot', True)
+        fayl, ust, mal, och = opt('--fayl'), opt('--ustida'), opt('--malumot', True), ochish_tekshir(opt('--ochish'))
         if not a:
-            die('boshla NOM "nima" [--fayl ...] [--ustida X] [--malumot]')
-        boshla(a[0], a[1] if len(a) > 1 else '', fayl, ust, mal)
+            die('boshla NOM "nima" [--fayl ...] [--ustida X] [--malumot] [--ochish 99.html#g15]')
+        boshla(a[0], a[1] if len(a) > 1 else '', fayl, ust, mal, och)
     elif k == 'saqla':
-        saqla(a[0] if a else '')
+        och = ochish_tekshir(opt('--ochish'))
+        saqla(a[0] if a else '', ochish=och)
     elif k == 'qosh':
-        mj = opt('--majburiy', True)
-        qosh(a[0] if a else '', mj)
+        mj, och = opt('--majburiy', True), ochish_tekshir(opt('--ochish'))
+        qosh(a[0] if a else '', mj, och)
     elif k == 'holat':
         if len(a) < 2:
             die('holat NOM HOLAT ["izoh"]')

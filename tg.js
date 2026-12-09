@@ -165,7 +165,7 @@
         e.preventDefault(); e.stopPropagation();
       }
       function yop() {
-        if (d || ochiq()) return;
+        if (d || ochiq() || window.KORISH) return;   /* github.io ko'rish sahifasi — kod so'ralmaydi (09.12.2026, foydalanuvchi: «so'ralmaydigan bo'laversin») */
         css(); H.classList.add('kq-yopiq');
         d = document.createElement('div'); d.className = 'kq'; d.setAttribute('role', 'dialog'); d.setAttribute('aria-modal', 'true'); d.setAttribute('aria-label', T.b);
         var h = '<img class="kq-i" src="icon-192.png" alt="" onerror="this.remove()"><b class="kq-b">' + T.b + '</b><p class="kq-m">' + T.s + '</p>' +

@@ -198,6 +198,10 @@ body.tq-ses #app{overflow-x:clip}               /* 08.12.2026 (ish/karta-surish)
 .tq-kv.tq-kt{padding-bottom:10px}
 .tq-kv .tq-ay{position:absolute;right:14px;bottom:10px;height:20px}   /* aylanish belgisi burchakda — joy olmaydi, javobdan keyin chiqqanda hech narsa surilmaydi */
 .tq-kv:not(.och) .tq-ay{visibility:hidden}
+/* «Савол хато?» (09.12.2026) — javobdan keyin chap pastki burchakda, joy olmaydi (aylanish belgisi kabi); xira, kichik — asosiy ishdan chalg'itmaydi */
+.tq-xh{position:absolute;left:8px;bottom:4px;z-index:2;min-height:32px;padding:4px 8px;border:0;background:none;font:inherit;font-size:12px;font-weight:600;color:var(--mu);opacity:.8;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.tq-xh:disabled{text-decoration:none;cursor:default}
+.tq-xh.ok{color:var(--ac);opacity:1}
 .tq-kv.och{cursor:pointer}
 .tq-kv .tq-sl .tq-wq{font-size:40px}
 .tq-kv .tq-gx{margin-top:16px}
@@ -1336,6 +1340,28 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function oxir() { return TAR.length - (TAR.length && TAR[TAR.length - 1].c === KID ? 1 : 0); }
   var ORQ = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   function kartaEl() { return app.querySelector('.tq-kw') || app.querySelector('section.tq-c'); }   /* 08.12.2026: so'z kartasi — o'rami bilan (karta + variantlar) */
+  /* «Савол хато?» (09.12.2026, `ish/takror-variant`; foydalanuvchi, 91-dars بِـ... kartasi: «Nega bu hato» → taklif → «Hammasini tuzat bunday
+     hato bo'lmasin»): javobdan keyin karta burchagida kichik tugma — o'quvchi savolda xato ko'rsa bosadi, xabar ega «Статистика»sida
+     («Хато деб белгиланган саволлар»; api/stat.js `amal: 'xato'`, docs/texnik/28-statistika.md). Baho o'zgarmaydi (suiiste'mol bo'lmasin —
+     xatoni «to'g'ri» qilib olib bo'lmaydi); bosilsa avtomatik o'tish to'xtaydi. Ko'rish/sinov sahifasida server yo'q — yuborilmaydi.
+     joy — karta (.tq-kv, position: relative); v — ko'rsatilgan variantlar (lug'at id), s — tanlangani (-1 — «Билмадим», null — variantsiz) */
+  var XAPI = /(^|\.)vercel\.app$/.test(location.hostname) ? '/api/stat' : 'https://nurut-tolib.vercel.app/api/stat';
+  function xatoBel(joy, v, s) {
+    if (!joy || !cur) return;
+    var k = cur.id;
+    joy.insertAdjacentHTML('beforeend', '<button class="tq-xh" type="button">Савол хато?</button>');
+    var b = joy.lastChild;
+    b.onclick = function (e) {
+      e.stopPropagation(); clearTimeout(tmq);
+      var kod = window.Baza && Baza.kod ? Baza.kod() : '';
+      b.disabled = true;
+      if (!kod) { b.textContent = window.Baza ? 'Аввал киринг' : 'Синовда юборилмайди'; return; }
+      b.textContent = 'Юборилмоқда…';
+      fetch(XAPI, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify({ amal: 'xato', kod: kod, k: k, v: v || [], s: s == null ? null : s }) })
+        .then(function (r) { if (!r.ok) throw 0; b.textContent = '✓ Юборилди'; b.classList.add('ok'); })
+        .catch(function () { b.textContent = 'Юборилмади'; b.disabled = false; });
+    };
+  }
   function tarixga(ok, v, el) {                        /* v: 'b' — Билдим / Билмадим (variantli kartaning «Билмадим» tugmasi ham), 't' — variant tanlangan; el — saqlanadigan nusxa (bo'lmasa — ekrandagi karta) */
     var s = el || kartaEl();
     if (!s) return;
@@ -1768,6 +1794,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (ok && !n.q) tozala();                         /* keyingi ma'no kartasi (n.q) so'z holatiga tegmaydi */
       saqla();
       var nus = kw.cloneNode(true); ochiq(nus.querySelector('.tq-kt')); tarixga(ok, nn < 0 ? 'b' : 't', nus);   /* tarixga — ochilgan holati (aylanish tugashini kutmay) */
+      xatoBel(kk, V.ops.map(function (o) { return o.id; }), nn < 0 ? -1 : V.ops[nn].id);   /* «Савол хато?» — tarix nusxasidan keyin (u yerda kerak emas) */
       tugma('<button class="tq-b tq-b1" id="kn">Кейинги</button>');
       document.getElementById('kn').onclick = keyingi;
       aylan(kk, function () {
@@ -1837,6 +1864,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (ok && !n.q) tozala();                         /* keyingi ma'no kartasi (n.q) so'z holatiga tegmaydi */
       saqla();
       var nus = kw.cloneNode(true); ochiq(nus.querySelector('.tq-kt')); tarixga(ok, bm ? 'b' : 't', nus);
+      xatoBel(kk, [], bm ? -1 : null);
       tugma('<button class="tq-b tq-b1" id="kn">Кейинги</button>');
       document.getElementById('kn').onclick = keyingi;
       aylan(kk, function () {
@@ -1904,6 +1932,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       });
       vo.classList.add('tg');
       bYoz(cur.id, ok); if (ok) tozala(); saqla(); tarixga(ok, nn < 0 ? 'b' : 't');
+      xatoBel(app.querySelector('.tq-kv'), [], nn < 0 ? -1 : null);
       tugma('<button class="tq-b tq-b1" id="kn">Кейинги</button>');
       document.getElementById('kn').onclick = keyingi;
       if (ok) tmq = setTimeout(keyingi, 1000);

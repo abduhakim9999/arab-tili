@@ -30,6 +30,9 @@ for TRY in 1 2 3; do
   # o'zbekcha imlo: so'z + qo'shimcha (09.12.2026, foydalanuvchi, 99-dars: «Nega Shudan deb yozilgan?» → «bundan keyin bunday xato bo'lmaydigan bo'lsin»):
   # «шу{дан}» kabi — olmosh + qo'shimcha orada «н»siz, мен/сен + -ни, к/қ/ғ + -га — docs/qoidalar/tarjima.md 5
   if [ -f src/build/imlo_tekshir.py ]; then IM=$(python3 src/build/imlo_tekshir.py 2>&1) || { printf '%s\n' "$IM"; echo "TO'XTA: o'zbekcha imlo xatosi — manbada tuzating (python3 src/build/imlo_tekshir.py)"; exit 10; }; fi
+  # so'z kartasi variantlari (09.12.2026, foydalanuvchi, 91-dars بِـ... kartasi: «Hammasini tuzat bunday hato bo'lmasin»): to'g'ri javob bitta,
+  # chalg'ituvchi javobni o'z ichiga olmaydi / iborasi emas, variantlar o'zaro ichma-ich emas — docs/texnik/14-takror-malumot.md «Variantlar tekshiruvi»
+  if [ -f src/build/variant_tekshir.js ] && command -v node >/dev/null 2>&1; then VT=$(node src/build/variant_tekshir.js --marta 4 2>&1) || { printf '%s\n' "$VT" | tail -25; echo "TO'XTA: so'z kartasi variantida xato — node src/build/variant_tekshir.js (takror.js variant() yoki lug'at ma'nosini tuzating)"; exit 11; }; fi
   # «Йўл» tugunlaridagi dars ikonkalari bosh sahifadagi ICO dan (docs/texnik.md 15) — har joylashda yangilanadi
   if [ -f src/build/ikonka.py ]; then python3 src/build/ikonka.py >/dev/null || { echo "TO'XTA: ikonka.py ishlamadi"; exit 6; }; fi
   # Ruscha versiya (docs/texnik.md 12): kod bitta — o'zbekcha dars yoki umumiy kod o'zgarsa, ruschasi ham o'zgaradi.

@@ -75,7 +75,7 @@
     '#tx.tartib.nv:not(.hidetr) .ws span[data-i].on>span.q3{background:var(--plw,rgba(15,122,79,.17))!important;border-radius:7px!important;box-shadow:0 0 0 3px var(--plw,rgba(15,122,79,.17))}' +
     /* boshqa so'zlar xiralashganda ularning jar-majrur pillasi ham xiralashadi va tarkib3 simi ostida qoladi (sim xira so'zlar ustidan o'tadi, 09.12.2026) */
     '#tx.tartib:not(.hidetr) .ln.t3dim .tjj:not(.tjh):not(.tjbon):not(.tjtgon):not(.t3fj)>.tjg2{opacity:.32;z-index:2}' +
-    '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
+    '.tjtgt.on{display:block}.tjtgt::after{content:"";position:absolute;left:var(--tja,50%);bottom:-6px;width:9px;height:9px;background:var(--cd);border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg)}.tjtgt.tjpas::after{bottom:auto;top:-6px;border-width:1.5px 0 0 1.5px}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
     /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pilla yonidagi kartada) */
     '#tx.tartib:not(.hidetr) .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
@@ -321,28 +321,47 @@
     Q.forEach(function (q) { q.t -= c.top; q.b -= c.top; q.l -= c.left; q.r -= c.left });
     return Q.sort(function (x, y) { return x.t - y.t });
   }
-  /* karta guruh ustida, o'zi uchun ochilgan bo'sh joyda: guruhning birinchi qatoridagi birliklarga margin-top — qator pastga suriladi, karta hech qaysi
-     yozuvni yopmaydi (09.12.2026, foydalanuvchi: «Bir-birini ustiga chiqib ketmasin yozuv» → «Ko'rinishini ko'rsat»); tarkib3 yangi joyga qayta chiziladi */
-  var TGM = [];
-  function tgBosh() { TGM.forEach(function (u) { u.style.marginTop = '' }); TGM = [] }
-  function tgJoy(U) {
+  /* karta so'zlarni surmaydi — xiralashgan qo'shni qator ustida suzib turadi (09.12.2026, foydalanuvchi: «bosganda so'z pastga surilib qolyapti.
+     Bu so'zlar joyida turaveradigan qilsa bo'lmaydimi?» → «Qil»; avvalgi usul — guruh qatoriga margin-top, karta ochilgan bo'sh joyda — bekor).
+     Joyi: guruh birinchi qatori tepasida (yorliqlar ustida); u yorug' narsani (ramka, yorliq, ochiq guruh) yopsa, ekranda ko'rinmasa yoki gap
+     kartasidan chiqsa — oxirgi qatori pastida (ikkalasidan kam xalaqit beradigani). Strelka (--tja) bosilgan so'zga qaraydi */
+  function tgJoy(U, t) {
     if (!TGT || !TGT.classList.contains('on')) return;
-    var u0 = U.filter(function (u) { return u.getClientRects().length })[0]; if (!u0) return;
-    var H = TGT.offsetHeight, t0 = u0.getBoundingClientRect().top;
-    tgBosh();
-    [].forEach.call(u0.parentNode.children, function (e) { var r = e.getBoundingClientRect(); if (r.width && Math.abs(r.top - t0) < 6) { e.style.marginTop = (H + 20) + 'px'; TGM.push(e) } });
-    if (window.T3 && T3.again) T3.again();
     var Q = tgQ(U); if (!Q.length) return;
-    var c = tx.getBoundingClientRect(), W = c.width, w = TGT.offsetWidth, q0 = Q[0];
-    TGT.style.left = Math.min(Math.max((q0.l + q0.r) / 2, w / 2 + 6), W - w / 2 - 6) + 'px'; TGT.style.top = (q0.t - 15 - H) + 'px';
-    /* karta tepadagi yopishqoq qator ostida yoki guruh pastki tugmalar ortida qolsa — guruh ekran o'rtasiga suriladi */
-    var r = TGT.getBoundingClientRect(), lg = document.getElementById('lg'), top0 = lg && lg.getClientRects().length ? Math.max(0, lg.getBoundingClientRect().bottom) : 0,
-      bar = document.querySelector('.tgbar'), bot = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : innerHeight, ub = U[U.length - 1].getBoundingClientRect().bottom;
-    if (r.top < top0 + 6 || Math.max(r.bottom, ub) > bot - 6) U[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
+    var c = tx.getBoundingClientRect(), W = c.width, w = TGT.offsetWidth, H = TGT.offsetHeight, q0 = Q[0], q1 = Q[Q.length - 1],
+      ln = U[0].closest('.ln'), lr = ln ? ln.getBoundingClientRect() : c, lT = lr.top - c.top, lB = lr.bottom - c.top,
+      lg = document.getElementById('lg'), top0 = lg && lg.getClientRects().length ? Math.max(0, lg.getBoundingClientRect().bottom) : 0,
+      bar = document.querySelector('.tgbar'), bot = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : innerHeight;
+    /* yorug' narsalar (tx ga nisbatan): ramkadagi so'zlar va ochiq guruh (o'zbekchasi bilan), tarkib yorliqlari */
+    var L = [], Y = [];
+    function qo(r, A) { if (r.width > 1 && r.height > 1) A.push({ l: r.left - c.left, r: r.right - c.left, t: r.top - c.top, b: r.bottom - c.top }) }
+    [].forEach.call(tx.querySelectorAll('.ws > *'), function (u) { if (u.matches('.t3f,.tjtgon') || u.querySelector('.t3f,.tjtgon')) qo(u.getBoundingClientRect(), L) });
+    [].forEach.call(tx.querySelectorAll('.t3c'), function (e) { if (!e.hidden) { qo(e.getBoundingClientRect(), L); qo(e.getBoundingClientRect(), Y) } });
+    function xOf(q) { return Math.min(Math.max((q.l + q.r) / 2, w / 2 + 6), W - w / 2 - 6) }
+    /* tepada: guruh qatoriga yopishgan yorliqlardan (ramka tillari) ham yuqorida */
+    var xA = xOf(q0), yT = q0.t;
+    Y.forEach(function (o) { if (o.t < q0.t + 6 && o.b > q0.t - 24 && o.r > xA - w / 2 && o.l < xA + w / 2) yT = Math.min(yT, o.t) });
+    var A = { top: yT - 9 - H, x: xA, pas: false }, B = { top: q1.b + 9, x: xOf(q1), pas: true };
+    function baho(k) {
+      var r = { l: k.x - w / 2, r: k.x + w / 2, t: k.top, b: k.top + H }, s = 0, vt = c.top + k.top;
+      if (L.some(function (o) { return o.l < r.r - 2 && o.r > r.l + 2 && o.t < r.b - 2 && o.b > r.t + 2 })) s += 4;   /* yorug' narsani yopadi */
+      if (vt < top0 + 6 || vt + H > bot - 6) s += 2;   /* ekranda ko'rinmaydi (tepadagi yopishqoq qator ostida yoki pastki tugmalar ortida) */
+      if (k.top < lT || k.top + H > lB) s += 1;   /* gap kartasidan chiqadi */
+      return (k.s = s);
+    }
+    var K = baho(A) <= baho(B) ? A : B;
+    TGT.classList.toggle('tjpas', K.pas);
+    TGT.style.left = K.x + 'px'; TGT.style.top = K.top + 'px';
+    /* strelka — bosilgan so'zga; u kartaga qo'shni qatorda bo'lmasa (guruh ikki qatorda) — shu qatordagi guruh bo'lagiga */
+    var qk = K.pas ? q1 : q0, tr = t && t.getClientRects().length ? t.getBoundingClientRect() : null,
+      ax = tr && (tr.top + tr.bottom) / 2 - c.top > qk.t && (tr.top + tr.bottom) / 2 - c.top < qk.b ? (tr.left + tr.right) / 2 - c.left : (qk.l + qk.r) / 2;
+    TGT.style.setProperty('--tja', Math.min(Math.max(ax - (K.x - w / 2), 14), w - 14) + 'px');
+    /* ikkala joy ham ekrandan chiqsa — guruh ekran o'rtasiga suriladi (karta tx ichida, birga siljiydi) */
+    if (K.s & 2) U[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   var TGT = null;
   function tgYop() {
-    tgBosh(); [].forEach.call(tx.querySelectorAll('.tjtgon'), function (o) { o.classList.remove('tjtgon') });
+    [].forEach.call(tx.querySelectorAll('.tjtgon'), function (o) { o.classList.remove('tjtgon') });
     if (TGT) TGT.classList.remove('on');
     [].forEach.call(tx.querySelectorAll('.tjj.tjbon'), function (o) { o.classList.remove('tjbon') });
     tx.classList.remove('tjtg-on'); [].forEach.call(tx.querySelectorAll('.ln.tjtg-ln'), function (o) { o.classList.remove('tjtg-ln') });
@@ -372,7 +391,7 @@
     setTimeout(function () {
       if (tgA !== t) return;
       [].forEach.call(tx.querySelectorAll('.tjj:not(.tjh)'), function (g) { if (g.querySelector('.t3f') && !g.classList.contains('t3fj')) g.classList.add('tjbon') });
-      if (tgU) tgJoy(tgU);   /* tarkib3 chizib bo'lgach — uning yorliq va simlarini chetlab */
+      if (tgU) tgJoy(tgU, t);   /* tarkib3 chizib bo'lgach — uning yorliq va simlarini chetlab */
       if (tgMO && t.classList.contains('t3f')) tgMO.observe(t, { attributes: true, attributeFilter: ['class'] });
     }, 0);
   }

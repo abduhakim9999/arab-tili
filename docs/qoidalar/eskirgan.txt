@@ -110,3 +110,5 @@ ko'rish/sinov sahifalarida ham	22-kirish-kodi: github.io ko'rish sahifasida kod 
 بِ — зоида жар ҳарфи; خَيْرٍ — хабар	grammatika fayli 4.6: بِخَيْرٍ — jar va majrur shibhi jumla, بِ zoida emas (09.12.2026); zoida harf — src/build/zoida.json (zoida_tekshir.py)
 re:зоида жар ҳарфи \| بِـ \(أَنَا بِخَيْرٍ\)|Zoida jar:\*\* أَنَا بِخَيْرٍ	grammatika fayli 4.1/4.6: أَنَا بِخَيْرٍ dagi بِ — oddiy jar harfi (09.12.2026)
 re:1-dars lug'atida بِ — «маъносиз	lugat: بِخَيْرٍ dagi بِ — «...билан (жар ҳарфи)» (09.12.2026); «маъносиз (зоида жар ҳарфи)» faqat بِحَسْبِ (73)
+guruh qatori biroz pastga suriladi	tarjima.md 4 «O'zbekcha tartibi»: karta so'zlarni surmaydi, xira qator ustida suzib turadi (09.12.2026)
+re:margin-top.{0,40}(karta balandligi|TGM)	texnik/26-tarjima-korinish.md 2a: tgJoy — A/B joy, so'zlar surilmaydi (09.12.2026)

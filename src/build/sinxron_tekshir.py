@@ -30,6 +30,13 @@ def d_sozlar(html):
     return [len(ws.split('/')) for _, ws in rows]
 
 
+def d_arab(html):
+    """har gapning arabcha so'zlari (D 1-maydoni) — «ҳарф|қолгани» tekshiruvi uchun"""
+    m = re.search(r'var D=\[\n(.*?)\n\];', html, re.S)
+    rows = re.findall(r'\["([^"]*)",`([^`]*)`\]', m.group(1))
+    return [[w.split('|')[0] for w in ws.split('/')] for _, ws in rows]
+
+
 def tekshir(n, sx, uz):
     xato = []
     for k, bl in sx.items():
@@ -51,16 +58,25 @@ def tekshir(n, sx, uz):
     return xato
 
 
-def tekshir_sz(sz, uz):
+def tekshir_sz(sz, uz, ar=None):
     xato = []
     for k, g in sz.items():
         i = int(k)
         if i >= len(uz) or len(g) != uz[i]:
             xato.append('sz %s: %d ma\'no, gapda %s so\'z' % (k, len(g), uz[i] if i < len(uz) else '?'))
-        for t in g:
+        for j, t in enumerate(g):
             if not t.strip():
                 xato.append('sz %s: bo\'sh ma\'no' % k)
-        if g and g[-1] == '+':
+            # «ҳарф|қолгани» — boshidagi وَ / فَـ alohida pillada (09.12.2026; docs/qoidalar/tarjima.md 4)
+            if '|' in t:
+                h, _, r = t.partition('|')
+                if not h.strip() or not r.strip() or '|' in r:
+                    xato.append('sz %s-%d: «ҳарф|қолгани» noto\'g\'ri — «%s»' % (k, j, t))
+                elif ar and i < len(ar) and j < len(ar[i]) and ar[i][j].lstrip('{')[:1] not in ('و', 'ف'):
+                    xato.append('sz %s-%d: «%s» — so\'z وَ / فَـ bilan boshlanmaydi (%s)' % (k, j, t, ar[i][j]))
+            elif ar and i < len(ar) and j < len(ar[i]) and re.match(r'^(ва|Ва) ', t) and ar[i][j].lstrip('{')[:1] in ('و', 'ف'):
+                xato.append('sz %s-%d: «%s» — وَ alohida pillada bo\'lsin: «ва|…»' % (k, j, t))
+        if g and g[-1].rpartition('|')[2] == '+':
             xato.append('sz %s: «+» (jar harfi) gap oxirida — keyingi so\'z yo\'q' % k)
     return xato
 
@@ -73,7 +89,7 @@ def main():
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
     uz = d_sozlar(html)
-    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz)
+    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz, d_arab(html))
     for k, v in ym.items():
         m = re.match(r'^(\d+)-(\d+)$', k)
         if not m or int(m.group(1)) >= len(uz) or int(m.group(2)) > uz[int(m.group(1))]:

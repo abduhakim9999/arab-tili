@@ -45,6 +45,10 @@
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:inherit}' +
     /* ma'nosiz yashirin so'z (كَائِنٌ) tagida bo'sh pilla ko'rinmasin — joyi qoladi (09.12.2026, foydalanuvchi) */
     '.tjj.tjbo>.tjg2{background:none!important}' +
+    /* бошидаги وَ / فَـ — алоҳида пилла, ҳарф тагида (ўнгда), қолгани ёнида; SZ «ҳарф|қолгани» (09.12.2026, foydalanuvchi) */
+    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg.tjv,#tx.tartib:not(.hidetr) .tjj.tjv>.tjg2{display:flex!important;flex-direction:row;direction:rtl;gap:4px;width:max-content;padding:0!important;background:none!important;opacity:1}' +
+    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg.tjv{margin:-4px 0 2px auto!important}#tx.tartib:not(.hidetr) .tjj.tjv>.tjg2{align-self:flex-start;margin:-4px 0 2px}' +
+    '.tjq{display:block;padding:1px 6px;border-radius:6px;background:var(--bg);font-style:normal;opacity:.82;direction:ltr;unicode-bidi:isolate;white-space:nowrap}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     /* blok — o'ng chetdan tekis (arabcha ham, o'zbekcha ham), och fonli oyna (08.12.2026, foydalanuvchi: «harflar o'ngga chapga surilib ketishini to'g'rilasa … oyna ichiga olib qo'ysa» → «Qil») */
     '.sxk{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;margin:0 0 8px 8px;padding:2px 10px 6px;border-radius:12px;background:var(--bg);vertical-align:top}' +
@@ -195,16 +199,22 @@
     sp.forEach(function (s, n) {
       var k = s.getAttribute('data-i'); if (olingan[k]) return;
       var p = k.split('-'), f = soz(k), g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
+      /* «ҳарф|қолгани» — бошидаги وَ / فَـ ўз ма'носи билан алоҳида пиллада (09.12.2026, foydalanuvchi: «va mukofotlarda qo'shilib turibdi …
+         alohida qilsak yaxshiroq» → «vaning o'zini, faning o'zini ma'nolari bor … shu jumladagi ma'nosiga qarab qo'yish kerak»; docs/qoidalar/tarjima.md 4) */
+      var hv = null, ix = typeof g == 'string' ? g.indexOf('|') : -1;
+      if (ix > 0) { hv = g.slice(0, ix); g = g.slice(ix + 1) }
+      function ikki(h, r) { return '<i class="tjq">' + esc(h) + '</i><i class="tjq">' + r + '</i>' }
       if (g == '+') {
         var nx = sp[n + 1], nk = nx && nx.getAttribute('data-i'), np = nk && nk.split('-');
         if (!nx || np[0] != p[0] || nx.parentNode != s.parentNode) return;
         var ng = SZ[np[0]] && SZ[np[0]][+np[1]] != null ? SZ[np[0]][+np[1]] : (soz(nk)[3] || '').replace(/^!/, '');
         olingan[nk] = 1;
-        guruh([s, nx], bez(ng, nk, k));
+        if (hv != null) guruh([s, nx], ikki(hv, bez(ng, nk, k)), 'tjv');
+        else guruh([s, nx], bez(ng, nk, k));
         return;
       }
       if (!g) return;
-      var e = document.createElement('span'); e.className = 'tjg'; e.innerHTML = bez(g, k); s.appendChild(e);
+      var e = document.createElement('span'); e.className = 'tjg' + (hv != null ? ' tjv' : ''); e.innerHTML = hv != null ? ikki(hv, bez(g, k)) : bez(g, k); s.appendChild(e);
     });
     /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {

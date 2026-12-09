@@ -27,7 +27,7 @@ Qoidalar to'qnashsa: grammatikada — grammatika fayli; texnikada — `docs/texn
 ## Asosiy qoidalar
 - Javob o'zbekcha (lotin), qisqa. Sahifa ichidagi matn kirilcha. Arabcha matn doim to'liq harakat bilan.
 - Chatda qator arabcha so'z bilan boshlanmaydi; arabcha va o'zbekcha bitta jumlada aralashmaydi.
-- Savol berilsa — faqat javob. Ish **«qil»** deyilgandan keyin. Pullik xizmatlar (ElevenLabs, Adobe) — ruxsat bilan (dars raqami ovozi va yangi darsning Eshitish ovozi — doimiy ruxsat, `yangi-dars` 3-qadamida narxi aytiladi).
+- Savol berilsa — faqat javob. Ish **«qil»** deyilgandan keyin. Ko'rinishga oid har o'zgarish — **avval maket** («Ҳозир / Янги» rasmi, `src/build/maket.py`, `maket` skilli), ish faqat «бўлади» deyilgandan keyin (09.12.2026, foydalanuvchi: «buni qat'iy eslab qol»; `docs/texnik/09-tekshirish.md`). Pullik xizmatlar (ElevenLabs, Adobe) — ruxsat bilan (dars raqami ovozi va yangi darsning Eshitish ovozi — doimiy ruxsat, `yangi-dars` 3-qadamida narxi aytiladi).
 - Foydalanuvchi aytgan yo'ldan yaxshiroq yo'l bo'lsa — bajarishdan oldin o'zing qisqa taklif qil (qaror unda).
 - Kredit tejash: keraksiz tool ishlatma; sahifani qayta yasama — faqat kerakli joyini o'zgartir; sinov avval bitta darsda.
 - Dars hujjati va o'z audiosi — asosiy manba; hujjatda yo'q narsa mashhur kitoblardan, to'qilmaydi; tashqaridan olingani faqat chatda aytiladi.

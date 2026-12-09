@@ -100,3 +100,4 @@ re:o'zbekchada aytilmaydigan yashirin so'z \(كَائِنٌ	docs/qoidalar/tarjim
 re:atf و — («ва мукофот»|«ва …»|so'z bilan birga)	tarjima.md 4: so'z boshidagi وَ / فَـ — alohida pillada, «ҳарф|қолгани» (09.12.2026)
 «мавжуд» ma'nosi boshqa so'z tagida turgan bo'lsa ham bo'sh	tarjima.md 4 «Umumiy borliq»: xabar — «(бор)» / «(мавжуд)», هُنَاكَ — «у ерда» (09.12.2026)
 re:o'ngda harf ma'nosi \(harf tagida\), chapda|arabcha o'ngga tekis, harf pillasi harf tagida	tarjima.md 4: harf va qolgani — ikki ustun, har pilla o'z bo'lagi tagida (tekis, 09.12.2026)
+re:Sifatli va izofali birikma — bitta pilla|sifatli/izofali birikma bitta pillada \(`bp`\)|`bp` \(ixtiyoriy	tarjima.md 4 «O'zbekcha tartibi — bosganda»: birlashtirilgan pilla yo'q, hamma guruh bosganda (09.12.2026)

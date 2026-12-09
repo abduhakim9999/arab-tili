@@ -70,10 +70,10 @@
     '#tx.tartib:not(.hidetr) .tjtgl{display:block;position:relative;height:8px;margin-bottom:-1px}' +
     '.tjtgk.on>.tjtgl::before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:6px;border:1.5px solid var(--mu);border-bottom:0;border-radius:6px 6px 0 0;opacity:.6}' +
     '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:13;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:4px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
-    /* guruh pillasi (jar va majrur, bitta pilla) so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
+    /* jar va majrur pillasi so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
     '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
-    /* 2) guruh (bitta pilla, jar va majrur) ichidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pastki kartada) */
+    /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pastki kartada) */
     '#tx.tartib:not(.hidetr) .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
     '#tx.tartib:not(.hidetr) .q3.tjvh.tjvk::after,#tx.tartib:not(.hidetr) .q3.tjvk2::before{content:"\\0640"}' +
@@ -229,20 +229,6 @@
     }
     if (tur == 'sx') sxJoy();   /* guruhlashdan oldin — jar harfi va majrur bir bo'lakda qoladi */
     var sp = [].slice.call(tx.querySelectorAll('.ws span[data-i]')), olingan = {};
-    /* sifatli / izofali birikma — bitta pilla, o'zbekcha tartibda (BP: {"gap": [[boshi, oxiri, "ҳарф|ма'но" yoki "ма'но"]]}; 09.12.2026, foydalanuvchi:
-       «Sifatlarni bittada ko'rsatsa bo'lmaydimi, xalqaro alohida, mashhur alohida va shu kabi joylarda?» → «Qil»). Jar guruhi kabi: so'zlar .tjj ichida
-       (ranglari, bosish — o'z holicha), tagida bitta .tjg2; boshida وَ / فَـ bo'lsa — «ҳарф|…» ikki pilla (.tjv, tekis()) */
-    Object.keys(BP).forEach(function (L) {
-      (BP[L] || []).forEach(function (g) {
-        var n = [], ok = true;
-        for (var i = g[0]; i <= g[1]; i++) { var e = tx.querySelector('.ws span[data-i="' + L + '-' + i + '"]'); if (!e || olingan[L + '-' + i]) ok = false; else n.push(e) }
-        if (!ok || !n.length || n.some(function (e, j) { return j && (e.parentNode !== n[0].parentNode || e.previousElementSibling !== n[j - 1]) })) return;
-        n.forEach(function (e) { olingan[e.getAttribute('data-i')] = 1 });
-        var t = String(g[2]), ix = t.indexOf('|');
-        if (ix > 0) guruh(n, '<i class="tjq">' + esc(t.slice(0, ix)) + '</i><i class="tjq">' + esc(t.slice(ix + 1)) + '</i>', 'tjbp tjv');
-        else guruh(n, esc(t), 'tjbp');
-      });
-    });
     sp.forEach(function (s, n) {
       var k = s.getAttribute('data-i'); if (olingan[k]) return;
       var p = k.split('-'), f = soz(k), g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
@@ -294,16 +280,14 @@
     var ml0 = parseFloat(getComputedStyle(h).marginLeft) || 0, n0 = Math.max(0, hr.left - ml0 - R),
       gp = parseFloat(getComputedStyle(c[0].parentNode).columnGap) || 4,
       wH = hr.width, wR = R - L, W1 = Math.max(wH, en(c[0])), W2 = Math.max(wR, en(c[1])),
-      /* bitta pillali birikmada (.tjbp) qolgani o'z ustunining boshidan (o'ngdan) — pilla arabchadan ancha uzun bo'lsa harf bilan so'z orasi ochilib
-         ketmasin, uzun pilla chapga chiqib tursin (09.12.2026, foydalanuvchi skrinshoti: وَجَوَائِزُ … — «Ko'rib chiqib tuzat») */
-      mr = (W1 - wH) / 2, ml = Math.max(0, mr + gp + (u.classList.contains('tjbp') ? 0 : (W2 - wR) / 2) - n0), o = false;
+      mr = (W1 - wH) / 2, ml = Math.max(0, mr + gp + (W2 - wR) / 2 - n0), o = false;
     function qy(e, k, v) { v = v.toFixed(1) + 'px'; if (e.style.getPropertyValue(k) != v) { e.style.setProperty(k, v); o = true } }
     qy(h, '--tjmr', mr); qy(h, '--tjml', ml); qy(c[0], '--tjw', W1); qy(c[1], '--tjw', W2);
     return o;
   }
   /* teskari guruh (TG: {"gap": [[boshi, oxiri, "o'zbekcha tartibi"(, "h" — oldidagi yashirin so'z ham)]]}) — guruh birliklari (.ws ning bevosita bolalari: so'z yoki .tjj) bitta o'ramda
      (.tjtgk > .tjtgl (qavs, ustida), .tjtgr), o'zbekcha tartibi — .tjtgt (pastda, bitta); guruhdagi so'z bosilganda (tarkib3 dagidek: shu so'z yana bosilsa — yopiladi) .tjtgk.on */
-  var BP = window.BP || {}, TG = window.TG || {}, tgA = null, tgT = 0, tgMO = window.MutationObserver ? new MutationObserver(function () {
+  var TG = window.TG || {}, tgA = null, tgT = 0, tgMO = window.MutationObserver ? new MutationObserver(function () {
     if (tgA && !tgA.classList.contains('t3f')) tgYop();   /* tarkib3 belgini tozaladi (clr: bo'sh joy, relayout …) — birga yopiladi */
   }) : null;
   function tgQoy() {
@@ -332,8 +316,8 @@
     [].forEach.call(tx.querySelectorAll('.tjj.tjbon'), function (o) { o.classList.remove('tjbon') });
     tgA = null; if (tgMO) tgMO.disconnect();
   }
-  /* guruh pillasidagi (bitta pilla .tjbp, jar va majrur .tjj) so'zning o'z ma'nosi — SZ dan; jar harfi («+») — keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» (09.12.2026, foydalanuvchi:
-     bitta pillada qaysi so'z «халқаро», qaysi «машҳур» ekani ko'rinmaydi → so'z bosilsa pastdagi kartada «СЎЗ» → «Qilchi bir ko'ray») */
+  /* jar va majrur pillasidagi (.tjj) so'z bosilsa — pastdagi kartada «СЎЗ» va uning o'z ma'nosi (pilla xiralashadi; 09.12.2026): SZ dan; jar harfi («+») —
+     keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» */
   function tgSoz(t) {
     var p = (t.getAttribute('data-i') || '').split('-'), z = SZ[p[0]] || [], i = +p[1], m = String(z[i] || ''), h = '';
     if (m.indexOf('|') > 0) { h = m.slice(0, m.indexOf('|')); m = m.slice(m.indexOf('|') + 1) }
@@ -373,7 +357,7 @@
     var t = ev.target.closest('.ws span.t3h') || ev.target.closest('.ws span[data-i]');
     if (t && t === tgA) { if (Date.now() - tgT > 300) tgYop(); return }
     tgYop();
-    var k = t && t.closest('.tjtgk'), bp = t && t.matches('span[data-i]') && t.closest('.tjj:not(.tjh)');   /* bitta pilla yoki jar va majrur */
+    var k = t && t.closest('.tjtgk'), bp = t && t.matches('span[data-i]') && t.closest('.tjj:not(.tjh)');   /* jar va majrur pillasi */
     if (k || bp) tgOch(k, bp, t); else if (t) { tgA = t; tgT = Date.now() }
     if (t) tgKey(t);
   }, true);

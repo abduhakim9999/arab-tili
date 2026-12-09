@@ -60,8 +60,11 @@
     /* 2-qavat */
     '.t3k{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}' +
     /* yorliq — ramka tepasidagi kichik til; qatorlar orasida unga joy (row-gap) */
-    '.t3c{position:absolute;z-index:4;transform:translateX(-50%);font:700 10px/1 system-ui,sans-serif;letter-spacing:.01em;color:var(--bg);border-radius:5px 5px 0 0;padding:2px 6px 1px;white-space:nowrap;pointer-events:none}' +
-    '.t3c.t3cb{border-radius:0 0 5px 5px;padding:1px 6px 2px}' +
+    '.t3c{position:absolute;z-index:4;transform:translateX(-50%);font:600 9px/1.05 system-ui,sans-serif;letter-spacing:0;color:var(--bg);border-radius:4px 4px 0 0;padding:1px 4px 0;white-space:nowrap;pointer-events:none}' +
+    '.t3c.t3cb{border-radius:0 0 4px 4px;padding:0 4px 1px}' +
+    /* «Таркиб»да bosilgan so'zga yashil fon yo'q — ramka, nom va sim yetarli; fon so'z qutisiga yoyilib, ramkadan chiqib «surkalgan» ko'rinardi
+       (09.12.2026, foydalanuvchi: «orqadagi yashil surkalib ketgan menimcha kerakmas endi bu bo'limda» → «Ha, shunday qil»); o'qilayotgan so'z (.pl) — avvalgidek */
+    '#tx.tartib .ws span.on:not(.pl){background:transparent!important}' +
     '.t3c .ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:13px;line-height:1;font-weight:400;margin-left:2px;display:inline}' +
     '#tx.tartib .ws{row-gap:8px}' +
     '#tx.tartib.nv .ln.t3dim .ws span[data-i]:not(.t3f),#tx.tartib.nv .ln.t3dim .ws span.t3h:not(.t3f){opacity:.32;transition:opacity .15s}' +

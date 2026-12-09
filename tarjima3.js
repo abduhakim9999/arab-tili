@@ -41,7 +41,6 @@
     '#tx.tartib .ln .tr,#tx.tartib .sx{display:none!important}' +
     /* tugmalar: o'ngdan chapga — Ҳаракат · Таржима ‖ Таркиб; «Таркиб» oldida ajratgich (07.12.2026, foydalanuvchi: «faqat o'ngdan chapga») */
     '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
-    '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:inherit}' +
     /* yashirin so'z qatorda yolg'iz qolsa ham ramkasi to'liq bo'yda (09.12.2026, foydalanuvchi: «Kainatun g'alati bo'lib qolgan» — guruh qatorni to'ldirib,
        كَائِنَةٌ yolg'iz qolganda t3r ramkasi (inset 6px) yassi bo'lardi) */
@@ -70,9 +69,7 @@
     '.tjtgt{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:15;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:4px 12px;border:1.5px solid var(--ac);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
     /* jar va majrur pillasi so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
-    /* belgilangan so'z foni — faqat arabchasi ostida, o'zbekchasi ustida emas (ramka ham faqat arabchani o'raydi; 09.12.2026, foydalanuvchi: «Nega g'alati» → «Ha») */
-    '#tx.tartib.nv:not(.hidetr) .ws span[data-i].on{background:transparent!important}' +
-    '#tx.tartib.nv:not(.hidetr) .ws span[data-i].on>span.q3{background:var(--plw,rgba(15,122,79,.17))!important;border-radius:7px!important;box-shadow:0 0 0 3px var(--plw,rgba(15,122,79,.17))}' +
+    /* belgilangan so'z foni «Таркиб»da yo'q (09.12.2026 kech; avval — faqat arabchasi ostida, ramkadan chiqib turardi) — tarkib3.js «#tx.tartib .ws span.on» */
     /* boshqa so'zlar xiralashganda ularning jar-majrur pillasi ham xiralashadi va tarkib3 simi ostida qoladi (sim xira so'zlar ustidan o'tadi, 09.12.2026) */
     '#tx.tartib:not(.hidetr) .ln.t3dim .tjj:not(.tjh):not(.tjbon):not(.tjtgon):not(.t3fj)>.tjg2{opacity:.32;z-index:2}' +
     '.tjtgt.on{display:block}.tjtgt::after{content:"";position:absolute;left:var(--tja,50%);bottom:-6px;width:9px;height:9px;background:var(--cd);border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg)}.tjtgt.tjpas::after{bottom:auto;top:-6px;border-width:1.5px 0 0 1.5px}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
@@ -104,7 +101,9 @@
     tt.onclick = null; tt.removeAttribute('onclick');
     var tm = null, lp = false, x0 = 0, y0 = 0;
     var bekor = function () { if (tm) { clearTimeout(tm); tm = null } };
-    tt.addEventListener('pointerdown', function (e) { lp = false; x0 = e.clientX; y0 = e.clientY; bekor(); tm = setTimeout(function () { tm = null; lp = true; och() }, 450) });
+    /* «Таркиб»да ro'yxat yo'q — u yerda «Таржима» faqat so'z ma'nolarini yoqadi/o'chiradi, Синхрон/Маъноси yo'q: bosib turish oddiy bosishdek
+       (09.12.2026, foydalanuvchi: «tarjima joyida bosib tursa Sinxron va ma'nosi degan joyga chiqyapti. Tarkibda bu narsa yo'q-ku» → «yechim qil») */
+    tt.addEventListener('pointerdown', function (e) { lp = false; x0 = e.clientX; y0 = e.clientY; bekor(); if (tx.classList.contains('tartib')) return; tm = setTimeout(function () { tm = null; lp = true; och() }, 450) });
     tt.addEventListener('pointermove', function (e) { if (tm && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) bekor() });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { tt.addEventListener(n, bekor) });
     tt.addEventListener('contextmenu', function (e) { e.preventDefault() });
@@ -116,7 +115,6 @@
   function och() {
     yop();
     pop = document.createElement('div'); pop.className = 'tjp'; pop.setAttribute('role', 'menu');
-    if (tx.classList.contains('tartib')) pop.insertAdjacentHTML('beforeend', '<div class="tjp-iz">«Таркиб» ёқиқ: таржима сўзлар тагида. Гап таржимаси — «Таркиб» ўчганда.</div>');
     TUR.forEach(function (b) {
       var e = document.createElement('button'); e.type = 'button'; e.setAttribute('role', 'menuitem');
       e.className = b[0] == tur ? 'on' : '';

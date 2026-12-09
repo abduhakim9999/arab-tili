@@ -112,3 +112,5 @@ re:зоида жар ҳарфи \| بِـ \(أَنَا بِخَيْرٍ\)|Zoida 
 re:1-dars lug'atida بِ — «маъносиз	lugat: بِخَيْرٍ dagi بِ — «...билан (жар ҳарфи)» (09.12.2026); «маъносиз (зоида жар ҳарфи)» faqat بِحَسْبِ (73)
 guruh qatori biroz pastga suriladi	tarjima.md 4 «O'zbekcha tartibi»: karta so'zlarni surmaydi, xira qator ustida suzib turadi (09.12.2026)
 re:margin-top.{0,40}(karta balandligi|TGM)	texnik/26-tarjima-korinish.md 2a: tgJoy — A/B joy, so'zlar surilmaydi (09.12.2026)
+Таркибda ham bosilgan so'z tarjimadagi jufti kabi och yashil fonda	tarkib-korinishi.md: Таркибda bosilgan so'z foni yo'q (09.12.2026 kech)
+Yashil belgi foni ham faqat arabcha ostida	tarkib-korinishi.md: Таркибda bosilgan so'z foni yo'q (09.12.2026 kech)

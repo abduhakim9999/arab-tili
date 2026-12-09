@@ -24,6 +24,9 @@ for TRY in 1 2 3; do
   git sparse-checkout add docs align src/build data >/dev/null 2>&1 || true
   # data/ (lug'at, mashq, qoida — ilova va «Такрорлаш» o'qiydi) dars sahifalariga mos bo'lsin — docs/texnik.md 14
   if [ -f src/build/tekshir_data.py ] && [ -d data ]; then python3 src/build/tekshir_data.py || { echo "TO'XTA: data/ eskirgan yoki buzilgan"; exit 5; }; fi
+  # dars ma'lumoti mosligi (09.12.2026, foydalanuvchi: «Bundan keyin hato bo'lmasin»): TKG/TKT generatorga mos, qatorli ma'lumot siljimagan
+  # (70-dars, 08.12.2026: gaplar olib tashlanganda TKG/TKT eski qolib, 7–17-gaplarda boshqa gapning ramkasi chiqqan) — docs/texnik/09-tekshirish.md
+  if [ -f src/build/tkg_tekshir.py ]; then TK=$(python3 src/build/tkg_tekshir.py 2>&1) || { printf '%s\n' "$TK" | grep -v ': mos$'; echo "TO'XTA: dars ma'lumoti mos emas — python3 src/build/tkg_tekshir.py NN (TKG/TKT farqi bo'lsa --yoz)"; exit 9; }; fi
   # «Йўл» tugunlaridagi dars ikonkalari bosh sahifadagi ICO dan (docs/texnik.md 15) — har joylashda yangilanadi
   if [ -f src/build/ikonka.py ]; then python3 src/build/ikonka.py >/dev/null || { echo "TO'XTA: ikonka.py ishlamadi"; exit 6; }; fi
   # Ruscha versiya (docs/texnik.md 12): kod bitta — o'zbekcha dars yoki umumiy kod o'zgarsa, ruschasi ham o'zgaradi.

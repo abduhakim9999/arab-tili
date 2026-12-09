@@ -43,6 +43,8 @@
     '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:inherit}' +
+    /* ma'nosiz yashirin so'z (كَائِنٌ) tagida bo'sh pilla ko'rinmasin — joyi qoladi (09.12.2026, foydalanuvchi) */
+    '.tjj.tjbo>.tjg2{background:none!important}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     /* blok — o'ng chetdan tekis (arabcha ham, o'zbekcha ham), och fonli oyna (08.12.2026, foydalanuvchi: «harflar o'ngga chapga surilib ketishini to'g'rilasa … oyna ichiga olib qo'ysa» → «Qil») */
     '.sxk{display:inline-flex;flex-direction:column;align-items:flex-start;max-width:100%;margin:0 0 8px 8px;padding:2px 10px 6px;border-radius:12px;background:var(--bg);vertical-align:top}' +
@@ -196,7 +198,7 @@
     });
     /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {
-      var m = YASH[plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, '')]; guruh([h], m ? esc(m) : '&nbsp;', 'tjh');
+      var m = YASH[plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, '')]; guruh([h], m ? esc(m) : '&nbsp;', m ? 'tjh' : 'tjh tjbo');
     });
     rang();
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);

@@ -7,4 +7,5 @@ Oxirgi joylash: v393 · 09.12.2026 10:40 · tayyor 59979e6d7ac003729c96f53730f80
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| tarkib-yopish | ishda | 09.12.2026 10:47 | Таркиб: belgilangan so'zni yana bossa belgi o'chadi | tarkib3.js | — |
 | mahzuf-oyna | joylandi v393 | 09.12.2026 10:40 | So'z oynasi: alohida jar harfida mutaalliq, mahzuf so'z (كَائِنٌ) bosiladi va oynasi ochiladi | tarkib3.js, tarjima3.js | o'zbekcha kitob iborasi qo'shilmoqda; 70-dars TKG/TKT, tekshiruv skripti; tekshiruv joylashga |

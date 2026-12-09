@@ -56,6 +56,7 @@
     /* 2-qavat */
     '.t3k{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}' +
     '.t3c{position:absolute;z-index:4;transform:translateX(-50%);font:600 11px/1 system-ui,sans-serif;color:var(--bg);border-radius:999px;padding:4px 8px;white-space:nowrap;pointer-events:none}' +
+    '.t3c.t3la,.t3c.t3lb,.t3c.t3lc{font-size:10.5px;padding:3px 7px}.t3c.t3lc{border-radius:7px 7px 0 0;padding:3px 8px 2px}.t3c.t3lb{box-shadow:0 0 0 2px var(--cd,#fff)}' +
     '.t3c .ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:15px;font-weight:400;margin-left:2px;display:inline}' +
     '#tx.tartib.nv .ln.t3dim .ws span[data-i]:not(.t3f),#tx.tartib.nv .ln.t3dim .ws span.t3h:not(.t3f){opacity:.32;transition:opacity .15s}' +
     /* belgilar qatori (A variant) */
@@ -527,6 +528,14 @@
 
   /* ===================== 2-qavat: chizish ===================== */
   var YS = null, YC = null, YX = [], YF = [], YN = 0;
+  var LV = (location.search.match(/[?&]lv=([abc])/) || [])[1] || '';   /* SINOV: yorliq joyi varianti */
+  /* yorliq o'z ramkasiga yopishgan: a — ramka ostida (sim yorliq ostidan davom etadi), b — ramka yuqori chizig'i ustida, c — ramka tepasida til */
+  function lvPos(d, F) {
+    var w = d.offsetWidth, hh = d.offsetHeight, W = F.R - F.L;
+    if (LV == 'a') return [(F.L + F.R) / 2, F.B + 2];
+    if (LV == 'b') return [w + 16 <= W ? F.R - 8 - w / 2 : (F.L + F.R) / 2, F.T - hh / 2];
+    return [w <= W + 2 ? F.R + 1 - w / 2 : (F.L + F.R) / 2, F.T - hh + 1];
+  }
   function ykI() {
     if (YS && YS.parentNode === tx) return;
     YS = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); YS.setAttribute('class', 't3k'); tx.appendChild(YS);
@@ -617,6 +626,7 @@
     if (inFr) fc = frC(src[0]); /* butun bo'lak doimiy ramkada — uning rangi */
     var sf = inFr || !RS.length ? 0 : ins ? 6 : 3, so = inFr || !RS.length ? 0 : ins ? -2 : 3;
     var fx = (pk.l + pk.r) / 2 - c.left, fb = pk.b - c.top - sf, ft = pk.t - c.top + sf, ly = fb + 6, h = '';
+    var FS = { L: pk.l - c.left - so, R: pk.r - c.left + so, T: ft, B: fb };
     if (!inFr && RS.length) { var RR = rows(RS); yzX(RS, RR); h += pieces(RR, c, fc, ins) } /* ramka chizig'i yashirin zamir ustidan o'tmasin (19.11.2026, foydalanuvchi) */
     var XT = null, XB = null, LS = [];
     /* so'zlar guruhi nishon bo'lsa — uning sim tomonidagi qatordagi qutisi */
@@ -630,7 +640,8 @@
         var tq = TG ? gBox(TG) : yzB(te, frT(te, rel));
         if (TG) h += pieces(rows(TG), c, cc, false);
         else if (!inS && !te.classList.contains('t3h') && !(tr && rel.tl)) h += rect({ l: tq.left, r: tq.right, t: tq.top, b: tq.bottom }, c, cc, false, tr);
-        if (rel.tl && rel.tl[ti]) LS.push([rel.tl[ti], (tq.left + tq.right) / 2 - c.left, tq.bottom - c.top + 4, cc]);
+        var g0 = te.classList.contains('t3h') && !tr, qo = TG ? 3 : g0 ? 0 : tr ? -2 : 3, qv = TG ? 3 : g0 ? 0 : tr ? 6 : 3;
+        if (rel.tl && rel.tl[ti]) LS.push([rel.tl[ti], (tq.left + tq.right) / 2 - c.left, tq.bottom - c.top + 4, cc, null, '', 0, { L: tq.left - c.left - qo, R: tq.right - c.left + qo, T: tq.top - c.top + qv, B: tq.bottom - c.top - qv }]);
         if (inS) return;
       }
       if (te.closest('.ln') !== ln) {
@@ -655,7 +666,7 @@
       var gh0 = te.classList.contains('t3h') && !tr, b = TG ? gBox(TG) : yzB(te, frT(te, rel)), tf = gh0 || (tr && rel.tl) ? 0 : tr ? 6 : 3, to = gh0 || (tr && rel.tl) ? 0 : tr ? -2 : 3, tx2 = (b.left + b.right) / 2 - c.left,
         tb = b.bottom - c.top - tf, tt = b.top - c.top + tf, id = 't3g' + (YN++), P, y0, y9;
       var same = Math.abs((pk.t + pk.b) - (b.top + b.bottom)) < 40;
-      if (same) { var yb = Math.max(fb, tb) + 9; P = [[fx, fb], [fx, yb], [tx2, yb], [tx2, tb]]; y0 = fb; y9 = tb; ly = Math.max(ly, yb + 4) }
+      if (same) { var yb = Math.max(fb, tb) + (LV == 'a' && (rel.lab || rel.tl) ? 26 : 9); P = [[fx, fb], [fx, yb], [tx2, yb], [tx2, tb]]; y0 = fb; y9 = tb; ly = Math.max(ly, yb + 4) }
       else if (b.top < pk.t) { var ym = (ft + tb) / 2; P = [[fx, ft], [fx, ym], [tx2, ym], [tx2, tb]]; y0 = ft; y9 = tb }
       else { var ym2 = (fb + tt) / 2; P = [[fx, fb], [fx, ym2], [tx2, ym2], [tx2, tt]]; y0 = fb; y9 = tt }
       h += '<defs><linearGradient id="' + id + '" gradientUnits="userSpaceOnUse" x1="' + fx + '" y1="' + y0 + '" x2="' + tx2 + '" y2="' + y9 + '"><stop offset="0" stop-color="' + fc + '"/><stop offset=".45" stop-color="' + fc + '"/><stop offset=".55" stop-color="' + cc + '"/><stop offset="1" stop-color="' + cc + '"/></linearGradient></defs>' +
@@ -665,7 +676,8 @@
     if (rel.lab) {
       if (XT) { YC.innerHTML = esc(rel.lab) + ' ' + (XT.up ? '↑' : '↓') + ' <b class="ar">' + esc(XT.x) + '</b>'; YC.t3 = XT.e; YC.style.pointerEvents = 'auto'; YC.style.cursor = 'pointer' }
       else { YC.textContent = rel.lab; YC.t3 = null; YC.style.pointerEvents = 'none' }
-      YC.style.background = fc; YC.hidden = false; var lw = YC.offsetWidth / 2; YC.style.left = Math.min(Math.max(fx, lw + 4), c.width - lw - 4) + 'px'; YC.style.top = ly + 'px';
+      YC.style.background = fc; YC.hidden = false; YC.className = 't3c' + (LV ? ' t3l' + LV : ''); YC.t3x = LV && LV != 'a' ? 1 : 0;
+      var lw = YC.offsetWidth / 2, lp = LV ? lvPos(YC, FS) : [fx, ly]; YC.style.left = Math.min(Math.max(lp[0], lw + 4), c.width - lw - 4) + 'px'; YC.style.top = lp[1] + 'px';
     }
     /* nishon yorliqlari: chiziqlar ostida; bir-biriga tegsa — yonga (sig'masa — pastga) */
     var placed = YC.hidden ? [] : [YC.getBoundingClientRect()];
@@ -673,13 +685,14 @@
       var d = document.createElement('div'); d.className = 't3c'; d.style.background = sp[3]; tx.appendChild(d); YX.push(d);
       if (sp[6]) d.t3x = 1;
       if (sp[4]) { d.innerHTML = esc(sp[0]) + ' <b class="ar">' + esc(sp[5]) + '</b>'; d.t3 = sp[4]; d.style.pointerEvents = 'auto'; d.style.cursor = 'pointer' } else d.textContent = sp[0];
+      if (LV && sp[7]) { d.className += ' t3l' + LV; if (LV != 'a') d.t3x = 1; var lp = lvPos(d, sp[7]); sp[1] = lp[0]; sp[2] = lp[1]; sp[6] = 3 }
       var w = d.offsetWidth / 2, x = Math.min(Math.max(sp[6] == 2 ? sp[1] - w - 8 : sp[1], w + 4), c.width - w - 4), y = sp[6] ? sp[2] : Math.max(sp[2], ly);
       d.style.left = x + 'px'; d.style.top = y + 'px';
       for (var t = 0; t < 6; t++) {
         var r = d.getBoundingClientRect(), hit = placed.filter(function (p) { return r.left < p.right + 4 && p.left < r.right + 4 && r.top < p.bottom && p.top < r.bottom })[0];
         if (!hit) break;
         var nx = (r.left + r.right) / 2 < (hit.left + hit.right) / 2 ? hit.left - c.left - 6 - w : hit.right - c.left + 6 + w;
-        if (nx - w < 4 || nx + w > c.width - 4) { y = hit.bottom - c.top + 4; d.style.top = y + 'px' } else { x = nx; d.style.left = x + 'px' }
+        if (nx - w < 4 || nx + w > c.width - 4) { y = LV && LV != 'a' && sp[7] ? hit.top - c.top - (r.bottom - r.top) - 3 : hit.bottom - c.top + 4; d.style.top = y + 'px' } else { x = nx; d.style.left = x + 'px' }
       }
       placed.push(d.getBoundingClientRect());
     });

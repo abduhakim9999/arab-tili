@@ -58,24 +58,20 @@
        «va dan keyingi ma'nosi surilib ketgan … vaning tagida o'ziniki, undan keyingisiniki o'zini tagida bo'lishi kerak» → «Hammasini to'g'irla») */
     '#tx.tartib:not(.hidetr) .q3.tjvh{margin-right:var(--tjmr,0px);margin-left:var(--tjml,4px)}' +
     '#tx.tartib:not(.hidetr) .tjv .tjq{box-sizing:border-box;min-width:var(--tjw,0px);text-align:center}' +
-    /* teskari o'qiladigan guruh — guruhdagi so'z bosilganda guruh ustida qavs va pastda o'zbekcha tartibi (TG; 09.12.2026, foydalanuvchi: «ba'zi so'zlarni
+    /* teskari o'qiladigan guruh — guruhdagi so'z bosilganda o'zbekcha tartibi guruh yonida, kartada (TG; 09.12.2026, foydalanuvchi: «ba'zi so'zlarni
        teskari o'qish kerak o'zbekchada to'g'ri chiqish uchun» → raqamsiz → «O'zi bosganda mutaalliq chiqadi-ku, o'shanda chiqadigan qilsa» → «Qil»).
        So'zlar o'ramsiz, odatdagidek oqadi (o'ram guruhni bo'linmas qilib, yonida bo'sh joy qolsa ham keyingi so'zlarni pastga tushirardi — foydalanuvchi:
-       «Nega ba'zi joylari bo'sh bo'lsa ham keyingi qatorga tushgan»); qavs — har qatordagi bo'lagi ustida alohida (.tjtgo, .ln ichida, o'lchab);
-       qatorlar orasida qavs uchun joy (row-gap) doim bor — bosganda sakramaydi. Pastdagi karta — matn ustida chiqsa tarkib3 sim va yorliqlarini yopardi */
-    '#tx.tj-tg.tartib:not(.hidetr) .ws{row-gap:9px}' +
-    '.tjtgo{position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none;z-index:2}' +
-    '.tjtgs{position:absolute;height:6px;border:2px solid var(--ac);border-bottom:0;border-radius:6px 6px 0 0;box-sizing:border-box}' +
-    /* guruh ochiq — e'tibor shunga: guruh so'zlari tarkib3 xiraligidan chiqadi, boshqa gaplar xiralashadi, karta yashil chegarali (09.12.2026, foydalanuvchi:
-       «O'zbekcha tartibdagi chiqyapti, lekin e'tibor berilmayapti, orqa fondagilar xiralashib turishi kerak») */
+       «Nega ba'zi joylari bo'sh bo'lsa ham keyingi qatorga tushgan»). Qavs yo'q — hamma narsa xiralashadi, guruhning o'zi ajralib turadi; karta — guruh
+       ustida, tarkib3 sim va yorliqlariga tegmaydigan joyda (09.12.2026, foydalanuvchi: «Qoidalar degan joyi ham yonib turibdi … xiralashsa»,
+       «aynan o'sha so'zga yaqin joyda tursa, tushunarliroq», «yashil chizig'ing kerak bo'lmaydi») */
     '#tx.tartib.nv .ln.t3dim .ws span[data-i].tjtgon:not(.t3f),#tx.tartib.nv .ln.t3dim .ws .tjtgon span[data-i]:not(.t3f),#tx.tartib.nv .ln.t3dim .ws .tjtgon span.t3h:not(.t3f),#tx.tartib.nv .ln.t3dim .ws .tjtgon span.t3h.t3r:not(.t3f){opacity:1}' +
     '#tx.tartib:not(.hidetr) .tjj.tjtgon.tjbon>.tjg2{opacity:.82!important}' +
-    '#tx.tjtg-on .ln:not(.tjtg-ln){opacity:.3;transition:opacity .15s}' +
-    '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:15;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:4px 12px;border:1.5px solid var(--ac);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
+    '#tx.tjtg-on>.ln:not(.tjtg-ln),#tx.tjtg-on>.svq,#tx.tjtg-on .tjtg-ln>.t3pl,#tx.tjtg-on .tjtg-ln .ck>:not(.r1):not(.tr),#tx.tjtg-on .tjtg-ln .r1>.sp{opacity:.3;transition:opacity .15s}' +
+    '.tjtgt{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:15;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:4px 12px;border:1.5px solid var(--ac);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
     /* jar va majrur pillasi so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
     '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
-    /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pastki kartada) */
+    /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pilla yonidagi kartada) */
     '#tx.tartib:not(.hidetr) .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
     '#tx.tartib:not(.hidetr) .q3.tjvh.tjvk::after,#tx.tartib:not(.hidetr) .q3.tjvk2::before{content:"\\0640"}' +
@@ -287,8 +283,8 @@
     return o;
   }
   /* teskari guruh (TG: {"gap": [[boshi, oxiri, "o'zbekcha tartibi"(, "h" — oldidagi yashirin so'z ham)]]}) — guruh birliklari (.ws ning bevosita bolalari:
-     so'z yoki .tjj) GR ro'yxatida; guruhdagi so'z bosilganda (tarkib3 dagidek: shu so'z yana bosilsa — yopiladi) birliklarga .tjtgon, ustida qavs, pastda karta */
-  var TG = window.TG || {}, GR = [], tgA = null, tgT = 0, tgMO = window.MutationObserver ? new MutationObserver(function () {
+     so'z yoki .tjj) GR ro'yxatida; guruhdagi so'z bosilganda (tarkib3 dagidek: shu so'z yana bosilsa — yopiladi) birliklarga .tjtgon, hamma narsa xiralashadi, guruh yonida karta */
+  var TG = window.TG || {}, GR = [], tgA = null, tgT = 0, tgU = null, tgMO = window.MutationObserver ? new MutationObserver(function () {
     if (tgA && !tgA.classList.contains('t3f')) tgYop();   /* tarkib3 belgini tozaladi (clr: bo'sh joy, relayout …) — birga yopiladi */
   }) : null;
   function tgQoy() {
@@ -309,31 +305,49 @@
     });
   }
   function tgTop(t) { for (var i = 0; i < GR.length; i++) if (GR[i].u.some(function (u) { return u === t || u.contains(t) })) return GR[i]; return null }
-  /* qavs: har qatordagi bo'lagi ustida (birliklar to'rtburchaklari qator bo'yicha) — .ln ichidagi .tjtgo ga, o'z boshlang'ich nuqtasidan o'lchab */
-  function tgQavs(k) {
-    if (!k.ln) return;
-    var o = document.createElement('div'); o.className = 'tjtgo'; k.ln.appendChild(o);
-    var or = o.getBoundingClientRect(), Q = [];
-    k.u.forEach(function (u) {
+  /* guruh (yoki pilla) birliklarining qatorlar bo'yicha qutilari — tx ga nisbatan */
+  function tgQ(U) {
+    var c = tx.getBoundingClientRect(), Q = [];
+    U.forEach(function (u) {
       var r = u.getBoundingClientRect(); if (!r.width) return;
       var q = null; Q.forEach(function (x) { if (Math.abs(x.t - r.top) < 12) q = x });
-      if (!q) Q.push(q = { t: r.top, l: r.left, r: r.right });
-      q.t = Math.min(q.t, r.top); q.l = Math.min(q.l, r.left); q.r = Math.max(q.r, r.right);
+      if (!q) Q.push(q = { t: r.top, b: r.bottom, l: r.left, r: r.right });
+      q.t = Math.min(q.t, r.top); q.b = Math.max(q.b, r.bottom); q.l = Math.min(q.l, r.left); q.r = Math.max(q.r, r.right);
     });
-    o.innerHTML = Q.map(function (q) {
-      return '<div class="tjtgs" style="left:' + (q.l - or.left + 2).toFixed(1) + 'px;top:' + (q.t - or.top - 8).toFixed(1) + 'px;width:' + Math.max(8, q.r - q.l - 4).toFixed(1) + 'px"></div>';
-    }).join('');
+    Q.forEach(function (q) { q.t -= c.top; q.b -= c.top; q.l -= c.left; q.r -= c.left });
+    return Q.sort(function (x, y) { return x.t - y.t });
+  }
+  /* karta guruh ustida; tarkib3 yorlig'i, simi yoki ramkasiga tegsa — undan yuqoriga; juda uzoqlashsa — guruh ostiga (yorliqlardan pastga) */
+  function tgJoy(U) {
+    if (!TGT || !TGT.classList.contains('on')) return;
+    var Q = tgQ(U); if (!Q.length) return;
+    var c = tx.getBoundingClientRect(), W = c.width, w = TGT.offsetWidth, H = TGT.offsetHeight, q0 = Q[0], qn = Q[Q.length - 1];
+    var x = Math.min(Math.max((q0.l + q0.r) / 2, w / 2 + 6), W - w / 2 - 6), x0 = x - w / 2, x1 = x + w / 2;
+    var O = [].map.call(tx.querySelectorAll('.t3c:not([hidden]),svg.t3k>path,svg.t3k>rect'), function (e) { var r = e.getBoundingClientRect(); return { t: r.top - c.top, b: r.bottom - c.top, l: r.left - c.left, r: r.right - c.left } })
+      .filter(function (o) { return o.b > o.t || o.r > o.l });
+    function tek(y) { return O.filter(function (o) { return o.l < x1 && x0 < o.r && o.t < y + H + 3 && y - 3 < o.b }) }
+    var y = q0.t - H - 4, n, k = 0;
+    while ((n = tek(y)).length && k++ < 8) y = Math.min.apply(null, n.map(function (o) { return o.t })) - H - 4;
+    if (q0.t - (y + H) > 60) {   /* yuqorida joy yo'q — pastga */
+      var y2 = qn.b + 4; k = 0;
+      while ((n = tek(y2)).length && k++ < 8) y2 = Math.max.apply(null, n.map(function (o) { return o.b })) + 4;
+      if (y2 - qn.b < q0.t - (y + H)) y = y2;
+    }
+    TGT.style.left = x + 'px'; TGT.style.top = y + 'px';
+    /* karta tepadagi yopishqoq qator ostida yoki guruh pastki tugmalar ortida qolsa — guruh ekran o'rtasiga suriladi */
+    var r = TGT.getBoundingClientRect(), lg = document.getElementById('lg'), top0 = lg && lg.getClientRects().length ? Math.max(0, lg.getBoundingClientRect().bottom) : 0,
+      bar = document.querySelector('.tgbar'), bot = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : innerHeight, ub = U[U.length - 1].getBoundingClientRect().bottom;
+    if (r.top < top0 + 6 || Math.max(r.bottom, ub) > bot - 6) U[0].scrollIntoView({ block: 'center', behavior: 'smooth' });
   }
   var TGT = null;
   function tgYop() {
-    [].forEach.call(tx.querySelectorAll('.tjtgo'), function (o) { o.remove() });
     [].forEach.call(tx.querySelectorAll('.tjtgon'), function (o) { o.classList.remove('tjtgon') });
     if (TGT) TGT.classList.remove('on');
     [].forEach.call(tx.querySelectorAll('.tjj.tjbon'), function (o) { o.classList.remove('tjbon') });
     tx.classList.remove('tjtg-on'); [].forEach.call(tx.querySelectorAll('.ln.tjtg-ln'), function (o) { o.classList.remove('tjtg-ln') });
-    tgA = null; if (tgMO) tgMO.disconnect();
+    tgA = null; tgU = null; if (tgMO) tgMO.disconnect();
   }
-  /* jar va majrur pillasidagi (.tjj) so'z bosilsa — pastdagi kartada uning o'z ma'nosi (pilla xiralashadi; 09.12.2026): SZ dan; jar harfi («+») —
+  /* jar va majrur pillasidagi (.tjj) so'z bosilsa — yonidagi kartada uning o'z ma'nosi (pilla xiralashadi; 09.12.2026): SZ dan; jar harfi («+») —
      keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» */
   function tgSoz(t) {
     var p = (t.getAttribute('data-i') || '').split('-'), z = SZ[p[0]] || [], i = +p[1], m = String(z[i] || ''), h = '';
@@ -343,28 +357,21 @@
     return m ? (h ? h + ' · ' : '') + m : '';
   }
   function tgOch(k, b, t) {
-    if (k) { k.u.forEach(function (u) { u.classList.add('tjtgon') }); tx.classList.add('tjtg-on'); if (k.ln) k.ln.classList.add('tjtg-ln'); tgQavs(k) }
+    if (k) { k.u.forEach(function (u) { u.classList.add('tjtgon') }); tx.classList.add('tjtg-on'); if (k.ln) k.ln.classList.add('tjtg-ln') }
     tgA = t; tgT = Date.now();
-    if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); document.body.appendChild(TGT) }
+    if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); tx.appendChild(TGT) }
     var h = '', m = b && !k ? tgSoz(t) : '';   /* ochiq guruh ichida pilla xiralashmaydi — ma'no o'z tagida ko'rinib turadi */
     if (m) h += '<div>' + esc(m) + '</div>';   /* «СЎЗ» yozuvi yo'q — karta shaklining o'zi ko'rsatib turadi (09.12.2026, foydalanuvchi: «so'z degani kerakmi o'zi») */
     if (k) h += '<div><i>ЎЗБЕКЧА</i>' + esc(k.t) + '</div>';
     if (!h) return;
-    TGT.innerHTML = h;
-    /* pastki tugmalar ustida — .tgbar bilan bir xil hisob (shell.css: bottom calc(var(--pbh) + 14px + safe-area)); innerHeight bilan hisoblash telefonda
-       (manzil qatori chiqib-yo'qolganda) kartani tugmalar ortiga tushirardi */
-    var bar = document.querySelector('.tgbar'), bh = bar && bar.getClientRects().length ? bar.offsetHeight : 0;
-    TGT.style.bottom = bh ? 'calc(var(--pbh, 0px) + env(safe-area-inset-bottom, 0px) + ' + (14 + bh + 8) + 'px)' : '24px';
-    TGT.classList.add('on');
-    /* karta bosilgan so'zni (guruhini) yopsa — sahifa so'zni o'rtaga suradi */
-    var el = b || t, r = el.getBoundingClientRect(), ct = TGT.getBoundingClientRect().top;
-    if (r.bottom > ct - 8) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    TGT.innerHTML = h; TGT.classList.add('on'); tgU = k ? k.u : [b];
   }
   /* bosishdan keyin (tarkib3 belgilagach): belgilangan so'z bor guruh pillalari xiralashadi; tarkib3 belgini tozalasa — hammasi yopiladi */
   function tgKey(t) {
     setTimeout(function () {
       if (tgA !== t) return;
       [].forEach.call(tx.querySelectorAll('.tjj:not(.tjh)'), function (g) { if (g.querySelector('.t3f')) g.classList.add('tjbon') });
+      if (tgU) tgJoy(tgU);   /* tarkib3 chizib bo'lgach — uning yorliq va simlarini chetlab */
       if (tgMO && t.classList.contains('t3f')) tgMO.observe(t, { attributes: true, attributeFilter: ['class'] });
     }, 0);
   }

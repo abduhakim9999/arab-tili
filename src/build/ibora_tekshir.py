@@ -23,8 +23,18 @@ def toza(g):   # sz va solishtirish uchun: {…} belgilari, (…) izohlari olina
     return re.sub(r'\s*\([^)]*\)', '', g).strip()
 
 
+def qosh(kut):
+    """«ҳарф|қолгани» (09.12.2026: و / فَـ alohida pillada) — lug'at/D qatoridagi qo'shma ko'rinishlari"""
+    if '|' not in kut:
+        return [kut]
+    h, _, r = kut.partition('|')
+    return [h + ' ' + r, r + ' ' + h]
+
+
 def mos(kut, bor, vav):
     """kut — ro'yxatdagi ma'no, bor — sahifadagi; vav — arabcha so'z و/ف bilan boshlanadimi"""
+    if '|' in kut:
+        return bor in qosh(kut)
     v = [bor] + ([bor[3:]] if vav and bor.startswith('ва ') else [])
     for b in v:
         if kut.startswith('*'):
@@ -83,6 +93,8 @@ def main():
                     s = SZ.get(str(gi))
                     if s and i + k < len(s) and s[i + k] != '+':
                         kt, bt = toza(kut), toza(s[i + k])
+                        if '|' in bt and '|' not in kt:   # «ҳарф|қолгани»: ibora so'zi harfsiz — qolgani solishtiriladi
+                            bt = bt.partition('|')[2] if vav else bt
                         if not (bt.endswith(' ' + kt[1:]) if kt.startswith('*') else (bt == kt or vav and bt == 'ва ' + kt)):
                             xato.append('%d-dars %d-gap «%s» → sz[%d]: «%s» (kerak: «%s»; sinxron/%d.json — qo\'lda)' % (d, gi, ib['ar'], i + k, s[i + k], kut, d))
         if tuzat and alm:

@@ -4,6 +4,9 @@
 Manba: src/build/sinxron/N.json — {"sx": {"gap": [[[so'z indekslari], "o'zbekcha bo'lak", "vazifasi"], ...]},
                                      "sz": {"gap": ["1-so'zning shu matndagi ma'nosi", ...]}}
                                      («+» — jar harfi: keyingi so'z bilan bitta karta, ma'nosi o'sha so'zda)
+                                     "ym": {"gap-o'rin": "(бор)"} — ixtiyoriy: yashirin so'z tagidagi ma'no
+                                     (o'rin — `T3.GH` dagi i, yashirin so'z qaysi so'zdan oldin turadi; '' — bo'sh;
+                                     umumiysi `tarjima3.js` `yashMano`da; 09.12.2026)
 Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
 
   python3 src/build/sinxron_tekshir.py 98          # faqat tekshiradi
@@ -11,12 +14,17 @@ Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
 
 Tekshiruv: bo'laklar gapning hamma so'zini tartib bilan, takrorsiz qamrab oladi; kamida 2 bo'lak;
 { } va [ ] juft; bo'sh matn yo'q; «sz» — har gapda so'zlar soniga teng, bo'sh ma'no yo'q
-(mazmuni — faqat matndagi bitta ma'no, lug'at ro'yxati emas: docs/qoidalar/tarjima.md 4).
+(mazmuni — faqat matndagi bitta ma'no, lug'at ro'yxati emas: docs/qoidalar/tarjima.md 4);
+imlo — «o'zak{qo'shimcha}» qo'shilgach to'g'ri so'z chiqsin (imlo_tekshir.py; 09.12.2026: «шу{дан}» → «шун{дан}»,
+docs/qoidalar/tarjima.md 5).
 """
 import json
 import re
 import sys
 import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imlo_tekshir import tekshir_matn  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -25,6 +33,13 @@ def d_sozlar(html):
     m = re.search(r'var D=\[\n(.*?)\n\];', html, re.S)
     rows = re.findall(r'\["([^"]*)",`([^`]*)`\]', m.group(1))
     return [len(ws.split('/')) for _, ws in rows]
+
+
+def d_arab(html):
+    """har gapning arabcha so'zlari (D 1-maydoni) — «ҳарф|қолгани» tekshiruvi uchun"""
+    m = re.search(r'var D=\[\n(.*?)\n\];', html, re.S)
+    rows = re.findall(r'\["([^"]*)",`([^`]*)`\]', m.group(1))
+    return [[w.split('|')[0] for w in ws.split('/')] for _, ws in rows]
 
 
 def tekshir(n, sx, uz):
@@ -48,17 +63,42 @@ def tekshir(n, sx, uz):
     return xato
 
 
-def tekshir_sz(sz, uz):
+def tekshir_sz(sz, uz, ar=None):
     xato = []
     for k, g in sz.items():
         i = int(k)
         if i >= len(uz) or len(g) != uz[i]:
             xato.append('sz %s: %d ma\'no, gapda %s so\'z' % (k, len(g), uz[i] if i < len(uz) else '?'))
-        for t in g:
+        for j, t in enumerate(g):
             if not t.strip():
                 xato.append('sz %s: bo\'sh ma\'no' % k)
-        if g and g[-1] == '+':
+            # «ҳарф|қолгани» — boshidagi وَ / فَـ alohida pillada (09.12.2026; docs/qoidalar/tarjima.md 4)
+            if '|' in t:
+                h, _, r = t.partition('|')
+                if not h.strip() or not r.strip() or '|' in r:
+                    xato.append('sz %s-%d: «ҳарф|қолгани» noto\'g\'ri — «%s»' % (k, j, t))
+                elif ar and i < len(ar) and j < len(ar[i]) and ar[i][j].lstrip('{')[:1] not in ('و', 'ف'):
+                    xato.append('sz %s-%d: «%s» — so\'z وَ / فَـ bilan boshlanmaydi (%s)' % (k, j, t, ar[i][j]))
+            elif ar and i < len(ar) and j < len(ar[i]) and re.match(r'^(ва|Ва) ', t) and ar[i][j].lstrip('{')[:1] in ('و', 'ف'):
+                xato.append('sz %s-%d: «%s» — وَ alohida pillada bo\'lsin: «ва|…»' % (k, j, t))
+        if g and g[-1].rpartition('|')[2] == '+':
             xato.append('sz %s: «+» (jar harfi) gap oxirida — keyingi so\'z yo\'q' % k)
+    return xato
+
+
+def tekshir_imlo(sx, sz, ym=None):
+    xato = []
+    for k, bl in sx.items():
+        for b in bl:
+            for notogri, togri, nomi in tekshir_matn(b[1]):
+                xato.append('%s: imlo «%s» → «%s» (%s)' % (k, notogri, togri, nomi))
+    for k, g in sz.items():
+        for t in g:
+            for notogri, togri, nomi in tekshir_matn(t):
+                xato.append('sz %s: imlo «%s» → «%s» (%s) — yozuv «%s»' % (k, notogri, togri, nomi, t))
+    for k, t in (ym or {}).items():
+        for notogri, togri, nomi in tekshir_matn(t or ''):
+            xato.append('ym %s: imlo «%s» → «%s» (%s)' % (k, notogri, togri, nomi))
     return xato
 
 
@@ -66,11 +106,17 @@ def main():
     n = sys.argv[1]
     yoz = '--yoz' in sys.argv
     j = json.load(open(os.path.join(ROOT, 'src/build/sinxron/%s.json' % n), encoding='utf-8'))
-    sx, sz = j.get('sx', {}), j.get('sz', {})
+    sx, sz, ym = j.get('sx', {}), j.get('sz', {}), j.get('ym', {})
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
     uz = d_sozlar(html)
-    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz)
+    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz, d_arab(html)) + tekshir_imlo(sx, sz, ym)
+    for k, v in ym.items():
+        m = re.match(r'^(\d+)-(\d+)$', k)
+        if not m or int(m.group(1)) >= len(uz) or int(m.group(2)) > uz[int(m.group(1))]:
+            xato.append('ym %s: «gap-o\'rin» noto\'g\'ri' % k)
+        if v and not re.match(r'^\(.+\)$', v):
+            xato.append('ym %s: ma\'no qavsda bo\'lsin — «(бор)»' % k)
     for x in xato:
         print('XATO', x)
     if xato:
@@ -79,7 +125,7 @@ def main():
     if not yoz:
         return
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    blok = '<script>window.SX=%s;window.SZ=%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz))
+    blok = '<script>window.SX=%s;window.SZ=%s%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz), (';window.YM=' + js(ym)) if ym else '')
     if 'src="tarjima3.js"' in html:
         html = re.sub(r'<script>window\.SX=.*?</script><script src="tarjima3\.js"></script>', lambda m: blok, html, flags=re.S)
     else:

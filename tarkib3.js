@@ -534,8 +534,10 @@
   }
   var PADS = [];
   function unpad() { PADS.forEach(function (e) { e.style.paddingBottom = '' }); PADS = [] }
+  /* bosilib, belgisi ko'rinib turgan so'z — yana bosilsa belgi o'chadi (09.12.2026) */
+  var ACT = null, ACTt = 0;
   function clr(keep) {
-    if (!keep) unpad();
+    if (!keep) { unpad(); ACT = null }
     if (YS) YS.innerHTML = ''; if (YC) YC.hidden = true; YX.forEach(function (d) { d.remove() }); YX = [];
     YF.forEach(function (e) { e.classList.remove('t3f', 't3fo') }); YF = [];
     [].forEach.call(tx.querySelectorAll('.t3dim,.nq-r.on'), function (e) { e.classList.remove('t3dim', 'on') });
@@ -1197,13 +1199,32 @@
   tx.addEventListener('click', function (ev) {
     var sh = document.getElementById('sh'); if (sh && sh.classList.contains('on')) return;
     var lb = ev.target.closest('.t3c'); if (lb) { if (lb.t3) lb.t3.scrollIntoView({ block: 'center', behavior: 'smooth' }); return }
+    /* 09.12.2026 (foydalanuvchi: «Unda tuzat»): Таркиб o'chiq paytda so'z, har doim tarjima bo'lagi (.ts) —
+       bosishdan oldin yashil bo'lgan bo'lsa, yana bosilsa belgi o'chadi (hl() pointerup da qayta qo'ygani ham) */
+    var w = ev.target.closest('.ts') || (tartib() ? null : ev.target.closest('.ws span[data-i]'));
+    if (w) {
+      if (w === PD && PDon && Date.now() - ONt > 300) { PDon = false; yop(); return }
+      if (!PDon || w !== PD) ONt = Date.now();
+      if (!tartib()) return;
+    }
     if (!tartib()) return;
     var g = ev.target.closest('.ws span.t3h');
-    if (g) { var o = GH[+g.getAttribute('data-h')]; show(o && (o.rel || o.rel2) ? o.rel || o.rel2 : { src: [g], tg: [], lab: o ? (o.kind == 'm' ? 'маҳзуф мубтадо' : 'маҳзуф') : 'маҳзуф' }); return }
-    var e = ev.target.closest('.ws span[data-i]');
-    if (e) { lgOff(); show(RELS[e.getAttribute('data-i')]); return }
+    var e = g ? null : ev.target.closest('.ws span[data-i]');
+    /* 09.12.2026 (foydalanuvchi): belgilangan so'z yana bosilsa — belgi o'chadi (ramka, sim, yashil fon);
+       bog'langan so'z yoki boshqa so'z bosilsa — o'shanga o'tadi; tez ikki bosish (300 ms) — yopilmaydi */
+    var t = g || e;
+    if (t && t === ACT) { if (Date.now() - ACTt > 300) yop(); return }
+    if (g) { var o = GH[+g.getAttribute('data-h')]; show(o && (o.rel || o.rel2) ? o.rel || o.rel2 : { src: [g], tg: [], lab: o ? (o.kind == 'm' ? 'маҳзуф мубтадо' : 'маҳзуф') : 'маҳзуф' }); ACT = g; ACTt = Date.now(); return }
+    if (e) { lgOff(); show(RELS[e.getAttribute('data-i')]); ACT = e; ACTt = Date.now(); return }
     clr();
   });
+  /* bosish boshlanganda so'z / tarjima bo'lagi belgilanganmidi — hl() pointerup da belgini qo'yib ulguradi */
+  var PD = null, PDon = false, ONt = 0;
+  tx.addEventListener('pointerdown', function (ev) { PD = ev.target.closest('.ts,.ws span[data-i]'); PDon = !!PD && PD.classList.contains('on') }, true);
+  function yop() {
+    clr(); lgOff();
+    [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on,.sx-r.on'), function (x) { x.classList.remove('on') });
+  }
   document.addEventListener('click', function (ev) {
     if (ev.target.closest('#lg .lg-z')) { clr(); lgOff(); sheet(); return }
     if (!ev.target.closest('#lg .lg-t') && !ev.target.closest('.t3sh')) lgOff();

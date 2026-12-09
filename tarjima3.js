@@ -43,6 +43,9 @@
     '.tgbar #bl{position:relative;margin-right:10px!important;overflow:visible}.tgbar #bl::after{content:"";position:absolute;top:20%;bottom:20%;right:-9px;width:2px;border-radius:1px;background:var(--bd);pointer-events:none}' +
     '.tjp-iz{max-width:220px;padding:6px 10px 8px;font-size:12.5px;line-height:1.4;color:var(--mu)}' +
     '.tjj.tjh>.tjg2{color:var(--mu)!important;font-style:italic}.tjs{font-weight:inherit}' +
+    /* yashirin so'z qatorda yolg'iz qolsa ham ramkasi to'liq bo'yda (09.12.2026, foydalanuvchi: «Kainatun g'alati bo'lib qolgan» — guruh qatorni to'ldirib,
+       كَائِنَةٌ yolg'iz qolganda t3r ramkasi (inset 6px) yassi bo'lardi) */
+    '#tx.tartib.nv:not(.hidetr) .tjj.tjh>.tjw{min-height:calc(var(--fs,22px) * 1.9)}' +
     /* ma'nosiz yashirin so'z (كَائِنٌ) tagida bo'sh pilla ko'rinmasin — joyi qoladi (09.12.2026, foydalanuvchi) */
     '.tjj.tjbo>.tjg2{background:none!important}' +
     /* бошидаги وَ / فَـ — алоҳида пилла, ҳарф тагида (ўнгда), қолгани ёнида; SZ «ҳарф|қолгани» (09.12.2026, foydalanuvchi) */
@@ -222,6 +225,20 @@
     }
     if (tur == 'sx') sxJoy();   /* guruhlashdan oldin — jar harfi va majrur bir bo'lakda qoladi */
     var sp = [].slice.call(tx.querySelectorAll('.ws span[data-i]')), olingan = {};
+    /* sifatli / izofali birikma — bitta pilla, o'zbekcha tartibda (BP: {"gap": [[boshi, oxiri, "ҳарф|ма'но" yoki "ма'но"]]}; 09.12.2026, foydalanuvchi:
+       «Sifatlarni bittada ko'rsatsa bo'lmaydimi, xalqaro alohida, mashhur alohida va shu kabi joylarda?» → «Qil»). Jar guruhi kabi: so'zlar .tjj ichida
+       (ranglari, bosish — o'z holicha), tagida bitta .tjg2; boshida وَ / فَـ bo'lsa — «ҳарф|…» ikki pilla (.tjv, tekis()) */
+    Object.keys(BP).forEach(function (L) {
+      (BP[L] || []).forEach(function (g) {
+        var n = [], ok = true;
+        for (var i = g[0]; i <= g[1]; i++) { var e = tx.querySelector('.ws span[data-i="' + L + '-' + i + '"]'); if (!e || olingan[L + '-' + i]) ok = false; else n.push(e) }
+        if (!ok || !n.length || n.some(function (e, j) { return j && (e.parentNode !== n[0].parentNode || e.previousElementSibling !== n[j - 1]) })) return;
+        n.forEach(function (e) { olingan[e.getAttribute('data-i')] = 1 });
+        var t = String(g[2]), ix = t.indexOf('|');
+        if (ix > 0) guruh(n, '<i class="tjq">' + esc(t.slice(0, ix)) + '</i><i class="tjq">' + esc(t.slice(ix + 1)) + '</i>', 'tjbp tjv');
+        else guruh(n, esc(t), 'tjbp');
+      });
+    });
     sp.forEach(function (s, n) {
       var k = s.getAttribute('data-i'); if (olingan[k]) return;
       var p = k.split('-'), f = soz(k), g = SZ[p[0]] && SZ[p[0]][+p[1]] != null ? SZ[p[0]][+p[1]] : (f[3] || '').replace(/^!/, '');
@@ -280,7 +297,7 @@
   }
   /* teskari guruh (TG: {"gap": [[boshi, oxiri, "o'zbekcha tartibi"(, "h" — oldidagi yashirin so'z ham)]]}) — guruh birliklari (.ws ning bevosita bolalari: so'z yoki .tjj) bitta o'ramda
      (.tjtgk > .tjtgl (qavs, ustida), .tjtgr), o'zbekcha tartibi — .tjtgt (pastda, bitta); guruhdagi so'z bosilganda (tarkib3 dagidek: shu so'z yana bosilsa — yopiladi) .tjtgk.on */
-  var TG = window.TG || {}, tgA = null, tgT = 0, tgMO = window.MutationObserver ? new MutationObserver(function () {
+  var BP = window.BP || {}, TG = window.TG || {}, tgA = null, tgT = 0, tgMO = window.MutationObserver ? new MutationObserver(function () {
     if (tgA && !tgA.classList.contains('t3f')) tgYop();   /* tarkib3 belgini tozaladi (clr: bo'sh joy, relayout …) — birga yopiladi */
   }) : null;
   function tgQoy() {

@@ -106,7 +106,7 @@ def main():
     n = sys.argv[1]
     yoz = '--yoz' in sys.argv
     j = json.load(open(os.path.join(ROOT, 'src/build/sinxron/%s.json' % n), encoding='utf-8'))
-    sx, sz, ym = j.get('sx', {}), j.get('sz', {}), j.get('ym', {})
+    sx, sz, ym, tg = j.get('sx', {}), j.get('sz', {}), j.get('ym', {}), j.get('tg', {})
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
     uz = d_sozlar(html)
@@ -117,6 +117,20 @@ def main():
             xato.append('ym %s: «gap-o\'rin» noto\'g\'ri' % k)
         if v and not re.match(r'^\(.+\)$', v):
             xato.append('ym %s: ma\'no qavsda bo\'lsin — «(бор)»' % k)
+    for k, v in tg.items():   # teskari guruh: [boshi, oxiri, "o'zbekcha tartibi"(, "h")] (09.12.2026; "h" — oldidagi yashirin so'z ham guruhda)
+        for g in v:
+            if not (isinstance(g, list) and (len(g) == 3 or (len(g) == 4 and g[3] == 'h')) and k.isdigit() and int(k) < len(uz)
+                    and 0 <= g[0] < g[1] < uz[int(k)] and isinstance(g[2], str) and g[2].strip()):
+                xato.append('tg %s: %r noto\'g\'ri — [boshi, oxiri, "o\'zbekcha"]' % (k, g))
+            else:
+                for notogri, togri, nomi in tekshir_matn(g[2]):
+                    xato.append('tg %s: imlo «%s» → «%s» (%s)' % (k, notogri, togri, nomi))
+        band = set()   # guruhlar ustma-ust tushmasin (ichma-ich guruh yo'q)
+        for g in v:
+            if isinstance(g, list) and len(g) >= 2 and isinstance(g[0], int) and isinstance(g[1], int):
+                if band & set(range(g[0], g[1] + 1)):
+                    xato.append('tg %s: %r boshqa guruh bilan ustma-ust' % (k, g))
+                band |= set(range(g[0], g[1] + 1))
     for x in xato:
         print('XATO', x)
     if xato:
@@ -125,7 +139,7 @@ def main():
     if not yoz:
         return
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    blok = '<script>window.SX=%s;window.SZ=%s%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz), (';window.YM=' + js(ym)) if ym else '')
+    blok = '<script>window.SX=%s;window.SZ=%s%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz), ((';window.YM=' + js(ym)) if ym else '') + ((';window.TG=' + js(tg)) if tg else ''))
     if 'src="tarjima3.js"' in html:
         html = re.sub(r'<script>window\.SX=.*?</script><script src="tarjima3\.js"></script>', lambda m: blok, html, flags=re.S)
     else:

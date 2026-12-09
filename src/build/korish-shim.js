@@ -1,16 +1,21 @@
 /* github.io ko'rish manzili (tayyor/__NOM__/; src/build/korish.sh har sahifa boshiga qo'yadi, 14.11.2026; docs/texnik.md 1).
    Asosiy github.io natijalariga tegmaydi: localStorage va keshlar «korish:__NOM__:» oldi bilan alohida;
-   server (window.Baza, /api, statistika) va service worker o'chiq — sinov sahifasi kabi («Синов саҳифасида уланмайди»). */
+   server (window.Baza, /api, statistika) va service worker o'chiq — sinov sahifasi kabi («Синов саҳифасида уланмайди»).
+   09.12.2026 (foydalanuvchi: «aynan shu to'g'irlangan oyna ochiladigan qilsa», «so'ralmaydigan bo'laversin», «har kirganimda yo'riqnomam
+   chiqib kelyapti» → «Qil»): kirish kodi so'ralmaydi (tg.js KORISH + «kirish-ok» umumiy), yo'riqnomalar o'zi ochilmaydi («…-qol» belgisi
+   bo'lmasa «1» — ⓘ bilan ochiladi), dars sahifasida #tN — N-yorliq (1 Матн, 2 Луғат, 3 Машқ), #gN — N-gapga siljitadi (N — ma'lumotdagi gap
+   raqami: sinxron/N.json kaliti, so'z data-i «N-…»; chatlar «99/15» deb aytadigani). */
 (function () {
   var P = 'korish:__NOM__:', api = /\/api\/|vercel\.app/;
   window.KORISH = 1;                                    /* ko'rish sahifasi: kirish talab qilinmaydi (tg.js Kirish) — server baribir o'chiq */
   try {
     var L = window.localStorage;
-    var UM = { 'fe-tour': 1 };                          /* umumiy kalit: dars turi hamma ko'rish sahifasida bir marta chiqadi (15.11.2026) */
+    var UM = { 'fe-tour': 1, 'kirish-ok': 1 };          /* umumiy kalit: dars turi hamma ko'rish sahifasida bir marta chiqadi (15.11.2026); kirish kodi — eski tg.js li tarmoqda ham bir marta */
     var pk = function (k) { return UM[k] ? k : P + k; };
+    var gv = function (k) { var v = L.getItem(pk(k)); return v === null && /-qol$/.test(k) ? '1' : v; };   /* yo'riqnoma o'zi ochilmaydi (09.12.2026) */
     var ks = function () { var r = [], i, k; for (i = 0; i < L.length; i++) { k = L.key(i); if (k && k.indexOf(P) === 0) r.push(k.slice(P.length)); } return r; };
     var S = {
-      getItem: function (k) { return L.getItem(pk(k)); },
+      getItem: function (k) { return gv(k); },
       setItem: function (k, v) { L.setItem(pk(k), String(v)); },
       removeItem: function (k) { L.removeItem(pk(k)); },
       clear: function () { ks().forEach(function (k) { L.removeItem(P + k); }); },
@@ -18,10 +23,10 @@
     };
     Object.defineProperty(S, 'length', { configurable: true, get: function () { return ks().length; } });
     var X = new Proxy(S, {
-      get: function (t, k) { if (k in t) return t[k]; if (typeof k !== 'string') return undefined; var v = L.getItem(pk(k)); return v === null ? undefined : v; },
+      get: function (t, k) { if (k in t) return t[k]; if (typeof k !== 'string') return undefined; var v = gv(k); return v === null ? undefined : v; },
       set: function (t, k, v) { if (!(k in t)) t.setItem(k, v); return true; },
       deleteProperty: function (t, k) { t.removeItem(k); return true; },
-      has: function (t, k) { return k in t || L.getItem(pk(k)) !== null; },
+      has: function (t, k) { return k in t || gv(k) !== null; },
       ownKeys: function () { return ks(); },
       getOwnPropertyDescriptor: function (t, k) { var v = L.getItem(P + k); return v === null ? undefined : { value: v, writable: true, enumerable: true, configurable: true }; }
     });
@@ -44,4 +49,18 @@
   } catch (e) {}
   try { if (navigator.sendBeacon) { var sb = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = function (u, d) { return api.test(String(u)) ? false : sb(u, d); }; } } catch (e) {}
   try { var xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { if (api.test(String(u))) arguments[1] = 'data:,'; return xo.apply(this, arguments); }; } catch (e) {}
+  /* havoladagi joy (09.12.2026): dars sahifasida #t2 — «Луғат» yorlig'i, #g15 — 15-gapga siljitadi (data-i «15-…»; ish.py --ochish «99.html#g15») */
+  try {
+    var hm = /^#(t[1-3]|g\d+)$/.exec(location.hash);
+    if (hm) addEventListener('load', function () {
+      var x = hm[1], n = +x.slice(1), i = 0;
+      if (x[0] === 't') { if (typeof window.tab === 'function') window.tab(n); return; }
+      (function bor() {
+        var e = document.querySelector('.ws span[data-i^="' + n + '-"]');
+        if (!e && ++i < 40) return setTimeout(bor, 150);
+        var r = e && (e.closest('.r1') || e);
+        if (r) { r.scrollIntoView({ block: 'center' }); r.style.transition = 'background .6s'; r.style.background = 'rgba(255,200,0,.25)'; setTimeout(function () { r.style.background = ''; }, 2500); }
+      })();
+    });
+  } catch (e) {}
 })();

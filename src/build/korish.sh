@@ -38,7 +38,7 @@ qoy "$(git show origin/main:sw.js | python3 $H/korish.py sw | git hash-object -w
 qoy "$(printf '' | git hash-object -w --stdin)" .nojekyll
 
 ROY=()
-# bitta tarmoqni tayyor/<nom>/ ga qo'yadi:  joy NOM REF HOLAT [XABAR]
+# bitta tarmoqni tayyor/<nom>/ ga qo'yadi:  joy NOM REF HOLAT [XABAR] [OCHISH — ro'yxat havolasi ochadigan joy, 09.12.2026]
 joy() {
   local n=$1 r=$2 p="tayyor/$1/" f
   git read-tree --prefix="$p" "$r"
@@ -46,20 +46,20 @@ joy() {
   for f in $(git ls-files -- "$p" | grep '\.html$'); do
     qoy "$(git show "$r:${f#$p}" | python3 $H/korish.py shim "$n" | git hash-object -w --stdin)" "$f"
   done
-  ROY+=("$n"$'\t'"$(TZ=Asia/Tashkent git log -1 --format=%cd --date=format:'%d.%m %H:%M' "$r")"$'\t'"${4:-$(git log -1 --format=%s "$r")}"$'\t'"$3")   # TAB bilan: xabarda «:» bo'ladi
+  ROY+=("$n"$'\t'"$(TZ=Asia/Tashkent git log -1 --format=%cd --date=format:'%d.%m %H:%M' "$r")"$'\t'"${4:-$(git log -1 --format=%s "$r")}"$'\t'"$3"$'\t'"${5:-}")   # TAB bilan: xabarda «:» bo'ladi
 }
 
-# 1) tayyor — «joyla»da saytga chiqadigan holat (main bilan farqi bo'lsa)
+ISHLAR=$(git show origin/ish-belgi:ISHLAR.md 2>/dev/null || true)
+# 1) tayyor — «joyla»da saytga chiqadigan holat (main bilan farqi bo'lsa); ostida — ichidagi ishlarning o'zgargan joyi (ish.py --ochish)
 if git rev-parse -q --verify origin/tayyor >/dev/null && [ "$(git rev-parse 'origin/tayyor^{tree}')" != "$(git rev-parse 'origin/main^{tree}')" ]; then
-  joy hammasi origin/tayyor joylanadi "Ҳамма тайёр ишлар бирга — «жойла»да сайтга шу чиқади"
+  joy hammasi origin/tayyor joylanadi "Ҳамма тайёр ишлар бирга — «жойла»да сайтга шу чиқади" "$(python3 $H/korish.py ochish --hammasi <<< "$ISHLAR")"
 fi
 
 # 2) ish/<nom> — ISHLAR.md (ish-belgi) da «ishda» / «tayyor» / «patch» bo'lsa
-ISHLAR=$(git show origin/ish-belgi:ISHLAR.md 2>/dev/null || true)
 holat() { awk -F'|' -v n="$1" '{a=$2; b=$3; gsub(/^ +| +$/,"",a); gsub(/^ +| +$/,"",b)} a==n {print b; exit}' <<< "$ISHLAR"; }
 for r in $(git for-each-ref --format='%(refname:strip=3)' 'refs/remotes/origin/ish/'); do
   n=${r#ish/}; h=$(holat "$n")
-  case "$h" in ishda|tayyor|patch) joy "$n" "origin/$r" "$h" ;; *) echo "$r — ro'yxatda faol emas (${h:-—}), ko'rsatilmaydi" ;; esac
+  case "$h" in ishda|tayyor|patch) joy "$n" "origin/$r" "$h" "" "$(python3 $H/korish.py ochish "$n" <<< "$ISHLAR")" ;; *) echo "$r — ro'yxatda faol emas (${h:-—}), ko'rsatilmaydi" ;; esac
 done
 
 # 3) eski tayyor-<nom> tarmoqlari (05.12.2026 gacha) — joylanmaganlari

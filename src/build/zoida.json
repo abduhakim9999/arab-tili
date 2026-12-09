@@ -1,0 +1,16 @@
+{
+  "_izoh": "zoida_tekshir.py qoidalari (09.12.2026; foydalanuvchi: «hammasini to'g'irlaymiz bundan keyin bo'lmaydigan qilib»). Tahlilda «зоида» / «زَائِد» deyilgan har harf shu yerdagi qoidaga yoki aniq ruxsatga to'g'ri kelishi kerak. «qoida»: harf + «soz» (so'zning harakatsiz yozuvi, regex) va/yoki «oldin» (shu qatorda oldingi so'zlar tahlili, harakatsiz, regex). «ruxsat»: «dars|qator-so'z» → sabab — faqat ixtilofli joy, sahifada «↔️ Бошқа фикр» bilan. Grammatik asos — grammatika fayli 4.6 «Zoida harf sharti».",
+  "qoida": [
+    {"harf": "بِ", "soz": "^بحسب", "nima": "mubtadoga zoida بِ: بِحَسْبِكَ دِرْهَمٌ (Ibn Hishom «Mug'niy»)"},
+    {"harf": "بِ", "oldin": "(^|\\s)(ليس|ليست|لست|لسنا|لستم|ليسوا)|нафий ҳарфи", "nima": "لَيْسَ / nafiy مَا xabariga zoida بِ — qiyosiy (لَيْسَ زَيْدٌ بِقَائِمٍ، وَمَا اللَّهُ بِغَافِلٍ; «Mug'niy»)"},
+    {"harf": "بِ", "oldin": "(^|\\s)كفى", "nima": "كَفَى بِـ — fo'ilga zoida بِ («Mug'niy»)"},
+    {"harf": "مِنْ", "oldin": "нафий ҳарфи|истифҳом|(^|\\s)هل", "nima": "nafiy / istifhomdan keyin nakira oldida zoida مِنْ («Mug'niy»)"},
+    {"harf": "ذَا", "soz": "ماذا$", "nima": "مَاذَا / لِمَاذَا ichidagi zoida ذَا (kitob 68)"},
+    {"harf": "فَ", "soz": "^فقط", "nima": "فَقَطْ — zoida فَ (لِتَزْيِينِ اللَّفْظِ)"},
+    {"harf": "فَ", "oldin": "مع ذلك", "nima": "وَمَعَ ذَلِكَ فَـ … — gapni bog'laydigan zoida فَ (mashhur e'rob)"}
+  ],
+  "ruxsat": {
+    "74|12-1": "يَا لَهُ مِنْ أَمْرٍ عَجِيبٍ — لَ: hujjat (kitob lug'ati 19) «таажжуб учун келган зоида жар ҳарфи»; ixtilof: jumhur — asl jar harfi, mahzuf nido fe'li (أَدْعُو) ga mutaalliq; sahifada ⚖️ (09.12.2026)",
+    "74|16-1": "يَا لَهَا مِنْ … — 74|12-1 bilan bir xil (09.12.2026)"
+  }
+}

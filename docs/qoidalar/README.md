@@ -7,7 +7,7 @@ Har qoida **bitta joyda** turadi; boshqa joyda faqat havola. Yangi qaror shu jad
 | Tur | Nima haqida | Joyi |
 |---|---|---|
 | **Grammatika** | tarkib qoliplari, atamalar, kitobda yo'q mavzular, izoh (tarkib) yozish uslubi | claude.ai loyihasi `claude/grammatika.md` (28.11.2026 gacha eski nom → `kitob-konspekti.md`) — asl nusxa (24.11.2026 qarori; repoda faqat havola `docs/grammatika.md`) |
-| **Tarjima va matn** | o'zbekcha matn imlosi (Саид-чи, бор-ку), hujjat tarjimasini tekshirish, arabcha harakat lug'atga qarab, uch xil tarjima ko'rinishi va «Синхрон» bo'laklash (07.12.2026) | `docs/qoidalar/tarjima.md` (28.11.2026) |
+| **Tarjima va matn** | o'zbekcha matn imlosi (Саид-чи, бор-ку; so'z + qo'shimcha — «шундан», 09.12.2026), hujjat tarjimasini tekshirish, arabcha harakat lug'atga qarab, uch xil tarjima ko'rinishi va «Синхрон» bo'laklash (07.12.2026) | `docs/qoidalar/tarjima.md` (28.11.2026) |
 | **Lug'at** | so'z yozuvi (birlik/jam/muannas, fe'l shakllari, boshqaruv), ma'no, misol, belgilar va ranglar | `docs/qoidalar/lugat.md` |
 | **Tarkib ko'rinishi** | so'z ranglari, ramka, bosganda chiqadiganlar, «Қоидалар» qutisi | `docs/tarkib-korinishi.md` |
 | **Mashq savollari** | savol turlari, «Эъроб» qolipi (5 bosqich), tekshiruv | `docs/texnik/23-savollar.md` |

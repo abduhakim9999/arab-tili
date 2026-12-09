@@ -52,3 +52,13 @@ Bo'laklash qoidasi:
 4. Bitta bo'lakli qisqa gapga «Синхрон» yozilmaydi — u gapda «Маъноси» ko'rinadi.
 5. Qavslar: [ ] — arabchada yo'q, ma'no uchun qo'shilgan so'z (o'qiladi); ( ) — izoh (o'qilmaydi).
 6. Bo'laklar gapning hamma so'zini tartib bilan, takrorsiz qamrab oladi (`python3 src/build/sinxron_tekshir.py N`).
+
+## 5. So'z + qo'shimcha imlosi — «шундан», «шу{дан}» emas (09.12.2026, foydalanuvchi, 99-dars 13-gap غَيْرُ ذَلِكَ skrinshoti: «Shudan degani nima degani? Nega Shudan deb yozilgan?» → «nima sababdan bu xato bo'lganini top va bundan keyin bunday xato bo'lmaydigan bo'lsin, xatolarni tuzat»)
+
+- Sabab: so'zma-so'z ma'no ma'lumotda o'zak va qo'shimcha alohida yoziladi (`sz`: «мукофоти{га}»). ذَلِكَ ga «шу» + «{дан}» qo'yilgan — qo'shilganda o'zbekcha bo'lmagan «шудан» chiqqan. Eski tekshiruv faqat tuzilishni ko'rardi.
+- Qoida: `{…}` belgisi faqat qo'shimchani ajratadi — qavslar olingach **o'zbek imlosi bo'yicha to'g'ri so'z** chiqsin; o'zakdagi o'zgarish o'zak tomonda yoziladi:
+  - у / бу / шу / ўша + -га, -гача, -да, -дан, -дай, -даги → orada «н»: «ун{га}», «бун{да}», «шун{дан}», «ўшан{дан}» (-ни, -нинг da «н» qo'shilmaydi: «у{ни}», «шу{нинг}»);
+  - мен / сен + -ни, -нинг → «мен{и}», «сен{инг}» (менни, сеннинг emas);
+  - к / қ / ғ bilan tugagan so'z + -га → «юрак{ка}», «тупроқ{қа}», «тоқ{қа}» (тоғ → тоққа).
+- Tekshiruv: `python3 src/build/imlo_tekshir.py` (`sinxron_tekshir.py` ichida ham; «joyla»da majburiy — `docs/texnik/09-tekshirish.md`). Yangi shunday xato turi topilsa — qoidasi shu ro'yxatga va `imlo_tekshir.py` `QOIDALAR` ga qo'shiladi.
+- 09.12.2026 tuzatilgani: 99-dars 13-gap «шу{дан}» → «шун{дан}» (`src/build/sinxron/99.json`, `99.html`). Butun repo tekshirildi — boshqa joyda bu xatolar yo'q (kitob matni `src/manba` va `scratchpad` dagi 3 ta «…қга/…кга» — kitob nusxasi va qoralama, o'quvchiga chiqmaydi, tegilmadi).

@@ -8,6 +8,7 @@ Sabab: 70-darsda qatorlar olib tashlanganda (08.12.2026) D/IRB/GT siljitildi, TK
 ramka, sim, yashirin so'z (ortiqcha مَوْجُودٌ) va gap turi boshqa gapniki bo'lib chiqdi. Qator qo'shish / olib tashlashdan keyin shu ishlatiladi.
 Generator — src/build/scratchpad/site/tarkib.py (groups). Qo'lda tuzatilgani ma'lum farq: 72-dars 11-gap TKT («феълийя, талабийя (нидо)»)."""
 import sys, re, json, glob, os
+sys.dont_write_bytecode = True   # repodagi __pycache__/tarkib.*.pyc o'zgarmasin
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'scratchpad', 'site'))
 import tarkib
 args = [a for a in sys.argv[1:] if not a.startswith('--')]; yoz = '--yoz' in sys.argv

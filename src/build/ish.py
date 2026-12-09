@@ -12,8 +12,9 @@ Chat (repo ildizidan):
   python3 src/build/ish.py saqla ["xabar"] [--ochish M]   har muhim qadamdan keyin: commit + ish/NOM ga push (sessiya uzilsa ham ish qoladi)
   python3 src/build/ish.py qosh ["xabar"] [--ochish M]    tugadi: docs/yangi/NOM.md shart; tayyor bilan birlashtirib tayyor ga push, ro'yxatda «tayyor»
         --ochish — ko'rish havolasi ochadigan joy (09.12.2026, foydalanuvchi: «aynan shu to'g'irlangan oyna ochiladigan qilsa»):
-        sahifa + sahifa biladigan # yoki ?, masalan 99.html#g15 (15-gap), 99.html#t2 («Луғат»), sarf.html#…, soat.html#d3, tinglash.html?d=99.
+        sahifa + sahifa biladigan # yoki ?, masalan 99.html#g15 (15-gap — data-i / sinxron kaliti), 99.html#t2 («Луғат»), sarf.html#…, soat.html#d3, tinglash.html?d=99.
         «Belgi» ustunida «ochish: M» bo'lib turadi; berilmasa — --fayl dagi birinchi .html; foydalanuvchiga shu havola beriladi.
+  python3 src/build/ish.py ochish M [NOM]     faqat joyni yozadi (NOM — boshqa, masalan tayyor turgan ish; sukut — joriy ish)
   python3 src/build/ish.py holat NOM ishda|tayyor|patch|tashlandi ["izoh"]
   python3 src/build/ish.py royxat
 «joyla» (joyla skilli):
@@ -609,6 +610,12 @@ def main():
     elif k == 'qosh':
         mj, och = opt('--majburiy', True), ochish_tekshir(opt('--ochish'))
         qosh(a[0] if a else '', mj, och)
+    elif k == 'ochish':
+        if not a:
+            die('ochish M [NOM]  (masalan: ochish 99.html#g15)')
+        nom = a[1] if len(a) > 1 else joriy_nom()
+        ochish_yoz(nom, ochish_tekshir(a[0]))
+        print("%s — ko'rish havolasi: %s" % (nom, havola(nom)))
     elif k == 'holat':
         if len(a) < 2:
             die('holat NOM HOLAT ["izoh"]')

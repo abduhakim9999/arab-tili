@@ -3,7 +3,8 @@
    server (window.Baza, /api, statistika) va service worker o'chiq — sinov sahifasi kabi («Синов саҳифасида уланмайди»).
    09.12.2026 (foydalanuvchi: «aynan shu to'g'irlangan oyna ochiladigan qilsa», «so'ralmaydigan bo'laversin», «har kirganimda yo'riqnomam
    chiqib kelyapti» → «Qil»): kirish kodi so'ralmaydi (tg.js KORISH + «kirish-ok» umumiy), yo'riqnomalar o'zi ochilmaydi («…-qol» belgisi
-   bo'lmasa «1» — ⓘ bilan ochiladi), dars sahifasida #tN — N-yorliq (1 Матн, 2 Луғат, 3 Машқ), #gN — N-gapga siljitadi. */
+   bo'lmasa «1» — ⓘ bilan ochiladi), dars sahifasida #tN — N-yorliq (1 Матн, 2 Луғат, 3 Машқ), #gN — N-gapga siljitadi (N — ma'lumotdagi gap
+   raqami: sinxron/N.json kaliti, so'z data-i «N-…»; chatlar «99/15» deb aytadigani). */
 (function () {
   var P = 'korish:__NOM__:', api = /\/api\/|vercel\.app/;
   window.KORISH = 1;                                    /* ko'rish sahifasi: kirish talab qilinmaydi (tg.js Kirish) — server baribir o'chiq */
@@ -48,14 +49,14 @@
   } catch (e) {}
   try { if (navigator.sendBeacon) { var sb = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = function (u, d) { return api.test(String(u)) ? false : sb(u, d); }; } } catch (e) {}
   try { var xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { if (api.test(String(u))) arguments[1] = 'data:,'; return xo.apply(this, arguments); }; } catch (e) {}
-  /* havoladagi joy (09.12.2026): dars sahifasida #t2 — «Луғат» yorlig'i, #g15 — 15-gapga siljitadi (ish.py --ochish «99.html#g15») */
+  /* havoladagi joy (09.12.2026): dars sahifasida #t2 — «Луғат» yorlig'i, #g15 — 15-gapga siljitadi (data-i «15-…»; ish.py --ochish «99.html#g15») */
   try {
     var hm = /^#(t[1-3]|g\d+)$/.exec(location.hash);
     if (hm) addEventListener('load', function () {
       var x = hm[1], n = +x.slice(1), i = 0;
       if (x[0] === 't') { if (typeof window.tab === 'function') window.tab(n); return; }
       (function bor() {
-        var e = document.querySelector('.ws span[data-i^="' + (n - 1) + '-"]');
+        var e = document.querySelector('.ws span[data-i^="' + n + '-"]');
         if (!e && ++i < 40) return setTimeout(bor, 150);
         var r = e && (e.closest('.r1') || e);
         if (r) { r.scrollIntoView({ block: 'center' }); r.style.transition = 'background .6s'; r.style.background = 'rgba(255,200,0,.25)'; setTimeout(function () { r.style.background = ''; }, 2500); }

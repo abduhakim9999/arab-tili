@@ -318,23 +318,20 @@
     Q.forEach(function (q) { q.t -= c.top; q.b -= c.top; q.l -= c.left; q.r -= c.left });
     return Q.sort(function (x, y) { return x.t - y.t });
   }
-  /* karta guruh ustida; tarkib3 yorlig'i, simi yoki ramkasiga tegsa — undan yuqoriga; juda uzoqlashsa — guruh ostiga (yorliqlardan pastga) */
+  /* karta guruh ustida, o'zi uchun ochilgan bo'sh joyda: guruhning birinchi qatoridagi birliklarga margin-top — qator pastga suriladi, karta hech qaysi
+     yozuvni yopmaydi (09.12.2026, foydalanuvchi: «Bir-birini ustiga chiqib ketmasin yozuv» → «Ko'rinishini ko'rsat»); tarkib3 yangi joyga qayta chiziladi */
+  var TGM = [];
+  function tgBosh() { TGM.forEach(function (u) { u.style.marginTop = '' }); TGM = [] }
   function tgJoy(U) {
     if (!TGT || !TGT.classList.contains('on')) return;
+    var u0 = U.filter(function (u) { return u.getClientRects().length })[0]; if (!u0) return;
+    var H = TGT.offsetHeight, t0 = u0.getBoundingClientRect().top;
+    tgBosh();
+    [].forEach.call(u0.parentNode.children, function (e) { var r = e.getBoundingClientRect(); if (r.width && Math.abs(r.top - t0) < 6) { e.style.marginTop = (H + 20) + 'px'; TGM.push(e) } });
+    if (window.T3 && T3.again) T3.again();
     var Q = tgQ(U); if (!Q.length) return;
-    var c = tx.getBoundingClientRect(), W = c.width, w = TGT.offsetWidth, H = TGT.offsetHeight, q0 = Q[0], qn = Q[Q.length - 1];
-    var x = Math.min(Math.max((q0.l + q0.r) / 2, w / 2 + 6), W - w / 2 - 6), x0 = x - w / 2, x1 = x + w / 2;
-    var O = [].map.call(tx.querySelectorAll('.t3c:not([hidden]),svg.t3k>path,svg.t3k>rect'), function (e) { var r = e.getBoundingClientRect(); return { t: r.top - c.top, b: r.bottom - c.top, l: r.left - c.left, r: r.right - c.left } })
-      .filter(function (o) { return o.b > o.t || o.r > o.l });
-    function tek(y) { return O.filter(function (o) { return o.l < x1 && x0 < o.r && o.t < y + H + 3 && y - 3 < o.b }) }
-    var y = q0.t - H - 4, n, k = 0;
-    while ((n = tek(y)).length && k++ < 8) y = Math.min.apply(null, n.map(function (o) { return o.t })) - H - 4;
-    if (q0.t - (y + H) > 60) {   /* yuqorida joy yo'q — pastga */
-      var y2 = qn.b + 4; k = 0;
-      while ((n = tek(y2)).length && k++ < 8) y2 = Math.max.apply(null, n.map(function (o) { return o.b })) + 4;
-      if (y2 - qn.b < q0.t - (y + H)) y = y2;
-    }
-    TGT.style.left = x + 'px'; TGT.style.top = y + 'px';
+    var c = tx.getBoundingClientRect(), W = c.width, w = TGT.offsetWidth, q0 = Q[0];
+    TGT.style.left = Math.min(Math.max((q0.l + q0.r) / 2, w / 2 + 6), W - w / 2 - 6) + 'px'; TGT.style.top = (q0.t - 15 - H) + 'px';
     /* karta tepadagi yopishqoq qator ostida yoki guruh pastki tugmalar ortida qolsa — guruh ekran o'rtasiga suriladi */
     var r = TGT.getBoundingClientRect(), lg = document.getElementById('lg'), top0 = lg && lg.getClientRects().length ? Math.max(0, lg.getBoundingClientRect().bottom) : 0,
       bar = document.querySelector('.tgbar'), bot = bar && bar.getClientRects().length ? bar.getBoundingClientRect().top : innerHeight, ub = U[U.length - 1].getBoundingClientRect().bottom;
@@ -342,7 +339,7 @@
   }
   var TGT = null;
   function tgYop() {
-    [].forEach.call(tx.querySelectorAll('.tjtgon'), function (o) { o.classList.remove('tjtgon') });
+    tgBosh(); [].forEach.call(tx.querySelectorAll('.tjtgon'), function (o) { o.classList.remove('tjtgon') });
     if (TGT) TGT.classList.remove('on');
     [].forEach.call(tx.querySelectorAll('.tjj.tjbon'), function (o) { o.classList.remove('tjbon') });
     tx.classList.remove('tjtg-on'); [].forEach.call(tx.querySelectorAll('.ln.tjtg-ln'), function (o) { o.classList.remove('tjtg-ln') });

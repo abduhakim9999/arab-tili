@@ -7,7 +7,7 @@ Oxirgi joylash: v394 · 09.12.2026 11:15 · tayyor 996bb09fd2f73c5f63d2c456f64e8
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| korish-havola | ishda | 09.12.2026 15:25 | Ko'rish havolasi o'zgargan oynani ochadi; ko'rishda kod va yo'riqnoma chiqmaydi | src/build/korish-shim.js, src/build/korish.py, src/build/korish.sh, src/build/ish.py, tg.js | — |
+| korish-havola | ishda | 09.12.2026 15:25 | Ko'rish havolasi o'zgargan oynani ochadi; ko'rishda kod va yo'riqnoma chiqmaydi | src/build/korish-shim.js, src/build/korish.py, src/build/korish.sh, src/build/ish.py, tg.js | ochish: 99.html#g15 |
 | vav-ustun | tayyor | 09.12.2026 14:55 | So'zma-so'z: و/ف alohida ustun (ma'no o'z tagida); yashirin xabarga (мавжуд), هُنَاكَ — у ерда | tarjima3.js | — |
 | mahzuf-mano | joylandi v394 | 09.12.2026 11:15 | Yashirin كَائِنٌ tagiga o'zbekcha ma'no (sifat/hol — бўлган, xabar — бор yoki bo'sh) | tarjima3.js | — |
 | olmosh-qoshimcha | joylandi v394 | 09.12.2026 11:15 | So'zma-so'z: olmosh + qo'shimcha (шудан → шундан), tekshiruv | src/build/sinxron/99.json | — |

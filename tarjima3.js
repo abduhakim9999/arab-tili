@@ -70,6 +70,9 @@
     '.tjtgt{display:none;position:absolute;left:50%;top:0;transform:translateX(-50%);z-index:15;box-sizing:border-box;width:max-content;max-width:calc(100% - 12px);padding:4px 12px;border:1.5px solid var(--ac);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
     /* jar va majrur pillasi so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
+    /* belgilangan so'z foni — faqat arabchasi ostida, o'zbekchasi ustida emas (ramka ham faqat arabchani o'raydi; 09.12.2026, foydalanuvchi: «Nega g'alati» → «Ha») */
+    '#tx.tartib.nv:not(.hidetr) .ws span[data-i].on{background:transparent!important}' +
+    '#tx.tartib.nv:not(.hidetr) .ws span[data-i].on>span.q3{background:var(--plw,rgba(15,122,79,.17))!important;border-radius:7px!important;box-shadow:0 0 0 3px var(--plw,rgba(15,122,79,.17))}' +
     /* boshqa so'zlar xiralashganda ularning jar-majrur pillasi ham xiralashadi va tarkib3 simi ostida qoladi (sim xira so'zlar ustidan o'tadi, 09.12.2026) */
     '#tx.tartib:not(.hidetr) .ln.t3dim .tjj:not(.tjh):not(.tjbon):not(.tjtgon):not(.t3fj)>.tjg2{opacity:.32;z-index:2}' +
     '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +

@@ -372,7 +372,7 @@
     yzQ(te.t3fr ? frEls(te.t3fr) : [te]).forEach(function (q) { if (q.left < o.right && q.right > o.left && q.top < o.bottom + 30) o.bottom = Math.max(o.bottom, q.bottom + 6) });
     return o;
   }
-  function frT(te, rel) { return te.classList.contains('t3r') && rel.tl && !te.classList.contains('t3h') ? frBox(te) : ykR(te) }
+  function frT(te, rel) { return te.classList.contains('t3r') && rel.tl && !te.classList.contains('t3h') ? frBox(te) : frR(te) }
   function frBox(te) {
     var q = ykR(te), f = te.t3fr; if (!f) return q;
     var m = (q.top + q.bottom) / 2, z = { left: q.left, right: q.right, top: q.top, bottom: q.bottom };
@@ -542,7 +542,7 @@
   function clr(keep) {
     if (!keep) { unpad(); ACT = null }
     if (YS) YS.innerHTML = ''; if (YC) YC.hidden = true; YX.forEach(function (d) { d.remove() }); YX = [];
-    YF.forEach(function (e) { e.classList.remove('t3f', 't3fo') }); YF = [];
+    YF.forEach(function (e) { e.classList.remove('t3f', 't3fo', 't3fj') }); YF = [];
     [].forEach.call(tx.querySelectorAll('.t3dim,.nq-r.on'), function (e) { e.classList.remove('t3dim', 'on') });
   }
   /* tanlovga tegishli doimiy ramkalar — ko'rinadi va butunicha yonadi */
@@ -559,13 +559,31 @@
   var TXC = '', MU = '';
   function frC(e) { return getComputedStyle(e).borderTopColor }
   function colOf(e) { var q = (e.querySelector && e.querySelector('.q3m')) || e, c = getComputedStyle(q).color; if (c == TXC) c = MU; return c }
+  /* Ramka hamma joyda o'zbekchasi bilan (09.12.2026, foydalanuvchi, 99-dars 9-gap skrinshoti: «sim borib o'zbekcha ma'noga ulanmasin, aynan shu o'zidan
+     o'ziga ulansin. Ba'zi joyda ramkani ichida o'zbekchasi, ba'zi joyda ramkani tashqarisida» → 1-yo'l): so'zma-so'z ma'no ko'rinib turganda jar-majrur
+     juftining hamma so'zi ramkada bo'lsa — umumiy pillasi ham ichida; yashirin so'z — o'z pillasi bilan (uzuq chegarasi ustidan ramka). Sim ramka chetiga ulanadi */
+  var RV = 1;
+  function ghP(el) { var j = el && el.classList && el.classList.contains('t3h') && el.closest('.tjj.tjh'), g = j && j.querySelector(':scope>.tjg2'); return g && g.getClientRects().length ? g : null }
+  function frR(el) {
+    var q = ykR(el);
+    if (RV == 1) { var g = ghP(el); if (g) { var r = g.getBoundingClientRect(); q = { left: Math.min(q.left, r.left), right: Math.max(q.right, r.right), top: q.top, bottom: Math.max(q.bottom, r.bottom) } } }
+    return q;
+  }
   function rows(ws) {
     var L = [];
     ws.forEach(function (x) {
-      var q = ykR(x), m = (q.top + q.bottom) / 2, f = null;
+      var q = frR(x), m = (q.top + q.bottom) / 2, f = null;
       L.forEach(function (z) { if (Math.abs((z.t + z.b) / 2 - m) < 12) f = z });
       if (f) { f.l = Math.min(f.l, q.left); f.r = Math.max(f.r, q.right); f.t = Math.min(f.t, q.top); f.b = Math.max(f.b, q.bottom) } else L.push({ l: q.left, r: q.right, t: q.top, b: q.bottom });
     });
+    if (RV == 1) {   /* jar-majrur juftining hamma so'zi to'plamda — umumiy o'zbekcha pillasi ham ramka ichida */
+      var J = [];
+      ws.forEach(function (x) {
+        var j = x && x.closest && x.closest('.tjj:not(.tjh)'), g = j && j.querySelector(':scope>.tjg2'); if (!g || J.indexOf(g) >= 0 || !g.getClientRects().length) return;
+        if ([].every.call(j.querySelectorAll('span[data-i]'), function (s) { return ws.some(function (y) { return y === s || (y.contains && y.contains(s)) }) })) J.push(g);
+      });
+      J.forEach(function (g) { var r = g.getBoundingClientRect(), z = null; L.forEach(function (q) { if (q.l < r.right && q.r > r.left && r.top >= q.t && r.top - q.b < 24) z = q }); if (z) { z.l = Math.min(z.l, r.left); z.r = Math.max(z.r, r.right); z.b = Math.max(z.b, r.bottom) } });
+    }
     return L;
   }
   /* bir necha qatorga bo'lingan bo'lak: bo'linish joyida ramka ochiq — keyingi qatorda davom etadi */
@@ -615,7 +633,7 @@
     var t0 = TG1.filter(function (te) { return te && te.closest('.ln') === ln })[0] || TG1.filter(Boolean)[0], pk = LL[LL.length - 1];
     if (t0 && LL.length > 1) { var q0 = ykR(t0), m0 = (q0.top + q0.bottom) / 2; pk = LL.reduce(function (p, z) { return Math.abs((z.t + z.b) / 2 - m0) < Math.abs((p.t + p.b) / 2 - m0) ? z : p }) }
     var inFr = src.every(function (x) { return x.classList.contains('t3r') }) && src.length > 1 && rel.grp;
-    var RS = src.filter(function (x) { return !x.classList.contains('t3h') }); /* mahzufning o'z uzuq ramkasi bor */
+    var RS = src.filter(function (x) { return !x.classList.contains('t3h') || (RV == 1 && ghP(x)) }); /* mahzufning o'z uzuq ramkasi bor (rv=1: pillasi bilan — ramka) */
     var ins = !inFr && RS.length > 0 && RS.every(function (x) { return x.classList.contains('t3r') });
     if (inFr) fc = frC(src[0]); /* butun bo'lak doimiy ramkada — uning rangi */
     var sf = inFr || !RS.length ? 0 : ins ? 6 : 3, so = inFr || !RS.length ? 0 : ins ? -2 : 3;
@@ -633,8 +651,8 @@
     function sTop(dir) { if (!rel.lab) return 0; if (sM < 0) sM = joy(wS, FS, 1, dir); return sM == 2 ? BH : 0 }
     /* Sim so'zlar ustidan o'tmaydi (09.12.2026, foydalanuvchi, 99-dars skrinshoti: «simni so'zni chetidan olib o'tib ketgan kerak»): gap qatorlari
        (bands — so'z birliklari va tarjima qatorlari) orasidagi bo'sh yo'lakda (chY) yotiq yuradi; oraliq qatorlardan tik o'tishi kerak bo'lsa — bo'sh
-       ustundan (yol: bo'lak yoki nishon ustuni, bo'lmasa qatorlarning o'ng yoki chap cheti). So'z ostida o'z tarjima pillasi bo'lsa — sim pilla
-       ostidan chiqadi / ulanadi (pilla ustidan o'tmaydi) */
+       ustundan (yol: bo'lak yoki nishon ustuni, bo'lmasa qatorlarning o'ng yoki chap cheti). Sim ramka chetidan chiqadi / ulanadi (ramka o'zbekchasi
+       bilan — rows/frR) */
     var OB = null, BD = null, PD = [];
     function obs() {
       if (!OB) { OB = []; if (ln) [].forEach.call(ln.querySelectorAll('.ws > *, .tr'), function (e) { var r = e.getBoundingClientRect(); if (r.width > 1 && r.height > 1) OB.push({ l: r.left - c.left, r: r.right - c.left, t: r.top - c.top, b: r.bottom - c.top, e: e }) }) }
@@ -660,9 +678,6 @@
       }
       return B[i].b + Math.min(4, g / 2);
     }
-    /* so'zlar birliklarining (.ws bolalari: so'z yoki jar-majrur pillasi) z qatoridagilari pastki cheti; o'z ramkasidan 6 px dan ko'p pastda bo'lsa —
-       ostida pilla bor */
-    function uB(els, z, fb2) { var m = -1e9; els.forEach(function (e) { var u = (e.closest && e.closest('.ws > *')) || e, r = u.getBoundingClientRect(); if (r.width && r.bottom > z.t + 2 && r.top < z.b - 2) m = Math.max(m, r.bottom - c.top) }); return m - fb2 > 6 ? m : fb2 }
     function yol(x0, x1, B) {
       var best = null, bc = 1e9;
       [[x0, 5], [x1, 5], [Math.min(Math.max.apply(null, B.map(function (o) { return o.r })) + 7, c.width - 3), 3], [Math.max(Math.min.apply(null, B.map(function (o) { return o.l })) - 7, 3), 3]].forEach(function (k) {
@@ -671,7 +686,7 @@
       });
       return best;
     }
-    var iS = bOf(pk.t - c.top, pk.b - c.top), sB = uB(RS.length ? RS : src, pk, fb);
+    var iS = bOf(pk.t - c.top, pk.b - c.top), sB = fb;
     /* so'zlar guruhi nishon bo'lsa — uning sim tomonidagi qatordagi qutisi */
     function gBox(G0) { var R = rows(G0), m = (pk.t + pk.b) / 2, z = R.reduce(function (p, q) { return Math.abs((q.t + q.b) / 2 - m) < Math.abs((p.t + p.b) / 2 - m) ? q : p }); return { left: z.l, right: z.r, top: z.t, bottom: z.b } }
     /* Sim yo'li (09.12.2026, foydalanuvchi: «Mutaalliq kainungami yo mavsufgami? … hozir bitta sim bo'lib ketgan» → «agar orqadagi fon xiralashsa
@@ -684,7 +699,7 @@
       var TG = Array.isArray(te) ? te.filter(Boolean) : null; if (TG) { if (!TG.length) return; te = TG[0] }
       if (!te || te.closest('.ln') !== ln || src.some(function (x) { return x !== te && x.contains && x.contains(te) })) return;
       var tr = !TG && te.classList.contains('t3r'), b = TG ? gBox(TG) : yzB(te, frT(te, rel)), iT = bOf(b.top - c.top, b.bottom - c.top),
-        same = iS < 0 || iT < 0 ? Math.abs((pk.t + pk.b) - (b.top + b.bottom)) < 40 : iS == iT, g0 = te.classList.contains('t3h') && !tr,
+        same = iS < 0 || iT < 0 ? Math.abs((pk.t + pk.b) - (b.top + b.bottom)) < 40 : iS == iT, g0 = te.classList.contains('t3h') && !tr && !(RV == 1 && ghP(te)),
         qo = TG ? 3 : g0 || (tr && rel.tl) ? 0 : tr ? -2 : 3, qv = TG ? 3 : g0 || (tr && rel.tl) ? 0 : tr ? 6 : 3,
         F = { L: b.left - c.left - qo, R: b.right - c.left + qo, T: b.top - c.top + qv, B: b.bottom - c.top - qv };
       var k = { ti: ti, cx: (F.L + F.R) / 2, kind: same ? 'yoy' : b.top < pk.t ? 'yuq' : 'pas', rd: Math.abs(iT - iS), F: F };
@@ -699,7 +714,7 @@
       var o = k.cx > fx, gl = o ? k.F.L - FS.R : FS.L - k.F.R, sy = Math.min(Math.max((FS.T + FS.B) / 2, k.F.T + 6), k.F.B - 6);
       if (gl >= 12 && !litX(k.F, o ? FS.R : FS.L, o ? k.F.L : k.F.R, sy - 1, sy + 1)) { k.kind = 'yon'; k.y = sy }
     });
-    [0, 1].forEach(function (up) {   /* chiqish nuqtalari: o'ngdagi nishonlar — o'ng tomondan, chapdagilar — chapdan; yaqini (yoy, keyin yaqin qator) — chetroqdan */
+    [0, 1].forEach(function (up) {   /* chiqish nuqtalari: o'ngdagi nishonlar — o'ng tomondan, chapdagilar — chapdan */
       var G = WQ.filter(function (k) { return k.kind != 'yon' && (k.kind == 'yuq') == !!up }), pd = 6, W2 = FS.R - FS.L - 2 * pd;
       /* nishon bo'lak tagida (ustida) — sim ikkalasining umumiy qismi o'rtasidan to'g'ri tushadi */
       G = G.filter(function (k) {
@@ -707,11 +722,16 @@
         if (k.kind == 'yoy' || a1 < a0) return true;
         k.x = (a0 + a1) / 2; k.l = 0; return false;
       });
-      if (G.length == 1 && G[0].kind != 'yoy') { G[0].x = fx; G[0].l = 0; return }
+      if (G.length == 1) { G[0].x = fx; G[0].l = 0; return }
       [1, -1].forEach(function (sg) {
         var H = G.filter(function (k) { return (k.cx >= fx ? 1 : -1) == sg }).sort(function (p, q) { return (p.kind == 'yoy' ? -1 : p.rd) - (q.kind == 'yoy' ? -1 : q.rd) || Math.abs(p.cx - fx) - Math.abs(q.cx - fx) }),
           st = Math.min(9, W2 / Math.max(1, H.length));
-        H.forEach(function (k, i) { k.x = sg > 0 ? FS.R - pd - i * st : FS.L + pd + i * st; k.l = i });
+        /* yonma-yon (yoy) — ikkala ramkaning o'rtarog'idan (yaqin chetidan chiqsa — kichkina ilmoq bo'lib qolardi; 09.12.2026, foydalanuvchi: «o'rtaroqdan
+           chiqsa ikkalovini ham sim chiroyli ko'rinadi»); qolganlari — chetdan ichkariga */
+        var Y = H.filter(function (k) { return k.kind == 'yoy' }), Q = H.filter(function (k) { return k.kind != 'yoy' });
+        Y.forEach(function (k, i) { k.x = G.length == 1 ? fx : fx + sg * (5 + i * 8); k.l = i });
+        /* shu tomonda yoy bo'lsa — boshqa qatorga ketadiganlar yoy chiqishining narigi yonidan (tik simi yoy yo'lini kesib o'tmasin) */
+        Q.forEach(function (k, i) { k.x = Y.length ? fx - sg * (4 + i * 8) : sg > 0 ? FS.R - pd - i * st : FS.L + pd + i * st; k.l = Y.length + i });
       });
     });
     (rel.tg || []).forEach(function (te, ti) {
@@ -723,7 +743,7 @@
       if (te.closest('.ln') === ln) {
         var tq = TG ? gBox(TG) : yzB(te, frT(te, rel));
         if (TG) h += pieces(rows(TG), c, cc, false);
-        else if (!inS && !te.classList.contains('t3h') && !(tr && rel.tl)) h += rect({ l: tq.left, r: tq.right, t: tq.top, b: tq.bottom }, c, cc, false, tr);
+        else if (!inS && (!te.classList.contains('t3h') || (RV == 1 && ghP(te))) && !(tr && rel.tl)) h += rect({ l: tq.left, r: tq.right, t: tq.top, b: tq.bottom }, c, cc, false, tr);
         var g0 = te.classList.contains('t3h') && !tr, qo = TG ? 3 : g0 ? 0 : tr ? -2 : 3, qv = TG ? 3 : g0 ? 0 : tr ? 6 : 3;
         if (rel.tl && rel.tl[ti]) { en = { d: mk(rel.tl[ti], cc), F: { L: tq.left - c.left - qo, R: tq.right - c.left + qo, T: tq.top - c.top + qv, B: tq.bottom - c.top - qv }, m: 0, k: 0 }; en.m = joy(en.d.offsetWidth, en.F, 0); LS.push(en) }
         if (inS) return;
@@ -750,10 +770,10 @@
         return;
       }
       /* gap ichidagi nishon: sim bo'lak ramkasining o'rtasidan chiqib, nishon ramkasining chetiga ulanadi (so'z ichiga kirmaydi) — boshqa gapga simdek, yumaloq burchakli (18.11.2026, foydalanuvchi) */
-      var gh0 = te.classList.contains('t3h') && !tr, b = TG ? gBox(TG) : yzB(te, frT(te, rel)), tf = gh0 || (tr && rel.tl) ? 0 : tr ? 6 : 3, tx2 = (b.left + b.right) / 2 - c.left,
+      var gh0 = te.classList.contains('t3h') && !tr && !(RV == 1 && ghP(te)), b = TG ? gBox(TG) : yzB(te, frT(te, rel)), tf = gh0 || (tr && rel.tl) ? 0 : tr ? 6 : 3, tx2 = (b.left + b.right) / 2 - c.left,
         tb = b.bottom - c.top - tf, tt = b.top - c.top + tf, id = 't3g' + (YN++), P, y0, y9;
       var iT = bOf(b.top - c.top, b.bottom - c.top), same = iS < 0 || iT < 0 ? Math.abs((pk.t + pk.b) - (b.top + b.bottom)) < 40 : iS == iT, yuq = !same && b.top < pk.t,
-        tU = TG ? TG : [te], tE = uB(tU, { t: b.top, b: b.bottom }, tb);
+        tE = tb;
       var W = WX[ti] || { kind: same ? 'yoy' : yuq ? 'yuq' : 'pas', x: fx, l: 0, cx: tx2, F: { L: b.left - c.left, R: b.right - c.left, T: tt, B: tb } }, ex = W.x != null ? W.x : fx, F2 = W.F, rt = W.cx > ex;
       function tabQ(x) {   /* sim nishonga tepadan x da ulansa — til shu x dan narigi burchakka (sig'masa — o'rtaga, sim tilning ustiga) */
         if (!en) return 0; var w = en.d.offsetWidth; en.k = 1;
@@ -762,7 +782,7 @@
       if (W.kind == 'yon') {   /* bir qatorda, oralig'i keng: yonidan to'g'ri */
         P = [[rt ? FS.R + 1 : FS.L - 1, W.y], [rt ? F2.L - 1 : F2.R + 1, W.y]]; y0 = y9 = W.y;
       } else if (W.kind == 'yoy') {   /* yonma-yon: pastdan qisqa yoy, yaqin chetlaridan */
-        var tax = rt ? Math.min(F2.L + 7, tx2) : Math.max(F2.R - 7, tx2), yb = (iS < 0 ? Math.max(sB, tE) + 9 : chY(iS)) + (W.l || 0) * 5;
+        var tax = tx2, yb = (iS < 0 ? Math.max(sB, tE) + 9 : chY(iS)) + (W.l || 0) * 5;
         P = [[ex, sB], [ex, yb], [tax, yb], [tax, tE]]; y0 = sB; y9 = tE;
       } else {   /* boshqa qatorda: tik, keyin nishon o'rtasi balandligida yonidan; nishon to'g'ri tagida / ustida — to'g'ri unga */
         var up2 = W.kind == 'yuq', ys = up2 ? ft - sTop(tx2 - ex) : sB, tm = (F2.T + F2.B) / 2, ich = ex > F2.L + 8 && ex < F2.R - 8, ye = 0;
@@ -808,6 +828,7 @@
     }
     LS.forEach(function (e) { qoy(e.d, e.F, e.m, e.k) });
     if (ln) ln.classList.add('t3dim');
+    if (RV == 1 && ln) [].forEach.call(ln.querySelectorAll('.tjj:not(.tjh)'), function (j) { var S = j.querySelectorAll('span[data-i]'); if (S.length && [].every.call(S, function (x) { return x.classList.contains('t3f') })) { j.classList.add('t3fj'); YF.push(j) } });
     /* sim yurgan yo'lak qator ostidagi narsaga (tarjima, «Қоидалар») juda yaqin bo'lsa — qator ostiga vaqtincha joy ochib, qayta chiziladi */
     if (!again && PD.length) {
       var pd = [];

@@ -69,10 +69,12 @@
     '#tx.tartib:not(.hidetr) .tjtgr{display:flex;flex-wrap:wrap;column-gap:10px;direction:rtl}' +
     '#tx.tartib:not(.hidetr) .tjtgl{display:block;position:relative;height:8px;margin-bottom:-1px}' +
     '.tjtgk.on>.tjtgl::before{content:"";position:absolute;left:3px;right:3px;bottom:0;height:6px;border:1.5px solid var(--mu);border-bottom:0;border-radius:6px 6px 0 0;opacity:.6}' +
-    '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:13;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:5px 14px 7px;border:1px solid var(--bd);border-radius:12px;background:var(--cd);box-shadow:0 4px 14px rgba(20,30,25,.16);font:500 15px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
+    '.tjtgt{display:none;position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:13;box-sizing:border-box;width:max-content;max-width:calc(100% - 28px);padding:4px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--cd);box-shadow:0 3px 10px rgba(20,30,25,.15);font:500 14px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:center;direction:ltr;unicode-bidi:isolate;pointer-events:none}' +
     /* guruh pillasi (jar va majrur, bitta pilla) so'z ramkasidan tashqarida — tarkib3 simi uning ustidan o'tib yozuvni chizmasin: pilla sim ustida */
     '#tx.tartib:not(.hidetr) .tjj:not(.tjh)>.tjg2{position:relative;z-index:4}' +
-    '.tjtgt.on{display:block}.tjtgt div+div{margin-top:4px;padding-top:4px;border-top:1px solid var(--bd)}.tjtgt i{display:block;font:600 11px/1.4 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
+    '.tjtgt.on{display:block}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--mu)}' +
+    /* 2) guruh (bitta pilla, jar va majrur) ichidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pastki kartada) */
+    '#tx.tartib:not(.hidetr) .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
     '#tx.tartib:not(.hidetr) .q3.tjvh.tjvk::after,#tx.tartib:not(.hidetr) .q3.tjvk2::before{content:"\\0640"}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
@@ -292,7 +294,9 @@
     var ml0 = parseFloat(getComputedStyle(h).marginLeft) || 0, n0 = Math.max(0, hr.left - ml0 - R),
       gp = parseFloat(getComputedStyle(c[0].parentNode).columnGap) || 4,
       wH = hr.width, wR = R - L, W1 = Math.max(wH, en(c[0])), W2 = Math.max(wR, en(c[1])),
-      mr = (W1 - wH) / 2, ml = Math.max(0, mr + gp + (W2 - wR) / 2 - n0), o = false;
+      /* bitta pillali birikmada (.tjbp) qolgani o'z ustunining boshidan (o'ngdan) — pilla arabchadan ancha uzun bo'lsa harf bilan so'z orasi ochilib
+         ketmasin, uzun pilla chapga chiqib tursin (09.12.2026, foydalanuvchi skrinshoti: وَجَوَائِزُ … — «Ko'rib chiqib tuzat») */
+      mr = (W1 - wH) / 2, ml = Math.max(0, mr + gp + (u.classList.contains('tjbp') ? 0 : (W2 - wR) / 2) - n0), o = false;
     function qy(e, k, v) { v = v.toFixed(1) + 'px'; if (e.style.getPropertyValue(k) != v) { e.style.setProperty(k, v); o = true } }
     qy(h, '--tjmr', mr); qy(h, '--tjml', ml); qy(c[0], '--tjw', W1); qy(c[1], '--tjw', W2);
     return o;
@@ -325,10 +329,11 @@
   function tgYop() {
     [].forEach.call(tx.querySelectorAll('.tjtgk.on'), function (o) { o.classList.remove('on') });
     if (TGT) TGT.classList.remove('on');
+    [].forEach.call(tx.querySelectorAll('.tjj.tjbon'), function (o) { o.classList.remove('tjbon') });
     tgA = null; if (tgMO) tgMO.disconnect();
   }
-  /* bitta pilladagi (.tjbp) so'zning o'z ma'nosi — SZ dan; jar harfi («+») — keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» (09.12.2026, foydalanuvchi:
-     bitta pillada qaysi so'z «халқаро», qaysi «машҳур» ekani ko'rinmaydi → so'z bosilsa pastdagi kartada «СЎЗ МАЪНОСИ» → «Qilchi bir ko'ray») */
+  /* guruh pillasidagi (bitta pilla .tjbp, jar va majrur .tjj) so'zning o'z ma'nosi — SZ dan; jar harfi («+») — keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» (09.12.2026, foydalanuvchi:
+     bitta pillada qaysi so'z «халқаро», qaysi «машҳур» ekani ko'rinmaydi → so'z bosilsa pastdagi kartada «СЎЗ» → «Qilchi bir ko'ray») */
   function tgSoz(t) {
     var p = (t.getAttribute('data-i') || '').split('-'), z = SZ[p[0]] || [], i = +p[1], m = String(z[i] || ''), h = '';
     if (m.indexOf('|') > 0) { h = m.slice(0, m.indexOf('|')); m = m.slice(m.indexOf('|') + 1) }
@@ -340,14 +345,24 @@
     if (k) k.classList.add('on'); tgA = t; tgT = Date.now();
     if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); document.body.appendChild(TGT) }
     var h = '', m = b ? tgSoz(t) : '';
-    if (m) h += '<div><i>СЎЗ МАЪНОСИ</i>' + esc(m) + '</div>';
-    if (k) h += '<div><i>ЎЗБЕКЧА ТАРТИБИ</i>' + esc(k._t) + '</div>';
+    if (m) h += '<div><i>СЎЗ</i>' + esc(m) + '</div>';
+    if (k) h += '<div><i>ЎЗБЕКЧА</i>' + esc(k._t) + '</div>';
     if (!h) return;
     TGT.innerHTML = h;
     var bar = document.querySelector('.tgbar'), br = bar && bar.getClientRects().length ? bar.getBoundingClientRect() : null;   /* pastki tugmalar ustida (fixed — offsetParent yo'q) */
     TGT.style.bottom = (br ? Math.max(12, window.innerHeight - br.top + 10) : 96) + 'px';
     TGT.classList.add('on');
-    if (tgMO) setTimeout(function () { if (tgA === t && t.classList.contains('t3f')) tgMO.observe(t, { attributes: true, attributeFilter: ['class'] }) }, 0);
+    /* karta bosilgan so'zni (guruhini) yopsa — sahifa so'zni o'rtaga suradi */
+    var el = k || b || t, r = el.getBoundingClientRect(), ct = TGT.getBoundingClientRect().top;
+    if (r.bottom > ct - 8) el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+  }
+  /* bosishdan keyin (tarkib3 belgilagach): belgilangan so'z bor guruh pillalari xiralashadi; tarkib3 belgini tozalasa — hammasi yopiladi */
+  function tgKey(t) {
+    setTimeout(function () {
+      if (tgA !== t) return;
+      [].forEach.call(tx.querySelectorAll('.tjj:not(.tjh)'), function (g) { if (g.querySelector('.t3f')) g.classList.add('tjbon') });
+      if (tgMO && t.classList.contains('t3f')) tgMO.observe(t, { attributes: true, attributeFilter: ['class'] });
+    }, 0);
   }
   /* tarkib3 bosish qoidasi bilan bir xil (capture — undan oldin): so'z bosilsa — uning guruhi ochiladi (boshqasi yopiladi), shu so'z 300 ms dan keyin
      yana bosilsa yoki bo'sh joy bosilsa — yopiladi */
@@ -358,8 +373,9 @@
     var t = ev.target.closest('.ws span.t3h') || ev.target.closest('.ws span[data-i]');
     if (t && t === tgA) { if (Date.now() - tgT > 300) tgYop(); return }
     tgYop();
-    var k = t && t.closest('.tjtgk'), bp = t && t.matches('span[data-i]') && t.closest('.tjbp');
+    var k = t && t.closest('.tjtgk'), bp = t && t.matches('span[data-i]') && t.closest('.tjj:not(.tjh)');   /* bitta pilla yoki jar va majrur */
     if (k || bp) tgOch(k, bp, t); else if (t) { tgA = t; tgT = Date.now() }
+    if (t) tgKey(t);
   }, true);
   var RO = window.ResizeObserver ? new ResizeObserver(function (es) {
     var o = false; es.forEach(function (e) { if (tekis(e.target)) o = true });

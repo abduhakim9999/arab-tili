@@ -7,7 +7,7 @@ Oxirgi joylash: v394 · 09.12.2026 11:15 · tayyor 996bb09fd2f73c5f63d2c456f64e8
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| vav-ustun | tayyor | 09.12.2026 13:02 | So'zma-so'z: و/ف alohida ustun (ma'no o'z tagida); yashirin xabarga (мавжуд), هُنَاكَ — у ерда | tarjima3.js | — |
+| vav-ustun | tayyor | 09.12.2026 14:15 | So'zma-so'z: و/ف alohida ustun (ma'no o'z tagida); yashirin xabarga (мавжуд), هُنَاكَ — у ерда | tarjima3.js | — |
 | mahzuf-mano | joylandi v394 | 09.12.2026 11:15 | Yashirin كَائِنٌ tagiga o'zbekcha ma'no (sifat/hol — бўлган, xabar — бор yoki bo'sh) | tarjima3.js | — |
 | olmosh-qoshimcha | joylandi v394 | 09.12.2026 11:15 | So'zma-so'z: olmosh + qo'shimcha (шудан → шундан), tekshiruv | src/build/sinxron/99.json | — |
 | vav-alohida | joylandi v394 | 09.12.2026 11:15 | So'zma-so'z ma'noda و / فَـ alohida qutichada, ma'nosi gapga qarab | tarjima3.js, 98.html, 99.html, src/build/sinxron/ | — |

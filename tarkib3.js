@@ -61,6 +61,7 @@
     '.t3k{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}' +
     /* yorliq — ramka tepasidagi kichik til; qatorlar orasida unga joy (row-gap) */
     '.t3c{position:absolute;z-index:4;transform:translateX(-50%);font:700 10px/1 system-ui,sans-serif;letter-spacing:.01em;color:var(--bg);border-radius:5px 5px 0 0;padding:2px 6px 1px;white-space:nowrap;pointer-events:none}' +
+    '.t3c.t3cb{border-radius:0 0 5px 5px;padding:1px 6px 2px}' +
     '.t3c .ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:13px;line-height:1;font-weight:400;margin-left:2px;display:inline}' +
     '#tx.tartib .ws{row-gap:8px}' +
     '#tx.tartib.nv .ln.t3dim .ws span[data-i]:not(.t3f),#tx.tartib.nv .ln.t3dim .ws span.t3h:not(.t3f){opacity:.32;transition:opacity .15s}' +
@@ -719,7 +720,9 @@
         k.x = 1; k.kind = bb.top < a.top ? 'yuq' : 'pas'; k.rd = 99; k.sg = 1; k.side = Math.abs(bb.right - wsr.right) < 14;
         k.F = { L: bb.left - c.left - bo, R: bb.right - c.left + bo, T: bb.top - c.top + bo, B: bb.bottom - c.top - bo };
       } else {
-        var b = TG ? gBox(TG) : yzB(te, frT(te, rel)), iT = bOf(b.top - c.top, b.bottom - c.top), g0 = te.classList.contains('t3h') && !tr && !ghP(te),
+        var b = TG ? gBox(TG) : yzB(te, frT(te, rel));
+        if (!TG && tr && rel.tl && b.left - c.left < FS.R && b.right - c.left > FS.L && b.top - c.top < FS.B && b.bottom - c.top > FS.T) { b = yzB(te, frR(te)); tr = false }   /* nishon ramkasi bo'lakni ham o'rab olgan — sim nishonning o'ziga */
+        var iT = bOf(b.top - c.top, b.bottom - c.top), g0 = te.classList.contains('t3h') && !tr && !ghP(te),
           qo = TG ? 3 : g0 ? 0 : tr && rel.tl ? (sz ? 3 : 0) : tr ? -2 : 3, qv = TG ? 3 : g0 ? 0 : tr && rel.tl ? (sz ? 3 : 0) : tr ? 6 : 3;
         k.F = { L: b.left - c.left - qo, R: b.right - c.left + qo, T: b.top - c.top + qv, B: b.bottom - c.top - qv };
         var uT = ustR((TG || [te]).filter(function (e) { var r = frR(e); return Math.abs((r.top + r.bottom) / 2 - (b.top + b.bottom) / 2) < 14 }));
@@ -831,13 +834,28 @@
     /* tillarni joylash: o'z ramkasi tepasida; boshqa tilga tegsa — narigi burchak, o'rta; hammasi band bo'lsa — o'sha tilning ustiga */
     var placed = [];
     if (sz && ln) [].forEach.call(ln.querySelectorAll('.ws span.t3y'), function (y) { if (y.offsetParent && y.getClientRects().length) placed.push(y.getBoundingClientRect()) });   /* mustatir zamir yorlig'i */
+    /* til joyi: o'z ramkasi tepasidagi burchaklar (va tarjima pillasi yo'q ko'rinishda — ramka ostidagi burchaklar); boshqa tilga tegmaydigan, xira
+       so'zlarga eng kam tegadigani (yozuv ustma-ust chiqmasin — 09.12.2026, foydalanuvchi); hammasi band bo'lsa — yonga yoki ustiga */
+    function dimO(r) {
+      var x0 = r.left - c.left, x1 = r.right - c.left, y0 = r.top - c.top, y1 = r.bottom - c.top, o = 0;
+      obs().forEach(function (q) { if (q.e.classList.contains('t3f') || q.e.querySelector('.t3f')) return; var w = Math.min(x1, q.r) - Math.max(x0, q.l), h2 = Math.min(y1, q.b) - Math.max(y0, q.t); if (w > 0 && h2 > 0) o += w * h2 });
+      return o;
+    }
     function qoy(d, F, m, k) {
-      var w = d.offsetWidth / 2, hh = d.offsetHeight, K = k || m == 2 ? [m] : [m, 1 - m, 2], hit = null;
-      for (var q = 0; q < K.length; q++) {
-        var x = K[q] == 2 || 2 * w + 12 > F.R - F.L + 2 ? (F.L + F.R) / 2 : K[q] == 1 ? F.L + 5 + w : F.R - 5 - w;
-        d.style.left = Math.min(Math.max(x, w + 3), c.width - w - 3) + 'px'; d.style.top = (F.T - hh + 1) + 'px';
-        var r = d.getBoundingClientRect(); hit = placed.filter(function (p) { return r.left < p.right + 3 && p.left < r.right + 3 && r.top < p.bottom && p.top < r.bottom })[0];
-        if (!hit) break;
+      var w = d.offsetWidth / 2, hh = d.offsetHeight, K = k || m == 2 ? [m] : [m, 1 - m, 2], hit = null, CD = [];
+      function xOf(K0) { var x = K0 == 2 || 2 * w + 12 > F.R - F.L + 2 ? (F.L + F.R) / 2 : K0 == 1 ? F.L + 5 + w : F.R - 5 - w; return Math.min(Math.max(x, w + 3), c.width - w - 3) }
+      K.forEach(function (K0) { CD.push([xOf(K0), F.T - hh + 1, 0]) });
+      if (!sz && F.B != null && !k) [m, 1 - m, 2].forEach(function (K0) { CD.push([xOf(K0), F.B - 1, 1]) });
+      var best = null, bs = 1e18;
+      CD.forEach(function (cd) {
+        d.classList.toggle('t3cb', !!cd[2]); d.style.left = cd[0] + 'px'; d.style.top = cd[1] + 'px';
+        var r = d.getBoundingClientRect(); if (placed.some(function (p) { return r.left < p.right + 3 && p.left < r.right + 3 && r.top < p.bottom && p.top < r.bottom })) return;
+        var o = dimO(r) + (cd[2] ? 40 : 0); if (o < bs) { bs = o; best = cd }
+      });
+      if (best) { d.classList.toggle('t3cb', !!best[2]); d.style.left = best[0] + 'px'; d.style.top = best[1] + 'px' }
+      else {
+        d.classList.remove('t3cb'); d.style.left = CD[0][0] + 'px'; d.style.top = CD[0][1] + 'px';
+        var r1 = d.getBoundingClientRect(); hit = placed.filter(function (p) { return r1.left < p.right + 3 && p.left < r1.right + 3 && r1.top < p.bottom && p.top < r1.bottom })[0];
       }
       if (hit) {   /* hammasi band — tegib turgan tildan yonga suriladi (o'z ramkasi ustida qolsa), bo'lmasa — uning ustiga */
         var r0 = d.getBoundingClientRect(), cx = (r0.left + r0.right) / 2 - c.left, nx = (hit.left + hit.right) / 2 - c.left > cx ? hit.left - c.left - 3 - w : hit.right - c.left + 3 + w;

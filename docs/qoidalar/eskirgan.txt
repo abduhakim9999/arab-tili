@@ -104,3 +104,5 @@ re:Sifatli va izofali birikma — bitta pilla|sifatli/izofali birikma bitta pill
 Guruh qatorda bo'linmaydi (uzun bo'lsa — o'z ichida)	tarjima.md 4 «O'zbekcha tartibi — bosganda»: so'zlar oqadi, qavs har qator bo'lagi ustida (09.12.2026)
 re:guruh ustida ingichka qavs|pastki tugmalar ustida ixcham bir qatorli kartada|ustida qavs, pastda «ЎЗБЕКЧА»	tarjima.md 4 «O'zbekcha tartibi — bosganda»: qavs yo'q, karta guruh yonida, hamma narsa xiralashadi (09.12.2026)
 re:mubtado ostida «мубтадо», xabar ostida «хабар»|yorliq ham o'sha bo'lak ostida|nomi — sim ulangan joy yonida, bo'lak ostidagi	tarkib-korinishi.md «Yorliq — ramka tepasidagi til» (09.12.2026)
+re:sim pilla ostidan chiqadi / ulanadi|qatorlar orasidagi bo'sh yo'lakdan yotiq yuradi; oraliq qatordan|`bands`/`chY`/`yol`/`uB`	tarkib-korinishi.md «Ramka, yorliq va sim — yangi tartib»: sim ramka yonidan, xira so'zlar ustidan (09.12.2026)
+re:undan yuqorida, joy bo'lmasa — guruh ostida\) ixcham kartada|`tgJoy\(U\)` uni tarkib3 chizib bo'lgach	tarjima.md 4: karta o'zi uchun ochilgan bo'sh joyda (09.12.2026)

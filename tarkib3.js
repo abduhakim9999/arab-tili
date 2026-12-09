@@ -916,11 +916,14 @@
     var w = WD[k]; if (!w || !w.harf || !/^жар ҳарфи/.test((w.rows[0] || {}).u || '')) return;
     if (Z.b.some(function (q) { return q[0] == 'Мутааллиқ' })) return;
     var row = LW[w.L] || [], g = (G[w.L] || []).filter(function (g) { return g[3] == 's' && g[0] <= w.i && g[1] >= w.i })[0];
-    for (var i = w.i + 1; i <= (g ? g[1] : w.i + 1); i++) {
-      var x = row[i]; if (!x || x.harf) continue;
+    for (var i = w.i + 1; i < row.length; i++) {
+      var x = row[i]; if (!x || x.harf) continue; /* مِنْ أَنْ … — harflardan o'tib, birinchi so'zgacha (TKG bo'lagi ichida — oxirigacha) */
+      if (i > w.i + 1 && !(g && i <= g[1]) && row.slice(w.i + 1, i).some(function (y) { return y && !y.harf })) break;
       var Z2 = zt(x.k), m = Z2 && Z2.b.filter(function (q) { return q[0] == 'Мутааллиқ' })[0];
+      if (!m) { var u = x.nrows.filter(function (u) { return /мутааллиқ/.test(u) && !/маътуф/.test(u) })[0]; if (u) m = ['Мутааллиқ', u, ''] }
       if (m) { Z.b.unshift(m); return m }
     }
+    if (g) { var gm = ['Мутааллиқ', g[2], '']; Z.b.unshift(gm); return gm } /* majrurda yozilmagan bo'lsa — TKG bo'lagi yozuvi */
   }
   if (typeof window.op == 'function') {
     var op0 = window.op;
@@ -1053,7 +1056,7 @@
   if (typeof window.zoNav == 'function') {
     var zn0 = window.zoNav;
     window.zoNav = function (d) {
-      var L = tartib() ? [].slice.call(tx.querySelectorAll('.ws span[data-i],.ws span.t3h')).filter(function (e) { return e.offsetParent }) : [], i = L.indexOf(window.OPK);
+      var L = tartib() ? [].slice.call(tx.querySelectorAll('.ws span[data-i],.ws span.t3h')) : [], i = L.indexOf(window.OPK);
       if (i < 0) return zn0(d);
       var e = L[i + d]; if (!e) return;
       if (e.classList.contains('t3h')) ghOp(e); else window.op(e);

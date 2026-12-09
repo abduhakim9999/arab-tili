@@ -95,3 +95,5 @@ yozuvlar `stat:xd:<YYYY-MM-DD>` (Toshkent kuni) ga qo'shiladi	28-statistika: kal
 `w` (ismsiz brauzer) — sahifa ochilganda	08-bot.md «Исмсиз браузер биринчи куни ёзилмайди»: ismsiz brauzer birinchi ko'rilgan kuni yozilmaydi (08.12.2026)
 «Биламан текшируви» (7 kun) — «Арабчаси?»	14-takror-malumot «Ikki tekshiruv — ikki xil usul» (08.12.2026): 7 kun — «Маъноси?» 6 variant, 21 kun — harflardan yig'ish
 7 кундан кейин, яна 21 кундан кейин текширилади	yoriqnoma.html «Биламан» (08.12.2026): икки хил йўл — 7 кунда маъноси, 21 кунда арабчасини йиғиш
+re:كَائِنٌ kabilar .?YASH.? da yo'q	Yashirin كَائِنٌ — sifat/hol «(бўлган)», xabar «(бор)» yoki bo'sh — docs/qoidalar/tarjima.md 4 «Umumiy borliq» (09.12.2026)
+re:o'zbekchada aytilmaydigan yashirin so'z \(كَائِنٌ	docs/qoidalar/tarjima.md 4 «Umumiy borliq» (09.12.2026)

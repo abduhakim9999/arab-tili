@@ -4,6 +4,9 @@
 Manba: src/build/sinxron/N.json — {"sx": {"gap": [[[so'z indekslari], "o'zbekcha bo'lak", "vazifasi"], ...]},
                                      "sz": {"gap": ["1-so'zning shu matndagi ma'nosi", ...]}}
                                      («+» — jar harfi: keyingi so'z bilan bitta karta, ma'nosi o'sha so'zda)
+                                     "ym": {"gap-o'rin": "(бор)"} — ixtiyoriy: yashirin so'z tagidagi ma'no
+                                     (o'rin — `T3.GH` dagi i, yashirin so'z qaysi so'zdan oldin turadi; '' — bo'sh;
+                                     umumiysi `tarjima3.js` `yashMano`da; 09.12.2026)
 Qoida: docs/qoidalar/tarjima.md 4; texnika: docs/texnik/26-tarjima-korinish.md.
 
   python3 src/build/sinxron_tekshir.py 98          # faqat tekshiradi
@@ -66,11 +69,17 @@ def main():
     n = sys.argv[1]
     yoz = '--yoz' in sys.argv
     j = json.load(open(os.path.join(ROOT, 'src/build/sinxron/%s.json' % n), encoding='utf-8'))
-    sx, sz = j.get('sx', {}), j.get('sz', {})
+    sx, sz, ym = j.get('sx', {}), j.get('sz', {}), j.get('ym', {})
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
     uz = d_sozlar(html)
     xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz)
+    for k, v in ym.items():
+        m = re.match(r'^(\d+)-(\d+)$', k)
+        if not m or int(m.group(1)) >= len(uz) or int(m.group(2)) > uz[int(m.group(1))]:
+            xato.append('ym %s: «gap-o\'rin» noto\'g\'ri' % k)
+        if v and not re.match(r'^\(.+\)$', v):
+            xato.append('ym %s: ma\'no qavsda bo\'lsin — «(бор)»' % k)
     for x in xato:
         print('XATO', x)
     if xato:
@@ -79,7 +88,7 @@ def main():
     if not yoz:
         return
     js = lambda o: json.dumps(o, ensure_ascii=False, separators=(',', ':'))
-    blok = '<script>window.SX=%s;window.SZ=%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz))
+    blok = '<script>window.SX=%s;window.SZ=%s%s</script><script src="tarjima3.js"></script>' % (js(sx), js(sz), (';window.YM=' + js(ym)) if ym else '')
     if 'src="tarjima3.js"' in html:
         html = re.sub(r'<script>window\.SX=.*?</script><script src="tarjima3\.js"></script>', lambda m: blok, html, flags=re.S)
     else:

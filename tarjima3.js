@@ -111,8 +111,18 @@
 
   /* yashirin (maҳzuf) so'zlar ma'nosi — harakatsiz yozuv bo'yicha; faqat o'zbekchada aytiladiganlari */
   var YASH = { 'هذا': '(бу)', 'هذه': '(бу)', 'هو': '(у)', 'هي': '(у)', 'انا': '(мен)', 'أنا': '(мен)', 'انت': '(сен)', 'أنت': '(сен)', 'نحن': '(биз)', 'هم': '(улар)' };
-  /* o'zbekchada aytilmaydigan yashirin so'z (كَائِنٌ، مَوْجُودٌ، اِسْتَقَرَّ…) — tagida ma'no yo'q, faqat o'rni (07.12.2026, foydalanuvchi: A;
-     qoida — docs/qoidalar/tarjima.md 4: ma'no faqat o'zbekcha tarjimada o'sha so'z bo'lsa) */
+  /* umumiy borliq (كَائِنٌ، مَوْجُودٌ، مُسْتَقِرٌّ) — sifat yoki hol bo'lsa «(бўлган)» («давлатлардан бўлган кўпи»); xabar bo'lsa — bo'sh,
+     gap o'zbekchasida «бор» bo'lsa — darsning `YM` ida «(бор)» («гап-ўрин»: `T3.GH` dagi L va i). `YM` umumiysini ham almashtiradi ('' — bo'sh).
+     Qoida — docs/qoidalar/tarjima.md 4 (09.12.2026, foydalanuvchi: «kainunning ma'nosi yo'q … o'zbekchada ham ma'no bersa bo'ladi» → «Hammasini tuzat») */
+  function yashMano(h) {
+    var o = window.T3 && T3.GH && T3.GH()[+h.getAttribute('data-h')], bt = plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, ''), YM = window.YM || {};
+    if (o && YM[o.L + '-' + o.i] != null) return YM[o.L + '-' + o.i];
+    if (YASH[bt]) return YASH[bt];
+    if (!o || !/^(كائن|موجود|مستقر)/.test(bt)) return '';
+    var d = String(o.why || '');
+    if (/сифати|маҳзуф сифат|маҳзуф ҳол/.test(d)) return '(бўлган)';
+    return '';
+  }
   /* guruh tagidagi qo'shimcha — o'sha jar harfining rangida */
   /* rangli qo'shimcha: data-q — m (asosiy bo'lak, .q3m), b (boshdagi bo'lak — jar harfi), o (oxirgi bo'lak — olmosh) */
   /* 08.12.2026 (kech) dan o'chiq — o'zbekcha ma'no rangsiz, har biri och fonli oynada (foydalanuvchi: «o'zbekchadagi ranglar ko'zni chalg'ityapti» → «Ha, to'g'rilar»);
@@ -198,7 +208,7 @@
     });
     /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {
-      var m = YASH[plain(h.textContent).replace(/[ًٌٍَُِّْ]/g, '')]; guruh([h], m ? esc(m) : '&nbsp;', m ? 'tjh' : 'tjh tjbo');
+      var m = yashMano(h); guruh([h], m ? esc(m) : '&nbsp;', m ? 'tjh' : 'tjh tjbo');
     });
     rang();
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);

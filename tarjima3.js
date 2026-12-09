@@ -47,7 +47,9 @@
     '.tjj.tjbo>.tjg2{background:none!important}' +
     /* бошидаги وَ / فَـ — алоҳида пилла, ҳарф тагида (ўнгда), қолгани ёнида; SZ «ҳарф|қолгани» (09.12.2026, foydalanuvchi) */
     '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg.tjv,#tx.tartib:not(.hidetr) .tjj.tjv>.tjg2{display:flex!important;flex-direction:row;direction:rtl;gap:4px;width:max-content;padding:0!important;background:none!important;opacity:1}' +
-    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg.tjv{margin:-4px 0 2px auto!important}#tx.tartib:not(.hidetr) .tjj.tjv>.tjg2{align-self:flex-start;margin:-4px 0 2px}' +
+    '#tx.tartib:not(.hidetr) .ws span[data-i]>.tjg.tjv{margin:-4px 0 2px auto!important}#tx.tartib:not(.hidetr) .tjj.tjv>.tjg2{margin:-4px 0 2px}' +
+    /* арабча сўз ҳам ўнгга — ҳарф пилла устида турсин (пиллалар сўздан кенг бўлса ҳам) */
+    '#tx.tartib:not(.hidetr) .ws span.tjvs{text-align:right!important}#tx.tartib:not(.hidetr) .tjj.tjv{align-items:flex-start!important}' +
     '.tjq{display:block;padding:1px 6px;border-radius:6px;background:var(--bg);font-style:normal;opacity:.82;direction:ltr;unicode-bidi:isolate;white-space:nowrap}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
     /* blok — o'ng chetdan tekis (arabcha ham, o'zbekcha ham), och fonli oyna (08.12.2026, foydalanuvchi: «harflar o'ngga chapga surilib ketishini to'g'rilasa … oyna ichiga olib qo'ysa» → «Qil») */
@@ -180,7 +182,8 @@
   function chiz() {
     /* oldingi guruhlarni yechish: so'zlar o'z joyiga, keyin qo'shilganlar o'chadi */
     [].forEach.call(tx.querySelectorAll('.tjj'), function (g) { var w = g.querySelector('.tjw'); while (w && w.firstChild) g.parentNode.insertBefore(w.firstChild, g); g.remove() });
-    [].forEach.call(tx.querySelectorAll('.tjg'), function (e) { e.remove() });   /* .sx — sxJoy joylashi bilan; yangisi build() dan keyin */
+    [].forEach.call(tx.querySelectorAll('.tjg'), function (e) { e.remove() });
+    [].forEach.call(tx.querySelectorAll('.tjvs'), function (e) { e.classList.remove('tjvs') });   /* .sx — sxJoy joylashi bilan; yangisi build() dan keyin */
     [].forEach.call(tx.querySelectorAll('.ln.tj-bor'), function (e) { e.classList.remove('tj-bor') });
     var s0 = tx.querySelector('.ws span[data-i]');
     if (s0) tx.style.setProperty('--tj-af', getComputedStyle(s0).fontFamily);
@@ -215,6 +218,7 @@
       }
       if (!g) return;
       var e = document.createElement('span'); e.className = 'tjg' + (hv != null ? ' tjv' : ''); e.innerHTML = hv != null ? ikki(hv, bez(g, k)) : bez(g, k); s.appendChild(e);
+      if (hv != null) s.classList.add('tjvs');
     });
     /* yashirin so'z (tarkib3 .t3h) — tagida qavsda ma'nosi; ma'nosiz bo'lsa ham guruh (bo'sh qator) — arabcha qatorda tursin */
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {

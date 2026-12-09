@@ -332,19 +332,18 @@
         "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: mubtado mahzuf — sarlavha (har darsda bor, faqat shu yerda so'raladi)."
       },
       "7-0": {
-        "t": "h",
-        "p": "خَيْرٍ",
-        "s": "Белгиланган сўзнинг ҳолати ва аломати қандай?",
+        "t": "v",
+        "s": "Белгиланган шибҳи жумла нимага мутааллиқ?",
         "o": [
-          "Жар, зоҳирий касра",
-          "Раф, тақдирий замма",
-          "Насб, тақдирий фатҳа"
+          "Маҳзуф хабарга",
+          "Маҳзуф феълга",
+          "Маҳзуф мубтадога"
         ],
-        "j": "Раф, тақдирий замма",
-        "iz": "خَيْرٍ — маҳзуф мубтадо (أَنَا) нинг хабари, шунинг учун раф қилинган, ўрнини зоида بِ келтирган касра эгаллагани учун заммаси кўринмайди (тақдирий).",
-        "bq": 2,
+        "j": "Маҳзуф хабарга",
+        "iz": "بِخَيْرٍ — жар ва мажрур шибҳи жумла бўлиб, маҳзуф мубтадо (أَنَا) нинг маҳзуф хабари бўлмиш كَائِنٌ га мутааллиқ: (أَنَا كَائِنٌ) بِخَيْرٍ — «(Мен) яхшиман».",
+        "bq": 4,
         "qv": 3,
-        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): Чуқур: qism — faqat خَيْرٍ (بِ — zoida harf); holat va alomat (qoida 3): ko'ringan kasra tuzoq, raf taqdiriy (tahlil). 6-qatorda «Бўш жой» bor — 7-qatorga (qoida 5)."
+        "sabab": "09.12.2026 (foydalanuvchi, 1-bob yakuni skrinshoti: «bu joyda jar harfi va majrur birga bo'lib xabar bo'lmaydimi?» → «eng to'g'ri yo'l bo'yicha qilamiz va hammasini to'g'irlaymiz bundan keyin bo'lmaydigan qilib»): بِ — zoida emas (tasdiq gapdagi xabarga zoida بِ faqat samoʻiy — Axfash qavli, jumhur rad etgan; Ibn Hishom «Mug'niy»), بِخَيْرٍ — shibhi jumla. Avvalgi «Ҳолати ва аломати?» (javob «Раф, тақдирий замма») xato edi. Чуқур: tuzoq — «Маҳзуф мубтадога» (mubtado ham maʼhzuf, lekin shibhi jumla xabarga bog'lanadi)."
       },
       "7-2": {
         "t": "v",
@@ -604,9 +603,9 @@
         "p": "حَالُ",
         "s": "Белгиланган сўзнинг хабарини топинг",
         "j": "6-3",
-        "iz": "حَالُ — мубтадо муаххар, унинг хабари олдинга ўтган كَيْفَ, بِخَيْرٍ эса бошқа гапнинг хабари.",
+        "iz": "حَالُ — мубтадо муаххар, унинг хабари олдинга ўтган كَيْفَ, بِخَيْرٍ эса бошқа гапга тегишли (маҳзуф хабарга мутааллиқ шибҳи жумла).",
         "qv": 2,
-        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat حَالُ (avval butun حَالُكِ; 23-savollar.md ro'yxati). Avval: Qolip (26.11.2026): 4-bosqich «Жуфтини топ»: mubtado → xabar; tuzoq — بِخَيْرٍ (u ham xabar, boshqa gapning)."
+        "sabab": "29.11.2026 (1-kitob zanjir, 1-bob; 23-savollar.md «Zanjir, qism va kirishlar»): qism: faqat حَالُ (avval butun حَالُكِ; 23-savollar.md ro'yxati). Avval: Qolip (26.11.2026): 4-bosqich «Жуфтини топ»: mubtado → xabar; tuzoq — بِخَيْرٍ (u ham xabar, boshqa gapning). 09.12.2026: بِخَيْرٍ — zoida emas, shibhi jumla (1-dars 7-0 ga qarang) — izoh to'g'rilandi."
       },
       "6-5": {
         "t": "h",

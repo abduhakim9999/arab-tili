@@ -1,0 +1,91 @@
+// So'z kartasi variantlari tekshiruvi (09.12.2026, `ish/takror-variant`; docs/texnik/14-takror-malumot.md «Variantlar tekshiruvi»).
+// Foydalanuvchi, 91-dars بِـ... kartasi skrinshoti («...дан» to'g'ri, variantda «...дан ирода қилинган нарса, ...дан мақсад»):
+// «Nega bu hato» → «Hammasini tuzat bunday hato bo'lmasin». deploy.sh da majburiy (exit 11).
+//
+// Ishga tushirish (repo ildizidan): node src/build/variant_tekshir.js [--marta N] [--dars 91,98]
+// takror.js variant() ni HAMMA kartada (a / o / u — «Маъноси?», «Эшитинг», «Арабчаси?»; 4 va 6 variant) N marta chaqiradi va natijani
+// MUSTAQIL tekshiradi (takror.js ning yordamchilarisiz — xato o'sha yordamchida bo'lsa ham ushlansin). XATO bo'lsa — exit 1:
+//   1. to'g'ri javob variantlar ichida aynan bitta, V.i to'g'ri ko'rsatadi;
+//   2. ikki variant matni bir xil emas;
+//   3. ma'no variantida chalg'ituvchining biror bo'lagi so'ralgan so'zning (butun oilasining) biror ma'no bo'lagi bilan bir xil emas,
+//      uni o'z ichiga olmaydi va uning ichida emas (so'zlar ketma-ketligi bo'yicha: «дан» ⊂ «дан мақсад»);
+//   4. variantlar o'zaro ham ichma-ich emas;
+//   5. arabchada chalg'ituvchi so'ralgan so'zning iborasi emas va aksincha (بِـ ↔ مُرَادٌ بِـ; so'zlar to'plami ichida);
+//   6. «Арабчаси?»da chalg'ituvchi so'z oilasining ma'nosi so'ralgan so'z ma'nosi bilan bir xil yoki ichma-ich emas.
+// Ma'lumot uchun (exit ga ta'sir qilmaydi): varianti to'liq chiqmagan kartalar soni; gapida so'z biror ibora ichida turgan kartalar.
+const fs = require('fs'), path = require('path');
+const ROOT = path.resolve(__dirname, '..', '..');
+const T = require(path.join(ROOT, 'takror.js'));
+const L = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/lugat.json'), 'utf8')).s;
+const DD = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/darslar.json'), 'utf8')).s;
+const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const MARTA = +arg('--marta', 12), DARS = arg('--dars', '') ? arg('--dars').split(',').map(Number) : null;
+
+// --- mustaqil yordamchilar ---
+let urug = 12345; const rnd = () => (urug = (urug * 1103515245 + 12345) % 2147483648) / 2147483648;   // takrorlanadigan tasodif
+const ya = x => String(x || '').replace(/[ً-ٰٟـ.؟?…\-]/g, '').replace(/[أإآ]/g, 'ا').trim();
+const arSoz = s => [...new Set(String(s || '').replace(/\([^()]*\)/g, ' ').split(/[\s،,]+/).map(ya).filter(p => p && p !== 'مؤ' && p !== 'ج'))];
+const bolaklar = u => String(u || '').replace(/\([^()]*\)/g, ' ').split(/(?:^|\s)\d+\.\s*|[;,]/)
+  .map(q => q.toLowerCase().replace(/\.{2,}|…|[«»"!?]/g, ' ').replace(/\s+/g, ' ').trim()).filter(q => q && !/^маъносиз/.test(q));
+const sozlar = q => q.split(/[^a-zа-яёўқғҳ0-9-]+/).filter(Boolean);   // «91-» (tartib son) ≠ «91»
+const ichida = (a, b) => a.length > 0 && a.length < b.length && b.some((_, i) => i + a.length <= b.length && a.every((w, j) => b[i + j] === w));
+const ichmaIch = (a, b) => a.join(' ') === b.join(' ') || ichida(a, b) || ichida(b, a);
+const arIchida = (a, b) => a.length > 0 && a.length < b.length && a.every(w => b.includes(w));
+const FAM = {}, YA = {};
+L.forEach(r => { (FAM[r.asl || r.id] = FAM[r.asl || r.id] || []).push(r); const y = ya(r.ar).replace(/\s/g, ''); (YA[y] = YA[y] || []).push(r); });
+function oila(r) { const s = new Set(FAM[r.asl || r.id] || []); (YA[ya(r.ar).replace(/\s/g, '')] || []).forEach(x => s.add(x)); s.add(r); return [...s]; }
+function manolar(rs) {   // oilaning hamma ma'no bo'laklari — so'zlarga
+  const o = [];
+  rs.forEach(z => [z.uz, z.uzA, z.km, z.mz, z.y ? [].concat(z.y) : null].forEach(a => (a || []).forEach(u => bolaklar(u).forEach(q => o.push(sozlar(q))))));
+  return o.filter(x => x.length);
+}
+const olmosh = r => r.tur === 'zamir' || (r.tur === 'soz' && T.vMatn(r) && /^(мен|сен|у|биз|сиз|сизлар|улар|улар иккови|сиз иккингиз)\b/.test(T.vMatn(r).replace(/^\d+\.\s*/, '')));
+
+// --- kartalar ---
+const faol = [...new Set(L.map(r => r.d))];
+const E = T.yarat({ lugat: L, barcha: L, mashq: [], darslar: DD, faol, jurnal: [], ustun: [], ustunSoz: [], belgi: () => ({}) });
+const K = E.kartalar.filter(c => c.n && c.n.r && c.tur !== 's' && (!DARS || DARS.includes(c.n.r.d)));
+const xato = [], kam = {}; let jami = 0;
+const yoz = (c, m) => { if (xato.length < 400) xato.push(c.n.r.d + '-dars ' + c.id + ' ' + c.n.r.ar + ' «' + T.vMatn(c.n.r) + '» — ' + m); };
+K.forEach(c => {
+  const r = c.n.r, arab = c.tur === 'u', OI = []; c.n.m.concat([r]).forEach(x => oila(x).forEach(z => { if (!OI.includes(z)) OI.push(z); }));
+  const OM = manolar(OI), OA = OI.map(z => arSoz(z.ar)), olm = !arab && olmosh(r);
+  [4, 6].forEach(soni => {
+    for (let m = 0; m < MARTA; m++) {
+      const V = E.variant(c, soni, rnd); jami++;
+      if (!V) { kam[c.id] = 'variant yo\'q'; return; }
+      if (V.ops.length < soni) kam[c.id] = V.ops.length + '/' + soni;
+      if (V.ops.filter(x => x === r).length !== 1 || V.ops[V.i] !== r) { yoz(c, "to'g'ri javob bitta emas"); return; }
+      const mt = V.ops.map((x, i) => arab ? x.ar : (V.mt ? V.mt[i] : T.vMatn(x)));
+      if (new Set(mt.map(t => t.replace(/\s+/g, ' ').trim())).size !== mt.length) yoz(c, 'ikki variant bir xil: ' + mt.join(' | '));
+      const qs = mt.map(t => bolaklar(t).map(sozlar).filter(x => x.length));
+      V.ops.forEach((x, i) => {
+        if (x === r) return;
+        const ax = arSoz(x.ar);
+        if (OA.some(a => arIchida(a, ax) || arIchida(ax, a))) yoz(c, 'arabcha ibora: ' + x.ar);
+        if (arab) {
+          const xm = manolar(oila(x));
+          if (xm.some(a => OM.some(b => ichmaIch(a, b)))) yoz(c, "«Арабчаси?»: ma'nosi bir xil yoki ichma-ich — " + x.ar + ' «' + T.vMatn(x) + '»');
+        } else if (!olm) {
+          if (qs[i].some(a => OM.some(b => ichmaIch(a, b)))) yoz(c, 'ichma-ich: «' + mt[i] + '»');
+          for (let j = 0; j < i; j++) if (V.ops[j] !== r && qs[i].some(a => qs[j].some(b => ichmaIch(a, b)))) yoz(c, 'variantlar o\'zaro ichma-ich: «' + mt[i] + '» ↔ «' + mt[j] + '»');
+        }
+      });
+    }
+  });
+});
+// gapida so'z biror ibora ichida turgan kartalar — ma'lumot uchun (gap kitob lug'atidan; ibora variantga chiqmasligi yuqorida tekshirildi)
+const IB = L.filter(r => arSoz(r.ar).length > 1), gapi = r => { const g = r.g; if (!g) return null; if (g.a) return g.a.join(' '); const e = (r.x || [])[g.k]; return e ? e[0] : null; };
+const ibGap = new Set();
+K.filter(c => c.tur === 'a').forEach(c => {
+  const r = c.n.r, s = gapi(r), a = arSoz(r.ar); if (!s || a.length !== 1) return;
+  const st = arSoz(s).join(' ');
+  IB.forEach(p => { if ((p.asl || p.id) !== (r.asl || r.id) && arSoz(p.ar).includes(a[0]) && [...(p.x || []).map(e => e[0]), gapi(p)].filter(Boolean).some(z => arSoz(z).join(' ') === st)) ibGap.add(r.d + '-dars ' + r.ar + ' ⊂ ' + p.ar); });
+});
+xato.forEach(x => console.log('XATO  ' + x));
+console.log('kartalar: ' + K.length + ', variant chaqiruvi: ' + jami + ' (har karta 4 va 6 variant × ' + MARTA + ')');
+const kk = Object.keys(kam);
+console.log("varianti to'liq emas: " + kk.length + ' karta' + (process.argv.includes('-v') ? ' ' + kk.map(k => k + ':' + kam[k]).join(', ') : '') + (kk.length ? ' (olmosh kartasida kamroq bo\'lishi mumkin — 14-takror-malumot.md)' : ''));
+if (ibGap.size) console.log("ma'lumot: gapida so'z ibora ichida — " + [...ibGap].join('; ') + " (shu ma'no faqat shu iborada — gap qoldi, ibora variant emas)");
+console.log(xato.length ? 'XATO: ' + xato.length : 'XATO: 0');
+process.exit(xato.length ? 1 : 0);

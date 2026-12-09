@@ -106,3 +106,7 @@ re:guruh ustida ingichka qavs|pastki tugmalar ustida ixcham bir qatorli kartada|
 re:mubtado ostida «мубтадо», xabar ostida «хабар»|yorliq ham o'sha bo'lak ostida|nomi — sim ulangan joy yonida, bo'lak ostidagi	tarkib-korinishi.md «Yorliq — ramka tepasidagi til» (09.12.2026)
 re:sim pilla ostidan chiqadi / ulanadi|qatorlar orasidagi bo'sh yo'lakdan yotiq yuradi; oraliq qatordan|`bands`/`chY`/`yol`/`uB`	tarkib-korinishi.md «Ramka, yorliq va sim — yangi tartib»: sim ramka yonidan, xira so'zlar ustidan (09.12.2026)
 re:undan yuqorida, joy bo'lmasa — guruh ostida\) ixcham kartada|`tgJoy\(U\)` uni tarkib3 chizib bo'lgach	tarjima.md 4: karta o'zi uchun ochilgan bo'sh joyda (09.12.2026)
+ko'rish/sinov sahifalarida ham	22-kirish-kodi: github.io ko'rish sahifasida kod so'ralmaydi (09.12.2026)
+بِ — зоида жар ҳарфи; خَيْرٍ — хабар	grammatika fayli 4.6: بِخَيْرٍ — jar va majrur shibhi jumla, بِ zoida emas (09.12.2026); zoida harf — src/build/zoida.json (zoida_tekshir.py)
+re:зоида жар ҳарфи \| بِـ \(أَنَا بِخَيْرٍ\)|Zoida jar:\*\* أَنَا بِخَيْرٍ	grammatika fayli 4.1/4.6: أَنَا بِخَيْرٍ dagi بِ — oddiy jar harfi (09.12.2026)
+re:1-dars lug'atida بِ — «маъносиз	lugat: بِخَيْرٍ dagi بِ — «...билан (жар ҳарфи)» (09.12.2026); «маъносиз (зоида жар ҳарфи)» faqat بِحَسْبِ (73)

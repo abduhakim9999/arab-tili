@@ -63,6 +63,17 @@ details[open] summary:after{transform:rotate(-90deg)}
 .s-is span small{color:var(--mu);margin-left:4px}
 .s-bt{display:block;width:100%;min-height:46px;margin-top:6px;border:1.5px solid var(--bd);border-radius:14px;background:var(--cd);color:var(--ac);font-size:15px;font-weight:700}
 .s-bo{text-align:center;padding:48px 16px;color:var(--mu);font-size:15px;line-height:1.55}
+.s-xh{padding:11px 0;border-top:1px solid var(--bd)}
+.s-xh:first-of-type{border-top:0}
+.s-xt{font-size:14px;line-height:1.45}
+.s-xt .ar{font-size:21px}
+.s-xt small{display:block;font-size:12px;color:var(--mu)}
+.s-xv{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.s-xv span{font-size:12.5px;line-height:1.35;background:var(--tint);border-radius:9px;padding:4px 9px;max-width:100%}
+.s-xv span.ok{background:rgba(15,122,79,.18);font-weight:700}
+.s-xv span.no{background:rgba(180,71,47,.16);color:#b4472f}
+.s-xv .ar{font-style:normal;font-size:17px}
+.s-xo{margin-top:8px;min-height:36px;padding:0 14px;border:1.5px solid var(--bd);border-radius:11px;background:var(--cd);color:var(--ac);font:inherit;font-size:13.5px;font-weight:700}
 .s-bo b{display:block;color:var(--tx);font-size:18px;margin-bottom:6px}
 </style>
 </head>
@@ -73,7 +84,7 @@ details[open] summary:after{transform:rotate(-90deg)}
 (function () {
   if (window.Qobiq) Qobiq.nav('yana');
   var API = /(^|\.)vercel\.app$/.test(location.hostname) ? '/api/stat' : 'https://nurut-tolib.vercel.app/api/stat';
-  var app = document.getElementById('app'), R = null, MQ = null;
+  var app = document.getElementById('app'), R = null, MQ = null, LG = null;
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function sana(d) { var x = new Date(d * 86400000); return ('0' + x.getUTCDate()).slice(-2) + '.' + ('0' + (x.getUTCMonth() + 1)).slice(-2); }
   function foiz(a, b) { return b ? Math.round(a * 100 / b) : 0; }
@@ -98,6 +109,9 @@ details[open] summary:after{transform:rotate(-90deg)}
       if (!j.tarix) return yigish(k);                                  /* birinchi ochilish — tarix jurnallardan yig'iladi */
       chiz();
       fetch('data/mashq.json').then(function (r) { return r.json(); }).then(function (m) { MQ = m; chiz(); }).catch(function () {});
+      if (Object.keys(j.xt || {}).length) fetch('data/lugat.json').then(function (r) { return r.json(); }).then(function (l) {   /* «Савол хато?» kartalari — so'z va variantlar matni uchun */
+        LG = {}; (l.s || []).forEach(function (r) { LG[r.id] = r; }); chiz();
+      }).catch(function () {});
     }).catch(function () { bosh('Интернет йўқ', 'Уланиб, саҳифани қайта очинг.'); });
   }
 
@@ -195,6 +209,26 @@ details[open] summary:after{transform:rotate(-90deg)}
       (S.length > 5 ? '<details><summary>Яна ' + Math.min(25, S.length - 5) + ' та</summary>' + S.slice(5, 30).map(sq).join('') + '</details>' : '');
     h += '</section>';
 
+    /* 6a. «Савол хато?» (09.12.2026, `ish/takror-variant`): o'quvchilar xato deb belgilagan so'z kartalari — ko'p belgilangani tepada.
+       Har qatorda: so'z, ma'nosi, darsi, karta turi, o'quvchi ko'rgan variantlar (tanlagani qizil), necha kishi, oxirgi sana; «Ҳал қилинди» — ro'yxatdan
+       o'chiradi (api/stat.js `xato-ol`). So'z matni data/lugat.json dan (bo'lmasa — faqat karta raqami) */
+    var XT = Object.keys(R.xt || {}).map(function (k) { var v = R.xt[k]; v.k = k; return v; }).sort(function (a, b) { return b.n - a.n || b.t - a.t; });
+    var KT = { a: 'Маъноси?', u: 'Арабчаси?', o: 'Эшитинг', s: 'Ҳарф тури' };
+    function mn(r) { return String(((r.tur === 'fel' ? r.uz : (r.km || r.uz)) || [])[0] || '').replace(/^\d+\.\s*/, ''); }
+    function xq(x) {
+      var m = /^w(\d+)([aous])$/.exec(x.k), r = LG && m ? LG[m[1]] : null, ar = m && m[2] === 'u', d = new Date(x.t + 18000000);
+      var bosh_ = r ? '<b class="ar" lang="ar">' + esc(r.ar) + '</b> <span>«' + esc(mn(r)) + '» · ' + r.d + '-дарс</span>' : '<span>' + esc(x.k) + '</span>';
+      var vr = LG && x.v && x.v.length ? '<div class="s-xv">' + x.v.map(function (id) {
+        var o = LG[id]; if (!o) return '';
+        return '<span class="' + (m && +m[1] === id ? 'ok' : id === x.s ? 'no' : '') + '">' + (ar ? '<i class="ar" lang="ar">' + esc(o.ar) + '</i>' : esc(mn(o))) + '</span>';
+      }).join('') + (x.s === -1 ? '<span class="no">«Билмадим»</span>' : '') + '</div>' : '';
+      return '<div class="s-xh"><div class="s-xt">' + bosh_ + '<small>' + (m ? KT[m[2]] : '') + ' · ' + x.n + ' киши · ' + ('0' + d.getUTCDate()).slice(-2) + '.' + ('0' + (d.getUTCMonth() + 1)).slice(-2) + '</small></div>' + vr +
+        '<button class="s-xo" type="button" data-k="' + esc(x.k) + '">Ҳал қилинди</button></div>';
+    }
+    h += '<section class="s-c"><div class="s-ch"><h2>«Савол хато?»</h2><span class="s-mu">' + XT.length + ' та карта</span></div>' +
+      (XT.length ? '<p class="s-mu" style="margin:2px 0 4px">Ўқувчилар хато деб белгилаган сўз карталари. Скриншотини Claude\'га юборинг; тузатилгач — «Ҳал қилинди».</p>' + XT.slice(0, 40).map(xq).join('')
+        : '<p class="s-mu" style="margin:8px 0 0">Ҳозирча хабар йўқ.</p>') + '</section>';
+
     /* 7. uxlab qolganlar */
     var uy = F.filter(function (u) { return B - u.l >= 7 && B - u.l <= 30; }).sort(function (a, b) { return b.l - a.l; }),
       ket = F.filter(function (u) { return B - u.l > 30; }).length;
@@ -207,6 +241,15 @@ details[open] summary:after{transform:rotate(-90deg)}
       '<button class="s-bt" id="qy" type="button">Тарихни қайта йиғиш</button>';
     app.innerHTML = h;
     document.getElementById('qy').onclick = function () { yigish(kod()); };
+    [].forEach.call(app.querySelectorAll('.s-xo'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-k'); b.disabled = true; b.textContent = '…';
+        sor({ amal: 'xato-ol', kod: kod(), k: k }).then(function (j) {
+          if (!j.ok) throw 0;
+          delete R.xt[k]; chiz();
+        }).catch(function () { b.disabled = false; b.textContent = 'Ҳал қилинди'; });
+      };
+    });
     var hz = document.getElementById('hz');
     if (R.sh) { hz.textContent = 'Ҳозир ' + R.sh.hozir.length; hz.hidden = false; hz.title = R.sh.hozir.join(', '); }
   }

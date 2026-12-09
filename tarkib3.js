@@ -54,14 +54,19 @@
     '#tx .ws span[data-i] span.t3y{display:none}' +
     /* so'zma-so'z ko'rinishda: doimiy ramkaning CSS chiziqlari yashiriladi (SVG da yaxlit chiziladi); mustatir zamir — fe'l ramkasi tepasida, chap
        burchakda uzuq chegarali kichik yorliq (fe'l tagida o'zbekchasi ustiga tushardi — 09.12.2026, foydalanuvchi: «Tagidagi mustatir zamir nega bunaqa?») */
-    '#tx.tartib.nv:not(.hidetr) .ws span.t3r{border-color:transparent!important}' +
-    '#tx.tartib.nv:not(.hidetr) .ws span[data-i].t3f span.t3y,#tx.tartib.nv:not(.hidetr) .ws span[data-i] span.t3y.t3f,#tx.tartib.nv:not(.hidetr) .ws span[data-i] span.t3y.lgh{top:auto!important;bottom:calc(100% + 2px);left:3px!important;transform:none!important;font-size:13px!important;line-height:1.25!important;padding:0 5px!important;border:1px dashed currentColor;border-radius:5px;background:var(--cd,#fff)!important;z-index:5}' +
+    /* so'zma-so'z ma'nosi bor darsda (tjsz — tarjima3) Таржима o'chiq bo'lsa ham joylash bir xil, ramka — SVG katta quti (09.12.2026 kech, foydalanuvchi:
+       «Qizil eski ko'rinish-ku, bittani ichiga degandim», «tarkibda so'zlar qatori o'zgaryapti» → maket → «Bo'ladi»); ma'nosiz darslar — avvalgidek CSS chegara */
+    '#tx.tartib.nv.tjsz .ws span.t3r{border-color:transparent!important}' +
+    '#tx.tartib.nv.tjsz .ws span[data-i].t3f span.t3y,#tx.tartib.nv.tjsz .ws span[data-i] span.t3y.t3f,#tx.tartib.nv.tjsz .ws span[data-i] span.t3y.lgh{top:auto!important;bottom:calc(100% + 2px);left:3px!important;transform:none!important;font-size:13px!important;line-height:1.25!important;padding:0 5px!important;border:1px dashed currentColor;border-radius:5px;background:var(--cd,#fff)!important;z-index:5}' +
     '#tx.tartib.nv .ws span[data-i].t3f span.t3y,#tx.tartib.nv .ws span[data-i] span.t3y.t3f,#tx.tartib.nv .ws span[data-i] span.t3y.lgh{display:block;position:absolute;left:50%;top:84%;transform:translateX(-50%);font-size:calc(var(--fs,22px)*.58)!important;line-height:1!important;white-space:nowrap;color:var(--co);pointer-events:none;padding:0!important;background:none!important}' +
     /* 2-qavat */
     '.t3k{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible;z-index:3}' +
     /* yorliq — ramka tepasidagi kichik til; qatorlar orasida unga joy (row-gap) */
-    '.t3c{position:absolute;z-index:4;transform:translateX(-50%);font:700 10px/1 system-ui,sans-serif;letter-spacing:.01em;color:var(--bg);border-radius:5px 5px 0 0;padding:2px 6px 1px;white-space:nowrap;pointer-events:none}' +
-    '.t3c.t3cb{border-radius:0 0 5px 5px;padding:1px 6px 2px}' +
+    '.t3c{position:absolute;z-index:4;transform:translateX(-50%);font:600 9px/1.05 system-ui,sans-serif;letter-spacing:0;color:var(--bg);border-radius:4px 4px 0 0;padding:1px 4px 0;white-space:nowrap;pointer-events:none}' +
+    '.t3c.t3cb{border-radius:0 0 4px 4px;padding:0 4px 1px}' +
+    /* «Таркиб»да bosilgan so'zga yashil fon yo'q — ramka, nom va sim yetarli; fon so'z qutisiga yoyilib, ramkadan chiqib «surkalgan» ko'rinardi
+       (09.12.2026, foydalanuvchi: «orqadagi yashil surkalib ketgan menimcha kerakmas endi bu bo'limda» → «Ha, shunday qil»); o'qilayotgan so'z (.pl) — avvalgidek */
+    '#tx.tartib .ws span.on:not(.pl){background:transparent!important}' +
     '.t3c .ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:13px;line-height:1;font-weight:400;margin-left:2px;display:inline}' +
     '#tx.tartib .ws{row-gap:8px}' +
     '#tx.tartib.nv .ln.t3dim .ws span[data-i]:not(.t3f),#tx.tartib.nv .ln.t3dim .ws span.t3h:not(.t3f){opacity:.32;transition:opacity .15s}' +
@@ -545,7 +550,7 @@
   /* bosilib, belgisi ko'rinib turgan so'z — yana bosilsa belgi o'chadi (09.12.2026) */
   var ACT = null, ACTt = 0;
   var FON = [], CUR = null;   /* yoqilgan doimiy ramkalar; oxirgi ko'rsatilgan bog'lanish */
-  function SZM() { return tx.classList.contains('tartib') && !tx.classList.contains('hidetr') && !!tx.querySelector('.ws span[data-i] > .tjg') }   /* so'zma-so'z ma'no ko'rinib turibdi */
+  function SZM() { return tx.classList.contains('tartib') && !!tx.querySelector('.ws span[data-i] > .tjg') }   /* so'zma-so'z ma'nosi bor dars, Таркиб (Таржима o'chiq bo'lsa ham — joylash bir xil) */   /* so'zma-so'z ma'no ko'rinib turibdi */
   function clr(keep) {
     FON = [];
     if (!keep) { unpad(); ACT = null }
@@ -556,7 +561,7 @@
   /* tanlovga tegishli doimiy ramkalar — ko'rinadi va butunicha yonadi */
   function frOn(els, rel) {
     var seen = [];
-    els.forEach(function (e) { var f = e && e.t3fr; if (!f || seen.indexOf(f) >= 0) return; if (f.gh && !(rel && rel.tl && (rel.tg || []).indexOf(e) >= 0)) return; seen.push(f); FON.push(f); frEls(f).forEach(function (x) { x.classList.add('t3fo', 't3f'); YF.push(x) }) });
+    els.forEach(function (e) { var f = e && e.t3fr; if (!f || seen.indexOf(f) >= 0) return; if ((rel || f.gh) && !(rel && rel.tl && (rel.tg || []).some(function (t) { return t === e || (Array.isArray(t) && t.indexOf(e) >= 0) }))) return; seen.push(f); FON.push(f); frEls(f).forEach(function (x) { x.classList.add('t3fo', 't3f'); YF.push(x) }) });
   }
   function ykR(el) {
     var R = el.getClientRects(), f = R[0]; if (!f) return el.getBoundingClientRect();
@@ -603,10 +608,16 @@
   /* bir necha qatorga bo'lingan bo'lak: bo'linish joyida ramka ochiq — keyingi qatorda davom etadi */
   /* bir necha qatorli bo'lak (jumla) so'zma-so'z ko'rinishda — bitta katta quti: birinchi qatordagi boshidan oxirgi qatordagi oxirigacha bitta yaxlit
      chegara, ichida o'zbekchasi ham (09.12.2026, foydalanuvchi: «Uzun joyni katta qilib belgilasak-chi, qator belgilamasdan katta bir oynaning ichiga») */
+  /* katta quti qatorlari (tx ga nisbatan): eni — o'zbekchasi bilan (ustun), tepasi — oddiy ramka tepasi bilan bir chiziqda (+3, rect dagidek;
+     09.12.2026, foydalanuvchi: «qizil chiziq ko'k chiziqdan balandroq bo'lib ketgan … baravar bo'lsa ham hech nimaga tegib qolmas»); pb — o'zbekchasi ostigacha */
+  function qRows(E, c) {
+    var R = rows(E).slice().sort(function (p, q) { return p.t - q.t }).map(function (z) { return { l: z.l - c.left - 4, r: z.r - c.left + 4, t: z.t - c.top + 3, b: z.b - c.top } }),
+      U = (E || []).map(function (e) { return ((e.closest && e.closest('.ws > *')) || e).getBoundingClientRect() });
+    R.forEach(function (z) { var m = z.b; U.forEach(function (u) { if (u.top - c.top < z.b && u.bottom - c.top > z.t + 4 && u.right - c.left > z.l && u.left - c.left < z.r) { m = Math.max(m, u.bottom - c.top); z.l = Math.min(z.l, u.left - c.left - 4); z.r = Math.max(z.r, u.right - c.left + 4) } }); z.pb = m + 4 });
+    return R;
+  }
   function quti(L, c, col) {
-    var R = L.slice().sort(function (p, q) { return p.t - q.t }).map(function (z) { return { l: z.l - c.left - 4, r: z.r - c.left + 4, t: z.t - c.top - 3, b: z.b - c.top } }),
-      U = (L.els || []).map(function (e) { return ((e.closest && e.closest('.ws > *')) || e).getBoundingClientRect() }), n = R.length - 1;
-    R.forEach(function (z) { var m = z.b; U.forEach(function (u) { if (u.top - c.top < z.b && u.bottom - c.top > z.t + 4 && u.right - c.left > z.l && u.left - c.left < z.r) m = Math.max(m, u.bottom - c.top) }); z.pb = m + 4 });
+    var R = qRows(L.els || [], c), n = R.length - 1;
     R.forEach(function (z, i) { z.tt = i ? (R[i - 1].pb + z.t) / 2 : z.t; z.bb = i < n ? (z.pb + R[i + 1].t) / 2 : z.pb });
     var P = [[R[0].r, R[0].tt], [R[0].l, R[0].tt]];
     R.forEach(function (z) { P.push([z.l, z.tt], [z.l, z.bb]) });
@@ -678,7 +689,7 @@
        faqat arabchani o'raydi (09.12.2026, foydalanuvchi: «Qizil chiziq nega bunaqa, tushunarsiz» → «Ko'rinishini ko'rsat») */
     if (sz) FON.forEach(function (f) { var E = frEls(f); if (E.length && !f.gh) h += pieces(rows(E), c, frC(E[0]), false) });
     var FST = null;
-    if (!inFr && RS.length) { var RR = rows(RS); yzX(RS, RR); h += pieces(RR, c, fc, ins); if (sz && RR.length > 1) { var r0 = RR.slice().sort(function (p, q) { return p.t - q.t })[0]; FST = { L: r0.l - c.left - 4, R: r0.r - c.left + 4, T: r0.t - c.top - 3, B: r0.b - c.top } } } /* ramka chizig'i yashirin zamir ustidan o'tmasin (19.11.2026, foydalanuvchi) */
+    if (!inFr && RS.length) { var RR = rows(RS); yzX(RS, RR); h += pieces(RR, c, fc, ins); if (sz && RR.length > 1) { var r0 = qRows(RS, c)[0]; FST = { L: r0.l, R: r0.r, T: r0.t, B: r0.b } } } /* ramka chizig'i yashirin zamir ustidan o'tmasin (19.11.2026, foydalanuvchi) */
     var XT = null, LS = [];
     /* Yorliq — o'z ramkasining tepasiga yopishgan kichik til (09.12.2026, foydalanuvchi: «Xabar pastda turibdi-ku, xabar xabar bilan bo'lmaydimi» →
        «oynani o'zini chetiga yozib qo'yadigan qilibmi» → «katta qilib yuborgansanmi» → «yaxshi deb bilganingni qil»). Joyi (joy): 0 — o'ng burchak;
@@ -728,7 +739,7 @@
         var uT = ustR((TG || [te]).filter(function (e) { var r = frR(e); return Math.abs((r.top + r.bottom) / 2 - (b.top + b.bottom) / 2) < 14 }));
         k.C = uT ? { L: Math.min(k.F.L, uT.left - c.left), R: Math.max(k.F.R, uT.right - c.left) } : { L: k.F.L, R: k.F.R };
         var GE = TG || (tr && rel.tl && te.t3fr && !te.t3fr.gh ? frEls(te.t3fr) : null);
-        if (GE && sz) { var RW = rows(GE).sort(function (p, q) { return p.t - q.t }); if (RW.length > 1) k.FT = { L: RW[0].l - c.left - 4, R: RW[0].r - c.left + 4, T: RW[0].t - c.top - 3, B: RW[0].b - c.top } }   /* katta quti — nomi tepasida */
+        if (GE && sz) { var QR = qRows(GE, c); if (QR.length > 1) { k.FT = { L: QR[0].l, R: QR[0].r, T: QR[0].t, B: QR[0].b }; var my = (pk.t + pk.b) / 2 - c.top, zr = QR.filter(function (z) { return my > z.t - 6 && my < z.pb + 6 })[0]; if (zr) { k.F.L = Math.min(k.F.L, zr.l); k.F.R = Math.max(k.F.R, zr.r) } } }   /* katta quti — nomi tepasida; bir qatordagi sim quti chetida tugaydi, ichkariga kirmaydi (09.12.2026, foydalanuvchi: «bir-biriga ulaydi degan chiziq kesishib ketgan, ichiga kirib ketibdi») */
         k.kind = (iS < 0 || iT < 0 ? Math.abs((pk.t + pk.b) - (b.top + b.bottom)) < 40 : iS == iT) ? 'yon' : b.top < pk.t ? 'yuq' : 'pas'; k.rd = Math.abs(iT - iS); k.iT = iT;
         LIT.push(k.F);
       }
@@ -832,6 +843,22 @@
     });
     YS.insertAdjacentHTML('beforeend', h);
     /* tillarni joylash: o'z ramkasi tepasida; boshqa tilga tegsa — narigi burchak, o'rta; hammasi band bo'lsa — o'sha tilning ustiga */
+    /* mustatir zamir — fe'ldan keyin, arabcha o'rtasi balandligida (taqdiri fe'ldan keyin: تُمْنَحُ هِيَ; 09.12.2026, foydalanuvchi: «xiya tumnahudan keyin
+       keladimi»); joy bo'lmasa (qo'shni so'z yoki gap chetiga tegsa) — avvalgidek fe'l tepasida */
+    if (sz && ln) [].forEach.call(ln.querySelectorAll('.ws span.t3y'), function (y) {
+      ['left', 'top', 'bottom'].forEach(function (k) { y.style.removeProperty(k) });
+      if (!y.getClientRects().length) return;
+      var s0 = y.parentNode, A = s0.querySelectorAll(':scope>.q3'); if (!A.length) return;
+      var sr = s0.getBoundingClientRect(), l3 = 1e9, t3 = 1e9, b3 = -1e9;
+      [].forEach.call(A, function (a) { var r = a.getBoundingClientRect(); if (r.width) { l3 = Math.min(l3, r.left); t3 = Math.min(t3, r.top); b3 = Math.max(b3, r.bottom) } });
+      var w = y.offsetWidth, hy = y.offsetHeight, yy = (t3 + b3) / 2 - hy / 2, lr = ln.getBoundingClientRect(), nb = lr.left + 6;
+      /* fe'ldan keyingi (chapdagi) eng yaqin arabcha yozuv — oraliq zamirga yetsa, fe'lga yaqinroq qo'yiladi */
+      [].forEach.call(ln.querySelectorAll('.ws span[data-i]>.q3,.ws span.t3h'), function (e) { if (s0.contains(e)) return; var q = e.getBoundingClientRect(); if (q.width && q.right <= l3 + 1 && q.top < yy + hy && q.bottom > yy) nb = Math.max(nb, q.right) });
+      if (l3 - nb < w + 4) return;
+      var x = Math.max(nb + 2, l3 - 4 - w);
+      if ([].some.call(ln.querySelectorAll('.ws .tjg,.ws .tjg2'), function (e) { if (s0.contains(e)) return false; var q = e.getBoundingClientRect(); return q.width && x < q.right && x + w > q.left && yy < q.bottom && yy + hy > q.top })) return;
+      y.style.setProperty('left', (x - sr.left) + 'px', 'important'); y.style.setProperty('top', (yy - sr.top) + 'px', 'important'); y.style.setProperty('bottom', 'auto', 'important');
+    });
     var placed = [];
     if (sz && ln) [].forEach.call(ln.querySelectorAll('.ws span.t3y'), function (y) { if (y.offsetParent && y.getClientRects().length) placed.push(y.getBoundingClientRect()) });   /* mustatir zamir yorlig'i */
     /* til joyi: o'z ramkasi tepasidagi burchaklar (va tarjima pillasi yo'q ko'rinishda — ramka ostidagi burchaklar); boshqa tilga tegmaydigan, xira

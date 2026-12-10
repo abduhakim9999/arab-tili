@@ -7,4 +7,5 @@ Oxirgi joylash: v400 · 10.12.2026 21:25 · tayyor b425ac7db1977ca5136fa4ffcc396
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| rejim-joyi | ishda | 10.12.2026 21:30 | Таркиб/Таржима/Ҳаракат almashganda gap raqami ekranda o'z joyida qoladi | shell.js | — |
 | 98-tarjima | joylandi v400 | 10.12.2026 21:25 | 98-dars so'zma-so'z ma'no va Синхрон — 99 darajasiga (tartib: docs/texnik/26) | 98.html, src/build/sinxron/98.json | ochish: 99.html#g10 |

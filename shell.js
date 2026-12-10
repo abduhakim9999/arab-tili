@@ -729,6 +729,71 @@
   if (typeof window.tog == 'function' && document.getElementById('tg') && !!window.show !== har) window.tog();
 })();
 
+/* --- Таркиб / Таржима / Ҳаракат алмашганда саҳифа сакрамайди: гап рақами экранда ўз жойида қолади (10.12.2026, фойдаланувчи: «oynani
+       o'zgartirganda qatorlar o'ynab ketmasin, aynan qator raqami turgan joy bir xil bo'lsin» → «Nima maslahat berasan» → «Qil»).
+       Mo'ljal gap: audio o'ynayotgan va o'qilayotgan gap (.ln.cur) ekranda ko'rinsa — o'sha; aks holda raqami ekranda ko'rinib turgan birinchi gap;
+       raqam ko'rinmasa — ekran tepasini egallab turgan gap (almashgach raqami ekran tepasiga). Almashgach shu gap raqami (.t3gn; raqamsiz gapda —
+       kartaning tepasi) aynan o'sha nuqtaga qaytadi; yangi ko'rinishda tepadagi ranglar qatori (#lg) uni yopsa — uning ostiga.
+       Ko'rinish bir necha kadrda joylashadi (tarkib3 rowFix, tarjima3) — 0.7 s davomida har kadrda va o'lcham o'zgarganda (bo'yashdan oldin)
+       tekislanadi; foydalanuvchi surishni boshlasa to'xtaydi. --- */
+(function () {
+  var tx = document.getElementById('tx');
+  if (!tx) return;
+  var se = document.scrollingElement || document.documentElement, M = null, raf = 0;
+  function lns() { return tx.querySelectorAll('.ln'); }
+  function kor(x) { return x && x.getClientRects().length > 0; }
+  function raqam(ln) { var n = ln.querySelector('.t3gn'); return (kor(n) ? n : ln).getBoundingClientRect(); }
+  /* ekranning ochiq qismi: tepada qotgan tablar va ranglar qatori ostidan, pastdagi tugmalar va pleyer ustigacha */
+  function oraliq() {
+    var top = 0, bot = innerHeight;
+    [].forEach.call(document.querySelectorAll('.tabs,#lg,.tgbar,.pbar'), function (x) {
+      if (!kor(x)) return;
+      var p = getComputedStyle(x).position; if (p != 'fixed' && p != 'sticky') return;
+      var r = x.getBoundingClientRect(); if (!r.height) return;
+      if (r.top < innerHeight / 2) { if (r.top <= top + 16 && r.bottom > top) top = r.bottom; }
+      else if (r.top < bot) bot = r.top;
+    });
+    return [top, bot];
+  }
+  function tanla() {
+    var o = oraliq(), top = o[0], bot = o[1], L = lns(), i, r;
+    if (window.au && !au.paused && !au.ended) {
+      var c = tx.querySelector('.ln.cur');
+      if (kor(c)) { r = c.getBoundingClientRect(); if (r.bottom > top + 20 && r.top < bot - 20) { i = [].indexOf.call(L, c); r = raqam(c); return { k: i, y: r.top >= top - 2 ? r.top : -1e9 }; } }
+    }
+    for (i = 0; i < L.length; i++) {
+      if (!kor(L[i])) continue;
+      r = raqam(L[i]);
+      if (r.top >= top - 2 && r.bottom <= bot) return { k: i, y: r.top };
+      if (r.top > bot) break;
+    }
+    for (i = 0; i < L.length; i++) {
+      if (!kor(L[i])) continue;
+      r = L[i].getBoundingClientRect();
+      if (r.top < top && r.bottom > top) return { k: i, y: -1e9 };
+    }
+    return null;
+  }
+  function tekisla() {
+    if (!M) return;
+    if (Date.now() > M.t) { M = null; return; }
+    var ln = lns()[M.k]; if (!kor(ln)) return;
+    var y = Math.max(M.y, oraliq()[0] + 4), d = raqam(ln).top - y;
+    if (Math.abs(d) >= 1) window.scrollTo(0, se.scrollTop + d);
+  }
+  function kadr() { raf = 0; if (!M) return; tekisla(); if (M) raf = requestAnimationFrame(kadr); }
+  document.addEventListener('click', function (e) {
+    if (!e.target || !e.target.closest || !e.target.closest('#bl,#tt,#tg')) return;
+    var m = tanla(); if (!m) return;
+    m.t = Date.now() + 700; M = m;
+    if (window.au && !au.paused && 'uScr' in window) window.uScr = Date.now();   /* «follow» shu orada gapni boshqa joyga surmasin */
+    if (!raf) raf = requestAnimationFrame(kadr);
+  }, true);
+  window.addEventListener('click', function () { if (M) tekisla(); });   /* tugma o'z ishini qilgach — darhol (birinchi kadrdayoq joyida) */
+  if (window.ResizeObserver) new ResizeObserver(function () { if (M) tekisla(); }).observe(tx);
+  ['touchstart', 'wheel', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { M = null; }, { passive: true }); });
+})();
+
 /* Siljitgich (06.11.2026): o'ng chetda ushlab suriladigan tutqich + bo'lim/gap yozuvi + tepada o'qilgan qism chizig'i.
    Sahifa surilganda chiqadi, 1.5 s dan keyin yashirinadi. Matn: .ln (gap), Луғат: .g (so'z). */
 (function () {

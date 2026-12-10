@@ -7,4 +7,5 @@ Oxirgi joylash: v399 · 10.12.2026 11:07 · tayyor 69308e4bf497aa1f39ebe0d16f597
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| 98-tarjima | ishda | 10.12.2026 11:39 | 98-dars so'zma-so'z ma'no va Синхрон — 99 darajasiga (tartib: docs/texnik/26) | 98.html, src/build/sinxron/98.json | ochish: 98.html#g5 |
 | skill-tekshir | joylandi v399 | 10.12.2026 11:07 | qoida_tekshir.py: Arab Tili'ning hamma skillarini tekshiradi (maket ham) | src/build/qoida_tekshir.py | — |

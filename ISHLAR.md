@@ -7,4 +7,5 @@ Oxirgi joylash: v398 · 10.12.2026 10:49 · tayyor f38c4d2fd12f22f41671893414225
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| skill-tekshir | ishda | 10.12.2026 10:58 | qoida_tekshir.py: Arab Tili'ning hamma skillarini tekshiradi (maket ham) | src/build/qoida_tekshir.py | — |
 | ozbek-tartib | joylandi v398 | 10.12.2026 10:49 | 99-dars Таркиб: gap tagida so'zma-so'z ma'nolar o'zbekcha tartibda (Таржима bilan yoqiladi); bosganda chiqadigan o'zbekcha tartib kartasi olinadi | tarjima3.js | ochish: 99.html#g22 |

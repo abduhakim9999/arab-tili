@@ -121,3 +121,8 @@ gap tarjimasi esa «Таркиб»da umuman ko'rinmaydi	tarjima.md 4: «Тарк
 Gap ostida tarjima ikki ko'rinishda — **Синхрон** va **Маъноси**	tarjima.md 4: «Таркиб» o'chiq — faqat «Маъноси», menyu yo'q (10.12.2026)
 guruh yonida «ЎЗБЕКЧА» kartasi	tarjima.md 4: o'zbekcha tartibi kartasi bekor (10.12.2026)
 skill nusxalarini (`yangi-dars`, `joyla`) qidiradi	README «Qaror yozish tartibi» 2: hamma Arab Tili skillari (10.12.2026)
+u qaysi so'zni ishlatgan bo'lsa, o'shani olinadi	tarjima.md 4 «Ma'no tanlash tartibi»: ustoz so'zi → lug'aviy ma'noga mosmi → «nega?» (10.12.2026)
+fe'l — ustozdagi zamon va shaxsda	tarjima.md 4: fe'l arabchadagi zamon va shaxsda (10.12.2026)
+fe'l ustozdagi zamon/shaxsda	tarjima.md 4: fe'l arabchadagi zamon va shaxsda (10.12.2026)
+«шунингдек» — وَنَحْنُ	tarjima.md 4: وَنَحْنُ … أَيْضًا — و «ва», «ҳам» أَيْضًا niki (10.12.2026)
+ustozda boshqacha bo'lsa — o'shani	tarjima.md 4: ustozdagi so'z و ning shu gapdagi vazifasini bersa — o'shani (10.12.2026)

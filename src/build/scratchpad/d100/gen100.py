@@ -95,7 +95,12 @@ def topics(li, wi, w):
     t = []
     txt = w['ty'] + ' ' + w['r'] + ' ' + ' '.join(x[1] for x in w['k'])
     v = w['v']
+    # 10.12.2026 (foydalanuvchi: «tushuntirishlarni ham to'g'irlash kerak bo'lsa tuzat»): أَنْ / وَأَنْ — масдар ва насб, кейинги феъл — насб, سَوْفَ — истиқбол
+    if v in ('أَنْ', 'وَأَنْ'): t += ['MASDARM', 'NASB' if v == 'أَنْ' else 'ATF']
+    if 'أَنْ сабаб насб' in txt and 'ноқис' not in txt: t.append('NASB')
+    if 'سَوْفَ' in v: t += ['SIN', 'ATF']
     if 'ноқис' in txt or 'нинг исми' in w['r'] or w['s'] in ('исми', 'хабари'): t.append('SHURU' if 'бошлаш' in txt else 'KANA')
+    if 'ноқис' in txt and 'أَنْ сабаб' in txt: t.append('NASB')
     if 'фасл' in txt: t.append('FASL')
     if 'наҳий' in txt: t.append('NAHY')
     if 'зоида' in txt: t.append('ZAID')

@@ -120,3 +120,4 @@ guruh faqat «Таркиб»+«Таржима»da ko'rinadi	texnik/26 2: Тар�
 gap tarjimasi esa «Таркиб»da umuman ko'rinmaydi	tarjima.md 4: «Таркиб»da gap tagida «СИНХРОН» qutisi (10.12.2026)
 Gap ostida tarjima ikki ko'rinishda — **Синхрон** va **Маъноси**	tarjima.md 4: «Таркиб» o'chiq — faqat «Маъноси», menyu yo'q (10.12.2026)
 guruh yonida «ЎЗБЕКЧА» kartasi	tarjima.md 4: o'zbekcha tartibi kartasi bekor (10.12.2026)
+skill nusxalarini (`yangi-dars`, `joyla`) qidiradi	README «Qaror yozish tartibi» 2: hamma Arab Tili skillari (10.12.2026)

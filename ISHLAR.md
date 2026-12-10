@@ -7,5 +7,6 @@ Oxirgi joylash: v401 · 10.12.2026 22:31 · tayyor 6e651cb4eb4ca6dd1e92aa996d71a
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| 100-keyin | ishda | 10.12.2026 22:41 | 100-dars: أَنْ — «…иши керак», «Маъноси» 10-gap qavslar; 98 Eshitish Таркиб «луғ.» | 100.html, src/build/sinxron/100.json, tinglash.html | ochish: 100.html#g3 |
 | rejim-joyi | joylandi v401 | 10.12.2026 22:31 | Таркиб/Таржима/Ҳаракат almashganda gap raqami ekranda o'z joyida qoladi | shell.js | ochish: 99.html#g12 |
 | 100-tarjima | joylandi v401 | 10.12.2026 22:31 | 100-dars so'zma-so'z ma'no va Синхрон — 98, 99 darajasiga (tartib: docs/texnik/26) | 100.html, src/build/sinxron/100.json, tinglash.html | malumot; ochish: 100.html#g3 |

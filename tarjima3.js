@@ -6,8 +6,9 @@
   var tx = document.getElementById('tx');
   if (!tx || typeof D == 'undefined' || typeof TR == 'undefined') return;
   var SX = window.SX || {}, SZ = window.SZ || {}, K = 'tj-tur', tur = 'mano';
-  try { tur = localStorage.getItem(K) || 'mano' } catch (e) { }
-  if (['mano', 'sx'].indexOf(tur) < 0) tur = 'mano';   /* «sz» (Сўзма-сўз) 07.12.2026 dan alohida tur emas — «Таркиб» ichida */
+  /* «Синхрон» 10.12.2026 dan «Таркиб» ichida (gap tagida) — «Таржима» menyusidan olindi (foydalanuvchi: «tarkibda shu sinxron qolavergani yaxshi»
+     → menyudan olib tashlash → «Shunday qil»); «Таркиб» o'chiqda doim «Маъноси». Eski «sx» tanlovi — «mano» ga */
+  tur = 'mano';
 
   var st = document.createElement('style');
   st.textContent =
@@ -73,6 +74,22 @@
     /* boshqa so'zlar xiralashganda ularning jar-majrur pillasi ham xiralashadi va tarkib3 simi ostida qoladi (sim xira so'zlar ustidan o'tadi, 09.12.2026) */
     '#tx.tartib .ln.t3dim .tjj:not(.tjh):not(.tjbon):not(.tjtgon):not(.t3fj)>.tjg2{opacity:.32;z-index:2}' +
     '#tx.tartib.hidetr .ws span[data-i]>.tjg,#tx.tartib.hidetr .tjj>.tjg2{visibility:hidden}' +
+    /* «Таркиб»da gap tagida — «Синхрон» bo'laklari (SX; 10.12.2026, foydalanuvchi: o'zbekcha tartibdagi gap ko'rilgach — «tarkibda shu sinxron
+       qolavergani yaxshi … mayda-mayda bo'lak qilib gaplarni tushunish oson, tartib ham arabchaga yaqinroq»): faqat «Таркиб» + «Таржима» yoqiqda;
+       «Таржима» o'chiq — yo'q (o'quvchi o'zi tuzadi); har bo'lak — alohida pilla */
+    '.tjut{display:none}' +
+    '#tx.tartib:not(.hidetr) .tjut{display:block;margin:10px 0 2px;padding:5px 8px 7px;border-radius:10px;background:var(--bg);text-align:left;direction:ltr;unicode-bidi:isolate}' +
+    '.tjut i{display:block;margin:0 0 3px 4px;font:600 10.5px/1.3 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
+    '.tjut .tjuq{display:block;width:100%;margin:3px 0 0;padding:3px 9px;border:0;border-radius:8px;background:var(--cd);font:500 15px/1.35 system-ui,-apple-system,sans-serif;color:var(--tx);text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s}' +
+    '.tjut .tjuq.on{background:rgba(15,118,110,.14)}' +
+    '.tjut .tjuq[data-k]::before{content:attr(data-k);display:inline-block;min-width:16px;height:16px;margin:0 7px 0 -2px;border-radius:8px;background:var(--mu);color:var(--cd);font:600 10.5px/16px system-ui,sans-serif;text-align:center;vertical-align:1px;opacity:.75}' +
+    /* arabchada bo'lak chegarasi — keyingi bo'lak birinchi so'zining o'ng yonida ingichka kulrang tik chiziq (10.12.2026, foydalanuvchi: «chiziq yaxshi»);
+       raqamli variantda chiziq tepasida raqam (1-bo'lakda — faqat raqam) */
+    '.tjcn{display:none}#tx.tartib:not(.hidetr) .ws .tjcn{display:block;position:absolute;pointer-events:none;z-index:3}' +
+    '#tx.tartib:not(.hidetr) .ws .tjcb{top:6%;bottom:6%;right:-7px;width:2.5px;border-radius:2px;background:var(--mu);opacity:.5}' +
+    '#tx.tartib:not(.hidetr) .ws .tjck{top:-9px;right:-14px;min-width:16px;height:16px;border-radius:8px;background:var(--mu);color:var(--cd);font:600 10.5px/16px system-ui,sans-serif;font-style:normal;text-align:center;direction:ltr;opacity:.75}' +
+    /* pastdagi qator bosilsa — shu bo'lak so'zlari yorug', qolgani xira */
+    '#tx.tartib .ln.tjut-on .ws>*:not(.tjcho){opacity:.25;transition:opacity .15s}' +
     '.tjtgt.on{display:block}.tjtgt::after{content:"";position:absolute;left:var(--tja,50%);bottom:-6px;width:9px;height:9px;background:var(--cd);border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg)}.tjtgt.tjpas::after{bottom:auto;top:-6px;border-width:1.5px 0 0 1.5px}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
     /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pilla yonidagi kartada) */
     '#tx.tartib .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
@@ -93,7 +110,7 @@
   /* «Таржима» tugmasi (07.12.2026, foydalanuvchi): oddiy bosish — yoqish/o'chirish (avvalgidek);
      bosib turish — tur ro'yxati; tepasida qizil yozuv — «Синхрон», «Таркиб»da «Сўзма-сўз» */
   /* tartib — o'rganish yo'li (07.12.2026, foydalanuvchi: «birinchi so'zma-so'z, keyin sinxron, oxirida to'liq tarjima») */
-  var TUR = [['sx', 'Синхрон'], ['mano', 'Маъноси']];
+  var TUR = [['mano', 'Маъноси']];   /* bitta tur — bosib turish ro'yxati ochilmaydi */
   function nomi(t) { for (var i = 0; i < TUR.length; i++) if (TUR[i][0] == t) return TUR[i][1]; return '' }
   var tt = document.getElementById('tt'), lab = null, pop = null;
   if (tt) {
@@ -104,7 +121,7 @@
     var bekor = function () { if (tm) { clearTimeout(tm); tm = null } };
     /* «Таркиб»да ro'yxat yo'q — u yerda «Таржима» faqat so'z ma'nolarini yoqadi/o'chiradi, Синхрон/Маъноси yo'q: bosib turish oddiy bosishdek
        (09.12.2026, foydalanuvchi: «tarjima joyida bosib tursa Sinxron va ma'nosi degan joyga chiqyapti. Tarkibda bu narsa yo'q-ku» → «yechim qil») */
-    tt.addEventListener('pointerdown', function (e) { lp = false; x0 = e.clientX; y0 = e.clientY; bekor(); if (tx.classList.contains('tartib')) return; tm = setTimeout(function () { tm = null; lp = true; och() }, 450) });
+    tt.addEventListener('pointerdown', function (e) { lp = false; x0 = e.clientX; y0 = e.clientY; bekor(); if (tx.classList.contains('tartib') || TUR.length < 2) return; tm = setTimeout(function () { tm = null; lp = true; och() }, 450) });
     tt.addEventListener('pointermove', function (e) { if (tm && (Math.abs(e.clientX - x0) > 10 || Math.abs(e.clientY - y0) > 10)) bekor() });
     ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { tt.addEventListener(n, bekor) });
     tt.addEventListener('contextmenu', function (e) { e.preventDefault() });
@@ -263,6 +280,24 @@
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (h) {
       var m = yashMano(h); guruh([h], m ? esc(m) : '&nbsp;', m ? 'tjh' : 'tjh tjbo');
     });
+    /* «Таркиб»da gap tagida «Синхрон» bo'laklari (SX) — oxirgi .tr dan oldin («Қоидалар» qutisi .tr dan keyin qo'yiladi) */
+    [].forEach.call(tx.querySelectorAll('.tjut'), function (e) { e.remove() });
+    [].forEach.call(tx.querySelectorAll('.tjcn'), function (e) { e.remove() });
+    [].forEach.call(tx.querySelectorAll('.ln'), function (ln, i) {
+      if (!SX[i]) return;
+      var trs = ln.querySelectorAll('.tr'), tr = trs[trs.length - 1], d = document.createElement('div');
+      var bl = SX[i], NUM = !!window.TJN;
+      bl.forEach(function (r, n) {
+        var j0 = Math.min.apply(null, r[0]), w = ln.querySelector('.ws span[data-i="' + i + '-' + j0 + '"]'); if (!w || bl.length < 2) return;
+        if (n) w.insertAdjacentHTML('beforeend', '<i class="tjcn tjcb"></i>');
+        if (NUM) w.insertAdjacentHTML('beforeend', '<i class="tjcn tjck">' + (n + 1) + '</i>');
+      });
+      d.className = 'tjut'; d.innerHTML = '<i>СИНХРОН</i>' + bl.map(function (r, n) {
+        return '<button type="button" class="tjuq" data-l="' + i + '" data-w="' + r[0].join(',') + '"' + (NUM && bl.length > 1 ? ' data-k="' + (n + 1) + '"' : '') + '>' +
+          matn(r[1]).replace(/ (—|-)/g, '\u00a0$1').replace(/(\S)-(?=\S)/g, '$1-\u2060') + '</button>';   /* tire yolg'iz qatorga tushmasin, «илм-фан» bo'linmasin */
+      }).join('');
+      if (tr) tr.parentNode.insertBefore(d, tr); else ln.appendChild(d);
+    });
     tx.classList.toggle('tjsz', !!tx.querySelector('.ws span[data-i]>.tjg'));   /* so'zma-so'z ma'nosi bor dars (tarkib3: katta quti, zamir joyi) */
     tgQoy();
     rang();
@@ -408,6 +443,20 @@
     var k = t && tgTop(t), bp = t && t.matches('span[data-i]') && t.closest('.tjj:not(.tjh)');   /* jar va majrur pillasi */
     if (k || bp) tgOch(k, bp, t); else if (t) { tgA = t; tgT = Date.now() }
     if (t) tgKey(t);
+  }, true);
+  /* «Таркиб»dagi Синхрон qatori bosilsa — o'sha bo'lakning arabcha so'zlari yorug', qolgani xira; yana bosilsa yoki boshqa joy bosilsa — yopiladi */
+  function utYop() {
+    [].forEach.call(tx.querySelectorAll('.tjuq.on'), function (x) { x.classList.remove('on') });
+    [].forEach.call(tx.querySelectorAll('.tjcho'), function (x) { x.classList.remove('tjcho') });
+    [].forEach.call(tx.querySelectorAll('.ln.tjut-on'), function (x) { x.classList.remove('tjut-on') });
+  }
+  tx.addEventListener('click', function (ev) {
+    var b = ev.target.closest('.tjuq');
+    if (!b) { if (!ev.target.closest('.tjut')) utYop(); return }
+    var on = b.classList.contains('on'); utYop(); if (on) return;
+    var ln = b.closest('.ln'), L = b.getAttribute('data-l'), W = b.getAttribute('data-w').split(',');
+    b.classList.add('on'); ln.classList.add('tjut-on');
+    W.forEach(function (j) { var e = ln.querySelector('.ws span[data-i="' + L + '-' + j + '"]'), u = e && e.closest('.ws > *'); if (u) u.classList.add('tjcho') });
   }, true);
   var RO = window.ResizeObserver ? new ResizeObserver(function (es) {
     var o = false; es.forEach(function (e) { if (tekis(e.target)) o = true });

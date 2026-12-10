@@ -117,3 +117,6 @@ Yashil belgi foni ham faqat arabcha ostida	tarkib-korinishi.md: Таркибda b
 kana / mubtado / ramkadagi so'z / «Қоидалар» qatori bosilsa	tarkib-korinishi.md «Ramka»: ramka ichidagi so'z bosilsa ramka yonmaydi (09.12.2026 kech)
 fe'l ramkasi tepasida, chap burchakda uzuq chegarali	tarkib-korinishi.md: mustatir zamir fe'ldan keyin (09.12.2026 kech)
 guruh faqat «Таркиб»+«Таржима»da ko'rinadi	texnik/26 2: Таркибда joylash Таржима o'chiqda ham bir xil (09.12.2026 kech)
+gap tarjimasi esa «Таркиб»da umuman ko'rinmaydi	tarjima.md 4: «Таркиб»da gap tagida «СИНХРОН» qutisi (10.12.2026)
+Gap ostida tarjima ikki ko'rinishda — **Синхрон** va **Маъноси**	tarjima.md 4: «Таркиб» o'chiq — faqat «Маъноси», menyu yo'q (10.12.2026)
+guruh yonida «ЎЗБЕКЧА» kartasi	tarjima.md 4: o'zbekcha tartibi kartasi bekor (10.12.2026)

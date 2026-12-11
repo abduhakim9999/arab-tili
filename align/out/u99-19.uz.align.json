@@ -1,92 +1,102 @@
 [
 {
 "text": "Xalqaro",
-"start": 0.04,
-"end": 0.42
+"start": 0.1,
+"end": 0.46
 },
 {
-"text": "mukofotlar",
-"start": 0.5,
-"end": 1.1
+"text": "mukofotlarga",
+"start": 0.52,
+"end": 1.2
 },
 {
-"text": "esa",
-"start": 1.16,
-"end": 1.34
+"text": "kelsak,",
+"start": 1.26,
+"end": 1.72
 },
 {
-"text": "butun",
-"start": 1.56,
-"end": 1.84
+"text": "ular",
+"start": 2.0,
+"end": 2.24
 },
 {
-"text": "dunyoda",
-"start": 1.9,
-"end": 2.32
+"text": "dunyoning",
+"start": 2.3,
+"end": 2.78
+},
+{
+"text": "barcha",
+"start": 2.9,
+"end": 3.22
+},
+{
+"text": "tomonida",
+"start": 3.26,
+"end": 3.74
 },
 {
 "text": "ilm-fan,",
-"start": 2.5,
-"end": 3.08
+"start": 3.98,
+"end": 4.52
 },
 {
 "text": "adabiyot",
-"start": 3.36,
-"end": 3.9
+"start": 4.84,
+"end": 5.36
 },
 {
 "text": "va",
-"start": 4.02,
-"end": 4.08
+"start": 5.68,
+"end": 5.74
 },
 {
 "text": "boshqa",
-"start": 4.24,
-"end": 4.54
+"start": 5.88,
+"end": 6.14
 },
 {
 "text": "sohalarda",
-"start": 4.58,
-"end": 5.12
+"start": 6.18,
+"end": 6.74
 },
 {
 "text": "insoniyatga",
-"start": 5.24,
-"end": 5.82
+"start": 6.88,
+"end": 7.42
 },
 {
 "text": "xizmat",
-"start": 5.92,
-"end": 6.24
+"start": 7.52,
+"end": 7.84
 },
 {
-"text": "qilgan",
-"start": 6.28,
-"end": 6.56
+"text": "qilayotgan",
+"start": 7.88,
+"end": 8.32
 },
 {
 "text": "kishilarga",
-"start": 6.62,
-"end": 7.08
+"start": 8.38,
+"end": 8.84
 },
 {
 "text": "xalqaro",
-"start": 7.5,
-"end": 7.9
+"start": 9.24,
+"end": 9.66
 },
 {
 "text": "tashkilotlar",
-"start": 7.98,
-"end": 8.62
+"start": 9.72,
+"end": 10.38
 },
 {
 "text": "tomonidan",
-"start": 8.66,
-"end": 9.16
+"start": 10.44,
+"end": 10.92
 },
 {
 "text": "beriladi.",
-"start": 9.2,
-"end": 9.8
+"start": 10.98,
+"end": 11.58
 }
 ]

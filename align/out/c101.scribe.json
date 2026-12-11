@@ -272,11 +272,32 @@
 "end": 39.68
 },
 {
-"text": "مالي",
+"text": "سبعمائة",
 "type": "word",
 "start": 39.8,
+"end": 40.86,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "وخمسين",
+"type": "word",
+"start": 40.86,
+"end": 41.73,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "ألف",
+"type": "word",
+"start": 41.73,
+"end": 42.18,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "ريال",
+"type": "word",
+"start": 42.18,
 "end": 42.64,
-"scribe": "سبعمائة وخمسين ألف ريال."
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
 },
 {
 "text": "فاز",
@@ -818,34 +839,6 @@
 "type": "word",
 "start": 99.22,
 "end": 99.64
-},
-{
-"text": "الملك",
-"type": "word",
-"start": 99.64,
-"end": 99.64,
-"scribe": ""
-},
-{
-"text": "فيصل",
-"type": "word",
-"start": 99.64,
-"end": 99.64,
-"scribe": ""
-},
-{
-"text": "العالمية",
-"type": "word",
-"start": 99.64,
-"end": 99.64,
-"scribe": ""
-},
-{
-"text": "في",
-"type": "word",
-"start": 99.64,
-"end": 99.64,
-"scribe": ""
 },
 {
 "text": "الطب",

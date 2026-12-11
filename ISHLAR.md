@@ -7,7 +7,7 @@ Oxirgi joylash: v402 · 11.12.2026 09:05 · tayyor fe8ebd0d8d02ac820e5b9a6353cd1
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| 101-dars | ishda | 11.12.2026 09:18 | 101-dars | 101.html, tinglash.html, index.html, data/ | — |
+| 101-dars | ishda | 11.12.2026 09:18 | 101-dars | 101.html, tinglash.html, index.html, data/ | ochish: 101.html |
 | 99-yangi | tayyor | 11.12.2026 10:05 | 99-dars yangi hujjat: kitob lug'ati 2304–2334, ustoz tarjimasi, so'zma-so'z/Синхрон «луғ.» bilan, ЎЗ ovozi | 99.html | ochish: 99.html#g12 |
 | 100-keyin | joylandi v402 | 11.12.2026 09:05 | 100-dars: أَنْ — «…иши керак», «Маъноси» 10-gap qavslar; 98 Eshitish Таркиб «луғ.» | 100.html, src/build/sinxron/100.json, tinglash.html | ochish: 100.html#g3 |
 | sinxron-chiziq | joylandi v402 | 11.12.2026 09:05 | Синхрон: bo'lak yashirin so'zdan boshlansa chiziq uning yonida; 100-dars 10-gap «У — Аҳмад ибн Аллом» | tarjima3.js, src/build/sinxron/100.json, 100.html | ochish: 100.html#g10 |

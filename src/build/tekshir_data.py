@@ -88,6 +88,10 @@ import subprocess
 _ib = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ibora_tekshir.py')], capture_output=True, text=True)
 if _ib.returncode:
     X.append(_ib.stdout.strip())
+# yordamchi so'zlar so'zma-so'z ma'nosi hamma darslarda bir xil (src/build/yordamchi.json; docs/qoidalar/tarjima.md 4; 11.12.2026)
+_yr = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yordamchi_tekshir.py')], capture_output=True, text=True)
+if _yr.returncode:
+    X.append('\n'.join(l for l in _yr.stdout.splitlines() if l.startswith('XATO')))
 # takror kartasidagi gap tarjimasida so'z ma'nosi belgilanadi (src/build/karta-gap.json; docs/qoidalar/lugat.md 4a; 08.12.2026)
 try:
     _kt = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karta_tarjima_tekshir.js')], capture_output=True, text=True)

@@ -128,3 +128,5 @@ fe'l ustozdagi zamon/shaxsda	tarjima.md 4: fe'l arabchadagi zamon va shaxsda (10
 ustozda boshqacha bo'lsa — o'shani	tarjima.md 4: ustozdagi so'z و ning shu gapdagi vazifasini bersa — o'shani (10.12.2026)
 lug'aviy ma'nosiga (dars lug'atidagi ma'nolardan biriga)	tarjima.md 4 «Ma'no tanlash tartibi» 0-band: «луғ.» izohi, bo'lmasa so'zning o'z ma'nosi (11.12.2026)
 «қандай» — مَا	tarjima.md 4: so'roq مَا — «нима» (yordamchi.json, 11.12.2026)
+matn hujjat bo'yicha yoziladi; audio faqat bir xil o'qilgan so'zlarga ulanadi	grammatika.md 1 «Manba qoidalari»: audio birinchi o'rinda — arabcha matn audio bo'yicha, hujjatdagi shakl chatda aytiladi (11.12.2026)
+sahifada hujjat matni qoladi	grammatika.md 1 «Manba qoidalari»: audio birinchi o'rinda (11.12.2026)

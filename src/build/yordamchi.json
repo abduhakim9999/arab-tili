@@ -1,0 +1,16 @@
+{
+ "_izoh": "Yordamchi so'zlarning so'zma-so'z ma'nosi (Таркиб ichidagi sz) — hamma darsda bir xil. Qoida — docs/qoidalar/tarjima.md 4 «Ma'no tanlash tartibi» (11.12.2026, foydalanuvchi: «Ha …» → yordamchi so'zlar ro'yxati). shakl — D dagi so'z (و/ف siz), tur — D 3-maydonidagi [[…]] turidan bo'lak (regex), mano — ruxsat etilgan asos ma'no(lar) ({…} qo'shimchasiz). Tekshiruv — src/build/yordamchi_tekshir.py.",
+ "soz": [
+  {"shakl": ["مَا"], "tur": "истифҳом", "mano": ["нима"]},
+  {"shakl": ["مَاذَا"], "tur": "истифҳом", "mano": ["нима"]},
+  {"shakl": ["أَيُّ", "أَيَّ", "أَيِّ"], "tur": "истифҳом", "mano": ["қайси"]},
+  {"shakl": ["كُلُّ", "كُلَّ", "كُلِّ"], "tur": "^Исм$", "mano": ["ҳар"]},
+  {"shakl": ["هُوَ"], "tur": "олмош|замир", "mano": ["у"]},
+  {"shakl": ["هِيَ"], "tur": "олмош|замир", "mano": ["у", "улар"], "izoh": "ғайри ақл кўпликка қайтса — «улар»"},
+  {"shakl": ["هَذَا"], "tur": "ишора", "mano": ["бу"]},
+  {"shakl": ["هَذِهِ"], "tur": "ишора", "mano": ["бу", "булар"], "izoh": "кўпликка ишора — «булар»"},
+  {"shakl": ["أَنْ"], "tur": "Ҳарф", "mano": ["+"], "izoh": "кейинги феъл билан битта пилла («…иши керак»)"},
+  {"shakl": ["سَوْفَ"], "tur": "Ҳарф", "mano": ["+"], "izoh": "кейинги феъл билан битта пилла"},
+  {"shakl": ["هُنَاكَ"], "tur": "зарф", "mano": ["у ерда"]}
+ ]
+}

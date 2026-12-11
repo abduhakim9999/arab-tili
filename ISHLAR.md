@@ -7,4 +7,5 @@ Oxirgi joylash: v404 · 11.12.2026 14:43 · tayyor 38616107baac4e0532f23b6d01225
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| 100-vaan | ishda | 11.12.2026 18:09 | 100-dars 7-gap: وَأَنْ oynasidagi ma'no | 100.html, src/build/outputs/lesson100/index.html, src/build/scratchpad/d100/data100.py | ochish: 100.html#g7 |
 | 101-dars | joylandi v404 | 11.12.2026 14:43 | 101-dars | 101.html, tinglash.html, index.html, data/ | ochish: 101.html |

@@ -1,37 +1,37 @@
 [
 {
-"text": "Koʻplab",
+"text": "Koʻp",
 "start": 0.02,
-"end": 0.38
+"end": 0.2
 },
 {
 "text": "davlatlar",
-"start": 0.42,
-"end": 0.96
+"start": 0.24,
+"end": 0.8
 },
 {
 "text": "ijodkor",
-"start": 1.12,
-"end": 1.58
+"start": 1.02,
+"end": 1.5
 },
 {
 "text": "kishilarga",
-"start": 1.64,
-"end": 2.12
+"start": 1.56,
+"end": 2.04
 },
 {
 "text": "turli",
-"start": 2.32,
-"end": 2.62
+"start": 2.24,
+"end": 2.56
 },
 {
 "text": "mukofotlar",
-"start": 2.72,
+"start": 2.66,
 "end": 3.34
 },
 {
 "text": "beradi.",
-"start": 3.4,
-"end": 4.0
+"start": 3.38,
+"end": 3.92
 }
 ]

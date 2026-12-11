@@ -1,1 +1,0 @@
-**Yordamchi so'zlar tekshiruvi «joyla»da** (11.12.2026; `ish/yordamchi-joyla`; foydalanuvchi: «yangi darsni boshlasam ham to'g'ri qilsin endi»): `src/build/tekshir_data.py` `yordamchi_tekshir.py` ni chaqiradi — ro'yxatdan farqli ma'no bo'lsa joylash to'xtaydi; `yangi-dars` skilli 26-bo'lim tartibiga havola qiladi (u yerda «луғ.» va yordamchi so'zlar qadami bor).

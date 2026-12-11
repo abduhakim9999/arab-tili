@@ -1,0 +1,1078 @@
+{
+"words": [
+{
+"text": "جائزة",
+"type": "word",
+"start": 0.32,
+"end": 0.96
+},
+{
+"text": "الملك",
+"type": "word",
+"start": 0.98,
+"end": 1.58
+},
+{
+"text": "فيصل",
+"type": "word",
+"start": 1.64,
+"end": 2.1
+},
+{
+"text": "العالمية.",
+"type": "word",
+"start": 2.26,
+"end": 3.1
+},
+{
+"text": "تمنح",
+"type": "word",
+"start": 5.04,
+"end": 5.34
+},
+{
+"text": "مؤسسة",
+"type": "word",
+"start": 5.48,
+"end": 6.18
+},
+{
+"text": "الملك",
+"type": "word",
+"start": 6.2,
+"end": 6.68
+},
+{
+"text": "فيصل",
+"type": "word",
+"start": 6.74,
+"end": 7.14
+},
+{
+"text": "الخيرية",
+"type": "word",
+"start": 7.3,
+"end": 8.0
+},
+{
+"text": "منذ",
+"type": "word",
+"start": 8.62,
+"end": 8.86
+},
+{
+"text": "عام",
+"type": "word",
+"start": 8.98,
+"end": 9.3
+},
+{
+"text": "1397",
+"type": "word",
+"start": 9.36,
+"end": 12.52,
+"scribe": "ألف وثلاثمائة وسبعة وتسعين"
+},
+{
+"text": "للهجرة",
+"type": "word",
+"start": 12.58,
+"end": 13.08
+},
+{
+"text": "خمس",
+"type": "word",
+"start": 13.68,
+"end": 14.06
+},
+{
+"text": "جوائز",
+"type": "word",
+"start": 14.14,
+"end": 14.72
+},
+{
+"text": "عالمية",
+"type": "word",
+"start": 14.78,
+"end": 15.4
+},
+{
+"text": "في",
+"type": "word",
+"start": 15.94,
+"end": 16.18
+},
+{
+"text": "خمسة",
+"type": "word",
+"start": 16.26,
+"end": 16.78
+},
+{
+"text": "مجالات",
+"type": "word",
+"start": 16.82,
+"end": 17.58
+},
+{
+"text": "هي",
+"type": "word",
+"start": 17.94,
+"end": 18.14
+},
+{
+"text": "خدمة",
+"type": "word",
+"start": 19.12,
+"end": 19.56
+},
+{
+"text": "الإسلام",
+"type": "word",
+"start": 19.6,
+"end": 20.26
+},
+{
+"text": "والدراسات",
+"type": "word",
+"start": 20.88,
+"end": 21.74
+},
+{
+"text": "الإسلامية",
+"type": "word",
+"start": 21.76,
+"end": 22.72
+},
+{
+"text": "والأدب",
+"type": "word",
+"start": 23.28,
+"end": 24.0
+},
+{
+"text": "العربي",
+"type": "word",
+"start": 24.02,
+"end": 25.02
+},
+{
+"text": "والطب",
+"type": "word",
+"start": 25.1,
+"end": 25.7
+},
+{
+"text": "والعلوم.",
+"type": "word",
+"start": 26.26,
+"end": 27.2
+},
+{
+"text": "وتتكون",
+"type": "word",
+"start": 28.02,
+"end": 28.72
+},
+{
+"text": "الجائزة",
+"type": "word",
+"start": 28.76,
+"end": 29.54
+},
+{
+"text": "من",
+"type": "word",
+"start": 29.58,
+"end": 29.72
+},
+{
+"text": "شهادة",
+"type": "word",
+"start": 29.8,
+"end": 30.36
+},
+{
+"text": "تحمل",
+"type": "word",
+"start": 30.54,
+"end": 30.94
+},
+{
+"text": "اسم",
+"type": "word",
+"start": 31.0,
+"end": 31.28
+},
+{
+"text": "الفائز",
+"type": "word",
+"start": 31.3,
+"end": 32.04
+},
+{
+"text": "وملخصًا",
+"type": "word",
+"start": 32.74,
+"end": 33.46
+},
+{
+"text": "للعمل",
+"type": "word",
+"start": 33.54,
+"end": 34.08
+},
+{
+"text": "الذي",
+"type": "word",
+"start": 34.1,
+"end": 34.5
+},
+{
+"text": "حصل",
+"type": "word",
+"start": 34.58,
+"end": 34.84
+},
+{
+"text": "به",
+"type": "word",
+"start": 34.98,
+"end": 35.26
+},
+{
+"text": "على",
+"type": "word",
+"start": 35.32,
+"end": 35.52
+},
+{
+"text": "الجائزة،",
+"type": "word",
+"start": 35.54,
+"end": 36.14
+},
+{
+"text": "وميدالية",
+"type": "word",
+"start": 36.56,
+"end": 37.64
+},
+{
+"text": "ذهبية",
+"type": "word",
+"start": 37.72,
+"end": 38.64
+},
+{
+"text": "ومبلغ",
+"type": "word",
+"start": 38.74,
+"end": 39.68
+},
+{
+"text": "سبعمائة",
+"type": "word",
+"start": 39.8,
+"end": 40.86,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "وخمسين",
+"type": "word",
+"start": 40.86,
+"end": 41.73,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "ألف",
+"type": "word",
+"start": 41.73,
+"end": 42.18,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "ريال",
+"type": "word",
+"start": 42.18,
+"end": 42.64,
+"manba": "Scribe «سبعمائة وخمسين ألف ريال.» (39.8–42.64) so'zlarga whisper (w101) nisbati bilan bo'lindi, 11.12.2026"
+},
+{
+"text": "فاز",
+"type": "word",
+"start": 43.78,
+"end": 44.06
+},
+{
+"text": "بجوائز",
+"type": "word",
+"start": 44.12,
+"end": 44.74
+},
+{
+"text": "الملك",
+"type": "word",
+"start": 44.76,
+"end": 45.24
+},
+{
+"text": "فيصل",
+"type": "word",
+"start": 45.3,
+"end": 45.82
+},
+{
+"text": "كثير",
+"type": "word",
+"start": 45.88,
+"end": 46.48
+},
+{
+"text": "من",
+"type": "word",
+"start": 46.54,
+"end": 46.72
+},
+{
+"text": "العلماء",
+"type": "word",
+"start": 46.74,
+"end": 47.44
+},
+{
+"text": "من",
+"type": "word",
+"start": 47.52,
+"end": 47.64
+},
+{
+"text": "الشرق",
+"type": "word",
+"start": 47.7,
+"end": 48.2
+},
+{
+"text": "والغرب.",
+"type": "word",
+"start": 48.26,
+"end": 48.94
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 50.06,
+"end": 50.34
+},
+{
+"text": "أشهر",
+"type": "word",
+"start": 50.44,
+"end": 50.72
+},
+{
+"text": "الذين",
+"type": "word",
+"start": 50.76,
+"end": 51.14
+},
+{
+"text": "نالوا",
+"type": "word",
+"start": 51.26,
+"end": 51.6
+},
+{
+"text": "جائزة",
+"type": "word",
+"start": 51.68,
+"end": 52.22
+},
+{
+"text": "خدمة",
+"type": "word",
+"start": 52.3,
+"end": 52.7
+},
+{
+"text": "الإسلام",
+"type": "word",
+"start": 52.72,
+"end": 53.34
+},
+{
+"text": "أبو",
+"type": "word",
+"start": 53.86,
+"end": 54.0
+},
+{
+"text": "الأعلى",
+"type": "word",
+"start": 54.04,
+"end": 54.58
+},
+{
+"text": "المودودي",
+"type": "word",
+"start": 54.6,
+"end": 55.64
+},
+{
+"text": "من",
+"type": "word",
+"start": 55.7,
+"end": 55.84
+},
+{
+"text": "باكستان،",
+"type": "word",
+"start": 55.9,
+"end": 56.7
+},
+{
+"text": "وأبو",
+"type": "word",
+"start": 57.34,
+"end": 57.68
+},
+{
+"text": "الحسن",
+"type": "word",
+"start": 57.7,
+"end": 58.16
+},
+{
+"text": "الندوي",
+"type": "word",
+"start": 58.22,
+"end": 59.04
+},
+{
+"text": "من",
+"type": "word",
+"start": 59.1,
+"end": 59.26
+},
+{
+"text": "الهند،",
+"type": "word",
+"start": 59.28,
+"end": 59.78
+},
+{
+"text": "وأحمد",
+"type": "word",
+"start": 60.4,
+"end": 60.88
+},
+{
+"text": "ديدات",
+"type": "word",
+"start": 61.04,
+"end": 61.84
+},
+{
+"text": "من",
+"type": "word",
+"start": 61.92,
+"end": 62.1
+},
+{
+"text": "جنوب",
+"type": "word",
+"start": 62.18,
+"end": 62.58
+},
+{
+"text": "إفريقيا،",
+"type": "word",
+"start": 62.68,
+"end": 63.28
+},
+{
+"text": "وعبد",
+"type": "word",
+"start": 63.72,
+"end": 64.16
+},
+{
+"text": "العزيز",
+"type": "word",
+"start": 64.2,
+"end": 64.84
+},
+{
+"text": "بن",
+"type": "word",
+"start": 64.9,
+"end": 65.08
+},
+{
+"text": "باز",
+"type": "word",
+"start": 65.16,
+"end": 65.6
+},
+{
+"text": "من",
+"type": "word",
+"start": 65.66,
+"end": 65.78
+},
+{
+"text": "السعودية.",
+"type": "word",
+"start": 65.84,
+"end": 66.7
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 67.78,
+"end": 68.08
+},
+{
+"text": "الذين",
+"type": "word",
+"start": 68.1,
+"end": 68.52
+},
+{
+"text": "حصلوا",
+"type": "word",
+"start": 68.58,
+"end": 69.0
+},
+{
+"text": "على",
+"type": "word",
+"start": 69.06,
+"end": 69.26
+},
+{
+"text": "جائزة",
+"type": "word",
+"start": 69.34,
+"end": 69.84
+},
+{
+"text": "الدراسات",
+"type": "word",
+"start": 69.84,
+"end": 70.48
+},
+{
+"text": "الإسلامية",
+"type": "word",
+"start": 70.5,
+"end": 71.24
+},
+{
+"text": "فؤاد",
+"type": "word",
+"start": 71.78,
+"end": 72.44
+},
+{
+"text": "سزكين",
+"type": "word",
+"start": 72.54,
+"end": 73.16,
+"scribe": "سيزكين"
+},
+{
+"text": "من",
+"type": "word",
+"start": 73.2,
+"end": 73.32
+},
+{
+"text": "تركيا،",
+"type": "word",
+"start": 73.38,
+"end": 73.94
+},
+{
+"text": "ويوسف",
+"type": "word",
+"start": 74.5,
+"end": 75.12
+},
+{
+"text": "القرضاوي",
+"type": "word",
+"start": 75.14,
+"end": 76.12
+},
+{
+"text": "من",
+"type": "word",
+"start": 76.16,
+"end": 76.3
+},
+{
+"text": "مصر،",
+"type": "word",
+"start": 76.34,
+"end": 76.72
+},
+{
+"text": "ومصطفى",
+"type": "word",
+"start": 77.2,
+"end": 77.7
+},
+{
+"text": "الزرقاء",
+"type": "word",
+"start": 77.7,
+"end": 78.36
+},
+{
+"text": "من",
+"type": "word",
+"start": 78.42,
+"end": 78.54
+},
+{
+"text": "سوريا.",
+"type": "word",
+"start": 78.6,
+"end": 79.16
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 80.3,
+"end": 80.6
+},
+{
+"text": "الذين",
+"type": "word",
+"start": 80.62,
+"end": 80.98
+},
+{
+"text": "حصلوا",
+"type": "word",
+"start": 81.04,
+"end": 81.44
+},
+{
+"text": "على",
+"type": "word",
+"start": 81.52,
+"end": 81.7
+},
+{
+"text": "جائزة",
+"type": "word",
+"start": 81.78,
+"end": 82.28
+},
+{
+"text": "الملك",
+"type": "word",
+"start": 82.3,
+"end": 82.74
+},
+{
+"text": "فيصل",
+"type": "word",
+"start": 82.82,
+"end": 83.34
+},
+{
+"text": "في",
+"type": "word",
+"start": 83.4,
+"end": 83.48
+},
+{
+"text": "الأدب",
+"type": "word",
+"start": 83.5,
+"end": 83.92
+},
+{
+"text": "العربي",
+"type": "word",
+"start": 83.96,
+"end": 84.54
+},
+{
+"text": "عبد",
+"type": "word",
+"start": 85.32,
+"end": 85.58
+},
+{
+"text": "السلام",
+"type": "word",
+"start": 85.62,
+"end": 86.02
+},
+{
+"text": "هارون،",
+"type": "word",
+"start": 86.08,
+"end": 86.68
+},
+{
+"text": "وعائشة",
+"type": "word",
+"start": 87.36,
+"end": 88.18
+},
+{
+"text": "عبد",
+"type": "word",
+"start": 88.28,
+"end": 88.52
+},
+{
+"text": "الرحمن",
+"type": "word",
+"start": 88.56,
+"end": 89.12
+},
+{
+"text": "من",
+"type": "word",
+"start": 89.16,
+"end": 89.28
+},
+{
+"text": "مصر،",
+"type": "word",
+"start": 89.34,
+"end": 89.74
+},
+{
+"text": "وناصر",
+"type": "word",
+"start": 90.32,
+"end": 90.82
+},
+{
+"text": "الدين",
+"type": "word",
+"start": 90.88,
+"end": 91.32
+},
+{
+"text": "الأسد",
+"type": "word",
+"start": 91.36,
+"end": 92.1
+},
+{
+"text": "من",
+"type": "word",
+"start": 92.18,
+"end": 92.38
+},
+{
+"text": "الأردن،",
+"type": "word",
+"start": 92.42,
+"end": 93.02
+},
+{
+"text": "وعبد",
+"type": "word",
+"start": 93.54,
+"end": 93.96
+},
+{
+"text": "الله",
+"type": "word",
+"start": 94.0,
+"end": 94.44
+},
+{
+"text": "الطيب",
+"type": "word",
+"start": 94.46,
+"end": 95.46
+},
+{
+"text": "من",
+"type": "word",
+"start": 95.52,
+"end": 95.66
+},
+{
+"text": "السودان.",
+"type": "word",
+"start": 95.7,
+"end": 96.54
+},
+{
+"text": "من",
+"type": "word",
+"start": 97.8,
+"end": 97.92
+},
+{
+"text": "الذين",
+"type": "word",
+"start": 97.96,
+"end": 98.36
+},
+{
+"text": "حصلوا",
+"type": "word",
+"start": 98.44,
+"end": 98.86
+},
+{
+"text": "على",
+"type": "word",
+"start": 98.94,
+"end": 99.14
+},
+{
+"text": "جائزة",
+"type": "word",
+"start": 99.22,
+"end": 99.64
+},
+{
+"text": "الطب",
+"type": "word",
+"start": 99.68,
+"end": 100.12
+},
+{
+"text": "مايكل",
+"type": "word",
+"start": 100.7,
+"end": 101.22
+},
+{
+"text": "فيلد",
+"type": "word",
+"start": 101.32,
+"end": 101.78
+},
+{
+"text": "من",
+"type": "word",
+"start": 101.86,
+"end": 102.08
+},
+{
+"text": "أمريكا،",
+"type": "word",
+"start": 102.18,
+"end": 102.76
+},
+{
+"text": "وماريو",
+"type": "word",
+"start": 103.32,
+"end": 104.14
+},
+{
+"text": "رينريتو",
+"type": "word",
+"start": 104.26,
+"end": 105.0
+},
+{
+"text": "من",
+"type": "word",
+"start": 105.08,
+"end": 105.24
+},
+{
+"text": "إيطاليا،",
+"type": "word",
+"start": 105.3,
+"end": 105.92
+},
+{
+"text": "وألبرت",
+"type": "word",
+"start": 106.42,
+"end": 107.12
+},
+{
+"text": "رينولدز",
+"type": "word",
+"start": 107.2,
+"end": 107.68
+},
+{
+"text": "من",
+"type": "word",
+"start": 108.04,
+"end": 108.24
+},
+{
+"text": "سويسرا.",
+"type": "word",
+"start": 108.36,
+"end": 109.02
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 109.46,
+"end": 109.68
+},
+{
+"text": "أشهر",
+"type": "word",
+"start": 109.74,
+"end": 110.02
+},
+{
+"text": "الذين",
+"type": "word",
+"start": 110.06,
+"end": 110.52
+},
+{
+"text": "نالوا",
+"type": "word",
+"start": 110.58,
+"end": 110.84
+},
+{
+"text": "الجائزة",
+"type": "word",
+"start": 110.86,
+"end": 111.52
+},
+{
+"text": "في",
+"type": "word",
+"start": 111.58,
+"end": 111.64
+},
+{
+"text": "العلوم",
+"type": "word",
+"start": 111.66,
+"end": 112.14
+},
+{
+"text": "أحمد",
+"type": "word",
+"start": 112.58,
+"end": 112.94
+},
+{
+"text": "زويل",
+"type": "word",
+"start": 113.02,
+"end": 113.66
+},
+{
+"text": "من",
+"type": "word",
+"start": 113.74,
+"end": 114.0
+},
+{
+"text": "أمريكا",
+"type": "word",
+"start": 114.08,
+"end": 114.66
+},
+{
+"text": "وهو",
+"type": "word",
+"start": 115.06,
+"end": 115.34
+},
+{
+"text": "مصري",
+"type": "word",
+"start": 115.4,
+"end": 115.9
+},
+{
+"text": "الأصل،",
+"type": "word",
+"start": 115.92,
+"end": 116.46
+},
+{
+"text": "ومايكل",
+"type": "word",
+"start": 116.92,
+"end": 117.48
+},
+{
+"text": "عطية",
+"type": "word",
+"start": 117.54,
+"end": 118.26
+},
+{
+"text": "من",
+"type": "word",
+"start": 118.34,
+"end": 118.5
+},
+{
+"text": "بريطانيا",
+"type": "word",
+"start": 118.56,
+"end": 119.28
+},
+{
+"text": "وهو",
+"type": "word",
+"start": 119.68,
+"end": 119.96
+},
+{
+"text": "مولود",
+"type": "word",
+"start": 120.02,
+"end": 120.6
+},
+{
+"text": "في",
+"type": "word",
+"start": 120.68,
+"end": 120.76
+},
+{
+"text": "السودان،",
+"type": "word",
+"start": 120.78,
+"end": 121.36
+},
+{
+"text": "وهيربرت",
+"type": "word",
+"start": 121.92,
+"end": 122.62
+},
+{
+"text": "فالتر",
+"type": "word",
+"start": 122.72,
+"end": 123.24
+},
+{
+"text": "من",
+"type": "word",
+"start": 123.64,
+"end": 123.8
+},
+{
+"text": "ألمانيا.",
+"type": "word",
+"start": 123.88,
+"end": 124.3
+}
+]
+}

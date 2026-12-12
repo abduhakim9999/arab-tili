@@ -699,11 +699,14 @@ function yarat(o) {
      - yozuv xm: [ 'xm', vaqt, 0, daqiqa ] — har to'liq daqiqa ESH_DAQ (5) ball, kunlik chegara YO'Q (foydalanuvchi: «300 lik limitni ol,
        ortiqcha narsa kerakmas, tushunarli bo'lsin»);
      - eski xe yozuvlari (har biri 5 daqiqa — ESH (10), kuniga ESH_MAX (20) ta) avvalgidek hisoblanadi.
+     12.12.2026 «ЭШИТИШ» — HAR DAQIQA 20 (foydalanuvchi: «Eshitishga ko'proq bal bersin» → variantlar → «Daqiqasiga 20 ball» →
+     himoyasiz variant «1» — takror tinglash ham, kunlik chegara ham yo'q): ESH_DAN (14.12.2026 00:00, dushanba) dan keyingi xm yozuvlari —
+     har daqiqa ESH_DAQ2 (20); undan oldingilari — ESH_DAQ (5) (hafta o'rtasida reyting aralashmasin, REY.QAT kabi).
      Yozuvlar takror jurnalida (takror-j; baza.js bilan serverga — birlashtirish, tozalash, ruscha profil avvalgidek). */
   var REY = { TZ: 5 * 3600000, KUN_MAX: 200, TEZ: 700, BILDI: 3, YANGI: 5,
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
     QAT: SOZ.qattiq,                                       /* 14.12.2026 00:00 (Toshkent) — «Машқ» kartasida ham kunning birinchi javobi hal qiladi (yuqorida SOZ.qattiq izohi) */
-    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, SER: 200, SER_J: 100, SER_B: 50 };
+    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, SER: 200, SER_J: 100, SER_B: 50 };
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
   function saralangan(jurnal) {
@@ -754,10 +757,10 @@ function yarat(o) {
       } else if (k2 === 'xy') {                             /* «Боб якуни» / «Китоб якуни» birinchi marta o'tildi (28.11.2026) */
         var kl = k.slice(2); tr = 'b';
         if (!xy[kl]) { xy[kl] = 1; if (!yak || yak(kl)) b += kl.charAt(0) === 'K' ? REY.KITOB : REY.BOB; }
-      } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10, kuniga 20 ta), xm — N daqiqa (har biri 5, chegarasiz) */
+      } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10, kuniga 20 ta), xm — N daqiqa (har biri 5, ESH_DAN dan 20; chegarasiz) */
         tr = 'e';
         if (k === 'xe') { if ((ec[d] || 0) < REY.ESH_MAX) { ec[d] = (ec[d] || 0) + 1; eb = REY.ESH; dq = 5; } }
-        else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = REY.ESH_DAQ * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5) */
+        else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = (t >= REY.ESH_DAN ? REY.ESH_DAQ2 : REY.ESH_DAQ) * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5); ESH_DAN dan — 20 (12.12.2026) */
         b += eb;
       } else if (savolmi(k)) {                              /* savol: kunning birinchi javobi; birinchi marta — B, keyin — TAK (28.11.2026) */
         tr = 's';

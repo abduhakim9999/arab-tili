@@ -92,6 +92,10 @@ if _ib.returncode:
 _yr = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'yordamchi_tekshir.py')], capture_output=True, text=True)
 if _yr.returncode:
     X.append('\n'.join(l for l in _yr.stdout.splitlines() if l.startswith('XATO')))
+# so'z oynasidagi و / فَـ ma'nosi so'zma-so'z pillasi bilan bir xil (src/build/oyna_pilla_tekshir.py; docs/qoidalar/tarjima.md 4; 12.12.2026)
+_op = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'oyna_pilla_tekshir.py')], capture_output=True, text=True)
+if _op.returncode:
+    X.append(_op.stdout.strip())
 # takror kartasidagi gap tarjimasida so'z ma'nosi belgilanadi (src/build/karta-gap.json; docs/qoidalar/lugat.md 4a; 08.12.2026)
 try:
     _kt = subprocess.run(['node', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'karta_tarjima_tekshir.js')], capture_output=True, text=True)

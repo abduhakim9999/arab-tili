@@ -857,7 +857,8 @@
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
   if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
-  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, TAK = 3, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5;   /* takror.js REY bilan bir xil */
+  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, TAK = 3, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000;   /* takror.js REY bilan bir xil */
+  function eNarx(t) { return t >= ESH_DAN ? ESH_DAQ2 : ESH_DAQ; }   /* tinglash daqiqasi bali: 14.12.2026 dushanbadan — 20 (12.12.2026), oldin — 5 */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
     KO = SN ? 'ball-sinov-olov' : 'ball-olov';
   var LS = null; try { LS = window.localStorage; } catch (e) {}
@@ -1061,7 +1062,7 @@
      - tinglangan vaqt — audioning o'zi qancha oldinga surilgani (currentTime farqi ÷ tezlik; o'sha oraliqdagi soat vaqtidan oshmaydi —
        oldinga surib ball yig'ib bo'lmaydi). Kuzatuv: timeupdate, play/pause/seeking/ratechange, 5 s taymer, ilovaga qaytish — ekran o'chiq
        payt qaytganda to'liq qo'shiladi; orqaga surish (gapni takrorlash) — tinglangani sanalaveradi;
-     - har to'liq daqiqa — ESH_DAQ ball, kunlik chegara yo'q (06.12.2026 kech, foydalanuvchi: «300 lik limitni ol, ortiqcha narsa kerakmas,
+     - har to'liq daqiqa — ESH_DAQ ball (14.12.2026 dan ESH_DAQ2 — 20, eNarx), kunlik chegara yo'q (06.12.2026 kech, foydalanuvchi: «300 lik limitni ol, ortiqcha narsa kerakmas,
        tushunarli bo'lsin»); qoldiq soniyalar keyingi audioga o'tadi, yarim kechada nolga tushadi;
      - jurnal yozuvi ['xm', oxirgi daqiqa vaqti, 0, daqiqalar] — 5 daqiqada bir yoki tinglash to'xtaganda (jurnal kichik tursin);
        ball-eshit = { k: kun, s: ms qoldiq, p: yozilmagan daqiqa, pt: oxirgi daqiqa vaqti };
@@ -1076,10 +1077,10 @@
     var t = Date.now(), d = kun(t), j = ol(), dq = 0, b = 0, ne = 0, i, e, mn;
     for (i = 0; i < j.length; i++) {
       e = j[i]; if (!e || (e[0] !== 'xe' && e[0] !== 'xm') || typeof e[1] !== 'number' || kun(e[1]) !== d) continue;
-      if (e[0] === 'xe') { if (ne >= ESH_MAX) continue; ne++; b += ESH; dq += 5; } else { mn = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); b += ESH_DAQ * mn; dq += mn; }
+      if (e[0] === 'xe') { if (ne >= ESH_MAX) continue; ne++; b += ESH; dq += 5; } else { mn = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); b += eNarx(e[1]) * mn; dq += mn; }
     }
     s = s || eSt();
-    if (s.k === d && s.p) { b += ESH_DAQ * s.p; dq += s.p; }
+    if (s.k === d && s.p) { b += eNarx(s.pt || t) * s.p; dq += s.p; }
     return { d: dq, b: b };
   }
   function eXabar() { try { window.dispatchEvent(new CustomEvent('ball-eshit')); } catch (e) {} }
@@ -1164,7 +1165,7 @@
     ['mashq', 'Тўғри топилган сўз', 'Куннинг биринчи жавобида', '+10'],   /* 08.12.2026: xato qilingan kuni qayta topilgani ball bermaydi (takror.js REY.QAT — 14.12.2026 dan) */
     ['soz', 'Сўз «Биламан»га чиқса', '', '+50'],
     ['Эшитиш'],
-    ['eshit', 'Ҳар дақиқа тинглаш', '', '+5'],
+    ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN ? 'Душанба, 14 декабрдан. Ҳозирча — 5 балл' : '', '+20'],   /* 12.12.2026: 5 → 20 (ESH_DAN dan) */
     ['Ҳар куни'],
     ['olov', 'Кунлик олов', 'Кунига 200 балл, камида 100 таси жавоблардан', '+50']
   ];

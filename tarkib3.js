@@ -1071,6 +1071,19 @@
     return null;
   }
   var LBL = { h: 'Ҳукми', a: 'Аломати', b: 'Бино', o: 'Ўрни' };
+  /* «Таржимада» qutisi (12.12.2026, foydalanuvchi: «ham ustida shunday ko'rinib tursa, bosib tursa nima uchun unday bo'lishi ichiga yozilgan» → «Hop»):
+     IRB yozuvida tj: «сифат» | «ҳол» — matn bitta qolipdan, oxirida «Шу ерда: «oyna ma'nosi» → «pilla ma'nosi»» (window.SZ) */
+  var TJM = {
+    'сифат': 'сифат бўлган феъл ўзбекчада сифатдош билан берилади: музорий → «-адиган», мозий → «-ган».',
+    'ҳол': 'ҳол бўлган феъл ўзбекчада равишдош билан берилади: «-иб» (ёки «-ган ҳолда»).'
+  };
+  function tjMatn(k, t) {
+    var q = k.split('-'), sz = ((window.SZ || {})[q[0]] || [])[+q[1]] || '', o = '';
+    try { o = (typeof window.get == 'function' && (window.get(k) || {}).mn) || '' } catch (x) {}
+    sz = String(sz).replace(/[{}<>\[\]]/g, '').replace(/\|/g, ' ').replace(/(^|\s)\+(\s|$)/g, ' ').trim();
+    o = String(o).replace(/<[^>]*>/g, '').trim();
+    return TJM[t] + (sz ? ' Шу ерда: ' + (o && o != sz ? '«' + o + '» → ' : '') + '«' + sz + '».' : '');
+  }
   function zt(k) {
     var w = WD[k]; if (!w) return null;
     var E = w.E, A = (E.a || []).filter(function (p) { return p[0] }), J = (E.a || []).filter(function (p) { return !p[0] }), useA = A.length == w.rows.length;
@@ -1109,6 +1122,7 @@
       else N.push(u);
     });
     if (E.jm && !B.some(function (b) { return b[0] == 'Жумла' })) B.push(['Жумла', E.jm, J.length ? J[J.length - 1][1] : '']);
+    if (E.tj && TJM[E.tj]) B.push(['Таржимада', tjMatn(k, E.tj), '']);  // sifat/hol jumla fe'li o'zbekchada qaysi shaklda (docs/qoidalar/tarjima.md 4)
     var mi = w.rows[w.mi], vz = mi ? cap(seg0(mi.u)) : '';
     return { vz: vz, parts: parts, b: B, n: N };
   }

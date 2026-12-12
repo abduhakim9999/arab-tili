@@ -13,7 +13,7 @@ Batafsil: docs/texnik.md 14-bo'lim.
 """
 import sys, os, re, json, hashlib, threading, http.server
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lugat_gap import gap_tanla, gap_yasa
+from lugat_gap import gap_tanla, gap_yasa, nusxa
 
 ROOT = os.getcwd()
 B = os.path.join(ROOT, 'src', 'build')
@@ -470,6 +470,13 @@ def main():
                     r['g'] = qavs_tuzat(g, xb)
             if str(r['id']) in KGAP:
                 r['g'] = karta_gap_qoy(KGAP[str(r['id'])], lines, r)
+            g = r.get('g') or {}                  # 12.12.2026: karta gapi dars gapining o'zgartirilgan nusxasi bo'lmasin (lugat_gap.nusxa)
+            if g.get('k') is not None and not (KGAP.get(str(r['id'])) or {}).get('g'):
+                nz = nusxa(r['x'][g['k']][0], lines)
+                if nz:
+                    sys.exit("TO'XTA: %s-dars lug'at %s «%s» — karta gapi «%s» dars gapining o'zgartirilgan nusxasi (darsda: «%s»). "
+                             "Asl gap topilmadi — src/build/karta-gap.json ga \"g\" (dars gapi) bering (docs/qoidalar/lugat.md 4a)"
+                             % (n, r['id'], r['ar'], r['x'][g['k']][0], ' '.join(w[0] for w in lines[nz[0]]['w'])))
         # --- qoida kartalari
         Q = grab(s, 'QT') or {}
         for k, v in Q.items():

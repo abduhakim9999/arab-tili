@@ -9,7 +9,8 @@ yo'riqnoma chiqmaydi, server o'chiq. Telefon o'lchami: 393×800, DPR 2.75.
 
 Kadr: --kadr "sarlavha|holat|bosiladigan so'z"
   holat — vergul bilan: tarkib (Таркиб yoqiq), tarjima (Таржима yoqiq), matn (Таркиб o'chiq); bo'sh — sahifa sukuti
-  so'z — data-i («10-0»); bir necha — «+» bilan («10-0+10-3» — ketma-ket bosiladi); bo'sh — hech narsa bosilmaydi
+  so'z — data-i («10-0»); bir necha — «+» bilan («10-0+10-3» — ketma-ket bosiladi); bo'sh — hech narsa bosilmaydi;
+         «!10-0» — bosib turish (so'z oynasi), rasm — butun ekran
   rasm — o'sha so'z turgan gap kartasi (.ln) tepasidan 45px qo'shib; so'z yo'q bo'lsa — --gap dagi gap kartasi
 
 Misol:
@@ -71,12 +72,20 @@ def kadrlar(pg, port, sahifa, gap, K, pre, papka):
         if 'tarjima' in H and tx('hidetr'): pg.click('#tt'); pg.wait_for_timeout(400)
         if ('tarkib' in H or 'matn' in H) and 'tarjima' not in H and not tx('hidetr'): pg.click('#tt'); pg.wait_for_timeout(400)
         S = [x for x in soz.split('+') if x]
+        uzun = any(x.startswith('!') for x in S)
+        S = [x.lstrip('!') for x in S]
         nishon = '#tx .ws span[data-i="%s"]' % S[0] if S else '#tx .ws span[data-i^="%s-"]' % gap
         pg.evaluate("s=>{var e=document.querySelector(s);e&&e.closest('.ln').scrollIntoView({block:'center'})}", nishon)
         pg.wait_for_timeout(400)
         for s in S:
-            pg.click('#tx .ws span[data-i="%s"]' % s); pg.wait_for_timeout(700)
-        r = pg.evaluate("s=>{var e=document.querySelector(s);if(!e)return null;var l=e.closest('.ln').getBoundingClientRect();return [l.top,l.height]}", nishon)
+            if uzun:
+                pg.evaluate("s=>{var e=document.querySelector(s);e&&window.op&&window.op(e)}", '#tx .ws span[data-i="%s"]' % s)
+            else:
+                pg.click('#tx .ws span[data-i="%s"]' % s)
+            pg.wait_for_timeout(700)
+        if uzun:  # oynadagi ↳ izohlar ko'rinsin
+            pg.evaluate("()=>{var z=document.querySelector('.zn');z&&z.scrollIntoView({block:'center'})}"); pg.wait_for_timeout(400)
+        r = None if uzun else pg.evaluate("s=>{var e=document.querySelector(s);if(!e)return null;var l=e.closest('.ln').getBoundingClientRect();return [l.top,l.height]}", nishon)
         f = os.path.join(papka, '%s-%d.png' % (pre, n))
         if r:
             y = max(0, r[0] - 45)

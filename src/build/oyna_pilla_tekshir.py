@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""So'z oynasidagi ma'no so'zma-so'z pillasi bilan bir xilmi (12.12.2026; qoida — docs/qoidalar/tarjima.md 4, «ҳарф|қолгани»).
+Foydalanuvchi (100-dars 7-gap, وَأَنْ): «Va'larning o'ziga yarasha ma'nosi bor» → oynada ham و / فَـ ning shu gapdagi ma'nosi.
+Tekshiruv: `src/build/sinxron/N.json` → `sz` dagi «ҳарф|қолгани» pillasi bo'lgan har so'zda `N.html` `D` 4-maydoni
+(oyna ma'nosi) o'sha harf ma'nosi bilan boshlanishi kerak («ва|ёзади» → «ва ёзади (ёзинг)», «эса|+» → «эса …иши мумкин»).
+Farq bo'lsa — XATO (chiqish kodi 1); «joyla»da `tekshir_data.py` chaqiradi.
+Sifat/hol jumla fe'li (12.12.2026, 100-dars 12-gap يَحْضُرُهُ — «унга келадиган»): IRB `tj` («сифат» / «ҳол») bo'lgan so'z pillasi
+sifatdosh («…ган») yoki ravishdosh («…иб», «…б», «…ҳолда»), oyna ma'nosi — bitta, vergulsiz (fe'lning o'z ma'nosi);
+IRB `jm` «… нинг сифати бўлиб» / «ҳол» deydigan fe'lda `tj` yo'q bo'lsa — XATO (mavsulli — «силатул мавсул» — tegilmaydi).
+Ishlatish: python3 src/build/oyna_pilla_tekshir.py"""
+import json, re, glob, os, sys
+R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+X = []
+def irb(s):
+    """Tarkib ma'lumoti (`var IRB=`): «gap-so'z» → harf tavsifi (birinchi «k» qatori)."""
+    i = s.find('var IRB=')
+    if i < 0: return {}
+    try:
+        d, _ = json.JSONDecoder().raw_decode(s[i + 8:])
+    except ValueError:
+        return {}
+    return {k: (v.get('k') or [['', '']])[0][1] for k, v in d.items() if isinstance(v, dict)}
+
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    s = open(h, encoding='utf-8').read()
+    i = s.index('var D='); j = s.index('\n];', i)
+    rows = re.findall(r'`([^`]*)`', s[i:j])
+    sz = json.load(open(f, encoding='utf-8')).get('sz', {})
+    K = irb(s)
+    # hol vavi (tarkibda «вовул ҳол») — pillada «ҳолда» (docs/qoidalar/tarjima.md 4, 12.12.2026)
+    for g, m in sz.items():
+        for k, p in enumerate(m):
+            if '|' in p and K.get('%s-%d' % (g, k), '').startswith('вовул ҳол') and p.split('|', 1)[0].strip() != 'ҳолда':
+                X.append('XATO %s-dars %s-%d: tarkibda «вовул ҳол», pillada «%s» — «ҳолда|…» bo\'lsin' % (n, g, k, p))
+    for g, m in sz.items():
+        if int(g) >= len(rows): continue
+        toks = rows[int(g)].split('/')
+        for k, p in enumerate(m):
+            if '|' not in p or k >= len(toks): continue
+            harf = p.split('|', 1)[0].strip()
+            if not harf: continue
+            q = toks[k].split('|')
+            mn = q[3].lstrip('!') if len(q) > 3 else ''
+            if not mn.lower().startswith(harf.lower()):
+                X.append('XATO %s-dars %s-%d %s: oynada «%s», pillada «%s» — oyna ma\'nosi «%s …» bilan boshlansin'
+                         % (n, g, k, q[0].split('~')[0], mn, p, harf))
+def irbt(s):
+    i = s.find('var IRB=')
+    if i < 0: return {}
+    try:
+        d, _ = json.JSONDecoder().raw_decode(s[i + 8:])
+    except ValueError:
+        return {}
+    return d
+
+TJ = {'сифат': re.compile(r'ган$'), 'ҳол': re.compile(r'(б|ҳолда)$')}
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    s = open(h, encoding='utf-8').read()
+    i = s.index('var D='); j = s.index('\n];', i)
+    rows = re.findall(r'`([^`]*)`', s[i:j])
+    sz = json.load(open(f, encoding='utf-8')).get('sz', {})
+    for k, E in irbt(s).items():
+        if not isinstance(E, dict): continue
+        g, w = k.split('-')[0], k.split('-')[-1]
+        if not w.isdigit(): continue
+        w = int(w)
+        jm, t = E.get('jm') or '', E.get('tj')
+        fel = 'феъл' in (E.get('s') or '') or 'феъли' in ((E.get('k') or [['', '']])[0][1] or '')
+        if not t and fel and re.search(r'нинг (иккинчи |учинчи )?сифати бўлиб|ҳол бўлиб|ҳоли бўлиб|жумлаи ҳолийя', jm) and g in sz:
+            X.append('XATO %s-dars %s: «%s» — sifat/hol jumla fe\'li, IRB `tj` yo\'q (pilla sifatdosh/ravishdosh bo\'lsin)' % (n, k, jm[:60]))
+        if not t: continue
+        if t not in TJ:
+            X.append('XATO %s-dars %s: `tj` «%s» — faqat «сифат» yoki «ҳол»' % (n, k, t)); continue
+        p = (sz.get(g) or [])[w] if w < len(sz.get(g) or []) else ''
+        p = re.sub(r'[{}<>\[\]]', '', p.split('|')[-1]).strip()
+        if not TJ[t].search(p):
+            X.append('XATO %s-dars %s: `tj` %s, pillada «%s» — %s bo\'lsin' % (n, k, t, p, '«…ган»' if t == 'сифат' else '«…иб» / «…ҳолда»'))
+        if int(g) < len(rows):
+            q = (rows[int(g)].split('/') + [''] * 99)[w].split('|')
+            mn = q[3] if len(q) > 3 else ''
+            if ',' in mn:
+                X.append('XATO %s-dars %s: oyna ma\'nosi «%s» — bitta ma\'no (fe\'lning o\'zi) bo\'lsin' % (n, k, mn))
+
+if X:
+    print('\n'.join(X)); sys.exit(1)
+print("oyna = pilla: hammasi mos")

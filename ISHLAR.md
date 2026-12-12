@@ -7,6 +7,7 @@ Oxirgi joylash: v405 · 12.12.2026 21:56 · tayyor 9a690ecce11518c1d8ca2003720cd
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| kainun-dir | ishda | 12.12.2026 21:59 | Xabar kainunga «(дир)» ma'nosi, kainun «ва» dan keyin | tarjima3.js | — |
 | karta-asl-gap | joylandi v405 | 12.12.2026 21:56 | Takror kartasi gapi — dars matnidagi asl gap (kitob misolining o'zgartirilgan nusxasi emas) + tekshiruv | src/build/lugat_gap.py | ochish: 74.html#t2 |
 | mano-pufak | joylandi v405 | 12.12.2026 21:56 | Таркиб: so'z bosilganda ma'no pufakchasi olib tashlandi (pilla xiralashmaydi) | tarjima3.js, docs/qoidalar/tarjima.md, docs/texnik/26-tarjima-korinish.md | ochish: 100.html#g3 |
 | eshitish-ball-20 | joylandi v405 | 12.12.2026 21:56 | Эшитиш bali: har daqiqa +20 (14.12.2026 dushanbadan) | takror.js, tg.js, src/ru/lugat-qobiq.txt | ochish: reyting.html |

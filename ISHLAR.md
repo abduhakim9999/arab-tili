@@ -7,6 +7,7 @@ Oxirgi joylash: v404 · 11.12.2026 14:43 · tayyor 38616107baac4e0532f23b6d01225
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| sifat-feel | ishda | 12.12.2026 16:00 | So'zma-so'zda sifat/hol jumla fe'li sifatdosh shaklida + bosganda izoh | 100.html | — |
 | karta-asl-gap | tayyor | 12.12.2026 11:43 | Takror kartasi gapi — dars matnidagi asl gap (kitob misolining o'zgartirilgan nusxasi emas) + tekshiruv | src/build/lugat_gap.py | ochish: 74.html#t2 |
 | mano-pufak | tayyor | 12.12.2026 11:54 | Таркиб: so'z bosilganda ma'no pufakchasi olib tashlandi (pilla xiralashmaydi) | tarjima3.js, docs/qoidalar/tarjima.md, docs/texnik/26-tarjima-korinish.md | ochish: 100.html#g3 |
 | eshitish-ball-20 | tayyor | 12.12.2026 12:14 | Эшитиш bali: har daqiqa +20 (14.12.2026 dushanbadan) | takror.js, tg.js, src/ru/lugat-qobiq.txt | ochish: reyting.html |

@@ -134,3 +134,4 @@ sahifada hujjat matni qoladi	grammatika.md 1 «Manba qoidalari»: audio birinchi
 pilla xiralashganda o'z ma'nosi) — qoladi	tarjima.md 4 «O'zbekcha tartibi — bosganda — bekor»: jar pillasi kartasi ham bekor (12.12.2026)
 Ҳар дақиқа тинглаш» +5	19-mashq-reyting.md: 12.12.2026 dan +20 (REY.ESH_DAQ2, 14.12.2026 dan)
 و — «ва» (98/13, 10.12.2026)	tarjima.md 4: وَ … أَيْضًا da و — ustozdagidek «шунингдек» (98/13, 100/7; 12.12.2026)
+Ma'no gapga qarab, ustoz tarjimasiga tayanib	tarjima.md 4: vav/fa ma'nosi — manba tartibi: vazifa → ustoz tarjimasi → kitoblar/ishonchli manbalar (12.12.2026)

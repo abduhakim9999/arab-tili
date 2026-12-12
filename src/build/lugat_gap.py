@@ -154,6 +154,8 @@ def tok_mos(typ, core, w, note, r, ishonch):
             return (harf_oraliq(w[lead:], len(s) - len(c)) + lead, b)
         return None
     oz = bosh_ozaklar(r) if len(bolak(r['ar'])) == 1 else {c, c[:-1] + 'ي' if c.endswith('ى') else c}
+    if len(bolak(r['ar'])) > 1 and c.endswith('ه') and len(c) >= 3:
+        oz.add(c[:-1])          # 12.12.2026: iborada «ـهِ» — umumiy olmosh («أُغْمِيَ عَلَيْهِ»): matnda boshqa olmosh bilan ham (عَلَيَّ، عَلَيْكَ)
     if ozaklar(w, r.get('tur') in ('fel', 'harf')) & oz:
         if r.get('tur') in ('harf', 'zamir'):          # harf + olmosh (لَكِنَّهُمَا, عِنْدَهُمْ) — faqat harfning o'zi
             for p in ('', 'و', 'ف'):
@@ -257,6 +259,60 @@ def ball(r, note, gloss):
     return b
 
 
+def _tok(w):
+    """Solishtirish uchun so'z: faqat arabcha harflar, و/ف va بِ/لِ/كِ + ال old qo'shimchasisiz («وَجَائِزَةِ» = «جَائِزَةُ», «بِالْمَمْلَكَةِ» = «اَلْمَمْلَكَةُ»)."""
+    t = re.sub(r'[^\u0621-\u063A\u0641-\u064A]', '', nrm(w))
+    if len(t) > 3 and t[0] in 'وف':
+        t = t[1:]
+    if t.startswith('لل') and len(t) > 3:
+        t = 'ا' + t[1:]
+    elif len(t) > 4 and t[0] in 'بلك' and t[1:3] == 'ال':
+        t = t[1:]
+    return t
+
+
+def _moslash(E, W):
+    """E ning W ga eng uzun tartibli mosligi: E dagi mos kelgan so'zlar raqamlari."""
+    m = [[0] * (len(W) + 1) for _ in range(len(E) + 1)]
+    for i in range(len(E) - 1, -1, -1):
+        for j in range(len(W) - 1, -1, -1):
+            m[i][j] = m[i + 1][j + 1] + 1 if E[i] == W[j] else max(m[i + 1][j], m[i][j + 1])
+    i = j = 0
+    ok = []
+    while i < len(E) and j < len(W):
+        if E[i] == W[j]:
+            ok.append(i); i += 1; j += 1
+        elif m[i + 1][j] >= m[i][j + 1]:
+            i += 1
+        else:
+            j += 1
+    return ok
+
+
+def nusxa(ar, lines):
+    """12.12.2026 (foydalanuvchi skrinshoti — 74-dars «أُغْمِيَ عَلَيْهِ» kartasi: gap «أُغْمِيَ عَلَيْهِ، وَأَنَا فِي الشَّرِكَةِ», darsda esa
+    «أُغْمِيَ عَلَيَّ …», tarjimasi «…ҳушимдан кетиб қолибман» — arabchasi «у», tarjimasi «мен»; «Tog'irla hammasini va bunday hato bo'lmasin»).
+    Kitob misoli dars gapining O'ZGARTIRILGAN nusxasimi: dars matnida aynan (ketma-ket) yo'q, bitta qator bilan so'zlarining kamida 60 % i
+    (kamida 2 ta) tartib bilan mos, lekin kamida bitta so'zi darsdagidan boshqa (almashtirilgan yoki qo'shilgan) → (qator, mos so'zlar soni).
+    Faqat qisqartirilgan nusxa (so'zlari darsda hammasi tartib bilan bor — «مَا أَكَلَ … قَطُّ») va lug'at shakli («اَلْمَمْلَكَةُ» ← «بِالْمَمْلَكَةِ») — None."""
+    E = [t for t in (_tok(w) for w in re.sub(r'[{}^]', '', ar).split()) if t]
+    if len(E) < 2 or not lines:
+        return None
+    L = [[t for t in (_tok(w[0]) for w in ln['w']) if t] for ln in lines]
+    A = [t for W in L for t in W]
+    n = len(E)
+    if any(A[i:i + n] == E for i in range(len(A) - n + 1)):
+        return None
+    best = None
+    for li, W in enumerate(L):
+        k = len(_moslash(E, W))
+        if k >= 2 and k >= 0.6 * n and k < n and (best is None or k > best[1]):
+            best = (li, k)
+    if best and any(len(_moslash(E, W)) == n for W in L):
+        return None                                   # boshqa qatorda qisqartirilgan nusxa sifatida to'liq bor
+    return best
+
+
 def gap_tanla(r, lines):
     """Topilmasa va yozuvda matndagi o'rinlar (`mw`, «qator-so'z» — Claude qoralamasi, 19.11.2026) bo'lsa — o'sha o'rindagi gap."""
     g = gap_tanla0(r, lines)
@@ -288,10 +344,16 @@ def gap_tanla0(r, lines):
         for w, t in zip(ln['w'], ln.get('nt') or []):
             NT.setdefault(wn(w[0]), t)
     X = []
+    XA, ASL = [], set()         # 12.12.2026: dars gapining o'zgartirilgan nusxasi (nusxa()) — kartaga emas; o'rniga o'sha qatordagi asl gap
     for k, e in enumerate(r.get('x') or []):
         ws = e[0].split()
         m = topish(ws, [NT.get(wn(w)) for w in ws], r, True)
         if m:
+            nz = nusxa(e[0], lines)
+            if nz:
+                ASL.add(nz[0])
+                XA.append((len(ws) < 2, k, m))
+                continue
             X.append((len(ws) < 2, k, m))
     if X:
         X.sort(key=lambda t: (t[0], t[1]))
@@ -309,9 +371,11 @@ def gap_tanla0(r, lines):
         sc = ball(r, (ln.get('nt') or [''])[m[0][0]], (ln.get('gl') or [''])[m[0][0]])
         # 28.11.2026: lug'atda belgilangan o'rin (`mw`) va harakati mos so'z — oldin (70 شَفَى → شِفَاءٌ, 92 لَكِنَّ → لَكِنْ edi)
         sc += 10 * any(x[0] in pref for x in m) + 2 * hk_mos(bolak(r['ar'])[0][1], ws[m[0][0]][m[0][1]:m[0][2]])
+        sc += 20 * (li in ASL)                          # kitob misoli shu qatordan o'zgartirib olingan — asl gap shu
         if best is None or sc > best[0]:
             best = (sc, li, s, e, m)
     if not best or (X and best[3] == best[2]):         # darsda ham bitta so'z — kitob misoli qoladi
+        X = X or XA                                     # asl gap topilmasa — o'zgartirilgan nusxa qoladi (tekshiruv to'xtatadi: karta_nusxa_tekshir.py)
         return {'k': X[0][1], 'i': X[0][2]} if X else None
     sc, li, s, e, m = best
     return gap_yasa(lines[li], li, s, e, m)

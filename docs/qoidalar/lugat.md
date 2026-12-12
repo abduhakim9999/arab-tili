@@ -126,6 +126,7 @@ Foydalanuvchi (لَكِنَّنِي kartasi, orqasida «Лекин сиздан 
 - Kartaga noto'g'ri gap tushgan bo'lsa (so'z bu gapda boshqa ma'noda yoki boshqa so'z topilgan) — to'g'ri gap ham shu yerda beriladi.
 - Joyi — `src/build/karta-gap.json` (id → `t`, ixtiyoriy `g`); texnikasi — `docs/texnik/14-takror-malumot.md` («Karta gapi tarjimasi»). Tekshiruv — `node src/build/karta_tarjima_tekshir.js [NN]` («BELGISIZ: 0»; `tekshir_data.py` ham chaqiradi — har «joyla»da). «Вазифаси?» va zoida harf kartalari tekshirilmaydi.
 - 08.12.2026 da hamma darslarda: 45 karta (1-kitob 16, 2-kitob 29).
+- **Karta gapi — dars matnidagi asl gap (12.12.2026,** foydalanuvchi skrinshoti — 74-dars «أُغْمِيَ عَلَيْهِ» kartasi: gap kitob lug'atidagi «أُغْمِيَ عَلَيْهِ، وَأَنَا فِي الشَّرِكَةِ» edi, darsda «أُغْمِيَ عَلَيَّ …», orqasida «…ҳушимдан кетиб қолибман» — arabchasi «у», tarjimasi «мен»: «Bumday hatolarni tog'irla» → «Tog'irla hammasini va bunday hato bo'lmasin»**):** kitob misoli dars gapining **o'zgartirilgan nusxasi** bo'lsa (so'zi almashtirilgan yoki qo'shilgan — olmosh, zamon, son …) kartaga chiqmaydi — o'rniga o'sha dars gapi. Faqat qisqartirilgan bo'lak («مَا أَكَلَ … قَطُّ») va lug'at shakli («اَلْمَمْلَكَةُ» ← «بِالْمَمْلَكَةِ») — kitob misoli bo'la oladi. Lug'atda umumiy olmosh bilan yozilgan ibora («أُغْمِيَ عَلَيْهِ») matnda boshqa olmosh bilan («عَلَيَّ») ham topiladi. Asl gap topilmasa `ajrat.py` to'xtaydi — `karta-gap.json` ga `g` (dars gapi) beriladi.
 
 ## 5. Ranglar
 | Rang | Nima |

@@ -8,7 +8,7 @@ Oxirgi joylash: v404 · 11.12.2026 14:43 · tayyor 38616107baac4e0532f23b6d01225
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | 100-vaan | ishda | 11.12.2026 18:09 | 100-dars 7-gap: وَأَنْ oynasidagi ma'no | 100.html, src/build/outputs/lesson100/index.html, src/build/scratchpad/d100/data100.py | ochish: 100.html#g7 |
-| eshitish-ball-20 | ishda | 12.12.2026 12:14 | Эшитиш bali: har daqiqa +20 (14.12.2026 dushanbadan) | takror.js, tg.js, src/ru/lugat-qobiq.txt | ochish: yol.html |
+| eshitish-ball-20 | ishda | 12.12.2026 12:14 | Эшитиш bali: har daqiqa +20 (14.12.2026 dushanbadan) | takror.js, tg.js, src/ru/lugat-qobiq.txt | ochish: reyting.html |
 | karta-asl-gap | tayyor | 12.12.2026 11:43 | Takror kartasi gapi — dars matnidagi asl gap (kitob misolining o'zgartirilgan nusxasi emas) + tekshiruv | src/build/lugat_gap.py | ochish: 74.html#t2 |
 | mano-pufak | tayyor | 12.12.2026 11:54 | Таркиб: so'z bosilganda ma'no pufakchasi olib tashlandi (pilla xiralashmaydi) | tarjima3.js, docs/qoidalar/tarjima.md, docs/texnik/26-tarjima-korinish.md | ochish: 100.html#g3 |
 | 101-dars | joylandi v404 | 11.12.2026 14:43 | 101-dars | 101.html, tinglash.html, index.html, data/ | ochish: 101.html |

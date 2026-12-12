@@ -92,8 +92,9 @@
     /* pastdagi qator bosilsa — shu bo'lak so'zlari yorug', qolgani xira */
     '#tx.tartib .ln.tjut-on .ws>*:not(.tjcho){opacity:.25;transition:opacity .15s}' +
     '.tjtgt.on{display:block}.tjtgt::after{content:"";position:absolute;left:var(--tja,50%);bottom:-6px;width:9px;height:9px;background:var(--cd);border:solid var(--ac);border-width:0 1.5px 1.5px 0;transform:translateX(-50%) rotate(45deg)}.tjtgt.tjpas::after{bottom:auto;top:-6px;border-width:1.5px 0 0 1.5px}.tjtgt div+div{margin-top:2px;padding-top:2px;border-top:1px solid var(--bd)}.tjtgt i{margin-right:6px;font:600 10.5px/1 system-ui,-apple-system,sans-serif;font-style:normal;letter-spacing:.04em;color:var(--ac)}' +
-    /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashadi — tarkib3 ramkasi, simi va yorlig'i pilla ustiga tushadi (ma'no — pilla yonidagi kartada) */
-    '#tx.tartib .tjj.tjbon>.tjg2{opacity:.15!important;transition:opacity .15s}' +
+    /* jar va majrur pillasidagi so'z belgilanganda pilla xiralashmaydi (.tjbon — t3dim xiralashtirmaydi, yuqorida), ma'nosi o'z joyida ko'rinib turadi;
+       avval pilla .15 gacha xiralashib, so'zning o'z ma'nosi yonidagi pufakchada chiqardi — olib tashlandi (12.12.2026, foydalanuvchi, 100-dars 3-gap
+       skrinshoti: «bosgandagi mano kerakmas», «bosganda mutaalliqlar chiqyapti-ku, bu xalaqit qiladi» → «Olib tashla») */
     /* qo'shilib yoziladigan harf (فَـ) ajratilganda uziladi — ikki tomoniga tatvil: «فَـ  ـقَدْ» (وَ — qo'shilmaydi, tatvilsiz) */
     '#tx.tartib .q3.tjvh.tjvk::after,#tx.tartib .q3.tjvk2::before{content:"\\0640"}' +
     '.sx-r.on{background:rgba(234,88,12,.13)}' +
@@ -408,31 +409,18 @@
     tx.classList.remove('tjtg-on'); [].forEach.call(tx.querySelectorAll('.ln.tjtg-ln'), function (o) { o.classList.remove('tjtg-ln') });
     tgA = null; tgU = null; if (tgMO) tgMO.disconnect();
   }
-  /* jar va majrur pillasidagi (.tjj) so'z bosilsa — yonidagi kartada uning o'z ma'nosi (pilla xiralashadi; 09.12.2026): SZ dan; jar harfi («+») —
-     keyingi so'zniki; «ҳарф|қолгани» — «ҳарф · қолгани» */
-  function tgSoz(t) {
-    var p = (t.getAttribute('data-i') || '').split('-'), z = SZ[p[0]] || [], i = +p[1], m = String(z[i] || ''), h = '';
-    if (m.indexOf('|') > 0) { h = m.slice(0, m.indexOf('|')); m = m.slice(m.indexOf('|') + 1) }
-    if (m == '+') m = String(z[i + 1] || '').replace(/^[^|]*\|/, '');
-    m = m.replace(/[{}\[\]<>]/g, '');
-    return m ? (h ? h + ' · ' : '') + m : '';
-  }
-  function tgOch(k, b, t) {
-    if (k) { k.u.forEach(function (u) { u.classList.add('tjtgon') }); tx.classList.add('tjtg-on'); if (k.ln) k.ln.classList.add('tjtg-ln') }
+  /* jar va majrur pillasidagi so'z bosilganda yonida o'z ma'nosi kartasi (pufakcha) yo'q — 12.12.2026 da olib tashlandi (yuqoridagi CSS izohi) */
+  function tgOch(k, t) {
+    k.u.forEach(function (u) { u.classList.add('tjtgon') }); tx.classList.add('tjtg-on'); if (k.ln) k.ln.classList.add('tjtg-ln');
     tgA = t; tgT = Date.now();
     if (!TGT) { TGT = document.createElement('div'); TGT.className = 'tjtgt'; TGT.setAttribute('role', 'status'); tx.appendChild(TGT) }
-    var h = '', m = b && !k ? tgSoz(t) : '';   /* ochiq guruh ichida pilla xiralashmaydi — ma'no o'z tagida ko'rinib turadi */
-    if (m) h += '<div>' + esc(m) + '</div>';   /* «СЎЗ» yozuvi yo'q — karta shaklining o'zi ko'rsatib turadi (09.12.2026, foydalanuvchi: «so'z degani kerakmi o'zi») */
-    if (k) h += '<div><i>ЎЗБЕКЧА</i>' + esc(k.t) + '</div>';
-    if (!h) return;
-    TGT.innerHTML = h; TGT.classList.add('on'); tgU = k ? k.u : [b];
+    TGT.innerHTML = '<div><i>ЎЗБЕКЧА</i>' + esc(k.t) + '</div>'; TGT.classList.add('on'); tgU = k.u;
   }
-  /* bosishdan keyin (tarkib3 belgilagach): belgilangan so'z bor guruh pillalari xiralashadi; tarkib3 belgini tozalasa — hammasi yopiladi */
+  /* bosishdan keyin (tarkib3 belgilagach): belgilangan so'z bor pilla xiralashmaydi (.tjbon); tarkib3 belgini tozalasa — hammasi yopiladi */
   function tgKey(t) {
     setTimeout(function () {
       if (tgA !== t) return;
       [].forEach.call(tx.querySelectorAll('.tjj:not(.tjh)'), function (g) { if (g.querySelector('.t3f') && !g.classList.contains('t3fj')) g.classList.add('tjbon') });
-      if (tgU && tgU.length == 1 && tgU[0].classList.contains('tjj') && !tgU[0].classList.contains('tjbon')) { TGT.classList.remove('on'); tgU = null }   /* pilla xiralashmagan — ma'nosi o'z joyida ko'rinib turibdi, karta takror bo'lardi */
       if (tgU) tgJoy(tgU, t);   /* tarkib3 chizib bo'lgach — uning yorliq va simlarini chetlab */
       if (tgMO && t.classList.contains('t3f')) tgMO.observe(t, { attributes: true, attributeFilter: ['class'] });
     }, 0);
@@ -446,8 +434,8 @@
     var t = ev.target.closest('.ws span.t3h') || ev.target.closest('.ws span[data-i]');
     if (t && t === tgA) { if (Date.now() - tgT > 300) tgYop(); return }
     tgYop();
-    var k = t && tgTop(t), bp = t && t.matches('span[data-i]') && t.closest('.tjj:not(.tjh)');   /* jar va majrur pillasi */
-    if (k || bp) tgOch(k, bp, t); else if (t) { tgA = t; tgT = Date.now() }
+    var k = t && tgTop(t);
+    if (k) tgOch(k, t); else if (t) { tgA = t; tgT = Date.now() }
     if (t) tgKey(t);
   }, true);
   /* «Таркиб»dagi Синхрон qatori bosilsa — o'sha bo'lakning arabcha so'zlari yorug', qolgani xira; yana bosilsa yoki boshqa joy bosilsa — yopiladi */

@@ -7,6 +7,7 @@ Farq bo'lsa — XATO (chiqish kodi 1); «joyla»da `tekshir_data.py` chaqiradi.
 Sifat/hol jumla fe'li (12.12.2026, 100-dars 12-gap يَحْضُرُهُ — «унга келадиган»): IRB `tj` («сифат» / «ҳол») bo'lgan so'z pillasi
 sifatdosh («…ган») yoki ravishdosh («…иб», «…б», «…ҳолда»), oyna ma'nosi — bitta, vergulsiz (fe'lning o'z ma'nosi);
 IRB `jm` «… нинг сифати бўлиб» / «ҳол» deydigan fe'lda `tj` yo'q bo'lsa — XATO (mavsulli — «силатул мавсул» — tegilmaydi).
+Yashirin kainun (13.12.2026): tarkib izohidan vazifasi (sifat / hol / xabar) tanilmasa — XATO (ma'nosi bo'sh qolmasin).
 Ishlatish: python3 src/build/oyna_pilla_tekshir.py"""
 import json, re, glob, os, sys
 R = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -87,6 +88,60 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
             mn = q[3] if len(q) > 3 else ''
             if ',' in mn:
                 X.append('XATO %s-dars %s: oyna ma\'nosi «%s» — bitta ma\'no (fe\'lning o\'zi) bo\'lsin' % (n, k, mn))
+
+# 13.12.2026 (docs/qoidalar/tarjima.md 4; foydalanuvchi: «la ni felga qo'shib istamayman qilib qo'yish kerakmi», «erishgan bo'lmaydimi» → «Hammasini tuzat hato bo'lmasin keyin»):
+# 1) ma'nosi keyingi so'zda qo'shimcha bo'lgan harf (inkor لَا, so'roq هَلْ, أَمَّا …) alohida «…ма» / «…ми» pillasida emas — «+», keyingi so'z bilan bitta pilla;
+# 2) mavsul ot o'rnida («кишилар{нинг}», «нарса» — «шундайки» emas) bo'lsa, silasining fe'li sifatdosh («…ган»), tuslangan emas.
+TUSL = re.compile(r'(ди|дилар|дим|динг|дик|дингиз|ади|йди|адилар|йдилар|аман|айман|асан|айсан|асиз|айсиз|амиз|аймиз)$')
+def tkg(s):
+    i = s.find('TKG=')
+    if i < 0: return {}
+    try:
+        d, _ = json.JSONDecoder().raw_decode(s[i + 4:])
+    except ValueError:
+        return {}
+    return d
+def toza(p): return re.sub(r'[{}<>\[\]]', '', p.split('|')[-1]).strip()
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    s = open(h, encoding='utf-8').read()
+    sz = json.load(open(f, encoding='utf-8')).get('sz', {})
+    for g, m in sz.items():
+        for k, p in enumerate(m):
+            if re.match(r'^(…|\.\.\.)', p.split('|')[-1].strip()):
+                X.append('XATO %s-dars %s-%d: «%s» — harf ma\'nosi keyingi so\'zda qo\'shimcha: «+» va keyingi so\'z bilan bitta pilla («иста{ма}йман»)' % (n, g, k, p))
+    for g, L in tkg(s).items():
+        m = sz.get(g) or []
+        for e in L or []:
+            if len(e) < 4 or e[3] != 'j' or 'сила' not in str(e[2]): continue
+            st = e[0]
+            if st < 1 or st >= len(m): continue
+            mv, fl = toza(m[st - 1]), toza(m[st])
+            if not mv or mv.startswith('шундайки') or mv == '+': continue
+            if TUSL.search(fl) and not fl.endswith('ган'):
+                X.append('XATO %s-dars %s-%d: mavsul ot o\'rnida («%s»), sila fe\'li «%s» — sifatdosh («…ган») bo\'lsin' % (n, g, st, mv, fl))
+
+# 3) yashirin kainun (كَائِنٌ، مَوْجُودٌ، مُسْتَقِرٌّ) ma'nosi kodda vazifadan chiqadi (`tarjima3.js` `yashMano`: sifat/hol — «(бўлган)», xabar — «(дир)» /
+#    كَانَ … xabari — bo'sh); tarkib izohidan vazifa tanilmasa — ma'no jim bo'sh qolardi: XATO (13.12.2026, foydalanuvchi: «Ha to'g'irla»)
+AR = '[\u0600-\u06ff\u064b-\u0652\u0670]+'
+def tq(d):
+    m = re.search('бўлмиш (?:маҳзуф )?(' + AR + ')', d) or re.search('\\((' + AR + ')\\)', d)
+    return m.group(1) if m else ''
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    ym = json.load(open(f, encoding='utf-8')).get('ym') or {}
+    for L, E in tkg(open(h, encoding='utf-8').read()).items():
+        for e in E or []:
+            if len(e) < 4 or e[3] != 's' or 'маҳзуф' not in str(e[2]): continue
+            d = re.sub('маҳзуф мубтадо ' + AR, '', str(e[2]))
+            t = re.sub('[\u064b-\u0652\u0670]', '', tq(d))
+            if not re.match('(كائن|موجود|مستقر)', t) or '%s-%s' % (L, e[0]) in ym: continue
+            if not re.search('сифати|маҳзуф сифат|маҳзуф ҳол|хабар', d):
+                X.append('XATO %s-dars %s-%s: yashirin %s — vazifasi tanilmadi («%s»), ma\'nosi bo\'sh qoladi: tarkib izohini qolipga keltir yoki `ym` ga yoz' % (n, L, e[0], t, d[:70]))
 
 if X:
     print('\n'.join(X)); sys.exit(1)

@@ -8,7 +8,7 @@ nusxasi (farq qilgan fayllar gitdan, qolgani ishchi papkadan). Ko'rish shimi (sr
 yo'riqnoma chiqmaydi, server o'chiq. Telefon o'lchami: 393×800, DPR 2.75.
 
 Kadr: --kadr "sarlavha|holat|bosiladigan so'z"
-  holat — vergul bilan: tarkib (Таркиб yoqiq), tarjima (Таржима yoqiq), matn (Таркиб o'chiq); bo'sh — sahifa sukuti
+  holat — vergul bilan: tarkib (Таркиб yoqiq), tarjima (Таржима yoqiq), matn (Таркиб o'chiq), panelsiz (pastdagi qotgan panellar rasmda yashiriladi — uzun gap kartasi to'liq ko'rinsin); bo'sh — sahifa sukuti
   so'z — data-i («10-0»); bir necha — «+» bilan («10-0+10-3» — ketma-ket bosiladi); bo'sh — hech narsa bosilmaydi;
          «!10-0» — bosib turish (so'z oynasi), rasm — butun ekran
   rasm — o'sha so'z turgan gap kartasi (.ln) tepasidan 45px qo'shib; so'z yo'q bo'lsa — --gap dagi gap kartasi
@@ -85,6 +85,9 @@ def kadrlar(pg, port, sahifa, gap, K, pre, papka):
             pg.wait_for_timeout(700)
         if uzun:  # oynadagi ↳ izohlar ko'rinsin
             pg.evaluate("()=>{var z=document.querySelector('.zn');z&&z.scrollIntoView({block:'center'})}"); pg.wait_for_timeout(400)
+        if 'panelsiz' in H:  # pastdagi qotgan panellar (Таркиб/Таржима, pleyer) uzun gap kartasini yopmasin — faqat rasm uchun
+            pg.evaluate("()=>{[].forEach.call(document.querySelectorAll('body *'),function(e){var c=getComputedStyle(e);if((c.position=='fixed'||c.position=='sticky')&&e.getBoundingClientRect().top>innerHeight/2)e.style.visibility='hidden'})}")
+            pg.wait_for_timeout(200)
         r = None if uzun else pg.evaluate("s=>{var e=document.querySelector(s);if(!e)return null;var l=e.closest('.ln').getBoundingClientRect();return [l.top,l.height]}", nishon)
         f = os.path.join(papka, '%s-%d.png' % (pre, n))
         if r:

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Yangi tarkib ko'rinishi (tarkib3.js) — darslarni avtomat tekshirish (19.11.2026). docs/tarkib-korinishi.md 12.
-    python3 src/build/t3tekshir.py 10 97      (repo ildizidan; raqamsiz — hamma NN.html)
+    python3 src/build/t3tekshir.py 10 97      (repo ildizidan; raqamsiz — hamma NN.html; --tez — so'zlarni bosmasdan, «joyla»da)
 O'zi localhost server ochadi (Playwright + Chrome). Har dars: Таркиб yoqiladi, har so'z va har «Қоидалар» qatori bosiladi.
 XATO (chiqish kodi 1): JS xato, IRB'siz so'z, so'z oynasi ochilmaydi, QMP dagi qoida QT da yo'q, sahifada tarkib3.js yo'q,
     yashirin so'z (كَائِنٌ …) gap boshidagi وَ / فَـ dan OLDIN turibdi (`ghvav`; to'g'risi — وَ(كَائِنٌ) مِنْ …, 13.12.2026).
@@ -9,7 +9,8 @@ import sys, os, re, json, glob, socket, threading, functools, http.server
 from playwright.sync_api import sync_playwright
 
 ROOT = os.getcwd()
-nums = [int(a) for a in sys.argv[1:]] or sorted(int(os.path.basename(f)[:-5]) for f in glob.glob('[0-9]*.html'))
+TEZ = '--tez' in sys.argv   # bosishsiz (har so'z bosilmaydi) — «joyla»da deploy.sh chaqiradi (13.12.2026)
+nums = [int(a) for a in sys.argv[1:] if a.isdigit()] or sorted(int(os.path.basename(f)[:-5]) for f in glob.glob('[0-9]*.html'))
 
 JS = r'''()=>{
   const W=T3.WD(), R=T3.RELS(), o={irbsiz:[],rangsiz:[],oynasiz:[],nishonsiz:[],qtsiz:[],soz:0};
@@ -49,7 +50,7 @@ with sync_playwright() as p:
         pg.on('pageerror', lambda e: errs.append(str(e)[:160]))
         pg.goto('http://127.0.0.1:%d/%d.html' % (port, n)); pg.wait_for_timeout(1200)
         pg.evaluate('bol()'); pg.wait_for_timeout(600)
-        r = pg.evaluate(JS); r['bosildi'] = pg.evaluate(CLICK); pg.wait_for_timeout(300)
+        r = pg.evaluate(JS); r['bosildi'] = 0 if TEZ else pg.evaluate(CLICK); pg.wait_for_timeout(0 if TEZ else 300)
         r['jsxato'] = sorted(set(errs)); pg.close()
         bad = [k for k in ('jsxato', 'irbsiz', 'oynasiz', 'qtsiz', 'ghvav') if r[k]]
         xato += len(bad)

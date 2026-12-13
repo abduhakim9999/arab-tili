@@ -174,6 +174,14 @@
     if (!o || !/^(كائن|موجود|مستقر)/.test(bt)) return '';
     var d = String(o.why || '');
     if (/сифати|маҳзуф сифат|маҳзуф ҳол/.test(d)) return '(бўлган)';
+    /* xabar — o'zbekchadagi kesim qo'shimchasi: «(дир)» («энг машҳурларидан(дир)»), mubtadosi أَنَا / أَنْتَ / نَحْنُ … bo'lsa — «(ман)», «(сан)», «(миз)»;
+       كَانَ / لَيْسَ / لَا … ning xabari — bo'sh (kesimni o'zi beradi: «бўлади», «эди», «йўқ»). 12.12.2026, foydalanuvchi: «kainunga ma'no berilmagan …» → «o'zing o'ylab yaxshi yechim ber» */
+    if (/хабар/.test(d)) {
+      var m = d.match(/([؀-ۿً-ْٰ]+) нинг маҳзуф хабари/), x = m ? m[1].replace(/[ًٌٍَُِّْٰ]/g, '') : '';
+      if (/^(كان|[يتأن]كون|ليس|لست|[أا]صبح|صار|ظل|بات|[أا]مسى|[أا]ضحى|زال|دام|لا$)/.test(x)) return '';
+      var SH = { 'انا': '(ман)', 'أنا': '(ман)', 'نحن': '(миз)', 'انت': '(сан)', 'أنت': '(сан)', 'انتم': '(сиз)', 'أنتم': '(сиз)' };
+      return SH[x] || '(дир)';
+    }
     return '';
   }
   /* guruh tagidagi qo'shimcha — o'sha jar harfining rangida */

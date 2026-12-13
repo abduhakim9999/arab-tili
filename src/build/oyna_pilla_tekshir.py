@@ -88,6 +88,40 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
             if ',' in mn:
                 X.append('XATO %s-dars %s: oyna ma\'nosi «%s» — bitta ma\'no (fe\'lning o\'zi) bo\'lsin' % (n, k, mn))
 
+# 13.12.2026 (docs/qoidalar/tarjima.md 4; foydalanuvchi: «la ni felga qo'shib istamayman qilib qo'yish kerakmi», «erishgan bo'lmaydimi» → «Hammasini tuzat hato bo'lmasin keyin»):
+# 1) ma'nosi keyingi so'zda qo'shimcha bo'lgan harf (inkor لَا, so'roq هَلْ, أَمَّا …) alohida «…ма» / «…ми» pillasida emas — «+», keyingi so'z bilan bitta pilla;
+# 2) mavsul ot o'rnida («кишилар{нинг}», «нарса» — «шундайки» emas) bo'lsa, silasining fe'li sifatdosh («…ган»), tuslangan emas.
+TUSL = re.compile(r'(ди|дилар|дим|динг|дик|дингиз|ади|йди|адилар|йдилар|аман|айман|асан|айсан|асиз|айсиз|амиз|аймиз)$')
+def tkg(s):
+    i = s.find('TKG=')
+    if i < 0: return {}
+    try:
+        d, _ = json.JSONDecoder().raw_decode(s[i + 4:])
+    except ValueError:
+        return {}
+    return d
+def toza(p): return re.sub(r'[{}<>\[\]]', '', p.split('|')[-1]).strip()
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    s = open(h, encoding='utf-8').read()
+    sz = json.load(open(f, encoding='utf-8')).get('sz', {})
+    for g, m in sz.items():
+        for k, p in enumerate(m):
+            if re.match(r'^(…|\.\.\.)', p.split('|')[-1].strip()):
+                X.append('XATO %s-dars %s-%d: «%s» — harf ma\'nosi keyingi so\'zda qo\'shimcha: «+» va keyingi so\'z bilan bitta pilla («иста{ма}йман»)' % (n, g, k, p))
+    for g, L in tkg(s).items():
+        m = sz.get(g) or []
+        for e in L or []:
+            if len(e) < 4 or e[3] != 'j' or 'сила' not in str(e[2]): continue
+            st = e[0]
+            if st < 1 or st >= len(m): continue
+            mv, fl = toza(m[st - 1]), toza(m[st])
+            if not mv or mv.startswith('шундайки') or mv == '+': continue
+            if TUSL.search(fl) and not fl.endswith('ган'):
+                X.append('XATO %s-dars %s-%d: mavsul ot o\'rnida («%s»), sila fe\'li «%s» — sifatdosh («…ган») bo\'lsin' % (n, g, st, mv, fl))
+
 if X:
     print('\n'.join(X)); sys.exit(1)
 print("oyna = pilla: hammasi mos")

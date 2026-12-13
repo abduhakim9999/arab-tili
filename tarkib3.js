@@ -41,6 +41,8 @@
     '#tx .ws span.t3h{display:none}' +
     '#tx.tartib.nv .ws span.t3h{display:inline-block;align-self:center;font-size:calc(var(--fs,22px)*.62);line-height:1.3;padding:0 5px;border:1px dashed var(--mu);border-radius:8px;color:var(--mu);opacity:.6;cursor:pointer}' +
     '#tx.tartib.nv .ws span.t3h.t3f{opacity:1}#tx .ws span.t3h{transition:none!important}' +
+    '#tx.tartib.nv .ln.t3dim .ws span[data-i].t3hv:not(.t3f){opacity:1}#tx.tartib.nv .ln.t3dim .ws span[data-i].t3hv:not(.t3f)>.q3{opacity:.32}' +
+    '#tx.tartib.nv .ws span[data-i]>span.t3h{margin:0 4px 0 var(--tjgl,4px);vertical-align:middle}#tx.tartib.nv .ws span[data-i]>span.t3h.t3r{height:calc(var(--fs,22px)*1.8);box-sizing:border-box}' +
     '#tx.tartib.nv .ws span.t3h.t3hm.t3f{border-color:var(--cm);color:var(--cm)}' +
     /* kananing (mubtadoning) mahzuf xabari — zarf bilan bitta ramkada; ichida uzuq «pilla» (18.11.2026, foydalanuvchi) */
     '#tx.tartib.nv .ws span.t3h.t3r{border:0;border-top:1.8px solid var(--rc);border-bottom:1.8px solid var(--rc);border-radius:0;opacity:1;align-self:stretch;display:inline-flex;align-items:center;position:relative;padding:0 9px}' +
@@ -305,11 +307,24 @@
   function tq(src) { var m = src.match(/бўлмиш (?:маҳзуф )?([؀-ۿً-ْٰ]+)/) || src.match(/\(([؀-ۿً-ْٰ]+)\)/); return m ? m[1] : '' }
   function ghosts() {
     [].forEach.call(tx.querySelectorAll('.ws span.t3h'), function (g) { g.remove() });
+    [].forEach.call(tx.querySelectorAll('.ws span.t3hv'), function (e) { e.classList.remove('t3hv') });
     GH = [];
     function add(L, before, t, why, kind, grp) {
       var w = LW[L] && LW[L][before]; if (!w || !t) return null;
       var g = document.createElement('span'); g.className = 't3h' + (kind == 'm' ? ' t3hm' : ''); g.textContent = t; g.setAttribute('data-h', GH.length);
-      w.e.parentNode.insertBefore(g, w.e);
+      /* so'z boshida وَ / فَـ bo'lsa — yashirin so'z harfdan KEYIN, so'z ichida: وَ(كَائِنٌ) مِنْ … (harf butun gapni bog'laydi, yashirin so'z — gap ichida;
+         so'z oynasidagi «Гапнинг фаразан кўриниши» bilan bir xil). 13.12.2026, foydalanuvchi: «Nega unda hato joyga qo'yganding» → «Hop». Ma'lumot o'zgarmaydi */
+      var q = w.e.querySelectorAll(':scope>.q3');
+      /* bo'laklanmagan so'z (وَلَهَا، وَإِلَيْهِ، وَهَكَذَا — qismlari matnga to'g'ri kelmagan), lekin tahlilida birinchi qism و harfi: ko'rinish uchun وَ ajratiladi */
+      if (q.length == 1 && w.rows && w.rows.length > 1 && w.rows[0].k == 'h' && /^وَ?$/.test(w.rows[0].t)) {
+        var m0 = q[0].textContent.match(/^و[\u064B-\u0652\u0670]*/);
+        if (m0 && q[0].textContent.length > m0[0].length) {
+          var v = document.createElement('span'); v.className = 'q3 n-' + (harfC(w.rows[0].u) || '0'); v.textContent = m0[0];
+          q[0].textContent = q[0].textContent.slice(m0[0].length); w.e.insertBefore(v, q[0]); q = w.e.querySelectorAll(':scope>.q3');
+        }
+      }
+      var h0 = q.length > 1 && q[0].textContent.replace(/[\u064B-\u0652\u0670\u0640]/g, '');
+      if (h0 == 'و' || h0 == 'ف') { w.e.insertBefore(g, q[1]); w.e.classList.add('t3hv') } else w.e.parentNode.insertBefore(g, w.e);
       var o = { L: L, i: before, t: t, why: why, kind: kind, grp: grp || null, e: g }; GH.push(o); return o;
     }
     Object.keys(G).forEach(function (L) {
@@ -577,14 +592,24 @@
      ma'noga ulanmasin, aynan shu o'zidan o'ziga ulansin. Ba'zi joyda ramkani ichida o'zbekchasi, ba'zi joyda ramkani tashqarisida» → «Hammasi bir xil
      bo'lish kerak, unda o'zbekcha tashqarisida qolsin»). Ramka eni — ustun eni (o'zbekchasi kengroq bo'lsa ham shu): yon tomondan tushgan sim o'z
      o'zbekchasi ustidan o'tmaydi. Jar-majrur jufti hammasi ramkada bo'lsa — umumiy o'zbekchasi eniga; yashirin so'z — o'z pillasi eniga, ramka bilan */
-  function ghP(el) { var j = el && el.classList && el.classList.contains('t3h') && el.closest('.tjj.tjh'), g = j && j.querySelector(':scope>.tjg2'); return g && g.getClientRects().length ? g : null }
+  function ghP(el) {
+    var j = el && el.classList && el.classList.contains('t3h') && el.closest('.tjj.tjh'), g = j && j.querySelector(':scope>.tjg2');
+    /* so'z ichidagi yashirin so'z (وَ(كَائِنٌ) مِنْ …, 13.12.2026) — pillasi o'sha so'z pillalari qatorida (tarjima3 .tjqh) */
+    if (!g && el && el.classList && el.classList.contains('t3h') && el.parentNode.matches && el.parentNode.matches('span[data-i]')) {
+      var u = el.parentNode.closest('.tjj.tjv') || el.parentNode;
+      g = u.querySelectorAll('.tjq.tjqh')[[].indexOf.call(u.querySelectorAll('span[data-i]>span.t3h'), el)];
+    }
+    return g && g.getClientRects().length ? g : null;
+  }
   function frR(el) {
     var q = ykR(el), g = ghP(el);
     if (g) { var r = g.getBoundingClientRect(), u = g.parentNode.getBoundingClientRect(); q = { left: q.left, right: q.right, top: Math.min(q.top, u.top), bottom: Math.max(q.bottom, r.top) } }   /* yashirin so'z — qo'shnilari arabchasi bo'yida */
     else if (el.matches && el.matches('span[data-i]')) {
-      var t = el.querySelector(':scope>.tjg'), A = el.querySelectorAll(':scope>.q3');
+      var t = el.querySelector(':scope>.tjg'), A = el.querySelectorAll(':scope>.q3'), gI = el.querySelector(':scope>.t3h');
+      /* so'z ichida yashirin so'z bo'lsa (وَ(كَائِنٌ) مِنْ …) — ramka faqat undan keyingi qismga: boshidagi harf va yashirin so'z ramkaga kirmaydi */
+      if (gI) A = [].filter.call(A, function (a) { return gI.compareDocumentPosition(a) & 4 });
       if (t && t.getClientRects().length) { var r2 = t.getBoundingClientRect(); if (r2.top > q.top + 8) q = { left: q.left, right: q.right, top: q.top, bottom: r2.top } }
-      if (A.length && t && t.getClientRects().length) {
+      if (A.length && (gI || (t && t.getClientRects().length))) {
         var l3 = 1e9, r3 = -1e9; [].forEach.call(A, function (a) { var r = a.getBoundingClientRect(); if (r.width) { l3 = Math.min(l3, r.left); r3 = Math.max(r3, r.right) } });
         if (r3 - l3 > 4) q = { left: l3 - 3, right: r3 + 3, top: q.top, bottom: q.bottom };
       }   /* eni — arabchaning o'zi (o'zbekchasi kengroq bo'lsa ham) */
@@ -725,7 +750,7 @@
     var WQ = [], LIT = [FS], WX = {};
     (rel.tg || []).forEach(function (te, ti) {
       var TG = Array.isArray(te) ? te.filter(Boolean) : null; if (TG) { if (!TG.length) return; te = TG[0] }
-      if (!te || src.some(function (x) { return x !== te && x.contains && x.contains(te) })) return;
+      if (!te || src.some(function (x) { return x !== te && x.contains && x.contains(te) && !te.classList.contains('t3h') })) return;   /* so'z ichidagi yashirin so'z (وَ(كَائِنٌ) مِنْ) — alohida nishon */
       var tr = !TG && te.classList.contains('t3r'), k = { ti: ti };
       if (te.closest('.ln') !== ln) {
         var bb = TG ? gBox(TG) : frT(te, rel), bo = TG || !te.classList.contains('t3r') ? 3 : 0, wsr = (te.closest('.ws') || te).getBoundingClientRect();
@@ -830,7 +855,7 @@
       var TG = Array.isArray(te) ? te.filter(Boolean) : null; if (TG) { if (!TG.length) return; te = TG[0] }
       if (!te) return; te.classList.add('t3f'); YF.push(te);
       if (te.t3fr && rel.tl) frEls(te.t3fr).forEach(function (x) { x.classList.add('t3f'); YF.push(x) }); /* nishon ramkada — butun ramka yonadi */
-      var tr = !TG && te.classList.contains('t3r'), cc = TG ? colOf(TG[TG.length - 1]) : tr && rel.tl ? frC(te) : colOf(te), inS = src.some(function (x) { return x !== te && x.contains && x.contains(te) });
+      var tr = !TG && te.classList.contains('t3r'), cc = TG ? colOf(TG[TG.length - 1]) : tr && rel.tl ? frC(te) : colOf(te), inS = src.some(function (x) { return x !== te && x.contains && x.contains(te) && !te.classList.contains('t3h') });
       if (inS) return;
       if (te.closest('.ln') === ln) {
         var tq = TG ? gBox(TG) : yzB(te, frT(te, rel));

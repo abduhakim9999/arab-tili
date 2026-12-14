@@ -320,6 +320,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-pn .y-li .k{flex:1;min-width:0;min-height:62px;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 10px 11px;border-radius:16px;border:1.5px solid var(--bd);background:var(--cd);box-shadow:inset 0 -3px 0 var(--bd);transition:transform .06s,box-shadow .06s}
 .y-pn .y-li:active .k{transform:translateY(2px);box-shadow:inset 0 -1px 0 var(--bd)}
 .y-pn .y-li.hz .k{border-color:#E0B95A;box-shadow:inset 0 -3px 0 #E0B95A}
+/* oxirgi kirilgan dars (14.12.2026): bosh sahifa ochilganda bir lahza bob rangida yonadi, keyin o'z holiga (oltin ramka bo'lsa — qaytadi) */
+.y-pn .y-li.ox .k{animation:yox 1.7s ease-out}
+@keyframes yox{0%,35%{background:color-mix(in srgb,var(--br) 22%,var(--cd));border-color:var(--br);box-shadow:inset 0 -3px 0 var(--br),0 0 0 4px color-mix(in srgb,var(--br) 28%,transparent)}}
 /* «Машқ»га тушди картаси (26.11.2026; docs/texnik.md 15) — dars 80% ga yetganda; ranglar «Машқ» statistikasi bilan bir xil */
 .y-tc{text-align:center;padding:2px 0 0}
 .y-tc .ok{width:54px;height:54px;margin:4px auto 8px;border-radius:50%;background:var(--y-okb);color:var(--y-ok);display:flex;align-items:center;justify-content:center}
@@ -631,11 +634,24 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     KT = bor(s) ? s : bor(P.hzk) ? P.hzk : TUZ[0].n;
   }
 
+  /* ---- oxirgi kirilgan dars (14.12.2026, foydalanuvchi: «A bo'lsin, faqat oxiri qaysini ichiga kirgan bo'lsa o'sha ochilsa» → «Hop»):
+     shell.js dars ochilganda 'oxirgi-dars' ga yozadi (akkaunt bilan sinxronlanadi — baza.js GEN; ruschada o'z profili). Bosh sahifa ochilganda
+     (yoki kalit o'zgargach qaytilganda) — o'sha darsning kitobi ochiladi, ro'yxat o'sha darsga aylanadi, dars bir lahza yonadi (.ox).
+     O'tilgan-o'tilmaganining farqi yo'q. Kalit yo'q yoki dars yo'lda yo'q — avvalgidek «ҲОЗИРГИ ДАРС» (hz) ga. ---- */
+  var OXS = null;                                       /* xarita oxirgi marta qaysi 'oxirgi-dars' bilan chizilgan */
+  function oxKitob(n) {
+    for (var i = 0; i < TUZ.length; i++) for (var j = 0; j < TUZ[i].b.length; j++)
+      if (TUZ[i].b[j].d.some(function (d) { return String(d.n) === n; })) return TUZ[i].n;
+    return 0;
+  }
+
   /* ---- xarita ---- */
   function xarita(birinchi) {
     bar.hidden = true; bar.innerHTML = ''; document.body.classList.remove('y-ses');
     if (bd && !bd.hidden) { clearTimeout(bdT); bd.classList.remove('on'); bd.hidden = true; bdp.innerHTML = ''; document.body.style.overflow = ''; }   /* boblar ro'yxati ochiq qolmasin */
     var H = P = hisobla(), html = '';
+    var ox = L('oxirgi-dars') || '', oxY = ox !== OXS;   /* oxY — bu dars hali ko'rsatilmagan: kitobi ochiladi, ro'yxat aylanadi, yonadi */
+    if (oxY) { OXS = ox; var okb = ox && oxKitob(ox); if (okb) KT = okb; }
     /* .ot — o'tilgan darslar (15.11.2026; takror.html «Машқ» statistikasi «N та дарс ўтилмаган»ni shundan oladi) */
     try { var hzd = H.hz && H.hz[0] === 'd' ? D.filter(function (x) { return 'd' + x.n === H.hz; })[0] : null;      /* bosh sahifadagi «Йўл» kartasi uchun qisqa hisob */
       LS(KY + '-xulosa', JSON.stringify({ v: 1, o: H.otdi, j: H.jami, ot: Object.keys(H.d).filter(function (n) { return H.d[n].ot; }).map(Number), hz: hzd ? hzd.n + '-дарс' : H.hz ? (H.hz[0] === 'b' ? 'боб имтиҳони' : 'китоб имтиҳони') : '' })); } catch (e) {}
@@ -658,9 +674,10 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     if (SINOV) document.getElementById('s0').onclick = function () {
       if (confirm('Синов натижалари ўчирилсинми? (Йўл, хатолар ва сўз белгилари)')) { LS(KY, null); LS(KX, null); LS(KB, null); LS(KK, null); R = null; ol(); kitobTanla(); xarita(true); }
     };
-    if (birinchi) {
-      var hz = app.querySelector('.y-li.hz');
-      setTimeout(function () { var y = hz ? window.pageYOffset + hz.getBoundingClientRect().top - window.innerHeight * 0.42 : 0; window.scrollTo(0, y < 150 ? 0 : y); }, 30);   /* boshiga yaqin bo'lsa — eng tepadan (hisob qatori ko'rinsin) */
+    if (birinchi || oxY) {
+      var oxr = ox ? app.querySelector('.y-li[data-i="d' + ox + '"]') : null, hz = oxr || app.querySelector('.y-li.hz');   /* oxirgi kirilgan dars, bo'lmasa — hozirgi */
+      setTimeout(function () { var y = hz ? window.pageYOffset + hz.getBoundingClientRect().top - window.innerHeight * 0.42 : 0; window.scrollTo(0, y < 150 ? 0 : y);   /* boshiga yaqin bo'lsa — eng tepadan (hisob qatori ko'rinsin) */
+        if (oxr && oxY) { oxr.classList.add('ox'); setTimeout(function () { oxr.classList.remove('ox'); }, 1800); } }, 30);
     }
   }
 

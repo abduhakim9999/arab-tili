@@ -39,6 +39,9 @@ for TRY in 1 2 3; do
   # so'z kartasi variantlari (09.12.2026, foydalanuvchi, 91-dars بِـ... kartasi: «Hammasini tuzat bunday hato bo'lmasin»): to'g'ri javob bitta,
   # chalg'ituvchi javobni o'z ichiga olmaydi / iborasi emas, variantlar o'zaro ichma-ich emas — docs/texnik/14-takror-malumot.md «Variantlar tekshiruvi»
   if [ -f src/build/variant_tekshir.js ] && command -v node >/dev/null 2>&1; then VT=$(node src/build/variant_tekshir.js --marta 4 2>&1) || { printf '%s\n' "$VT" | tail -25; echo "TO'XTA: so'z kartasi variantida xato — node src/build/variant_tekshir.js (takror.js variant() yoki lug'at ma'nosini tuzating)"; exit 11; }; fi
+  # «Эъроб» savollari mazmuni (14.12.2026, foydalanuvchi, 101-dars أَشْهَرِ «مِنْ сабаб жар»: «Hammasini tuzat bunday bolmasin keyin»):
+  # javob tahlilga mos, «Нима учун …?» chalg'ituvchisi so'z haqida rost gap emas (yarim to'g'ri) — docs/texnik/23-savollar.md «Yarim to'g'ri chalg'ituvchi»
+  if [ -f src/build/savol_mos.py ] && [ -d data ]; then SM=$(python3 src/build/savol_mos.py --xato 2>&1) || { printf '%s\n' "$SM" | grep XATO | head -20; echo "TO'XTA: «Эъроб» savolida xato — src/build/savol-tuzatish.json ni tuzating (python3 src/build/savol_mos.py NN)"; exit 14; }; fi
   # «Йўл» tugunlaridagi dars ikonkalari bosh sahifadagi ICO dan (docs/texnik.md 15) — har joylashda yangilanadi
   if [ -f src/build/ikonka.py ]; then python3 src/build/ikonka.py >/dev/null || { echo "TO'XTA: ikonka.py ishlamadi"; exit 6; }; fi
   # Ruscha versiya (docs/texnik.md 12): kod bitta — o'zbekcha dars yoki umumiy kod o'zgarsa, ruschasi ham o'zgaradi.

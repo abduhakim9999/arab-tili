@@ -7,5 +7,6 @@ Oxirgi joylash: v407 · 14.12.2026 11:05 · tayyor ad4d279974810cd3e09363ebdb1bc
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| tatbiq-50 | ishda | 14.12.2026 15:49 | Татбиқ 50-dars sahifasi (amr) | tatbiq.js, qoidalar.html, docs/mavzular-hisobi.md | — |
 | savol-yarim | joylandi v407 | 14.12.2026 11:05 | «Нима учун?» savollarida yarim-to'g'ri chalg'ituvchi (101-dars أَشْهَرِ: «مِنْ сабаб жар») — hamma darslar | src/build/savol-tuzatish.json, data/mashq.json | ochish: 101.html#t3 |
 | oxirgi-dars | joylandi v407 | 14.12.2026 11:05 | Бош саҳифа очилганда рўйхат охирги кирилган дарсга айланади (китоби ҳам), дарс бир лаҳза ёнади | yol.html | ochish: yol.html |

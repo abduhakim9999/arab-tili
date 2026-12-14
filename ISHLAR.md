@@ -7,6 +7,6 @@ Oxirgi joylash: v406 · 13.12.2026 09:45 · tayyor 5293cc255459707fffd4c0b983f54
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| oxirgi-dars | ishda | 14.12.2026 10:26 | Бош саҳифа очилганда рўйхат охирги кирилган дарсга айланади (китоби ҳам), дарс бир лаҳза ёнади | yol.html | ochish: yol.html |
 | savol-yarim | tayyor | 14.12.2026 09:41 | «Нима учун?» savollarida yarim-to'g'ri chalg'ituvchi (101-dars أَشْهَرِ: «مِنْ сабаб жар») — hamma darslar | src/build/savol-tuzatish.json, data/mashq.json | ochish: 101.html#t3 |
+| oxirgi-dars | tayyor | 14.12.2026 10:37 | Бош саҳифа очилганда рўйхат охирги кирилган дарсга айланади (китоби ҳам), дарс бир лаҳза ёнади | yol.html | ochish: yol.html |
 | kainun-dir | joylandi v406 | 13.12.2026 09:45 | Xabar kainunga «(дир)» ma'nosi, kainun «ва» dan keyin | tarjima3.js | ochish: 101.html#g11 |

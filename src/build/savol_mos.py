@@ -4,6 +4,7 @@
 
     python3 src/build/savol_mos.py 16          # bitta dars
     python3 src/build/savol_mos.py             # hamma darslar (faqat XATO / SHUBHA soni)
+    python3 src/build/savol_mos.py --xato      # «joyla»da (deploy.sh): XATO bo'lsa to'xtaydi (SHUBHA — eski darslarda bor, to'xtatmaydi)
 
 Foydalanuvchi (08.12.2026): «Ustoz bilan maslahat qilmayman — sen kuchli tekshirish tizimi qil va o'zing qaror qil».
 savol_tekshir.py savolning SHAKLINI tekshiradi (tartib, variantlar, kontekst); bu skript MAZMUNINI —
@@ -15,6 +16,8 @@ noto'g'ri variantlardan biri ham tahlilga ko'ra to'g'ri bo'lib qolmaydimi:
   4. «Жуфтини топ» / «Сабабчини топ» — tanlangan so'z tahlilda tilga olingan;
   5. «Хатони топ» — xato shakl so'zning o'zidan faqat harakatda farq qiladi, to'g'ri shakl tahlil holatiga mos;
   6. qolgan «Нима учун / қайси» savollari — javobning asosiy so'zlari tahlilda bor, boshqa variantniki yo'q;
+  6a. «Нима учун …?» — noto'g'ri variant so'z haqida ROST gap emas (yarim to'g'ri chalg'ituvchi: amili, vazifasi,
+      ғайри мунсарифлик sababi; 14.12.2026, 101-dars أَشْهَرِ «مِنْ сабаб жар») — XATO; qoidasi savol-mos-qoida.json «yarim»;
   7. izoh — so'z bilan boshlanadi va tahlilga zid holat aytmaydi.
 XATO — tuzatiladi; SHUBHA — Claude o'ylab hal qiladi (to'g'ri bo'lsa `savol-tuzatish.json` → `mos_ok` ga sababi bilan).
 """
@@ -88,6 +91,45 @@ def ktext(e, part=None):
     if part:
         k = [x for x in k if x[0] == part] or k
     return ' '.join(x[1] for x in k)
+
+
+YQ = Q.get('yarim', {})
+YARIM_UCHUN = re.compile(r'\s*(бўлгани|қилингани|келгани|бўлиб|олгани|киргани|қилгани)\s+учун\s*$')
+
+
+def _tok(s):
+    return re.findall(r'[а-яўқғҳa-z0-9]+', low(s))
+
+
+def _bor(w, toks):
+    """so'z tahlilda bormi: qisqa so'z (≤5) — aynan, uzunrog'i — o'zagi (oxirgi 3 harfsiz, kamida 5): «қилингани» ↔ «қилинган»"""
+    if len(w) <= 5: return w in toks
+    st = w[:max(5, len(w) - 3)]
+    return any(t.startswith(st) for t in toks)
+
+
+def yarim(x, j, s, an, word, izoh=''):
+    """«Нима учун …?» — noto'g'ri variant x so'z haqida rost gapmi (tahlil an da bor)? Rost bo'lsa — sababi (matn), bo'lmasa None.
+    14.12.2026, 101-dars أَشْهَرِ: «مِنْ сабаб жар қилингани учун» — مِنْ uni rostdan jar qilgan, lekin savol kasra haqida."""
+    an = re.sub(r'тагида[^,]*мустатир замир бор бўлиб, у [а-яўқғҳ]+', ' ', an)   # yashirin zamirning vazifasi — so'zniki emas
+    tam = an + ' ' + izoh
+    for tx in YQ.get('taxmin', []):
+        tam = re.sub(r'\([^()]*' + re.escape(tx) + r'[^()]*\)', ' ', tam)
+    tam = re.sub(r'(\S+\s+){1,2}каби\b', ' ', tam)   # «амр феъли каби» — taqqoslash, so'z haqida gap emas
+    an_l = low(tam); toks = set(_tok(an)); tall = set(_tok(tam)); kal = YARIM_UCHUN.sub('', low(x)).strip()
+    if re.fullmatch(r'ال(\s+билан)?', kal):   # «ال билан келгани учун» — so'zning o'zida ال bormi
+        pw = re.sub(r'^[وف]', '', plain(word)); pw = re.sub(r'^[بلك](?=ال)', '', pw)
+        return 'so\'zning o\'zida ال bor' if pw.startswith('ال') or pw.startswith('لل') else None
+    for k, ib in YQ.get('sinonim', {}).items():
+        if kal == k and any(i in an_l for i in ib): return 'tahlilda «%s»' % next(i for i in ib if i in an_l)
+    ar = [plain(a) for a in re.findall(r'[؀-ۿ]+', x)]
+    if ar and not all(a in plain(tam) for a in ar): return None
+    yoq = set(_tok(s)) | set(_tok(j)) | STOP
+    ws = [w for w in _tok(re.sub(r'[؀-ۿ]+', ' ', x)) if w not in yoq and len(w) > 1]
+    if not ws and not ar: return None
+    if len(ws) == 1 and not ar: return 'tahlilda: %s' % ws[0] if ws[0] in toks else None   # bitta so'z (vazifa nomi) — aynan
+    if all(_bor(w, tall) for w in ws): return 'tahlilda: %s' % ' '.join((re.findall(r'[؀-ۿ]+', x)) + ws)
+    return None
 
 
 def tekshir(n, tz, mashq, chiq=True):
@@ -185,6 +227,15 @@ def tekshir(n, tz, mashq, chiq=True):
                 for x in t.get('o', []):
                     xa = re.findall(r'[؀-ۿ]+', x)
                     if x != t.get('j') and xa and rf and core(xa[0]) in rf: X(k, 'bog\'lanish: noto\'g\'ri variant %s tahlildagi bilan bir xil' % xa[0])
+        # 6a. yarim to'g'ri chalg'ituvchi (14.12.2026) — «Нима учун …?» variantida so'z haqida rost gap bo'lmasin
+        if t['t'] == 'v' and any(z in s for z in YQ.get('savol', [])) and not any(z in s for z in YQ.get('emas', [])):
+            kp = [y for y in e.get('k', []) if not t.get('p') or y[0] in (t.get('p'), '')]
+            an_ = ' '.join(y[1] for y in kp if len(y) < 3 or y[2] != 'n')       # so'zning o'z tahlili
+            nt_ = ' '.join(y[1] for y in kp if len(y) >= 3 and y[2] == 'n')     # izoh qatorlari — faqat «sinonim» uchun
+            for x in t.get('o', []):
+                if low(x) == j: continue
+                sb = yarim(x, t.get('j', ''), t.get('s', ''), an_, t.get('p') or w, nt_)
+                if sb and k not in okset: X(k, 'yarim to\'g\'ri chalg\'ituvchi «%s» — %s (23-savollar.md «Yarim to\'g\'ri chalg\'ituvchi»)' % (x, sb))
         # 7. izoh
         iz = t.get('iz', '')
         bosh = [plain(x).replace('ال', '')[:3] for x in (t.get('p'), w) if x]
@@ -204,14 +255,18 @@ def main():
     tz = json.load(open(os.path.join(ROOT, 'src/build/savol-tuzatish.json'), encoding='utf-8'))
     mq = json.load(open(os.path.join(ROOT, 'data/mashq.json'), encoding='utf-8'))
     hs = mq['s'] if isinstance(mq, dict) else mq
-    ns = [int(a) for a in sys.argv[1:]] or sorted(int(k) for k in tz if k.isdigit())
+    xm = '--xato' in sys.argv          # «joyla» (deploy.sh): XATO bo'lsa chiqish kodi 1, faqat XATO qatorlari
+    ns = [int(a) for a in sys.argv[1:] if a != '--xato'] or sorted(int(k) for k in tz if k.isdigit())
     T = [0, 0, 0]
     for n in ns:
         if not os.path.exists(os.path.join(ROOT, '%d.html' % n)): continue
-        ok, x, s = tekshir(n, tz.get(str(n), {}), hs, chiq=len(ns) < 4)
+        ok, x, s = tekshir(n, tz.get(str(n), {}), hs, chiq=len(ns) < 4 and not xm)
         T[0] += ok; T[1] += len(x); T[2] += len(s)
-        if len(ns) >= 4 and (x or s): print('%d: XATO %d, SHUBHA %d' % (n, len(x), len(s)))
+        if xm:
+            for m in x: print('XATO  ', m)
+        elif len(ns) >= 4 and (x or s): print('%d: XATO %d, SHUBHA %d' % (n, len(x), len(s)))
     print('Jami: %d savol · XATO %d · SHUBHA %d' % tuple(T))
+    if xm and T[1]: sys.exit(1)
 
 
 if __name__ == '__main__':

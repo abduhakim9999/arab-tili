@@ -28,5 +28,12 @@
  "savol": {
   "_izoh": "tanilgan savol matnlari (kichik harf, bo'lagi). Yangi savol turi chiqsa — tekshiruv qoidasi bilan shu yerga qo'shiladi; qo'shilmagani SHUBHA",
   "вазифа": ["вазифаси"], "таржима": ["таржима"], "умумий": ["нима учун", "қайси", "қандай сўз", "ҳолати", "нимага мабний", "аломати", "нимага мутааллиқ", "нечта сўз", "қандай бўлади", "топинг", "гапдан босинг", "сўзни босинг", "қандай", "бошлаган жумла"]
+ },
+ "yarim": {
+  "_izoh": "Yarim to'g'ri chalg'ituvchi (14.12.2026; foydalanuvchi, 101-dars أَشْهَرِ «ғайри мунсариф бўлса ҳам нима учун касра билан?» — «مِنْ сабаб жар қилингани учун»: «Bu hato emasmi min sabab bolmaydimi?» → «Hammasini tuzat bunday bolmasin keyin»; docs/texnik/23-savollar.md «Yarim to'g'ri chalg'ituvchi»). «Нима учун …?» savolida noto'g'ri variant so'z haqida ROST gap bo'lmasin (boshqa savolning javobi: amili, vazifasi, ғайри мунсарифлик sababi). Variant so'zlari (savol va to'g'ri javobdagi so'zlarsiz) so'z tahlilida hammasi bo'lsa — XATO (to'g'ri bo'lsa — savol-tuzatish.json → mos_ok). «savol» — qaysi savol matnlarida tekshiriladi; «sinonim» — variant kaliti → tahlildagi iboralar; «ال» — so'zning o'zida ال bo'lsa rost; «taxmin» — tahlildagi «… ҳам шундай» kabi qavsli taxmin gaplar hisobga olinmaydi",
+  "savol": ["нима учун", "бўлса ҳам"],
+  "emas": ["вазифаси", "таржима", "нечта сўз", "нимага мабний"],
+  "sinonim": {"жамъ": ["жамъ", "жумуъ", "кўплик"], "сифат": ["сифат", "исм тафзил", "васф"]},
+  "taxmin": ["ҳам шундай", "бўлганда", "келганда", "кирганда", "бўлса эди"]
  }
 }

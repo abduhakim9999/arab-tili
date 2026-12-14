@@ -7,7 +7,7 @@
 
   /* --- sarlavha --- */
   var m = h1.textContent.match(/^\s*(\d+)-дарс:\s*(.*)$/) || [0, '', h1.textContent];
-  try { if (m[1]) localStorage.setItem('oxirgi-dars', m[1]); } catch (e) {}
+  try { var mo = m[1] || (h1.textContent.match(/^[\s\u2063]*Урок\s+(\d+)\s*:/) || [])[1]; if (mo) localStorage.setItem('oxirgi-dars', mo); } catch (e) {}   /* ruscha «Урок N:» ham (14.12.2026) — bosh sahifa shu darsga aylanadi (yol.html oxKitob) */
   var dh = document.createElement('div');
   dh.className = 'dh';
   dh.innerHTML =

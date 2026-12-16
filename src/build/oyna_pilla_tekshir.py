@@ -123,7 +123,7 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
             if TUSL.search(fl) and not fl.endswith('ган'):
                 X.append('XATO %s-dars %s-%d: mavsul ot o\'rnida («%s»), sila fe\'li «%s» — sifatdosh («…ган») bo\'lsin' % (n, g, st, mv, fl))
 
-# 3) yashirin kainun (كَائِنٌ، مَوْجُودٌ، مُسْتَقِرٌّ) ma'nosi kodda vazifadan chiqadi (`tarjima3.js` `yashMano`: sifat/hol — «(бўлган)», xabar — «(дир)» /
+# 3) yashirin kainun (كَائِنٌ، مَوْجُودٌ، مُسْتَقِرٌّ) ma'nosi kodda vazifadan chiqadi (`tarjima3.js` `yashMano`: sifat/hol — «(бўлган)», xabar — «(-дир)» /
 #    كَانَ … xabari — bo'sh); tarkib izohidan vazifa tanilmasa — ma'no jim bo'sh qolardi: XATO (13.12.2026, foydalanuvchi: «Ha to'g'irla»)
 AR = '[\u0600-\u06ff\u064b-\u0652\u0670]+'
 def tq(d):
@@ -142,6 +142,23 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
             if not re.match('(كائن|موجود|مستقر)', t) or '%s-%s' % (L, e[0]) in ym: continue
             if not re.search('сифати|маҳзуф сифат|маҳзуф ҳол|хабар', d):
                 X.append('XATO %s-dars %s-%s: yashirin %s — vazifasi tanilmadi («%s»), ma\'nosi bo\'sh qoladi: tarkib izohini qolipga keltir yoki `ym` ga yoz' % (n, L, e[0], t, d[:70]))
+
+# 4) kesimlik qo'shimchasi — chiziqcha bilan va o'z tagida (16.12.2026, foydalanuvchi: «o'zini tagida turgani qolavergani yaxshi» → «ha shunday»):
+#    `ym` da «(дир)», «(ман)» … chiziqchasiz yozilsa — XATO («(-дир)»; «(бор)», «(мавжуд)», «(бўлсин)» — to'liq so'z, chiziqchasiz).
+# 5) «Маъноси» (ustoz tarjimasi, `TR`) — muqobil qavsdan bittasi, ЎЗ ovozi o'qigani qoladi (docs/qoidalar/tarjima.md 4 «Маъноси»):
+#    tarjima tizimi o'tgan darsda so'zga yopishgan muqobil qavs («Аҳволинг(из)», «Ўзинг(из)нинг») — XATO (16.12.2026, 1-dars).
+KESIM = re.compile(r'^\((дир|ман|сан|миз|сиз|дирлар)\)$')
+YOP = re.compile(r'[А-Яа-яЁёЎўҚқҒғҲҳ]\((?:из|лар|ингиз|нгиз)\)')
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    for k, v in (json.load(open(f, encoding='utf-8')).get('ym') or {}).items():
+        if KESIM.match(v or ''):
+            X.append('XATO %s-dars ym %s: «%s» — kesimlik qo\'shimchasi chiziqcha bilan: «(-%s)»' % (n, k, v, v[1:-1]))
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    m = re.search(r'var TR=(\[.*?\]);', open(h, encoding='utf-8').read(), re.S)
+    for t in set(YOP.findall(m.group(1))) if m else []:
+        X.append('XATO %s-dars «Маъноси»: muqobil qavs «%s…» — ЎЗ ovozi o\'qigan variant qolsin' % (n, t))
 
 if X:
     print('\n'.join(X)); sys.exit(1)

@@ -170,6 +170,9 @@ def build(n, out):
     # --- yangi tarkib ko'rinishi (tarkib3.js) va yangi qoida kartalari: RU_TK3_ESKI dan tashqari darslarda ruschada ham
     #     (23.11.2026, foydalanuvchi: «o'zbekchani yangicha, ruschasini eskicha qilibdi — to'g'rila»); qolganlari
     #     hozircha eski ko'rinishda — TK3 ulanmaydi, QT — eski matn (qt-eski.json, lugat-qoida.txt shunga mos).
+    # --- o'zbekcha so'zma-so'z / Синхрон (sinxron_tekshir.py --yoz qo'ygan window.SX/SZ + tarjima3.js) — faqat o'zbekcha sahifada;
+    #     ruscha sahifaga o'tmaydi (o'zbekcha matn ruscha rejimda chiqmasin; 16.12.2026, 1-dars — ruschasi bor birinchi dars)
+    s = re.sub(r'<script>window\.SX=.*?</script><script src="tarjima3\.js"></script>\n?', '', s, flags=re.S)
     if n in RU_TK3_ESKI:
         s = s.replace('<script>window.TK3=1</script><script src="tarkib3.js"></script>\n', '')
     if n not in RU_TK3_ESKI:

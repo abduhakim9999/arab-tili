@@ -22,7 +22,7 @@ Foydalanuvchi: «hech bir mavzu qolib ketmasin; qaysi mavzu qaysi darsga kirishi
 | 47 | ✅ saytda | ✅ tayyor (2:49), saytda mp4 |
 | 48 | ✅ saytda (23.11.2026) | ⏳ qoralama `src/video/kana02/` |
 | 49 | ✅ saytda (23.11.2026) | ⏳ |
-| 50 | ✅ tayyor, joylanmagan (`ish/tatbiq-50`, 18.12.2026) | ⏳ |
+| 50 | ✅ saytda — 18.12.2026, «joyla» (`ish/tatbiq-50`) | ⏳ |
 | 51–53 | ⏳ | U (53 — umumiy) ⏳ |
 | Q1, Q2 | — (qarang: «Sahifada joyi») | ⏳ |
 
@@ -79,7 +79,7 @@ Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 
   - ⏳ «لَمْ يَكُنْ», nunning tushishi: «lam» kitobda ~20-darsda o'tilgan (23.11.2026 tekshirildi) — shart bajarildi, shu videoga; sig'masa ➡ Q2.
 
 ### 50-dars
-- **Sahifa — ✅ `tayyor` (18.12.2026, `ish/tatbiq-50`; foydalanuvchi: 14.12 taklif → «Qil» → maket → «Hop»):** kitob matni (6222–6303; opechatka «طَالِبَتانِ» → «طَالِبَتَانِ»), ikki jadval (faqat II шахс), 5 tarkib kartasi, Машқ 3 savol (kitobdagi; 3-savol — javobsiz yolg'iz gaplar, `oq` shu uchun moslandi). Yolg'iz alif matnda «алиф ⟨ا⟩» deb yozildi.
+- **Sahifa — ✅ saytda (18.12.2026, «joyla»; `ish/tatbiq-50`; foydalanuvchi: 14.12 taklif → «Qil» → maket → «Hop»):** kitob matni (6222–6303; opechatka «طَالِبَتانِ» → «طَالِبَتَانِ»), ikki jadval (faqat II шахс), 5 tarkib kartasi, Машқ 3 savol (kitobdagi; 3-savol — javobsiz yolg'iz gaplar, `oq` shu uchun moslandi). Yolg'iz alif matnda «алиф ⟨ا⟩» deb yozildi.
   - «Қўшимча»: 1) amr qanday yasaladi, و tushishi/qaytishi, ⟨ك⟩ harakatli — vasliy hamza kerak emas, uch shakl bir joyda (48 va 49 va'dalari ✅); 2) amr nimaga mabniy — jazmdagidek (kufaliklar fikri alohida); 3) «Нега كُنْتُ?» to'liq javobi — uch savol, zamma haqida ko'pchilik (naql) va Ibn Hojib (48 dan ✅); 4) xabarning uch turi va yashirin كَائِنٌ («Sahifada joyi» ❓ → ✅); 5) «Бўлма» — لَا تَكُنْ (A'rof 205).
   - «Юқори даража»: xabarsiz (tomma) كُنْ — «كُنْ فَيَكُونُ» (Yosin 82); لِيَكُنْ (Oli Imron 104); taqiqda nun tushishi لَا تَكُ (Nahl 127); istisno خِفْتُ.
 - **Video — ⏳:**

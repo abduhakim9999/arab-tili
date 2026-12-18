@@ -814,7 +814,8 @@
        raqam ko'rinmasa — ekran tepasini egallab turgan gap (almashgach raqami ekran tepasiga). Almashgach shu gap raqami (.t3gn; raqamsiz gapda —
        kartaning tepasi) aynan o'sha nuqtaga qaytadi; yangi ko'rinishda tepadagi ranglar qatori (#lg) uni yopsa — uning ostiga.
        Ko'rinish bir necha kadrda joylashadi (tarkib3 rowFix, tarjima3) — 0.7 s davomida har kadrda va o'lcham o'zgarganda (bo'yashdan oldin)
-       tekislanadi; foydalanuvchi surishni boshlasa to'xtaydi. --- */
+       tekislanadi; foydalanuvchi surishni boshlasa to'xtaydi.
+       18.12.2026: bosilgan so'z ekranda bo'lsa — mo'ljal gap raqami emas, o'sha so'z (tanla()). --- */
 (function () {
   var tx = document.getElementById('tx');
   if (!tx) return;
@@ -836,6 +837,10 @@
   }
   function tanla() {
     var o = oraliq(), top = o[0], bot = o[1], L = lns(), i, r;
+    /* 18.12.2026 (foydalanuvchi: «ayni o'sha balandligi deb tursa»): bosilgan (belgili) so'z ekranda ko'rinib tursa — mo'ljal shu so'zning o'zi,
+       almashgach aynan o'sha balandlikda qoladi (Таркибda gap kattalashib, uzun gap o'rtasidagi so'z pastga sakrardi) */
+    var w = tx.querySelector('.ws span[data-i].on');
+    if (kor(w)) { r = w.getBoundingClientRect(); if (r.top >= top - 2 && r.bottom <= bot + 2) return { s: w.getAttribute('data-i'), y: r.top }; }
     if (window.au && !au.paused && !au.ended) {
       var c = tx.querySelector('.ln.cur');
       if (kor(c)) { r = c.getBoundingClientRect(); if (r.bottom > top + 20 && r.top < bot - 20) { i = [].indexOf.call(L, c); r = raqam(c); return { k: i, y: r.top >= top - 2 ? r.top : -1e9 }; } }
@@ -856,8 +861,10 @@
   function tekisla() {
     if (!M) return;
     if (Date.now() > M.t) { M = null; return; }
-    var ln = lns()[M.k]; if (!kor(ln)) return;
-    var y = Math.max(M.y, oraliq()[0] + 4), d = raqam(ln).top - y;
+    var q;
+    if (M.s) { var w = tx.querySelector('.ws span[data-i="' + M.s + '"]'); if (!kor(w)) return; q = w.getBoundingClientRect(); }
+    else { var ln = lns()[M.k]; if (!kor(ln)) return; q = raqam(ln); }
+    var y = Math.max(M.y, oraliq()[0] + 4), d = q.top - y;
     if (Math.abs(d) >= 1) window.scrollTo(0, se.scrollTop + d);
   }
   function kadr() { raf = 0; if (!M) return; tekisla(); if (M) raf = requestAnimationFrame(kadr); }

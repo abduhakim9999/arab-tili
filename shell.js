@@ -154,6 +154,7 @@
   function endDrag() {
     if (!drag) return;
     drag = false; tk.classList.remove('dr');
+    if (window.tanlovBekor) tanlovBekor();   /* 18.12.2026: сургич сурилса — танланган сўз бекор, ▶ сургичдаги жойдан */
     if (au.duration) au.currentTime = dragP * au.duration;
     draw();
   }
@@ -162,6 +163,7 @@
   [].forEach.call(pb.querySelectorAll('.pqs'), function (b) {
     b.addEventListener('click', function () {
       if (!au.duration) return;
+      if (window.tanlovBekor) tanlovBekor();   /* 18.12.2026: ⏮ ⏭ — танланган сўз бекор */
       var d = parseFloat(b.getAttribute('data-d')), t = au.currentTime, st = [];
       /* oldingi / keyingi gap (05.11.2026): gap boshlari TM dan; gap boshidan 1.2 s o'tgan bo'lsa ◀ shu gap boshiga */
       if (typeof TM !== 'undefined' && TM.length) {
@@ -188,7 +190,7 @@
     msAct('pause', function () { au.pause(); });
     msAct('previoustrack', function () { if (msQ[0]) msQ[0].click(); });
     msAct('nexttrack', function () { if (msQ[1]) msQ[1].click(); });
-    msAct('seekto', function (d) { if (d && d.seekTime != null) { au.currentTime = d.seekTime; draw(); msPos(); } });
+    msAct('seekto', function (d) { if (d && d.seekTime != null) { if (window.tanlovBekor) tanlovBekor(); au.currentTime = d.seekTime; draw(); msPos(); } });
     msAct('seekbackward', null); msAct('seekforward', null);
     ['play', 'pause', 'ended'].forEach(function (ev) { au.addEventListener(ev, function () { if (ev === 'play') msMeta(); MS.playbackState = au.paused ? 'paused' : 'playing'; msPos(); }); });
     ['loadedmetadata', 'seeked', 'ratechange'].forEach(function (ev) { au.addEventListener(ev, msPos); });
@@ -682,17 +684,47 @@
 })();
 
 
-/* --- Белгиланган сўздан «Play»: сўз (ёки таржима бўлаги) босилгач, Play ўша сўздан бошланади --- */
+/* --- Белгиланган сўздан «Play»: сўз (ёки таржима бўлаги) босилгач, Play ўша сўздан бошланади ---
+   18.12.2026 (фойдаланувчи, 101-дарс скриншоти: «плеер кетаётган пайтда бошқа жойини босганда ҳам плеерники ёниб қоляпти,
+   ҳам босган жойини … қанақа ўчирса бўлади» → «Кўриб энг яхшисини қил»). Қоида — кўринган белги = ▶ бошланадиган жой:
+   - ▶ сўздан фақат унинг белгиси ҳали кўриниб турса бошланади (қайта босиб ўчирилган, сургич / ⏮ ⏭ дан кейин — тўхтаган жойдан);
+   - ижро пайтида босилган сўз ва таржимадаги жуфти BT (3 с) ёниб туради — кейинги сўзга ўтганда ўчиб кетмайди
+     (аввал 1 с га ҳам етмасди), «ЎЗ» нинг ўзбекча қисмида ҳам қолиб кетмайди (аввал кейинги арабча сўзгача 5–8 с), сўнг ўзи ўчади;
+     плеер жойидан қимирламайди; шу 3 с ичида ⏸ босилса — белги қолади ва ▶ ўша сўздан;
+   - сургич, ⏮ ⏭, қулф экранидаги сургич — танланган сўз бекор (window.tanlovBekor). */
 (function () {
   if (typeof window.ppl != 'function' || typeof window.hl != 'function') return;
-  var pick = null, oh = window.hl, op = window.ppl;
+  var pick = null, oh = window.hl, op = window.ppl, BT = 3000, tap = null;   /* tap — ижро пайтида босилган: {els, p, tm} */
+  function onEls() { return [].slice.call(document.querySelectorAll('#tx .ws span.on,#tx .ts.on')); }
+  function tapOff(och) { if (!tap) return; clearTimeout(tap.tm); var e = tap.els; tap = null; if (och) e.forEach(function (x) { x.classList.remove('on') }); }
   window.hl = function (l, ws) {
     var r = oh.apply(this, arguments);
-    pick = ws && ws.length ? [l, Math.min.apply(null, ws)] : null;
+    var p = ws && ws.length ? [l, Math.min.apply(null, ws)] : null;
+    tapOff(false);
+    if (window.au && !au.paused && p) {
+      pick = null;
+      var els = onEls();
+      if (els.length) { tap = { els: els, p: p }; tap.tm = setTimeout(function () { tapOff(true) }, BT); }
+    } else pick = p;
     return r;
+  };
+  /* ижрода кейинги сўзга ўтилганда (show1) янги босилган белги ўчмасин; қайта босиб ўчирилган бўлса — тегилмайди */
+  if (typeof window.show1 == 'function') {
+    var os = window.show1;
+    window.show1 = function () {
+      if (tap && !tap.els.some(function (x) { return x.classList.contains('on') })) tapOff(false);
+      var r = os.apply(this, arguments);
+      if (tap) tap.els.forEach(function (x) { if (x.isConnected) x.classList.add('on') });
+      return r;
+    };
+  }
+  window.tanlovBekor = function () {
+    pick = null; tapOff(false);
+    onEls().forEach(function (x) { x.classList.remove('on') });
   };
   window.ppl = function () {
     var p = pick; pick = null;
+    if (p && !document.querySelector('#tx [data-i="' + p[0] + '-' + p[1] + '"].on')) p = null;   /* белгиси йўқ — тўхтаган жойдан */
     if (p && window.au && au.paused && window.TM) {
       for (var k = 0; k < TM.length; k++) if (TM[k][0] == p[0] && TM[k][1] == p[1]) {
         if (window.loopL >= 0 && typeof setLoop == 'function') setLoop(-1);
@@ -702,7 +734,11 @@
     }
     return op.apply(this, arguments);
   };
-  if (window.au) au.addEventListener('play', function () { pick = null });
+  if (window.au) {
+    au.addEventListener('play', function () { pick = null });
+    /* ижрода босилган белги 3 с ичида ⏸ бўлса — ўзи ўчмайди, ▶ ўша сўздан */
+    au.addEventListener('pause', function () { if (tap) { var p = tap.p; tapOff(false); pick = p; } });
+  }
 })();
 
 /* --- Ранглар изоҳи (легенда): одатда ёпиқ, 🎨 тугмаси билан очилади; ҳолати шу браузерда сақланади --- */
@@ -778,7 +814,8 @@
        raqam ko'rinmasa — ekran tepasini egallab turgan gap (almashgach raqami ekran tepasiga). Almashgach shu gap raqami (.t3gn; raqamsiz gapda —
        kartaning tepasi) aynan o'sha nuqtaga qaytadi; yangi ko'rinishda tepadagi ranglar qatori (#lg) uni yopsa — uning ostiga.
        Ko'rinish bir necha kadrda joylashadi (tarkib3 rowFix, tarjima3) — 0.7 s davomida har kadrda va o'lcham o'zgarganda (bo'yashdan oldin)
-       tekislanadi; foydalanuvchi surishni boshlasa to'xtaydi. --- */
+       tekislanadi; foydalanuvchi surishni boshlasa to'xtaydi.
+       18.12.2026: bosilgan so'z ekranda bo'lsa — mo'ljal gap raqami emas, o'sha so'z (tanla()). --- */
 (function () {
   var tx = document.getElementById('tx');
   if (!tx) return;
@@ -800,6 +837,10 @@
   }
   function tanla() {
     var o = oraliq(), top = o[0], bot = o[1], L = lns(), i, r;
+    /* 18.12.2026 (foydalanuvchi: «ayni o'sha balandligi deb tursa»): bosilgan (belgili) so'z ekranda ko'rinib tursa — mo'ljal shu so'zning o'zi,
+       almashgach aynan o'sha balandlikda qoladi (Таркибda gap kattalashib, uzun gap o'rtasidagi so'z pastga sakrardi) */
+    var w = tx.querySelector('.ws span[data-i].on');
+    if (kor(w)) { r = w.getBoundingClientRect(); if (r.top >= top - 2 && r.bottom <= bot + 2) return { s: w.getAttribute('data-i'), y: r.top }; }
     if (window.au && !au.paused && !au.ended) {
       var c = tx.querySelector('.ln.cur');
       if (kor(c)) { r = c.getBoundingClientRect(); if (r.bottom > top + 20 && r.top < bot - 20) { i = [].indexOf.call(L, c); r = raqam(c); return { k: i, y: r.top >= top - 2 ? r.top : -1e9 }; } }
@@ -820,8 +861,10 @@
   function tekisla() {
     if (!M) return;
     if (Date.now() > M.t) { M = null; return; }
-    var ln = lns()[M.k]; if (!kor(ln)) return;
-    var y = Math.max(M.y, oraliq()[0] + 4), d = raqam(ln).top - y;
+    var q;
+    if (M.s) { var w = tx.querySelector('.ws span[data-i="' + M.s + '"]'); if (!kor(w)) return; q = w.getBoundingClientRect(); }
+    else { var ln = lns()[M.k]; if (!kor(ln)) return; q = raqam(ln); }
+    var y = Math.max(M.y, oraliq()[0] + 4), d = q.top - y;
     if (Math.abs(d) >= 1) window.scrollTo(0, se.scrollTop + d);
   }
   function kadr() { raf = 0; if (!M) return; tekisla(); if (M) raf = requestAnimationFrame(kadr); }

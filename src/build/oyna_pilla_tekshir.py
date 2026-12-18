@@ -92,6 +92,11 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
 # 13.12.2026 (docs/qoidalar/tarjima.md 4; foydalanuvchi: «la ni felga qo'shib istamayman qilib qo'yish kerakmi», «erishgan bo'lmaydimi» → «Hammasini tuzat hato bo'lmasin keyin»):
 # 1) ma'nosi keyingi so'zda qo'shimcha bo'lgan harf (inkor لَا, so'roq هَلْ, أَمَّا …) alohida «…ма» / «…ми» pillasida emas — «+», keyingi so'z bilan bitta pilla;
 # 2) mavsul ot o'rnida («кишилар{нинг}», «нарса» — «шундайки» emas) bo'lsa, silasining fe'li sifatdosh («…ган»), tuslangan emas.
+MOZIY = re.compile(r'(ди|дилар|дим|динг|дик|дингиз)$')   # o'tgan zamon tuslangan
+HOZ = re.compile(r'(а|й)ди(лар)?$')                        # «қилади», «ўйнайди» — hozirgi-kelasi zamon (moziy emas)
+# 18.12.2026 (101/9 «{у>}{туфайли<}» → ekranda «утуфайли»): qavsli qismlar orasida bo'sh joysiz faqat qo'shimcha turadi;
+# ko'makchi (туфайли, билан, учун …) — alohida so'z: «{у>} {туфайли<}» (docs/qoidalar/tarjima.md 5)
+QOSH = {'и', 'ни', 'нинг', 'инг', 'га', 'ка', 'қа', 'да', 'та', 'дан', 'тан', 'даги', 'гача', 'дай', 'лар', 'ми', 'чи', 'ки', 'ги', 'дир'}
 TUSL = re.compile(r'(ди|дилар|дим|динг|дик|дингиз|ади|йди|адилар|йдилар|аман|айман|асан|айсан|асиз|айсиз|амиз|аймиз)$')
 def tkg(s):
     i = s.find('TKG=')
@@ -110,6 +115,10 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
     sz = json.load(open(f, encoding='utf-8')).get('sz', {})
     for g, m in sz.items():
         for k, p in enumerate(m):
+            for q in re.findall(r'\}\{([^}]*)\}|>\}([^\s{}|+]+)', p):
+                q = (q[0] or q[1]).rstrip('<>')
+                if q and q not in QOSH:
+                    X.append('XATO %s-dars %s-%d: «%s» — «%s» qo\'shimcha emas, alohida so\'z: oldidan bo\'sh joy («{у>} {туфайли<}»)' % (n, g, k, p, q))
             if re.match(r'^(…|\.\.\.)', p.split('|')[-1].strip()):
                 X.append('XATO %s-dars %s-%d: «%s» — harf ma\'nosi keyingi so\'zda qo\'shimcha: «+» va keyingi so\'z bilan bitta pilla («иста{ма}йман»)' % (n, g, k, p))
     for g, L in tkg(s).items():
@@ -119,7 +128,12 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
             st = e[0]
             if st < 1 or st >= len(m): continue
             mv, fl = toza(m[st - 1]), toza(m[st])
-            if not mv or mv.startswith('шундайки') or mv == '+': continue
+            if not mv or mv == '+': continue
+            if mv.startswith('шундайки'):
+                # 18.12.2026 (101/9 «шундайки · қўлга киритди» → «қўлга киритган»): sifat mavsul silasida moziy fe'l — «-ган», shaxssiz
+                if MOZIY.search(fl) and not HOZ.search(fl):
+                    X.append('XATO %s-dars %s-%d: sifat mavsul («шундайки»), moziy sila fe\'li «%s» — «…ган» bo\'lsin («қўлга киритган»)' % (n, g, st, fl))
+                continue
             if TUSL.search(fl) and not fl.endswith('ган'):
                 X.append('XATO %s-dars %s-%d: mavsul ot o\'rnida («%s»), sila fe\'li «%s» — sifatdosh («…ган») bo\'lsin' % (n, g, st, mv, fl))
 
@@ -159,6 +173,15 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
     m = re.search(r'var TR=(\[.*?\]);', open(h, encoding='utf-8').read(), re.S)
     for t in set(YOP.findall(m.group(1))) if m else []:
         X.append('XATO %s-dars «Маъноси»: muqobil qavs «%s…» — ЎЗ ovozi o\'qigan variant qolsin' % (n, t))
+
+# 6) «Синхрон» bo'lagi o'qilganda g'alati chiqmasin — bo'lak chegarasida «—» yo'q, «қайсики,» yo'q (18.12.2026; sinxron_tekshir.tekshir_chiziq,
+#    docs/qoidalar/tarjima.md 4 bo'laklash 2). Shu yerda — chunki bu fayl «joyla»da (tekshir_data.py) hamma darsga ishlaydi.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sinxron_tekshir import tekshir_chiziq  # noqa: E402
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    for x in tekshir_chiziq(json.load(open(f, encoding='utf-8')).get('sx', {})):
+        X.append('XATO %s-dars Синхрон %s' % (n, x))
 
 if X:
     print('\n'.join(X)); sys.exit(1)

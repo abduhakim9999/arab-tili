@@ -86,6 +86,34 @@ def tekshir_sz(sz, uz, ar=None):
     return xato
 
 
+KESIM_SOZ = re.compile(r'(иборат|бор|йўқ|керак|мумкин|эди|экан|ди|дим|динг|дик|дилар|йди|ади|япти|япсан|ман|сан|миз|сиз|моқда|ган|ади)$')
+KELISHIK = re.compile(r'(дан|тан|га|ка|қа|да|та|ни|нинг|ига|ида|идан)$')
+
+
+def tekshir_chiziq(sx):
+    """O'qilganda g'alati chiqmasin (18.12.2026; foydalanuvchi, 101/9 «Мукофот иборат — гувоҳномадан»: «chiziqcha bilan yozish
+    tushunarsiz emasmi» → «o'qilganda g'alati tarjima chiqib qolmasa bo'ldi. Eng yaxshisini o'ylab top qil»; docs/qoidalar/tarjima.md 4
+    bo'laklash 2): arabcha tartibni saqlash uchun qo'yilgan «—» doim bo'lak chegarasida (oxirida yoki boshida) turardi — XATO;
+    ega va ot-kesim orasidagi «—» bo'lak ichida bo'ladi («У — идеал ўқувчи.») — ruxsat. «қайсики»dan keyin vergul — XATO."""
+    xato = []
+    for k, bl in sx.items():
+        for b in bl:
+            t = re.sub(r'[{}\[\]]', '', b[1]).strip()
+            if re.search(r'[—–]$', t) or re.match(r'^[—–]', t):
+                xato.append('%s: «%s» — bo\'lak chegarasida «—» (arabcha tartib uchun): bo\'lak o\'zi tarjima qilinsin, kerak bo\'lsa qo\'shni bo\'lak bilan birga, ichida o\'zbekcha tartib' % (k, b[1]))
+            for m in re.finditer(r'(?:^|[.,:;!?])\s*([^.,:;!?—–]+?)\s*[—–]\s*([^.,:;!?—–]+)', t):
+                old, keyin = m.group(1).split(), m.group(2).split()
+                if not old or not keyin:
+                    continue
+                # bo'lak ichida ham arabcha tartib uchun «—» bo'lmasin («Мукофот иборат — гувоҳномадан»): chiziqchadan oldin kesim
+                # (fe'l, «иборат», «бор» …) yoki keyin kelishikli to'ldiruvchi — ag'darilgan gap; ega — ot-kesim («У — идеал ўқувчи») — ruxsat
+                if (KESIM_SOZ.search(old[-1]) or len(old) > 3 or KELISHIK.search(keyin[-1])):
+                    xato.append('%s: «%s» — «%s — %s»: arabcha tartib uchun chiziqcha; o\'zbekcha tartibda yozilsin' % (k, b[1], ' '.join(old), ' '.join(keyin)))
+            if re.search(r'[Ққ]айсики\s*,', t):
+                xato.append('%s: «%s» — «қайсики»dan keyin vergul qo\'yilmaydi' % (k, b[1]))
+    return xato
+
+
 def tekshir_imlo(sx, sz, ym=None):
     xato = []
     for k, bl in sx.items():
@@ -110,7 +138,7 @@ def main():
     hp = os.path.join(ROOT, '%s.html' % n)
     html = open(hp, encoding='utf-8').read()
     uz = d_sozlar(html)
-    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz, d_arab(html)) + tekshir_imlo(sx, sz, ym)
+    xato = tekshir(n, sx, uz) + tekshir_sz(sz, uz, d_arab(html)) + tekshir_imlo(sx, sz, ym) + tekshir_chiziq(sx)
     for k, v in ym.items():
         m = re.match(r'^(\d+)-(\d+)$', k)
         if not m or int(m.group(1)) >= len(uz) or int(m.group(2)) > uz[int(m.group(1))]:

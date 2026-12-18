@@ -1511,7 +1511,7 @@
   document.addEventListener('click', function (ev) {
     if (ev.target.closest('#lg .lg-z')) { clr(); lgOff(); sheet(); return }
     if (!ev.target.closest('#lg .lg-t') && !ev.target.closest('.t3sh')) lgOff();
-    if (!ev.target.closest('#tx')) clr();
+    if (!ev.target.closest('#tx,#bl,#tg,#tt')) clr();   /* rejim tugmalari (Таркиб, Ҳаракат, Таржима) tanlovni o'chirmaydi — 18.12.2026 */
   });
 
   /* ===================== yig'ish ===================== */
@@ -1519,10 +1519,20 @@
     clr();
     analyse(); paint(); ghosts(); jx(); frames(); relations(); ghRels(); boxes(); legend(); plBtns();
   }
-  function relayout() { clr(); rowFix() }
+  /* 18.12.2026 (foydalanuvchi: «tarjimada bitta so'zni bosgandan keyin tarkibga o'tganda ham o'sha so'z bosilib turishi kerak … O'chib qolyapti» → «Qil»):
+     qayta joylashda (shrift, o'lcham, rejim) tanlangan so'z ramka va simi bilan qayta chiziladi — avval o'chib ketardi */
+  function relayout() { var a = ACT, c = CUR, t = ACTt; clr(); rowFix(); if (a && a.isConnected && tartib()) { show(c); ACT = a; ACTt = t } }
+  /* «Таржима»da (Таркиб o'chiq) bosilgan so'z — Таркибга o'tganda (yoki Ҳаракат almashganda) Таркибda bosilgandek: ramka, sim, bog'langan so'z;
+     tarjima bo'lagi bosilgan bo'lsa — uning birinchi so'zi. Yana bosilsa — o'chadi (ACTt = 0). */
+  function tanlov() {
+    if (!tartib() || ACT) return;
+    var e = tx.querySelector('.ws span[data-i].on'); if (!e) return;
+    lgOff(); ACT = e; ACTt = 0; CUR = RELS[e.getAttribute('data-i')];
+  }
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', deco3);
-  wrap('bol', function () { clr(); lgOff(); requestAnimationFrame(rowFix) });
+  wrap('bol', function () { clr(); lgOff(); tanlov(); requestAnimationFrame(function () { if (ACT) relayout(); else rowFix() }) });
+  wrap('tog', function () { tanlov(); if (ACT) requestAnimationFrame(relayout) });
   wrap('fz', function () { requestAnimationFrame(relayout) });
   wrap('tab', function () { clr(); lgOff() });
   deco3();

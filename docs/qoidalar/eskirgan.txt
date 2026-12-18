@@ -141,3 +141,4 @@ inkor لَا esa alohida pillada	tarjima.md 4: inkor لَا + fe'l, هَلْ, أ
 re:Mavsulli sila \(الَّذِي …\) — o'zgarmaydi	tarjima.md 4: mavsul ot o'rnida bo'lsa sila fe'li sifatdosh (13.12.2026)
 re:«\((дир|ман|сан|миз|сиз)\)»	tarjima.md 4 «Umumiy borliq»: kesimlik qo'shimchasi chiziqcha bilan «(-дир)», «(-ман)», pilla كَائِنٌ tagida (16.12.2026)
 Ma'lumoti — Claude taklifi; foydalanuvchi ko'rib tuzattiradi, ustoz tarjimasi o'rniga turmaydi	tarjima.md 4 «Синхрон»: eng to'g'ri tarjima — ustoz + Claude + ishonchli manbalar (16.12.2026)
+aniqlovchi bo'lak keyin «—» bilan ulanadi	tarjima.md 4 bo'laklash 2: har bo'lak o'zi tarjima qilinadi, arabcha tartib uchun «—» yo'q (18.12.2026)

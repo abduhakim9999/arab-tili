@@ -40,13 +40,13 @@ Yagona manba — o'zbekcha tarjima yozilishi va dars matnini tekshirish qoidalar
 
 Bo'laklash qoidasi:
 1. Har bo'lak — o'zi qisqa gap; orqaga qaytib tarjima qilinmaydi.
-2. Fe'l arabchada boshida bo'lsa — birinchi bo'lakda aytiladi, aniqlovchi bo'lak keyin «—» bilan ulanadi («Мукофотга сазовор бўлдим — Қуръони Карим бўйича.»).
+2. **Har bo'lak — o'zi tarjima qilsa bo'ladigan eng kichik bo'lak** (18.12.2026, foydalanuvchi, 101-dars 9-gap «Мукофот иборат — гувоҳномадан» skrinshoti: «chiziqcha bilan yozish tushunarsiz emasmi» → «Sinxron shundayki, tarjima qilsa bo'ladigan bo'lishi kerak. Mayda-mayda gap qilib tarjima qilsa bo'ladigan. Agar tarjima qilib bo'lmasa, biroz ko'proq gap tarjima qilinadi. Iloji boricha kam joy bilan tarjima qilinsa, iloji boricha kam tarjima qilinadi»): sinxron tarjimondek — bo'lakni o'zi tarjima qilib bo'lsa, darhol aytiladi; bo'lmasa keyingisi bilan birga. Bo'lak arabcha birikmani kesmaydi: izofa, sifat va mavsuf, so'z va u talab qiladigan to'ldiruvchi («иборат … -дан», ajratilsa gap chala qoladigan maf'ul). O'zbekchasi bo'lak ichida tabiiy o'zbekcha tartibda: «Мукофот гувоҳномадан иборат», «покистонлик Абу Аъло Мавдудий», «Булар электрон почтага уланган дўстларимнинг манзиллари.». Gap tugagach qo'shiladigan o'rin, payt, maqsad bo'lagi — vergul bilan: «Иштирок этиши керак, / маданий-маърифий мусобақаларда.». **Arabcha tartibni saqlash uchun «—» qo'yilmaydi**; chiziqcha faqat o'zbek imlosi talab qilgan joyda — ega va ot-kesim orasida («Мукофот — китоблар…», «У — идеал ўқувчи.»). Qisqa gap bitta bo'lakka sig'sa — «Синхрон» yo'q (4-band; 99/21). Avvalgi qoida (07.12.2026: fe'l birinchi bo'lakda, aniqlovchi bo'lak keyin chiziqcha bilan) — bekor; 98–102 shu bo'yicha qayta ko'rildi (1, 2 — o'zgarish kerak bo'lmadi).
 3. Yangi bo'lak vazifasiga mos bog'lovchi bilan boshlanadi. Sahifada sinxron matni **bir xil ko'rinishda** — bog'lovchi qalin emas, qo'shilgan so'z va izoh och rangda emas, bo'lak ostida vazifa yozuvi yo'q (08.12.2026, foydalanuvchi: «fa sabab, allati ismi mavsul degan yozuvlar kerakmi? O'zi bu tarkibda bor-ku» → «to'q rang qilib ba'zi joyini och rang qilish kerak emas, hech nima o'rgatmaydi»). Ma'lumotda (`SX`) bog'lovchi `{…}`, qo'shilgan so'z `[…]` va vazifa (arabcha harfi bilan) qoladi: «فَـ · сабаб», «لَكِنَّ · истидрок», «وَ · маътуф» (bog'lovchining o'zi ostida takrorlanmaydi; 07.12.2026, foydalanuvchi: «yashil bilan belgilab qo'yganing nima sababdan? … yaxshilab izlanib yaxshi yechimni tanla»):
 
 | Arabchada | Vazifa | Bog'lovchi |
 |---|---|---|
 | وَ | маътуф | «Яна…», «ва…» |
-| الَّذِي، الَّتِي، مَا | исм мавсул | «қайсики…», «нимаики…» |
+| الَّذِي، الَّتِي، مَا | исм мавсул | «қайсики…» (keyin vergul yo'q), «нимаики…»; ravonrog'i bo'lsa — o'sha: «қайсиларини хоҳласанг», «шу иши туфайли» |
 | فَـ (сабаб), لِأَنَّ | таълил | «Чунки…» |
 | فَـ (натижа, хулоса) | атф | «Демак…», «Шу боис…» |
 | لَكِنَّ | истидрок | «Лекин…» |

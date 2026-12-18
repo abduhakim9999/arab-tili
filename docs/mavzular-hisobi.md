@@ -22,7 +22,7 @@ Foydalanuvchi: «hech bir mavzu qolib ketmasin; qaysi mavzu qaysi darsga kirishi
 | 47 | ✅ saytda | ✅ tayyor (2:49), saytda mp4 |
 | 48 | ✅ saytda (23.11.2026) | ⏳ qoralama `src/video/kana02/` |
 | 49 | ✅ saytda (23.11.2026) | ⏳ |
-| 50 | ⏳ | ⏳ |
+| 50 | ✅ saytda — 18.12.2026, «joyla» (`ish/tatbiq-50`) | ⏳ |
 | 51–53 | ⏳ | U (53 — umumiy) ⏳ |
 | Q1, Q2 | — (qarang: «Sahifada joyi») | ⏳ |
 
@@ -64,8 +64,8 @@ Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 
 
 ### 48-dars
 - **Sahifa — ✅ saytda (23.11.2026):** kitob matni, jadvallar, 6 tarkib kartasi; «Қўшимча»: zamir bo'lsa sonda ham (46 va'dasi ✅), ikki xil «т», nimaga mabniy, alif qayerga ketdi, كُنَّ / كُنَّا; «Юқори даража»: zamir xabar, «akaluuniy-l-baroghiys» lahjasi.
-  - «Nega كُنْتُ?» — qisqa javob shu sahifada («Алиф қаерга кетди?»); ⏳ to'liq javob 50 da.
-  - Va'da «Музорий ва амрда ҳам шу қоида — 49 ва 50-дарсларда» → ✅ 49 · ⏳ 50.
+  - «Nega كُنْتُ?» — qisqa javob shu sahifada («Алиф қаерга кетди?»); ✅ to'liq javob 50 «Қўшимча» 3.
+  - Va'da «Музорий ва амрда ҳам шу қоида — 49 ва 50-дарсларда» → ✅ 49 · ✅ 50 («Амр қандай ясалади»).
 - **Video — ⏳:**
   - ⏳ O'zi: uch shakl (moziy, muzoriy, amr); moziy tuslanishi va tarjimasi; ismi bo'ladigan zamirlar = moziy fe'ldagi fo'il zamirlari; mustatir «هُوَ / هِيَ» (joiz); «مَا كَانُوا» — «و» zamir, «ا» farqlash alifi; «كَانَتَا»; «كُنَّ» (idg'om); «كُنْتَ».
   - ⏳ 46 dan ko'chgan: ismi zamir bo'lsa — sonda ham.
@@ -73,13 +73,15 @@ Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 
 
 ### 49-dars
 - **Sahifa — ✅ saytda (23.11.2026):** kitob matni, jadvallar (tarjima «Таржима» tugmasi bilan), 6 tarkib kartasi; «Қўшимча»: fe'lning o'zi e'robli (zamma / nun sobit / mabniy; لَا، لَنْ، لَمْ), «و qayerga ketdi» (48 va'dasi ✅), bir shakl — ikki ma'no (تَكُونُ، تَكُونَانِ; vojib/jo'iz); «Юқори даража»: «لَمْ يَكُ» — nunning tushishi to'liq (4 shart, Maryam 20, Muddassir 43, Bayyina 1; Yunus fikri; 47 dan ✅), xabar ismdan oldin (Ixlos 4).
-  - Va'da «Амрда ҳам шундай — 50-дарсда» → ⏳ 50.
+  - Va'da «Амрда ҳам шундай — 50-дарсда» → ✅ 50 «Қўшимча» 1.
 - **Video — ⏳:**
   - ⏳ O'zi: «يَكُونُ» tuslanishi va tarjimasi; ko'rinadigan zamir faqat «ي، ا، و، نَ»; mustatir: «هُوَ / هِيَ» joiz, «أَنْتَ» vojib; «لَا يَكُونُونَ»; «يَكُنَّ» (idg'om).
   - ⏳ «لَمْ يَكُنْ», nunning tushishi: «lam» kitobda ~20-darsda o'tilgan (23.11.2026 tekshirildi) — shart bajarildi, shu videoga; sig'masa ➡ Q2.
 
 ### 50-dars
-- **Sahifa — ⏳:** «Nega كُنْتُ?» to'liq javobi (48 dan); amrdagi ikki sukun (48 va 49 va'dalari); «Sahifada joyi» jadvalidagi ❓ mavzulardan qaysilari kirishi — ro'yxatda hal qilinadi.
+- **Sahifa — ✅ saytda (18.12.2026, «joyla»; `ish/tatbiq-50`; foydalanuvchi: 14.12 taklif → «Qil» → maket → «Hop»):** kitob matni (6222–6303; opechatka «طَالِبَتانِ» → «طَالِبَتَانِ»), ikki jadval (faqat II шахс), 5 tarkib kartasi, Машқ 3 savol (kitobdagi; 3-savol — javobsiz yolg'iz gaplar, `oq` shu uchun moslandi). Yolg'iz alif matnda «алиф ⟨ا⟩» deb yozildi.
+  - «Қўшимча»: 1) amr qanday yasaladi, و tushishi/qaytishi, ⟨ك⟩ harakatli — vasliy hamza kerak emas, uch shakl bir joyda (48 va 49 va'dalari ✅); 2) amr nimaga mabniy — jazmdagidek (kufaliklar fikri alohida); 3) «Нега كُنْتُ?» to'liq javobi — uch savol, zamma haqida ko'pchilik (naql) va Ibn Hojib (48 dan ✅); 4) xabarning uch turi va yashirin كَائِنٌ («Sahifada joyi» ❓ → ✅); 5) «Бўлма» — لَا تَكُنْ (A'rof 205).
+  - «Юқори даража»: xabarsiz (tomma) كُنْ — «كُنْ فَيَكُونُ» (Yosin 82); لِيَكُنْ (Oli Imron 104); taqiqda nun tushishi لَا تَكُ (Nahl 127); istisno خِفْتُ.
 - **Video — ⏳:**
   - ⏳ O'zi: «كُنْ، كُونِي، كُونَا، كُونُوا، كُنَّ» va tarjimasi; zamirlar = amr fe'lidagi fo'il zamirlari; «كُنْ» — vojib «أَنْتَ»; «كُونِي» — nun hazfiga mabniy; xabar nasbda; jumla talabiyya; sarf (asli «كَوَنَ», vovning tushishi va qaytishi).
   - ⏳ 48 dagi va'daning javobi: «Nega «kuntu»?» (kelishilganlar — video rejasi 4-bo'lim oxiri).
@@ -102,7 +104,7 @@ Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 
 | «Aylandi» (صَارَ ma'nosi) | 46 «Юқори даража» | ✅ |
 | Nunning tushishi | 49 «Юқори даража» | ✅ |
 | Xabar ismdan oldin | 49 «Юқори даража» | ✅ |
-| Ta'kid uchun (zoida) kaana | — | ❓ taklif: 50 yoki 53 «Юқори даража» |
-| «مَا كَانَ لِـ… أَنْ» — «yarashmaydi» | — | ❓ taklif: 50 yoki 53 «Юқори даража» |
-| Kaananing tushishi | — | ❓ taklif: 50 yoki 53 «Юқори даража» |
-| Xabar 3 turi, yashirin كَائِنٌ | — | ❓ taklif: 50 «Қўшимча» yoki 53 |
+| Ta'kid uchun (zoida) kaana | 53 «Юқори даража» (foydalanuvchi, 14.12.2026: «Qil») | ⏳ |
+| «مَا كَانَ لِـ… أَنْ» — «yarashmaydi» | 53 «Юқори даража» (14.12.2026) | ⏳ |
+| Kaananing tushishi | 53 «Юқори даража» (14.12.2026) | ⏳ |
+| Xabar 3 turi, yashirin كَائِنٌ | 50 «Қўшимча» 4 | ✅ |

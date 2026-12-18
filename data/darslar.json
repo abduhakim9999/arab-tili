@@ -1,6 +1,6 @@
 {"v":1,"s":[
 {"n":1,"kitob":1,"bob":"k1b1","bobnom":"التَّحِيَّةُ وَالتَّعَارُفُ","uz":"Саломлашиш ва танишиш","ar":"اَلسَّلَامُ عَلَيْكُمْ","sahifa":"1.html","holat":"dars01-holat","lugat":29,"mashq":27,"eshitish":1,"h":"bdf340fe96d2","audio":"a1-2a0ca3c1.mp3"},
-{"n":2,"kitob":1,"bob":"k1b1","bobnom":"التَّحِيَّةُ وَالتَّعَارُفُ","uz":"Хавла ва Хадича","ar":"خَوْلَةُ وَخَدِيجَةُ","sahifa":"2.html","holat":"dars02-holat","lugat":26,"mashq":13,"eshitish":1,"h":"d85d738ff9b0","audio":"a2-78d78a2b.mp3"},
+{"n":2,"kitob":1,"bob":"k1b1","bobnom":"التَّحِيَّةُ وَالتَّعَارُفُ","uz":"Хавла ва Хадича","ar":"خَوْلَةُ وَخَدِيجَةُ","sahifa":"2.html","holat":"dars02-holat","lugat":26,"mashq":13,"eshitish":1,"h":"87fe093b9c07","audio":"a2-78d78a2b.mp3"},
 {"n":3,"kitob":1,"bob":"k1b1","bobnom":"التَّحِيَّةُ وَالتَّعَارُفُ","uz":"Муҳаммад ва Шариф","ar":"مُحَمَّدٌ وَشَرِيفٌ","sahifa":"3.html","holat":"dars03-holat","lugat":30,"mashq":15,"eshitish":1,"h":"18cc45c4486a","audio":"a3-e407448e.mp3"},
 {"n":4,"kitob":1,"bob":"k1b1","bobnom":"التَّحِيَّةُ وَالتَّعَارُفُ","uz":"Марям ва Зайнаб","ar":"مَرْيَمُ وَزَيْنَبُ","sahifa":"4.html","holat":"dars04-holat","lugat":35,"mashq":11,"eshitish":1,"h":"ef99b3e97bae","audio":"a4-182352e7.mp3"},
 {"n":5,"kitob":1,"bob":"k1b1","bobnom":"التَّحِيَّةُ وَالتَّعَارُفُ","uz":"Аҳмад ва Бадр","ar":"أَحْمَدُ وَبَدْرٌ","sahifa":"5.html","holat":"dars05-holat","lugat":30,"mashq":13,"eshitish":1,"h":"089936ad4171","audio":"a5-676f8ab1.mp3"},
@@ -31,5 +31,6 @@
 {"n":98,"kitob":2,"bob":"k2b8","bobnom":"الْجَوَائِزُ","uz":"Мукофотлардан хурсанд бўлиш","ar":"الْفَرْحَةُ بِالْجَوَائِزِ","sahifa":"98.html","holat":"dars98-holat","lugat":82,"mashq":9,"eshitish":1,"h":"28d0a4103cc8","audio":"a98-04ffde42.mp3"},
 {"n":99,"kitob":2,"bob":"k2b8","bobnom":"الْجَوَائِزُ","uz":"Мукофотларнинг турлари","ar":"أَنْوَاعُ الْجَوَائِزِ","sahifa":"99.html","holat":"dars99-holat","lugat":104,"mashq":27,"eshitish":1,"h":"558cf70c22b5","audio":"a99-5e908a6b.mp3"},
 {"n":100,"kitob":2,"bob":"k2b8","bobnom":"الْجَوَائِزُ","uz":"Идеал ўқувчини танлаш","ar":"اِخْتِيَارُ الطَّالِبِ الْمِثَالِيِّ","sahifa":"100.html","holat":"dars100-holat","lugat":77,"mashq":17,"eshitish":1,"h":"f01f5ea900f1","audio":"a100-fd85f316.mp3"},
-{"n":101,"kitob":2,"bob":"k2b8","bobnom":"الْجَوَائِزُ","uz":"Қирол Файсал халқаро мукофоти","ar":"جَائِزَةُ الْمَلِكِ فَيْصَلٍ الْعَالَمِيَّةُ","sahifa":"101.html","holat":"dars101-holat","lugat":129,"mashq":17,"eshitish":1,"h":"f05a9aef50d8","audio":"a101-014ea77e.mp3"}
+{"n":101,"kitob":2,"bob":"k2b8","bobnom":"الْجَوَائِزُ","uz":"Қирол Файсал халқаро мукофоти","ar":"جَائِزَةُ الْمَلِكِ فَيْصَلٍ الْعَالَمِيَّةُ","sahifa":"101.html","holat":"dars101-holat","lugat":129,"mashq":17,"eshitish":1,"h":"f05a9aef50d8","audio":"a101-014ea77e.mp3"},
+{"n":102,"kitob":2,"bob":"k2b9","bobnom":"اَلْعَالَمُ قَرْيَةٌ صَغِيرَةٌ","uz":"Халқаро интернет тармоғи","ar":"الشَّبَكَةُ الدَّوْلِيَّةُ","sahifa":"102.html","holat":"dars102-holat","lugat":84,"mashq":26,"eshitish":1,"h":"362e36298506","audio":"a102-35d887ed.mp3"}
 ]}

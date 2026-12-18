@@ -217,21 +217,43 @@
   /* o'qilayotgan gap ekran tepasida ushlab turiladi (05.11.2026: teparoq) */
   if (typeof window.follow === 'function') {
     var fA = null;
-    window.follow = function (e) {
-      if (!e) return;
-      var ln = e.closest('.ln') || e, r = ln.getBoundingClientRect(), wr = e.getBoundingClientRect();
+    /* ekranning ko'rinadigan qismi: tepada — yorliqlar (va ranglar qatori), pastda — Таркиб/Таржима tugmalari yoki pleyer */
+    function oyna() {
       var bar = document.querySelector('.tabs'), top = bar ? bar.getBoundingClientRect().bottom + 8 : 70;
       [].forEach.call(document.querySelectorAll('.lq,.lgd.lgo'), function (x) { var q = x.getBoundingClientRect(); if (q.height && q.top <= top + 16 && q.bottom > top - 8) top = q.bottom + 8; }); /* ranglar qatori tepada tursa — uning ostiga (11.11.2026: legenda tabdan sal pastda turadi — +16, aks holda gap uning ostida qolardi) */
-      var tgb = document.querySelector('.tgbar'), bot = (tgb && tgb.offsetParent ? tgb : pb).getBoundingClientRect().top - 10; if (bot < top + 120) bot = window.innerHeight - 10;
-      var av = bot - top;
-      var tall = r.height > av * 0.6, a1 = tall ? e.closest('.r1') : null, ar = a1 ? a1.getBoundingClientRect() : null, ref = !tall ? r : (ar && (ar.height <= av * 0.6 || wr.bottom - ar.top <= av * 0.8) ? ar : wr); /* Таркибда гап баланд — арабча матн қисми тепага, қути ости кўринади */
-      if (ref.top >= top - 2 && ref.top <= top + av * 0.1 && (ref.bottom <= bot || wr.bottom <= bot)) return; /* o'qilayotgan gap ekran tepasida turadi */
+      /* 18.12.2026: .tgbar — position:fixed, offsetParent doim null edi → chegara pleyer bo'lib, tugmalar qatori ostidagi matn «ko'rinadi» deb hisoblanardi */
+      var tgb = document.querySelector('.tgbar'), bot = (tgb && tgb.getClientRects().length && tgb.offsetHeight ? tgb : pb).getBoundingClientRect().top - 10; if (bot < top + 120) bot = window.innerHeight - 10;
+      return { top: top, bot: bot };
+    }
+    function sur(dy) {
       var sc = document.scrollingElement || document.documentElement;
-      var from = sc.scrollTop, to = Math.max(0, Math.min(sc.scrollHeight - window.innerHeight, from + ref.top - top - 4)), t0 = 0;
+      var from = sc.scrollTop, to = Math.max(0, Math.min(sc.scrollHeight - window.innerHeight, from + dy)), t0 = 0;
       if (Math.abs(to - from) < 4) return;
       if (fA) cancelAnimationFrame(fA);
       function st(ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 380), q = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; window.scrollTo(0, from + (to - from) * q); fA = p < 1 ? requestAnimationFrame(st) : null; }
       fA = requestAnimationFrame(st);
+    }
+    window.follow = function (e) {
+      if (!e) return;
+      var ln = e.closest('.ln') || e, r = ln.getBoundingClientRect(), wr = e.getBoundingClientRect();
+      var o = oyna(), top = o.top, bot = o.bot;
+      var av = bot - top;
+      var tall = r.height > av * 0.6, a1 = tall ? e.closest('.r1') : null, ar = a1 ? a1.getBoundingClientRect() : null, ref = !tall ? r : (ar && (ar.height <= av * 0.6 || wr.bottom - ar.top <= av * 0.8) ? ar : wr); /* Таркибда гап баланд — арабча матн қисми тепага, қути ости кўринади */
+      if (ref.top >= top - 2 && ref.top <= top + av * 0.1 && (ref.bottom <= bot || wr.bottom <= bot)) return; /* o'qilayotgan gap ekran tepasida turadi */
+      sur(ref.top - top - 4);
+    };
+    /* 18.12.2026 (foydalanuvchi: «arabchani o'qib bo'lib, o'zbekchaga o'tganda ekran surilmayapti — tepada qolib ketyapti»): «ЎЗ» rejimida gapning
+       o'zbekcha qismi o'qila boshlaganda ekran shu gap tarjimasini (Таркибда — «СИНХРОН» qutisi, aks holda — «Маъноси») tugmalar va pleyer
+       ustida to'liq ko'rsatadi: kam surib — sig'sa arabchasi ham ekranda qoladi; tarjima ekrandan baland bo'lsa — uning boshi tepaga.
+       «Таржима» o'chiq (tarjima ko'rinmaydi) — surilmaydi. Chaqiruvchi — pastdagi UZT bloki. */
+    window.uzFollow = function (ln) {
+      if (!ln) return;
+      var U = [].filter.call(ln.querySelectorAll('.tjut,.tr'), function (x) { return x.offsetHeight > 0 && x.getClientRects().length; });
+      if (!U.length) return;
+      var t = 1e9, b = -1e9; U.forEach(function (x) { var q = x.getBoundingClientRect(); t = Math.min(t, q.top); b = Math.max(b, q.bottom); });
+      var o = oyna();
+      if (t >= o.top - 2 && b <= o.bot + 2) return; /* tarjima to'liq ko'rinib turibdi */
+      sur(b - t <= o.bot - o.top && t >= o.top - 2 ? b - o.bot + 4 : t - o.top - 4);
     };
   }
   /* abzasning bo'sh joyi bosilsa — o'sha gap boshidan o'qiladi (11.11.2026, foydalanuvchi) */
@@ -408,6 +430,27 @@
     });
     if (on) { if (au.readyState >= 1) setTimeout(function () { swap('l', false); }, 0); else au.addEventListener('loadedmetadata', function () { setTimeout(function () { swap('l', false); }, 0); }, { once: true }); }
     paint();
+    /* 18.12.2026: gapning o'zbekcha qismi o'qila boshlasa — ekran o'sha gap tarjimasiga (window.uzFollow). O'zbekcha qism = ЎЗ faylida gap arabchasi
+       tugagandan keyingi gap boshlanguncha. Dars sahifasidagi follow() shartlari bilan bir xil: foydalanuvchi o'zi sursa (uScr) 2,5 s kutiladi,
+       bitta so'z/gap tinglanayotganda (stopAt, takrorsiz) surilmaydi. Har gapda bir marta. */
+    (function () {
+      var uL = -1;
+      function qaysi(t) {
+        for (var i = 0; i < LN.length; i++) {
+          var x = LN[i], n = LN[i + 1];
+          if (t > x.b + UZT.o[x.l] + 0.15 && (!n || t < n.a + UZT.o[n.l] - 0.1)) return x.l;
+        }
+        return -1;
+      }
+      au.addEventListener('timeupdate', function () {
+        var l = cur === 'l' && !au.paused ? qaysi(au.currentTime) : -1;
+        if (l < 0) { uL = -1; return; }
+        if (l === uL || !window.uzFollow) return;
+        if ('uScr' in window && Date.now() - window.uScr < 2500) return;
+        try { if (stopAt !== null && !(loopL >= 0)) return; } catch (e) {}
+        uL = l; window.uzFollow(document.querySelectorAll('#tx .ln')[l]);
+      });
+    })();
     /* 07.11.2026: ЎЗ rejimida o'zbekcha tarjima o'qilayotganda unga mos arabcha so'zlar yonadi (arabcha o'qilganda o'zbekcha yonganidek).
        UZT.w = {qator: [[o'zbekcha so'z boshlari (ЎЗ fayli vaqtida)], oxiri]}; so'z -> uning .ts bo'lagi -> data-w dagi arabcha so'zlar */
     if (UZT.w) (function () {

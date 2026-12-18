@@ -8,7 +8,7 @@ N = int(sys.argv[1]); R = os.environ.get('R', '/home/user/arab-tili'); S = os.pa
 J = json.load(open(HERE + '/l%d.json' % N))
 LF = [f for f in os.listdir(R) if re.match(r'l%d-[0-9a-f]{8}\.mp3$' % N, f)][0]
 UZ = {m[0]: (m[2], m[3]) for m in J['m'] if m[1] == 'uz'}
-SAY = {8: {2: 'Ha, bu shajara. Bu paygʻambarning, sollallohu alayhi va sallam, oilasi.'}, 96: {14: 'Allohga omonatsiz!'},
+SAY = {102: {5: 'Bu, elektron pochta.'}, 8: {2: 'Ha, bu shajara. Bu paygʻambarning, sollallohu alayhi va sallam, oilasi.'}, 96: {14: 'Allohga omonatsiz!'},
        97: {29: 'Shuningdek, u dunyodagi oltinchi til boʻlib,', 30: 'Ikki yuz milliondan koʻproq arab shu tilda gaplashadi,', 31: 'Bir milliarddan koʻproq musulmonlar ibodatlarini shu tilda ado etadilar.'},
        90: {5: 'Firma oʻn ta muhandisga ehtiyoj sezadi, ammo ishlash uchun yuz ta muhandis ariza topshirgan boʻlib, ularning aksari ulkan tajribalarga ega.',
             6: 'Oʻzingga mos ishni topasan, Alloh xohlasa.',

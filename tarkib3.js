@@ -170,17 +170,19 @@
   /* ---------- IRB qatorini tahlil: tur va rang ---------- */
   var TYP = /^(жамъ вови — муттасил замир|муттасил замир|мунфасил замир|ажратиш \(фасл\) замири|муаннас учун исм ишора|исм ишора|исм мавсул|исм истифҳом|истифҳом исми|лафзи жалола|исм шарт|шарт исми)\s+бўлиб,?\s*(у\s+)?/;
   function seg0(u) { return String(u).replace(/«[^»]*»|\([^)]*\)/g, function (m) { return m.replace(/,/g, '\u0001') }).split(/,\s*/)[0].replace(/\u0001/g, ',') }   /* «…» va (…) ichidagi vergul bo'lmaydi (23.11.2026: «юринглар, тезланглар») */
+  function hn(u) { return String(u).replace(/^таъкид, насб ва масдар ҳарфи/, 'таъкид ва насб ва масдар ҳарфи') }   /* 91/16 أَنَّ (18.12.2026) */
   function isHarf(u) {
-    var f = seg0(u);
-    if (/бўлиб/.test(f)) return false;
+    var f = seg0(hn(u));
+    if (/бўлиб/.test(bez(f))) return false;
     return /ҳарфи|ҳарф(\s|$|\()|^нафий$|^нафий\s|^(ت муаннаслик|ن сақловчи|сақловчи ҳарф|ا фарқлаш|و ишбоъ|вовул)/.test(f);
   }
   function isFsuf(u) { return /^(ت муаннаслик|таънис ҳарфи|ن сақловчи|сақловчи ҳарф|ا фарқлаш|و ишбоъ)/.test(u) }
+  function bez(f) { return f.replace(/«[^»]*»|\([^)]*\)/g, '') }   /* qavs / «» ichidagi izoh («… бўлиб қолди») — turni belgilamaydi (18.12.2026) */
   function rowK(u) {
     var f = seg0(u);
     if (isHarf(u)) return 'h';
     if (/замир бўлиб|замири/.test(f)) return 'z';
-    if (!/бўлиб/.test(f) && /феъл/.test(f)) return 'f';
+    if (!/бўлиб/.test(bez(f)) && /феъл/.test(bez(f))) return 'f';
     return 'n';
   }
   function roleOf(u) { var f = seg0(u), m = f.match(TYP); var r = m ? f.slice(m[0].length) : f; return r.replace(/^(лафзи жалола\s+бўлиб\s+)?музоф\s+бўлиб\s+/, '') }
@@ -198,13 +200,16 @@
     if (/фасл|ажратиш/.test(r)) return '0';
     return '?';
   }
+  /* inna / kana sherigi harf: «таъкид ҳарфи», «таъкид ва масдар ҳарфи», «истидрок ҳарфи» (لَكِنَّ — tashdidli) ham (18.12.2026) */
+  function knRow(x) { return harfC(x.u) == 'cz' || (/^(таъкид|истидрок)/.test(hn(x.u)) && /نَّ/.test(x.t)) }
   function harfC(u) {
+    u = hn(u);
     if (/жар ҳарфи/.test(u)) return 'jh';
-    if (/ўхшатиш|истидрок ва насб|таъкид ва насб|орзу|умид|инкор қилиш ҳарфи|жинсни/.test(u)) return 'cz';
+    if (/ўхшатиш|истидрок ва насб|таъкид ва насб|орзу|умид|инкор қилиш ҳарфи|зотни инкор|лил жинс|жинсни/.test(u)) return 'cz';
     if (/насб|жазм|наҳий|тақиқ/.test(u)) return 'cd';
     return '0';
   }
-  function naqis(u) { return /ноқис|бошлаш феъли|яқинлик феъли|афъол|كَانَ нинг шакли|синглиси/.test(u) }
+  function naqis(u) { return /ноқис|бошлаш феъли|яқинлик феъли|афъолуш шуруъ|كَانَ нинг шакли|синглиси/.test(u) }   /* «афъоли хамса» — noqis emas (18.12.2026) */
   var CVC = { m: 'cm', x: 'cx', f: 'cf', o: 'co', b: 'cb', j: 'cj', h: 'cn', '-': 'cn', '>': 'jh' };
   function holC(j) { return j == 'J' ? 'cj' : j == 'N' ? 'cn' : '' }
 
@@ -238,13 +243,14 @@
         if (r) {
           w.role = roleOf(r.u);
           if (r.k == 'f') { w.isF = true; w.mc = naqis(r.u) ? 'cz' : 'cf'; var y = r.u.match(/(?:жоиз|вожиб) ҳолдаги (\S+) мустатир замир[^,]*,?\s*(.*)/); if (y) { w.yz = y[1]; w.yzc = /исми|мубтадо/.test(y[2]) ? 'cm' : 'co' } }
-          else if (r.k == 'h') { w.harf = true; w.mc = harfC(r.u); }
+          else if (r.k == 'h') { w.harf = true; w.mc = knRow(r) ? 'cz' : harfC(r.u); }
           else {
             var c = roleC(w.role), cv = CV[k];
             if (c == '?') c = (cv && CVC[cv]) || holC(w.j) || '0';
             w.mc = c;
           }
         } else w.mc = (CV[k] && CVC[CV[k]]) || holC(w.j) || '0';
+        if (w.mc != 'cz' && rows.some(function (x) { return x.k == 'h' && knRow(x) })) { w.knh = true; if (w.mc == '0') w.mc = 'cz' }   /* وَإِنَّ، وَلَا (jins) — ramkasi kana / inna rangida */   /* so'z ichida inna / kana sherigi (وَإِنَّ، لَكِنَّهَا) */
         WD[k] = w; LW[L][i] = w;
       });
       /* tobe' (sifat, ma'tuf, badal, ta'kid) — ergashgan so'z rangida */
@@ -465,33 +471,58 @@
       if (!segs.length || a0 < row.length) segs.push([a0, row.length - 1]);
       segs.forEach(function (sg) {
         var W = row.slice(sg[0], sg[1] + 1).filter(Boolean);
-        var kn = W.filter(function (w) { return w.mc == 'cz' })[0];
-        var mb = W.filter(function (w) { return w.mc == 'cm' && !w.tob && !w.fr })[0];
-        var xb = W.filter(function (w) { return (w.mc == 'cx' && !w.tob) || (w.fr && w.fr.c == 'cx') })[0];
-        var gm = GH.filter(function (g) { return g.L == L && g.kind == 'm' && g.i >= sg[0] && g.i <= sg[1] })[0];
-        var xs = xb ? (xb.fr ? [frEls(xb.fr)[0]] : [xb.e]) : [];
-        var ky = kn && kn.yz && kn.yzc == 'cm' ? kn.e.querySelector('.t3y') : null;
-        var ms = mb ? [mb.e] : gm ? [gm.e] : ky ? [ky] : [];
-        if (kn && (ms.length || xs.length)) {
-          /* kana / inna va sheriklari: undan ikki ip — ismiga va xabariga (18.11.2026, foydalanuvchi) */
+        /* kana / inna va sheriklari — gapdagi HAR biri (so'z ichidagisi ham: وَإِنَّ، لَكِنَّهَا، لِأَنَّهُ): ismi va xabari faqat undan KEYIN,
+           keyingi kana / inna gacha; kana / inna dan oldingi mubtado — o'zining xabari (18.12.2026, foydalanuvchi: 102/3 «السَّبَبُ أَنَّ فَوَائِدَ …»
+           — ip السَّبَبُ ga borardi: «bunday bo'lmasin to'zat hammasini»; docs/tarkib-korinishi.md «Kana / inna ipi») */
+        var kns = W.filter(function (w) { return w.mc == 'cz' || w.knh }), knE = kns.map(function (w) { return w.e }), txK = [];
+        kns.slice().reverse().forEach(function (kn) {
+          var nx = kns[kns.indexOf(kn) + 1], lim = nx ? nx.i : 1e9;
+          var self = kn.knh && kn.mc == 'cm' && /нинг исми/.test(kn.role);   /* ismi shu so'zning o'zida (لَكِنَّهَا، لِأَنَّنِي) */
+          var mb = self ? null : W.filter(function (w) { return w.mc == 'cm' && !w.tob && (!w.fr || w.fr === kn.fr) && w.i > kn.i && w.i < lim })[0];   /* kana / inna bilan bir ramkada (мақули қавл) — ham */
+          var gm = self || mb ? null : GH.filter(function (g) { return g.L == L && g.kind == 'm' && g.i > kn.i && g.i < lim && g.i <= sg[1] })[0];
+          var ky = !self && !mb && !gm && kn.yz && kn.yzc == 'cm' ? kn.e.querySelector('.t3y') : null;
+          var lm = W.filter(function (w) { return w.i > kn.i && w.i < lim && w !== mb && w.mc == 'cm' && !w.tob && /^мубтадо/.test(w.role) })[0], lx = lm ? lm.i : lim;   /* keyingi mubtado — o'z xabari bilan (92/3 لَكِنَّكَ تَعْمَلُ … وَرَاتِبُكَ جَيِّدٌ) */
+          var xb = W.filter(function (w) { return w.i > kn.i && ((w.mc == 'cx' && !w.tob && w.i < lx) || (w.fr && w.fr.c == 'cx' && w.fr.a > kn.i && (w.fr.a < lx || w.fr.a == lim))) })[0];
+          var xf = !!(xb && xb.fr && xb.fr.a > kn.i);   /* xabar — butun ramka (jumla / shibhi jumla) */
+          var xs = xb ? (xf ? [frEls(xb.fr)[0]] : [xb.e]) : [];
+          if (!xs.length) { var fv = W.filter(function (w) { return w.isF && w.mc != 'cz' && w.i > kn.i && w.i < lx })[0]; if (fv) xs = [fv.e] }   /* xabar — fe'l jumla (fe'lning o'z ipi qoladi) */
+          if (!xs.length && nx) { var pv = row[nx.i - 1]; xs = [pv && pv.i > kn.i && pv.mc == 'cd' ? pv.e : nx.e] }   /* xabar — keyingi kana / inna jumlasi (أَنْ يَكُونَ — masdar) */
+          var x2 = xb ? W.filter(function (w) { return w.i > xb.i && w.i < lx && /нинг иккинчи хабари/.test(w.role) })[0] : null;
+          var ms = mb ? [mb.e] : gm ? [gm.e] : ky ? [ky] : [];
+          if (!ms.length && !xs.length) return;
           var kt = [], kl = [];
           if (ms.length) { kt.push(ms[0]); kl.push('исми') }
-          if (xs.length) { kt.push(xs[0]); kl.push('хабари') }
+          if (xs.length) { kt.push(xs[0]); kl.push(x2 ? '1-хабари' : 'хабари') }
+          if (x2) { kt.push(x2.e); kl.push('2-хабари') }
           var kr = { src: [kn.e], tg: kt, tl: kl, tgf: true, lab: '' };
-          set(kn.k, kr); if (mb) set(mb.k, kr); if (gm) gm.rel = kr;
-          if (xb) (xb.fr ? grpWords(L, xb.fr.a, xb.fr.b) : [xb]).forEach(function (w) { set(w.k, kr) });
-          if (xb && xb.fr && xb.fr.gh && !xb.fr.gh.rel) xb.fr.gh.rel = kr;
-        }
-        else if (ms.length && xs.length) {
-          var pr = { src: ms, tg: xs, tl: ['хабар'], tgf: true, lab: 'мубтадо' };
-          if (mb) set(mb.k, pr); if (gm) gm.rel = pr;
-          (xb.fr ? grpWords(L, xb.fr.a, xb.fr.b) : [xb]).forEach(function (w) { set(w.k, pr) });
-          if (xb.fr && xb.fr.gh && !xb.fr.gh.rel) xb.fr.gh.rel = pr;
+          set(kn.k, kr); if (mb) set(mb.k, kr); if (x2) set(x2.k, kr); if (gm && !gm.rel) gm.rel = kr;
+          if (xb) (xf ? grpWords(L, xb.fr.a, xb.fr.b) : [xb]).forEach(function (w) { set(w.k, kr) });
+          if (xf && xb.fr.gh && !xb.fr.gh.rel) xb.fr.gh.rel = kr;
+          txK = txK.concat(xs);
+        });
+        if (kns.length) {
+          /* kana / inna dan oldingi mubtado (orada xabar yo'q): xabari — kana / inna jumlasi (أَنَّ — masdar), ip kana / inna ga */
+          var k0 = kns[0];
+          var mb0 = W.filter(function (w) { return w.mc == 'cm' && !w.tob && !w.fr && w.i < k0.i && /мубтадо/.test(w.role) && !RELS[w.k] })[0];
+          if (mb0 && !W.some(function (w) { return w.i > mb0.i && w.i < k0.i && ((w.mc == 'cx' && !w.tob) || (w.fr && w.fr.c == 'cx')) }))
+            set(mb0.k, { src: [mb0.e], tg: [k0.e], tl: ['хабар'], tgf: true, lab: 'мубтадо' });
+        } else {
+          var mb = W.filter(function (w) { return w.mc == 'cm' && !w.tob && !w.fr })[0];
+          var xb = W.filter(function (w) { return (w.mc == 'cx' && !w.tob) || (w.fr && w.fr.c == 'cx') })[0];
+          var gm = GH.filter(function (g) { return g.L == L && g.kind == 'm' && g.i >= sg[0] && g.i <= sg[1] })[0];
+          var xs = xb ? (xb.fr ? [frEls(xb.fr)[0]] : [xb.e]) : [];
+          var ms = mb ? [mb.e] : gm ? [gm.e] : [];
+          if (ms.length && xs.length) {
+            var pr = { src: ms, tg: xs, tl: ['хабар'], tgf: true, lab: 'мубтадо' };
+            if (mb) set(mb.k, pr); if (gm) gm.rel = pr;
+            (xb.fr ? grpWords(L, xb.fr.a, xb.fr.b) : [xb]).forEach(function (w) { set(w.k, pr) });
+            if (xb.fr && xb.fr.gh && !xb.fr.gh.rel) xb.fr.gh.rel = pr;
+          }
         }
         /* bitta bo'lakda bir nechta mubtado–xabar (atf qilingan jumlalar, 19.11.2026): har juftlik o'z ipi bilan.
            Avval xabar izohidagi «X нинг хабари» bo'yicha, bo'lmasa — tartib bo'yicha (sonlari teng bo'lsa) */
         {
-          var tx0 = kn && (ms.length || xs.length) ? xs : (ms.length && xs.length ? xs : []);
+          var tx0 = kns.length ? txK : (ms.length && xs.length ? xs : []);
           var mbs = W.filter(function (w) { return w.mc == 'cm' && !w.tob && !w.fr && !RELS[w.k] });
           var xu = [], seen = [];
           W.forEach(function (w) {
@@ -499,7 +530,7 @@
             if (w.fr) { if (seen.indexOf(w.fr) >= 0) return; seen.push(w.fr) }
             var ws2 = w.fr ? grpWords(L, w.fr.a, w.fr.b) : [w];
             var el = w.fr ? frEls(w.fr)[0] : w.e;
-            if (tx0.indexOf(el) >= 0 || ws2.some(function (o) { return RELS[o.k] && (RELS[o.k].lab == 'мубтадо' || RELS[o.k].src[0] === (kn && kn.e)) })) return;
+            if (tx0.indexOf(el) >= 0 || ws2.some(function (o) { return RELS[o.k] && (RELS[o.k].lab == 'мубтадо' || knE.indexOf(RELS[o.k].src[0]) >= 0) })) return;
             xu.push({ w: w, ws: ws2, el: el });
           });
           function pair(m, x) {
@@ -947,7 +978,7 @@
     ['KANA', 'LAYSA', 'LAKINNA', 'ANNA'].forEach(function (q) {
       if (!K[q]) return;
       K[q].slice().forEach(function (i) {
-        var w = row[i], r = w && w.mc == 'cz' && RELS[w.k]; if (!r || !r.tl) return;
+        var w = row[i], r = w && (w.mc == 'cz' || w.knh) && RELS[w.k]; if (!r || !r.tl) return;
         r.tg.forEach(function (te) {
           if (!te) return; var f = te.t3fr, ix = [];
           if (f && f.L == L) { if (f.gh) { KH[f.gh.i - .5] = f.gh; ix.push(f.gh.i - .5) } else for (var j = f.a; j <= f.b; j++) ix.push(j) }

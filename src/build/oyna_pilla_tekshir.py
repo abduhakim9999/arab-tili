@@ -174,6 +174,15 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
     for t in set(YOP.findall(m.group(1))) if m else []:
         X.append('XATO %s-dars «Маъноси»: muqobil qavs «%s…» — ЎЗ ovozi o\'qigan variant qolsin' % (n, t))
 
+# 6) «Синхрон» bo'lagi o'qilganda g'alati chiqmasin — bo'lak chegarasida «—» yo'q, «қайсики,» yo'q (18.12.2026; sinxron_tekshir.tekshir_chiziq,
+#    docs/qoidalar/tarjima.md 4 bo'laklash 2). Shu yerda — chunki bu fayl «joyla»da (tekshir_data.py) hamma darsga ishlaydi.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sinxron_tekshir import tekshir_chiziq  # noqa: E402
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    for x in tekshir_chiziq(json.load(open(f, encoding='utf-8')).get('sx', {})):
+        X.append('XATO %s-dars Синхрон %s' % (n, x))
+
 if X:
     print('\n'.join(X)); sys.exit(1)
 print("oyna = pilla: hammasi mos")

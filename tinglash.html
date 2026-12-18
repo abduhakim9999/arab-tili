@@ -163,7 +163,7 @@ function nom(){var L=LIST[li],d=DM[L.n],b=d&&BOB[d.bob],k=b?b[0]:'';
   if($('npi').getAttribute('data-k')!==k){$('npi').setAttribute('data-k',k);$('npi').innerHTML=b?'<img src="fon/'+b[0]+'.jpg" alt="">':IQ}}
 try{fetch('data/darslar.json').then(function(r){return r.ok?r.json():null}).then(function(j){if(!j||!j.s)return;DS=j.s;DS.forEach(function(d){DM[d.n]=d});nom()}).catch(function(){})}catch(e){}
 /* ГАПЛАР РЎЙХАТИ (02.12.2026; аввал катта картада битта гап турарди): M даги ҳар бўлак ўз қаторига боғланади (SR[i]) — сарлавҳа бўлаги
-   ('h') ўз қатори, қолганлари қатор калити бўйича (арабчаси, таржимаси, такрори — битта қатор). Ўқилаётган қатор ёруғ ва ўртада;
+   ('h') ўз қатори, қолганлари қатор калити бўйича (арабчаси, таржимаси, такрори — битта қатор). Ўқилаётган қатор ёруғ ва ўртада (сиғмаса — ўқилаётган қисми кўринади, 18.12.2026);
    фойдаланувчи рўйхатни ўзи сурса — 3,5 сония кутилади. Қатор босилса — ўша гапнинг бошидан ўқийди. */
 var SL=$('sl'),SR=[],CE=null,UT=0,BSM='بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
 var RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -176,7 +176,12 @@ function qur(){var L=LIST[li],h='',seen={},n=0;SR=[];
           '<div class="st-ar" lang="ar">'+esc(ln[0])+'</div>'+(ln[1]?'<div class="st-uz">'+esc(ln[1])+'</div>':'')+'</div>'}}
     SR[i]=seen[k]});
   SL.innerHTML=h;SL.className='e-ls'+(TR===L.t?' tk':'')+(O.tr?'':' notr');SL.scrollTop=0;CE=null;shown=''}
-function orta(darrov){if(!CE||(!darrov&&Date.now()-UT<3500))return;var t=Math.max(0,CE.offsetTop+CE.offsetHeight/2-SL.clientHeight*.4);
+/* 18.12.2026 (фойдаланувчи: «арабча айтиб бўлиб ўзбекчага ўтганда экран тепага кўтарилмаяпти»): қатор экранга сиғса — аввалгидек ўртада;
+   сиғмаса (узун гап) — арабча ўқилганда қатор боши, ўзбекча ўқилганда ўзбекча қисми тўлиқ кўринади. */
+function yY(el){return el.getBoundingClientRect().top-SL.getBoundingClientRect().top+SL.scrollTop}
+function orta(darrov){if(!CE||(!darrov&&Date.now()-UT<3500))return;var C=SL.clientHeight,rh=CE.offsetHeight,u=CE.classList.contains('k-uz')?CE.querySelector('.st-uz'):null,t;
+  if(rh<=C*.8)t=yY(CE)+rh/2-C*.4;else if(u&&u.offsetHeight){var ut=yY(u);t=Math.min(ut+u.offsetHeight-C+16,ut-12)}else t=yY(CE)-8;
+  t=Math.max(0,t);if(Math.abs(SL.scrollTop-t)<2)return;
   if(darrov||RM||!SL.scrollTo||Math.abs(SL.scrollTop-t)>SL.clientHeight*2)SL.scrollTop=t;else SL.scrollTo({top:t,behavior:'smooth'})}
 ['touchstart','wheel','mousedown'].forEach(function(t){SL.addEventListener(t,function(){UT=Date.now()},{passive:true})});
 addEventListener('resize',function(){orta(true)});
@@ -196,7 +201,7 @@ function show(i){var r=i<0?0:SR[i],k=i<0?'':M[i][1]==='ar2'?'ar':M[i][1],key=r+'
   if(el){el.classList.add('on');el.classList.toggle('k-ar',k==='ar');el.classList.toggle('k-uz',k==='uz')}
   CE=el;
   var n=0;if(i>=0)for(var j=0;j<=i;j++)if(M[j][1]==='ar')n++;$('stn').textContent=i>=0&&M[i][1]!=='h'?n+' / '+NI:'';
-  if(yangi)orta(i<0)}
+  orta(i<0)}
 function nextArFrom(i){for(var j=i+1;j<M.length;j++)if(M[j][1]==='ar')return j;return -1}
 function prevArFrom(i){for(var j=i-1;j>=0;j--)if(M[j][1]==='ar')return j;return -1}
 function otish(t,play){var go=function(){try{A.currentTime=t}catch(e){}};if(A.readyState>=1)go();else A.addEventListener('loadedmetadata',go,{once:true});if(play)A.play().catch(function(){})}

@@ -7,6 +7,6 @@ Oxirgi joylash: v412 · 18.12.2026 18:00 · tayyor d40bc6ec32ae95a0ffe2aff188847
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| sinxron-tartib | tayyor | 18.12.2026 18:21 | Sinxron: chiziqchasiz, har bo'lak o'zi tarjima qilinadigan (1, 2, 98–102) | src/build/sinxron/, 98.html, 99.html, 100.html, 101.html, 102.html, docs/qoidalar/tarjima.md | ochish: 101.html#g9 |
 | pleyer-belgi | tayyor | 18.12.2026 18:27 | Dars pleyeri: o'ynab turganda bosilgan so'z belgisi o'zi o'chadi; surgich/⏮⏭ tanlangan so'zni bekor qiladi | shell.js | ochish: 101.html#g9 |
+| sinxron-tartib | tayyor | 18.12.2026 18:30 | Sinxron: chiziqchasiz, har bo'lak o'zi tarjima qilinadigan (1, 2, 98–102) | src/build/sinxron/, 98.html, 99.html, 100.html, 101.html, 102.html, docs/qoidalar/tarjima.md | ochish: 101.html#g9 |
 | dars-uz-siljish | joylandi v412 | 18.12.2026 18:00 | Дарс плеери ЎЗ: o'zbekcha o'qilganda ekran tarjimaga siljiydi | shell.js | ochish: 101.html#g12 |

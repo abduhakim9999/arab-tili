@@ -251,9 +251,12 @@ def build(n, out):
                     sys.exit('voc %s: misol tarjimalari soni mos emas' % q[0])
                 e[1:] = [W(t) for t in x]
             if len(q) > 4 and isinstance(q[4], dict) and q[4].get('y'):   # y — qo'shimcha ma'no (tagida kichik; 19.12.2026, ismi tafzil 9 أَكْبَرُ): o'zbekchasi ruscha sahifaga chiqmasin
-                if not r.get('y'):
+                if 'y' not in r:
                     sys.exit('d%02d.json voc %s: «y» (qo`shimcha ma`no) tarjimasi yo`q (%s)' % (n, q[0], q[4]['y']))
-                q[4]['y'] = W(r['y'])
+                if r['y']:
+                    q[4]['y'] = W(r['y'])
+                else:
+                    del q[4]['y']   # "y": "" — ruscha asosiy ma'no o'zi qamraydi, ruscha sahifada ko'rsatilmaydi (19.12.2026)
         s = put(s, 'VOC', J(V))
 
     # --- HDR: dars boshi yozuvi

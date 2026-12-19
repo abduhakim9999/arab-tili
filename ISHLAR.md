@@ -8,4 +8,5 @@ Oxirgi joylash: v415 · 19.12.2026 15:52 · tayyor da3ab5623bb5e3ab3035e8eae9687
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | 17-dars | ishda | 19.12.2026 15:34 | 17-dars | 17.html, tinglash.html, index.html, data/ | — |
+| ismi-tafzil | ishda | 19.12.2026 16:21 | Ismi tafzil ikki ma'no: 9 أَكْبَرُ, 98 أَسْعَدُ, 101 أَشْهَرُ, 102 أَكْثَرُ (+ ruscha y) | 9.html | — |
 | lugat-102 | joylandi v415 | 19.12.2026 15:52 | فَازَ (101) va أَطْوَلُ (102) lug'at ma'nosi; lug'at qoidasi: ismi tafzil, yaqin ma'noli so'zlar | 101.html | ochish: 102.html#t2 |

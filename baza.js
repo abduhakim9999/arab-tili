@@ -296,6 +296,8 @@
       }).catch(function () { cb(false, false); });
     },
     tgUlangan: function () { return !!L('baza-tg'); },
+    /* Telegram ichidami — telegram-web-app.js yuklanishini kutmasdan (19.12.2026; reyting.html, yana.html) */
+    tgIchi: tgIchi,
     /* «Аккаунтни ўчириш» (14.11.2026; do'konlar talabi, docs/texnik.md 17): serverdagi natijalar va 30 kunlik nusxa o'chadi
        (bo'sh hujjat + yangi r — boshqa qurilmalardagi nusxa ham tozalanadi). Mahalliy kalitlarni sahifa o'zi tozalaydi.
        Telegramdan tashqarida qurilma hisobdan ham chiqadi (kod va «baza-tg» o'chadi); Telegram ichida kod qoladi — hisob Telegramning o'zi. */

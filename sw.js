@@ -41,7 +41,11 @@ self.addEventListener('install', function (e) {
           var yangi = !(H[f] && oh[f] === H[f]);
           var p = yangi ? fromNet(f) : fromOld(f).then(function (ok) { if (!ok) return fromNet(f); });
           return p.catch(function () { return fromOld(f); }).catch(function () {}).then(function () { if (yangi) { bitdi++; xabar(bitdi === jami); } });
-        })).then(function () { return c.put(HK, new Response(JSON.stringify(got), { headers: { 'Content-Type': 'application/json' } })); });
+        })).then(function () {
+          /* 19.12.2026 (foydalanuvchi: Telegram ichida ham «Telegram орқали киринг» chiqdi): telegram-web-app.js FILES da yo'q (boshqa sayt) —
+             yangi versiyada eski keshdan ko'chiriladi, aks holda yangilanishdan keyingi birinchi ochilishda internetdan kech kelardi */
+          return o ? o.match(TG).then(function (r) { if (r) return c.put(TG, r); }).catch(function () {}) : null;
+        }).then(function () { return c.put(HK, new Response(JSON.stringify(got), { headers: { 'Content-Type': 'application/json' } })); });
       });
     });
   }).then(function () { return self.skipWaiting(); }));

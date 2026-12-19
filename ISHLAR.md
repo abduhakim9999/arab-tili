@@ -7,4 +7,5 @@ Oxirgi joylash: v414 · 19.12.2026 08:52 · tayyor 802f7248c0b0742d55345c1f9aa84
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| 17-dars | ishda | 19.12.2026 15:34 | 17-dars | 17.html, tinglash.html, index.html, data/ | — |
 | tg-kirish | joylandi v414 | 19.12.2026 08:52 | Reyting va Аккаунт: Telegram ichida «киринг» chiqishi tuzatildi; Telegram skripti yangilanishda keshdan o'chmaydi | reyting.html | ochish: reyting.html |

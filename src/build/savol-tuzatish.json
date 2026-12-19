@@ -8718,15 +8718,15 @@
         "t": "v",
         "s": "Белгиланган сўз нима учун фатҳа билан?",
         "o": [
-          "Фатҳага мабний бўлгани учун",
+          "Насб қилингани учун",
           "2 сукун йўлиқмаслиги учун",
-          "Насб қилингани учун"
+          "Музоф бўлгани учун"
         ],
         "j": "2 сукун йўлиқмаслиги учун",
         "iz": "مِنَ — аслида сукунга мабний жар ҳарфи бўлгани учун кетидан келган ال нинг сукуни билан 2 сукун йўлиқмаслиги учун фатҳа қилинган, бу фатҳа эъроб аломати эмас.",
         "bq": 3,
         "qv": 3,
-        "sabab": "19.12.2026 (17-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Чуқур — nozik joy: jar harfining talaffuz harakati (kitob 2-bo'lim talaffuz izohi; 71, 72-dars مِنَ qolipi); «Фатҳага мабний» va «Насб қилингани» — yolg'on (مِنْ sukunga mabniy, harf e'rob olmaydi)."
+        "sabab": "19.12.2026 (17-dars — yangi dars, boshidanoq qolip/zanjir/qavat/tarjima yo'nalishi; 23-savollar.md «Zanjir…» 9, «Таржима йўналиши»): Чуқур — nozik joy: jar harfining talaffuz harakati (kitob 2-bo'lim talaffuz izohi; 71, 72-dars مِنَ qolipi); «Насб қилингани» va «Музоф бўлгани» — yolg'on (harf e'rob olmaydi, muzof bo'lmaydi); «Фатҳага мабний» olinmadi — savol_mos.py «yarim to'g'ri» (tahlilda «фатҳа қилинган»)."
       }
     },
     "kir": {

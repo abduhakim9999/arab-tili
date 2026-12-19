@@ -152,7 +152,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
      sahifa darhol ochilsin, internet yo'q bo'lsa ham ko'rinsin */
   var SERV = null, KK = 'reyting-kesh2';   /* 24.11.2026: «2» — eski keshda 23.11 gacha qoida bilan «Сўзлар» raqamlari qolgan */
   try { var kx = JSON.parse(L(KK) || 'null'); if (kx && kx.d && kx.d.hb) SERV = kx.d; } catch (e) {}
-  var kirgan = !!(L('baza-tg') || (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData));
+  /* 19.12.2026 (foydalanuvchi: Telegram ichida ham «Telegram орқали киринг» chiqdi, hammada): telegram-web-app.js kech yuklanadi (tg.js) —
+     kirganlik uni kutmasdan ham aniqlanadi (baza.js tgIchi), skript kelgach ('tgready') yana tekshirilib, ro'yxat qayta olinadi (pastda) */
+  function kirdimi() { return !!(L('baza-tg') || (window.Baza && Baza.tgIchi && Baza.tgIchi()) || (window.Telegram && Telegram.WebApp && Telegram.WebApp.initData)); }
+  var kirgan = kirdimi();
 
   /* o'quvchining o'z natijasi — telefondagi ma'lumotdan (server ham aynan shu qoida bilan hisoblaydi) */
   function men() {
@@ -314,6 +317,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   }
   ol();
   document.addEventListener('visibilitychange', function () { if (!document.hidden) ol(); });
+  document.addEventListener('tgready', function () { if (!kirgan && kirdimi()) { kirgan = true; olT = 0; chiz(); ol(); } });   /* 19.12.2026 */
   /* ⓘ — «Баллар ва рейтинг» videosi (26.11.2026, foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi», «yaxshi variantni qil»):
      birinchi kirishda bir marta o'zi ochiladi (Vid.birMarta), oxirigacha ko'rilmaguncha ⓘ yonida sariq nuqta. Ruscha profilda va qoralama
      asosiy saytda — ⓘ yo'q (Vid.bor) */

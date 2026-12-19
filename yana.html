@@ -117,7 +117,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   function hisob() {
     var u = null, B = window.Baza;
     try { u = window.Telegram.WebApp.initDataUnsafe.user || null; } catch (e) {}
-    var kirgan = !!(u || (B && B.tgUlangan && B.tgUlangan()));
+    var kirgan = !!(u || (B && B.tgUlangan && B.tgUlangan()) || (B && B.tgIchi && B.tgIchi()));   /* tgIchi — Telegram skripti kech kelsa ham (19.12.2026) */
     $('hr').hidden = !kirgan; $('tgk').hidden = kirgan;
     if (!kirgan) { $('hf').hidden = true; return; }
     var i = ismOl();

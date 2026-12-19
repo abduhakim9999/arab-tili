@@ -250,6 +250,10 @@ def build(n, out):
                 if len(x) != len(e) - 1:
                     sys.exit('voc %s: misol tarjimalari soni mos emas' % q[0])
                 e[1:] = [W(t) for t in x]
+            if len(q) > 4 and isinstance(q[4], dict) and q[4].get('y'):   # y — qo'shimcha ma'no (tagida kichik; 19.12.2026, ismi tafzil 9 أَكْبَرُ): o'zbekchasi ruscha sahifaga chiqmasin
+                if not r.get('y'):
+                    sys.exit('d%02d.json voc %s: «y» (qo`shimcha ma`no) tarjimasi yo`q (%s)' % (n, q[0], q[4]['y']))
+                q[4]['y'] = W(r['y'])
         s = put(s, 'VOC', J(V))
 
     # --- HDR: dars boshi yozuvi

@@ -1,0 +1,802 @@
+{
+"words": [
+{
+"text": "أنواع",
+"type": "word",
+"start": 2.26,
+"end": 2.82
+},
+{
+"text": "الترويح.",
+"type": "word",
+"start": 2.88,
+"end": 3.74
+},
+{
+"text": "يمارس",
+"type": "word",
+"start": 5.24,
+"end": 5.7
+},
+{
+"text": "الناس",
+"type": "word",
+"start": 5.74,
+"end": 6.22
+},
+{
+"text": "بعض",
+"type": "word",
+"start": 6.28,
+"end": 6.6
+},
+{
+"text": "الأنشطة",
+"type": "word",
+"start": 6.62,
+"end": 7.46
+},
+{
+"text": "للترويح",
+"type": "word",
+"start": 7.5,
+"end": 8.22
+},
+{
+"text": "عن",
+"type": "word",
+"start": 8.38,
+"end": 8.5
+},
+{
+"text": "النفس.",
+"type": "word",
+"start": 8.54,
+"end": 9.08
+},
+{
+"text": "ويطلب",
+"type": "word",
+"start": 10.0,
+"end": 10.46
+},
+{
+"text": "الناس",
+"type": "word",
+"start": 10.46,
+"end": 10.82
+},
+{
+"text": "الترويح",
+"type": "word",
+"start": 10.88,
+"end": 11.58
+},
+{
+"text": "بعد",
+"type": "word",
+"start": 11.64,
+"end": 12.0
+},
+{
+"text": "عناء",
+"type": "word",
+"start": 12.06,
+"end": 12.38
+},
+{
+"text": "العمل",
+"type": "word",
+"start": 12.48,
+"end": 13.1
+},
+{
+"text": "أو",
+"type": "word",
+"start": 13.2,
+"end": 13.3
+},
+{
+"text": "الدراسة.",
+"type": "word",
+"start": 13.34,
+"end": 14.0
+},
+{
+"text": "فالعامل",
+"type": "word",
+"start": 15.18,
+"end": 15.74
+},
+{
+"text": "الذي",
+"type": "word",
+"start": 15.76,
+"end": 16.12
+},
+{
+"text": "يعمل",
+"type": "word",
+"start": 16.2,
+"end": 16.6
+},
+{
+"text": "كثيرًا",
+"type": "word",
+"start": 16.76,
+"end": 17.3
+},
+{
+"text": "يحتاج",
+"type": "word",
+"start": 17.82,
+"end": 18.46
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 18.54,
+"end": 18.68
+},
+{
+"text": "الترويح،",
+"type": "word",
+"start": 18.72,
+"end": 19.44
+},
+{
+"text": "والطالب",
+"type": "word",
+"start": 20.12,
+"end": 20.74
+},
+{
+"text": "الذي",
+"type": "word",
+"start": 20.78,
+"end": 21.16
+},
+{
+"text": "يدرس",
+"type": "word",
+"start": 21.24,
+"end": 21.78
+},
+{
+"text": "كثيرًا",
+"type": "word",
+"start": 21.84,
+"end": 22.78
+},
+{
+"text": "يحتاج",
+"type": "word",
+"start": 22.86,
+"end": 23.58
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 23.68,
+"end": 23.82
+},
+{
+"text": "الترويح.",
+"type": "word",
+"start": 23.86,
+"end": 24.58
+},
+{
+"text": "والترويح",
+"type": "word",
+"start": 25.36,
+"end": 26.26
+},
+{
+"text": "مفيد",
+"type": "word",
+"start": 26.34,
+"end": 26.92
+},
+{
+"text": "للعقل",
+"type": "word",
+"start": 26.98,
+"end": 27.6
+},
+{
+"text": "والجسم.",
+"type": "word",
+"start": 27.66,
+"end": 28.4
+},
+{
+"text": "وليس",
+"type": "word",
+"start": 29.3,
+"end": 29.66
+},
+{
+"text": "الهدف",
+"type": "word",
+"start": 29.66,
+"end": 30.24
+},
+{
+"text": "من",
+"type": "word",
+"start": 30.32,
+"end": 30.44
+},
+{
+"text": "الترويح",
+"type": "word",
+"start": 30.48,
+"end": 31.1
+},
+{
+"text": "قتل",
+"type": "word",
+"start": 31.32,
+"end": 31.6
+},
+{
+"text": "الوقت،",
+"type": "word",
+"start": 31.66,
+"end": 32.22
+},
+{
+"text": "وإنما",
+"type": "word",
+"start": 32.74,
+"end": 33.16
+},
+{
+"text": "الهدف",
+"type": "word",
+"start": 33.2,
+"end": 33.74
+},
+{
+"text": "قضاء",
+"type": "word",
+"start": 33.82,
+"end": 34.36
+},
+{
+"text": "الوقت",
+"type": "word",
+"start": 34.38,
+"end": 34.9
+},
+{
+"text": "في",
+"type": "word",
+"start": 34.98,
+"end": 35.22
+},
+{
+"text": "أنشطة",
+"type": "word",
+"start": 35.32,
+"end": 35.96
+},
+{
+"text": "مفيدة.",
+"type": "word",
+"start": 36.14,
+"end": 36.72
+},
+{
+"text": "للترويح",
+"type": "word",
+"start": 37.94,
+"end": 38.56
+},
+{
+"text": "صور",
+"type": "word",
+"start": 38.76,
+"end": 39.0
+},
+{
+"text": "كثيرة",
+"type": "word",
+"start": 39.26,
+"end": 39.86
+},
+{
+"text": "منها",
+"type": "word",
+"start": 39.98,
+"end": 40.38
+},
+{
+"text": "القراءة،",
+"type": "word",
+"start": 41.12,
+"end": 42.02
+},
+{
+"text": "وممارسة",
+"type": "word",
+"start": 42.54,
+"end": 43.42
+},
+{
+"text": "الرياضة،",
+"type": "word",
+"start": 43.5,
+"end": 44.22
+},
+{
+"text": "والسفر،",
+"type": "word",
+"start": 44.52,
+"end": 45.16
+},
+{
+"text": "وقضاء",
+"type": "word",
+"start": 45.84,
+"end": 46.4
+},
+{
+"text": "الوقت",
+"type": "word",
+"start": 46.54,
+"end": 47.02
+},
+{
+"text": "في",
+"type": "word",
+"start": 47.08,
+"end": 47.16
+},
+{
+"text": "الحديقة",
+"type": "word",
+"start": 47.2,
+"end": 47.84
+},
+{
+"text": "أو",
+"type": "word",
+"start": 48.4,
+"end": 48.6
+},
+{
+"text": "على",
+"type": "word",
+"start": 48.66,
+"end": 48.86
+},
+{
+"text": "الشاطئ،",
+"type": "word",
+"start": 48.86,
+"end": 49.46
+},
+{
+"text": "وألعاب",
+"type": "word",
+"start": 49.98,
+"end": 50.78
+},
+{
+"text": "الحاسوب،",
+"type": "word",
+"start": 50.82,
+"end": 51.64
+},
+{
+"text": "وإقامة",
+"type": "word",
+"start": 52.04,
+"end": 52.86
+},
+{
+"text": "المخيمات،",
+"type": "word",
+"start": 52.9,
+"end": 53.94
+},
+{
+"text": "وصيد",
+"type": "word",
+"start": 54.26,
+"end": 54.78
+},
+{
+"text": "السمك،",
+"type": "word",
+"start": 54.86,
+"end": 55.38
+},
+{
+"text": "وزيارة",
+"type": "word",
+"start": 55.9,
+"end": 56.64
+},
+{
+"text": "المتاحف.",
+"type": "word",
+"start": 56.66,
+"end": 57.48
+},
+{
+"text": "يفضل",
+"type": "word",
+"start": 58.88,
+"end": 59.44
+},
+{
+"text": "كثير",
+"type": "word",
+"start": 59.52,
+"end": 60.06
+},
+{
+"text": "من",
+"type": "word",
+"start": 60.14,
+"end": 60.26
+},
+{
+"text": "الناس",
+"type": "word",
+"start": 60.32,
+"end": 60.8
+},
+{
+"text": "القراءة",
+"type": "word",
+"start": 60.82,
+"end": 61.56
+},
+{
+"text": "ففيها",
+"type": "word",
+"start": 62.24,
+"end": 62.7
+},
+{
+"text": "فائدة",
+"type": "word",
+"start": 62.8,
+"end": 63.36
+},
+{
+"text": "ومتعة،",
+"type": "word",
+"start": 63.56,
+"end": 64.08
+},
+{
+"text": "فالإنسان",
+"type": "word",
+"start": 64.8,
+"end": 65.64
+},
+{
+"text": "يروِّح",
+"type": "word",
+"start": 65.74,
+"end": 66.24
+},
+{
+"text": "عن",
+"type": "word",
+"start": 66.4,
+"end": 66.5
+},
+{
+"text": "نفسه",
+"type": "word",
+"start": 66.54,
+"end": 67.1
+},
+{
+"text": "بقراءة",
+"type": "word",
+"start": 67.18,
+"end": 67.94
+},
+{
+"text": "القصص",
+"type": "word",
+"start": 67.98,
+"end": 68.6
+},
+{
+"text": "والشعر",
+"type": "word",
+"start": 68.66,
+"end": 69.24
+},
+{
+"text": "والكتب",
+"type": "word",
+"start": 69.3,
+"end": 69.9
+},
+{
+"text": "المفيدة.",
+"type": "word",
+"start": 69.92,
+"end": 70.64
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 71.7,
+"end": 71.96
+},
+{
+"text": "الترويح",
+"type": "word",
+"start": 72.0,
+"end": 72.64
+},
+{
+"text": "المفيد",
+"type": "word",
+"start": 72.76,
+"end": 73.44
+},
+{
+"text": "ممارسة",
+"type": "word",
+"start": 73.52,
+"end": 74.2
+},
+{
+"text": "الرياضة",
+"type": "word",
+"start": 74.28,
+"end": 74.94
+},
+{
+"text": "لأن",
+"type": "word",
+"start": 75.7,
+"end": 76.08
+},
+{
+"text": "الإسلام",
+"type": "word",
+"start": 76.12,
+"end": 76.74
+},
+{
+"text": "يدعو",
+"type": "word",
+"start": 76.82,
+"end": 77.36
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 77.46,
+"end": 77.6
+},
+{
+"text": "القوة.",
+"type": "word",
+"start": 77.64,
+"end": 78.26
+},
+{
+"text": "قال",
+"type": "word",
+"start": 79.26,
+"end": 79.42
+},
+{
+"text": "الرسول",
+"type": "word",
+"start": 79.48,
+"end": 80.0
+},
+{
+"text": "صلى",
+"type": "word",
+"start": 80.08,
+"end": 80.3
+},
+{
+"text": "الله",
+"type": "word",
+"start": 80.34,
+"end": 80.66
+},
+{
+"text": "عليه",
+"type": "word",
+"start": 80.76,
+"end": 81.16
+},
+{
+"text": "وسلم",
+"type": "word",
+"start": 81.22,
+"end": 81.86
+},
+{
+"text": "المؤمن",
+"type": "word",
+"start": 82.78,
+"end": 83.66
+},
+{
+"text": "القوي",
+"type": "word",
+"start": 83.7,
+"end": 84.4
+},
+{
+"text": "خير",
+"type": "word",
+"start": 84.52,
+"end": 84.92
+},
+{
+"text": "وأحب",
+"type": "word",
+"start": 85.16,
+"end": 85.96
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 86.08,
+"end": 86.24
+},
+{
+"text": "الله",
+"type": "word",
+"start": 86.28,
+"end": 86.8
+},
+{
+"text": "من",
+"type": "word",
+"start": 86.86,
+"end": 87.08
+},
+{
+"text": "المؤمن",
+"type": "word",
+"start": 87.1,
+"end": 87.7
+},
+{
+"text": "الضعيف",
+"type": "word",
+"start": 87.74,
+"end": 88.56
+},
+{
+"text": "وفي",
+"type": "word",
+"start": 89.24,
+"end": 89.72
+},
+{
+"text": "كل",
+"type": "word",
+"start": 89.78,
+"end": 90.32
+},
+{
+"text": "خير.",
+"type": "word",
+"start": 90.42,
+"end": 90.9
+},
+{
+"text": "وكان",
+"type": "word",
+"start": 91.74,
+"end": 92.16
+},
+{
+"text": "المسلمون",
+"type": "word",
+"start": 92.2,
+"end": 93.04
+},
+{
+"text": "يمارسون",
+"type": "word",
+"start": 93.12,
+"end": 93.88
+},
+{
+"text": "الرياضة.",
+"type": "word",
+"start": 94.0,
+"end": 94.54
+},
+{
+"text": "قال",
+"type": "word",
+"start": 95.28,
+"end": 95.54
+},
+{
+"text": "عمر",
+"type": "word",
+"start": 95.6,
+"end": 95.84
+},
+{
+"text": "بن",
+"type": "word",
+"start": 95.96,
+"end": 96.12
+},
+{
+"text": "الخطاب",
+"type": "word",
+"start": 96.14,
+"end": 96.68
+},
+{
+"text": "رضي",
+"type": "word",
+"start": 96.88,
+"end": 97.16
+},
+{
+"text": "الله",
+"type": "word",
+"start": 97.26,
+"end": 97.6
+},
+{
+"text": "عنه",
+"type": "word",
+"start": 97.68,
+"end": 97.92
+},
+{
+"text": "علموا",
+"type": "word",
+"start": 98.52,
+"end": 99.1
+},
+{
+"text": "أولادكم",
+"type": "word",
+"start": 99.18,
+"end": 99.92
+},
+{
+"text": "السباحة",
+"type": "word",
+"start": 99.98,
+"end": 100.84
+},
+{
+"text": "والرماية",
+"type": "word",
+"start": 100.94,
+"end": 101.86
+},
+{
+"text": "وركوب",
+"type": "word",
+"start": 102.14,
+"end": 102.82
+},
+{
+"text": "الخيل.",
+"type": "word",
+"start": 102.82,
+"end": 103.44
+}
+]
+}

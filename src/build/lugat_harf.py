@@ -11,10 +11,10 @@ import json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 B = os.path.join(ROOT, 'src', 'build')
-DARSLAR = list(range(1, 13)) + [15] + list(range(70, 75)) + list(range(90, 101)) + [102]   # 18.12.2026: 102; 03.12.2026: 100; 01.12.2026: 15 (أَوْ — kitob yozuvi)
+DARSLAR = list(range(1, 13)) + [15] + list(range(70, 76)) + list(range(90, 101)) + [102]   # 20.12.2026: 75; 18.12.2026: 102; 03.12.2026: 100; 01.12.2026: 15 (أَوْ — kitob yozuvi)
 M = {k: v for k, v in json.load(open(os.path.join(B, 'harf_manolar.json'), encoding='utf-8')).items() if not k.startswith('_')}
 TAXALLUS = {'وَ ...': ('وَ..', 3)}                      # ҳол вови — alohida yozuv, umumiy kartaning 4-ma'nosi
-HM = {(98, '2294'): 1, (71, '1546'): 1, (91, '2113.71'): 4}                                   # (dars, kn): ma'no raqami — avtomat topilmasa yoki xato bo'lsa («демак (натижа)»)
+HM = {(98, '2294'): 1, (71, '1546'): 1, (91, '2113.71'): 4, (75, '1690.27'): 2, (75, '1683'): 2}                                   # (dars, kn): ma'no raqami — avtomat topilmasa yoki xato bo'lsa («демак (натижа)»)
 
 
 # Har ma'no — takrorda alohida karta (27.11.2026, foydalanuvchi: «har bir ma'nosini bilish uchun alohida saqlab eslab qolish kerak
@@ -22,6 +22,7 @@ HM = {(98, '2294'): 1, (71, '1546'): 1, (91, '2113.71'): 4}                     
 # kartaga; bosh karta — o'z ma'nosi), keyingi uchrashlari — `ay` bilan o'shanga. Kartadagi gap (VOC[4].kg) — harf o'rni, oldingi bo'lagi
 # bilan ({…} — harfning o'zi); ajrat.py: matnning bitta qatorida topilsa dars gapi (ruschasi ham), topilmasa [arabcha, tarjima].
 KARTA = {
+    (75, '1683'): ['الضَّعِيفِ، {وَ}فِي كُلٍّ خَيْرٌ.', ''],
     (1, '7'): ['{وَ}عَلَيْكُمُ السَّلَامُ.', ''],
     (1, '23'): ['بِخَيْرٍ {وَ}الْحَمْدُ لِلَّهِ.', ''],
     (1, '26'): ['بِخَيْرٍ وَالْحَمْدُ لِلَّهِ. {وَ}كَيْفَ حَالُكَ أَنْتَ؟', ''],

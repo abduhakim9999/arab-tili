@@ -7,4 +7,5 @@ Oxirgi joylash: v417 · 19.12.2026 21:18 · tayyor ef8c7007a0d6c7421f5f1c67d9025
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| 75-dars | ishda | 20.12.2026 21:00 | 75-dars | 75.html, tinglash.html, index.html, data/ | — |
 | yaqin-mano | joylandi v417 | 19.12.2026 21:18 | Yaqin ma'noli so'zlar — takror kartasida ikki to'g'ri javobli variant chiqmasin (hamma darslar) | data/ | ochish: 91.html#t2 |

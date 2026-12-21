@@ -7,5 +7,5 @@ Oxirgi joylash: v418 · 21.12.2026 00:08 · tayyor 221a26584cf37fb183eec4977049b
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| lugat-kelishik | ishda | 21.12.2026 19:55 | Lug'at: mavsul/ishora ma'nosidan gapdagi kelishik va vazifa olib tashlandi (99 الَّذِينَ, 98 مَا, 90 ذَلِكَ) | 90.html | ochish: 99.html#t2 |
+| lugat-kelishik | tayyor | 21.12.2026 19:59 | Lug'at: mavsul/ishora ma'nosidan gapdagi kelishik va vazifa olib tashlandi (99 الَّذِينَ, 98 مَا, 90 ذَلِكَ) | 90.html | ochish: 99.html#t2 |
 | 75-dars | joylandi v418 | 21.12.2026 00:08 | 75-dars | 75.html, tinglash.html, index.html, data/ | ochish: 75.html |

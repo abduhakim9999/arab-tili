@@ -487,6 +487,12 @@
     return null;
   }
   var GU = false, TASH = 0;                    /* GU — tarixda oyna holati bor; TASH — o'zimiz qilgan history.back() (popstate e'tiborsiz) */
+  /* 22.12.2026 (ish/lugat-joy; foydalanuvchi: «lug'atda bilamanni bosgandan keyin … qatorni boshiga qaytib qolyapti»): «orqaga» tarixi
+     qaytarilganda (o'zimiz yoki telefon «orqaga» tugmasi) brauzer sahifani oyna OCHILGAN paytdagi joyiga qaytarar edi (popstate'dan keyin,
+     tarixdagi saqlangan joy). takror.html da «Биламан» savoli ochilganda sahifa tepaga chiqadi — yopilgach ro'yxat boshiga tushib qolardi,
+     o'quvchi keyin barmoq bilan sursa ham. Endi popstate'dan keyin sahifa kod qo'ygan joyda qoladi (brauzer tiklagan joy ustidan) */
+  function joyQol(y) { if (y == null) return; var f = function () { if (Math.abs(window.pageYOffset - y) > 1) window.scrollTo(0, y); }; if (window.requestAnimationFrame) requestAnimationFrame(f); setTimeout(f, 0); }
+  var TASH_Y = null;
   /* 08.12.2026: sahifa oyna ochiq paytda o'zi qayta yuklansa (yangi versiya), tarixdagi {orqa:1} holat qoladi, GU esa yo'qolardi — telefon
      «orqaga» tugmasi oynani (takror.html mashg'ulotini) yopmay, bir bosish «yo'qolib», keyingisi sahifadan chiqarardi. Endi holat tanib olinadi:
      oyna ochiq bo'lsa «orqaga» uni yopadi, yopiq bo'lsa ortiqcha holat birinchi bosishda olib tashlanadi (tekshir()). */
@@ -494,17 +500,17 @@
   function tekshir() {
     var o = ochiqOyna(false);
     if (o && !GU) { try { history.pushState({ orqa: 1 }, ''); GU = true; } catch (e) {} }
-    else if (!o && GU && history.state && history.state.orqa) { GU = false; TASH++; history.back(); }
+    else if (!o && GU && history.state && history.state.orqa) { GU = false; TASH++; TASH_Y = window.pageYOffset; history.back(); }
     if (W && !HOME) try { if (ochiqOyna(true)) W.BackButton.show(); else W.BackButton.hide(); } catch (e) {}   /* bosh sahifada «‹» faqat oyna ochiqda */
   }
   ['click', 'pointerup', 'touchend', 'keyup'].forEach(function (t) {
     document.addEventListener(t, function () { setTimeout(tekshir, 0); setTimeout(tekshir, 450); }, true);
   });
   addEventListener('popstate', function () {
-    if (TASH) { TASH--; return; }
+    if (TASH) { TASH--; joyQol(TASH_Y); TASH_Y = null; return; }
     if (!GU || (history.state && history.state.orqa)) return;   /* ustidagi boshqa holat (yo'riqnoma) olindi — bizniki joyida */
     GU = false;
-    var o = ochiqOyna(false); if (o) o.yop(o.e);
+    var o = ochiqOyna(false); if (o) { o.yop(o.e); joyQol(window.pageYOffset); }   /* oyna yopilgach kod qo'ygan joy (takror.html — ro'yxatdagi o'rni) */
     setTimeout(tekshir, 0);
   });
   function orqa() {

@@ -128,7 +128,7 @@ def topics(li, wi, w):
     if 'зотни' in txt or (w['s'] == 'исми' and v == 'بُدَّ'): t.append('LANAFI')
     if 'أَنَّ' in v: t.append('ANNA')
     if '2 сукун' in txt and w['c'] == 'Z': t.append('JAZMK')
-    if w['c'] == 'Z' or v == 'لَمْ': t.append('JAZM' if 'JAZM' in qt else 'JAZMK')
+    if (w['c'] == 'Z' and 'NAHY' not in t) or v == 'لَمْ': t.append('JAZM' if 'JAZM' in qt else 'JAZMK')   # наҳийда NAHY kartasi yetarli (JAZM kartasi لَمْ haqida)
     if 'амр' in txt: t += ['AMR'] + (['JAZMK'] if '2 сукун' in txt else [])
     if 'виқоя' in txt: t.append('WIQ')
     if 'муқаддар замма' in txt: t.append('MUQ')

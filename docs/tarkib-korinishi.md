@@ -1,6 +1,6 @@
 # Tarkib ko'rinishi
 
-Qaror: 16–17.11.2026, foydalanuvchi bilan chatda, rasm-namunalar asosida. Holat: **hamma darslarda, saytda** — «Нур ут-толиб» (`tarkib3.js`, 12-bo'lim; 19.11.2026 dan, ruscha — 23.11.2026 dan) va fiqh 1–4 (`fN.html` ichida, 8-bo'lim). Faqat shu ko'rinish: «Эски / Янги» tugmasi 18.11.2026 da olib tashlandi, eski (tarkib2) quti va legenda yashirin. Belgilarda 4 guruh bo'lsa — 2 qator (`.lg-gs.lg4`). Bu fayl — yagona manba (grammatika qoidalari — grammatika faylida, bu yerda faqat *qanday ko'rsatilishi*).
+Qaror: 16–17.11.2026, foydalanuvchi bilan chatda, rasm-namunalar asosida. Holat: **hamma darslarda, saytda** — «Нур ут-толиб» (`tarkib3.js`, 12-bo'lim; 19.11.2026 dan, ruscha — 23.11.2026 dan) va fiqh 1–4 (`fN.html` ichida, 8-bo'lim). Faqat shu ko'rinish: «Эски / Янги» tugmasi 18.11.2026 da olib tashlandi, eski (tarkib2) quti va legenda yashirin. Belgilarda 4 guruh bo'lsa — 2 qator (`.lg-gs.lg4`). Rang yoki belgi o'zgarsa — `yoriqnoma.html` «Таркиб ва ранглар» va «?» oynasi (`shell.js`) ham yangilanadi. Bu fayl — yagona manba (grammatika qoidalari — grammatika faylida, bu yerda faqat *qanday ko'rsatilishi*).
 
 ## 1. Tamoyil
 - **Rang — so'zning vazifasi yoki holati oilasi; to'q rang — uni o'zgartirgan harf; ramka — asosiy bo'lak o'rnida kelgan bo'lak.**

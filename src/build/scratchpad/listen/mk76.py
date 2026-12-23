@@ -52,7 +52,7 @@ VB, VA, VE = json.load(open(S + '/hdr/hcfg.json'))[str(N)]
 hb_ = cut(HDR, T + '/hb_.wav', 0, VB, g_h); hd = cut(HDR, T + '/hd.wav', VA, dur(HDR), g_h)
 hru = uzp(HERE + '/b76/H76uz.mp3', T + '/hr.wav')
 s05, s08 = sil(T + '/s05.wav', 0.5), sil(T + '/s08.wav', 0.8)
-HT = [('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', ''), ('اَلدَّرْسُ الْخَامِسُ وَالسَّبْعُونَ', '76-дарс')]
+HT = [('بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ', ''), ('اَلدَّرْسُ السَّادِسُ وَالسَّبْعُونَ', '76-дарс')]
 HEAD = [(hb_, HT[0]), (s08, None), (hd, HT[1]), (s05, 'x'), (hru, 'x')]
 concat([f for f, _ in HEAD], T + '/hh.mp3'); cut(T + '/hh.mp3', T + '/hh.wav')   # Луғат yo'lagi uchun
 items = [(f, ('h', ht) if ht and ht != 'x' else ('hx' if ht == 'x' else None), 0) for f, ht in HEAD] + [(s1, None, 0)]

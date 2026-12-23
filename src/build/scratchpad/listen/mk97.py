@@ -4,7 +4,7 @@
 import os, sys, json, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from build_t import *
-R = '/home/user/arab-tili'; S = os.path.dirname(HERE)
+R = next((p for p in (os.environ.get('R'), '/home/claude/arab-tili', '/home/user/arab-tili') if p and os.path.isdir(p)), os.getcwd()); S = os.path.dirname(HERE)
 T = HERE + '/tmp97'; os.makedirs(T, exist_ok=True)
 AUD = S + '/d97/dlg97.mp3'
 HDR = S + '/hdr/h97.mp3'

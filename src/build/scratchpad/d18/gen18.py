@@ -4,15 +4,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D71 = os.path.join(HERE, '..', 'd71')
 exec(open(os.path.join(D71, 'data71.py'), encoding='utf-8').read())
 exec(open(os.path.join(HERE, '..', 'd08', 'h89.py'), encoding='utf-8').read())
-exec(open(os.path.join(HERE, 'data17.py'), encoding='utf-8').read())
-exec(open(os.path.join(HERE, 'voc17.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'data18.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'voc18.py'), encoding='utf-8').read())
 
 
 SRC = '/mnt/user-data/outputs/lesson71/index.html'
-OUTD = '/mnt/user-data/outputs/lesson17'
+OUTD = '/mnt/user-data/outputs/lesson18'
 os.makedirs(OUTD, exist_ok=True)
 s = open(SRC, encoding='utf-8').read()
-ALIGN = os.environ.get('ALIGN', os.path.join(HERE, 'c17.scribe.list.json'))  # Scribe vaqtlari (align bilan farq 0.76 s gacha — 11-qator oxiri)
+ALIGN = os.environ.get('ALIGN', os.path.join(HERE, 'c18.scribe.list.json'))  # Scribe vaqtlari (align bilan farq 0.2 s gacha)
 CUT = 0
 WSKIP = 0
 SILENT = {0}
@@ -56,7 +56,7 @@ for li, (sp, ws, tr) in enumerate(L):
         if w['o']: e['o'] = w['o']
         if w['x']: e['x'] = w['x']
         IRB['%d-%d' % (li, wi)] = e
-exec(open(os.path.join(HERE, 'jm17.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'jm18.py'), encoding='utf-8').read())
 apply_jm(IRB)
 s = rep_json(s, 'IRB', IRB)
 # ЖУМЛА bloki: tarkib ichida, so'zlardan keyin
@@ -69,7 +69,7 @@ s = s.replace(_c, '.jmb{margin-top:8px;padding:8px 10px;border-radius:10px;backg
 
 s = rep_json(s, 'OVK', {})
 
-exec(open(os.path.join(HERE, 'gt17.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'gt18.py'), encoding='utf-8').read())
 s = rep_json(s, 'GT', GT)
 
 qt = get_json(s, 'QT')
@@ -120,7 +120,7 @@ def topics(li, wi, w):
     v = w['v']
     if 'ноқис' in txt or 'нинг исми' in w['r'] or w['s'] in ('исми', 'хабари'): t.append('SHURU' if 'бошлаш' in txt else 'KANA')
     if 'фасл' in txt: t.append('FASL')
-    if 'наҳий' in txt: t.append('NAHY')
+    if 'наҳий' in txt or 'наҳй' in txt: t.append('NAHY')
     if 'зоида' in txt: t.append('ZAID')
     if 'жамъ музаккар солим' in txt: t.append('JMSM')
     if 'афъоли хамса' in txt: t.append('AF5')
@@ -209,7 +209,7 @@ s = rep_json(s, 'TM', TM)
 def shift(d, k):
     sh = lambda x: '%d-%s' % (int(x.split('-')[0]) + k, x.split('-')[1])
     return {sh(a): ([sh(v[0])] + v[1:] if isinstance(v, list) and isinstance(v[0], str) and '-' in v[0] and v[0][0].isdigit() else v) for a, v in d.items()}
-exec(open(os.path.join(HERE, 'quiz17.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'quiz18.py'), encoding='utf-8').read())
 s = rep_json(s, 'TRK', TRK)
 
 i = s.find('var QOV='); j = s.find('};', i) + 2
@@ -217,12 +217,12 @@ s = s[:i] + 'var QOV=' + J(QOV) + ';' + s[j:]
 
 # ---- sarlavha, audio, kalit ----
 assert s.count('71-дарс: Зайнаб ва Марям дугонадир') == 2
-s = s.replace('71-дарс: Зайнаб ва Марям дугонадир', '17-дарс: Стюардесса ва йўловчи аёл')
-b64 = base64.b64encode(open(os.path.join(HERE, 'dlg17.mp3'), 'rb').read()).decode()
+s = s.replace('71-дарс: Зайнаб ва Марям дугонадир', '18-дарс: Эр ва хотин')
+b64 = base64.b64encode(open(os.path.join(HERE, 'dlg18.mp3'), 'rb').read()).decode()
 s, nsub = re.subn(r'src="data:audio/mpeg;base64,[A-Za-z0-9+/=]+"', 'src="data:audio/mpeg;base64,' + b64 + '"', s)
 assert nsub == 1, nsub
 s = s.replace('ًا', 'اً')
 assert s.count('var K="dars71-holat"') == 1
-s = s.replace('var K="dars71-holat"', 'var K="dars17-holat"')
+s = s.replace('var K="dars71-holat"', 'var K="dars18-holat"')
 open(os.path.join(OUTD, 'index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'QMP', len(QMP), 'TRK', len(TRK), 'words', sum(len(ws) for _, ws, _ in L))

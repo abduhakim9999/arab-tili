@@ -7,6 +7,7 @@ Oxirgi joylash: v419 · 23.12.2026 11:57 · tayyor 8f4e1f355533940cb7e7fccf1cd59
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| tarkib-ovoz2 | ishda | 23.12.2026 12:51 | Таркиб ovozi: raqam/qavs «أَوْ»i, kirillcha tur, eskirgan o'zbekcha izohlar | tinglash.html | — |
 | qator-soz | tayyor | 23.12.2026 12:22 | Таркиб: bitta so'z butun qatorni olmasin — qatorlar hisoblab bo'linadi, «Таржима» o'chiqda so'zlar zich (hamma darslar) | tarkib3.js, tarjima3.js | ochish: 102.html#g13 |
 | tarkib-av | tayyor | 23.12.2026 12:38 | Таркиб ovozidagi ortiqcha «أَوْ» (19 dars) | tinglash.html | ochish: tinglash.html?d=17 |
 | lugat-kelishik | joylandi v419 | 23.12.2026 11:57 | Lug'at: mavsul/ishora ma'nosidan gapdagi kelishik va vazifa olib tashlandi (99 الَّذِينَ, 98 مَا, 90 ذَلِكَ) | 90.html | ochish: 99.html#t2 |

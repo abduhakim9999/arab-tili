@@ -53,7 +53,7 @@ Qilingan qismi — `docs/texnik.md` 14 (ma'lumot fayllari, «Такрорлаш�
 
 ## 7. Yo'riqnoma ko'rsatmalari (o'ynatkich — `docs/texnik/20-yoriqnoma.md`)
 - Qilindi, saytda: har bo'limda ⓘ va ovozli ko'rsatma — «Бош саҳифа», «Дарс матни», «Дарс луғати», «Эшитиш», «Грамматика», «Яна», «Сўзлар ва поғоналар», «Такрорлаш», «Луғат», «Эъроб»; videolar — «Сўз йўли», «Баллар ва рейтинг».
-- Qolgani: «Дарс матни» ko'rsatmasining «Таркиб» qadamlari (ekranlar eski ko'rinishda, bitta gap ovozi — `docs/texnik/20-yoriqnoma.md` 23.12.2026). Ixtiyoriy: shu ekranlardan Telegram kanal uchun mp4.
+- Ixtiyoriy: shu ekranlardan Telegram kanal uchun mp4.
 
 ## Kerak emas deb topilgan (Claude yaxshiroq)
 - Harakat qo'yish (Mishkal, libtashkeel, Sadeed), tahlil (CAMeL Tools, I3rab), bepul ovoz (Habibi, ArTST).

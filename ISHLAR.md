@@ -7,6 +7,7 @@ Oxirgi joylash: v420 · 23.12.2026 14:33 · tayyor 9519752b453afb7063accc0fe49a3
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| 76-dars | ishda | 23.12.2026 14:44 | 76-dars | 76.html, tinglash.html, index.html, data/ | — |
 | qator-soz | joylandi v420 | 23.12.2026 14:33 | Таркиб: bitta so'z butun qatorni olmasin — qatorlar hisoblab bo'linadi, «Таржима» o'chiqda so'zlar zich (hamma darslar) | tarkib3.js, tarjima3.js | ochish: 102.html#g13 |
 | tarkib-av | joylandi v420 | 23.12.2026 14:33 | Таркиб ovozidagi ortiqcha «أَوْ» (19 dars) | tinglash.html | ochish: tinglash.html?d=17 |
 | tarkib-ovoz2 | joylandi v420 | 23.12.2026 14:33 | Таркиб ovozi: raqam/qavs «أَوْ»i, kirillcha tur, eskirgan o'zbekcha izohlar | tinglash.html | ochish: tinglash.html?d=10 |

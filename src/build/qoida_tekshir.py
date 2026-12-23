@@ -9,9 +9,11 @@ Qidiradi: docs/**/*.md (tarix.md dan tashqari), CLAUDE.md, src/build/README.md, 
 yangi-dars va joyla — maket kabi yangi skill tekshiruvdan chetda qolardi; foydalanuvchi: «kop skillham zarar chunki yangilik qilgan
 paytim eskiligicha qolib ketadi skillda») va argumentdagi fayllar (masalan konspekt nusxasi). Qaysi skillar ko'rilgani — oxirida yoziladi.
 Tarix yozuvi — qatorda «eskirgan», «bekor», «endi», «ilgari», «olib tashlandi», «o'rniga», «eski nom», «gacha nomi», «nomi o'zgardi», «eski nusxa» bo'lsa yoki qator «- 2026-11-28:» kabi sana bilan boshlansa — sanalmaydi.
+23.12.2026: eskirgan HOLAT ham — hujjatda «hali joylanmagan» / «joylani kutadi» deyilgan, lekin yonidagi `tayyor-…` / `ish/…` tarmog'i
+allaqachon saytda (src/build/joylangan.txt, docs/tarix.md «saytda» yoki ish-belgi tarmog'idagi ISHLAR.md «joylandi vN») bo'lsa — «HOLAT ESKI» (docs/yangi/ dan tashqari).
 Topilsa — chiqish kodi 1.
 """
-import glob, os, re, sys
+import glob, os, re, subprocess, sys
 
 R = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 TARIX = re.compile(r"eskirgan|bekor|\bendi\b|ilgari|olib tashlandi|o'rniga|eski nom|gacha nomi|nomi o'zgardi|eski nusxa", re.I)   # «→» sanalmaydi: qoida matnida ham ishlatiladi (28.11.2026)
@@ -50,14 +52,49 @@ def skillar():
     return out
 
 
+KUTADI = re.compile(r"joylanmagan|«joyla»\s?(ni )?kut|joylash(ni)? kut")
+TARMOQ = re.compile(r"`((?:ish/|tayyor-)[\w-]+)`")
+
+
+def saytda():
+    """Saytga chiqqan tarmoq nomlari («ish/…», «tayyor-…»)."""
+    out = set()
+    try:
+        out |= {q.split()[0] for q in open(os.path.join(R, 'src/build/joylangan.txt'), encoding='utf-8') if q.strip() and q[0] != '#'}
+    except OSError:
+        pass
+    try:   # docs/tarix.md: «(…; `ish/nom`, **saytda** — …)» — ISHLAR.md eski ishlarni saqlamaydi
+        out |= set(re.findall(r'`((?:ish/|tayyor-)[\w-]+)`[^`\n]{0,4}\*\*saytda', open(os.path.join(R, 'docs/tarix.md'), encoding='utf-8').read()))
+    except OSError:
+        pass
+    p = subprocess.run(['git', '-C', R, 'show', 'refs/remotes/origin/ish-belgi:ISHLAR.md'], capture_output=True, text=True)
+    out |= {'ish/' + m for m in re.findall(r'^\| ([\w-]+) \| joylandi', p.stdout, re.M)}
+    return out
+
+
+def holat(p, sayt):
+    """«kutadi» so'zidan oldingi eng yaqin tarmoq (200 belgi ichida) saytda bo'lsa — eskirgan holat."""
+    for n, line in enumerate(open(p, encoding='utf-8', errors='replace'), 1):
+        for m in KUTADI.finditer(line):
+            t = TARMOQ.findall(line[max(0, m.start() - 200):m.start()])
+            if t and t[-1] in sayt:
+                yield n, t[-1]
+
+
 def main():
-    rl, top = royxat(), 0
+    rl, top, sayt = royxat(), 0, saytda()
     for p in fayllar(sys.argv[1:]):
         for n, line in enumerate(open(p, encoding='utf-8', errors='replace'), 1):
             for ibora, rx, joy in rl:
                 if rx.search(line) and not TARIX.search(line) and not SANA.match(line):
                     top += 1
                     print('TOPILDI: %s:%d  «%s» → %s' % (os.path.relpath(p, R) if p.startswith(R) else p, n, ibora, joy))
+    for p in fayllar(sys.argv[1:]):
+        if not p.startswith(R) or '/docs/yangi/' in p:
+            continue
+        for n, t in holat(p, sayt):
+            top += 1
+            print("HOLAT ESKI: %s:%d  «%s» saytda, matnda esa «joylanmagan» deyilgan" % (os.path.relpath(p, R), n, t))
     print('skillar: ' + (', '.join(os.path.basename(os.path.dirname(p)) for p in skillar()) or "yo'q (sessiyada skill nusxasi yo'q)"))
     print('eskirgan ibora: %d ta' % top if top else 'eskirgan ibora topilmadi')
     sys.exit(1 if top else 0)

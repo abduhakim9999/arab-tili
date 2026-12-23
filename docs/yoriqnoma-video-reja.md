@@ -7,17 +7,17 @@
 | № | Video | Nimani tushuntiradi | ⓘ joyi | Bosqich | Holat |
 |---|---|---|---|---|---|
 | 1 | Танишув | ilova nima beradi; 5 bo'lim; kundalik tartib: dars → dars «Эъроб»i → har kuni «Бугунги машқ» | birinchi kirish; «Йўриқнома» | 2 | — |
-| 2 | Дарсни ўқиш | «Матн»: so'zni bosish (shu so'zdan o'qiydi), bosib turish (so'z oynasi), «Таржима», «Ҳаракат», pleyer, «ЎЗ», tezlik | dars sahifasi | 2 | — |
-| 3 | Таркиб ва ранглар | «Таркиб»: ranglar va ramkalar, so'z oynasidagi e'rob, «Қоидалар» qutisi | dars sahifasi («Таркиб») | 3 | — |
-| 4 | Дарс «Эъроб»и ва «Боб якуни» | savol turlari, 80%, keyingi dars ochilishi, so'zlar «Машқ»ga tushishi, +100 ball; «Хатолар устида ишлаш», bob imtihoni (26.11.2026 dan; oldin yorliq nomi «Машқ» edi) | dars «Эъроб» yorlig'i | 2 | — |
-| 5 | «Машқ» қандай ишлайди | «Бугунги машқ» (26.11.2026 dan faqat so'z), ikki tomonli karta, «Кўрсатиш», «Билдим / Билмадим», «Луғат» belgilari | «Машқ» ⓘ | 1 | — |
-| 6 | Сўз йўли | so'z 4 pog'onadan qanday o'tadi | «Машқ» ⓘ | 1 | saytda (v335); 27.11.2026 yangilandi (`tayyor-yoriqnoma-ovoz`): «Эъроб», «Бугунги машқ» — k2, k3a, k4 qayta ovoz |
-| 7 | Баллар ва рейтинг | nimaga qancha ball, 🔥 seriya, «Ҳафта» va «Сўзлар» | «Рейтинг» ⓘ va «Машқ»dagi «🔥 N кун» | 1 | ovozsiz qoralama tayyor (26.11.2026) — `docs/ball-video.md`, `src/video/ball/` |
-| 8 | Эшитиш | «Матн / Луғат / Таркиб» yo'laklari, sozlash, oflayn | «Эшитиш» | keyin | pleyer qayta qilingach (`docs/grammatika-pleyer-reja.md`) |
-| 9 | Грамматика | «Сарф», «Наҳв», «Татбиқ» | «Грамматика» | keyin | «Татбиқ» davom etyapti |
-| 10 | Созламалар ва аккаунт | Telegram orqali kirish, natijalar saqlanishi, til, ko'rinish, kunlik so'zlar soni | «Яна» / «Созламалар» | 3 | — |
+| 2 | Дарсни ўқиш | «Матн»: so'zni bosish (shu so'zdan o'qiydi), bosib turish (so'z oynasi), «Таржима», «Ҳаракат», pleyer, «ЎЗ», tezlik | dars sahifasi | 2 | ovozli ko'rsatma bor (`matn`, saytda) — video shart emas |
+| 3 | Таркиб ва ранглар | «Таркиб»: ranglar va ramkalar, so'z oynasidagi e'rob, «Қоидалар» qutisi | dars sahifasi («Таркиб») | 3 | qisman — `matn` ko'rsatmasi; matni `yoriqnoma.html` da |
+| 4 | Дарс «Эъроб»и ва «Боб якуни» | savol turlari, 80%, keyingi dars ochilishi, so'zlar «Машқ»ga tushishi, +100 ball; «Хатолар устида ишлаш», bob imtihoni (26.11.2026 dan; oldin yorliq nomi «Машқ» edi) | dars «Эъроб» yorlig'i | 2 | ovozli ko'rsatma bor (`erob`, saytda) |
+| 5 | «Машқ» қандай ишлайди | «Бугунги машқ» (26.11.2026 dan faqat so'z), ikki tomonli karta, «Кўрсатиш», «Билдим / Билмадим», «Луғат» belgilari | «Машқ» ⓘ | 1 | ovozli ko'rsatmalar bor (`takror`, `lugat`, saytda) |
+| 6 | Сўз йўли | so'z 4 pog'onadan qanday o'tadi | «Машқ» ⓘ | 1 | saytda (oxirgi yangilanish — 08.12.2026) |
+| 7 | Баллар ва рейтинг | nimaga qancha ball, 🔥 seriya, «Ҳафта» va «Сўзлар» | «Рейтинг» ⓘ va «Машқ»dagi «🔥 N кун» | 1 | saytda, ovozi bilan (oxirgi yangilanish — 08.12.2026) |
+| 8 | Эшитиш | «Матн / Луғат / Таркиб» yo'laklari, sozlash, oflayn | «Эшитиш» | keyin | ovozli ko'rsatma bor (`esh`, saytda); pleyer qayta qilinsa — yangilanadi |
+| 9 | Грамматика | «Сарф», «Наҳв», «Татбиқ» | «Грамматика» | keyin | ovozli ko'rsatma bor (`gram`, saytda) |
+| 10 | Созламалар ва аккаунт | Telegram orqali kirish, natijalar saqlanishi, til, ko'rinish, kunlik so'zlar soni | «Яна» / «Созламалар» | 3 | ovozli ko'rsatma bor (`yana`, saytda) |
 
-**Navbat:** 1-bosqich — 7, 5, 6 (yangi ball qoidasi 30.11.2026 dushanbadan; «Машқ» 26.11.2026 da o'zgardi). 2-bosqich — 1, 2, 4. 3-bosqich — 3, 10. 8 va 9 — bo'limlari tinchigach (hozir olinsa, tez eskiradi).
+**Navbat (23.12.2026):** 30.11.2026 dan har bo'limning o'z ovozli ko'rsatmasi bor (`docs/texnik/20-yoriqnoma.md`), shuning uchun alohida video faqat «Танишув» uchun qoldi — foydalanuvchi aytganda.
 
 ## 2. Ko'rinish va yasash usuli
 

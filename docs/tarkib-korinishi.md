@@ -1,6 +1,6 @@
-# Tarkib ko'rinishi — yangi tizim (sinov)
+# Tarkib ko'rinishi
 
-Qaror: 16–17.11.2026, foydalanuvchi bilan chatda, rasm-namunalar asosida. Holat: **fiqh 1 va 2-darsda sinov**; **«Нур ут-толиб» 97-darsida sinov** (18.11.2026, `tarkib3.js`, 12-bo'lim) (2-dars — 16.11, 1-dars — 18.11.2026), faqat yangi ko'rinish («Эски / Янги» tugmasi 18.11.2026 da olib tashlandi, foydalanuvchi; eski kod qoldi, `V=1`); belgilarda 4 guruh bo'lsa — 2 qator (`.lg-gs.lg4`); boshqa darslarda eski ko'rinish. Bu fayl — yagona manba (grammatika qoidalari — grammatika faylida, bu yerda faqat *qanday ko'rsatilishi*).
+Qaror: 16–17.11.2026, foydalanuvchi bilan chatda, rasm-namunalar asosida. Holat: **hamma darslarda, saytda** — «Нур ут-толиб» (`tarkib3.js`, 12-bo'lim; 19.11.2026 dan, ruscha — 23.11.2026 dan) va fiqh 1–4 (`fN.html` ichida, 8-bo'lim). Faqat shu ko'rinish: «Эски / Янги» tugmasi 18.11.2026 da olib tashlandi, eski (tarkib2) quti va legenda yashirin. Belgilarda 4 guruh bo'lsa — 2 qator (`.lg-gs.lg4`). Bu fayl — yagona manba (grammatika qoidalari — grammatika faylida, bu yerda faqat *qanday ko'rsatilishi*).
 
 ## 1. Tamoyil
 - **Rang — so'zning vazifasi yoki holati oilasi; to'q rang — uni o'zgartirgan harf; ramka — asosiy bo'lak o'rnida kelgan bo'lak.**
@@ -34,7 +34,7 @@ Qaror: 16–17.11.2026, foydalanuvchi bilan chatda, rasm-namunalar asosida. Hola
 - Zanna — oddiy fe'l rangida, maf'ullari to'q yashil. Ismi foil fe'ldek amal qilsa — maf'uli to'q yashil.
 - Fe'lning o'z holati (marfu', mansub, majzum) — oynada. Harflar (atf, so'roq…) qora.
 
-## 4. Ramka (matnda doim)
+## 4. Ramka (fiqhda matnda doim; «Нур ут-толиб»da 18.11.2026 dan faqat bosganda — 12-bo'lim)
 - Bo'lakning so'zlari rangi uning gapdagi o'rnini ko'rsatmasa, u o'sha o'rin rangidagi ramkaga olinadi:
   - jar-majrur yoki zarf xabar bo'lsa — qizil; noibi foil bo'lsa — binafsha;
   - jumla xabar bo'lsa — qizil (ism fe'l/kanadan oldin kelsa ham);
@@ -116,11 +116,10 @@ Rangli fon (tutash / nuqtali / uzuq, ichma-ich, «ulab»); doimiy chiziq yoki yo
 `docs/tarkib-korinishi/oila-*.png` — joriy tartib, 52 misol, 7 guruh (gap asosi, nosixlar, mansublar, majrur va tobe'lar, fe'l nasbi va jazmi, ichki jumlalar, boshqalar). Qolgan rasmlar (`yakun-*`, `asosiy-ranglar`, `yechim-uch-qavat`, `oraga-soz-tushganda`) — rad etilgan oldingi variantlar.
 
 ## 10. Navbatda
-1. Fe'lli matnda (arab tili darsi) sinash: yashirin zamir, fe'l harflari, ramkalar.
-2. Rang ajratishi sust odamlar uchun tekshiruv; feruza/ko'k va to'q jigarrang/jigarrang farqi.
-3. Sinovdan keyin «Эски / Янги» tugmasini olib tashlab, bitta ko'rinish qoldirish.
-4. **Boshlandi (18.11.2026): 97-darsda sinov — 12-bo'lim.** **Ma'qullandi (18.11.2026, foydalanuvchi):** avval fiqh (keyingi darslar; fiqh 1 — qilindi, 18.11), keyin «Нур ут-толиб» darslari — shu sinovdagi hamma qoida va yangilik: ranglar va ramka (3–5), «Қоидалар» qutisi, mahzuf, «Ҳозирги жой» (6), so'z oynasi (6а), belgilar + ⓘ + yig'ish (6б); ko'rsatma — keyin video bilan, strelka va «мубтадо/хабар» (5).
-5. So'z oynasi (6а) boshqa darslarga: arab tili darslarida `IRB` dan ZT ni avtomat yasash (qo'lda emas).
+1. Rang ajratishi sust odamlar uchun tekshiruv; feruza/ko'k va to'q jigarrang/jigarrang farqi.
+2. Fiqh (`f2` kodi) ga «Нур ут-толиб»dagi keyingi yangiliklar — foydalanuvchi so'rasa (`CLAUDE.md` «Qilinmay qolganlar»).
+
+Bajarilgani (23.12.2026 tekshiruvi): fe'lli matn, «Эски / Янги» tugmasi, 97-darsdan hamma darslarga o'tkazish, so'z oynasi — hammasi saytda.
 
 ## 11. Sinov tarixi (fiqh 2)
 - 16.11: 7 rang → matnda 5 asosiy rang, qolgani bosganda (2–5).

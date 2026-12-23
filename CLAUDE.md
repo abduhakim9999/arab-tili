@@ -15,7 +15,7 @@ Claude Code bu faylni har sessiyada o'zi o'qiydi. Bu yerda faqat asosiy qoidalar
 | `docs/kana-video-reja.md`, `docs/soz-yoli-video.md` | Kana video turkumi rejasi; «Сўз йўли» video matni (24.11.2026 da claude.ai loyihasidan ko'chdi) | video ishida |
 | `docs/mavzular-hisobi.md` | **Mavzular hisobi** — «Татбиқ» sahifalari va grammatika videolari birga, dars bo'yicha: qaysi mavzu qaysi darsga ko'chgan, va'dalar, nima qolgan (23.11.2026 dan; videolarniki `docs/kana-video-reja.md` 1a dan ko'chirildi) | Татбиқ darsi va video ishidan oldin va keyin |
 | `docs/qoidalar/` | **Qoidalar — har tur o'z joyida** (27.11.2026): `README.md` — qaysi qoida qayerda (grammatika, lug'at, tarkib, savollar, ovoz…) va **«Qaror yozish tartibi»** (28.11.2026: bitta joyga → eski iborani `eskirgan.txt` ga → `python3 src/build/qoida_tekshir.py`); `lugat.md` — **lug'at qoidasi** (yagona manba) | hamma; ishdan oldin README va kerakli qatori |
-| `docs/tarkib-korinishi.md` | **Tarkib ko'rinishi** (yangi tizim, sinov): ranglar, bosganda chiqadiganlar, yashirin foil; namunalar | hamma; yagona manba |
+| `docs/tarkib-korinishi.md` | **Tarkib ko'rinishi** (hamma darslarda): ranglar, bosganda chiqadiganlar, yashirin foil; namunalar | hamma; yagona manba |
 | `src/video/` | **Grammatika videolari** manbasi (ovoz, sahnalar, yig'ish; `docs/texnik.md` 21); reja — `docs/kana-video-reja.md` | video ishida |
 | `CLAUDE.md` (shu fayl) | Kirish, qoidalar, xarita, darslar holati | Claude Code, repo ulangan chatlar |
 | `src/build/README.md` | Yig'ish muhitini tiklash buyruqlari | dars yasashda |

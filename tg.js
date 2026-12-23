@@ -1272,7 +1272,7 @@
   var SN = /\/sinov-[^\/]*$/.test(location.pathname);
   var R = {
     soz: { mp4: 'vsoz-d8687017.mp4', p: 'vsoz-be735e75.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:58' },   /* 08.12.2026 kech: 6-sahna — ✓ dan keyin belgi tekshiruvi savoli (`ish/yoriqnoma-belgi`) */   /* 30.11.2026: 2-sahna — «Асосий» */
-    ball: { mp4: 'vball-d16e2219.mp4', p: 'vball-c5e3f0ad.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:29',   /* 06.12.2026: tinglash har daqiqa 5, reytingda o'z ball tarkibi va o'z atrofi (6-nusxa, docs/ball-video.md) */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
+    ball: { mp4: 'vball-13344bc3.mp4', p: 'vball-385e2121.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:29',   /* 23.12.2026: tinglash har daqiqa 20 (9-nusxa); 06.12.2026: reytingda o'z ball tarkibi va o'z atrofi (6-nusxa, docs/ball-video.md) */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
       kq: SN ? 'reyting-sinov-qol' : 'reyting-qol' }
   };
   var LS = null; try { LS = window.localStorage; } catch (e) {}

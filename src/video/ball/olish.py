@@ -6,7 +6,7 @@
 O'zi vaqtinchalik server ochadi, ilovani Playwright (Chrome) bilan bosib chiqadi va yozadi:
     src/video/ball/ekran/NOM.jpg   — 390×844 ekran, 3 baravar zichlikda
     src/video/ball/ekran.js        — window.EK = {NOM: {nishon: [x, y, w, h]}}  (CSS px, ekran ichida)
-Soat 02.12.2026 19:00 (Toshkent) ga qo'yiladi — yangi ball qoidasi (30.11.2026 dan) hamma sahifada ishlaydi.
+Soat 16.12.2026 19:00 (Toshkent) ga qo'yiladi — yangi ball qoidasi (30.11.2026 dan) va tinglash bali 20 (14.12.2026 dan) hamma sahifada ishlaydi.
 Holat (jurnal) sun'iy: 'xs…' kalitli to'g'ri javoblar — ball beradi, so'z darajalariga tegmaydi.
 Ilova ko'rinishi o'zgarsa — qayta ishga tushiriladi.
 """
@@ -17,7 +17,7 @@ D = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(D, 'ekran'); os.makedirs(OUT, exist_ok=True)
 W, H, DPR = 390, 844, 3
 KH = 600                                                                        # so'z kartasi ekrani balandligi (karta va variantlar yonma-yon — videoda yirik ko'rinadi)
-T0 = datetime.datetime(2026, 12, 2, 14, 0, 0, tzinfo=datetime.timezone.utc)        # 02.12.2026 19:00 Toshkent (chorshanba)
+T0 = datetime.datetime(2026, 12, 16, 14, 0, 0, tzinfo=datetime.timezone.utc)        # 16.12.2026 19:00 Toshkent (chorshanba; tinglash bali 14.12 dan 20)
 MS = int(T0.timestamp() * 1000)
 KUN = 86400000
 RECT = """(q) => { const e = document.querySelector(q); if (!e) return null; const r = e.getBoundingClientRect();
@@ -46,6 +46,7 @@ def bosh(j=None, xulosa=None):
 
 
 def main():
+    assert os.path.exists(os.path.join(D, '..', '..', '..', 'fon', 'bob1.jpg')), 'fon/ yo`q — git sparse-checkout add fon (suratlar rasmga tushmay qoladi)'
     class Jim(http.server.SimpleHTTPRequestHandler):
         def log_message(self, *a): pass
     socketserver.ThreadingTCPServer.allow_reuse_address = True
@@ -205,7 +206,7 @@ def main():
         ol(pg, 'dx2', {'box': '.qbox', 'no': '.qo button[data-x="%d"]' % x, 'ok': '.qo button[data-x="%d"]' % k, 'res': '#qf'}, 400)
         pg.context.close()
 
-        # ---- «Эшитиш» (06.12.2026: bugun 23 daqiqa tinglangan — sarlavha yonida «+115 · 23 дақ.», #bes)
+        # ---- «Эшитиш» (06.12.2026: bugun 23 daqiqa tinglangan — sarlavha yonida «+460 · 23 дақ.», #bes)
         ej = json.dumps({'v': 1, 'j': [['xm', MS - 3000000 + i * 300000, 0, 5] for i in range(4)] + [['xm', MS - 600000, 0, 3]]})
         pg = sahifa(ej)
         pg.goto(U + 'tinglash.html?d=1'); pg.wait_for_timeout(2500)

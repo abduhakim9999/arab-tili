@@ -467,10 +467,10 @@ MAVZU = [
  # 02.12.2026: «Наҳв» kartasi → «Эъроб аломатлари» (1- va 5-qadam matni, ovozi qayta). Ruscha rejimda bo'limda faqat «Эъроб аломатлари» ishlaydi (qolgani «Тез орада») — ⓘ ham ko'rinmaydi. Ekranlar — ssenariy_gram().
  ('gram', dict(nom='Грамматика', til='uz', qadam=[
   dict(s='gr', t='hamma', a='look',
-       c='Қоидалар бир жойда: «Сарф», «Эъроб аломатлари» ва «Татбиқ» китоби',   # 02.12.2026: «Эшитиш» kartasi olindi, «Наҳв» → «Эъроб аломатлари»
-       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda uch qism bor: fe'llar ilmi «Sarf», so'z oxiri qanday o'zgarishini ko'rsatadigan "
-         "«E'rob alomatlari» jadvali va «Tatbiq» kitobi.",
-       b=[('«Sarf»', dict(t='sarf')), ("«E'rob alomatlari»", dict(t='nahv')), ('«Tatbiq» kitobi', dict(t='tb'))]),
+       c='Қоидалар бир жойда: «Сарф», «Эъроб аломатлари», «Соат» ва «Татбиқ» китоби',   # 23.12.2026: «Соат» qo'shildi; 02.12.2026: «Эшитиш» kartasi olindi, «Наҳв» → «Эъроб аломатлари»
+       v="«Grammatika» bo'limida arab tili qoidalari bir joyga jamlangan. Bu yerda to'rt qism bor: fe'llar ilmi «Sarf», so'z oxiri qanday o'zgarishini ko'rsatadigan "
+         "«E'rob alomatlari» jadvali, soatni arabcha aytishni o'rgatadigan «Soat» va «Tatbiq» kitobi.",
+       b=[('«Sarf»', dict(t='sarf')), ("«E'rob alomatlari»", dict(t='nahv')), ('«Soat»', dict(t='soat')), ('«Tatbiq» kitobi', dict(t='tb'))]),
   dict(s='gr', t='gq', a='look',
        c='Қидирувга мавзу номи ёки дарс рақамини ёзинг — «Татбиқ» дарслари чиқади',
        v="Tepadagi qidiruvga mavzu nomini yoki dars raqamini yozing. Masalan, «kalima» deb yozsangiz, «Tatbiq» kitobidagi shu mavzudagi darslar chiqadi, bosib ochasiz.",
@@ -1068,7 +1068,7 @@ def ssenariy_gram(br, U, tema, ish, til):
     # --- «Грамматика» bosh ko'rinishi va qidiruv
     pg.goto(U + 'qoidalar.html'); pg.wait_for_selector('#gvk'); pg.wait_for_timeout(1300)
     assert pg.evaluate("!document.getElementById('ghi').hidden"), 'Грамматика: ⓘ ko`rinmayapti'
-    ol('gr', {'hamma': '*.g-tl, #gvk', 'gq': '.g-sr', 'sarf': '.g-tl a[href="sarf.html"]', 'nahv': '.g-tl a[href="nahv.html"]', 'tb': '#gvk', 'gi': '#ghi'})
+    ol('gr', {'hamma': '*.g-tl, #gvk', 'gq': '.g-sr', 'sarf': '.g-tl a[href="sarf.html"]', 'nahv': '.g-tl a[href="nahv.html"]', 'soat': '.g-tl a[href="soat.html"]', 'tb': '#gvk', 'gi': '#ghi'})
     pg.fill('#gq', 'калима'); pg.wait_for_selector('#gnt .g-r')
     ol('grq', {'gq': '.g-sr', 'nt': '#gnt', 'r1': '#gnt .g-r'})
     pg.click('#gnt .g-r'); pg.wait_for_selector('.tb-nm')
@@ -1371,6 +1371,8 @@ if __name__ == '__main__':
     tillar = [a[a.index('--til') + 1]] if '--til' in a else list(TIL)
     assert all(t in TIL for t in tillar), 'til: uz yoki ru'
     assert os.path.exists('takror.html'), 'repo ildizidan ishga tushiring'
+    # 23.12.2026: qisman (sparse) klonda `fon/` bo'lmasa, ekran rasmlarida bob va kitob suratlari yo'q bo'lib chiqadi (ilgari shunday bo'lgan)
+    assert os.path.exists('fon/bob1.jpg'), 'fon/ yo`q — git sparse-checkout add fon'
     os.makedirs(ish, exist_ok=True)
     if '--ovoz-matn' in a: ovoz_matn(); sys.exit()
     if '--ovoz-qosh' in a: ovoz_qosh(a[a.index('--ovoz-qosh') + 1]); sys.exit()

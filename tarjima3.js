@@ -186,7 +186,7 @@
        كَانَ / لَيْسَ / لَا … ning xabari — bo'sh (kesimni o'zi beradi: «бўлади», «эди», «йўқ»). 12.12.2026, foydalanuvchi: «kainunga ma'no berilmagan …» → «o'zing o'ylab yaxshi yechim ber» */
     if (/хабар/.test(d)) {
       var m = d.match(/([؀-ۿً-ْٰ]+) нинг маҳзуф хабари/), x = m ? m[1].replace(/[ًٌٍَُِّْٰ]/g, '') : '';
-      if (/^(كان|[يتأن]كون|ليس|لست|[أا]صبح|صار|ظل|بات|[أا]مسى|[أا]ضحى|زال|دام|لا$)/.test(x)) return '';
+      if (/^(كان|[يتأن]كون?|ليس|لست|[أا]صبح|صار|ظل|بات|[أا]مسى|[أا]ضحى|زال|دام|لا$)/.test(x)) return '';
       var SH = { 'انا': '(-ман)', 'أنا': '(-ман)', 'نحن': '(-миз)', 'انت': '(-сан)', 'أنت': '(-сан)', 'انتم': '(-сиз)', 'أنتم': '(-сиз)' };
       return SH[x] || '(-дир)';   /* chiziqcha — alohida so'z emas, kesimga qo'shiladigan qo'shimcha; pilla o'z tagida qoladi, o'zbekcha tartib — Синхронда (16.12.2026, foydalanuvchi: «o'zini tagida turgani qolavergani yaxshi» → «ha shunday») */
     }

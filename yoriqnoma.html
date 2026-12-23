@@ -30,14 +30,16 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-app
 .ex{font-size:25px;line-height:2.1;text-align:center;direction:rtl;margin:4px 0 2px}
 .cap{font-size:13px;color:var(--mu);text-align:center;margin:0 0 6px}
 .m{color:var(--cm)}.o{color:var(--co)}.x{color:var(--cx)}.f{color:var(--cf)}.b{color:var(--cb)}.j{color:var(--cj)}.h{color:var(--ch)}.p{color:var(--tx)}
-.iz{border-bottom:2px solid currentColor;padding-bottom:6px;border-radius:0 0 12px 12px}
-.hid{border:1.5px dashed var(--co);color:var(--co);border-radius:7px;padding:0 5px;font-size:.72em}
+/* tarkib3.js ranglari (o'sha qiymatlar): mafʼulun bih, boshqa mansub, majrur, jar harfi, nasb/jazm harfi, kana/inna */
+:root{--nb:#0c6a30;--nn:#2fae5a;--nz:#db2777;--nj:#0e93b5;--nh:#0a5a70;--nd:#5c3a06}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nb:#4ddb84;--nn:#b5f0c9;--nj:#4fc6e3;--nh:#a5e6f5;--nd:#e6b866;--nz:#f472b6}}
+:root[data-theme="dark"]{--nb:#4ddb84;--nn:#b5f0c9;--nj:#4fc6e3;--nh:#a5e6f5;--nd:#e6b866;--nz:#f472b6}
+.nb{color:var(--nb)}.nj{color:var(--nj)}.nh{color:var(--nh)}.nz{color:var(--nz)}
+.rm{border:2px solid var(--cx);border-radius:9px;padding:0 7px;color:var(--nj)}
+.rg .k{flex:0 0 52px}.rg .lg{margin:0}.rg .ar{font-size:18px}
+.hid{border:1.5px dashed var(--cx);color:var(--cx);border-radius:7px;padding:0 5px;font-size:.72em}
 .lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin:2px 0 6px}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.card{display:flex;align-items:center;justify-content:center;gap:10px;direction:rtl;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:4px 10px;margin:4px auto;width:max-content;max-width:100%}
-.card .ar{font-size:21px}
-.chip{border:1px solid var(--bd);border-radius:8px;padding:0 8px;background:var(--cd)}
-.arw{font:700 16px system-ui;color:var(--tx)}
 .gt{display:inline-block;font:700 12px system-ui;color:var(--ac);background:var(--tint);border-radius:999px;padding:3px 10px}
 .cs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
 .cs div{border:1px solid var(--bd);border-radius:10px;padding:0 10px 4px;text-align:center;font-size:13px;min-width:62px}
@@ -69,7 +71,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-app
 <button class="qv" data-qol="matn"><i>▶</i><span><b>Дарс матни</b><small>Тугмалар, овоз, Таркиб ранглари ва қоидалар · 2 дақиқа</small></span></button>
 <button class="qv" data-qol="dlug"><i>▶</i><span><b>Дарс луғати</b><small>Сўз шакллари, мисоллар, «билмайман» белгиси, қидирув · 1,5 дақиқа</small></span></button>
 <button class="qv" data-qol="esh"><i>▶</i><span><b>Эшитиш</b><small>Дарс танлаш, йўлаклар, тугмалар ва созламалар · 1,5 дақиқа</small></span></button>
-<button class="qv" data-qol="gram"><i>▶</i><span><b>Грамматика</b><small>Қидирув, «Сарф», «Эъроб аломатлари» ва «Татбиқ» китоби · 2,5 дақиқа</small></span></button>
+<button class="qv" data-qol="gram"><i>▶</i><span><b>Грамматика</b><small>Қидирув, «Сарф», «Эъроб аломатлари», «Соат» ва «Татбиқ» китоби · 2,5 дақиқа</small></span></button>
 <button class="qv" data-qol="yana"><i>▶</i><span><b>Яна</b><small>Аккаунт, тил, созламалар ва натижаларни сақлаш · 2 дақиқа</small></span></button>
 <button class="qv" data-qol="soz"><i>▶</i><span><b>Сўзлар ва поғоналар</b><small>Сўз қаердан келади, қандай кўтарилади · 1 дақиқа</small></span></button>
 <button class="qv" data-qol="takror"><i>▶</i><span><b>Такрорлаш</b><small>Сўзларни ҳар куни такрорлаш · 1 дақиқа</small></span></button>
@@ -86,29 +88,27 @@ body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-app
 <li><span class="k b">Таржима</span><span class="t">ёпиқ бўлса ҳам, гапнинг таржимасини босиб кўриш мумкин</span></li>
 </ul></div>
 
+<!-- 23.12.2026: ranglar va belgilar hozirgi ko'rinish bo'yicha (docs/tarkib-korinishi.md 3–5, tarkib3.js LGT/sheet) — o'zgarsa shu yer ham yangilanadi -->
 <div class="c" id="tarkib"><h2>🎨 Таркиб ва ранглар</h2>
-<p class="t" style="margin:0 0 6px">«Таркиб» ёқилганда ҳар бир сўз ва сўз бўлаги <b>гапдаги вазифаси</b> рангида бўлади. Ранглар рўйхати экран тепасида туради.</p>
-<div class="lg">
-<span><i class="dot" style="background:var(--cm)"></i>Мубтадо, исм</span>
-<span><i class="dot" style="background:var(--co)"></i>Фоил</span>
-<span><i class="dot" style="background:var(--cx)"></i>Хабар</span>
-<span><i class="dot" style="background:var(--cf)"></i>Феъл</span>
-<span><i class="dot" style="background:var(--cb)"></i>Мафъулун биҳ</span>
-<span><i class="dot" style="background:var(--cj)"></i>Мажрур</span>
-<span><i class="dot" style="background:var(--ch)"></i>Зарф, ҳол</span>
-</div>
-<p class="n">Ҳарфлар, музофун илайҳ ва мафъулун мутлақ рангсиз. Сифат, маътуф ва бадал эргашган сўзи рангида. كَانَ ва إِنَّ нинг исми — мубтадо каби кўк, хабари — хабар каби қизил.</p>
-
-<div class="ex"><span class="p">وَ</span><span class="f">كَانَ</span><span class="p">تْ</span> <span class="iz x"><span class="p">لِ</span><span class="x">بَعْضِ</span> <span class="p">الْقَبَائِلِ</span></span> <span class="m">لَهَجَاتٌ</span> <span class="m">خَاصَّةٌ</span> <span class="p">بِ</span><span class="j">هَا</span></div>
-<p class="cap">Олд ҳарфлар (وَ، لِ، بِ) рангсиз, сўзнинг ўзи — вазифаси рангида</p>
-<ul>
-<li><span class="k"><span class="ar iz m" style="font-size:19px"><span class="m">فَرْضُ</span> <span class="p">الْوُضُوءِ</span></span></span><span class="t"><b>Изофа</b> — музоф ва музофун илайҳ остида музоф рангидаги ёй. Музофун илайҳнинг ўзи рангсиз.</span></li>
-<li><span class="k"><span class="ar" style="font-size:20px"><span class="f">أَنْزَلْ</span><span class="o">نَا</span><span class="b">هُ</span></span></span><span class="t"><b>Қўшилган замир</b> — ўз вазифаси рангида: نَا — фоил (бинафша), هُ — мафъулун биҳ (яшил).</span></li>
-<li><span class="k"><span class="ar hid" style="font-size:17px">أَنْتَ</span></span><span class="t"><b>Пунктир рамка</b> — яширин (айтилмайдиган) сўз, вазифаси рангида.</span></li>
-<li><span class="k"><span class="gt">исмийя</span></span><span class="t"><b>Гап тури</b> — исмийя ёки феълийя.</span></li>
+<p class="t" style="margin:0 0 6px">«Таркиб» ёқилганда ҳар бир сўз <b>гапдаги вазифаси</b> рангида бўлади. Рангларнинг қисқа қатори матн тепасида туради: боссангиз, тўлиқ рўйхати очилади, ундан рангни боссангиз — матнда ўша сўзлар ёнади.</p>
+<ul class="rg">
+<li><span class="k">Раф</span><span class="t lg"><span><i class="dot" style="background:var(--cm)"></i>Мубтадо</span><span><i class="dot" style="background:var(--cx)"></i>Хабар</span><span><i class="dot" style="background:var(--co)"></i>Фоил</span></span></li>
+<li><span class="k">Насб</span><span class="t lg"><span><i class="dot" style="background:var(--nb)"></i>Мафъулун биҳ</span><span><i class="dot" style="background:var(--nn)"></i>Бошқа мансублар: зарф, ҳол, мафъулун мутлақ…</span></span></li>
+<li><span class="k">Жар</span><span class="t lg"><span><i class="dot" style="background:var(--nj)"></i>Мажрур, музофун илайҳ</span><span><i class="dot" style="background:var(--nh)"></i>Жар ҳарфи</span></span></li>
+<li><span class="k">Феъл</span><span class="t lg"><span><i class="dot" style="background:var(--cf)"></i>Феъл</span><span><i class="dot" style="background:var(--nd)"></i>Насб ва жазм ҳарфи</span><span><i class="dot" style="background:var(--nz)"></i><span class="ar">كَانَ</span>, <span class="ar">إِنَّ</span> ва сингиллари</span></span></li>
 </ul>
-<div class="card"><span class="ar chip">نَزَلَ</span><span class="arw">→</span><span class="ar">بِأَيِّ لُغَةٍ</span></div>
-<p class="cap"><b>Стрелка</b> — доим боғланган сўз томонга қарайди: «بِأَيِّ لُغَةٍ» → «نَزَلَ» га мутааллиқ. Таркиб қутисида туради.</p>
+<p class="n">Сифат, маътуф ва бадал — эргашган сўзи рангида. Кана ва иннанинг исми — мубтадо каби кўк, хабари — хабар каби қизил. Бошқа ҳарфлар рангсиз.</p>
+
+<div class="ex"><span class="p">وَ</span><span class="nz">كَانَتْ</span> <span class="nh">لِ</span><span class="nj">بَعْضِ</span> <span class="nj">الْقَبَائِلِ</span> <span class="m">لَهَجَاتٌ</span> <span class="m">خَاصَّةٌ</span> <span class="nh">بِ</span><span class="nj">هَا</span></div>
+<p class="cap">Битта сўзнинг бўлаклари ҳам ўз рангида: жар ҳарфи, исм, замир</p>
+<ul>
+<li><span class="k"><span class="ar" style="font-size:20px"><span class="f">أَنْزَلْ</span><span class="o">نَا</span><span class="nb">هُ</span></span></span><span class="t"><b>Қўшилган замир</b> — ўз вазифаси рангида: бу ерда аввал фоил (бинафша), кейин мафъулун биҳ (яшил).</span></li>
+<li><span class="k"><span class="ar rm" style="font-size:18px">فِي الْبَيْتِ</span></span><span class="t"><b>Рамка ва чизиқ</b> — сўзни боссангиз чиқади: бўлак рамкага олинади, чизиқ уни боғланган сўзига улайди, номи ҳам ёзилади. Яна боссангиз — ўчади.</span></li>
+<li><span class="k"><span class="ar hid" style="font-size:17px">كَائِنٌ</span></span><span class="t"><b>Пунктир рамка</b> — яширин (айтилмайдиган) сўз, ўз ўрнида.</span></li>
+<li><span class="k"><span class="gt">исмийя</span></span><span class="t"><b>Гап тури</b> — исмийя ёки феълийя.</span></li>
+<li><span class="k">Қоидалар</span><span class="t">гап остидаги қатор: боссангиз, шу гапдаги қоидалар рўйхати очилади.</span></li>
+<li><span class="k b">Таржима</span><span class="t">«Таркиб» билан бирга ёқилса — ҳар сўз остида маъноси, гап тагида «Синхрон»: гап бўлакма-бўлак таржима қилинади (ҳозирча айрим дарсларда).</span></li>
+</ul>
 </div>
 
 <div class="c" id="harakat"><h2>🔤 Ҳаракат (эъроб) ранглари</h2>

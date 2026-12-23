@@ -4,7 +4,7 @@ import os, sys, json, re, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from build_t import *
 from lat import lat
-N = int(sys.argv[1]); R = os.environ.get('R', '/home/user/arab-tili'); S = os.path.dirname(HERE)
+N = int(sys.argv[1]); R = next((p for p in (os.environ.get('R'), '/home/claude/arab-tili', '/home/user/arab-tili') if p and os.path.isdir(p)), os.getcwd()); S = os.path.dirname(HERE)
 J = json.load(open(HERE + '/l%d.json' % N))
 LF = [f for f in os.listdir(R) if re.match(r'l%d-[0-9a-f]{8}\.mp3$' % N, f)][0]
 UZ = {m[0]: (m[2], m[3]) for m in J['m'] if m[1] == 'uz'}

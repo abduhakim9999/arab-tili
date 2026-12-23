@@ -1,8 +1,8 @@
 # Texnika — 14-bo'lim (asosiy fayl: `docs/texnik.md`)
 
-## 14. «Такрорлаш» va ma'lumot fayllari (12.11.2026, foydalanuvchi qarori; hozir — SINOV, 1-dars)
+## 14. «Такрорлаш» va ma'lumot fayllari (12.11.2026, foydalanuvchi qarori; hamma darslarda, saytda)
 
-> 24.11.2026: bo'lim sarlavhasidagi «SINOV, 1-dars» eskirgan — takror hamma darslarda, saytda. 23.11.2026 dan FSRS o'rniga «Ўрганиш»/«Такрор» yo'li (`takror.js`, 7 + 21 kun); `fsrs.js` olib tashlandi.
+> 23.11.2026 dan FSRS o'rniga «Ўрганиш»/«Такрор» yo'li (`takror.js`, 7 + 21 kun); `fsrs.js` olib tashlandi.
 
 Umumiy reja (hisob, server, reyting, app — bosqichlar) — `docs/rejalar.md` 1. Bu yerda faqat qilingan qismi.
 - **Ikki tekshiruv — ikki xil usul; 21 kunlikda harflardan yig'ish (08.12.2026; `ish/soz-yigish`; foydalanuvchi: «ba'zida arabchasini ko'rib turib o'zbekchani topish judayam oson o'rganib qolgan lekin o'zbekchasi deganda arabchasi xayoliga kelmaydi … ikki xil sinash usuli bo'lgani menimcha judayam yaxshi shuni o'ylab chiq» → «umumiy holatni boshidan ko'rib chiq va yana o'ylab shunga qarab reja tuzamiz» → reja → «Yana yaxshilab o'ylab boshla»).** Avval ikkala «Биламан» tekshiruvi ham variantli «Арабчаси?» edi (4 va 6 variant) — variantda arabcha so'z ko'z oldida turadi, o'quvchi uni yoddan eslamay, tanib oladi; o'zi «Биламан» bosgan so'z esa «Маъноси?» bilan umuman sinalmasdi. Endi so'z osondan qiyinga, har pog'onada boshqa usul bilan (`takror.js` `karta()`):

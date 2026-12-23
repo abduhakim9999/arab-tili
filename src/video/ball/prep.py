@@ -29,7 +29,7 @@ TXT = {
  # S4b — «Боб якуни» +200, «Китоб якуни» +500 (30.11.2026)
  'k4b': "Bobning hamma darslarini o'tganingizdan keyin |«Bob yakuni» imtihoni ochiladi. |Uni birinchi marta sakson foiz bilan topshirsangiz, |ikki yuz ball olasiz. |Butun kitobni yakunlovchi «Kitob yakuni» imtihoni esa |besh yuz ball beradi.",
  # S5 — tinglash
- 'k5': "Tinglash ham hisobda: |har bir daqiqa tinglash — |besh ball.",   # 06.12.2026: har daqiqa 5, chegarasiz (avval «har besh daqiqa — o'n, kuniga ikki yuzgacha»)
+ 'k5': "Tinglash ham hisobda: |har bir daqiqa tinglash — |yigirma ball.",   # 14.12.2026 dan har daqiqa 20 (REY.ESH_DAQ2; ovoz 23.12.2026); 06.12.2026: har daqiqa 5, chegarasiz (avval «har besh daqiqa — o'n, kuniga ikki yuzgacha»)
  # S6 — olov (kunlik 200)
  'k6a': "«Lug'at» sahifasining tepasida |bugungi ballingiz turadi. |U ikki yuzga yetsa — |olov yonadi |va yana ellik ball qo'shiladi.",
  'k6c': "Faqat bir shart bor: |shu ikki yuzning kamida yuztasi |savollarga bergan javoblaringizdan kelishi kerak. |Faqat tinglashning o'zi bilan olov yonmaydi.",   # 30.11.2026: olov sharti — 100 tasi javoblardan

@@ -1,6 +1,6 @@
 # Texnika — 12-bo'lim (asosiy fayl: `docs/texnik.md`)
 
-## 12. Ruscha versiya (sinov — 11.11.2026, foydalanuvchi qarori)
+## 12. Ruscha versiya (11.11.2026 dan, foydalanuvchi qarori; 1-kitob, saytda)
 
 - **Qarorlar:** butun dastur ruschaga ham qilinadi; atamalar arabcha saqlanadi, rus kitoblaridagi yozuvda (и'раб, раф', насб, джарр, джазм, мабни, мубтада, хабар, фа'иль, маф'уль бихи, мудаф, мудаф илейхи, халь, сыфа, ма'туф, бадаль, шибх джумля, мута'аллик); so'z turkumlari ruscha (имя, глагол, частица, местоимение). Rus tilli tolib uchun ko'prik faqat qoida kartalarida: раф' / насб / джарр = именительный / винительный / родительный падеж. Avval bitta dars sinovi (1-dars); ruscha ovoz keyin.
 - **QOIDA — kod bitta, ikkala tilga (14.11.2026, foydalanuvchi qarori: «funksiyalar o'zgarganda ruschaga ham, o'zbekchaga ham ta'sir qilsin»).** Ruscha uchun alohida sahifa/kod yozilmaydi: funksiya o'zbekcha sahifada qilinadi, ruschasi o'sha koddan ishlaydi; farq faqat matnda (lug'at) va ma'lumotda (`dNN.json`). Yangi funksiya yoki matn qo'shilsa — shu ishning o'zida ruscha lug'atga ham qo'shiladi (`lugat-qobiq.txt` yoki darsga xos fayl); `deploy.sh` tekshiradi (pastda «Joylash»). Ruschasi hali yo'q narsa — o'zbekchasi emas, **«Тез орада» / «Скоро»** ko'rinadi (14.11.2026, foydalanuvchi). Sabab: 13.11 da yangi qobiq faqat o'zbekchada qilingan, ruscha rejim eski bosh sahifada qolib ketgan edi.

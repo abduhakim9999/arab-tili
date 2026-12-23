@@ -77,7 +77,11 @@
     /* belgilangan so'z foni «Таркиб»da yo'q (09.12.2026 kech; avval — faqat arabchasi ostida, ramkadan chiqib turardi) — tarkib3.js «#tx.tartib .ws span.on» */
     /* boshqa so'zlar xiralashganda ularning jar-majrur pillasi ham xiralashadi va tarkib3 simi ostida qoladi (sim xira so'zlar ustidan o'tadi, 09.12.2026) */
     '#tx.tartib .ln.t3dim .tjj:not(.tjh):not(.tjbon):not(.tjtgon):not(.t3fj)>.tjg2{opacity:.32;z-index:2}' +
-    '#tx.tartib.hidetr .ws span[data-i]>.tjg,#tx.tartib.hidetr .tjj>.tjg2{visibility:hidden}' +
+    /* «Таржима» o'chiq: ma'no pillalari joy olmaydi — so'zlar oddiy matndek zich, harf (وَ / فَـ) so'ziga yopishib; qatorlar yoqiqdagidek
+       (tarkib3 qator(): o'lchov ikki holatda — .tjo ma'nolar enida, .tjz zich), so'z boshqa qatorga o'tmaydi (23.12.2026, foydalanuvchi; avval pilla joyi bo'sh turardi) */
+    '#tx.tartib:is(.hidetr:not(.tjo),.tjz) .ws span[data-i]>.tjg,#tx.tartib:is(.hidetr:not(.tjo),.tjz) .tjj.tjj>.tjg2{display:none!important}' +
+    '#tx.tartib:is(.hidetr:not(.tjo),.tjz) .ws{column-gap:12px}#tx.tartib:is(.hidetr:not(.tjo),.tjz) .q3.tjvh{margin:0}#tx.tartib:is(.hidetr:not(.tjo),.tjz) .q3.tjvh.tjvk::after,#tx.tartib:is(.hidetr:not(.tjo),.tjz) .q3.tjvk2::before{content:none}' +
+    '#tx.tartib.nv:is(.hidetr:not(.tjo),.tjz) .ws span[data-i]>span.t3h{margin-left:4px}' +
     /* «Таркиб»da gap tagida — «Синхрон» bo'laklari (SX; 10.12.2026, foydalanuvchi: o'zbekcha tartibdagi gap ko'rilgach — «tarkibda shu sinxron
        qolavergani yaxshi … mayda-mayda bo'lak qilib gaplarni tushunish oson, tartib ham arabchaga yaqinroq»): faqat «Таркиб» + «Таржима» yoqiqda;
        «Таржима» o'chiq — yo'q (o'quvchi o'zi tuzadi); har bo'lak — alohida pilla */
@@ -333,6 +337,7 @@
     tx.classList.toggle('tjsz', !!tx.querySelector('.ws span[data-i]>.tjg'));   /* so'zma-so'z ma'nosi bor dars (tarkib3: katta quti, zamir joyi) */
     tgQoy();
     rang();
+    if (window.T3 && T3.qator) T3.qator(1);
     if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout);
   }
   /* harf ustuni: W1 = max(harf, 1-pilla), qolgani ustuni: W2 = max(qolgani, 2-pilla); harf o'z ustuni o'rtasida (q3 chetlari --tjmr/--tjml),
@@ -519,6 +524,7 @@
     hl(+b.getAttribute('data-l'), b.getAttribute('data-w').split(',').map(Number));
   });
 
+  window.TJ3 = { tekis: function () { [].forEach.call(tx.querySelectorAll('span.tjvs,.tjj.tjv'), tekis) } };
   function wrap(n, f) { var o = window[n]; if (typeof o != 'function') return; window[n] = function () { var r = o.apply(this, arguments); f(); return r } }
   wrap('build', chiz);
   wrap('ttr', function () { tgYop(); [].forEach.call(tx.querySelectorAll('.sx.rev'), function (x) { x.classList.remove('rev') }); if (window.T3 && T3.relayout) requestAnimationFrame(T3.relayout) });

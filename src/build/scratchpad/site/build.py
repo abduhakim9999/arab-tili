@@ -33,7 +33,7 @@ LESSONS = [
     (73, '/mnt/user-data/outputs/lesson73/index.html', 'Соғлик — ўтмишда ва ҳозир', 'الصِّحَّةُ بَيْنَ الْمَاضِي وَالْحَاضِرِ', 'dars73-holat', 31),
     (74, '/mnt/user-data/outputs/lesson74/index.html', 'Инсон дам олишга эҳтиёж сезади', 'الْإِنْسَانُ يَحْتَاجُ إِلَى التَّرْوِيحِ', 'dars74-holat', 25),
     (75, '/mnt/user-data/outputs/lesson75/index.html', 'Дам олиш турлари', 'أَنْوَاعُ التَّرْوِيحِ', 'dars75-holat', 24),
-    (76, '/mnt/user-data/outputs/lesson76/index.html', 'Таътилни қандай ўтказамиз?', 'كَيْفَ نَقْضِي الْعُطْلَةَ؟', 'dars76-holat', 24),
+    (76, '/mnt/user-data/outputs/lesson76/index.html', 'Таътилни қандай ўтказамиз?', 'كَيْفَ نَقْضِي الْعُطْلَةَ؟', 'dars76-holat', 23),
     (90, '/mnt/user-data/outputs/lesson90/index.html', 'Иш қидириш', 'الْبَحْثُ عَنِ الْعَمَلِ', 'dars90-holat', 16),
     (91, '/mnt/user-data/outputs/lesson91/index.html', 'Аёл кишининг ишлаши', 'عَمَلُ الْمَرْأَةِ', 'dars91-holat', 30),
     (92, '/mnt/user-data/outputs/lesson92/index.html', 'Ишлаш учун четга кетиш', 'الِاغْتِرَابُ لِلْعَمَلِ', 'dars92-holat', 17),

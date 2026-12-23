@@ -544,6 +544,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   var SINOV = !!SN;
   var FAOL = [1], AKT = {};                       /* so'zlari saralangan darslar (baza: W.s); hech biri saralanmagan bo'lsa — 1-dars */
   var KB = SINOV ? 'soz-sinov' : 'soz'; /* SO'Z BAZASI belgilari (yol.html bilan umumiy): {v, b:{id:1} bilmayman, k:{id:1} «bilaman» deb aytilgan, s:{dars:vaqt}} */
+  var QOT = {};                                         /* 22.12.2026 (ish/lugat-joy): «Барча сўзлар»da belgisi o'zgargan so'z — ro'yxatdagi eski o'rni (pastda, lugat()) */
   var W = null, LF = 'h', LG = null, LT = '', LQ = '', MQ = null;   /* LF — holat filtri; LG — daraja ichidagi guruh (ўрганяпман: 0..BILDI-1 katak; биламан: KUT / KUT2 kunlik tekshiruv); LT — tur filtri ('' | i исм | f феъл | h ҳарф); LQ — qidiruv; MQ — ketayotgan qo'shimcha mashq */
   var KJ = SINOV ? 'takror-sinov-j' : 'takror-j', KS = 'takror-sinov-kun';
   var KM = 'takror-mashgulot';         /* sahifa o'zi yangilansa (yangi versiya) mashg'ulot davom etadi */
@@ -854,7 +855,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   var ICHDAN = false;                                  /* «Луғат»ga «Машқ»dan o'tildi — orqaga = history.back() */
   window.addEventListener('hashchange', function () {
     if (!D || !E || document.body.classList.contains('tq-ses')) return;
-    ICHDAN = lugKor(); lugat(); window.scrollTo(0, 0);
+    QOT = {}; ICHDAN = lugKor(); lugat(); window.scrollTo(0, 0);
   });
   var QIYIN = 4;                                         /* shuncha marta xato qilingan, hali bilinmagan so'z — «қийин» (Anki'dagi «leech» kabi) */
   var AB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.4l2.8 2.8L16 9.6"/></svg>';
@@ -913,7 +914,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
        «Луғат» kitob xulosasi va undagi «сараланмаган» qatori olib tashlandi) */
     var KRG = { 1: '#E07A1F', 2: '#5FA332' }, DH = darsH();
     var t = hozir(), bg = E.bugun(t), dt = new Date(t);
-    if (LF !== 'h' && !c[LF]) LF = 'h';
+    if (LF !== 'h' && !c[LF] && !MT_.some(function (x) { var f = QOT[x.r.id]; return f && f.st === LF; })) LF = 'h';   /* belgilangan so'z o'z joyida turibdi — filtr qoladi */
     D.d.forEach(function (d) { if (d.lv) lv[d.n] = d.lv; });
     var saralangan = SAR;   /* 25.11.2026: faqat o'tilgan (80%) darslar */   /* hech bir dars so'zi qo'shilmagan bo'lsa — bir qatorli eslatma (.mq-yn) */
     var sinovQ = SINOV ? '<div class="tq-sn"><span>🧪 Синов · бугун ' + ('0' + dt.getDate()).slice(-2) + '.' + ('0' + (dt.getMonth() + 1)).slice(-2) + '</span><button id="s1">+1 кун</button><button id="s0">Тозалаш</button></div>' : '';
@@ -998,17 +999,18 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
         return '<button data-t="' + f[0] + '" aria-pressed="' + (LT === f[0]) + '">' + f[1] + ' · ' + f[2] + '</button>'; }).join('') + '</div>' +
       (LF === 'm' ? '<p class="lg-mh">' + BM + '<span>Бу сўзлар энди сўралмайди. Унутганини белгиласангиз, «Бугунги машқ»га қайтади.</span></p>' : '') + '<div id="lr"></div><div class="lg-ts" id="lts" role="status" aria-live="polite" hidden></div>';
     [].forEach.call(app.querySelectorAll('.lg-ch button'), function (b) {
-      b.onclick = function () { var y = window.pageYOffset; LT = b.getAttribute('data-t'); lugat(); window.scrollTo(0, y); };
+      b.onclick = function () { var y = window.pageYOffset; LT = b.getAttribute('data-t'); QOT = {}; lugat(); window.scrollTo(0, y); };
     });
     requestAnimationFrame(function () { zinaSigdir('.lg-hb span'); });
     [].forEach.call(app.querySelectorAll('.lg-hb'), function (b) {
-      b.onclick = function () { var y = window.pageYOffset, k = b.getAttribute('data-h'); LF = LF === k ? 'h' : k; LG = null; lugat(); window.scrollTo(0, y); };
+      b.onclick = function () { var y = window.pageYOffset, k = b.getAttribute('data-h'); LF = LF === k ? 'h' : k; LG = null; QOT = {}; lugat(); window.scrollTo(0, y); };
     });
     [].forEach.call(app.querySelectorAll('.lg-sg button'), function (b) {
-      b.onclick = function () { var y = window.pageYOffset, k = +b.getAttribute('data-g'); LG = LG === k ? null : k; lugat(); window.scrollTo(0, y); };
+      b.onclick = function () { var y = window.pageYOffset, k = +b.getAttribute('data-g'); LG = LG === k ? null : k; QOT = {}; lugat(); window.scrollTo(0, y); };
     });
     document.getElementById('lgq').onclick = function (e) {   /* orqaga — «Машқ» */
       e.preventDefault();
+      QOT = {};
       if (ICHDAN) history.back(); else { history.replaceState(null, '', location.pathname + location.search); lugat(); window.scrollTo(0, 0); }
     };
     if (SINOV) {
@@ -1016,7 +1018,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       document.getElementById('s0').onclick = function () { if (confirm('Синов натижалари ўчирилсинми?')) { LS(KJ, null); LS(KS, null); LS(KB, null); qur(); bosh(); } };
     }
     var tkb = document.getElementById('tkb');
-    if (tkb) tkb.onclick = function () { tekBoshla(TQ); };
+    if (tkb) tkb.onclick = function () { TQ.forEach(muzla); tekBoshla(TQ); };
     var lr = document.getElementById('lr');
     /* 23.11.2026 (foydalanuvchi): ✓ «Биламан» — so'z «биламан»ga, ostida «N кундан кейин «Такрор»да сўралади»; 🔖 «Билмайман» — istalgan
        pog'onadan (мустаҳкам ham) «билмайман»ga, yo'l boshidan. ✓ faqat hali bilinmagan so'zda va o'zi bosganini qaytarib olishda */
@@ -1049,13 +1051,28 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     /* 26.11.2026 (foydalanuvchi: «eng yaqin kun qolganlari teparoqda, ko'proqlari pastroqda»; «qaysi biri yaxshi bo'lsa, shunisini qil»):
        Биламан ichida — «Такрор»da so'raladigan kun yaqini tepada (kuni bir xil — dars tartibida), kichik sarlavhalar bilan:
        Бугун / Эртага / Бир ҳафта ичида (2–7 kun) / Кейинроқ (8+ kun) — KUN() */
+    /* 22.12.2026 (ish/lugat-joy; foydalanuvchi: «bilamanni bosgandan keyin pastga tushib qolyapti … qatorni boshiga qaytib qolyapti» →
+       A variant «Yaxshisini qil»): «Биламан» / «Билмайман» bosilgan (yoki «Текшириш»dan o'tgan) so'z ro'yxatda O'Z JOYIDA qoladi — qatori
+       yangi holatni ko'rsatadi (tugma, chiziqlar, kun), lekin boshqa guruhga ko'chmaydi, filtrdan chiqmaydi; ketma-ket belgilash qulay,
+       adashib bosilgani ko'z oldida. Yangi tartib — ro'yxat qayta ochilganda yoki filtr (daraja, guruh, tur) almashganda (QOT tozalanadi).
+       Qidiruv yozilganda — o'rni saqlanadi. muzla() — belgi o'zgarishidan OLDIN, faqat birinchi marta (eski o'rni) */
+    function muzla(id) {
+      if (QOT[id]) return;
+      for (var i = 0; i < MT_.length; i++) if (String(MT_[i].r.id) === String(id)) {
+        var x = MT_[i];
+        QOT[id] = { z: zaif(x), kq: x.kq || 0, st: x.st, lg: guruh(x), b: x.st === 'b' || x.st === 'o' ? 'bo' : x.st };
+        return;
+      }
+    }
+    function Z(x) { var f = QOT[x.r.id]; return f ? f.z : zaif(x); }
+    function KQ(x) { var f = QOT[x.r.id]; return f ? f.kq : x.kq; }
     function zaif(x) { return (x.st === 'b' || x.st === 'o' ? (x.qy ? 0 : 10) + (x.st === 'b' ? 0 : 1 + x.dr) : x.st === 'g' ? 20 : 30); }
     function KUN(k) { return k === 0 ? 'Бугун' : k === 1 ? 'Эртага' : k <= 7 ? 'Бир ҳафта ичида' : 'Кейинроқ'; }
     function gQator(l) {   /* Биламан ro'yxati — kun guruhlari sarlavhasi bilan */
       var h = '', o = null, n = {};
-      l.forEach(function (x) { var k = KUN(x.kq); n[k] = (n[k] || 0) + 1; });
+      l.forEach(function (x) { var k = KUN(KQ(x)); n[k] = (n[k] || 0) + 1; });
       l.forEach(function (x) {
-        var k = KUN(x.kq);
+        var k = KUN(KQ(x));
         if (k !== o) { o = k; h += '<div class="lg-kn">' + k + '<span>' + n[k] + ' сўз</span></div>'; }
         h += qator(x);
       });
@@ -1064,12 +1081,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     function royxat() {
       var q = plain(LQ.trim()).toLowerCase(), h = '', g = { bo: [], g: [], m: [] };
       MT_.forEach(function (x) { x.kq = x.st === 'g' ? qachon(x.x) : 0; });
-      MT_.slice().sort(function (a, b) { return zaif(a) - zaif(b) || a.kq - b.kq || a.r.d - b.r.d; }).forEach(function (x) {
-        var r = x.r;
-        if (LF !== 'h' && x.st !== LF) return;
-        if (LG !== null && guruh(x) !== LG) return;
+      MT_.slice().sort(function (a, b) { return Z(a) - Z(b) || KQ(a) - KQ(b) || a.r.d - b.r.d; }).forEach(function (x) {
+        var r = x.r, f = QOT[r.id];
+        if (LF !== 'h' && (f ? f.st : x.st) !== LF) return;
+        if (LG !== null && (f ? f.lg : guruh(x)) !== LG) return;
         if (q && plain([r.ar].concat(r.fel || [], r.jam || [], r.mn || []).join(' ')).indexOf(q) < 0 && r.uz.join(' ').toLowerCase().indexOf(q) < 0) return;   /* 26.11.2026: muzore', masdar, ko'plik bilan ham topiladi */
-        g[x.st === 'b' || x.st === 'o' ? 'bo' : x.st].push(x);
+        g[f ? f.b : x.st === 'b' || x.st === 'o' ? 'bo' : x.st].push(x);
       });
       [['bo', LF === 'h' ? 'Билмаганларим' : HN5[LF], LF === 'o' ? ' o' : ' no'], ['g', 'Биламан', ' g'], ['m', 'Мустаҳкам', ' m']]   /* 26.11.2026: sarlavha — daraja rangida (Ўрганяпман sariq edi-yu, qizil chiqardi) */.forEach(function (k) {
         var l = g[k[0]];
@@ -1083,6 +1100,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       var bm = e.target.closest('.lg-bm'), ab = e.target.closest('.lg-ab'), w = e.target.closest('.lg-w[data-au]');
       if (bm || ab) {                                   /* qo'lda belgilash: «Билмайман» / «Биламан» (bittasi; qayta bosilsa — olinadi). Qiymat — bosilgan vaqt */
         var id = (bm || ab).getAttribute('data-id'), y = window.pageYOffset, tst = '';
+        muzla(id);                                      /* 22.12.2026: so'z ro'yxatdagi joyida qoladi (yuqorida QOT) */
         var yangiA = false;
         if (ab) { if (W.a[id] && E.soz(id).st === 'g') delete W.a[id]; else { W.a[id] = hozir(); delete W.b[id]; delete W.k[id]; yangiA = true; tst = KUT + ' кундан кейин «Бугунги машқ»да сўралади';   /* 27.11.2026: «Такрор» bo'limi «Бугунги машқ»ga birlashgan */ } }
         else if (E.soz(id).st === 'b') delete W.b[id]; else { W.b[id] = hozir(); delete W.k[id]; delete W.a[id]; tst = '«Ўрганиш»га қўшилди'; }

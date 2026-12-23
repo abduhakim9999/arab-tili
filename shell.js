@@ -815,14 +815,30 @@
        kartaning tepasi) aynan o'sha nuqtaga qaytadi; yangi ko'rinishda tepadagi ranglar qatori (#lg) uni yopsa — uning ostiga.
        Ko'rinish bir necha kadrda joylashadi (tarkib3 rowFix, tarjima3) — 0.7 s davomida har kadrda va o'lcham o'zgarganda (bo'yashdan oldin)
        tekislanadi; foydalanuvchi surishni boshlasa to'xtaydi.
-       18.12.2026: bosilgan so'z ekranda bo'lsa — mo'ljal gap raqami emas, o'sha so'z (tanla()). --- */
+       18.12.2026: bosilgan so'z ekranda bo'lsa — mo'ljal gap raqami emas, o'sha so'z (tanla()).
+       23.12.2026 (foydalanuvchi: «Tarjima ochib yoqilganda surilib ketyapti»): uzun gap o'rtasida raqam ekranda yo'q yoki pastda edi — tepadagi
+       o'qilayotgan so'zlar 100–300 px sakrardi. Endi raqam faqat ekranning yuqori uchdan birida bo'lsa mo'ljal; aks holda — o'qilayotgan joydagi
+       birinchi so'z. Surilmasdan qayta bosilsa — o'sha mo'ljalning o'zi (yoqib-o'chirishda joy asta siljib ketmaydi). --- */
 (function () {
   var tx = document.getElementById('tx');
   if (!tx) return;
-  var se = document.scrollingElement || document.documentElement, M = null, raf = 0;
+  var se = document.scrollingElement || document.documentElement, M = null, S = null, raf = 0;
   function lns() { return tx.querySelectorAll('.ln'); }
   function kor(x) { return x && x.getClientRects().length > 0; }
   function raqam(ln) { var n = ln.querySelector('.t3gn'); return (kor(n) ? n : ln).getBoundingClientRect(); }
+  function soz(k) { return tx.querySelector('.ws span[data-i="' + k + '"]'); }
+  /* so'zning o'z yozuvi (.q3) — Таркибда oldiga yashirin so'z qo'shilib, span ikki qatorga bo'linsa ham aniq joy */
+  function sozJ(w) { var q = w.querySelector('.q3'); return (kor(q) ? q : w).getBoundingClientRect(); }
+  /* o'qilayotgan joydagi birinchi so'z: y0 dan pastda, to'liq ko'rinadigani; ln berilsa — shu gap ichida */
+  function birinchi(y0, bot, ln) {
+    var W = (ln || tx).querySelectorAll('.ws span[data-i]'), i, r;
+    for (i = 0; i < W.length; i++) {
+      if (!kor(W[i])) continue;
+      r = sozJ(W[i]);
+      if (r.top >= y0 && r.bottom <= bot) return { s: W[i].getAttribute('data-i'), y: r.top };
+    }
+    return null;
+  }
   /* ekranning ochiq qismi: tepada qotgan tablar va ranglar qatori ostidan, pastdagi tugmalar va pleyer ustigacha */
   function oraliq() {
     var top = 0, bot = innerHeight;
@@ -840,17 +856,32 @@
     /* 18.12.2026 (foydalanuvchi: «ayni o'sha balandligi deb tursa»): bosilgan (belgili) so'z ekranda ko'rinib tursa — mo'ljal shu so'zning o'zi,
        almashgach aynan o'sha balandlikda qoladi (Таркибda gap kattalashib, uzun gap o'rtasidagi so'z pastga sakrardi) */
     var w = tx.querySelector('.ws span[data-i].on');
-    if (kor(w)) { r = w.getBoundingClientRect(); if (r.top >= top - 2 && r.bottom <= bot + 2) return { s: w.getAttribute('data-i'), y: r.top }; }
+    if (kor(w)) { r = sozJ(w); if (r.top >= top - 2 && r.bottom <= bot + 2) { i = w.getAttribute('data-i'); return S && S.s == i && Math.abs(se.scrollTop - S.sc) <= 2 ? { s: i, y: S.y } : { s: i, y: r.top }; } }
+    /* oxirgi almashishdan beri surilmagan — o'sha mo'ljal, o'sha balandlik */
+    if (S && Math.abs(se.scrollTop - S.sc) <= 2) {
+      w = S.s ? soz(S.s) : L[S.k];
+      if (kor(w)) { r = S.s ? sozJ(w) : raqam(w); if (r.bottom > top && r.top < bot) return { s: S.s, k: S.k, y: S.y }; }
+    }
+    /* y0 — Таркиб yoqilganda chiqadigan ranglar qatori mo'ljalni yopmasin (u chiqib turgan bo'lsa, top o'zi uning osti) */
+    var y0 = top + (kor(document.getElementById('lg')) ? 0 : Math.min(60, (bot - top) * .15)), m;
     if (window.au && !au.paused && !au.ended) {
       var c = tx.querySelector('.ln.cur');
-      if (kor(c)) { r = c.getBoundingClientRect(); if (r.bottom > top + 20 && r.top < bot - 20) { i = [].indexOf.call(L, c); r = raqam(c); return { k: i, y: r.top >= top - 2 ? r.top : -1e9 }; } }
+      if (kor(c)) {
+        r = c.getBoundingClientRect();
+        if (r.bottom > top + 20 && r.top < bot - 20) {
+          r = raqam(c);
+          if (r.top >= top - 2 && r.bottom <= bot) return { k: [].indexOf.call(L, c), y: r.top };
+          m = birinchi(y0, bot, c) || birinchi(top - 2, bot, c); if (m) return m;
+        }
+      }
     }
     for (i = 0; i < L.length; i++) {
       if (!kor(L[i])) continue;
       r = raqam(L[i]);
-      if (r.top >= top - 2 && r.bottom <= bot) return { k: i, y: r.top };
+      if (r.top >= top - 2 && r.bottom <= top + (bot - top) / 3) return { k: i, y: r.top };
       if (r.top > bot) break;
     }
+    m = birinchi(y0, bot) || birinchi(top - 2, bot); if (m) return m;
     for (i = 0; i < L.length; i++) {
       if (!kor(L[i])) continue;
       r = L[i].getBoundingClientRect();
@@ -862,10 +893,11 @@
     if (!M) return;
     if (Date.now() > M.t) { M = null; return; }
     var q;
-    if (M.s) { var w = tx.querySelector('.ws span[data-i="' + M.s + '"]'); if (!kor(w)) return; q = w.getBoundingClientRect(); }
+    if (M.s) { var w = soz(M.s); if (!kor(w)) return; q = sozJ(w); }
     else { var ln = lns()[M.k]; if (!kor(ln)) return; q = raqam(ln); }
     var y = Math.max(M.y, oraliq()[0] + 4), d = q.top - y;
     if (Math.abs(d) >= 1) window.scrollTo(0, se.scrollTop + d);
+    S = { s: M.s, k: M.k, y: M.y, sc: se.scrollTop };
   }
   function kadr() { raf = 0; if (!M) return; tekisla(); if (M) raf = requestAnimationFrame(kadr); }
   document.addEventListener('click', function (e) {

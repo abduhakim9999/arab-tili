@@ -174,7 +174,7 @@
  "1776": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — ол",
  "1784": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — адиган",
  "1785": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — берадиган",
- "1792": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — хизмат қилаётган",
+ "1792": "21.12.2026: mavsul — ma'no o'z holida («шундай (кишилар)ки; ...ганлар»), gapdagi kelishik/vazifa yozilmaydi (lugat.md 3); tarjimada «кишиларнинг» — кишиларнинг",
  "1793": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — беради",
  "1800": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — Бу",
  "1805": "06.12.2026: ma'no to'g'ri: tarjima boshqacha tuzilgan, sinonim yoki so'z shakli (3b, 3-qadam) — Улар",
@@ -198,8 +198,8 @@
  "2061": "08.12.2026: yashil keng — «Улар» ustoz tarjimasida qo'shilgan so'z (arabchada jufti yo'q), TR bo'lagi «Улар нонушта,» bitta; ma'no to'g'ri — Улар нонушта",
  "2102": "08.12.2026: ma'no to'g'ri: matndagi ma'no «бир» birinchi turadi (3b, 3-qadam) — бир",
  "1836": "11.12.2026: kitob ma'nosi — nisba («...га оид»); tarjimadagi «рағбатлантирувчи» — shu nisba sifatning o'zbekcha shakli — рағбатлантирувчи",
- "2110": "11.12.2026: kitob yozuvi (2319) — mavsul sifat; ma'nosi sila fe'lidagi «-ган» bilan beriladi — хизмат қилаётган",
- "2111": "11.12.2026: kitob yozuvi (2324) — mavsul ot o'rnida, «...ганларни» — tarjimada «кишиларни» — кишиларни",
+ "2110": "21.12.2026: kitob yozuvi (2319) — 2306 bilan bir ma'no (`ay` 1792), gapdagi vazifa («сифат») yozilmaydi (lugat.md 3) — хизмат қилаётган",
+ "2111": "21.12.2026: kitob yozuvi (2324) — 2306 bilan bir ma'no (`ay` 1792), gapdagi kelishik («...ганларни») yozilmaydi (lugat.md 3) — кишиларни",
  "2125": "11.12.2026: ma'no to'g'ri: so'z shakli — majhul (3b, 4-qadam) — берилади",
  "2131": "11.12.2026: ma'no to'g'ri: sinonim (3b, 3-qadam) — Ушбу",
  "2138": "11.12.2026: ma'no to'g'ri: mavsul tarjimada ot bilan berilgan (3b, 2-qadam: ustoz gapni boshqacha tuzgan) — шахсларнинг",
@@ -227,5 +227,8 @@
  "2471": "20.12.2026: ma'no to'g'ri: صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ustoz tarjimasida qisqartma «(с.а.в.)» (iboralar.json; 2-holat) — (с.а.в.)",
  "2472": "20.12.2026: ma'no to'g'ri: صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ustoz tarjimasida qisqartma «(с.а.в.)» (iboralar.json; 2-holat) — (с.а.в.)",
  "2473": "20.12.2026: ma'no to'g'ri: صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ustoz tarjimasida qisqartma «(с.а.в.)» (iboralar.json; 2-holat) — (с.а.в.)",
- "2476": "20.12.2026: tartib to'g'ri: وَفِي كُلٍّ — ivaz tanvini, ma'nosi «ҳар (бири)» (yordamchi.json: كُلُّ — «ҳар»), ustoz «барчасида» deb bergan (2-holat) — барча"
+ "2476": "20.12.2026: tartib to'g'ri: وَفِي كُلٍّ — ivaz tanvini, ma'nosi «ҳар (бири)» (yordamchi.json: كُلُّ — «ҳар»), ustoz «барчасида» deb bergan (2-holat) — барча",
+ "1616": "21.12.2026: ishora oti — ma'no o'z holida («шу, у»), «Бунинг» — tarjimadagi kelishik (lugat.md 3) — Бунинг",
+ "2500": "23.12.2026: ma'no to'g'ri: اَلسَّلَامُ عَلَيْكُمْ o'zbekchada tayyor salom «Ассалому алайкум» bo'lib beriladi (2-holat) — Ассалому",
+ "2515": "23.12.2026: ma'no to'g'ri: لَا تَأْكُلْ — ustoz «емай туринг» deb bergan (наҳй, 2-holat) — Емай туринг"
 }

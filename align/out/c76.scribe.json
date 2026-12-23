@@ -1,0 +1,634 @@
+{
+"words": [
+{
+"text": "كيف",
+"type": "word",
+"start": 0.3,
+"end": 0.52
+},
+{
+"text": "نقضي",
+"type": "word",
+"start": 0.66,
+"end": 1.04
+},
+{
+"text": "العطلة؟",
+"type": "word",
+"start": 1.08,
+"end": 1.74
+},
+{
+"text": "العطلة",
+"type": "word",
+"start": 2.46,
+"end": 2.96
+},
+{
+"text": "على",
+"type": "word",
+"start": 3.06,
+"end": 3.22
+},
+{
+"text": "الأبواب",
+"type": "word",
+"start": 3.26,
+"end": 3.76
+},
+{
+"text": "يا",
+"type": "word",
+"start": 3.86,
+"end": 3.96
+},
+{
+"text": "أبا",
+"type": "word",
+"start": 4.0,
+"end": 4.22
+},
+{
+"text": "أحمد.",
+"type": "word",
+"start": 4.3,
+"end": 4.78
+},
+{
+"text": "يا",
+"type": "word",
+"start": 5.18,
+"end": 5.3
+},
+{
+"text": "لها",
+"type": "word",
+"start": 5.36,
+"end": 5.62
+},
+{
+"text": "من",
+"type": "word",
+"start": 5.66,
+"end": 5.8
+},
+{
+"text": "فرصة",
+"type": "word",
+"start": 5.88,
+"end": 6.3
+},
+{
+"text": "طيبة",
+"type": "word",
+"start": 6.46,
+"end": 7.04
+},
+{
+"text": "يا",
+"type": "word",
+"start": 7.18,
+"end": 7.28
+},
+{
+"text": "أم",
+"type": "word",
+"start": 7.32,
+"end": 7.56
+},
+{
+"text": "أحمد.",
+"type": "word",
+"start": 7.62,
+"end": 8.02
+},
+{
+"text": "كيف",
+"type": "word",
+"start": 8.52,
+"end": 8.76
+},
+{
+"text": "سيقضي",
+"type": "word",
+"start": 8.82,
+"end": 9.28
+},
+{
+"text": "أولادنا",
+"type": "word",
+"start": 9.32,
+"end": 9.8
+},
+{
+"text": "العطلة؟",
+"type": "word",
+"start": 9.82,
+"end": 10.3
+},
+{
+"text": "هيا",
+"type": "word",
+"start": 10.8,
+"end": 11.16
+},
+{
+"text": "نناد",
+"type": "word",
+"start": 11.22,
+"end": 11.62
+},
+{
+"text": "الأولاد",
+"type": "word",
+"start": 11.64,
+"end": 12.24
+},
+{
+"text": "ونناقشهم",
+"type": "word",
+"start": 12.7,
+"end": 13.7
+},
+{
+"text": "في",
+"type": "word",
+"start": 13.76,
+"end": 13.82
+},
+{
+"text": "الأمر.",
+"type": "word",
+"start": 13.86,
+"end": 14.34
+},
+{
+"text": "فكرة",
+"type": "word",
+"start": 15.1,
+"end": 15.54
+},
+{
+"text": "طيبة",
+"type": "word",
+"start": 15.68,
+"end": 16.12
+},
+{
+"text": "سأناديهم",
+"type": "word",
+"start": 16.88,
+"end": 17.62
+},
+{
+"text": "الآن.",
+"type": "word",
+"start": 17.66,
+"end": 18.06
+},
+{
+"text": "يا",
+"type": "word",
+"start": 18.64,
+"end": 18.78
+},
+{
+"text": "أحمد",
+"type": "word",
+"start": 18.86,
+"end": 19.26
+},
+{
+"text": "يا",
+"type": "word",
+"start": 19.86,
+"end": 19.96
+},
+{
+"text": "فاطمة",
+"type": "word",
+"start": 20.04,
+"end": 20.56
+},
+{
+"text": "يا",
+"type": "word",
+"start": 21.18,
+"end": 21.3
+},
+{
+"text": "طارق",
+"type": "word",
+"start": 21.36,
+"end": 21.72
+},
+{
+"text": "يا",
+"type": "word",
+"start": 22.26,
+"end": 22.36
+},
+{
+"text": "ندى",
+"type": "word",
+"start": 22.42,
+"end": 22.78
+},
+{
+"text": "يا",
+"type": "word",
+"start": 23.6,
+"end": 23.72
+},
+{
+"text": "بدر.",
+"type": "word",
+"start": 23.78,
+"end": 24.22
+},
+{
+"text": "كيف",
+"type": "word",
+"start": 24.88,
+"end": 25.18
+},
+{
+"text": "نقضي",
+"type": "word",
+"start": 25.24,
+"end": 25.58
+},
+{
+"text": "العطلة",
+"type": "word",
+"start": 25.62,
+"end": 26.24
+},
+{
+"text": "يا",
+"type": "word",
+"start": 26.3,
+"end": 26.44
+},
+{
+"text": "أولاد؟",
+"type": "word",
+"start": 26.46,
+"end": 26.92
+},
+{
+"text": "نريد",
+"type": "word",
+"start": 27.4,
+"end": 27.8
+},
+{
+"text": "آراءكم.",
+"type": "word",
+"start": 27.9,
+"end": 28.52
+},
+{
+"text": "أرى",
+"type": "word",
+"start": 29.16,
+"end": 29.3
+},
+{
+"text": "السفر",
+"type": "word",
+"start": 29.3,
+"end": 29.72
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 29.78,
+"end": 29.94
+},
+{
+"text": "مصيف",
+"type": "word",
+"start": 30.0,
+"end": 30.32
+},
+{
+"text": "جميل.",
+"type": "word",
+"start": 30.52,
+"end": 30.9
+},
+{
+"text": "أحسنت",
+"type": "word",
+"start": 31.3,
+"end": 32.08
+},
+{
+"text": "وما",
+"type": "word",
+"start": 33.02,
+"end": 33.28
+},
+{
+"text": "رأيك",
+"type": "word",
+"start": 33.32,
+"end": 33.68
+},
+{
+"text": "يا",
+"type": "word",
+"start": 33.8,
+"end": 33.94
+},
+{
+"text": "فاطمة؟",
+"type": "word",
+"start": 34.0,
+"end": 34.5
+},
+{
+"text": "أرى",
+"type": "word",
+"start": 35.22,
+"end": 35.46
+},
+{
+"text": "عمل",
+"type": "word",
+"start": 35.56,
+"end": 35.82
+},
+{
+"text": "حديقة",
+"type": "word",
+"start": 35.96,
+"end": 36.42
+},
+{
+"text": "للبيت.",
+"type": "word",
+"start": 36.48,
+"end": 37.04
+},
+{
+"text": "يا",
+"type": "word",
+"start": 37.7,
+"end": 37.84
+},
+{
+"text": "لها",
+"type": "word",
+"start": 37.9,
+"end": 38.18
+},
+{
+"text": "من",
+"type": "word",
+"start": 38.22,
+"end": 38.34
+},
+{
+"text": "فكرة",
+"type": "word",
+"start": 38.4,
+"end": 38.86
+},
+{
+"text": "طيبة،",
+"type": "word",
+"start": 39.02,
+"end": 39.48
+},
+{
+"text": "فليس",
+"type": "word",
+"start": 40.1,
+"end": 40.5
+},
+{
+"text": "في",
+"type": "word",
+"start": 40.56,
+"end": 40.66
+},
+{
+"text": "بيتنا",
+"type": "word",
+"start": 40.72,
+"end": 41.22
+},
+{
+"text": "حديقة.",
+"type": "word",
+"start": 41.3,
+"end": 41.8
+},
+{
+"text": "أفضل",
+"type": "word",
+"start": 42.22,
+"end": 42.6
+},
+{
+"text": "مشاهدة",
+"type": "word",
+"start": 42.7,
+"end": 43.26
+},
+{
+"text": "برامج",
+"type": "word",
+"start": 43.3,
+"end": 43.64
+},
+{
+"text": "التلفاز.",
+"type": "word",
+"start": 43.68,
+"end": 44.38
+},
+{
+"text": "لا",
+"type": "word",
+"start": 44.96,
+"end": 45.1
+},
+{
+"text": "مانع",
+"type": "word",
+"start": 45.16,
+"end": 45.62
+},
+{
+"text": "من",
+"type": "word",
+"start": 45.68,
+"end": 45.82
+},
+{
+"text": "مشاهدة",
+"type": "word",
+"start": 45.86,
+"end": 46.52
+},
+{
+"text": "البرامج",
+"type": "word",
+"start": 46.54,
+"end": 47.22
+},
+{
+"text": "المفيدة",
+"type": "word",
+"start": 47.24,
+"end": 48.02
+},
+{
+"text": "فقط",
+"type": "word",
+"start": 48.1,
+"end": 48.52
+},
+{
+"text": "ساعة",
+"type": "word",
+"start": 48.94,
+"end": 49.46
+},
+{
+"text": "أو",
+"type": "word",
+"start": 49.8,
+"end": 50.04
+},
+{
+"text": "ساعتين.",
+"type": "word",
+"start": 50.12,
+"end": 50.74
+},
+{
+"text": "وماذا",
+"type": "word",
+"start": 51.52,
+"end": 52.02
+},
+{
+"text": "تقول",
+"type": "word",
+"start": 52.1,
+"end": 52.58
+},
+{
+"text": "ندى؟",
+"type": "word",
+"start": 52.64,
+"end": 53.06
+},
+{
+"text": "وماذا",
+"type": "word",
+"start": 54.0,
+"end": 54.38
+},
+{
+"text": "يقول",
+"type": "word",
+"start": 54.46,
+"end": 54.8
+},
+{
+"text": "بدر؟",
+"type": "word",
+"start": 54.94,
+"end": 55.34
+},
+{
+"text": "سأقرأ",
+"type": "word",
+"start": 55.86,
+"end": 56.46
+},
+{
+"text": "كتبا",
+"type": "word",
+"start": 56.52,
+"end": 56.98
+},
+{
+"text": "كثيرة",
+"type": "word",
+"start": 57.06,
+"end": 57.62
+},
+{
+"text": "في",
+"type": "word",
+"start": 57.72,
+"end": 57.8
+},
+{
+"text": "العطلة.",
+"type": "word",
+"start": 57.82,
+"end": 58.28
+},
+{
+"text": "سألعب",
+"type": "word",
+"start": 58.82,
+"end": 59.28
+},
+{
+"text": "وسأقرأ",
+"type": "word",
+"start": 59.38,
+"end": 60.02
+},
+{
+"text": "وسأسبح",
+"type": "word",
+"start": 60.08,
+"end": 60.68
+},
+{
+"text": "في",
+"type": "word",
+"start": 60.8,
+"end": 60.88
+},
+{
+"text": "البحر.",
+"type": "word",
+"start": 60.9,
+"end": 61.44
+},
+{
+"text": "عطلة",
+"type": "word",
+"start": 61.9,
+"end": 62.64
+},
+{
+"text": "سعيدة",
+"type": "word",
+"start": 62.84,
+"end": 63.68
+},
+{
+"text": "يا",
+"type": "word",
+"start": 63.84,
+"end": 64.06
+},
+{
+"text": "أولاد.",
+"type": "word",
+"start": 64.099,
+"end": 64.8
+}
+]
+}

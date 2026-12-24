@@ -93,6 +93,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-wq{width:100%;display:flex;flex-wrap:nowrap;align-items:baseline;justify-content:center;row-gap:2px;font-size:36px;line-height:1.6;color:var(--tx)}
 .tq-wq.tq-ws{flex-wrap:wrap}
 .tq-sf{flex:none;white-space:nowrap}
+.tq-fs{font-weight:inherit;color:var(--ac);background:var(--tint);border-radius:10px;padding:0 6px 4px;margin:0 -2px;display:inline-block;line-height:1.35}   /* gapdagi shakl (24.12.2026) */
 .tq-sf i{font-style:normal;color:var(--mu);margin:0 .3em;font-size:.6em}
 .tq-sf small{font-size:.55em;color:var(--mu);margin-left:.25em}
 /* 08.12.2026 (foydalanuvchi skrinshoti: «jam xuddi so'zga qo'shilib ketgandek»; lug'at kitoblaridagidek yonma-yon qoladi, «judayam o'ziga tortadigan rang bo'lmasin»;
@@ -152,6 +153,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-sl .tq-wq{font-size:44px}
 .tq-sl .tq-vb .tq-m{font-size:28px;line-height:1.35;font-weight:700}
 .tq-ta.och .tq-sl .tq-vb .tq-m,.tq-to.och .tq-sl .tq-vb .tq-m{color:var(--ac)}
+.tq-k .tq-sl .tq-vb .tq-lm .tq-m{font-size:15px;line-height:1.35;font-weight:500;color:var(--mu);margin-top:5px}   /* lug'atdagi shakli (24.12.2026) */
 .tq-to .tq-sl .tq-vb .tq-wq{font-size:34px}
 .tq-sx{width:34px;height:2px;border-radius:1px;background:currentColor;opacity:.16;margin:10px auto 12px}
 .tq-ex{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--cd);font-size:14.5px;color:var(--mu)}
@@ -1532,9 +1534,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function qsoz(x) {                                   /* qavsdan tashqaridagi so'zlar (harfi bor bo'laklar) */
     return x.replace(/\([^()]*\)/g, ' ').toLowerCase().split(/\s+/).map(function (w) { return w.replace(/[^a-zа-яёўқғҳ]/g, ''); }).filter(function (w) { return w; });
   }
-  function manolar(n, ph, mas) {                       /* mas — fe'l kartasi: ma'no masdar shaklida («-моқ»; 26.11.2026, pastda) */                            /* ph — fe'lning harfi bor: ma'nodagi «..га» / «(...ни)» o'sha rangda (har variant qatorida) */
+  function manolar(n, ph, mas, mt) {                   /* mt — fe'lning matndagi shakli (24.12.2026, Takror.shaklM): lug'at ma'nosi o'rniga */                       /* mas — fe'l kartasi: ma'no masdar shaklida («-моқ»; 26.11.2026, pastda) */                            /* ph — fe'lning harfi bor: ma'nodagi «..га» / «(...ни)» o'sha rangda (har variant qatorida) */
     var a = [], bor = !ph;
-    n.m.forEach(function (r) { (mas ? r.uz : r.km || r.mz || r.uz).forEach(function (u) { u.split(RAQ).forEach(function (p) { a.push(p); }); }); });
+    if (mt) a = mt.split(RAQ); else n.m.forEach(function (r) { (mas ? r.uz : r.km || r.mz || r.uz).forEach(function (u) { u.split(RAQ).forEach(function (p) { a.push(p); }); }); });
     if (a.length === 1) a[0] = a[0].replace(/^\d+\.\s*/, '');
     var M = '⁣';   /* ko'rinmas belgi — ruscha qatlam bo'lingan ma'noni o'girmaydi (trBelgi kabi) */
     return '<div class="tq-m">' + a.map(function (p) {
@@ -1564,18 +1566,19 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     f[f.length - 1] = o.slice(0, m.index).trim();
     return { f: f, p: m[1].trim() };
   }
-  function sozQator(r, oc) {
+  function sozQator(r, oc, fs) {                       /* fs — gapdagi shakl raqami (24.12.2026, foydalanuvchi: «moziy bo'lsa, moziyni belgilab qo'yish … yashil bilan»): shu shakl yashil */
     var si = sila(r), f = si ? si.f : (r.fel && r.fel.length > 1 ? r.fel : null), q = [];
     /* 26.11.2026 (foydalanuvchi: fe'lning 3 ko'rinishi — moziy, muzore', masdar, «Луғат»dagidek; «ha»): kartada amr ko'rsatilmaydi */
-    if (f && f.length === 4) f = [f[0], f[1], f[3]];
+    var fb = f && fs != null ? f[fs] : null;
+    if (f && f.length === 4) f = fs === 2 ? f : [f[0], f[1], f[3]];   /* gapda amr bo'lsa — amr ham ko'rinadi (belgilanadigani shu; 24.12.2026) */
     if (f) f.slice(1).forEach(function (x) { q.push(['', x]); });
     else {
       if (r.al) q.push(['', '(' + r.al + ')']);   /* «ال» shakli so'zning o'zi yonida, muannasdan oldin (24.11.2026, foydalanuvchi: «muzakkarning ikki ko'rinishi yonma-yon» — oxirida muannasniki bo'lib ko'rinardi: ثَانٍ … ثَانِيَةٌ (اَلثَّانِي)); dars «Луғат»idagi yozuv tartibi ham shunday */
       if (r.jam && r.jam.length) q.push(['ج', r.jam.join('، ')]);
       if (r.mn) q.push(['مؤ.', r.mn]);
     }
-    return '<div class="tq-wq ar" lang="ar" dir="rtl"><span class="tq-sf">' + esc(r.ar) + '</span>' + (r.mq && !f ? '<span class="tq-sf' + (oc ? ' tq-oc' : '') + '"><small>(مؤ.)</small></span>' : '') + q.map(function (x) {
-      return '<span class="tq-sf' + (x[0] ? ' tq-sj' : '') + (oc ? ' tq-oc' : '') + '">' + (x[0] ? '<small>' + x[0] + '</small>' : '<i>–</i>') + esc(x[1]) + '</span>';
+    return '<div class="tq-wq ar" lang="ar" dir="rtl"><span class="tq-sf">' + (fs === 0 ? '<b class="tq-fs">' + esc(r.ar) + '</b>' : esc(r.ar)) + '</span>' + (r.mq && !f ? '<span class="tq-sf' + (oc ? ' tq-oc' : '') + '"><small>(مؤ.)</small></span>' : '') + q.map(function (x) {
+      return '<span class="tq-sf' + (x[0] ? ' tq-sj' : '') + (oc ? ' tq-oc' : '') + '">' + (x[0] ? '<small>' + x[0] + '</small>' : '<i>–</i>') + (fb && fs && x[1] === fb ? '<b class="tq-fs">' + esc(x[1]) + '</b>' : esc(x[1])) + '</span>';
     }).join('') + '</div>';
   }
   /* 26.11.2026 (foydalanuvchi: «ikkita maf'ul deb yozib qo'ygan yaxshimi? rang bilan bezash shart emas, alohida tursa bo'ldi», «qil»): «(هُ هُ)» belgisi ostida oddiy kulrang yozuv — faqat ikki maf'ulli fe'llarda */
@@ -1643,6 +1646,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      (\u0628\u0650\u0640\u060C \u0644\u0650\u0640 \u2014 kasra, \u0643\u064E\u0640 \u2014 fatha; \u0644\u064E\u0640 (\u0442\u0430\u044A\u043A\u0438\u0434) olinmaydi). Natija: [so'z, boshi, oxiri] (oxiri 0 \u2014 butun so'z) yoki null. */
   var HYO = /^([^\u0621-\u064A]*(?:[\u0648\u0641]\u064E)?)([\u0628\u0644\u0643])([\u064B-\u065F\u0670]*)/, HKA = { '\u0628': '\u0650', '\u0644': '\u0650', '\u0643': '\u064E' };
   function silaJoy(g, p) {
+    if (g.h != null) { var z = HYO.exec(g.w[g.h]), n1 = nrm(String(p).replace(/^(?:\u0647\u064F\s*)+/, '')); return z && n1.length === 1 && z[2] === n1 ? [g.h, z[1].length, z[0].length] : [g.h, 0, 0]; }   /* harf uzoqda yoki fe'ldan oldin — qo'lda (karta-shakl.json h) */
     var b = nrm(String(p).replace(/^(?:\u0647\u064F\s*)+/, '')), k0 = g.i.length ? g.i[0][0] : -1, j, t, q, m;
     if (!b || k0 < 0) return null;
     for (j = k0 + 1; j < g.w.length && j <= k0 + 4; j++) {
@@ -1669,8 +1673,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     if (!g) return null;
     /* 08.12.2026 (foydalanuvchi: «matndagi ma'nosida ham men degan so'z yo'q» → «ha shunday qil va boshqa darslarda ham»): erkin tarjimada so'z
        ma'nosi ko'rinmagan kartaga so'zma-so'zroq tarjima — g.tr + g.tm (belgi, xm kabi; src/build/karta-gap.json → ajrat.py karta_gap_qoy) */
-    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: g.tm ? g.tr : e[1], a: e[0], xm: g.tm || (r.xm || [])[g.k] } : null; }
-    return { w: g.a, i: g.i, tr: g.tr, a: g.a.join(' '), xm: g.tm };
+    if (g.k != null) { e = (r.x || [])[g.k]; return e ? { w: e[0].trim().split(/\s+/), i: g.i, tr: g.tm ? g.tr : e[1], a: e[0], h: g.h, xm: g.tm || (r.xm || [])[g.k] } : null; }
+    return { w: g.a, i: g.i, tr: g.tr, a: g.a.join(' '), h: g.h, xm: g.tm };
   }
   /* 21.11.2026 (foydalanuvchi: «matndagi gapning tarjimasi gapning tagida bo'lsin»): gap bloki — gap, tagida tarjimasi, keyin «N-дарс»
      (26.11.2026 dan — soz() — gap paneli ikki qatlamli, arabchasi va tarjimasi bir joyda). trHtml — tarjima (variantlarga bo'lingan bo'lsa — qatorlab) */
@@ -1681,7 +1685,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var M = '\u2063', o = '', k = 0, ok = true;
     tr = tr.split(M).join('');
     xm.forEach(function (x) {
-      var i = tr.indexOf(x[0], k);
+      var i = x[2] != null ? (tr.substr(x[2], x[0].length) === x[0] ? x[2] : -1) : tr.indexOf(x[0], k);   /* x[2] — aniq o'rni (24.12.2026) */
       if (i < 0 || !x[0]) { ok = false; return; }
       var c = x[1] === 'j' ? (p ? 'tq-ph' : '') : 'tq-th';
       o += M + esc(tr.slice(k, i)) + M + (c ? '<span class="' + c + '">' + M + esc(x[0]) + M + '</span>' : M + esc(x[0]) + M);
@@ -1721,18 +1725,21 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function qat(a, b) { return '<div class="tq-2"><div class="tq-va">' + a + '</div><div class="tq-vb">' + b + '</div></div>'; }
   function soz(bosh_, x) {
     var n = cur.n, r = n.r, t = cur.tur;
-    var s = gapS(r), fe = r.tur === 'fel' && !!s;          /* fe'l + dars gapi — savol «Матндаги маъноси?» (tepadagi izoh) */
+    var s = gapS(r), fe = !!s && (E.matnda ? E.matnda(n) : r.tur === 'fel');   /* «Матндаги маъноси?» — gapli fe'l va ma'nosi bir nechta harf (24.12.2026; takror.js matnda()) */
+    /* 24.12.2026 (foydalanuvchi: «chaqirgan … demayapti-da. Chaqirmoq deyapti»): «Матндаги маъноси?» da fe'l ma'nosi matndagi shaklda («чақирди»),
+       orqa tomonda tagida lug'atdagi «-моқ» shakli kichik kulrang. «Арабчаси?» va «Эшитинг»da — «-моқ» (26.11.2026 dagidek) */
+    var ms = t === 'a' && s && Takror.shaklM ? Takror.shaklM(r) : '';
     var sorov = { a: Takror.manosiz(n) ? 'Вазифаси?' : fe ? 'Матндаги маъноси?' : 'Маъноси?', u: 'Арабчаси?', o: 'Эшитинг' }[t];   /* «маъносиз» harf — vazifasi so'raladi (19.11.2026) */
     /* fe'lning harfi (21.11, 23.11.2026): shakllar tagidagi belgi, gapdagi harf va ma'nodagi «..га» bir rangda; «Арабчаси?» savolida — belgisiz */
     var si = sila(r), p = si && si.p, q = t === 'u' ? 0 : p;
     var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + (s.xm ? trAniq(r, s.tr, s.xm, q) : trHtml(r, s.tr, q)) + '</div>' : '';
     /* 26.11.2026 (foydalanuvchi: «fe'lning uch shakli berilgandan keyin -моқ bilan qo'yilishi kerak. Masdar ma'nosi»): fe'l kartasida ma'no — «-моқ»
        (uz; ruschada — infinitiv), 18.11 dagi o'tgan zamon (mz) o'rniga; gap tarjimasidagi belgi mz bo'yicha qoladi */
-    var so = sozQator(r) + silaB(p), ma = manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;
+    var so = sozQator(r, 0, t === 'a' && s ? r.fs : null) + silaB(p), ma = ms ? manolar(n, q, true, ms) + '<div class="tq-lm">' + manolar(n, 0, true) + '</div>' : manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;
     if (t === 'o') { pA = ''; pB = gA + gB; sA = '<button class="tq-pl" id="pl" aria-label="Тинглаш">▶</button>'; sB = so + '<div class="tq-sx" aria-hidden="true"></div>' + ma; }
     else { pA = gA; pB = gB || (t === 'a' ? gA : ''); sA = so; sB = ma; }   /* qo'shimcha misol yo'q — gap bitta (21.11, 23.11.2026) */
     var pan = s ? '<div class="tq-gx' + (s.a.length > 140 ? ' tq-gu' : '') + (pA ? '' : ' tq-a0') + (pB ? '' : ' tq-b0') + '">' + qat(pA, pB) +
-      '<div class="tq-gd">' + r.d + '-дарс</div></div>' : '';   /* uzun gap (.tq-gu) — kichikroq harf, so'z birinchi ekranda qolsin */
+      '<div class="tq-gd">' + (r.g.d || r.d) + '-дарс</div></div>' : '';   /* uzun gap (.tq-gu) — kichikroq harf, so'z birinchi ekranda qolsin */
     /* tinglash: ochilganda o'zi o'qiladi («Эшитинг»da — yo'q, eshitib bo'lingan); qayta eshitish — burchakdagi tugma (joyi boshidanoq turadi) */
     var sp = n.au ? '<button class="tq-au" id="sp" aria-label="Қайта эшитиш" hidden>' + KARNAY + '</button>' : '';
     var yon = t === 'u' ? 'b' : 'a';                    /* old tomon */
@@ -1783,7 +1790,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      4 variant; «Биламан текшируви» (7 kun) — «Маъноси?», 6 variant; «Мустаҳкамга чиқади» (21 kun) — «Арабчаси?» harflardan yig'ib (sozY;
      yig'ilmaydigan so'zda 6 variant), kartasi yo'q bo'lsa «Эшитинг» / «Маъноси?» 6 variant. */
   function sozV(bosh_, kh, V, yon, n, t) {
-    var uz = V.ops.length > 4 ? 34 : 20;                /* qisqa variantlar — ikki ustun (6 variantda ikki qatorga sig'adigani ham: bir ustunda ekrandan chiqib ketardi) */
+    var uz = V.ops.length > 4 ? 44 : 20;                /* qisqa variantlar — ikki ustun (6 variantda ikki qatorga sig'adigani ham: bir ustunda ekrandan chiqib ketardi) */
     /* 08.12.2026 (ish/variant-aniq): olmosh kartasida chalg'ituvchilar matni — V.mt (to'g'ri javobning qo'shimchasida: «у(нда)» → «улар(да)»;
        takror.js «OLMOSH variantlari»). Ikki ustun — ko'rinadigan matn (jins belgisisiz, jinsV) uzunligi bo'yicha */
     var mt = V.arab ? [] : V.ops.map(function (o, i) { return V.mt ? V.mt[i] : Takror.vMatn(o); });

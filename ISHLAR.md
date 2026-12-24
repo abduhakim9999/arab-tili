@@ -7,11 +7,11 @@ Oxirgi joylash: v422 · 24.12.2026 09:56 · tayyor f76ce49a94ebe99798b0257a670d1
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| 84-dars | ishda | 24.12.2026 08:28 | 84-dars | 84.html, tinglash.html, index.html, data/ | ochish: 84.html |
 | 81-dars | tayyor | 24.12.2026 14:10 | 81-dars | 81.html, tinglash.html, index.html, data/ | ochish: 81.html |
 | 83-dars | tayyor | 24.12.2026 14:15 | 83-dars | 83.html, tinglash.html, index.html, data/ | ochish: 83.html |
 | 82-dars | tayyor | 24.12.2026 14:26 | 82-dars | 82.html, tinglash.html, index.html, data/ | ochish: 82.html |
 | 85-dars | tayyor | 24.12.2026 19:11 | 85-dars | 85.html, tinglash.html, index.html, data/ | ochish: 85.html |
+| 84-dars | tayyor | 24.12.2026 19:23 | 84-dars | 84.html, tinglash.html, index.html, data/ | ochish: 84.html |
 | 77-dars | joylandi v422 | 24.12.2026 09:56 | 77-dars | 77.html, tinglash.html, index.html, data/ | ochish: 77.html |
 | 79-dars | joylandi v422 | 24.12.2026 09:56 | 79-dars | 79.html, tinglash.html, index.html, data/ | ochish: 79.html |
 | 78-dars | joylandi v422 | 24.12.2026 09:56 | 78-dars | 78.html, tinglash.html, index.html, data/ | ochish: 78.html |

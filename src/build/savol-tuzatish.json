@@ -11298,19 +11298,19 @@
         "p": "فَ",
         "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Асосий — «tarjima»: sabab bildirgan فَ (98 qolipi). Tuzoq — ketma-ketlik «кейин»."
       },
-      "9-2": {
+      "2-2": {
         "t": "v",
         "s": "Белгиланган сўзнинг гапдаги вазифаси нима?",
         "o": [
-          "Мубтадо муаххар",
-          "Хабар",
-          "Музофун илайҳ"
+          "Музофун илайҳ",
+          "Сифат",
+          "Бадал"
         ],
-        "j": "Мубтадо муаххар",
-        "iz": "الْأَهْلُ — олдидаги فِي الْقَرْيَةِ маҳзуф хабари муқаддамга мутааллиқ бўлгани учун мубтадо муаххар бўлиб раф қилинган.",
+        "j": "Музофун илайҳ",
+        "iz": "عَمْرٍو — أَبَا нинг музофун илайҳи бўлгани учун жар қилинган, шунинг учун таржимада «Амрнинг (отаси)».",
         "bq": 2,
         "qv": 1,
-        "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Асосий — «vazifa»: ma'rifa mubtado ham keyin kelishi mumkin. Tuzoq — الْقَرْيَةِ ga muzofun ilayh."
+        "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Асосий — «vazifa»: kunya — izofa. Tuzoq — Бадал (atoqli ot bo'lgani uchun)."
       },
       "10-3": {
         "t": "v",
@@ -11390,12 +11390,12 @@
         "z": "b",
         "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — holat va alomat: besh ism."
       },
-      "2-2": {
+      "9-2": {
         "t": "x",
-        "x": "عَمْرٌو",
-        "iz": "Тўғриси عَمْرٍو — أَبَا нинг музофун илайҳи бўлгани учун жар қилинган, аломати зоҳирий касра (танвинли), охиридаги و эса ўқилмайди.",
+        "x": "الْأَهْلِ",
+        "iz": "Тўғриси الْأَهْلُ — الْقَرْيَةِ га музофун илайҳ эмас, мубтадо муаххар бўлгани учун раф қилинган, олдидаги فِي الْقَرْيَةِ эса маҳзуф хабари муқаддамга мутааллиқ.",
         "qv": 2,
-        "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — «Хатони топ»: atoqli otni doim raf o'qish (و ham damma deb adashtiradi)."
+        "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — «Хатони топ»: jar-majrurdan keyingi mubtado muaxxarni jar o'qish; 9-qatorda boshqa savol yo'q."
       },
       "3-14": {
         "t": "h",
@@ -11584,6 +11584,13 @@
         "z": "j",
         "sabab": "24.12.2026 (82-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Чуқур — «vazifa»: ikki maf'ulli fe'l (98 qolipi)."
       }
+    },
+    "mos_ok": {
+      "5-6": "24.12.2026: tahlilda «келаси замон ҳарфи» (سَـ) va «нобуд бўлади» — javob shu ikkisidan; variantlar zamon bo'yicha.",
+      "14-0": "24.12.2026: tahlilning izoh qatorida «маъноси дуо: «мукофотласин»» — javob aynan shu (98-dars qolipi).",
+      "4-8": "24.12.2026: tahlilda «ғайри мунсариф (атоқли от ва муаннас): танвин олмайди» — javob mazmunan aynan shu, «бўлгани учун» iborasi yo'q xolos (101-dars 12-8 kabi).",
+      "8-8": "24.12.2026: tahlilda «التَّلَوُّثُ га маътуф, раф» — javob mazmunan aynan shu, «бўлгани учун» iborasi yo'q xolos.",
+      "13-3": "24.12.2026: javob tahlilning izoh qatorida («أَنْ ва ундан кейинги феъл … أَطْلُبُ нинг мафъулун биҳи бўлиб, насб ўринда») — qo'lda tekshirildi."
     }
   }
 }

@@ -42,7 +42,7 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
 
 ## 3. Ma'no
 - **Matndagi ma'no** birinchi turadi va katta yoziladi (qaysi ma'no «matndagi» — 3b algoritmi). Katta lug'atlardagi boshqa muhim ma'nolar (`y`) uning tagida kichik va kulrang bo'ladi. Ma'no bittadan ko'p bo'lsa, raqamlanadi.
-- Ot `ال`siz, fe'l «-моқ» bilan yoziladi. Testda fe'l moziyda so'raladi («-ди», `lugat-moziy.json`).
+- Ot `ال`siz, fe'l «-моқ» bilan yoziladi. Takror kartasida — gapdagi shaklda (4b); gapsiz testda moziy («-ди», `lugat-moziy.json`).
 - Jar harfi bo'lsa, ma'no boshida uning o'zbekcha jufti turadi: «(...га)», «(...да)», «(...дан)», «(...ҳақида)», «(...учун)», «(...билан)».
   - Jar harfi o'zbekchada «-ни» bo'lib tushsa, «(...ни)» yoziladi: حَافَظَ عَلَى → «(...ни) сақламоқ».
   - Jar harfisiz fe'lda oddiy «-ни» va «-га» yozilmaydi.
@@ -131,6 +131,23 @@ Foydalanuvchi (لَكِنَّنِي kartasi, orqasida «Лекин сиздан 
 - 08.12.2026 da hamma darslarda: 45 karta (1-kitob 16, 2-kitob 29).
 - **Karta gapi — dars matnidagi asl gap (12.12.2026,** foydalanuvchi skrinshoti — 74-dars «أُغْمِيَ عَلَيْهِ» kartasi: gap kitob lug'atidagi «أُغْمِيَ عَلَيْهِ، وَأَنَا فِي الشَّرِكَةِ» edi, darsda «أُغْمِيَ عَلَيَّ …», orqasida «…ҳушимдан кетиб қолибман» — arabchasi «у», tarjimasi «мен»: «Bumday hatolarni tog'irla» → «Tog'irla hammasini va bunday hato bo'lmasin»**):** kitob misoli dars gapining **o'zgartirilgan nusxasi** bo'lsa (so'zi almashtirilgan yoki qo'shilgan — olmosh, zamon, son …) kartaga chiqmaydi — o'rniga o'sha dars gapi. Faqat qisqartirilgan bo'lak («مَا أَكَلَ … قَطُّ») va lug'at shakli («اَلْمَمْلَكَةُ» ← «بِالْمَمْلَكَةِ») — kitob misoli bo'la oladi. Lug'atda umumiy olmosh bilan yozilgan ibora («أُغْمِيَ عَلَيْهِ») matnda boshqa olmosh bilan («عَلَيَّ») ham topiladi. Asl gap topilmasa `ajrat.py` to'xtaydi — `karta-gap.json` ga `g` (dars gapi) beriladi.
 
+## 4b. Takror kartasi — «Матндаги маъноси?»: fe'l matndagi shaklda, harf jumla bilan (24.12.2026)
+Foydalanuvchi, 73-dars دَعَا va 74-dars عَنْ kartalari skrinshoti: «Nega ma'nosi deyilyapti-da … chaqirgan demayapti-da. Chaqirmoq deyapti»; «Bitta jumla bo'lsa, shu jumlaga qarab bitta ma'noda kelgan deyilsa bo'lardi»; keyin: «moziyni belgilab qo'yish … yashil bilan uni, keyin sariq bilan qaysi harf bilan ishlayotganini ko'rsatib tursa, tarjimada ham, arabchada ham» → maket → «Hop».
+
+**Fe'l** (gapi bor «Матндаги маъноси?» kartasi):
+1. Javob — gapdagi shaklda, **zamoni ustoz tarjimasidagidek** (24.12.2026 tekshiruvi): tarjimada «-ган» — «-ган» («(...га) чақирган», `g`), «-япти» — «-япти» («таҳорат қиляпти», `y`), «-ди» — «-ди», «-нг» — «-нг» («қаранг», `a4`); «истайман», «исроф қилманглар», «ўзгартириш» (masdar va أَنْ + muzore'), «ёзилади» (majhul). Inkor (لَمْ، لَا، لَنْ، مَا) tarjimadagidek inkor bilan. Boshqa variantlar ham aynan shu shaklda — javob shaklidan bilinmasin.
+2. Gap ko'chma ma'noda bo'lsa — «кўч.» ma'nosi so'raladi (75 قَتْلُ الْوَقْتِ → «зое қилиш»).
+3. Tepadagi qatorda gapdagi shakl **yashil** (moziy / muzore' / masdar; gapda amr bo'lsa — amr ham qatorga qo'shiladi).
+4. Fe'l ishlayotgan harf **sariq** — fe'l tagida, arabcha gapda va tarjimada («пархез**га**»). Gapda harf bo'lmasa — faqat fe'l tagida.
+5. Javobdan keyin tagida lug'atdagi «-моқ» shakli kichik kulrang.
+6. Lug'at («Луғат» yorlig'i, «Барча сўзлар»), «Арабчаси?» va «Эшитинг»da «-моқ» o'zgarmaydi. Ruschada ma'no — infinitiv, savol «Значение?»; yashil shakl — bor.
+
+**Tarjima javobni yashirmasin:** javobdan keyin ko'rinadigan gap tarjimasida javobning o'zi turmasa (سَهْلاً «текис жой» — tarjimada «Хуш келибсиз») — `karta-gap.json` ga so'zma-so'zroq tarjima (4a). 24.12.2026 da 1140 dan ortiq karta (fe'l, ism, harf) shu bo'yicha ko'rib chiqildi, 24 tasi tuzatildi.
+
+**Harf:** ma'nosi bir nechta harf gapsiz so'ralmaydi va savoli «Матндаги маъноси?». O'z darsida gapi bo'lmasa — shu ma'nodagi eng yaqin dars gapi olinadi (71 بِـ → 73, 74 عَنْ → 75; kartada o'sha dars raqami). Harfning boshqa to'g'ri ma'nolari variant bo'lmaydi; variantda harf turi («(жар ҳарфи)») yozilmaydi — karta orqasida turadi.
+
+**Qayerda:** `src/build/karta-shakl.json` (kodlar fayl boshida) → `ajrat.py`. Yangi darsda `ajrat.py` to'xtab, qaysi so'zligini aytadi: shakl kodi yo'q, gapdagi shakli aniqlanmadi, harf tarjimada belgilanmagan yoki ko'p ma'noli harf / fe'l gapsiz. Har kod gap va ustoz tarjimasiga qarab, o'ylab qo'yiladi.
+
 ## 5. Ranglar
 | Rang | Nima |
 |---|---|
@@ -162,7 +179,7 @@ Tungi rejimda yashil va to'q sariq ochroq bo'ladi.
 ## 6a. Yangi dars lug'ati — qadamlar (`yangi-dars` skilli shu yerga havola qiladi)
 1. `src/build/scratchpad/dNN/vocNN.py` — shu fayldagi 1–4-bo'limlar bo'yicha: hamma so'z, birlik/ko'plik/muannas bitta qatorda, fe'l 4 shakl, boshqaruv faqat matndagi jar harfi bilan, ikki maf'ul — `(هُ هُ)`, matndagi ma'no birinchi, misol matndan; jar harfli misolda `{^…}`.
 2. Sahifa yig'ilgach: `python3 src/build/lugat_jar.py`, `python3 src/build/lugat_misol.py` (`DARSLAR` ga yangi dars raqami qo'shiladi), `python3 src/build/lugat_harf.py` (yangi ma'no chiqsa — `HM` va `KARTA` ga qator, 3a), kerak bo'lsa `src/build/lugat_yangi_mano.py` (8), oxirida `python3 src/build/lugat_belgi.py`. Hammasi qayta ishga tushirilsa ham buzilmaydi.
-3. `python3 src/build/ajrat.py` → `node src/build/karta_tarjima_tekshir.js NN` (chiqqan kartalarga — 4a, `karta-gap.json`, yana `ajrat.py`) → `python3 src/build/tekshir_data.py` (xatosiz).
+3. `python3 src/build/ajrat.py` (to'xtasa — har fe'l kartasiga shakl kodi: `karta-shakl.json`, 4b) → `node src/build/karta_tarjima_tekshir.js NN` (chiqqan kartalarga — 4a, `karta-gap.json`, yana `ajrat.py`) → `python3 src/build/tekshir_data.py` (xatosiz).
 4. Pastdagi 7-bo'lim tekshiruvi.
 
 ## 7. Yangi dars lug'atini tekshirish

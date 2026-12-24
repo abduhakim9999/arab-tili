@@ -8,7 +8,7 @@ Oxirgi joylash: v422 · 24.12.2026 09:56 · tayyor f76ce49a94ebe99798b0257a670d1
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | 82-dars | ishda | 23.12.2026 20:14 | 82-dars | 82.html, tinglash.html, index.html, data/ | — |
-| 83-dars | ishda | 23.12.2026 20:19 | 83-dars | 83.html, tinglash.html, index.html, data/ | — |
+| 83-dars | ishda | 23.12.2026 20:19 | 83-dars | 83.html, tinglash.html, index.html, data/ | ochish: 83.html |
 | 85-dars | ishda | 23.12.2026 21:15 | 85-dars | 85.html, tinglash.html, index.html, data/ | — |
 | 84-dars | ishda | 24.12.2026 08:28 | 84-dars | 84.html, tinglash.html, index.html, data/ | — |
 | 81-dars | tayyor | 24.12.2026 14:10 | 81-dars | 81.html, tinglash.html, index.html, data/ | ochish: 81.html |

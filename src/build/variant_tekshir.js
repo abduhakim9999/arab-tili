@@ -12,6 +12,9 @@
 //   4. variantlar o'zaro ham ichma-ich emas;
 //   5. arabchada chalg'ituvchi so'ralgan so'zning iborasi emas va aksincha (بِـ ↔ مُرَادٌ بِـ; so'zlar to'plami ichida);
 //   6. «Арабчаси?»da chalg'ituvchi so'z oilasining ma'nosi so'ralgan so'z ma'nosi bilan bir xil yoki ichma-ich emas.
+//   7. (24.12.2026, `ish/mano-shakl`) fe'l kartasi matndagi shaklda: hamma variant — fe'l, shu shaklda («-моқ» qolmagan), o'zagi bo'yicha ham
+//      so'ralgan so'z ma'nosi bilan ichma-ich emas; gapli fe'l — kodsiz emas (src/build/karta-shakl.json);
+//   8. ma'nosi bir nechta harf / fe'l gapsiz so'ralmaydi; variantda harf turi yozuvi («(жар ҳарфи)») yo'q (docs/qoidalar/lugat.md 4b).
 // Ma'lumot uchun (exit ga ta'sir qilmaydi): varianti to'liq chiqmagan kartalar soni; gapida so'z biror ibora ichida turgan kartalar.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -50,6 +53,12 @@ const yoz = (c, m) => { if (xato.length < 400) xato.push(c.n.r.d + '-dars ' + c.
 K.forEach(c => {
   const r = c.n.r, arab = c.tur === 'u', OI = []; c.n.m.concat([r]).forEach(x => oila(x).forEach(z => { if (!OI.includes(z)) OI.push(z); }));
   const OM = manolar(OI), OA = OI.map(z => arSoz(z.ar)), olm = !arab && olmosh(r);
+  if (!arab && (r.tur === 'harf' || r.tur === 'fel')) {
+    const son = new Set((FAM[r.asl || r.id] || []).map(z => T.vMatn(z).replace(/\([^()]*\)|^\d+\./g, ' ').replace(/[\s.]+/g, ' ').trim().toLowerCase())).size;
+    if (!r.g && son > 1) yoz(c, "ma'nosi bir nechta, gapi yo'q");
+    if (r.g && r.tur === 'fel' && !r.sh) yoz(c, "matndagi shakl kodi yo'q (karta-shakl.json)");
+    if (r.g && r.sh && c.tur === 'a' && !E.matnda(c.n)) yoz(c, "savol «Матндаги маъноси?» emas");
+  }
   [4, 6].forEach(soni => {
     for (let m = 0; m < MARTA; m++) {
       const V = E.variant(c, soni, rnd); jami++;
@@ -60,6 +69,12 @@ K.forEach(c => {
       if (new Set(mt.map(t => t.replace(/\s+/g, ' ').trim())).size !== mt.length) yoz(c, 'ikki variant bir xil: ' + mt.join(' | '));
       const qs = mt.map(t => bolaklar(t).map(sozlar).filter(x => x.length));
       V.ops.forEach((x, i) => {
+        if (!arab && c.tur === 'a' && r.tur === 'fel' && r.sh) {
+          if (x.tur !== 'fel') yoz(c, "fe'l kartasida fe'l bo'lmagan variant: " + mt[i]);
+          if (/моқ(?![а-яёўқғҳ])/i.test(mt[i])) yoz(c, 'variant matndagi shaklda emas: ' + mt[i]);
+          if (x !== r && bolaklar(T.vMatn(x)).map(sozlar).some(a => a.length && OM.some(b => ichmaIch(a, b)))) yoz(c, 'ichma-ich (lug\'at shakli): ' + T.vMatn(x));
+        }
+        if (!arab && r.tur === 'harf' && /\((жар|атф|инкор|нафий|нидо|истифҳом|масдар|шарт|жавоб) ҳарфи\)/i.test(mt[i]) && !/^\s*(\(|маъносиз)/i.test(mt[i])) yoz(c, 'harf turi yozilgan: ' + mt[i]);
         if (x === r) return;
         const ax = arSoz(x.ar);
         if (OA.some(a => arIchida(a, ax) || arIchida(ax, a))) yoz(c, 'arabcha ibora: ' + x.ar);

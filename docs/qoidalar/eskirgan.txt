@@ -145,3 +145,5 @@ aniqlovchi bo'lak keyin «—» bilan ulanadi	tarjima.md 4 bo'laklash 2: har bo'
 re:mavsul sifat bo'lsa — o'zgarmaydi	tarjima.md 4: sifat mavsul silasida moziy fe'l — «-ган» (18.12.2026)
 ma'no pillalari ko'rinmaydi, joyi saqlanadi	tarkib-korinishi «Qatorlarga bo'linish»: «Таржима» o'chiqda pilla joy olmaydi, so'zlar zich, o'z qatorida (23.12.2026)
 re:`visibility:hidden` \(joyi saqlanadi	tarkib-korinishi «Qatorlarga bo'linish» (23.12.2026)
+Testda fe'l moziyda so'raladi	lugat.md 4b: takror kartasida fe'l gapdagi shaklda (24.12.2026)
+re:kartada (uch shakl turadi|ma'no «-моқ»)	lugat.md 4b: «Матндаги маъноси?» da gapdagi shakl (24.12.2026)

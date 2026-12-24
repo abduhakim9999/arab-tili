@@ -10,4 +10,4 @@ cp $S/out2/84.html 84.html; rm -f a84-*.mp3; cp $S/out2/a84-*.mp3 .; cp /mnt/use
 bash src/build/scratchpad/d84/voc84.sh
 python3 src/build/scratchpad/d84/sinx84.py; python3 src/build/sinxron_tekshir.py 84 --yoz | tail -3
 (cd src/build/scratchpad/d84 && python3 savol84.py | tail -1); python3 src/build/savol_tuzat.py 84 | tail -1; node src/build/qt.js | tail -1; python3 src/build/ajrat.py | tail -1
-python3 src/build/scratchpad/listen/uzt96.py 84 --fin   # «ЎЗ» — sahifa qayta yig'ilgach
+[ "$1" = uzt ] && python3 src/build/scratchpad/listen/uzt96.py 84 --fin   # «ЎЗ» — sahifa qayta yig'ilgach

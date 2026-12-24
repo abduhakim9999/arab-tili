@@ -38,7 +38,7 @@ LESSONS = [
     (78, '/mnt/user-data/outputs/lesson78/index.html', 'Диндорини танла', 'عَلَيْكَ بِذَاتِ الدِّينِ', 'dars78-holat', 30),
     (79, '/mnt/user-data/outputs/lesson79/index.html', 'Эр-хотин ўртасида муаммолар бўлиб турадими?', 'هَلْ تَحْدُثُ مُشْكِلَاتٌ بَيْنَ الزَّوْجَيْنِ؟', 'dars79-holat', 33),
     (80, '/mnt/user-data/outputs/lesson80/index.html', 'Кечани уйдан ташқарида ўтказиш', 'السَّهَرُ خَارِجَ الْبَيْتِ', 'dars80-holat', 30),
-    (84, '/mnt/user-data/outputs/lesson84/index.html', 'Университетга олиб борувчи йўл', 'الطَّرِيقُ إِلَى الْجَامِعَةِ', 'dars84-holat', 0),
+    (84, '/mnt/user-data/outputs/lesson84/index.html', 'Университетга олиб борувчи йўл', 'الطَّرِيقُ إِلَى الْجَامِعَةِ', 'dars84-holat', 32),
     (90, '/mnt/user-data/outputs/lesson90/index.html', 'Иш қидириш', 'الْبَحْثُ عَنِ الْعَمَلِ', 'dars90-holat', 16),
     (91, '/mnt/user-data/outputs/lesson91/index.html', 'Аёл кишининг ишлаши', 'عَمَلُ الْمَرْأَةِ', 'dars91-holat', 30),
     (92, '/mnt/user-data/outputs/lesson92/index.html', 'Ишлаш учун четга кетиш', 'الِاغْتِرَابُ لِلْعَمَلِ', 'dars92-holat', 17),

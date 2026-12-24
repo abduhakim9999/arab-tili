@@ -11,5 +11,5 @@ open(p,'w').write(json.dumps(M,ensure_ascii=False,indent=0)+'\n')
 P
 python3 $B/scratchpad/lq/kitob_hamma.py 84 --mz | tail -1
 for s in lugat_jar lugat_misol lugat_harf lugat_belgi; do echo "== $s"; python3 $B/$s.py 2>&1 | grep -A3 "^84 \|84-dars\|XATO\|xato" | cut -c1-300; done
-git checkout -q -- $(git diff --name-only | grep -E '^[0-9]+\.html|outputs/lesson|src/ru/' ) 2>/dev/null
+git checkout -q -- $(git diff --name-only | grep -E '^[0-9]+\.html|outputs/lesson|src/ru/' | grep -v '84' ) 2>/dev/null
 python3 $B/ajrat.py 2>&1 | grep -v "^ *$" | tail -5

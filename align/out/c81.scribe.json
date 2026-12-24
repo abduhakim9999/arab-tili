@@ -1,0 +1,982 @@
+{
+"words": [
+{
+"text": "الأسرة",
+"type": "word",
+"start": 0.34,
+"end": 1.1
+},
+{
+"text": "بين",
+"type": "word",
+"start": 1.14,
+"end": 1.38
+},
+{
+"text": "الماضي",
+"type": "word",
+"start": 1.42,
+"end": 2.06
+},
+{
+"text": "والحاضر.",
+"type": "word",
+"start": 2.14,
+"end": 2.84
+},
+{
+"text": "يختلف",
+"type": "word",
+"start": 4.94,
+"end": 5.46
+},
+{
+"text": "نظام",
+"type": "word",
+"start": 5.58,
+"end": 5.98
+},
+{
+"text": "الأسرة",
+"type": "word",
+"start": 6.0,
+"end": 6.52
+},
+{
+"text": "الآن",
+"type": "word",
+"start": 6.54,
+"end": 6.98
+},
+{
+"text": "عن",
+"type": "word",
+"start": 7.04,
+"end": 7.18
+},
+{
+"text": "نظام",
+"type": "word",
+"start": 7.2,
+"end": 7.64
+},
+{
+"text": "الأسرة",
+"type": "word",
+"start": 7.66,
+"end": 8.26
+},
+{
+"text": "في",
+"type": "word",
+"start": 8.32,
+"end": 8.4
+},
+{
+"text": "الماضي.",
+"type": "word",
+"start": 8.42,
+"end": 9.0
+},
+{
+"text": "ولهذا",
+"type": "word",
+"start": 9.94,
+"end": 10.4
+},
+{
+"text": "الاختلاف",
+"type": "word",
+"start": 10.42,
+"end": 11.0
+},
+{
+"text": "صور",
+"type": "word",
+"start": 11.16,
+"end": 11.44
+},
+{
+"text": "كثيرة،",
+"type": "word",
+"start": 11.72,
+"end": 12.26
+},
+{
+"text": "منها",
+"type": "word",
+"start": 12.48,
+"end": 12.88
+},
+{
+"text": "اختفاء",
+"type": "word",
+"start": 13.7,
+"end": 14.26
+},
+{
+"text": "الأسرة",
+"type": "word",
+"start": 14.28,
+"end": 14.8
+},
+{
+"text": "الكبيرة",
+"type": "word",
+"start": 14.82,
+"end": 15.58
+},
+{
+"text": "في",
+"type": "word",
+"start": 15.64,
+"end": 15.8
+},
+{
+"text": "كثير",
+"type": "word",
+"start": 15.86,
+"end": 16.5
+},
+{
+"text": "من",
+"type": "word",
+"start": 16.56,
+"end": 16.7
+},
+{
+"text": "المجتمعات.",
+"type": "word",
+"start": 16.76,
+"end": 17.72
+},
+{
+"text": "كانت",
+"type": "word",
+"start": 19.1,
+"end": 19.42
+},
+{
+"text": "الأسرة",
+"type": "word",
+"start": 19.44,
+"end": 19.96
+},
+{
+"text": "الكبيرة",
+"type": "word",
+"start": 19.98,
+"end": 20.64
+},
+{
+"text": "تسكن",
+"type": "word",
+"start": 20.7,
+"end": 21.16
+},
+{
+"text": "في",
+"type": "word",
+"start": 21.22,
+"end": 21.36
+},
+{
+"text": "بيت",
+"type": "word",
+"start": 21.42,
+"end": 21.74
+},
+{
+"text": "واحد",
+"type": "word",
+"start": 21.92,
+"end": 22.5
+},
+{
+"text": "كبير",
+"type": "word",
+"start": 22.58,
+"end": 23.44
+},
+{
+"text": "يضم",
+"type": "word",
+"start": 23.56,
+"end": 23.9
+},
+{
+"text": "جميع",
+"type": "word",
+"start": 24.14,
+"end": 24.58
+},
+{
+"text": "أفرادها.",
+"type": "word",
+"start": 24.66,
+"end": 25.36
+},
+{
+"text": "اختفت",
+"type": "word",
+"start": 26.0,
+"end": 26.54
+},
+{
+"text": "الأسرة",
+"type": "word",
+"start": 26.56,
+"end": 27.1
+},
+{
+"text": "الكبيرة",
+"type": "word",
+"start": 27.12,
+"end": 28.08
+},
+{
+"text": "وظهرت",
+"type": "word",
+"start": 28.16,
+"end": 28.8
+},
+{
+"text": "الأسرة",
+"type": "word",
+"start": 28.84,
+"end": 29.42
+},
+{
+"text": "الصغيرة",
+"type": "word",
+"start": 29.46,
+"end": 30.5
+},
+{
+"text": "التي",
+"type": "word",
+"start": 30.58,
+"end": 30.92
+},
+{
+"text": "تضم",
+"type": "word",
+"start": 31.0,
+"end": 31.3
+},
+{
+"text": "الزوج",
+"type": "word",
+"start": 31.38,
+"end": 31.92
+},
+{
+"text": "والزوجة",
+"type": "word",
+"start": 31.98,
+"end": 32.7
+},
+{
+"text": "والولد",
+"type": "word",
+"start": 32.759,
+"end": 33.64
+},
+{
+"text": "أو",
+"type": "word",
+"start": 33.74,
+"end": 33.86
+},
+{
+"text": "الولدين.",
+"type": "word",
+"start": 33.9,
+"end": 35.0
+},
+{
+"text": "من",
+"type": "word",
+"start": 35.92,
+"end": 36.1
+},
+{
+"text": "صور",
+"type": "word",
+"start": 36.18,
+"end": 36.46
+},
+{
+"text": "الاختلاف",
+"type": "word",
+"start": 36.5,
+"end": 37.22
+},
+{
+"text": "ضعف",
+"type": "word",
+"start": 37.64,
+"end": 37.96
+},
+{
+"text": "العلاقة",
+"type": "word",
+"start": 37.98,
+"end": 38.62
+},
+{
+"text": "بين",
+"type": "word",
+"start": 38.68,
+"end": 38.94
+},
+{
+"text": "أفراد",
+"type": "word",
+"start": 39.04,
+"end": 39.48
+},
+{
+"text": "الأسرة،",
+"type": "word",
+"start": 39.5,
+"end": 39.98
+},
+{
+"text": "فقد",
+"type": "word",
+"start": 40.52,
+"end": 40.86
+},
+{
+"text": "أصبح",
+"type": "word",
+"start": 40.94,
+"end": 41.3
+},
+{
+"text": "الآباء",
+"type": "word",
+"start": 41.3,
+"end": 42.02
+},
+{
+"text": "يقضون",
+"type": "word",
+"start": 42.08,
+"end": 42.58
+},
+{
+"text": "معظم",
+"type": "word",
+"start": 42.66,
+"end": 43.02
+},
+{
+"text": "الوقت",
+"type": "word",
+"start": 43.1,
+"end": 43.52
+},
+{
+"text": "في",
+"type": "word",
+"start": 43.58,
+"end": 43.76
+},
+{
+"text": "أماكن",
+"type": "word",
+"start": 43.86,
+"end": 44.3
+},
+{
+"text": "العمل",
+"type": "word",
+"start": 44.34,
+"end": 45.2
+},
+{
+"text": "ولا",
+"type": "word",
+"start": 45.28,
+"end": 45.54
+},
+{
+"text": "يرون",
+"type": "word",
+"start": 45.6,
+"end": 46.12
+},
+{
+"text": "أطفالهم",
+"type": "word",
+"start": 46.22,
+"end": 46.96
+},
+{
+"text": "إلا",
+"type": "word",
+"start": 47.06,
+"end": 47.46
+},
+{
+"text": "قليلا",
+"type": "word",
+"start": 47.52,
+"end": 48.48
+},
+{
+"text": "لأنهم",
+"type": "word",
+"start": 48.56,
+"end": 49.06
+},
+{
+"text": "يخرجون",
+"type": "word",
+"start": 49.12,
+"end": 49.82
+},
+{
+"text": "في",
+"type": "word",
+"start": 49.88,
+"end": 49.98
+},
+{
+"text": "الصباح",
+"type": "word",
+"start": 50.0,
+"end": 50.76
+},
+{
+"text": "ويتركونهم",
+"type": "word",
+"start": 50.84,
+"end": 51.88
+},
+{
+"text": "نائمين",
+"type": "word",
+"start": 51.96,
+"end": 52.88
+},
+{
+"text": "ويرجعون",
+"type": "word",
+"start": 52.96,
+"end": 53.94
+},
+{
+"text": "في",
+"type": "word",
+"start": 54.0,
+"end": 54.08
+},
+{
+"text": "الليل",
+"type": "word",
+"start": 54.1,
+"end": 54.86
+},
+{
+"text": "ويجدونهم",
+"type": "word",
+"start": 54.96,
+"end": 56.0
+},
+{
+"text": "نائمين.",
+"type": "word",
+"start": 56.06,
+"end": 56.86
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 57.42,
+"end": 57.7
+},
+{
+"text": "ناحية",
+"type": "word",
+"start": 57.74,
+"end": 58.26
+},
+{
+"text": "أخرى",
+"type": "word",
+"start": 58.44,
+"end": 58.76
+},
+{
+"text": "يغادر",
+"type": "word",
+"start": 59.2,
+"end": 59.74
+},
+{
+"text": "الأولاد",
+"type": "word",
+"start": 59.78,
+"end": 60.38
+},
+{
+"text": "البيت",
+"type": "word",
+"start": 60.42,
+"end": 60.84
+},
+{
+"text": "في",
+"type": "word",
+"start": 60.9,
+"end": 60.98
+},
+{
+"text": "الصباح",
+"type": "word",
+"start": 60.98,
+"end": 61.44
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 61.7,
+"end": 61.82
+},
+{
+"text": "المدرسة",
+"type": "word",
+"start": 61.86,
+"end": 62.44
+},
+{
+"text": "ويرجعون",
+"type": "word",
+"start": 62.84,
+"end": 63.72
+},
+{
+"text": "في",
+"type": "word",
+"start": 63.78,
+"end": 63.86
+},
+{
+"text": "المساء،",
+"type": "word",
+"start": 63.88,
+"end": 64.5
+},
+{
+"text": "فتبقى",
+"type": "word",
+"start": 64.879,
+"end": 65.34
+},
+{
+"text": "الأم",
+"type": "word",
+"start": 65.379,
+"end": 65.86
+},
+{
+"text": "في",
+"type": "word",
+"start": 65.92,
+"end": 66.0
+},
+{
+"text": "البيت",
+"type": "word",
+"start": 66.04,
+"end": 66.48
+},
+{
+"text": "وحدها",
+"type": "word",
+"start": 66.54,
+"end": 67.12
+},
+{
+"text": "معظم",
+"type": "word",
+"start": 67.2,
+"end": 67.6
+},
+{
+"text": "الوقت.",
+"type": "word",
+"start": 67.66,
+"end": 68.18
+},
+{
+"text": "من",
+"type": "word",
+"start": 69.12,
+"end": 69.26
+},
+{
+"text": "صور",
+"type": "word",
+"start": 69.32,
+"end": 69.58
+},
+{
+"text": "الاختلاف",
+"type": "word",
+"start": 69.62,
+"end": 70.38
+},
+{
+"text": "أيضا",
+"type": "word",
+"start": 70.44,
+"end": 70.84
+},
+{
+"text": "خروج",
+"type": "word",
+"start": 71.42,
+"end": 71.82
+},
+{
+"text": "بعض",
+"type": "word",
+"start": 71.88,
+"end": 72.08
+},
+{
+"text": "النساء",
+"type": "word",
+"start": 72.12,
+"end": 72.68
+},
+{
+"text": "من",
+"type": "word",
+"start": 72.74,
+"end": 72.86
+},
+{
+"text": "البيت",
+"type": "word",
+"start": 72.9,
+"end": 73.46
+},
+{
+"text": "إلى",
+"type": "word",
+"start": 73.54,
+"end": 73.68
+},
+{
+"text": "العمل.",
+"type": "word",
+"start": 73.72,
+"end": 74.26
+},
+{
+"text": "وكانت",
+"type": "word",
+"start": 74.98,
+"end": 75.5
+},
+{
+"text": "المرأة",
+"type": "word",
+"start": 75.52,
+"end": 76.1
+},
+{
+"text": "في",
+"type": "word",
+"start": 76.16,
+"end": 76.24
+},
+{
+"text": "الماضي",
+"type": "word",
+"start": 76.26,
+"end": 76.76
+},
+{
+"text": "لا",
+"type": "word",
+"start": 77.2,
+"end": 77.36
+},
+{
+"text": "تخرج",
+"type": "word",
+"start": 77.42,
+"end": 77.9
+},
+{
+"text": "من",
+"type": "word",
+"start": 77.96,
+"end": 78.14
+},
+{
+"text": "بيتها",
+"type": "word",
+"start": 78.2,
+"end": 78.8
+},
+{
+"text": "إلا",
+"type": "word",
+"start": 78.88,
+"end": 79.24
+},
+{
+"text": "عند",
+"type": "word",
+"start": 79.3,
+"end": 79.6
+},
+{
+"text": "الضرورة.",
+"type": "word",
+"start": 79.6,
+"end": 80.2
+},
+{
+"text": "أما",
+"type": "word",
+"start": 80.92,
+"end": 81.12
+},
+{
+"text": "اليوم",
+"type": "word",
+"start": 81.14,
+"end": 81.58
+},
+{
+"text": "فقد",
+"type": "word",
+"start": 82.06,
+"end": 82.36
+},
+{
+"text": "تغادر",
+"type": "word",
+"start": 82.42,
+"end": 82.92
+},
+{
+"text": "الزوجة",
+"type": "word",
+"start": 82.96,
+"end": 83.58
+},
+{
+"text": "بيتها",
+"type": "word",
+"start": 83.62,
+"end": 84.08
+},
+{
+"text": "في",
+"type": "word",
+"start": 84.16,
+"end": 84.22
+},
+{
+"text": "الصباح",
+"type": "word",
+"start": 84.22,
+"end": 84.78
+},
+{
+"text": "ولا",
+"type": "word",
+"start": 85.18,
+"end": 85.54
+},
+{
+"text": "ترجع",
+"type": "word",
+"start": 85.6,
+"end": 86.08
+},
+{
+"text": "إليه",
+"type": "word",
+"start": 86.28,
+"end": 86.74
+},
+{
+"text": "إلا",
+"type": "word",
+"start": 86.8,
+"end": 87.1
+},
+{
+"text": "في",
+"type": "word",
+"start": 87.18,
+"end": 87.24
+},
+{
+"text": "المساء،",
+"type": "word",
+"start": 87.26,
+"end": 87.92
+},
+{
+"text": "وعندما",
+"type": "word",
+"start": 88.44,
+"end": 88.98
+},
+{
+"text": "ترجع",
+"type": "word",
+"start": 89.08,
+"end": 89.48
+},
+{
+"text": "تكون",
+"type": "word",
+"start": 89.64,
+"end": 90.02
+},
+{
+"text": "متعبة",
+"type": "word",
+"start": 90.2,
+"end": 90.7
+},
+{
+"text": "فلا",
+"type": "word",
+"start": 91.22,
+"end": 91.48
+},
+{
+"text": "تقوم",
+"type": "word",
+"start": 91.54,
+"end": 92.02
+},
+{
+"text": "بعمل",
+"type": "word",
+"start": 92.08,
+"end": 92.48
+},
+{
+"text": "البيت",
+"type": "word",
+"start": 92.52,
+"end": 93.0
+},
+{
+"text": "من",
+"type": "word",
+"start": 93.04,
+"end": 93.16
+},
+{
+"text": "نظافة",
+"type": "word",
+"start": 93.2,
+"end": 93.78
+},
+{
+"text": "وإعداد",
+"type": "word",
+"start": 93.94,
+"end": 94.6
+},
+{
+"text": "للطعام،",
+"type": "word",
+"start": 94.7,
+"end": 95.4
+},
+{
+"text": "ولا",
+"type": "word",
+"start": 95.86,
+"end": 96.1
+},
+{
+"text": "تجد",
+"type": "word",
+"start": 96.16,
+"end": 96.44
+},
+{
+"text": "وقتا",
+"type": "word",
+"start": 96.56,
+"end": 96.98
+},
+{
+"text": "لتجلس",
+"type": "word",
+"start": 97.38,
+"end": 98.06
+},
+{
+"text": "مع",
+"type": "word",
+"start": 98.12,
+"end": 98.3
+},
+{
+"text": "أطفالها",
+"type": "word",
+"start": 98.34,
+"end": 99.16
+},
+{
+"text": "أو",
+"type": "word",
+"start": 99.22,
+"end": 99.36
+},
+{
+"text": "زوجها",
+"type": "word",
+"start": 99.42,
+"end": 99.92
+},
+{
+"text": "للحديث",
+"type": "word",
+"start": 100.36,
+"end": 101.0
+},
+{
+"text": "في",
+"type": "word",
+"start": 101.54,
+"end": 101.74
+},
+{
+"text": "أمور",
+"type": "word",
+"start": 101.78,
+"end": 102.2
+},
+{
+"text": "الأولاد",
+"type": "word",
+"start": 102.24,
+"end": 102.9
+},
+{
+"text": "والبيت.",
+"type": "word",
+"start": 102.94,
+"end": 103.64
+}
+]
+}

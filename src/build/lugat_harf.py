@@ -11,7 +11,7 @@ import json, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 B = os.path.join(ROOT, 'src', 'build')
-DARSLAR = list(range(1, 13)) + [15] + list(range(70, 80)) + list(range(90, 101)) + [102]   # 23.12.2026: 79; 20.12.2026: 75; 18.12.2026: 102; 03.12.2026: 100; 01.12.2026: 15 (أَوْ — kitob yozuvi)
+DARSLAR = list(range(1, 13)) + [15] + list(range(70, 80)) + [81] + list(range(90, 101)) + [102]   # 24.12.2026: 81; 23.12.2026: 79; 20.12.2026: 75; 18.12.2026: 102; 03.12.2026: 100; 01.12.2026: 15 (أَوْ — kitob yozuvi)
 M = {k: v for k, v in json.load(open(os.path.join(B, 'harf_manolar.json'), encoding='utf-8')).items() if not k.startswith('_')}
 TAXALLUS = {'وَ ...': ('وَ..', 3)}                      # ҳол вови — alohida yozuv, umumiy kartaning 4-ma'nosi
 HM = {(98, '2294'): 1, (71, '1546'): 1, (91, '2113.71'): 4, (75, '1690.27'): 2, (75, '1683'): 2, (76, '1713.37'): 1, (76, '1713.43'): 2, (77, '1735.32'): 2,

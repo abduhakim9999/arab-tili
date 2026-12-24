@@ -10,3 +10,4 @@ cp $S/out2/82.html 82.html; rm -f a82-*.mp3; cp $S/out2/a82-*.mp3 .; cp /mnt/use
 bash src/build/scratchpad/d82/voc82.sh
 python3 src/build/scratchpad/d82/sinx82.py; python3 src/build/sinxron_tekshir.py 82 --yoz | tail -3
 (cd src/build/scratchpad/d82 && python3 savol82.py | tail -1); python3 src/build/savol_tuzat.py 82 | tail -1; node src/build/qt.js | tail -1; python3 src/build/ajrat.py | tail -1
+python3 src/build/scratchpad/listen/uzt96.py 82 --fin   # «ЎЗ» — sahifa qayta yig'ilgach

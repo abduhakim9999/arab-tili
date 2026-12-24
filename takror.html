@@ -671,6 +671,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
         var tq0 = tekKutyapti(); if (tq0.length) tekBoshla(tq0);
         return;
       }
+      if (KRT) { boshla('b'); return; }
       var mr = mash(), qy = false;
       try { var nv = performance.getEntriesByType('navigation')[0]; qy = !!nv && nv.type === 'reload'; } catch (e) {}
       if (mr && qy && navbat()) { document.body.classList.add('tq-ses'); keyingi(); } else bosh();
@@ -679,6 +680,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       document.getElementById('qy').onclick = yukla;
     });
   }
+  /* faqat ko'rish sahifasida (korish-shim.js KORISH; 24.12.2026): takror.html#karta=316,397 — shu so'zlar «Матндаги маъноси?» / «Маъноси?» kartasi bilan darhol ochiladi */
+  var KRT = window.KORISH && /^#karta=([\d,]+)$/.exec(location.hash); KRT = KRT ? KRT[1].split(',').map(Number) : null;
   function qur() {
     var j = [];
     try { j = (JSON.parse(L(KJ) || '{}').j) || []; } catch (e) {}
@@ -698,7 +701,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     AKT = {};                                           /* 22.11.2026: faol darsdagi eski so'z (`ay`) — o'sha yozuv ham «mening so'zlarim»da */
     D.l.forEach(function (r) { if (r.ay && FAOL.indexOf(r.d) > -1) AKT[r.ay] = 1; });
     QAYTA = false;
-    E = Takror.yarat({ shakl: shaklTuri, lugat: D.l, barcha: D.l, mashq: [], darslar: D.d, faol: FAOL, jurnal: j, ustun: [],   /* 26.11.2026: grammatika savollari — dars «Эъроб»ида va «Боб якуни»da (yol.html); bu yerda faqat so'z */ ustunSoz: usz,
+    if (KRT) { j = []; D.d.forEach(function (d) { if (FAOL.indexOf(d.n) < 0) FAOL.push(d.n); }); KRT.forEach(function (w, i) { [30, 29, 28].forEach(function (d) { j.push(['w' + w + 'a', Date.now() - d * 864e5 + i, 3, 3000]); }); }); }   /* 7 kunlik tekshiruv — «Маъноси?» */
+    E = Takror.yarat({ shakl: shaklTuri, lugat: KRT ? D.l.filter(function (r) { return KRT.indexOf(r.id) > -1; }) : D.l, barcha: D.l, mashq: [], darslar: D.d, faol: FAOL, jurnal: j, ustun: [],   /* 26.11.2026: grammatika savollari — dars «Эъроб»ида va «Боб якуни»da (yol.html); bu yerda faqat so'z */ ustunSoz: usz,
       belgi: function (id) { return { a: W.a[id], b: W.b[id] }; } });
     tozala();
   }

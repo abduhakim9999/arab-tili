@@ -1,0 +1,592 @@
+{
+"words": [
+{
+"text": "السَّهَرُ",
+"start": 0.26,
+"end": 0.78,
+"type": "word"
+},
+{
+"text": "خَارِجَ",
+"start": 0.98,
+"end": 1.56,
+"type": "word"
+},
+{
+"text": "الْبَيْتِ",
+"start": 1.58,
+"end": 2.34,
+"type": "word"
+},
+{
+"text": "أُرِيدُ",
+"start": 4.4,
+"end": 4.74,
+"type": "word"
+},
+{
+"text": "أَنْ",
+"start": 4.8,
+"end": 4.9,
+"type": "word"
+},
+{
+"text": "أَتْرُكَ",
+"start": 4.96,
+"end": 5.28,
+"type": "word"
+},
+{
+"text": "زَوْجَتِي",
+"start": 5.34,
+"end": 5.84,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 6.36,
+"end": 6.52,
+"type": "word"
+},
+{
+"text": "حَوْلَ",
+"start": 6.64,
+"end": 6.98,
+"type": "word"
+},
+{
+"text": "وَلَا",
+"start": 7.04,
+"end": 7.32,
+"type": "word"
+},
+{
+"text": "قُوَّةَ",
+"start": 7.42,
+"end": 7.96,
+"type": "word"
+},
+{
+"text": "إِلَّا",
+"start": 8.039,
+"end": 8.36,
+"type": "word"
+},
+{
+"text": "بِاللَّهِ",
+"start": 8.42,
+"end": 9.04,
+"type": "word"
+},
+{
+"text": "مَاذَا",
+"start": 9.68,
+"end": 9.96,
+"type": "word"
+},
+{
+"text": "هُنَاكَ",
+"start": 10.02,
+"end": 10.5,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 11.12,
+"end": 11.24,
+"type": "word"
+},
+{
+"text": "أُحِبُّهَا",
+"start": 11.28,
+"end": 11.78,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 12.3,
+"end": 12.44,
+"type": "word"
+},
+{
+"text": "تُحِبُّهَا",
+"start": 12.5,
+"end": 13.26,
+"type": "word"
+},
+{
+"text": "كَيْفَ",
+"start": 14.2,
+"end": 14.48,
+"type": "word"
+},
+{
+"text": "عِشْتَ",
+"start": 14.52,
+"end": 14.8,
+"type": "word"
+},
+{
+"text": "مَعَهَا",
+"start": 14.86,
+"end": 15.38,
+"type": "word"
+},
+{
+"text": "كُلَّ",
+"start": 15.44,
+"end": 15.68,
+"type": "word"
+},
+{
+"text": "هَذِهِ",
+"start": 15.74,
+"end": 16.079,
+"type": "word"
+},
+{
+"text": "السَّنَوَاتِ",
+"start": 16.079,
+"end": 16.84,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 17.36,
+"end": 17.46,
+"type": "word"
+},
+{
+"text": "أَدْرِي",
+"start": 17.56,
+"end": 17.86,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 18.64,
+"end": 18.74,
+"type": "word"
+},
+{
+"text": "أَدْرِي",
+"start": 18.82,
+"end": 19.1,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 19.62,
+"end": 19.7,
+"type": "word"
+},
+{
+"text": "أُحِبُّهَا",
+"start": 19.76,
+"end": 20.24,
+"type": "word"
+},
+{
+"text": "كُنْتَ",
+"start": 20.82,
+"end": 21.22,
+"type": "word"
+},
+{
+"text": "تَقُولُ",
+"start": 21.28,
+"end": 21.8,
+"type": "word"
+},
+{
+"text": "دَائِمًا",
+"start": 21.86,
+"end": 22.52,
+"type": "word"
+},
+{
+"text": "إِنَّهَا",
+"start": 22.6,
+"end": 23.06,
+"type": "word"
+},
+{
+"text": "زَوْجَةٌ",
+"start": 23.14,
+"end": 23.84,
+"type": "word"
+},
+{
+"text": "طَيِّبَةٌ",
+"start": 23.92,
+"end": 24.66,
+"type": "word"
+},
+{
+"text": "وَمُؤَدَّبَةٌ",
+"start": 24.92,
+"end": 25.86,
+"type": "word"
+},
+{
+"text": "وَمُطِيعَةٌ",
+"start": 26.08,
+"end": 26.84,
+"type": "word"
+},
+{
+"text": "مَاذَا",
+"start": 27.48,
+"end": 27.78,
+"type": "word"
+},
+{
+"text": "حَدَثَ",
+"start": 27.86,
+"end": 28.28,
+"type": "word"
+},
+{
+"text": "كُنْتُ",
+"start": 28.88,
+"end": 29.24,
+"type": "word"
+},
+{
+"text": "أُحِبُّهَا",
+"start": 29.34,
+"end": 29.88,
+"type": "word"
+},
+{
+"text": "فِعْلًا",
+"start": 29.96,
+"end": 30.38,
+"type": "word"
+},
+{
+"text": "وَلَكِنَّهَا",
+"start": 30.92,
+"end": 31.44,
+"type": "word"
+},
+{
+"text": "تَغَيَّرَتْ",
+"start": 31.48,
+"end": 31.94,
+"type": "word"
+},
+{
+"text": "كَثِيرًا",
+"start": 32.0,
+"end": 32.479,
+"type": "word"
+},
+{
+"text": "كَيْفَ",
+"start": 33.3,
+"end": 33.64,
+"type": "word"
+},
+{
+"text": "تَغَيَّرَتْ",
+"start": 33.7,
+"end": 34.4,
+"type": "word"
+},
+{
+"text": "أَصْبَحَتْ",
+"start": 34.86,
+"end": 35.34,
+"type": "word"
+},
+{
+"text": "مُهْمِلَةً",
+"start": 35.4,
+"end": 35.98,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 36.02,
+"end": 36.18,
+"type": "word"
+},
+{
+"text": "تَهْتَمُّ",
+"start": 36.24,
+"end": 36.7,
+"type": "word"
+},
+{
+"text": "بِي",
+"start": 36.78,
+"end": 36.98,
+"type": "word"
+},
+{
+"text": "وَلَا",
+"start": 37.04,
+"end": 37.26,
+"type": "word"
+},
+{
+"text": "بِالْبَيْتِ",
+"start": 37.3,
+"end": 37.88,
+"type": "word"
+},
+{
+"text": "تَهْتَمُّ",
+"start": 38.52,
+"end": 39.0,
+"type": "word"
+},
+{
+"text": "بِنَفْسِهَا",
+"start": 39.06,
+"end": 39.62,
+"type": "word"
+},
+{
+"text": "وَبِصَدِيقَاتِهَا",
+"start": 39.68,
+"end": 40.76,
+"type": "word"
+},
+{
+"text": "فَقَطْ",
+"start": 40.84,
+"end": 41.22,
+"type": "word"
+},
+{
+"text": "هَلْ",
+"start": 41.88,
+"end": 42.06,
+"type": "word"
+},
+{
+"text": "تَكَلَّمْتَ",
+"start": 42.12,
+"end": 42.78,
+"type": "word"
+},
+{
+"text": "مَعَهَا",
+"start": 42.84,
+"end": 43.34,
+"type": "word"
+},
+{
+"text": "فِي",
+"start": 43.42,
+"end": 43.54,
+"type": "word"
+},
+{
+"text": "هَذَا",
+"start": 43.58,
+"end": 43.8,
+"type": "word"
+},
+{
+"text": "الْأَمْرِ",
+"start": 43.82,
+"end": 44.28,
+"type": "word"
+},
+{
+"text": "تَكَلَّمْتُ",
+"start": 44.58,
+"end": 45.16,
+"type": "word"
+},
+{
+"text": "مَعَهَا",
+"start": 45.22,
+"end": 45.58,
+"type": "word"
+},
+{
+"text": "كَثِيرًا",
+"start": 45.64,
+"end": 46.06,
+"type": "word"
+},
+{
+"text": "وَلَكِنَّهَا",
+"start": 46.64,
+"end": 47.34,
+"type": "word"
+},
+{
+"text": "عَنِيدَةٌ",
+"start": 47.38,
+"end": 47.82,
+"type": "word"
+},
+{
+"text": "هَلْ",
+"start": 48.64,
+"end": 48.86,
+"type": "word"
+},
+{
+"text": "تَغَيَّرْتَ",
+"start": 48.96,
+"end": 49.72,
+"type": "word"
+},
+{
+"text": "أَنْتَ",
+"start": 49.8,
+"end": 50.2,
+"type": "word"
+},
+{
+"text": "نَعَمْ",
+"start": 50.56,
+"end": 50.86,
+"type": "word"
+},
+{
+"text": "أَصْبَحْتُ",
+"start": 51.56,
+"end": 52.06,
+"type": "word"
+},
+{
+"text": "أَسْهَرُ",
+"start": 52.16,
+"end": 52.52,
+"type": "word"
+},
+{
+"text": "كَثِيرًا",
+"start": 52.58,
+"end": 53.06,
+"type": "word"
+},
+{
+"text": "خَارِجَ",
+"start": 53.14,
+"end": 53.48,
+"type": "word"
+},
+{
+"text": "الْبَيْتِ",
+"start": 53.5,
+"end": 53.96,
+"type": "word"
+},
+{
+"text": "قَدْ",
+"start": 54.44,
+"end": 54.64,
+"type": "word"
+},
+{
+"text": "يَكُونُ",
+"start": 54.72,
+"end": 55.32,
+"type": "word"
+},
+{
+"text": "هَذَا",
+"start": 55.38,
+"end": 55.88,
+"type": "word"
+},
+{
+"text": "هُوَ",
+"start": 55.96,
+"end": 56.12,
+"type": "word"
+},
+{
+"text": "السَّبَبَ",
+"start": 56.12,
+"end": 56.66,
+"type": "word"
+},
+{
+"text": "لَا",
+"start": 57.72,
+"end": 58.04,
+"type": "word"
+},
+{
+"text": "تَسْهَرْ",
+"start": 58.12,
+"end": 58.72,
+"type": "word"
+},
+{
+"text": "خَارِجَ",
+"start": 58.82,
+"end": 59.34,
+"type": "word"
+},
+{
+"text": "الْبَيْتِ",
+"start": 59.38,
+"end": 59.92,
+"type": "word"
+},
+{
+"text": "سَأَفْعَلُ",
+"start": 60.62,
+"end": 61.1,
+"type": "word"
+},
+{
+"text": "ذَلِكَ",
+"start": 61.14,
+"end": 61.52,
+"type": "word"
+},
+{
+"text": "إِذَنْ",
+"start": 62.14,
+"end": 62.54,
+"type": "word"
+},
+{
+"text": "سَتَهْتَمُّ",
+"start": 62.94,
+"end": 63.62,
+"type": "word"
+},
+{
+"text": "زَوْجَتُكَ",
+"start": 63.8,
+"end": 64.459,
+"type": "word"
+},
+{
+"text": "بِكَ",
+"start": 64.519,
+"end": 65.0,
+"type": "word"
+},
+{
+"text": "وَبِبَيْتِهَا",
+"start": 65.099,
+"end": 65.96,
+"type": "word"
+},
+{
+"text": "بِإِذْنِ",
+"start": 66.48,
+"end": 66.92,
+"type": "word"
+},
+{
+"text": "اللَّهِ",
+"start": 66.96,
+"end": 67.42,
+"type": "word"
+}
+]
+}

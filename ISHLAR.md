@@ -11,7 +11,7 @@ Oxirgi joylash: v421 · 23.12.2026 17:24 · tayyor 8e626628f8b392fb7d9e8b3e1c2a6
 | 82-dars | ishda | 23.12.2026 20:14 | 82-dars | 82.html, tinglash.html, index.html, data/ | — |
 | 83-dars | ishda | 23.12.2026 20:19 | 83-dars | 83.html, tinglash.html, index.html, data/ | — |
 | 85-dars | ishda | 23.12.2026 21:15 | 85-dars | 85.html, tinglash.html, index.html, data/ | — |
-| mano-shakl | ishda | 24.12.2026 07:48 | Takror kartasi: fe'l ma'nosi matndagi shaklda, harf kartasi jumla bilan | takror.js, takror.html, src/build/ajrat.py, data/lugat.json | — |
+| mano-shakl | ishda | 24.12.2026 07:48 | Takror kartasi: fe'l ma'nosi matndagi shaklda, harf kartasi jumla bilan | takror.js, takror.html, src/build/ajrat.py, data/lugat.json | ochish: takror.html#karta=316,655,397,544,339,232 |
 | 84-dars | ishda | 24.12.2026 08:28 | 84-dars | 84.html, tinglash.html, index.html, data/ | — |
 | 77-dars | tayyor | 23.12.2026 18:07 | 77-dars | 77.html, tinglash.html, index.html, data/ | ochish: 77.html |
 | 79-dars | tayyor | 23.12.2026 20:09 | 79-dars | 79.html, tinglash.html, index.html, data/ | ochish: 79.html |

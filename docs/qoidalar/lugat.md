@@ -135,12 +135,14 @@ Foydalanuvchi (لَكِنَّنِي kartasi, orqasida «Лекин сиздан 
 Foydalanuvchi, 73-dars دَعَا va 74-dars عَنْ kartalari skrinshoti: «Nega ma'nosi deyilyapti-da … chaqirgan demayapti-da. Chaqirmoq deyapti»; «Bitta jumla bo'lsa, shu jumlaga qarab bitta ma'noda kelgan deyilsa bo'lardi»; keyin: «moziyni belgilab qo'yish … yashil bilan uni, keyin sariq bilan qaysi harf bilan ishlayotganini ko'rsatib tursa, tarjimada ham, arabchada ham» → maket → «Hop».
 
 **Fe'l** (gapi bor «Матндаги маъноси?» kartasi):
-1. Javob — gapdagi shaklda: «(...га) чақирди», «истайман», «исроф қилманглар», «ўзгартириш» (masdar va أَنْ + muzore'), «ёзилади» (majhul). Inkor (لَمْ، لَا، لَنْ، مَا) tarjimadagidek inkor bilan. Boshqa variantlar ham aynan shu shaklda — javob shaklidan bilinmasin.
+1. Javob — gapdagi shaklda, **zamoni ustoz tarjimasidagidek** (24.12.2026 tekshiruvi): tarjimada «-ган» — «-ган» («(...га) чақирган», `g`), «-япти» — «-япти» («таҳорат қиляпти», `y`), «-ди» — «-ди», «-нг» — «-нг» («қаранг», `a4`); «истайман», «исроф қилманглар», «ўзгартириш» (masdar va أَنْ + muzore'), «ёзилади» (majhul). Inkor (لَمْ، لَا، لَنْ، مَا) tarjimadagidek inkor bilan. Boshqa variantlar ham aynan shu shaklda — javob shaklidan bilinmasin.
 2. Gap ko'chma ma'noda bo'lsa — «кўч.» ma'nosi so'raladi (75 قَتْلُ الْوَقْتِ → «зое қилиш»).
 3. Tepadagi qatorda gapdagi shakl **yashil** (moziy / muzore' / masdar; gapda amr bo'lsa — amr ham qatorga qo'shiladi).
 4. Fe'l ishlayotgan harf **sariq** — fe'l tagida, arabcha gapda va tarjimada («пархез**га**»). Gapda harf bo'lmasa — faqat fe'l tagida.
 5. Javobdan keyin tagida lug'atdagi «-моқ» shakli kichik kulrang.
 6. Lug'at («Луғат» yorlig'i, «Барча сўзлар»), «Арабчаси?» va «Эшитинг»da «-моқ» o'zgarmaydi. Ruschada ma'no — infinitiv, savol «Значение?»; yashil shakl — bor.
+
+**Tarjima javobni yashirmasin:** javobdan keyin ko'rinadigan gap tarjimasida javobning o'zi turmasa (سَهْلاً «текис жой» — tarjimada «Хуш келибсиз») — `karta-gap.json` ga so'zma-so'zroq tarjima (4a). 24.12.2026 da 1140 dan ortiq karta (fe'l, ism, harf) shu bo'yicha ko'rib chiqildi, 24 tasi tuzatildi.
 
 **Harf:** ma'nosi bir nechta harf gapsiz so'ralmaydi va savoli «Матндаги маъноси?». O'z darsida gapi bo'lmasa — shu ma'nodagi eng yaqin dars gapi olinadi (71 بِـ → 73, 74 عَنْ → 75; kartada o'sha dars raqami). Harfning boshqa to'g'ri ma'nolari variant bo'lmaydi; variantda harf turi («(жар ҳарфи)») yozilmaydi — karta orqasida turadi.
 

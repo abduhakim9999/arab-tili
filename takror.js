@@ -196,19 +196,23 @@ function vMatn(r) {
 /* ---- FE'L MATNDAGI SHAKLDA (24.12.2026, `ish/mano-shakl`; foydalanuvchi, 73-dars دَعَا kartasi: savol «Матндаги маъноси?», variantlar «чақирмоқ»:
    «chaqiradigan yoki chaqirgan … demayapti-da. Chaqirmoq deyapti» → «hamma darslar to'g'rilanadi») ----
    Karta ma'nosi matndagi shaklda («(...га) чақирди»), chalg'ituvchilar ham AYNAN shu shaklda — javob shaklidan bilinmaydi. Kod — lugat.json `sh`
-   (src/build/karta-shakl.json, qo'lda): m o'tgan, h hozirgi-kelasi, r o'tgan odat, a buyruq, s istak, c shart, i ish oti; raqam — shaxs; «-» inkor;
+   (src/build/karta-shakl.json, qo'lda): m o'tgan (-ди), g o'tgan (-ган), y davom (-япти), h hozirgi-kelasi, r o'tgan odat, a buyruq, s istak, c shart, i ish oti; raqam — shaxs; «-» inkor;
    «p» majhul (ma'no `mj` dan). Lug'at va «Арабчаси?»da «-моқ» o'zgarmaydi. Ruschada (`uzA`) — infinitiv, savol «Маъноси?». */
 var FSH = {
   m: ['ди', ['м', 'нг', '', 'к', 'нгиз', 'лар']],
   r: ['рди', ['м', 'нг', '', 'к', 'нгиз', 'лар']],
+  g: ['ган', ['ман', 'сан', '', 'миз', 'сиз', 'лар']],
+  y: ['яп', ['ман', 'сан', 'ти', 'миз', 'сиз', 'тилар']],
   h: ['', ['ман', 'сан', 'ди', 'миз', 'сиз', 'дилар']],
   c: ['са', ['м', 'нг', '', 'к', 'нгиз', 'лар']]
 };
 var FEG = { 'ҳушига': ['ҳушимга', 'ҳушингга', 0, 'ҳушимизга', 'ҳушингизга', 'ҳушларига'], 'ўрнидан': ['ўрнимдан', 'ўрнингдан', 0, 'ўрнимиздан', 'ўрнингиздан', 'ўринларидан'],
   'ўзи': ['ўзим', 'ўзинг', 0, 'ўзимиз', 'ўзингиз', 'ўзлари'] };   /* egasiga qarab o'zgaradigan so'z: «ҳушига келмоқ» → «ҳушимга келдим» */
 function feSoz(o, yoq, kod) {                              /* o — o'zak («чақир», «ўқи»), yoq — «-маслик» yozuvi → tuslangan so'z */
-  var q = /^(-?)p?([mhrcasi])([1-6]?)$/.exec(kod), t = q[2], n = +q[3] - 1, inkor = (q[1] === '-') !== yoq, u = /[аеёиоуўэюя]$/i.test(o), O = inkor ? o + 'ма' : o;
+  var q = /^(-?)p?([mgyhrcasi])([1-6]?)$/.exec(kod), t = q[2], n = +q[3] - 1, inkor = (q[1] === '-') !== yoq, u = /[аеёиоуўэюя]$/i.test(o), O = inkor ? o + 'ма' : o;
   if (t === 'i') return inkor ? o + 'маслик' : /^(д|е)е?$/i.test(o) && u ? o + 'йиш' : o + (u ? 'ш' : 'иш');
+  if (t === 'g') return (inkor ? O + 'ган' : /[кг]$/i.test(o) ? o.replace(/г$/, 'к') + 'кан' : /[қғ]$/i.test(o) ? o.replace(/ғ$/, 'қ') + 'қан' : o + 'ган') + FSH.g[1][n];   /* «тиккан», «чиққан» */
+  if (t === 'a' && n === 3) return O + (inkor || u ? 'нг' : 'инг');
   if (t === 'a') return n === 1 ? O : O + (inkor || u ? 'нглар' : 'инглар');
   if (t === 's') return n === 3 ? O + (inkor || u ? 'йлик' : 'айлик') : O + 'син' + (n === 5 ? 'лар' : '');
   if (t === 'r') return (inkor ? o + 'мас' : u ? o : o + 'а') + (inkor ? 'ди' : 'рди') + FSH.r[1][n];

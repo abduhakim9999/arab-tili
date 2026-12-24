@@ -279,7 +279,8 @@
     return null;
   }
   function tobe(w) {
-    if (w.E.mm) return { c: holC(w.j), k: null };   /* mavsufi mahzuf sifat (كَثِيرًا — masdar hazf qilingan): oldingi begona ismga bog'lanmaydi (80-dars, 23.12.2026) */
+    /* mavsufi mahzuf sifat (كَثِيرًا، جَيِّدًا — masdar hazf qilingan): oldingi begona ismga bog'lanmaydi, rangi — o'z holatidan (24.12.2026) */
+    if (w.nrows.some(function (x) { return /олдидан маҳзуф/.test(x) && /ўзи мавсуф/.test(x) })) return { c: holC(w.j), k: null };
     var r = w.rows[w.mi], m = r && r.u.match(/^(.+?) га маътуф/);
     if (m && ARX.test(m[1])) { var t = findTxt(w.L, w.i, m[1]); if (t) return { c: t.mc == '^' ? '' : t.mc, k: t.k } }
     for (var i = w.i - 1; i >= 0 && i >= w.i - 9; i--) {

@@ -62,7 +62,6 @@ for li, (sp, ws, tr) in enumerate(L):
         IRB['%d-%d' % (li, wi)] = e
 exec(open(os.path.join(HERE, 'jm80.py'), encoding='utf-8').read())
 apply_jm(IRB)
-for _k in ('8-5', '12-2', '14-3'): IRB[_k]['mm'] = 1   # mavsufi mahzuf sifat — rang holatdan, sim yo'q (tarkib3.js tobe())
 # 80-darsda sifat jumla yo'q
 s = rep_json(s, 'IRB', IRB)
 # ЖУМЛА bloki: tarkib ichida, so'zlardan keyin

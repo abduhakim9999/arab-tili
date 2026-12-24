@@ -30,7 +30,7 @@ Qaror: 16–17.11.2026, foydalanuvchi bilan chatda, rasm-namunalar asosida. Hola
 **Pushti** — kana, inna va sheriklarining o'zi (`--nz`): **matnda doim** (18.11.2026, foydalanuvchi, 97-darsni ko'rib: «kana rangi ko'rinmagan» → «A»; oldin faqat bosganda edi; fiqhda hali bunday so'z yo'q). Belgilarda «Феъл» guruhida.
 
 - Qo'shilgan zamir **o'z vazifasi rangida**: foil — binafsha, maf'ul — to'q yashil, muzofun ilayh — feruza, innaning ismi — ko'k.
-- Tobe'lar (sifat, ma'tuf, ta'kid, badal) — ergashgan so'z rangida.
+- Tobe'lar (sifat, ma'tuf, ta'kid, badal) — ergashgan so'z rangida. Mavsufi mahzuf sifat (كَثِيرًا، جَيِّدًا — «олдидан маҳзуф мафъулун мутлақ бор, ўзи мавсуф») — o'z holati rangida (mansub, och yashil), oldingi begona so'zga bog'lanmaydi (`tarkib3.js` `tobe()`; 24.12.2026, foydalanuvchi: «O'ylab yaxshisini qil»).
 - Zanna — oddiy fe'l rangida, maf'ullari to'q yashil. Ismi foil fe'ldek amal qilsa — maf'uli to'q yashil.
 - Fe'lning o'z holati (marfu', mansub, majzum) — oynada. Harflar (atf, so'roq…) qora.
 

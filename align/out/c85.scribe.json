@@ -1,0 +1,930 @@
+{
+"words": [
+{
+"text": "من",
+"type": "word",
+"start": 0.26,
+"end": 0.46
+},
+{
+"text": "مدن",
+"type": "word",
+"start": 0.52,
+"end": 0.82
+},
+{
+"text": "العالم",
+"type": "word",
+"start": 0.92,
+"end": 1.6
+},
+{
+"text": "الكبرى",
+"type": "word",
+"start": 1.64,
+"end": 2.4
+},
+{
+"text": "طوكيو",
+"type": "word",
+"start": 5.0,
+"end": 5.44
+},
+{
+"text": "عاصمة",
+"type": "word",
+"start": 5.6,
+"end": 6.32
+},
+{
+"text": "اليابان",
+"type": "word",
+"start": 6.34,
+"end": 7.18
+},
+{
+"text": "ويبلغ",
+"type": "word",
+"start": 7.96,
+"end": 8.46
+},
+{
+"text": "عدد",
+"type": "word",
+"start": 8.64,
+"end": 9.0
+},
+{
+"text": "سكانها",
+"type": "word",
+"start": 9.06,
+"end": 9.82
+},
+{
+"text": "نحو",
+"type": "word",
+"start": 9.88,
+"end": 10.28
+},
+{
+"text": "عشرة",
+"type": "word",
+"start": 10.34,
+"end": 10.9
+},
+{
+"text": "ملايين",
+"type": "word",
+"start": 10.96,
+"end": 11.54
+},
+{
+"text": "شخص",
+"type": "word",
+"start": 11.7,
+"end": 12.08
+},
+{
+"text": "في",
+"type": "word",
+"start": 13.12,
+"end": 13.3
+},
+{
+"text": "طوكيو",
+"type": "word",
+"start": 13.38,
+"end": 13.86
+},
+{
+"text": "مقر",
+"type": "word",
+"start": 14.4,
+"end": 14.76
+},
+{
+"text": "الإمبراطور",
+"type": "word",
+"start": 14.9,
+"end": 15.96
+},
+{
+"text": "والحكومة",
+"type": "word",
+"start": 16.0,
+"end": 16.8
+},
+{
+"text": "وفيها",
+"type": "word",
+"start": 17.44,
+"end": 17.9
+},
+{
+"text": "المصارف",
+"type": "word",
+"start": 17.94,
+"end": 18.78
+},
+{
+"text": "والشركات",
+"type": "word",
+"start": 19.0,
+"end": 19.98
+},
+{
+"text": "وتكثر",
+"type": "word",
+"start": 21.24,
+"end": 21.84
+},
+{
+"text": "في",
+"type": "word",
+"start": 21.92,
+"end": 22.1
+},
+{
+"text": "طوكيو",
+"type": "word",
+"start": 22.18,
+"end": 22.6
+},
+{
+"text": "العمارات",
+"type": "word",
+"start": 22.64,
+"end": 23.48
+},
+{
+"text": "العالية",
+"type": "word",
+"start": 23.52,
+"end": 24.24
+},
+{
+"text": "وقد",
+"type": "word",
+"start": 25.46,
+"end": 25.82
+},
+{
+"text": "أنشئت",
+"type": "word",
+"start": 25.9,
+"end": 26.44,
+"asl": "أنشأت"
+},
+{
+"text": "مدينة",
+"type": "word",
+"start": 26.5,
+"end": 27.12
+},
+{
+"text": "طوكيو",
+"type": "word",
+"start": 27.2,
+"end": 27.62
+},
+{
+"text": "سنة",
+"type": "word",
+"start": 28.22,
+"end": 28.64
+},
+{
+"text": "1475",
+"type": "word",
+"start": 28.7,
+"end": 32.04,
+"asl": "ألف وأربعمائة وخمس وسبعين"
+},
+{
+"text": "للميلاد",
+"type": "word",
+"start": 32.08,
+"end": 33.0
+},
+{
+"text": "تواجه",
+"type": "word",
+"start": 33.72,
+"end": 34.36
+},
+{
+"text": "طوكيو",
+"type": "word",
+"start": 34.44,
+"end": 34.88
+},
+{
+"text": "مشكلات",
+"type": "word",
+"start": 34.94,
+"end": 35.76
+},
+{
+"text": "كثيرة",
+"type": "word",
+"start": 35.82,
+"end": 36.5
+},
+{
+"text": "مثل",
+"type": "word",
+"start": 36.68,
+"end": 36.94
+},
+{
+"text": "الازدحام",
+"type": "word",
+"start": 37.0,
+"end": 37.94
+},
+{
+"text": "والتلوث",
+"type": "word",
+"start": 38.02,
+"end": 39.12
+},
+{
+"text": "والزلازل",
+"type": "word",
+"start": 39.2,
+"end": 40.14
+},
+{
+"text": "القاهرة",
+"type": "word",
+"start": 41.58,
+"end": 42.34
+},
+{
+"text": "عاصمة",
+"type": "word",
+"start": 42.5,
+"end": 43.12
+},
+{
+"text": "مصر",
+"type": "word",
+"start": 43.18,
+"end": 43.66
+},
+{
+"text": "وأكبر",
+"type": "word",
+"start": 44.52,
+"end": 45.3
+},
+{
+"text": "مدنها",
+"type": "word",
+"start": 45.36,
+"end": 46.06
+},
+{
+"text": "تقع",
+"type": "word",
+"start": 46.9,
+"end": 47.22
+},
+{
+"text": "على",
+"type": "word",
+"start": 47.42,
+"end": 47.7
+},
+{
+"text": "نهر",
+"type": "word",
+"start": 47.76,
+"end": 48.0
+},
+{
+"text": "النيل",
+"type": "word",
+"start": 48.1,
+"end": 48.68
+},
+{
+"text": "ويبلغ",
+"type": "word",
+"start": 49.52,
+"end": 50.14
+},
+{
+"text": "عدد",
+"type": "word",
+"start": 50.2,
+"end": 50.54
+},
+{
+"text": "سكانها",
+"type": "word",
+"start": 50.62,
+"end": 51.38
+},
+{
+"text": "نحو",
+"type": "word",
+"start": 51.46,
+"end": 51.82
+},
+{
+"text": "ثمانية",
+"type": "word",
+"start": 51.88,
+"end": 52.7
+},
+{
+"text": "ملايين",
+"type": "word",
+"start": 52.76,
+"end": 53.4
+},
+{
+"text": "شخص",
+"type": "word",
+"start": 53.48,
+"end": 53.86
+},
+{
+"text": "في",
+"type": "word",
+"start": 55.66,
+"end": 55.78
+},
+{
+"text": "مدينة",
+"type": "word",
+"start": 55.84,
+"end": 56.34
+},
+{
+"text": "القاهرة",
+"type": "word",
+"start": 56.38,
+"end": 57.14
+},
+{
+"text": "كثير",
+"type": "word",
+"start": 57.22,
+"end": 57.8
+},
+{
+"text": "من",
+"type": "word",
+"start": 57.88,
+"end": 58.06
+},
+{
+"text": "الآثار",
+"type": "word",
+"start": 58.1,
+"end": 58.9
+},
+{
+"text": "والمكتبات",
+"type": "word",
+"start": 58.98,
+"end": 59.9
+},
+{
+"text": "العامة",
+"type": "word",
+"start": 59.92,
+"end": 60.52
+},
+{
+"text": "وتشتهر",
+"type": "word",
+"start": 61.48,
+"end": 62.14
+},
+{
+"text": "بأنها",
+"type": "word",
+"start": 62.18,
+"end": 62.8
+},
+{
+"text": "مدينة",
+"type": "word",
+"start": 62.86,
+"end": 63.48
+},
+{
+"text": "المآذن",
+"type": "word",
+"start": 63.52,
+"end": 64.739
+},
+{
+"text": "لكثرة",
+"type": "word",
+"start": 64.86,
+"end": 65.56
+},
+{
+"text": "مساجدها",
+"type": "word",
+"start": 65.64,
+"end": 66.68
+},
+{
+"text": "ومن",
+"type": "word",
+"start": 67.48,
+"end": 67.8
+},
+{
+"text": "تلك",
+"type": "word",
+"start": 67.88,
+"end": 68.24
+},
+{
+"text": "المساجد",
+"type": "word",
+"start": 68.24,
+"end": 69.02
+},
+{
+"text": "مسجد",
+"type": "word",
+"start": 69.72,
+"end": 70.18
+},
+{
+"text": "عمرو",
+"type": "word",
+"start": 70.36,
+"end": 70.72
+},
+{
+"text": "بن",
+"type": "word",
+"start": 70.78,
+"end": 70.96
+},
+{
+"text": "العاص",
+"type": "word",
+"start": 70.98,
+"end": 71.56
+},
+{
+"text": "ومسجد",
+"type": "word",
+"start": 72.2,
+"end": 72.92
+},
+{
+"text": "أحمد",
+"type": "word",
+"start": 73.04,
+"end": 73.52
+},
+{
+"text": "بن",
+"type": "word",
+"start": 73.58,
+"end": 73.8
+},
+{
+"text": "طولون",
+"type": "word",
+"start": 73.88,
+"end": 74.5
+},
+{
+"text": "ومسجد",
+"type": "word",
+"start": 75.1,
+"end": 75.64
+},
+{
+"text": "السلطان",
+"type": "word",
+"start": 75.7,
+"end": 76.5
+},
+{
+"text": "حسن",
+"type": "word",
+"start": 76.58,
+"end": 76.98
+},
+{
+"text": "ومسجد",
+"type": "word",
+"start": 77.66,
+"end": 78.34
+},
+{
+"text": "محمد",
+"type": "word",
+"start": 78.4,
+"end": 79.14
+},
+{
+"text": "علي",
+"type": "word",
+"start": 79.26,
+"end": 79.66
+},
+{
+"text": "ومسجد",
+"type": "word",
+"start": 80.2,
+"end": 80.92
+},
+{
+"text": "الأزهر",
+"type": "word",
+"start": 80.96,
+"end": 81.76
+},
+{
+"text": "وقد",
+"type": "word",
+"start": 82.26,
+"end": 82.58
+},
+{
+"text": "أصبح",
+"type": "word",
+"start": 82.64,
+"end": 83.0
+},
+{
+"text": "الآن",
+"type": "word",
+"start": 83.0,
+"end": 83.5
+},
+{
+"text": "جامعة",
+"type": "word",
+"start": 83.58,
+"end": 84.28
+},
+{
+"text": "إسلامية",
+"type": "word",
+"start": 84.36,
+"end": 85.32
+},
+{
+"text": "كبيرة",
+"type": "word",
+"start": 85.4,
+"end": 86.36
+},
+{
+"text": "يدرس",
+"type": "word",
+"start": 86.46,
+"end": 86.96
+},
+{
+"text": "فيها",
+"type": "word",
+"start": 87.04,
+"end": 87.34
+},
+{
+"text": "اللغة",
+"type": "word",
+"start": 87.38,
+"end": 87.86
+},
+{
+"text": "العربية",
+"type": "word",
+"start": 87.88,
+"end": 88.84
+},
+{
+"text": "والعلوم",
+"type": "word",
+"start": 89.38,
+"end": 90.06
+},
+{
+"text": "الإسلامية",
+"type": "word",
+"start": 90.1,
+"end": 91.26
+},
+{
+"text": "طلاب",
+"type": "word",
+"start": 91.32,
+"end": 91.86
+},
+{
+"text": "من",
+"type": "word",
+"start": 92.48,
+"end": 92.72
+},
+{
+"text": "كل",
+"type": "word",
+"start": 92.8,
+"end": 93.08
+},
+{
+"text": "دول",
+"type": "word",
+"start": 93.14,
+"end": 93.46
+},
+{
+"text": "العالم",
+"type": "word",
+"start": 93.48,
+"end": 94.34
+},
+{
+"text": "نيويورك",
+"type": "word",
+"start": 95.72,
+"end": 96.5
+},
+{
+"text": "أكبر",
+"type": "word",
+"start": 97.08,
+"end": 97.54
+},
+{
+"text": "مدينة",
+"type": "word",
+"start": 97.58,
+"end": 98.68
+},
+{
+"text": "في",
+"type": "word",
+"start": 98.76,
+"end": 98.84
+},
+{
+"text": "الولايات",
+"type": "word",
+"start": 98.86,
+"end": 99.66
+},
+{
+"text": "المتحدة",
+"type": "word",
+"start": 99.7,
+"end": 100.6
+},
+{
+"text": "الأمريكية",
+"type": "word",
+"start": 100.62,
+"end": 101.64
+},
+{
+"text": "ويوجد",
+"type": "word",
+"start": 102.38,
+"end": 102.94
+},
+{
+"text": "فيها",
+"type": "word",
+"start": 103.02,
+"end": 103.38
+},
+{
+"text": "مقر",
+"type": "word",
+"start": 103.44,
+"end": 103.9
+},
+{
+"text": "الأمم",
+"type": "word",
+"start": 103.96,
+"end": 104.42
+},
+{
+"text": "المتحدة",
+"type": "word",
+"start": 104.48,
+"end": 105.36
+},
+{
+"text": "والمصارف",
+"type": "word",
+"start": 105.98,
+"end": 107.1
+},
+{
+"text": "والشركات",
+"type": "word",
+"start": 107.16,
+"end": 108.06
+},
+{
+"text": "يبلغ",
+"type": "word",
+"start": 109.54,
+"end": 110.1
+},
+{
+"text": "عدد",
+"type": "word",
+"start": 110.2,
+"end": 110.54
+},
+{
+"text": "سكان",
+"type": "word",
+"start": 110.62,
+"end": 111.12
+},
+{
+"text": "نيويورك",
+"type": "word",
+"start": 111.2,
+"end": 111.88
+},
+{
+"text": "نحو",
+"type": "word",
+"start": 111.94,
+"end": 112.28
+},
+{
+"text": "سبعة",
+"type": "word",
+"start": 112.36,
+"end": 112.86
+},
+{
+"text": "ملايين",
+"type": "word",
+"start": 112.94,
+"end": 113.56
+},
+{
+"text": "شخص",
+"type": "word",
+"start": 113.64,
+"end": 114.04
+},
+{
+"text": "وقد",
+"type": "word",
+"start": 115.28,
+"end": 115.62
+},
+{
+"text": "هاجر",
+"type": "word",
+"start": 115.66,
+"end": 116.1
+},
+{
+"text": "إليها",
+"type": "word",
+"start": 116.18,
+"end": 116.54
+},
+{
+"text": "الناس",
+"type": "word",
+"start": 116.58,
+"end": 117.04
+},
+{
+"text": "من",
+"type": "word",
+"start": 117.1,
+"end": 117.28
+},
+{
+"text": "كل",
+"type": "word",
+"start": 117.36,
+"end": 117.68
+},
+{
+"text": "دول",
+"type": "word",
+"start": 117.74,
+"end": 118.08
+},
+{
+"text": "العالم",
+"type": "word",
+"start": 118.1,
+"end": 118.74
+},
+{
+"text": "للعمل",
+"type": "word",
+"start": 119.24,
+"end": 119.86
+},
+{
+"text": "وطلب",
+"type": "word",
+"start": 120.46,
+"end": 120.98
+},
+{
+"text": "العلم",
+"type": "word",
+"start": 120.98,
+"end": 121.74
+},
+{
+"text": "تكثر",
+"type": "word",
+"start": 122.56,
+"end": 122.94
+},
+{
+"text": "في",
+"type": "word",
+"start": 123.12,
+"end": 123.22
+},
+{
+"text": "نيويورك",
+"type": "word",
+"start": 123.26,
+"end": 124.02
+},
+{
+"text": "ناطحات",
+"type": "word",
+"start": 124.06,
+"end": 124.66
+},
+{
+"text": "السحاب",
+"type": "word",
+"start": 124.72,
+"end": 125.52
+},
+{
+"text": "وتواجه",
+"type": "word",
+"start": 126.28,
+"end": 127.02
+},
+{
+"text": "المدينة",
+"type": "word",
+"start": 127.04,
+"end": 127.84
+},
+{
+"text": "مشكلات",
+"type": "word",
+"start": 127.9,
+"end": 128.639
+},
+{
+"text": "كثيرة",
+"type": "word",
+"start": 128.84,
+"end": 129.5
+},
+{
+"text": "مثل",
+"type": "word",
+"start": 129.72,
+"end": 129.979
+},
+{
+"text": "الفقر",
+"type": "word",
+"start": 130.86,
+"end": 131.42
+},
+{
+"text": "والجريمة",
+"type": "word",
+"start": 132.24,
+"end": 133.58
+},
+{
+"text": "والمخدرات",
+"type": "word",
+"start": 133.68,
+"end": 134.96
+}
+]
+}

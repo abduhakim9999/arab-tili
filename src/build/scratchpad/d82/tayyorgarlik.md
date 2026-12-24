@@ -1,0 +1,6 @@
+# 82-dars «بَيْنَ الْقَرْيَةِ وَالْمَدِينَةِ» — 3-qadam holati (23.12.2026)
+- **Audio keldi** (23.12.2026 21:06, 79 s, `align/in/w82.mp3`): Whisper bo'yicha hujjatga so'zma-so'z mos; sarlavha o'qilgan (≈1.9–4 s), tugashi ≈76.9. CTC bilan solishtiriladi: حَقٌّ (Whisper «حقا»), عَمْرٍو, حَسَّانٌ / حَسَّانُ. Foydalanuvchining «qil»i kutilmoqda (bob nomi, rasm, «ифлосланиш»).
+- 13 replika, sarlavha + ~19 gap. Bobning 1-darsi: k2b4 «الْحَيَاةُ فِي الْمَدِينَةِ» (hujjatda yo'q — «العربية بين يديك» 2-kitob 4-vahda; foydalanuvchi tasdig'i kerak).
+- Opechatka: misolda «يَا أَبَا عَمْرٌو» → عَمْرٍو (muzofun ilayh; keyingi misolda to'g'ri); 1867 ortiqcha «وَ»; 1875 mashqda «мз» → «мн»; «факуьтетида» → «факультетида»; «касалсан» (lug'at) / «касалсиз» (matn) → matndagisi.
+- Ma'no taklifi: التَّلَوُّثُ «кирлик» → «ифлосланиш».
+- Tarkib (yangi): مَا رَأْيُكَ، نَتْرُكُ — ikkinchi jumla istinof, ⚖️ (فِي أَنْ) mahzuf, fe'l raf; فِي الْقَرْيَةِ / شَرِكَةٍ هُنَاكَ — nakira sifati, ⚖️ xabar / fe'lga; هُنَاكَ / فِي الْعَاصِمَةِ (نَشْتَرِي، يَشْتَرُوا) — fe'lga, ⚖️ sifat; ma'rifa mubtado muaxxar (فَهُنَاكَ التَّلَوُّثُ، وَفِي الْقَرْيَةِ الْأَهْلُ); وَلَكِنَّ — و atf, لَكِنَّ istidrok; حَسَّانٌ — munsarif (حُسْن dan), ⚖️ حَسَّانُ (حِسّ dan); عَمْرٌو vovi yoziladi-yu o'qilmaydi; أَنْ يَشْتَرُوا — masdar, أَطْلُبُ ning maf'ulun bihi.

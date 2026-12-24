@@ -77,7 +77,7 @@ def clean(t):
     return re.sub(r'[\s.:،,؛;؟?!…«»ـ]+', ' ', t).strip()
 
 # Matndagi raqam qanday o'qiladi (dars -> {raqam: o'qilishi}); ekranda raqamning o'zi qoladi
-SON = {'97': {'200': 'مِئَتَيْ'}}
+SON = {'97': {'200': 'مِئَتَيْ'}, '84': {'200': 'مِئَتَيْ'}}
 
 def speak(t):
     for _a, _b in SON.get(N, {}).items(): t = re.sub(r'(?<!\d)' + _a + r'(?!\d)', _b, t)

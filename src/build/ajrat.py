@@ -204,6 +204,133 @@ def karta_gap_qoy(o, lines, r):
     return g
 
 
+def mano_yalang(r):
+    """Ma'no — qavslarsiz va raqamsiz (oiladagi ma'nolar soni uchun)."""
+    u = ((r.get('km') or r['uz']) or [''])[r.get('hm') or 0 if len(r.get('km') or r['uz']) > (r.get('hm') or 0) else 0]
+    return re.sub(r'[\s.]+', ' ', re.sub(r'\([^()]*\)|^\d+\.', ' ', u)).strip().lower()
+
+
+def gap_qarz(lug):
+    """24.12.2026 (foydalanuvchi skrinshoti — 74-dars عَنْ ... kartasi: gapsiz, javobi «...га»; «Bitta jumla bo'lsa, shu jumlaga qarab bitta
+    ma'noda kelgan deyilsa bo'lardi»): ma'nosi bir nechta harf / fe'l gapsiz so'ralmaydi. O'z darsida gapi yo'q bo'lsa — shu ma'nodagi (`ay`)
+    eng yaqin darsning gapi olinadi (`g.d` — o'sha dars raqami, kartada shu yoziladi); u ham bo'lmasa — to'xtaydi (docs/qoidalar/lugat.md 4b)."""
+    OIL = {}
+    for r in lug:
+        OIL.setdefault(r.get('asl') or r['id'], set()).add(mano_yalang(r))
+    for r in lug:
+        if r.get('ay') or r.get('g') or r['tur'] not in ('harf', 'fel') or len(OIL[r.get('asl') or r['id']]) < 2:
+            continue
+        N = sorted((z for z in lug if z.get('ay') == r['id'] and z.get('g')), key=lambda z: (abs(z['d'] - r['d']), z['d']))
+        if not N:
+            sys.exit("TO'XTA: %s-dars lug'at %s «%s» — ma'nosi bir nechta, lekin kartada gap yo'q: src/build/karta-gap.json ga \"g\" va \"t\" bering "
+                     "(docs/qoidalar/lugat.md 4b)" % (r['d'], r['id'], r['ar']))
+        z = N[0]; g = z['g']
+        if 'k' in g:
+            e = z['x'][g['k']]
+            q = {'a': e[0].split(), 'i': g['i'], 'tr': g.get('tr') or e[1]}
+            tm = g.get('tm') or (z.get('xm') or [None] * (g['k'] + 1))[g['k']]
+        else:
+            q = {'a': g['a'], 'i': g['i'], 'tr': g['tr']}
+            tm = g.get('tm')
+        if tm:
+            q['tm'] = tm
+        q['d'] = z['d']
+        r['g'] = q
+
+
+KOD = re.compile(r'^-?p?([mgyhrc][1-6]|a[245]|s[346]|i)$')
+
+
+def fel_shakl(r, w, kod):
+    """Gapdagi fe'l qaysi shaklda: 0 moziy, 1 muzore', 2 amr, 3 masdar; None — shubhali (karta-shakl.json "f" ga yoziladi).
+    24.12.2026 (foydalanuvchi: «bu yerda hozir moziy ko'rinib turgan bo'lsa, moziyni belgilab qo'yish kerakmi? Masalan, yashil bilan»)."""
+    sk = lambda x: re.sub('[إأآٱ]', 'ا', re.sub('[^ء-ي]', '', x)).replace('ى', 'ي')
+    if sk(w)[:1] != sk(r['fel'][0])[:1]:
+        w = re.sub('^[وف]\u064E?\u0640?(?=.{3})', '', w)
+    w = re.sub('^سَ(?=[أنيت])', '', w)
+    muz = bool(re.match('^[أنيت][َُِ]', w)) and len(r['fel']) > 1 and sk(w)[1:3] == sk(r['fel'][1].split('،')[0])[1:3]
+    t = kod.lstrip('-p')[0]
+    if t == 'a':
+        return 1 if kod[0] == '-' else 2          # «لَا تُسْرِفُوا» — muzore'
+    if t == 'i':
+        return 1 if muz and w[0] != 'ت' else 3 if not re.match('^[أنيت][َُِ]', w) else None
+    if t in 'hry' or kod == 's4':
+        return 1 if muz else None
+    if kod[0] == '-':
+        return 1 if muz else 0
+    return None if muz else 0 if sk(w)[:2] == sk(r['fel'][0])[:2] else None
+
+
+def belgi_qoy(g, r, sh):
+    """Tarjimada fe'l (yashil) va uning harfi (sariq): «тур[га] {бўлинади}» → g.tr + g.tm [[matn, 'g'|'j', o'rni], …]."""
+    e = r['x'][g['k']] if g.get('k') is not None else None
+    tr = g.get('tr') or e[1]
+    y = re.sub(r'[\[\]{}]', '', sh)
+    if tr.count(y) < 1:
+        sys.exit("TO'XTA: karta-shakl.json b %s — «%s» tarjimada yo'q: «%s»" % (r['id'], y, tr))
+    b, tm, n = tr.index(y), [], 0
+    for m in re.finditer(r'\[([^\]]+)\]|\{([^}]+)\}', sh):
+        joy = b + len(re.sub(r'[\[\]{}]', '', sh[:m.start()]))
+        tm.append([m.group(1) or m.group(2), 'j' if m.group(1) else 'g', joy])
+    g['tr'], g['tm'] = tr, tm
+
+
+def shakl_qoy(lug, SHK):
+    """24.12.2026 (foydalanuvchi: «Chaqirmoq deyapti … matndagi ma'nosi»): fe'l kartasida ma'no — matndagi shaklda («чақирди»), lug'atda «-моқ».
+    src/build/karta-shakl.json: `s` id → shakl kodi (→ `sh`), `mj` id → majhul «-моқ» (→ `mj`). Gapi bor har fe'l kartasiga kod shart."""
+    S, M = SHK['s'], SHK['mj']
+    BY = {str(r['id']): r for r in lug}
+    kerak = {str(r['id']): r for r in lug if r['tur'] == 'fel' and not r.get('ay') and r.get('g')}
+    yoq = [r for k, r in kerak.items() if k not in S]
+    if yoq:
+        print("TO'XTA: fe'l kartasida matndagi shakl kodi yo'q — src/build/karta-shakl.json \"s\" ga yozing (kodlar shu fayl boshida):")
+        for r in yoq:
+            g = r['g']
+            a = g['a'] if 'a' in g else r['x'][g['k']][0].split()
+            print('   %s-dars  "%s": "?"   %s  «%s»  — %s' % (r['d'], r['id'], a[g['i'][0][0]], ' '.join(a), r['uz'][0]))
+        sys.exit(2)
+    for k in list(SHK['f']) + list(SHK['h']) + list(SHK['b']) + list(S):
+        if k not in kerak:
+            sys.exit("TO'XTA: karta-shakl.json %s — bunday gapli fe'l kartasi yo'q (ortiqcha kod)" % k)
+        if not KOD.match(S[k]) or ('p' in S[k] and k not in M):
+            sys.exit("TO'XTA: karta-shakl.json %s — kod «%s» noto'g'ri yoki majhul («p») ma'nosi `mj` da yo'q" % (k, S[k]))
+        r = kerak[k]; g = r['g']
+        r['sh'] = S[k]
+        a = g['a'] if 'a' in g else r['x'][g['k']][0].split()
+        i = g['i'][0]
+        f = SHK['f'].get(k)
+        if f is None:
+            f = fel_shakl(r, a[i[0]][i[1]:i[2]], S[k])
+        if f is None or f >= len(r['fel']):
+            sys.exit("TO'XTA: %s-dars %s «%s» — gapdagi shakli aniqlanmadi: karta-shakl.json \"f\" ga \"%s\": 0 moziy / 1 muzore' / 2 amr / 3 masdar yozing" % (r['d'], k, a[i[0]], k))
+        r['fs'] = f
+        if k in SHK['h']:
+            g['h'] = SHK['h'][k]
+        if k in SHK['b']:
+            belgi_qoy(g, r, SHK['b'][k])
+    # fe'l harf bilan ishlasa va harf gapda alohida so'z bo'lib tursa — tarjimada ham uning o'rni (sariq) belgilangan bo'lsin
+    sof = lambda x: re.sub('[إأآ]', 'ا', re.sub('[^ء-ي]', '', x)).replace('ى', 'ي')
+    for k, r in kerak.items():
+        g, m = r['g'], re.search(r'\((?:هُ\s+)*([^()]*?)\s*\.\.', r['fel'][-1])
+        if not m:
+            continue
+        h, a = sof(m.group(1)), g['a'] if 'a' in g else r['x'][g['k']][0].split()
+        i0 = g['i'][0][0]
+        bor = g.get('h') is not None or (len(h) > 1 and any(re.fullmatch(h + '(ه|ها|هم|هما|هن|ك|كم|كما|كن|ي|نا)?', sof(w)) for w in a[i0 + 1:i0 + 5]))
+        tm = g.get('tm') or ((r.get('xm') or [None] * 9)[g['k']] if 'k' in g else None) or []
+        if bor and not any(x[1] == 'j' for x in tm) and k not in SHK['bs']:
+            sys.exit("TO'XTA: %s-dars %s «%s» — harfi (%s) gapda bor, tarjimada belgilanmagan: karta-shakl.json \"b\" ga «…[га] {fe'l}» yozing "
+                     "(tarjima: «%s»); tarjimada yo'q bo'lsa — \"bs\" ga raqamini" % (r['d'], k, ' '.join(a), m.group(1), g.get('tr') or r['x'][g['k']][1]))
+    for k in M:
+        if k not in BY or BY[k]['tur'] != 'fel':
+            sys.exit("TO'XTA: karta-shakl.json mj %s — fe'l yozuvi emas" % k)
+        BY[k]['mj'] = M[k]
+    for k, i in SHK.get('n', {}).items():
+        if k not in kerak or not 0 < i < len(kerak[k]['uz']):
+            sys.exit("TO'XTA: karta-shakl.json n %s — bunday ma'no raqami yo'q" % k)
+        kerak[k]['sn'] = i
+
+
 def qavs_joy(raw):
     """Misoldagi {…} (jar belgisi {^…} emas) o'rinlari: [[so'z, boshi, oxiri], …] — belgilarsiz so'zdagi oraliq."""
     out = []
@@ -543,6 +670,8 @@ def main():
             yangi = t1.get('asl') or BY[t1['ay']].get('asl') or t1['ay']
             print("eslatma: %d-dars lug'at %s: asl %s → %s (bosh yozuv)" % (r['d'], r['kn'], r['asl'], yangi))
             r['asl'] = yangi
+    gap_qarz(lug)
+    shakl_qoy(lug, json.load(open(os.path.join(B, 'karta-shakl.json'), encoding='utf-8')))
     yoz('lugat.json', '{"v":1,"s":[', lug, ']}')
     KIR = [n for n in sorted(sah) if sah[n].get('kir')]   # kirishli darslar (28.11.2026; savol.js QTUR._kir)
     yoz('mashq.json', '{"v":1,"kir":%s,"s":[' % json.dumps(KIR), msh, '],"t":[\n' + ',\n'.join(json.dumps(r, ensure_ascii=False, separators=(',', ':')) for r in msht) + '\n]}')

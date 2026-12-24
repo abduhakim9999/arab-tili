@@ -238,7 +238,7 @@ def gap_qarz(lug):
         r['g'] = q
 
 
-KOD = re.compile(r'^-?p?([mhrc][1-6]|a[25]|s[346]|i)$')
+KOD = re.compile(r'^-?p?([mgyhrc][1-6]|a[245]|s[346]|i)$')
 
 
 def fel_shakl(r, w, kod):
@@ -254,7 +254,7 @@ def fel_shakl(r, w, kod):
         return 1 if kod[0] == '-' else 2          # «لَا تُسْرِفُوا» — muzore'
     if t == 'i':
         return 1 if muz and w[0] != 'ت' else 3 if not re.match('^[أنيت][َُِ]', w) else None
-    if t in 'hr' or kod == 's4':
+    if t in 'hry' or kod == 's4':
         return 1 if muz else None
     if kod[0] == '-':
         return 1 if muz else 0

@@ -193,7 +193,10 @@ def tekshir(n, tz, mashq, chiq=True):
                 if not any(cj == r or (len(r) > 1 and (r in cj or cj in r)) for r in rf):
                     X(k, 'juft: tahlilda bog\'langan so\'z %s, javob %s' % ('/'.join(rf), W[jl][jw]))
                 ok += 1; continue
-            if core(W[jl][jw]) not in core(ktext(e, t.get('p'))).replace(' ', '') and core(W[jl][jw]) not in plain(ktext(e, t.get('p'))):
+            # so'z bo'laklari ham hisob (25.12.2026, 88-dars: كُتُبَهُمْ — tahlilda «كُتُبَ («китоблар») га қайтади»)
+            nom = [core(W[jl][jw])] + [core(x[0]) for x in je.get('k', []) if x and x[0] and len(core(x[0])) > 2]
+            kt = ktext(e, t.get('p'))
+            if not any(n in core(kt).replace(' ', '') or n in plain(kt) for n in nom):
                 sh = low(ktext(e, t.get('p'))); jall = jt + ' ' + low(js_)
                 rol = [r for r in JUFT if r in sh]
                 if not rol: S(k, 'juft: belgilangan so\'z roli qoida faylida yo\'q (savol-mos-qoida.json «juft»)')

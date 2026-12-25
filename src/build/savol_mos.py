@@ -187,6 +187,11 @@ def tekshir(n, tz, mashq, chiq=True):
             if not re.match(r'^\d+-\d+', str(t.get('j', ''))): ok += 1; continue   # javob savol.js da tahlildan
             jl, jw = map(int, t['j'].split('-')[:2]); jk = '%d-%d' % (jl, jw)
             je = IRB.get(jk, {}); jt = low(ktext(je)); js_ = je.get('s', '')
+            if 'қайтади' in low(t.get('s', '')):     # olmosh / yashirin foil kimga qaytadi — tahlilning izoh qatori («هَا — مَرَاحِلُ га қайтади») aytgan so'z (25.12.2026, 89-dars)
+                qy = ' '.join(x[1].split(' га қайтади')[0] for x in e.get('k', []) if not x[0] and ' га қайтади' in x[1])
+                if qy:
+                    if core(W[jl][jw]) not in core(qy).replace(' ', ''): X(k, 'juft: tahlilda «… га қайтади» boshqa so\'z (%s), javob %s' % (qy, W[jl][jw]))
+                    ok += 1; continue
             rf = refs(ktext(e, t.get('p')))
             if rf and 'сабаб' not in low(t.get('s', '')):     # tahlil bog'langan so'zni aniq aytgan — faqat shu to'g'ri
                 cj = core(W[jl][jw])

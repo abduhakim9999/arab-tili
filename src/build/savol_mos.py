@@ -187,13 +187,22 @@ def tekshir(n, tz, mashq, chiq=True):
             if not re.match(r'^\d+-\d+', str(t.get('j', ''))): ok += 1; continue   # javob savol.js da tahlildan
             jl, jw = map(int, t['j'].split('-')[:2]); jk = '%d-%d' % (jl, jw)
             je = IRB.get(jk, {}); jt = low(ktext(je)); js_ = je.get('s', '')
+            if 'қайтади' in low(t.get('s', '')):     # olmosh / yashirin foil kimga qaytadi — tahlilning izoh qatori («هَا — مَرَاحِلُ га қайтади») aytgan so'z (25.12.2026, 89-dars)
+                qy = ' '.join(x[1].split(' га қайтади')[0] for x in e.get('k', []) if not x[0] and ' га қайтади' in x[1])
+                if qy:
+                    cj = core(W[jl][jw])
+                    if cj not in core(qy).replace(' ', '') and not any(len(core(z)) > 2 and core(z) in cj for z in re.findall('[\u0621-\u0652]+', qy)): X(k, 'juft: tahlilda «… га қайтади» boshqa so\'z (%s), javob %s' % (qy, W[jl][jw]))
+                    ok += 1; continue
             rf = refs(ktext(e, t.get('p')))
             if rf and 'сабаб' not in low(t.get('s', '')):     # tahlil bog'langan so'zni aniq aytgan — faqat shu to'g'ri
                 cj = core(W[jl][jw])
                 if not any(cj == r or (len(r) > 1 and (r in cj or cj in r)) for r in rf):
                     X(k, 'juft: tahlilda bog\'langan so\'z %s, javob %s' % ('/'.join(rf), W[jl][jw]))
                 ok += 1; continue
-            if core(W[jl][jw]) not in core(ktext(e, t.get('p'))).replace(' ', '') and core(W[jl][jw]) not in plain(ktext(e, t.get('p'))):
+            # so'z bo'laklari ham hisob (25.12.2026, 88-dars: كُتُبَهُمْ — tahlilda «كُتُبَ («китоблар») га қайтади»)
+            nom = [core(W[jl][jw])] + [core(x[0]) for x in je.get('k', []) if x and x[0] and len(core(x[0])) > 2]
+            kt = ktext(e, t.get('p'))
+            if not any(n in core(kt).replace(' ', '') or n in plain(kt) for n in nom):
                 sh = low(ktext(e, t.get('p'))); jall = jt + ' ' + low(js_)
                 rol = [r for r in JUFT if r in sh]
                 if not rol: S(k, 'juft: belgilangan so\'z roli qoida faylida yo\'q (savol-mos-qoida.json «juft»)')
@@ -223,6 +232,7 @@ def tekshir(n, tz, mashq, chiq=True):
                 if xs_ and all(y in kt for y in xs_): S(k, 'noto\'g\'ri «%s» so\'zlari ham tahlilda' % x)
             if 'қайси' in s:
                 ar = re.findall(r'[؀-ۿ]+', t.get('j', '')); rf = refs(ktext(e, t.get('p')))
+                if 'қайтади' in s: rf = [core(m) for m in re.findall(r'([؀-ۿ]+) га қайтади', ktext(e))] or rf   # zamir nimaga qaytadi: «هَا — الشَّهَادَةِ га қайтади» (87-dars 25-6; 25.12.2026)
                 if ar and rf and core(ar[0]) not in rf: X(k, 'bog\'lanish: tahlilda %s, javob %s' % ('/'.join(rf), ar[0]))
                 for x in t.get('o', []):
                     xa = re.findall(r'[؀-ۿ]+', x)

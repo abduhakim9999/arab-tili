@@ -193,14 +193,14 @@
     return '';
   }
   /* guruh tagidagi qo'shimcha — o'sha jar harfining rangida */
-  /* rangli qo'shimcha: data-q — m (asosiy bo'lak, .q3m), b (boshdagi bo'lak — jar harfi), o (oxirgi bo'lak — olmosh) */
+  /* rangli qo'shimcha: data-q — m (asosiy bo'lak, .q3m), b (boshdagi bo'lak — jar harfi), o (oxirgi bo'lak — olmosh; .q3n — يَأْكُلُونَ dagi oxirgi ن, olmosh emas) */
   /* 08.12.2026 (kech) dan o'chiq — o'zbekcha ma'no rangsiz, har biri och fonli oynada (foydalanuvchi: «o'zbekchadagi ranglar ko'zni chalg'ityapti» → «Ha, to'g'rilar»);
      {…} belgilari ma'lumotda qoladi */
   function rang() {
     return;
     [].forEach.call(tx.querySelectorAll('.tjs'), function (b) {
       var h = tx.querySelector('.ws span[data-i="' + b.getAttribute('data-hk') + '"]'); if (!h) return;
-      var qs = h.querySelectorAll('.q3'), sel = b.getAttribute('data-q');
+      var qs = h.querySelectorAll('.q3:not(.q3n)'), sel = b.getAttribute('data-q');
       var q = sel == 'o' ? qs[qs.length - 1] : sel == 'b' ? qs[0] : (h.querySelector('.q3m') || qs[0]);
       b.style.color = getComputedStyle(q || h).color;
     });

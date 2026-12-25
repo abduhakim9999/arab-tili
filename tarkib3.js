@@ -178,7 +178,10 @@
   function wt(e) { var q = e.querySelectorAll('span.q3'); return q.length ? [].map.call(q, function (z) { return z.textContent }).join('') : e.textContent }
 
   /* ---------- IRB qatorini tahlil: tur va rang ---------- */
-  var TYP = /^(жамъ вови — муттасил замир|муттасил замир|мунфасил замир|ажратиш \(фасл\) замири|муаннас учун исм ишора|исм ишора|исм мавсул|исм истифҳом|истифҳом исми|лафзи жалола|исм шарт|шарт исми)\s+бўлиб,?\s*(у\s+)?/;
+  var TYP = /^(жамъ вови — муттасил замир|(?:бориз )?муттасил замир|мунфасил замир|ажратиш \(фасл\) замири|муаннас учун исм ишора|исм ишора|исм мавсул|исм истифҳом|истифҳом исми|лафзи жалола|исм шарт|шарт исми)\s+бўлиб,?\s*(у\s+)?/;
+  /* kitob qolipi «бориз муттасил замир бўлиб, у фоил» (32-dars) = «муттасил замир бўлиб фоил»: vergul vazifani turdan ajratib qo'yardi — zamir qora qolardi,
+     oynada «Вазифаси» chiqmasdi (25.12.2026, foydalanuvchi, 102-dars كُنْتَ) */
+  function bz(u) { return String(u).replace(/(замир бўлиб),\s*(у\s)/, '$1 $2') }
   function seg0(u) { return String(u).replace(/«[^»]*»|\([^)]*\)/g, function (m) { return m.replace(/,/g, '\u0001') }).split(/,\s*/)[0].replace(/\u0001/g, ',') }   /* «…» va (…) ichidagi vergul bo'lmaydi (23.11.2026: «юринглар, тезланглар») */
   function hn(u) { return String(u).replace(/^таъкид, насб ва масдар ҳарфи/, 'таъкид ва насб ва масдар ҳарфи') }   /* 91/16 أَنَّ (18.12.2026) */
   function isHarf(u) {
@@ -197,6 +200,7 @@
   }
   function roleOf(u) { var f = seg0(u), m = f.match(TYP); var r = m ? f.slice(m[0].length) : f; return r.replace(/^(лафзи жалола\s+бўлиб\s+)?музоф\s+бўлиб\s+/, '') }
   function roleC(r) {
+    if (/^фасл замир|^ажратиш \(фасл\)/.test(r)) return '0';   /* izohidagi «мубтадо ва хабарни ажратиб» rang bermasin (73-dars) */
     if (/ноиби фоил/.test(r)) return 'co';
     if (/фоил/.test(r) && !/фоилдан/.test(r)) return 'co';
     if (/мафъулун мутлақ|мафъули мутлақ|мафъулун лаҳу|мафъулун маъаҳу|мафъулун фийҳ/.test(r)) return 'cn';
@@ -237,6 +241,32 @@
     return seg;
   }
 
+  /* split bo'lolmasa (qatorlar harflari matnga teng emas) — qatorlar so'z ustidan birma-bir yuritiladi (25.12.2026; oldin butun so'z bitta rangda qolardi):
+     - guruh qatori («فِي بَيْتِهَا — шибҳи жумла…»), mahzuf so'z, oldingi so'zdagi harf (عَلَى) — tashlab o'tiladi;
+     - fe'l to'liq yozilgan bo'lsa (يَأْكُلُونَ + و) — foil so'z ichidan ajratiladi, oxirgi ن fe'l rangida (`n`);
+     - لِ + ال / اللَّه, ى → ي, ة → ت, tushgan alif (اِخْتَفَى → اِخْتَفَتْ), qo'shilgan harf (كُلُو + وا, إِنْ + نَا).
+     So'z to'liq qoplanmasa — null (ذَلِكَ: bitta rangda). Qaytaradi: [{ t, z — qator, n }] */
+  function parcha(txt, rows) {
+    function nr(s) { return bare(String(s).replace(/ٱ/g, 'ا')).replace(/ى/g, 'ي').replace(/ة/g, 'ت') }
+    var W = nr(txt), p = 0, S = [], i;
+    for (i = 0; i < rows.length; i++) {
+      var r = rows[i], a = nr(r.t), l = S[S.length - 1], N = W.length; if (!a || /\s/.test(r.t.trim())) continue;
+      function at(x, q) { return x && W.substr(q, x.length) == x }
+      var pr = p && W[p - 1] == 'ل' && /^ال/.test(a);
+      if (at(a, p)) S.push({ z: i, a: p, b: p += a.length });
+      else if (pr && at(a.slice(1), p)) S.push({ z: i, a: p, b: p += a.length - 1 });
+      else if (pr && at(a.slice(2), p)) S.push({ z: i, a: p, b: p += a.length - 2 });
+      else if (/ي$/.test(a) && at(a.slice(0, -1) + 'ا', p)) S.push({ z: i, a: p, b: p += a.length });   /* سَقَى → سَقَاهُ */
+      else if (r.k == 'f' && /[اي]$/.test(a) && at(a.slice(0, -1), p)) S.push({ z: i, a: p, b: p += a.length - 1 });
+      else if (l && l.b - l.a > 1 && (r.k == 'z' || /^жамъ вови/.test(r.u)) && p + a.length - 1 <= N && (p < N || a.length == 1 && a == 'ي' && rows[l.z].k == 'h') && at(a, p - 1)) { l.b = p - 1; S.push({ z: i, a: p - 1, b: p += a.length - 1 }) }
+      else if (l && p == N && r.k == 'z' && rows[l.z].k == 'f' && /^[اوي]$/.test(a) && at(a + 'ن', N - 2)) { l.b = N - 2; S.push({ z: i, a: N - 2, b: N - 1 }, { z: l.z, a: N - 1, b: N, n: 1 }) }
+    }
+    if (p != W.length || S.length < 2) return null;
+    var c = -1, j = 0; S.forEach(function (x) { x.t = '' });
+    for (i = 0; i < txt.length; i++) { if (/[ء-ي]/.test(txt[i]) && txt[i] != 'ـ' || txt[i] == 'ٱ') { c++; while (j < S.length - 1 && c >= S[j].b) j++ } S[j].t += txt[i] }
+    return c + 1 == W.length ? S : null;
+  }
+
   /* ===================== 1-qavat: so'zlar tahlili ===================== */
   var WD = {}, LW = [], GH = [], FR = [], RELS = {}, SEGS = [];
   function analyse() {
@@ -245,7 +275,7 @@
       LW[L] = [];
       [].forEach.call(ln.querySelectorAll('.ws span[data-i]'), function (e) {
         var k = e.getAttribute('data-i'), p = k.split('-'), i = +p[1], E = IRB[k] || {};
-        var rows = (E.k || []).filter(function (x) { return x[0] }).map(function (x) { return { t: x[0], u: x[1], k: rowK(x[1]) } });
+        var rows = (E.k || []).filter(function (x) { return x[0] }).map(function (x) { var u = bz(x[1]); return { t: x[0], u: u, k: rowK(u) } });
         var nrows = (E.k || []).filter(function (x) { return !x[0] }).map(function (x) { return x[1] });
         var mi = 0; for (var z = 0; z < rows.length; z++) if (rows[z].k != 'h') { mi = z; break }
         var w = { e: e, k: k, L: L, i: i, E: E, rows: rows, nrows: nrows, mi: mi, j: E.j || '', mc: '', role: '', isF: false, harf: false, tob: null, yz: '' };
@@ -266,9 +296,9 @@
       /* tobe' (sifat, ma'tuf, badal, ta'kid) — ergashgan so'z rangida */
       LW[L].forEach(function (w) {
         if (!w || w.mc != '^') return;
-        var t = tobe(w), u = (w.rows[w.mi] || {}).u || '';
+        var t = takZ(w) || tobe(w), u = (w.rows[w.mi] || {}).u || '';
         w.tl = /маътуф/.test(u) ? 'маътуф' : /бадал/.test(u) ? 'бадал' : /таъкид/.test(u) ? 'таъкид' : 'сифат';
-        w.tob = t.k; w.mc = t.c || holC(w.j) || '0';
+        w.tob = t.k; w.mc = t.c || holC(w.j) || (CV[w.k] && CVC[CV[w.k]]) || '0';   /* ergashgani oldingi qatorda (89-dars 21-qator) — rangi CATOV dan */
       });
     });
   }
@@ -276,6 +306,20 @@
     var b = bare(a); if (!b) return null;
     for (var i = before - 1; i >= 0; i--) { var w = LW[L][i]; if (w && (bare(wt(w.e)) == b || bare(wt(w.e)).replace(/^[وف]/, '') == b || bare(w.rows[w.mi] ? w.rows[w.mi].t : '') == b)) return w }
     for (var i2 = 0; i2 < LW[L].length; i2++) { var w2 = LW[L][i2]; if (w2 && bare(wt(w2.e)) == b) return w2 }
+    return null;
+  }
+  /* ta'kid olmoshi (أَنْتَ): «X даги كَ / мустатир замирдан таъкид» — o'sha zamir rangida va o'sha so'zga ulanadi, oldingi begona so'zga emas (25.12.2026) */
+  function takZ(w) {
+    var r = w.rows[w.mi], m = r && r.k == 'z' && r.u.match(/замир бўлиб (?:([؀-ۿ]+) даги )?(?:(мустатир) замир|([؀-ۿ]+) )дан таъкид/); if (!m) return null;
+    var b = m[3] && bare(m[3]);
+    function zc(o) {
+      if (m[2]) return o.yz ? o.yzc : '';
+      var z = o.rows.filter(function (x) { return x.k == 'z' && bare(x.t) == b })[0]; return z ? zamC(z, o) : '';
+    }
+    for (var i = w.i - 1; i >= 0; i--) {
+      var o = LW[w.L][i]; if (!o || (m[1] && bare(wt(o.e)).replace(/^[وف]/, '') != bare(m[1]).replace(/^[وف]/, ''))) continue;
+      var c = zc(o); if (c && c != '0') return { c: c, k: o.k };
+    }
     return null;
   }
   function tobe(w) {
@@ -292,26 +336,29 @@
     return { c: '', k: null };
   }
 
+  /* qo'shilgan zamir rangi — vazifasidan */
+  function zamC(r, w) { var c = roleC(roleOf(r.u)); return c == '?' || c == '^' ? (/жар ўринда/.test(r.u) ? 'cj' : /насб ўринда/.test(r.u) ? 'cn' : c == '^' ? w.mc : '0') : c }
   /* so'z ichini bo'laklab bo'yash */
   function paint() {
     Object.keys(WD).forEach(function (k) {
       var w = WD[k], e = w.e;
       (e.className.match(/\b(p[a-z]|iz|izr|izl|izm|zc-\S+|kx|n-\S+|t3\S*)\b/g) || []).forEach(function (c) { e.classList.remove(c) });
       var txt = wt(e), segs = w.rows.length > 1 ? split(txt, w.rows.map(function (r) { return r.t })) : null;
+      segs = segs ? segs.map(function (t, z) { return { t: t, z: z } }) : w.rows.length > 1 ? parcha(txt, w.rows) : null;
       var mcls = 'n-' + (w.mc || '0');
       e.classList.add(mcls);
       w.segc = [];
       if (segs) {
         var fc = w.isF ? w.mc : '';
-        e.innerHTML = segs.map(function (t, z) {
-          var r = w.rows[z], c;
+        e.innerHTML = segs.map(function (g) {
+          var z = g.z, r = w.rows[z], c;
           if (z == w.mi) c = w.mc;
           else if (r.k == 'h') c = (fc && isFsuf(r.u)) ? fc : harfC(r.u);
           else if (r.k == 'f') c = naqis(r.u) ? 'cz' : 'cf';
-          else if (r.k == 'z') { c = roleC(roleOf(r.u)); if (c == '?' || c == '^') c = /жар ўринда/.test(r.u) ? 'cj' : /насб ўринда/.test(r.u) ? 'cn' : (c == '^' ? w.mc : '0'); }
+          else if (r.k == 'z') c = zamC(r, w);
           else { c = roleC(roleOf(r.u)); if (c == '?' || c == '^') c = w.mc; }
           w.segc[z] = c || '0';
-          return '<span class="q3 n-' + (c || '0') + (z == w.mi ? ' q3m' : '') + '">' + esc(t) + '</span>';
+          return '<span class="q3 n-' + (c || '0') + (g.n ? ' q3n' : z == w.mi ? ' q3m' : '') + '">' + esc(g.t) + '</span>';
         }).join('');
       } else {
         e.innerHTML = '<span class="q3 q3m ' + mcls + '">' + esc(txt) + '</span>';

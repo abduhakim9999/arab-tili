@@ -223,6 +223,7 @@ def tekshir(n, tz, mashq, chiq=True):
                 if xs_ and all(y in kt for y in xs_): S(k, 'noto\'g\'ri «%s» so\'zlari ham tahlilda' % x)
             if 'қайси' in s:
                 ar = re.findall(r'[؀-ۿ]+', t.get('j', '')); rf = refs(ktext(e, t.get('p')))
+                if 'қайтади' in s: rf = [core(m) for m in re.findall(r'([؀-ۿ]+) га қайтади', ktext(e))] or rf   # zamir nimaga qaytadi: «هَا — الشَّهَادَةِ га қайтади» (87-dars 25-6; 25.12.2026)
                 if ar and rf and core(ar[0]) not in rf: X(k, 'bog\'lanish: tahlilda %s, javob %s' % ('/'.join(rf), ar[0]))
                 for x in t.get('o', []):
                     xa = re.findall(r'[؀-ۿ]+', x)

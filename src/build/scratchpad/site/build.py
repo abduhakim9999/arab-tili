@@ -43,7 +43,7 @@ LESSONS = [
     (83, '/mnt/user-data/outputs/lesson83/index.html', 'Нима учун айрим одамлар катта шаҳарларда яшашни маъқул кўрадилар?', 'لِمَاذَا يُفَضِّلُ بَعْضُ النَّاسِ الْحَيَاةَ فِي الْمُدُنِ الْكَبِيرَةِ؟', 'dars83-holat', 30),
     (84, '/mnt/user-data/outputs/lesson84/index.html', 'Университетга олиб борувчи йўл', 'الطَّرِيقُ إِلَى الْجَامِعَةِ', 'dars84-holat', 32),
     (85, '/mnt/user-data/outputs/lesson85/index.html', 'Дунёнинг энг катта шаҳарларидан', 'مِنْ مُدُنِ الْعَالَمِ الْكُبْرَى', 'dars85-holat', 30),
-    (87, '/mnt/user-data/outputs/lesson87/index.html', 'Қадимдаги ва ҳозирдаги таълим', 'التَّعْلِيمُ بَيْنَ الْمَاضِي وَالْحَاضِرِ', 'dars87-holat', 33),
+    (87, '/mnt/user-data/outputs/lesson87/index.html', 'Қадимдаги ва ҳозирдаги таълим', 'التَّعْلِيمُ بَيْنَ الْمَاضِي وَالْحَاضِرِ', 'dars87-holat', 38),
     (90, '/mnt/user-data/outputs/lesson90/index.html', 'Иш қидириш', 'الْبَحْثُ عَنِ الْعَمَلِ', 'dars90-holat', 16),
     (91, '/mnt/user-data/outputs/lesson91/index.html', 'Аёл кишининг ишлаши', 'عَمَلُ الْمَرْأَةِ', 'dars91-holat', 30),
     (92, '/mnt/user-data/outputs/lesson92/index.html', 'Ишлаш учун четга кетиш', 'الِاغْتِرَابُ لِلْعَمَلِ', 'dars92-holat', 17),

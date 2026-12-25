@@ -8,7 +8,8 @@ N = int(sys.argv[1]); R = next((p for p in (os.environ.get('R'), '/home/claude/a
 J = json.load(open(HERE + '/l%d.json' % N))
 LF = [f for f in os.listdir(R) if re.match(r'l%d-[0-9a-f]{8}\.mp3$' % N, f)][0]
 UZ = {m[0]: (m[2], m[3]) for m in J['m'] if m[1] == 'uz'}
-SAY = {89: {10: 'Arab davlatlarining koʻpida taʼlim bosqichlari toʻrt bosqichdan iborat.', 12: 'Baʼzi arab yurtlarida oʻquvchilar boshlangʻich maktabdan oldin yasli, soʻng bogʻcha, keyin esa tayyorlovga boradi.',
+SAY = {103: {8: 'Dunyo olti qitʼadan tashkil topgan boʻlib, uning aholisi olti milliarddan ortiq insonni tashkil etadi.', 16: 'Bir muddat oʻtgach, inson toʻrtta gʻildiragi boʻlgan, motorsiz harakatlanadigan kichik aravachalarni yasadi.'},
+       89: {10: 'Arab davlatlarining koʻpida taʼlim bosqichlari toʻrt bosqichdan iborat.', 12: 'Baʼzi arab yurtlarida oʻquvchilar boshlangʻich maktabdan oldin yasli, soʻng bogʻcha, keyin esa tayyorlovga boradi.',
             13: 'Oʻquvchilar boshlangʻich maktabga, odatda, olti yoshligida boradi.', 14: 'Boshlangʻich bosqichdagi taʼlim yillari olti yilga yetadi.',
             15: 'Oʻrta bosqichdagi taʼlim yillari uch yilga yetadi. Kollej bosqichida ham xuddi shunday.', 16: 'Universitet bosqichiga kelsak, u toʻrt yildan olti yilgacha boʻladi.',
             18: 'Talaba universitet diplomini juda yaxshi yoki aʼlo baho bilan qoʻlga kiritganidan keyin magistrlik, soʻng doktorlik diplomini qoʻlga kiritish uchun eng oliy taʼlimga kiradi.',

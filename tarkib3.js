@@ -268,7 +268,7 @@
         if (!w || w.mc != '^') return;
         var t = tobe(w), u = (w.rows[w.mi] || {}).u || '';
         w.tl = /маътуф/.test(u) ? 'маътуф' : /бадал/.test(u) ? 'бадал' : /таъкид/.test(u) ? 'таъкид' : 'сифат';
-        w.tob = t.k; w.mc = t.c || holC(w.j) || '0';
+        w.tob = t.k; w.mc = t.c || holC(w.j) || (CV[w.k] && CVC[CV[w.k]]) || '0';   /* ergashgani oldingi qatorda (89-dars 21-qator) — rangi CATOV dan */
       });
     });
   }

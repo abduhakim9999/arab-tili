@@ -9,4 +9,4 @@ rm -f 89.html
 cp $S/out2/89.html 89.html; rm -f a89-*.mp3; cp $S/out2/a89-*.mp3 .; cp /mnt/user-data/outputs/lesson89/index.html src/build/outputs/lesson89/
 bash src/build/scratchpad/d89/voc89.sh
 python3 src/build/scratchpad/d89/sinx89.py; python3 src/build/sinxron_tekshir.py 89 --yoz | tail -3
-(cd src/build/scratchpad/d89 && python3 savol89.py | tail -1); python3 src/build/savol_tuzat.py 89 | tail -1; node src/build/qt.js | tail -1; python3 src/build/ajrat.py | tail -1
+[ -f src/build/scratchpad/d89/savol89.py ] && { (cd src/build/scratchpad/d89 && python3 savol89.py | tail -1); python3 src/build/savol_tuzat.py 89 | tail -1; }; node src/build/qt.js | tail -1; python3 src/build/ajrat.py | grep -v eslatma | tail -1

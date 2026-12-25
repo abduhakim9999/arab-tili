@@ -191,6 +191,7 @@ for li, (sp, ws, tr) in enumerate(L):
     for wi, w in enumerate(ws):
         if w['s'] in CM: CATOV['%d-%d' % (li, wi)] = CM[w['s']]
 CATOV.update({k: v for k, v in [('%d-%d' % (li, wi), {'хабари': 'x', 'ноқис феъл': 'f', 'ҳарф + ноқис феъл': 'f', 'амр феъли': 'f'}.get(w['s'])) for li, (sp, ws, tr) in enumerate(L) for wi, w in enumerate(ws)] if v})
+CATOV['21-0'] = 'x'   # маътуф — аслоси 20-қаторда (хабар): ранги ўшаники
 s = s[:i] + 'var CATOV=' + J(CATOV) + s[j:]
 
 # lug'at manbasi — src/build/scratchpad/a101/voc101.py (lugat_hamma.run 101.html ga yozadi); bor bo'lsa o'shani saqlaymiz
@@ -243,19 +244,18 @@ s = s.replace('var K="dars71-holat"', 'var K="dars89-holat"')
 JAD = [('اَلْحَضَانَةُ','Ясли','1 – 3','2'),('اَلرَّوْضَةُ','Боғча','3 – 4','2'),('اَلتَّمْهِيدِيُّ','Тайёрлов','5 – 6','1'),('اَلِابْتِدَائِيُّ','Бошланғич','6 – 12','6'),
        ('اَلْمُتَوَسِّطُ','Ўрта','13 – 15','3'),('اَلثَّانَوِيُّ','Коллеж','16 – 18','3'),('اَلْمَعْهَدُ','Институт','19 –','2 – 3'),('اَلْجَامِعَةُ','Университет','19 –','4 – 6')]
 def _c(a, u, t='td'): return '<%s><span class="ar">%s</span><small>%s</small></%s>' % (t, a, u, t)
-JH = ('<div class="jdv"><table><thead><tr>' + _c('اَلْمَرْحَلَةُ التَّعْلِيمِيَّةُ', 'Таълим босқичи', 'th') + _c('عُمْرُ الطَّالِبِ', 'Ўқувчининг ёши', 'th') + _c('سَنَوَاتُ الدِّرَاسَةِ فِيهَا', 'Унда ўқиладиган йиллар', 'th')
+CSS_J = ('.jdv{direction:rtl;margin:14px 0;background:var(--cd);border:1px solid var(--bd);border-radius:14px;overflow:hidden}'
+ '.jdv table{width:100%;border-collapse:collapse;table-layout:fixed}.jdv th,.jdv td{padding:4px 6px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--bd);font-weight:400}'
+ '.jdv th{background:var(--tint,rgba(15,122,79,.10));vertical-align:top}.jdv th+th,.jdv td+td{border-right:1px solid var(--bd)}.jdv tbody tr:last-child td{border-bottom:0}'
+ '.jdv th:first-child,.jdv td:first-child{width:42%}.jdv .ar{display:block;font-size:20px;line-height:1.55}.jdv th .ar{font-size:17px;font-weight:700;color:var(--ac)}'
+ '.jdv small{display:block;direction:ltr;font-size:13px;line-height:1.3;color:var(--mu)}.jdv .jn{font-size:17px;font-variant-numeric:tabular-nums}#tx.hidetr .jdv small{filter:blur(5px);user-select:none}')
+JH = ('<style>' + CSS_J + '</style><div class="jdv"><table><thead><tr>' + _c('اَلْمَرْحَلَةُ التَّعْلِيمِيَّةُ', 'Таълим босқичи', 'th') + _c('عُمْرُ الطَّالِبِ', 'Ўқувчининг ёши', 'th') + _c('سَنَوَاتُ الدِّرَاسَةِ فِيهَا', 'Унда ўқиладиган йиллар', 'th')
       + '</tr></thead><tbody>' + ''.join('<tr>' + _c(a, u) + '<td class="jn"><bdi dir="ltr">%s</bdi></td><td class="jn"><bdi dir="ltr">%s</bdi></td></tr>' % (y, n) for a, u, y, n in JAD) + '</tbody></table></div>')
 _o = "    h+='</div>';\n  });\n  document.getElementById(\"tx\").innerHTML=h;paintCat();"
 assert s.count(_o) == 1
 s = s.replace(_o, "    h+='</div>';\n    if(i==7)h+=JADV;\n  });\n  document.getElementById(\"tx\").innerHTML=h;paintCat();")
 assert s.count('function build(){') == 1
 s = s.replace('function build(){', 'var JADV=' + json.dumps(JH, ensure_ascii=False).replace('</', '<\\/') + ';\nfunction build(){')
-CSS_J = ('.jdv{direction:rtl;margin:14px 0;background:var(--cd);border:1px solid var(--bd);border-radius:14px;overflow:hidden}'
- '.jdv table{width:100%;border-collapse:collapse;table-layout:fixed}.jdv th,.jdv td{padding:7px 6px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--bd);font-weight:400}'
- '.jdv th{background:var(--tint,rgba(15,122,79,.10));vertical-align:top}.jdv th+th,.jdv td+td{border-right:1px solid var(--bd)}.jdv tbody tr:last-child td{border-bottom:0}'
- '.jdv th:first-child,.jdv td:first-child{width:42%}.jdv .ar{display:block;font-size:20px;line-height:1.7}.jdv th .ar{font-size:17px;font-weight:700;color:var(--ac)}'
- '.jdv small{display:block;direction:ltr;font-size:13px;line-height:1.3;color:var(--mu)}.jdv .jn{font-size:17px;font-variant-numeric:tabular-nums}#tx.hidetr .jdv small{visibility:hidden}')
-k = s.find('</style>'); s = s[:k] + CSS_J + s[k:]
 
 open(os.path.join(OUTD, 'index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'QMP', len(QMP), 'TRK', len(TRK), 'words', sum(len(ws) for _, ws, _ in L))

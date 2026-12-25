@@ -153,7 +153,7 @@ function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return
 /* ДАРС ҚАТОРИ ВА «ДАРСЛАР» (02.12.2026): китоб ва боб — data/darslar.json дан (sw.js кешида; келмаса — рўйхат гуруҳсиз чиқади).
    Боб расми ва номи — yol.html MV билан бир хил (янги боб қўшилса — иккаласига; бу ерда йўқ боб расмсиз чиқади). */
 var BOB={k1b1:['bob1','Саломлашиш ва танишиш'],k1b2:['k-hovli','Оила'],k1b3:['k-uy','Уй-жой'],k1b4:['k-kundalik','Кундалик ҳаёт'],
-  k2b1:['k-tog','Соғлиқни сақлаш'],k2b2:['k-daryo','Дам олиш'],k2b3:['k-oila','Оилавий ҳаёт'],k2b4:['k-poytaxt','Шаҳардаги ҳаёт'],k2b6:['k-shahar','Касблар'],k2b7:['k-madrasa','Араб тили'],k2b8:['k-mukofot','Мукофотлар'],k2b9:['k-dunyo','Дунё — кичик қишлоқ']};
+  k2b1:['k-tog','Соғлиқни сақлаш'],k2b2:['k-daryo','Дам олиш'],k2b3:['k-oila','Оилавий ҳаёт'],k2b4:['k-poytaxt','Шаҳардаги ҳаёт'],k2b5:['k-ilm','Илм ва таълим олиш'],k2b6:['k-shahar','Касблар'],k2b7:['k-madrasa','Араб тили'],k2b8:['k-mukofot','Мукофотлар'],k2b9:['k-dunyo','Дунё — кичик қишлоқ']};
 var DS=null,DM={};
 var IQ='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4.6" height="7" rx="1.6" fill="currentColor" stroke="none"/><rect x="16.4" y="14" width="4.6" height="7" rx="1.6" fill="currentColor" stroke="none"/></svg>';
 function braq(k){return +((k||'').match(/b(\d+)/)||[0,0])[1]}

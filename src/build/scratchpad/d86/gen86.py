@@ -8,15 +8,15 @@ _s93 = open(os.path.join(HERE, '..', 'd93', 'data93.py'), encoding='utf-8').read
 exec(_s93.split('# ============================================================')[0])
 for _d in ('d94/data94.py', 'd95/data95.py', 'd96/data96.py', 'd97/data97.py', 'd98/data98.py', 'd99/data99.py', 'd100/data100.py', 'd101/data101.py', 'd102/data102.py', 'd75/data75.py', 'd76/data76.py', 'd77/data77.py', 'd79/data79.py', 'd78/data78.py'):
     exec(open(os.path.join(HERE, '..', _d), encoding='utf-8').read().split('# ============================================================')[0])
-exec(open(os.path.join(HERE, 'data82.py'), encoding='utf-8').read())
-exec(open(os.path.join(HERE, 'voc82.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'data86.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'voc86.py'), encoding='utf-8').read())
 
 
 SRC = '/mnt/user-data/outputs/lesson71/index.html'
-OUTD = '/mnt/user-data/outputs/lesson82'
+OUTD = '/mnt/user-data/outputs/lesson86'
 os.makedirs(OUTD, exist_ok=True)
 s = open(SRC, encoding='utf-8').read()
-ALIGN = os.environ.get('ALIGN', '/home/claude/arab-tili/align/out/c82.scribe.json')
+ALIGN = os.environ.get('ALIGN', '/home/claude/arab-tili/align/out/c86.scribe.json')
 CUT = 0
 WSKIP = 0
 SILENT = {0}
@@ -60,7 +60,7 @@ for li, (sp, ws, tr) in enumerate(L):
         if w['o']: e['o'] = w['o']
         if w['x']: e['x'] = w['x']
         IRB['%d-%d' % (li, wi)] = e
-exec(open(os.path.join(HERE, 'jm82.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'jm86.py'), encoding='utf-8').read())
 apply_jm(IRB)
 s = rep_json(s, 'IRB', IRB)
 # ЖУМЛА bloki: tarkib ichida, so'zlardan keyin
@@ -76,9 +76,9 @@ s = rep_json(s, 'OVK', {})
 X_ = 'хабарийя'; I_ = 'истифҳомийя'
 T_ = 'талабийя'; TJ = 'иншоийя (таажжуб)'
 GT = {
- '1': [[2, X_]], '2': [[4, I_], [6, I_], [9, I_]], '3': [[3, X_], [8, X_], [11, I_], [14, I_]], '4': [[3, X_], [7, X_], [12, X_], [17, X_]],
- '5': [[5, I_], [8, X_]], '6': [[3, X_], [7, X_]], '7': [[3, X_], [7, X_]], '8': [[4, X_], [8, X_]], '9': [[3, X_]], '10': [[1, X_], [3, X_], [6, X_], [10, X_]],
- '11': [[3, X_]], '12': [[2, X_], [6, X_]], '13': [[7, X_]], '14': [[5, 'дуоийя']],
+ '1': [[1, X_]], '2': [[3, X_], [5, X_]], '3': [[10, X_]], '4': [[7, X_], [11, X_]], '5': [[6, I_]], '6': [[6, X_], [12, X_]],
+ '7': [[4, I_], [12, X_]], '8': [[1, X_], [8, X_], [13, X_]], '9': [[3, X_], [7, X_], [14, I_]], '10': [[3, X_], [5, X_], [8, X_]],
+ '11': [[5, 'дуоийя']], '12': [[1, X_], [8, 'дуоийя']],
 }
 s = rep_json(s, 'GT', GT)
 
@@ -158,6 +158,8 @@ def topics(li, wi, w):
     if v == 'فَعَلَيْكَ': t = ['ISMF', 'SHART'] + [x for x in t if x not in ('AMMA', 'ISMF', 'SHART')]
     if 'фасиҳа' in txt: t.insert(0, 'FASIHA')
     if v == 'لَيْسَتْ' or 'لَيْسَ нинг хабари' in txt: t.insert(0, 'LAYSA')
+    # 86-dars
+    if 'таълил ломи' in txt: t.insert(0, 'NASB')
     # 77-dars
     if 'манқус' in txt: t.insert(0, 'MANQUS')
     if w['v'] == 'إِذَا': t.append('SHART')
@@ -187,7 +189,7 @@ CATOV.update({k: v for k, v in [('%d-%d' % (li, wi), {'хабари': 'x', 'но
 s = s[:i] + 'var CATOV=' + J(CATOV) + s[j:]
 
 # lug'at manbasi — src/build/scratchpad/a101/voc101.py (lugat_hamma.run 101.html ga yozadi); bor bo'lsa o'shani saqlaymiz
-_rp = '/home/claude/arab-tili/82.html'
+_rp = '/home/claude/arab-tili/86.html'
 if os.path.exists(_rp):
     VOC = get_json(open(_rp, encoding='utf-8').read(), 'VOC')
 s = rep_json(s, 'VOC', VOC)
@@ -217,7 +219,7 @@ s = rep_json(s, 'TM', TM)
 def shift(d, k):
     sh = lambda x: '%d-%s' % (int(x.split('-')[0]) + k, x.split('-')[1])
     return {sh(a): ([sh(v[0])] + v[1:] if isinstance(v, list) and isinstance(v[0], str) and '-' in v[0] and v[0][0].isdigit() else v) for a, v in d.items()}
-exec(open(os.path.join(HERE, 'quiz82.py'), encoding='utf-8').read())
+exec(open(os.path.join(HERE, 'quiz86.py'), encoding='utf-8').read())
 s = rep_json(s, 'TRK', TRK)
 
 i = s.find('var QOV='); j = s.find('};', i) + 2
@@ -225,12 +227,12 @@ s = s[:i] + 'var QOV=' + J(QOV) + ';' + s[j:]
 
 # ---- sarlavha, audio, kalit ----
 assert s.count('71-дарс: Зайнаб ва Марям дугонадир') == 2
-s = s.replace('71-дарс: Зайнаб ва Марям дугонадир', '82-дарс: Қишлоқ билан шаҳар орасида')
-b64 = base64.b64encode(open(os.path.join(HERE, 'dlg82.mp3'), 'rb').read()).decode()
+s = s.replace('71-дарс: Зайнаб ва Марям дугонадир', '86-дарс: Университетга кириш')
+b64 = base64.b64encode(open(os.path.join(HERE, 'dlg86.mp3'), 'rb').read()).decode()
 s, nsub = re.subn(r'src="data:audio/mpeg;base64,[A-Za-z0-9+/=]+"', 'src="data:audio/mpeg;base64,' + b64 + '"', s)
 assert nsub == 1, nsub
 s = s.replace('ًا', 'اً')
 assert s.count('var K="dars71-holat"') == 1
-s = s.replace('var K="dars71-holat"', 'var K="dars82-holat"')
+s = s.replace('var K="dars71-holat"', 'var K="dars86-holat"')
 open(os.path.join(OUTD, 'index.html'), 'w', encoding='utf-8').write(s)
 print('ok', len(s), 'QMP', len(QMP), 'TRK', len(TRK), 'words', sum(len(ws) for _, ws, _ in L))

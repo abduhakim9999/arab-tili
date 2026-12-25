@@ -62,6 +62,7 @@ for li, (sp, ws, tr) in enumerate(L):
         IRB['%d-%d' % (li, wi)] = e
 exec(open(os.path.join(HERE, 'jm103.py'), encoding='utf-8').read())
 apply_jm(IRB)
+for _k in ('16-9', '18-6'): IRB[_k]['tj'] = 'сифат'   # sifat jumla fe'li (tarjima.md 4)
 s = rep_json(s, 'IRB', IRB)
 # ЖУМЛА bloki: tarkib ichida, so'zlardan keyin
 _o = 'h+=\'<div class="tk"><i>📘 Таркиб</i>\'+E.k.map(tline).join("");'

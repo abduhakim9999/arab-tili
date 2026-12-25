@@ -6,6 +6,9 @@ XATO (chiqish kodi 1): JS xato, IRB'siz so'z, so'z oynasi ochilmaydi, QMP dagi q
     yashirin so'z (كَائِنٌ …) gap boshidagi وَ / فَـ dan OLDIN turibdi (`ghvav`; to'g'risi — وَ(كَائِنٌ) مِنْ …, 13.12.2026).
     kana / inna ipi (`kanaip`, 18.12.2026): «X нинг исми / хабари» so'zi kana / inna ga ulanmagan yoki ismi kana / inna dan oldinda
     (102/3 السَّبَبُ أَنَّ فَوَائِدَ … — ip السَّبَبُ ga borardi; docs/tarkib-korinishi.md «Kana / inna ipi").
+    zamir rangi (`zamirrang`, 25.12.2026, foydalanuvchi, 102/2 كُنْتَ: «hammasini tuzat va bundan keyin bunday bo'lmaydigan bo'lsin»):
+    har zamir (كُنْتَ dagi تَ, يَأْكُلُونَ dagi و, مَعَكَ dagi كَ) alohida bo'lak va izohidagi vazifasi rangida; vazifasi tanilmasa ham — XATO;
+    ta'kid olmoshi ta'kidlangan zamir rangida, fasl — qora. Kutilgan rang tarkib3.js dan mustaqil, IRB matnidan olinadi.
 ESLATMA (ko'rib chiqiladi): rangsiz so'z; nishonsiz mubtado / xabar / kana-inna ismi va xabari (sim ulanmagan)."""
 import sys, os, re, json, glob, socket, threading, functools, http.server
 from playwright.sync_api import sync_playwright
@@ -34,6 +37,18 @@ JS = r'''()=>{
     if(!r||!r.tg||!r.tg.length||!KN(sw))o.kanaip.push(k+' '+tx(w.e)+' ['+w.role+'] — kana / inna ga ulanmagan')}
   for(const k in R){const r=R[k],sk=ky(r.src&&r.src[0]),sw=W[sk];if(!KN(sw)||sk!==k)continue;
     (r.tg||[]).forEach((t,j)=>{if((r.tl||[])[j]!='исми')return;const tw=W[ky(t)];if(tw&&tw.L==sw.L&&tw.i<sw.i)o.kanaip.push(k+' '+tx(sw.e)+' — исми олдинда ('+ky(t)+')')})}
+  /* zamir rangi — tarkib3.js dagi roleC / split dan mustaqil hisob (25.12.2026) */
+  o.zamirrang=[];const B=s=>String(s).replace(/[ًٌٍَُِّْٰـ]/g,'').replace(/[^\u0621-\u064A\u0671]/g,'').replace(/[أإآٱ]/g,'ا');
+  const RC=u=>/фоил/.test(u)&&!/фоилдан/.test(u)?'co':/мафъул/.test(u)?'cb':/музофун илайҳ|мажрур|жар ўринда/.test(u)?'cj':/исми|мубтадо/.test(u)?'cm':/хабар/.test(u)?'cx':'';
+  const zq=u=>String(u).replace(/;.*$/,'').replace(/^.*?замири?( бўлиб)?,?\s*(у\s)?/,'').replace(/\([^)]*\)/g,'');
+  for(const k in W){const w=W[k];((w.E&&w.E.k)||[]).forEach(x=>{const t=x[0],u=x[1];if(!t||!(/замир/.test(u.split(',')[0])&&!/феъл|ҳарфи/.test(u.split(',')[0])||/^жамъ вови/.test(u)))return;
+    let c=RC(/^жамъ вови/.test(u)?u:zq(u)),m;
+    if(/фасл замир|ажратиш \(фасл\)/.test(u))c='0';
+    else if((m=u.match(/замир бўлиб (?:(\S+) даги )?(мустатир замир|\S+) ?дан таъкид/))){c='';
+      for(let i=w.i-1;i>=0&&!c;i--){const h=W[w.L+'-'+i];if(!h||(m[1]&&B(tx(h.e)).indexOf(B(m[1]))<0))continue;
+        for(const y of (h.E&&h.E.k)||[]){if(/^мустатир/.test(m[2])){const q=y[1].match(/мустатир замир(.*)$/);if(q)c=/исми/.test(q[1])?'cm':'co'}else if(y[0]&&B(y[0])==B(m[2])&&/замир/.test(y[1]))c=RC(zq(y[1]))}}}
+    const q=[...w.e.querySelectorAll('.q3')].filter(e=>B(e.textContent)==B(t)),ok=c&&q.some(e=>e.classList.contains('n-'+c));
+    if(!ok)o.zamirrang.push(k+' '+tx(w.e)+' — '+t+' '+(c?'kerak '+c+', '+(q.length?'hozir '+q.map(e=>(e.className.match(/n-(\S+)/)||[])[1]).join('/'):'ajralmagan'):'vazifasi tanilmadi: '+u.slice(0,50)))})}
   const Q=window.QMP||{},T=window.QT||{},s=new Set();for(const g in Q)(Q[g]||[]).forEach(q=>{if(!T[q])s.add(q)});o.qtsiz=[...s];
   return o}'''
 CLICK = r'''async()=>{const sl=()=>new Promise(r=>setTimeout(r,0));let n=0;
@@ -62,7 +77,7 @@ with sync_playwright() as p:
         pg.evaluate('bol()'); pg.wait_for_timeout(600)
         r = pg.evaluate(JS); r['bosildi'] = 0 if TEZ else pg.evaluate(CLICK); pg.wait_for_timeout(0 if TEZ else 300)
         r['jsxato'] = sorted(set(errs)); pg.close()
-        bad = [k for k in ('jsxato', 'irbsiz', 'oynasiz', 'qtsiz', 'ghvav', 'kanaip') if r[k]]
+        bad = [k for k in ('jsxato', 'irbsiz', 'oynasiz', 'qtsiz', 'ghvav', 'kanaip', 'zamirrang') if r[k]]
         xato += len(bad)
         print('%d: %d so\'z, %d bosildi — %s' % (n, r['soz'], r['bosildi'], 'XATO: ' + ', '.join(bad) if bad else 'xatosiz'))
         for k in bad + ['rangsiz', 'nishonsiz']:

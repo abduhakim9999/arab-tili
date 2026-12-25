@@ -10,3 +10,5 @@ cp $S/out2/88.html 88.html; rm -f a88-*.mp3; cp $S/out2/a88-*.mp3 .; cp /mnt/use
 bash src/build/scratchpad/d88/voc88.sh
 python3 src/build/scratchpad/d88/sinx88.py; python3 src/build/sinxron_tekshir.py 88 --yoz | tail -3
 (cd src/build/scratchpad/d88 && python3 savol88.py | tail -1); python3 src/build/savol_tuzat.py 88 | tail -1; node src/build/qt.js | tail -1; python3 src/build/ajrat.py | tail -1
+# UZT (ЎЗ) — Eshitish tayyor bo'lgach
+[ -f $S/listen/uzt88.json ] && (cd $S/listen && python3 uzt96.py 88 --fin | tail -1) && (cd $R && python3 src/build/ajrat.py | tail -1)

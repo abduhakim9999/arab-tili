@@ -8,7 +8,8 @@ N = int(sys.argv[1]); R = next((p for p in (os.environ.get('R'), '/home/claude/a
 J = json.load(open(HERE + '/l%d.json' % N))
 LF = [f for f in os.listdir(R) if re.match(r'l%d-[0-9a-f]{8}\.mp3$' % N, f)][0]
 UZ = {m[0]: (m[2], m[3]) for m in J['m'] if m[1] == 'uz'}
-SAY = {89: {10: 'Arab davlatlarining koʻpida taʼlim bosqichlari toʻrt bosqichdan iborat.', 12: 'Baʼzi arab yurtlarida oʻquvchilar boshlangʻich maktabdan oldin yasli, soʻng bogʻcha, keyin esa tayyorlovga boradi.',
+SAY = {103: {8: 'Dunyo olti qitʼadan tashkil topgan boʻlib, uning aholisi olti milliarddan ortiq insonni tashkil etadi.', 16: 'Bir muddat oʻtgach, inson toʻrtta gʻildiragi boʻlgan, motorsiz harakatlanadigan kichik aravachalarni yasadi.'},
+       89: {10: 'Arab davlatlarining koʻpida taʼlim bosqichlari toʻrt bosqichdan iborat.', 12: 'Baʼzi arab yurtlarida oʻquvchilar boshlangʻich maktabdan oldin yasli, soʻng bogʻcha, keyin esa tayyorlovga boradi.',
             13: 'Oʻquvchilar boshlangʻich maktabga, odatda, olti yoshligida boradi.', 14: 'Boshlangʻich bosqichdagi taʼlim yillari olti yilga yetadi.',
             15: 'Oʻrta bosqichdagi taʼlim yillari uch yilga yetadi. Kollej bosqichida ham xuddi shunday.', 16: 'Universitet bosqichiga kelsak, u toʻrt yildan olti yilgacha boʻladi.',
             18: 'Talaba universitet diplomini juda yaxshi yoki aʼlo baho bilan qoʻlga kiritganidan keyin magistrlik, soʻng doktorlik diplomini qoʻlga kiritish uchun eng oliy taʼlimga kiradi.',
@@ -34,7 +35,7 @@ SAY = {89: {10: 'Arab davlatlarining koʻpida taʼlim bosqichlari toʻrt bosqich
             8: 'Goʻsht, tovuq goʻshti, guruch va non yeyman. Oʻzing-chi, nima yeysan?', 10: 'Vazning qancha?', 11: 'Oltmish kilo. Oʻzingning vazning-chi, qancha?', 12: 'Yuz kilo.'},
        3: {6: 'Ha, men pokistonlikman. Oʻzingning millatingchi nima?'},
        12: {11: 'Menga kotyol, suv isitgich, va oyna, koʻzgu, kerak. Mebellarni koʻrishni istayman.', 12: 'Marhamat, koʻring!'}}.get(N, {})
-NOV = {3: {6: [6]}, 101: {8: [9, 12]}, 75: {16: [14], 18: [11]}}.get(N, {})   # 75-dars 16, 18-qator: «-» (chiziqcha) ekranda so'z, ovozda yo'q; 101-dars 8-qator: «5 та» — ovozda «beshta» (bitta so'z); 3-dars 6-qator: «(ёки. фуқаролигинг(из) қаер)» ichma-ich qavs — «қаер)?» shell.js da so'z bo'lib sanaladi, ovozda yo'q
+NOV = {103: {16: [5]}, 3: {6: [6]}, 101: {8: [9, 12]}, 75: {16: [14], 18: [11]}}.get(N, {})   # 75-dars 16, 18-qator: «-» (chiziqcha) ekranda so'z, ovozda yo'q; 101-dars 8-qator: «5 та» — ovozda «beshta» (bitta so'z); 3-dars 6-qator: «(ёки. фуқаролигинг(из) қаер)» ichma-ich qavs — «қаер)?» shell.js da so'z bo'lib sanaladi, ovozda yo'q
 R0 = {2, 3, 4, 5, 6, 7}   # mavzu (0-qator) dars audiosidan kesilgan — line_bounds ga 0-qator ham kiradi (mk0607.py, 29.11.2026)
 SKIP = {88: {10: [1, 2, 3]}, 84: {7: [1], 9: [1], 10: [1], 15: [4], 16: [3]}, 85: {11: [4, 5, 6, 7, 8]}, 83: {18: [2, 3, 8], 19: [6, 7, 8, 9], 20: [2], 21: [5], 22: [6], 23: [6, 7, 8], 24: [2]}, 78: {15: [6, 7, 8]}, 75: {16: [1, 2, 3], 18: [3, 4]}, 90: {6: [0]}, 101: {8: [6, 7, 8, 9, 10], 9: [1], 10: [5]}, 99: {10: [6, 7]}, 8: {2: [5, 6, 7, 8]}, 97: {29: [4], 30: [1]}, 98: {5: [5, 6, 7]},
         11: {5: [0], 6: [0], 7: [0], 8: [0], 9: [0], 10: [1, 3]}, 12: {11: [2, 3, 6], 12: [1]}}.get(N, {})   # 101: 8 — «1397» ovozda 6 so'z, 9 — «(таркиби)», 10 — «(мамлакатлари)дан» ovozda o'qiladi; 90: «(Ўзингга)» ovozda o'qiladi, sahifada qavsda; qavsdagi (с.а.в.) — ovozda o'qiladi, sahifada qavsda: so'z ro'yxatiga kirmaydi; 97: «6-тил», «200 млн.дан» — ovozda ikki so'z, ekranda bitta

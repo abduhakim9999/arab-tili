@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head><script>/* github.io ko'rish manzili (tayyor/hammasi/; src/build/korish.sh har sahifa boshiga qo'yadi, 14.11.2026; docs/texnik.md 1).
+   Asosiy github.io natijalariga tegmaydi: localStorage va keshlar «korish:hammasi:» oldi bilan alohida;
+   server (window.Baza, /api, statistika) va service worker o'chiq — sinov sahifasi kabi («Синов саҳифасида уланмайди»).
+   09.12.2026 (foydalanuvchi: «aynan shu to'g'irlangan oyna ochiladigan qilsa», «so'ralmaydigan bo'laversin», «har kirganimda yo'riqnomam
+   chiqib kelyapti» → «Qil»): kirish kodi so'ralmaydi (tg.js KORISH + «kirish-ok» umumiy), yo'riqnomalar o'zi ochilmaydi («…-qol» belgisi
+   bo'lmasa «1» — ⓘ bilan ochiladi), dars sahifasida #tN — N-yorliq (1 Матн, 2 Луғат, 3 Машқ), #gN — N-gapga siljitadi (N — ma'lumotdagi gap
+   raqami: sinxron/N.json kaliti, so'z data-i «N-…»; chatlar «99/15» deb aytadigani). */
+(function () {
+  var P = 'korish:hammasi:', api = /\/api\/|vercel\.app/;
+  window.KORISH = 1;                                    /* ko'rish sahifasi: kirish talab qilinmaydi (tg.js Kirish) — server baribir o'chiq */
+  try {
+    var L = window.localStorage;
+    var UM = { 'fe-tour': 1, 'kirish-ok': 1 };          /* umumiy kalit: dars turi hamma ko'rish sahifasida bir marta chiqadi (15.11.2026); kirish kodi — eski tg.js li tarmoqda ham bir marta */
+    var pk = function (k) { return UM[k] ? k : P + k; };
+    var gv = function (k) { var v = L.getItem(pk(k)); return v === null && /-qol$/.test(k) ? '1' : v; };   /* yo'riqnoma o'zi ochilmaydi (09.12.2026) */
+    var ks = function () { var r = [], i, k; for (i = 0; i < L.length; i++) { k = L.key(i); if (k && k.indexOf(P) === 0) r.push(k.slice(P.length)); } return r; };
+    var S = {
+      getItem: function (k) { return gv(k); },
+      setItem: function (k, v) { L.setItem(pk(k), String(v)); },
+      removeItem: function (k) { L.removeItem(pk(k)); },
+      clear: function () { ks().forEach(function (k) { L.removeItem(P + k); }); },
+      key: function (i) { var a = ks(); return i < a.length ? a[i] : null; }
+    };
+    Object.defineProperty(S, 'length', { configurable: true, get: function () { return ks().length; } });
+    var X = new Proxy(S, {
+      get: function (t, k) { if (k in t) return t[k]; if (typeof k !== 'string') return undefined; var v = gv(k); return v === null ? undefined : v; },
+      set: function (t, k, v) { if (!(k in t)) t.setItem(k, v); return true; },
+      deleteProperty: function (t, k) { t.removeItem(k); return true; },
+      has: function (t, k) { return k in t || gv(k) !== null; },
+      ownKeys: function () { return ks(); },
+      getOwnPropertyDescriptor: function (t, k) { var v = L.getItem(P + k); return v === null ? undefined : { value: v, writable: true, enumerable: true, configurable: true }; }
+    });
+    Object.defineProperty(window, 'localStorage', { configurable: true, get: function () { return X; } });
+  } catch (e) {}
+  try {
+    if (window.caches) {
+      var C = window.caches, co = C.open.bind(C), ch = C.has.bind(C), cd = C['delete'].bind(C), ck = C.keys.bind(C);
+      C.open = function (n) { return co(P + n); };
+      C.has = function (n) { return ch(P + n); };
+      C['delete'] = function (n) { return cd(P + n); };
+      C.keys = function () { return ck().then(function (a) { return a.filter(function (n) { return n.indexOf(P) === 0; }).map(function (n) { return n.slice(P.length); }); }); };
+    }
+  } catch (e) {}
+  try { Object.defineProperty(window, 'Baza', { configurable: false, get: function () { return undefined; }, set: function () {} }); } catch (e) {}
+  try { if (navigator.serviceWorker) navigator.serviceWorker.register = function () { return Promise.reject(new Error('korish')); }; } catch (e) {}
+  try {
+    var of = window.fetch;
+    window.fetch = function (u) { var s = typeof u === 'string' ? u : (u && u.url) || String(u); return api.test(s) ? Promise.reject(new TypeError('korish: server yopiq')) : of.apply(this, arguments); };
+  } catch (e) {}
+  try { if (navigator.sendBeacon) { var sb = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = function (u, d) { return api.test(String(u)) ? false : sb(u, d); }; } } catch (e) {}
+  try { var xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { if (api.test(String(u))) arguments[1] = 'data:,'; return xo.apply(this, arguments); }; } catch (e) {}
+  /* havoladagi joy (09.12.2026): dars sahifasida #t2 — «Луғат» yorlig'i, #g15 — 15-gapga siljitadi (data-i «15-…»; ish.py --ochish «99.html#g15») */
+  try {
+    var hm = /^#(t[1-3]|g\d+)$/.exec(location.hash);
+    if (hm) addEventListener('load', function () {
+      var x = hm[1], n = +x.slice(1), i = 0;
+      if (x[0] === 't') { if (typeof window.tab === 'function') window.tab(n); return; }
+      (function bor() {
+        var e = document.querySelector('.ws span[data-i^="' + n + '-"]');
+        if (!e && ++i < 40) return setTimeout(bor, 150);
+        var r = e && (e.closest('.r1') || e);
+        if (r) { r.scrollIntoView({ block: 'center' }); r.style.transition = 'background .6s'; r.style.background = 'rgba(255,200,0,.25)'; setTimeout(function () { r.style.background = ''; }, 2500); }
+      })();
+    });
+  } catch (e) {}
+})();
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Йўриқнома</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="shell.css">
+<script src="tg.js" data-key="yoriqnoma" data-home="./"></script>
+<style>
+@font-face{font-family:"DarsNaskh";src:url(naskh.woff)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:560px;margin:0 auto;padding:12px 16px 40px}
+.top{display:flex;align-items:center;gap:10px;margin:4px 0 14px}
+.top a{width:40px;height:40px;border-radius:12px;background:var(--cd);border:1px solid var(--bd);color:var(--tx);text-decoration:none;font-size:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.top h1{font-size:22px;margin:0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.toc a{font-size:13.5px;color:var(--ac);text-decoration:none;border:1px solid var(--bd);background:var(--cd);border-radius:999px;padding:3px 10px}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:12px 14px;margin:0 0 12px;box-shadow:var(--sh)}
+.c h2{font-size:17px;margin:0 0 8px}
+.c ul{margin:0;padding:0;list-style:none}
+.c li{display:flex;gap:10px;align-items:baseline;padding:6px 0;border-top:1px dashed var(--bd)}
+.c li:first-child{border-top:0}
+.k{flex:0 0 96px;font-weight:700;font-size:14px}
+.k.b{display:inline-block;flex:0 0 auto;min-width:80px;text-align:center;border:1px solid var(--bd);border-radius:10px;padding:1px 8px;background:var(--bg)}
+.t{flex:1;font-size:14.5px}
+.ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;direction:rtl;font-weight:400}
+.ex{font-size:25px;line-height:2.1;text-align:center;direction:rtl;margin:4px 0 2px}
+.cap{font-size:13px;color:var(--mu);text-align:center;margin:0 0 6px}
+.m{color:var(--cm)}.o{color:var(--co)}.x{color:var(--cx)}.f{color:var(--cf)}.b{color:var(--cb)}.j{color:var(--cj)}.h{color:var(--ch)}.p{color:var(--tx)}
+/* tarkib3.js ranglari (o'sha qiymatlar): mafʼulun bih, boshqa mansub, majrur, jar harfi, nasb/jazm harfi, kana/inna */
+:root{--nb:#0c6a30;--nn:#2fae5a;--nz:#db2777;--nj:#0e93b5;--nh:#0a5a70;--nd:#5c3a06}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--nb:#4ddb84;--nn:#b5f0c9;--nj:#4fc6e3;--nh:#a5e6f5;--nd:#e6b866;--nz:#f472b6}}
+:root[data-theme="dark"]{--nb:#4ddb84;--nn:#b5f0c9;--nj:#4fc6e3;--nh:#a5e6f5;--nd:#e6b866;--nz:#f472b6}
+.nb{color:var(--nb)}.nj{color:var(--nj)}.nh{color:var(--nh)}.nz{color:var(--nz)}
+.rm{border:2px solid var(--cx);border-radius:9px;padding:0 7px;color:var(--nj)}
+.rg .k{flex:0 0 52px}.rg .lg{margin:0}.rg .ar{font-size:18px}
+.hid{border:1.5px dashed var(--cx);color:var(--cx);border-radius:7px;padding:0 5px;font-size:.72em}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:14px;margin:2px 0 6px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.gt{display:inline-block;font:700 12px system-ui;color:var(--ac);background:var(--tint);border-radius:999px;padding:3px 10px}
+.cs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:6px 0}
+.cs div{border:1px solid var(--bd);border-radius:10px;padding:0 10px 4px;text-align:center;font-size:13px;min-width:62px}
+.cs .ar{font-size:24px;display:block;line-height:1.6}
+.n{font-size:13.5px;color:var(--mu);margin:6px 0 0}
+/* кўрсатмалар (qollanma.js ўйнаткичи) */
+.qv{display:flex;align-items:center;gap:12px;width:100%;padding:9px 0;border:0;border-top:1px dashed var(--bd);background:none;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.qv i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ac);color:var(--bg);font-style:normal;font-size:14px;display:flex;align-items:center;justify-content:center;padding-left:3px}
+.qv b{display:block;font-size:15.5px}.qv small{font-size:13px;color:var(--mu)}
+#videolar[hidden]{display:none}
+/* KOMPYUTER (06.12.2026, foydalanuvchi: «Qilaver»; docs/texnik/24-kompyuter.md 24.2): keng oyna + sichqoncha yoki yotiq planshet — bo'limlar ikki ustunda (mundarija va sarlavha — butun en) */
+@media (min-width:1000px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (min-height:600px) and (pointer:coarse){.w{max-width:1100px;column-count:2;column-gap:20px}.w>.top,.w>.toc{column-span:all}.w>.c{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="./" id="orqa" aria-label="Орқага">‹</a><h1>Йўриқнома</h1></div>
+<div class="c" id="videolar" hidden><h2>🎬 Видеолар</h2>
+<p class="t" style="margin:0 0 6px">Ҳар бир бўлимнинг ўз видеоси бор — у ердаги ⓘ ни босинг. Ҳаммаси шу ерда ҳам.</p>
+<div id="vlr"></div>
+</div>
+<!-- 28.11.2026: «Баллар» — nimaga qancha ball (tg.js Ball.qoida, [data-bq]) -->
+<div class="c" id="ballar"><h2>⭐ Баллар</h2>
+<button class="qv" type="button" data-bq><i style="padding-left:0">★</i><span><b>Нимага қанча балл</b><small>Янги савол, такрор, бонуслар, олов</small></span></button>
+</div>
+<div class="c" id="korsatma"><h2>▶️ Кўрсатмалар</h2>
+<p class="t" style="margin:0 0 6px">Қаерни босиш кераклиги экраннинг ўзида кўрсатилади.</p>
+<button class="qv" data-qol="bosh"><i>▶</i><span><b>Бош саҳифа</b><small>Боблар, дарслар, «Боб якуни» ва китоб танлаш · 2 дақиқа</small></span></button>
+<button class="qv" data-qol="matn"><i>▶</i><span><b>Дарс матни</b><small>Тугмалар, овоз, Таркиб ранглари ва қоидалар · 2 дақиқа</small></span></button>
+<button class="qv" data-qol="dlug"><i>▶</i><span><b>Дарс луғати</b><small>Сўз шакллари, мисоллар, «билмайман» белгиси, қидирув · 1,5 дақиқа</small></span></button>
+<button class="qv" data-qol="esh"><i>▶</i><span><b>Эшитиш</b><small>Дарс танлаш, йўлаклар, тугмалар ва созламалар · 1,5 дақиқа</small></span></button>
+<button class="qv" data-qol="gram"><i>▶</i><span><b>Грамматика</b><small>Қидирув, «Сарф», «Эъроб аломатлари», «Соат» ва «Татбиқ» китоби · 2,5 дақиқа</small></span></button>
+<button class="qv" data-qol="yana"><i>▶</i><span><b>Яна</b><small>Аккаунт, тил, созламалар ва натижаларни сақлаш · 2 дақиқа</small></span></button>
+<button class="qv" data-qol="soz"><i>▶</i><span><b>Сўзлар ва поғоналар</b><small>Сўз қаердан келади, қандай кўтарилади · 1 дақиқа</small></span></button>
+<button class="qv" data-qol="takror"><i>▶</i><span><b>Такрорлаш</b><small>Сўзларни ҳар куни такрорлаш · 1 дақиқа</small></span></button>
+<button class="qv" data-qol="lugat"><i>▶</i><span><b>Луғат</b><small>Поғоналар ва белгилар · 1,5 дақиқа</small></span></button>
+<button class="qv" data-qol="erob"><i>▶</i><span><b>Эъроб</b><small>Дарс саволлари, уч бўлим ва «Боб якуни» · 2 дақиқа</small></span></button>
+</div>
+<div class="toc"><a href="#dars">Матн билан</a><a href="#tarkib">Таркиб ва ранглар</a><a href="#harakat">Ҳаракат ранглари</a><a href="#mashq">Эъроб</a><a href="#eshitish">Эшитиш</a><a href="#takror">Луғат</a></div>
+
+<div class="c" id="dars"><h2>📖 Матн билан</h2><ul>
+<li><span class="k">👆 босинг</span><span class="t">аудио шу сўздан бошланади</span></li>
+<li><span class="k">✋ босиб туринг</span><span class="t">сўз изоҳи: маъноси, таркиби, арабча эъроби</span></li>
+<li><span class="k">↔️ суринг</span><span class="t">шу ердан давом этади</span></li>
+<li><span class="k">🤏 икки бармоқ</span><span class="t">ҳарфлар катта-кичик бўлади</span></li>
+<li><span class="k b">Таржима</span><span class="t">ёпиқ бўлса ҳам, гапнинг таржимасини босиб кўриш мумкин</span></li>
+</ul></div>
+
+<!-- 23.12.2026: ranglar va belgilar hozirgi ko'rinish bo'yicha (docs/tarkib-korinishi.md 3–5, tarkib3.js LGT/sheet) — o'zgarsa shu yer ham yangilanadi -->
+<div class="c" id="tarkib"><h2>🎨 Таркиб ва ранглар</h2>
+<p class="t" style="margin:0 0 6px">«Таркиб» ёқилганда ҳар бир сўз <b>гапдаги вазифаси</b> рангида бўлади. Рангларнинг қисқа қатори матн тепасида туради: боссангиз, тўлиқ рўйхати очилади, ундан рангни боссангиз — матнда ўша сўзлар ёнади.</p>
+<ul class="rg">
+<li><span class="k">Раф</span><span class="t lg"><span><i class="dot" style="background:var(--cm)"></i>Мубтадо</span><span><i class="dot" style="background:var(--cx)"></i>Хабар</span><span><i class="dot" style="background:var(--co)"></i>Фоил</span></span></li>
+<li><span class="k">Насб</span><span class="t lg"><span><i class="dot" style="background:var(--nb)"></i>Мафъулун биҳ</span><span><i class="dot" style="background:var(--nn)"></i>Бошқа мансублар: зарф, ҳол, мафъулун мутлақ…</span></span></li>
+<li><span class="k">Жар</span><span class="t lg"><span><i class="dot" style="background:var(--nj)"></i>Мажрур, музофун илайҳ</span><span><i class="dot" style="background:var(--nh)"></i>Жар ҳарфи</span></span></li>
+<li><span class="k">Феъл</span><span class="t lg"><span><i class="dot" style="background:var(--cf)"></i>Феъл</span><span><i class="dot" style="background:var(--nd)"></i>Насб ва жазм ҳарфи</span><span><i class="dot" style="background:var(--nz)"></i><span class="ar">كَانَ</span>, <span class="ar">إِنَّ</span> ва сингиллари</span></span></li>
+</ul>
+<p class="n">Сифат, маътуф ва бадал — эргашган сўзи рангида. Кана ва иннанинг исми — мубтадо каби кўк, хабари — хабар каби қизил. Бошқа ҳарфлар рангсиз.</p>
+
+<div class="ex"><span class="p">وَ</span><span class="nz">كَانَتْ</span> <span class="nh">لِ</span><span class="nj">بَعْضِ</span> <span class="nj">الْقَبَائِلِ</span> <span class="m">لَهَجَاتٌ</span> <span class="m">خَاصَّةٌ</span> <span class="nh">بِ</span><span class="nj">هَا</span></div>
+<p class="cap">Битта сўзнинг бўлаклари ҳам ўз рангида: жар ҳарфи, исм, замир</p>
+<ul>
+<li><span class="k"><span class="ar" style="font-size:20px"><span class="f">أَنْزَلْ</span><span class="o">نَا</span><span class="nb">هُ</span></span></span><span class="t"><b>Қўшилган замир</b> — ўз вазифаси рангида: бу ерда аввал фоил (бинафша), кейин мафъулун биҳ (яшил).</span></li>
+<li><span class="k"><span class="ar rm" style="font-size:18px">فِي الْبَيْتِ</span></span><span class="t"><b>Рамка ва чизиқ</b> — сўзни боссангиз чиқади: бўлак рамкага олинади, чизиқ уни боғланган сўзига улайди, номи ҳам ёзилади. Яна боссангиз — ўчади.</span></li>
+<li><span class="k"><span class="ar hid" style="font-size:17px">كَائِنٌ</span></span><span class="t"><b>Пунктир рамка</b> — яширин (айтилмайдиган) сўз, ўз ўрнида.</span></li>
+<li><span class="k"><span class="gt">исмийя</span></span><span class="t"><b>Гап тури</b> — исмийя ёки феълийя.</span></li>
+<li><span class="k">Қоидалар</span><span class="t">гап остидаги қатор: боссангиз, шу гапдаги қоидалар рўйхати очилади.</span></li>
+<li><span class="k b">Таржима</span><span class="t">«Таркиб» билан бирга ёқилса — ҳар сўз остида маъноси, гап тагида «Синхрон»: гап бўлакма-бўлак таржима қилинади (ҳозирча айрим дарсларда).</span></li>
+</ul>
+</div>
+
+<div class="c" id="harakat"><h2>🔤 Ҳаракат (эъроб) ранглари</h2>
+<p class="t" style="margin:0">Сўз изоҳида ва «Эъроб»да сўз охири ҳолатига қараб бўялади. Ҳар ҳолат — доим шу ҳолатда келадиган вазифа ранги:</p>
+<div class="cs">
+<div class="o"><span class="ar">ـُ</span>раф · фоил</div>
+<div class="b"><span class="ar">ـَ</span>насб · мафъул</div>
+<div class="j"><span class="ar">ـِ</span>жар · мажрур</div>
+<div class="f"><span class="ar">ـْ</span>жазм · феъл</div>
+</div>
+<p class="n">Мабний сўз охири бўялмайди.</p>
+</div>
+
+<!-- 30.11.2026: dars «Эъроб»i — bo'limli yo'l (savol.js kirishli dars, docs/texnik/23-savollar.md «Zanjir, qism va kirishlar»; «Боб якуни» — yol.html yak…) -->
+<div class="c" id="mashq"><h2>✅ Эъроб</h2>
+<p class="t" style="margin:0 0 6px">Дарснинг грамматика саволлари. Уч бўлим кетма-кет келади, тепадаги чизиқ уч рангда тўлиб боради.</p><ul>
+<li><span class="k b">Асосий</span><span class="t">дарснинг янги мавзуси. Ҳаммасини ечсангиз — «Асосий тугади ✓»: дарс ўтилади, сўзлари «Луғат»га тушади</span></li>
+<li><span class="k">Мустаҳкамлаш</span><span class="t">сабаб ва боғланиш</span></li>
+<li><span class="k">Чуқур</span><span class="t">нозик жойлар ва такрор</span></li>
+<li><span class="k">Изоҳ</span><span class="t">ҳар жавобдан кейин сабаби ёзилади; «Изоҳ»ни боссангиз — сўзнинг тўлиқ эъроби. Ўқиб бўлгач, «Кейинги»ни босинг</span></li>
+<li><span class="k">Хато</span><span class="t">«Асосий»даги хато савол «Мустаҳкамлаш»дан олдин яна сўралади, то тўғри топгунингизча; бошқа бўлимлардагиси — охирида</span></li>
+<li><span class="k">✕</span><span class="t">истаган жойда чиқасиз. Қайта кирсангиз — «Давом этиш» ёки «Бошидан бошлаш»</span></li>
+<li><span class="k b">Боб якуни</span><span class="t">бобнинг ҳамма дарслари ўтилгач очилади: бобдаги ҳамма саволлар аралаш, 80% — қабул. Дарсларда хато қолган бўлса, аввал «Хатолар устида ишлаш»да уларни тўғри топасиз</span></li>
+</ul></div>
+
+<div class="c" id="eshitish"><h2>🎧 Эшитиш</h2><ul>
+<li><span class="k">Қулфда</span><span class="t">телефон қулфланса ҳам эшитиш давом этади</span></li>
+<li><span class="k b">Таркиб</span><span class="t">гап, кейин ҳар сўзнинг арабча эъроби айтилади; экранда остида ўзбекча таркиби</span></li>
+</ul></div>
+
+<!-- Такрорлаш: so'z yo'li (23.11.2026; takror.js SOZ — bildi 3, kutish 7, kutish2 21 — bilan bir xil bo'lishi kerak) -->
+<div class="c" id="takror"><h2>📒 Луғат ва такрорлаш</h2>
+<p class="t" style="margin:0 0 6px">Ҳар сўз тўрт ҳолатдан бирида бўлади: <b>билмайман</b>, <b>ўрганяпман</b>, <b>биламан</b>, <b>мустаҳкам</b>. Хатосиз ишласангиз, сўз тахминан 1 ойда мустаҳкам бўлади.</p><ul>
+<li><span class="k">Луғат</span><span class="t">пастдаги «Луғат» тугмаси: бугунги машқ, статистика ва «Барча сўзлар»</span></li>
+<li><span class="k">Барча сўзлар</span><span class="t">ўтилган дарслар сўзлари шу ерда — ҳар бири қайси поғонада экани кўринади. Статистикадаги поғонани боссангиз ҳам очилади</span></li>
+<li><span class="k">Бугунги машқ</span><span class="t">«Луғат» → «Бошлаш»: бугун керакли сўзлар шу тартибда келади — мустаҳкамга чиқадиганлар, «биламан» текшируви, ўрганяпман, янги сўзлар. Кунлик чегара йўқ: дарс ўтилган куни унинг ҳамма янги сўзи шу ерга тушади</span></li>
+<li><span class="k">Ўрганяпман</span><span class="t">уч чизиқ — сўзни биринчи уринишда тўғри топган ҳар кунингизда биттаси сариқ бўлиб тўлади. Кунлар кетма-кет бўлиши шарт эмас</span></li>
+<li><span class="k b">Биламан</span><span class="t">сўзни 3 хил кунда тўғри топсангиз (ёки «✓ Биламан» тугмасини боссангиз) — «биламан». У «Бугунги машқ»да икки марта, икки хил йўл билан текширилади: 7 кундан кейин — арабчасига қараб маъносини топасиз, яна 21 кундан кейин — маъносига қараб арабчасини ҳарфлардан йиғасиз</span></li>
+<li><span class="k b">Мустаҳкам</span><span class="t">иккала текширувда ҳам тўғри топсангиз — мустаҳкам; бошқа сўралмайди</span></li>
+<li><span class="k">Хато жавоб</span><span class="t">хато вариант ёки «Билмадим» тугмаси: чизиқлар бўшайди, сўз «ўрганяпман»да қолади ва ўша куни яна сўралади («қайта» — бу такрор: чизиқ ва балл эртаси, биринчи уринишда топсангиз берилади). «Биламан» сўз «ўрганяпман»га тушади, икки чизиғи тўла қолади — эртасига тўғри топсангиз, яна «биламан»</span></li>
+<li><span class="k">🔖 Билмайман</span><span class="t">тугма боссангиз, сўз «билмайман»га тушади ва йўлни бошидан ўтади (мустаҳкам сўз ҳам). «Билмайман»га фақат шу белги билан тушади</span></li>
+<li><span class="k">Қийин</span><span class="t">4 марта хато қилинган сўзнинг бўш чизиқлари қизғиш бўлади ва у «Билмаганларим» тепасида туради — унга кўпроқ эътибор беринг</span></li>
+<li><span class="k">Карта</span><span class="t">сўзни кўриб, жавобини аввал ичингизда эслайсиз, кейин пастдаги вариантлардан бирини танлайсиз; билмасангиз — «Билмадим». Жавобдан кейин карта ўзи ағдарилади: орқасида — сўзнинг ва гапнинг таржимаси; боссангиз, яна ағдарилади. «Биламан» текширувида вариантлар 6 та. Охирги текширувда («Мустаҳкамга чиқади») вариант йўқ: арабчасини аралаш ҳарфлардан йиғасиз (ҳаракатсиз; адашсангиз ⌫ билан қайтарасиз) ва «Текшириш»ни босасиз</span></li>
+<li><span class="k">Шакллар</span><span class="t">кўплиги, муаннаси, феълнинг мозий–музорий–масдари картада бирга кўрсатилади — фақат кўриш учун, сўралмайди</span></li>
+<li><span class="k">Турлар</span><span class="t">сўзлар уч қисм: исм, феъл, ҳарф (олмошлар — исм). «Барча сўзлар»да тур тугмасини боссангиз, фақат шу тур кўринади; поғонани боссангиз — фақат шу поғонадаги сўзлар</span></li>
+<li><span class="k">Гуруҳ</span><span class="t">машғулот тепасида — қайси гуруҳ кетаётгани ва ундан нечтаси бажарилгани</span></li>
+</ul></div>
+</div>
+<script>
+/* sinov nusxasida orqaga — sinovdagi «Яна» sahifasiga */
+if (/\/sinov-[^\/]*$/.test(location.pathname)) document.getElementById('orqa').href = 'sinov-yana.html';
+/* кўрсатмалар: [data-qol] — йўриқнома ўйнаткичи (qollanma.js; docs/texnik.md 20) */
+document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-qol]'); if (b && window.Qollanma) Qollanma.och(b.getAttribute('data-qol')); });
+/* видеолар (26.11.2026; tg.js Vid — har bo'limdagi ⓘ videolari bitta ro'yxatda; bosilsa [data-vid] — tg.js o'zi ochadi) */
+(function () {
+  if (!window.Vid) return;
+  var h = '';
+  for (var k in Vid.R) if (Vid.bor(k)) { var x = Vid.R[k]; h += '<button class="qv" data-vid="' + k + '"><i>▶</i><span><b>' + x.nom + '</b><small>' + x.iz + ' · ' + x.v + '</small></span></button>'; }
+  if (h) { document.getElementById('vlr').innerHTML = h; document.getElementById('videolar').hidden = false; }
+})();
+</script>
+<script src="qollanma.js" defer></script>
+</body>
+</html>

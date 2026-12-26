@@ -7,7 +7,7 @@ Oxirgi joylash: v424 · 25.12.2026 20:34 · tayyor 4c08ebd1781498570e406195039e4
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| dagi-tarjima | ishda | 26.12.2026 08:20 | 103 sarlavha «-даги» + tarjima qoidasi | 103.html | — |
+| dagi-tarjima | ishda | 26.12.2026 08:20 | 103 sarlavha «-даги» + tarjima qoidasi | 103.html | ochish: 103.html#g1 |
 | 86-dars | joylandi v424 | 25.12.2026 20:34 | 86-dars | 86.html, tinglash.html, index.html, yol.html, data/ | — |
 | 88-dars | joylandi v424 | 25.12.2026 20:34 | 88-dars | 88.html, tinglash.html, index.html, data/ | ochish: 88.html |
 | 89-dars | joylandi v424 | 25.12.2026 20:34 | 89-dars | 89.html, tinglash.html, index.html, data/ | ochish: 89.html |

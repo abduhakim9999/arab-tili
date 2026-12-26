@@ -67,3 +67,12 @@ Bo'laklash qoidasi:
   - olmosh + ko'makchi — ko'makchi alohida so'z, orada bo'sh joy: «{у>} {туфайли<}» (بِهِ — «у туфайли»; 18.12.2026, 101/9 «утуфайли» xatosi). Qavsli qismlar orasida bo'sh joysiz faqat qo'shimcha turadi («{улар>}{да<}» — «уларда»); tekshiruv — `oyna_pilla_tekshir.py` (bo'sh joysiz ulangan qism qo'shimchalar ro'yxatida bo'lmasa — XATO).
 - Tekshiruv: `python3 src/build/imlo_tekshir.py` (`sinxron_tekshir.py` ichida ham; «joyla»da majburiy — `docs/texnik/09-tekshirish.md`). Yangi shunday xato turi topilsa — qoidasi shu ro'yxatga va `imlo_tekshir.py` `QOIDALAR` ga qo'shiladi.
 - 09.12.2026 tuzatilgani: 99-dars 13-gap «шу{дан}» → «шун{дан}» (`src/build/sinxron/99.json`, `99.html`). Butun repo tekshirildi — boshqa joyda bu xatolar yo'q (kitob matni `src/manba` va `scratchpad` dagi 3 ta «…қга/…кга» — kitob nusxasi va qoralama, o'quvchiga chiqmaydi, tegilmadi).
+
+## 6. Otga bog'langan payt / joy so'zi — «-даги», fe'lga bog'langani — «-да» (26.12.2026, foydalanuvchi, 103-dars sarlavhasi skrinshoti: «Dagi so'zi qo'shilmasa o'zbekchada ma'no yaxshi chiqmaydi deyishyapti» → «Bu kabilarga e'tibor berish kerakmi» → «Ha yaxshilaylik»)
+- Arabchada payt / joy so'zi (zarf, jar-majrur) otdan keyin qo'shimchasiz keladi; o'zbekchada u **nimaga bog'langaniga** qarab yoziladi:
+  - fe'lga (yoki fe'ldan yasalgan so'zga) bog'langan — «-да»: «Қадимда одамлар пиёда юришган», «вақтни боғда ўтказиш»;
+  - otni aniqlagan (qaysi?) — «-даги» yoki sifat «-ги»: «қадимдаги таълим», «оиладаги муаммолар», «қадимги даврлар».
+- Eng ko'p uchraydigan joy — **sarlavha va fe'lsiz birikma**: «وَسَائِلُ النَّقْلِ وَالِاتِّصَالِ قَدِيماً وَحَدِيثاً» — «Қадимдаги ва ҳозирдаги транспорт ва алоқа воситалари» («Қадимда ва ҳозирда …» emas). Bir xil qolipdagi sarlavhalar bir xil tarjima qilinadi (81, 87, 103).
+- «орасида», «ҳузурида», «ташқарида» kabi o'zi tugal sarlavha («Қишлоқ билан шаҳар орасида», «Врач ҳузурида») shundayligicha qoladi — undan keyin ot yo'q.
+- Bu «Маъноси», ovoz va lug'at misoliga tegishli. Tahlil va so'zma-so'z ma'no («қадимда», «қадим замонда») o'zgarmaydi — u arabcha so'zning o'z ma'nosi.
+- 26.12.2026 tekshiruvi: hamma darslarning «Маъноси» (886 qator), «Синхрон» bo'laklari va lug'at misollari ko'rildi — xato faqat 103-dars sarlavhasida edi, tuzatildi.

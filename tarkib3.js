@@ -149,6 +149,25 @@
     '#sb .zo-uz .zn{margin-top:10px;font-size:14px;line-height:1.55;color:var(--mu)}' +
     '#sb .zo-uz .ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif}' +
     '#sb .hk .t3vz{color:var(--tx)}' +
+    /* ixcham oyna (27.12.2026): gapning o'zi tepada bir qatorda, «Билмайман» yuqori burchakda, qisqa arabcha e'rob o'zbekchasi yonida */
+    '#sb.zk .zg{margin:35px 0 0;padding:3px 0;border-radius:10px;background:var(--bg);overflow:hidden;white-space:nowrap;direction:rtl;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:21px;line-height:1.75;color:var(--mu);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}' +
+    '#sb.zk .zg.zgq{text-align:center}' +
+    /* qatordan kitobga (27.12.2026): yorliq bosilsa — qisqa qoida shu yerda, tugmasi — to'lig'iga («Сарф», «Татбиқ», «Эъроб аломатлари») */
+    '#sb .zo-uz .zs.lk{cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:10px}#sb .zo-uz .zs.lk .l{color:var(--ac);font-weight:700;white-space:nowrap}#sb.zk .zo-uz .zs{grid-template-columns:22px 78px 1fr;gap:0 7px}#sb.zk .zo-uz .zs .l{font-size:13px}#sb .zo-uz .zs.lk .l::after{content:" ›"}' +
+    '#sb .zo-uz .zs.lk.on .l::after{content:" ⌄"}#sb .zo-uz .zs.lk.on i{background:var(--ac);color:var(--cd)}' +
+    '#sb .zo-uz .zk-k{margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:var(--cd);border:1.5px solid var(--ac);font-size:14.5px;line-height:1.55}#sb .zk-k .kt small{color:var(--mu);font-weight:600;font-size:13px;margin-left:8px}#sb .zk-k .kz{text-align:center;font-size:23px}' +
+    '#sb .zk-k .kt{font-weight:800;font-size:15px;margin-bottom:3px}#sb .zk-k .ar{font-size:19px;line-height:1.5}' +
+    '#sb .zk-k .ks{display:flex;flex-direction:row-reverse;justify-content:space-around;gap:6px;margin:6px 0;text-align:center}#sb .zk-k .ks .ar{display:block;font-size:25px;line-height:1.5}#sb .zk-k .ks small{color:var(--mu);font-size:12px}' +
+    '#sb .zk-k .km{display:inline-block;margin-top:4px;color:var(--ac);font-weight:700;cursor:pointer}#sb .zk-k ul{margin:4px 0 0;padding:0;list-style:none}#sb .zk-k li{padding:6px 0;border-top:1px dashed var(--bd)}' +
+    '#sb .zk-k .kb{display:block;margin-top:9px;padding:9px 12px;border-radius:10px;background:var(--ac);color:var(--cd);font-weight:700;font-size:14.5px;text-align:center;text-decoration:none}' +
+    '#sb.zk .zg span{display:inline-block;padding:0 4px}#sb.zk .zg span.zga{color:var(--tx);background:var(--cd);border-radius:8px;box-shadow:0 0 0 1.5px var(--ac);padding:0 8px;margin:0 3px}' +
+    '#sb.zk .zg span.zga.zgh{box-shadow:none;outline:1.6px dashed var(--mu);outline-offset:-1px}' +
+    'html.kd #sb.zk .zg{display:none}' +
+    '#sb.zk .zo-mid .big:has(b.t3hz){padding-bottom:14px}' +
+    '#sb.zk .zg+.zo-hd{margin-top:8px}html.kd #sb.zk .zg+.zo-hd{margin-top:36px}' +
+    '#sb.zk .zo-bm{position:absolute;top:10px;right:12px;margin:0;height:36px;padding:0 12px;font-size:13.5px;gap:6px}#sb.zk .zo-bm svg{width:16px;height:16px}' +
+    '#sb.zk .zo-uz .zs .v{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:10px}#sb.zk .zo-uz .zs .a2{margin-left:auto}' +
+    '#sb.zk .zo-uz .zs .ng{flex:0 0 100%;color:var(--mu);font-size:12px;letter-spacing:-.15px;line-height:1.4}' +
     /* mahzuf so'z oynasi (09.12.2026): sarlavhadagi so'z uzuq ramkada, «маҳзуф» yorlig'i */
     '#sb .zo-mid .big b.t3hz{display:inline-block;border:1.6px dashed var(--mu);border-radius:12px;padding:0 12px}' +
     '#sb .hk .t3hzt{color:var(--mu);font-weight:600}' +
@@ -1326,15 +1345,123 @@
     var mi = w.rows[w.mi], vz = mi ? cap(seg0(mi.u)) : '';
     return { vz: vz, parts: parts, b: B, n: N };
   }
-  function ztH(Z) {
+  /* Raf qilingan muzori: sababi (10-darsdagi ibora) — nasb / jazm / jarda «X сабаб …» yozuvning o'zida bor, rafda yo'q edi (27.12.2026) */
+function rafM() { return tl('уни насб ёки жазм қилувчи сўз йўқ', 'нет слова, ставящего его в насб или джазм') }
+  function rafS(p, q) { return q[0] == 'Ҳукми' && /^раф қилинган/.test(q[1]) && p.s[0] && /музорий феъли/.test(p.s[0][1]) }
+  /* --- qator → kitob (27.12.2026; foydalanuvchi: «sarfga tegishli joyini sarf kitobga, nahvga tegishli joyini nahv kitobga yo'naltiradigan bo'lsa-chi»,
+     «to'liqroq ma'lumot bo'lishini xohlayapman») --- yorlig'i yashil «›» qator bosilsa: qisqasi shu yerda, tugmasi — to'lig'iga.
+     Ma'lumot: qoida — sahifadagi QT; fe'l shakllari, bobi, «Сарф» manzili va tayyor «Татбиқ» darslari — data/soz-kitob.json (src/build/mavzu_hisob.py). */
+  var RUS = /\/ru\d+\.html$/.test(location.pathname), DRS = ((location.pathname.match(/(?:^|\/)(?:ru)?(\d+)\.html$/) || [])[1]) || '', SK = null, KRT = [];
+  function tl(u, r) { return RUS ? '\u2063' + r + '\u2063' : u }   /* U+2063 — ru.js o'girmaydi */
+  fetch('data/soz-kitob.json').then(function (x) { return x.json() }).then(function (j) {
+    SK = j; var sh = document.getElementById('sh'), e = window.OPK;   /* ma'lumot kelguncha ochilgan oyna */
+    if (sh && sh.classList.contains('on') && e && !e.classList.contains('t3h') && !document.querySelector('#sb .zs.lk.on')) qatorlar(e.getAttribute('data-i'));
+  }).catch(function () { });
+  if (RUS) { var rc = document.createElement('style'); rc.textContent = '#sb.zk .zo-uz .zs{grid-template-columns:22px 92px 1fr!important}'; document.head.appendChild(rc) }   /* «Положение ›» sig'sin */
+  var BOBN = { 1: 'ضَرَبَ – يَضْرِبُ', 2: 'نَصَرَ – يَنْصُرُ', 3: 'فَتَحَ – يَفْتَحُ', 4: 'سَمِعَ – يَسْمَعُ', 5: 'حَسِبَ – يَحْسِبُ', 6: 'كَرُمَ – يَكْرُمُ',
+    'Ифъол': 'بَابُ الْإِفْعَالِ', 'Тафъил': 'بَابُ التَّفْعِيلِ', 'Муфоъала': 'بَابُ الْمُفَاعَلَةِ', 'Инфиъол': 'بَابُ الِانْفِعَالِ', 'Ифтиъол': 'بَابُ الِافْتِعَالِ', 'Тафаъъул': 'بَابُ التَّفَعُّلِ', 'Тафоъул': 'بَابُ التَّفَاعُلِ', 'Истифъол': 'بَابُ الِاسْتِفْعَالِ', 'Фаълала': 'بَابُ الْفَعْلَلَةِ' };
+  var VK = [[/^(музоф бўлиб )?маҳзуф мубтадо/, 'MUBXAB'], [/нинг (иккинчи )?(исми|хабари)/, 0], [/ноиби фоил/, 'NAIB'], [/маътуф/, 'ATF'], [/мафъулун мутлақ/, 'MUTLAQ'], [/зарф/, 'ZARF'], [/мафъулун биҳ/, 'MAFUL'], [/музофун илайҳ/, 'IDAFA'],
+    [/мубтадо|хабар/, 'MUBXAB'], [/фоил/, 'FAIL'], [/мажрур/, 'JARR'], [/сифат/, 'SIFAT'], [/бадал/, 'BADAL'], [/ҳол/, 'HAL'], [/тамйиз/, 'TAMYIZ'], [/мунодо/, 'NIDA'], [/таъкид/, 'TAKID']];
+  var TK = [[/бошлаш феъли/, 'SHURU'], [/ноқис/, 'KANA'], [/таъкид, насб ва масдар/, 'ANNA'], [/таъкид ва насб/, 'INNA'], [/шарт ҳарфи/, 'SHART'], [/вовул ҳол/, 'WAWHAL'], [/жар ҳарфи/, 'JARR'], [/атф ҳарфи/, 'ATF'], [/фасл/, 'FASL'], [/мунфасил замир/, 'DAMIR'], [/муттасил замир|мустатир замир/, 'PRON'], [/исм ишора/, 'ISHARA'], [/истифҳом/, 'ISTIF'],
+    [/мавсул/, 'MAWSUL'], [/наҳий ҳарфи/, 'NAHY'], [/жазм ҳарфи/, 'JAZM'], [/насб ва масдар/, 'NASB'], [/истиқбол/, 'SIN'], [/нидо ҳарфи/, 'NIDA'], [/зоида/, 'ZAID'], [/истидрок ва насб/, 'LAKINNA'], [/таҳқиқ|тақлил/, 'QAD'], [/виқоя/, 'WIQ']];
+  var NSX = [[/^(ليس|لست|لسن|لسنا)/, 'LAYSA'], [/^لكن/, 'LAKINNA'], [/^لعل/, 'LAALLA'], [/^لا$/, 'LANAFI'], [/^ان$/, 'INNA'],
+    [/^[وف]?(كان|كن|يكون|يكن|تكون|تكن|اكون|اكن|نكون|نكن|كون|اصبح|يصبح|تصبح|صار|يصير|تصير|ظل|يظل|تظل|بات|يبيت|امسى|يمسي|اضحى|عاد|زال|يزال|تزال|دام|ليس)/, 'KANA'], [/^(اخذ|بدا|جعل|شرع|طفق)/, 'SHURU']];
+  function topK(a, s) {
+    for (var i = 0; i < a.length; i++) if (a[i][0].test(s)) {
+      if (a[i][1]) return a[i][1];
+      var b = bare((s.match(/[\u0600-\u06FF]+/) || [''])[0]);   /* «X нинг исми / хабари» — nosixning o'ziga qarab */
+      for (var j = 0; j < NSX.length; j++) if (NSX[j][0].test(b)) return NSX[j][1];
+      return 'MUBXAB';
+    }
+    return '';
+  }
+  function qB(s) { return arw(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>') }
+  var AL = {
+    'раф': ['R', 'Асли — **замма**. Ўрнига: таснияда ا, жам музаккар солим ва беш исмда و, афъоли хамсада ن сақланади.', 'Основной признак — **дамма**. Вместо неё: в двойственном числе ا, в целом мн. ч. муж. рода и в пяти именах و, в пяти глаголах сохраняется ن.', 'Раф', 'раф\''],
+    'насб': ['N', 'Асли — **фатҳа**. Ўрнига: тасния ва жам музаккар солимда ي, жам муаннас солимда касра, беш исмда ا, афъоли хамсада ن тушади.', 'Основной признак — **фатха**. Вместо неё: в двойственном и целом мн. ч. муж. рода ي, в целом мн. ч. жен. рода касра, в пяти именах ا, в пяти глаголах ن опускается.', 'Насб', 'насба'],
+    'жар': ['J', 'Асли — **касра**. Ўрнига: тасния, жам музаккар солим ва беш исмда ي, ғайри мунсарифда фатҳа.', 'Основной признак — **касра**. Вместо неё: в двойственном, целом мн. ч. муж. рода и в пяти именах ي, в гайр мунсариф фатха.', 'Жар', 'джарра'],
+    'жазм': ['Z', 'Асли — **сукун**. Ўрнига: охиридаги иллат ҳарфи ёки афъоли хамсадаги ن тушади.', 'Основной признак — **сукун**. Вместо него: опускается слабая буква в конце или ن в пяти глаголах.', 'Жазм', 'джазма']
+  };
+  /* alomat matni → nahv.html dagi qator kaliti */
+  function alK(v) {
+    v = v.replace(/\([^)]*\)/g, ' ');
+    if (/^[^,;]*(ҳазф|туш)/.test(v)) return 'hazf'; if (/^(нун|ن)/.test(v.trim())) return 'nun';
+    v = v.split(/[,;—]/)[0]; var ub = v.match(/(?:ўринбосар|ўрнига(?: келган)?)\s+(.+)/); if (ub) v = ub[1];   /* «касрага ўринбосар фатҳа» — фатҳа */
+    var m = /замма|дамма/.test(v) ? 'zamma' : /фатҳа|фатха/.test(v) ? 'fatha' : /касра/.test(v) ? 'kasra' : /сукун/.test(v) ? 'sukun' : '';
+    return m || ({ 'و': 'vov', 'ي': 'yo', 'ا': 'alif', 'ن': 'nun' })[(v.match(/[ويان](?![\u0600-\u06FF])/) || [])[0]] || '';
+  }
+  function alH(p) {
+    var h = ((p.s.filter(function (z) { return z[0] == 'Ҳукми' })[0] || [])[1] || '').match(/(раф|насб|жар|жазм) қилинган/), a = (p.s.filter(function (z) { return z[0] == 'Аломати' })[0] || [])[1] || '';
+    return h ? { t: h[1], u: AL[h[1]][0] + (alK(a) ? ':' + alK(a) : '') } : null;
+  }
+  function felK(k) {
+    var F = SK && DRS && SK.d[DRS] && SK.f[SK.d[DRS][k]]; if (!F) return '';
+    var bn = /^\d$/.test(F[4]) ? tl(F[4] + '-боб', F[4] + '-й баб') : tl(F[4] + ' боби', 'Баб'), ms = F[3].split('،')[0];
+    return '<div class="kt">' + bn + ' <span class="ar">' + BOBN[F[4]] + '</span>' + (F[5] ? '<small>' + tl(F[5], '') + '</small>' : '') + '</div><div class="ks">' +
+      [[tl('Мозий', 'Мады'), F[0]], [tl('Музорий', 'Мудари\''), F[1]], [tl('Амр', 'Амр'), F[2]], [tl('Масдар', 'Масдар'), ms]].filter(function (y) { return y[1] }).map(function (y) { return '<span><span class="ar">' + esc(y[1]) + '</span><small>' + y[0] + '</small></span>' }).join('') + '</div>' +
+      (F[4] == '1' && /^و/.test(F[0]) && !/^.[\u064B-\u0652]*و/.test(F[1]) ? '<div>' + arw(tl('Музорийда аввалидаги و тушади:', 'В мудари\' начальная و выпадает:')) + '</div><div class="ar kz" dir="rtl">' + F[1].charAt(0) + '\u064E' + 'و\u0652' + F[1].slice(2) + ' ← ' + F[1] + '</div>' : '') +
+      (F[6] && !RUS ? '<a class="kb" href="sarf.html#' + F[6] + '">Сарф: тўлиқ тусланиши ›</a>' : '');   /* «Сарф», «Татбиқ» ruschasi yo'q */
+  }
+  function krt(p, q, k) {
+    var L = q[0], v = q[1], fe = /феъли/.test((p.s[0] || [])[1] || ''), c = '';
+    if (L == 'Тури' && /феъли/.test(v) && !/ноқис/.test(v)) return k ? felK(k) : '';
+    if (L == 'Тури') c = topK(TK, v); else if (L == 'Вазифаси') c = topK(VK, v);
+    else if (L == 'Ҳукми' && fe) c = /^раф/.test(v) ? 'MUDRAF' : /насб/.test(v) ? 'NASB' : /жазм/.test(v) ? (/наҳ[ий]/.test(v) ? 'NAHY' : 'JAZM') : '';
+    else if (L == 'Аломати') { var h = alH(p); if (!h) return ''; var A = AL[h.t]; return '<div class="kt">' + tl(A[3] + ' аломатлари', 'Признаки ' + A[4]) + '</div><div>' + (RUS ? '\u2063' : '') + qB(A[RUS ? 2 : 1]) + '</div><a class="kb" href="nahv.html#' + h.u + '">' + tl('Эъроб аломатлари жадвали ›', 'Таблица признаков и\'раба ›') + '</a>' }
+    if (c && window.QT && !QT[c]) c = ({ INNA: 'ANNA', ANNA: 'INNA', JAZM: 'LAMJ' })[c] || c;
+    var T = c && window.QT && QT[c]; if (!T) return '';
+    return '<div class="kt">' + arw(NM[c] || T[0]) + '</div><div>' + qB(T[1][0]) + '</div>' + (T[1].length > 1 ? '<span class="km" role="button">Батафсил ▾</span><ul hidden>' + T[1].slice(1).map(function (z) { return '<li>' + qB(z) + '</li>' }).join('') + '</ul>' : '') +
+      (SK && SK.k[c] && !RUS ? '<a class="kb" href="qoidalar.html#d' + SK.k[c] + '">«Татбиқ» китоби: ' + SK.k[c] + '-дарс ›</a>' : '');
+  }
+  /* karta faqat bosilganda DOM ga qo'yiladi (yashirin matn «.tk» ni o'qiydigan kodni chalg'itmasin) */
+  document.addEventListener('click', function (ev) {
+    var t = ev.target; if (!t.closest || !t.closest('#sb')) return;
+    var km = t.closest('.zk-k .km'); if (km) { var u = km.nextElementSibling; u.hidden = !u.hidden; km.textContent = u.hidden ? 'Батафсил ▾' : 'Йиғиш ▴'; return }
+    if (t.closest('.zk-k .kb')) { var e = window.OPK; if (e && e.getAttribute('data-i')) try { sessionStorage.setItem('zk-qayt', JSON.stringify({ p: location.pathname, k: e.getAttribute('data-i'), t: Date.now(), r: tartib() ? 1 : 0 })) } catch (x) { } return }
+    var z = t.closest('.zs.lk'); if (!z) return; var on = z.classList.contains('on');
+    [].forEach.call(document.querySelectorAll('#sb .zk-k'), function (y) { y.previousElementSibling.classList.remove('on'); y.previousElementSibling.setAttribute('aria-expanded', 'false'); y.remove() });
+    if (on) return;
+    z.classList.add('on'); z.setAttribute('aria-expanded', 'true');
+    var d = document.createElement('div'); d.className = 'zk-k'; d.innerHTML = KRT[+z.getAttribute('data-q')] || ''; z.insertAdjacentElement('afterend', d);
+    requestAnimationFrame(function () { var sb = document.getElementById('sb'), a = d.getBoundingClientRect().bottom - sb.getBoundingClientRect().bottom + 14; if (a > 0) sb.scrollBy({ top: Math.min(a, z.getBoundingClientRect().top - sb.getBoundingClientRect().top - 8), behavior: 'smooth' }) });
+  });
+  /* kitobdan qaytganda — o'sha so'zning oynasi */
+  addEventListener('pageshow', function (ev) {
+    var q = null; try { q = JSON.parse(sessionStorage.getItem('zk-qayt') || 'null'); sessionStorage.removeItem('zk-qayt') } catch (x) { }
+    if (!q || q.p != location.pathname || ev.persisted || Date.now() - q.t > 36e5) return;
+    var nv = (performance.getEntriesByType && performance.getEntriesByType('navigation')[0] || {}).type;
+    if (nv != 'back_forward' && !/\/(sarf|nahv|qoidalar)\.html/.test(document.referrer)) return;
+    setTimeout(function () {
+      if (q.r && !tartib() && typeof window.bol == 'function') window.bol();
+      setTimeout(function () { var e = tx.querySelector('.ws span[data-i="' + q.k + '"]'); if (!e) return; e.scrollIntoView({ block: 'center' }); window.op(e) }, 350);
+    }, 400);
+  });
+  function ztH(Z, soz, k) {
+    KRT = [];
     var m = Z.parts.length > 1, o = '';
     Z.parts.forEach(function (p, i) {
-      o += '<div class="zp' + (i ? '' : ' z1') + '">' + (m ? '<div class="zph"><span class="ar" style="color:var(' + (p.c == 'cz' ? '--nz' : LGV[p.c] || '--tx') + ')">' + esc(p.a) + '</span></div>' : '') +
-        p.s.map(function (q, n) { return '<div class="zs"><i>' + (n + 1) + '</i><span class="l">' + q[0] + '</span><span class="v">' + arw(q[1]) + (q[2] ? '<span class="a2">' + esc(q[2]) + '</span>' : '') + '</span></div>' }).join('') + '</div>';
+      o += '<div class="zp' + (i ? '' : ' z1') + '">' + (m && !(i == 0 && soz && bare(p.a) == bare(soz)) ? '<div class="zph"><span class="ar" style="color:var(' + (p.c == 'cz' ? '--nz' : LGV[p.c] || '--tx') + ')">' + esc(p.a) + '</span></div>' : '') +
+        p.s.map(function (q, n) { var kk = krt(p, q, k), kn = kk ? KRT.push(kk) - 1 : 0; return '<div class="zs' + (kk ? ' lk" role="button" aria-expanded="false" data-q="' + kn : '') + '"><i>' + (n + 1) + '</i><span class="l">' + q[0] + '</span><span class="v"><span class="u2">' + arw(q[1]) + '</span>' + (q[2] ? '<span class="a2">' + esc(q[2]) + '</span>' : '') + (rafS(p, q) ? '<span class="ng">' + rafM() + '</span>' : '') + '</span></div>' }).join('') + '</div>';
     });
     Z.b.forEach(function (q) { o += '<div class="zb"><b>' + q[0] + ':</b> ' + arw(q[1]) + (q[2] ? '<span class="a2">' + esc(q[2]) + '</span>' : '') + '</div>' });
     if (Z.n.length) o += '<div class="zn">' + Z.n.map(function (z) { return '↳ ' + arw(z) }).join('<br>') + '</div>';
     return o;
+  }
+  /* oyna tepasida so'z turgan gap — bir qator, bosilgan so'z o'rtada (oyna matnni yopadi; 27.12.2026) */
+  function gapQ(el, sb) {
+    var ln = el.closest('.ln'), cl = sb.querySelector('.zo-cl'), old = sb.querySelector('.zg'); if (old) old.remove();
+    sb.classList.add('zk'); if (!ln || !cl) return;
+    var W = [].filter.call(ln.querySelectorAll('.ws span[data-i],.ws span.t3h'), function (e) { return e === el || !e.classList.contains('t3h') });
+    if (W.length < 2) return
+    var d = document.createElement('div'); d.className = 'zg'; d.lang = 'ar';
+    d.innerHTML = W.map(function (e) {
+      var k = e.getAttribute('data-i'), t = '';
+      try { var g = k && window.get(k); t = g ? g.v + (g.pu || '') : '' } catch (x) { }
+      return '<span' + (e === el ? ' class="zga' + (k ? '' : ' zgh') + '"' : '') + '>' + esc(t || vtE(e)) + '</span>';
+    }).join(' ');
+    cl.insertAdjacentElement('afterend', d);
+    var a = d.querySelector('.zga'), r = d.getBoundingClientRect(), q = a.getBoundingClientRect();
+    if (d.scrollWidth <= d.clientWidth + 1) d.classList.add('zgq'); else d.scrollLeft += (q.left + q.width / 2) - (r.left + r.width / 2);
   }
   /* alohida turgan jar harfi (مِنْ الدُّوَلِ): mutaalliq kitoblardagidek majrur yozuvida — harf oynasida ham shu quti chiqadi
      (09.12.2026, foydalanuvchi: «min ni bosgandaham chiqish kerak … qayerga mutaalliqligi ichida yo'q») */
@@ -1351,6 +1478,10 @@
     }
     if (g) { var gm = ['Мутааллиқ', g[2], '']; Z.b.unshift(gm); return gm } /* majrurda yozilmagan bo'lsa — TKG bo'lagi yozuvi */
   }
+  function qatorlar(k, Z) {
+    if (!Z) { Z = zt(k); if (!Z) return; harfM(k, Z) }
+    var sb = document.getElementById('sb'), uz = sb && sb.querySelector('.zo-uz'); if (uz) uz.innerHTML = ztH(Z, (sb.querySelector('.zo-mid .big') || {}).textContent, k);
+  }
   if (typeof window.op == 'function') {
     var op0 = window.op;
     window.op = function (el) {
@@ -1358,9 +1489,11 @@
       try {
         var k = el.getAttribute('data-i'), Z = zt(k), sb = document.getElementById('sb'); if (!Z || !sb) return r;
         var hm = harfM(k, Z);
-        var uz = sb.querySelector('.zo-uz'); if (uz) uz.innerHTML = ztH(Z);
+        qatorlar(k, Z);
+        var ma = Z.parts.map(alH).filter(Boolean)[0]; if (ma) sb.setAttribute('data-al', ma.u); else sb.removeAttribute('data-al');   /* holat yorlig'i — nahv.html dagi aniq qatorga (shell.js) */
         var za = sb.querySelector('.zo-ar'); if (hm && hm[2] && za) za.insertAdjacentHTML('beforeend', '<div>' + esc(hm[2].replace(/[.،]?\s*$/, '.')) + '</div>');
         var hk = sb.querySelector('.hk'); if (hk && Z.vz) hk.insertAdjacentHTML('afterbegin', '<span class="t3vz">' + esc(Z.vz) + '</span> ');
+        gapQ(el, sb);
       } catch (e) { }
       return r;
     };
@@ -1375,7 +1508,7 @@
   var GM = { 'هذا': 'бу', 'هذه': 'бу', 'ذلك': 'ана у', 'تلك': 'ана у', 'انا': 'мен', 'انت': 'сен', 'هو': 'у', 'هي': 'у', 'نحن': 'биз', 'هم': 'улар' };
   /* kitob iborasi (93-dars): «мазмун тушунарли бўлгани боис … маҳзуф (олиб ташланган)» */
   var HZJ = ['жоиз — мазмун тушунарли бўлгани боис олиб ташланган', 'حُذِفَ جَوَازًا لِدَلَالَةِ الْكَلَامِ عَلَيْهِ'];
-  function ghEnd(t) { if (/ُونَ$/.test(t)) return 'R';   /* كَائِنُونَ — жамъ музаккар солим, раф аломати و (18-dars, 23.12.2026) */
+  function ghEnd(t) { if (/َانِ$/.test(t)) return 'R';  /* tasniya (كَائِنَانِ) — oxirgi kasra ن niki, raf alomati ا (27.12.2026) */ if (/ُونَ$/.test(t)) return 'R';   /* كَائِنُونَ — жамъ музаккар солим, раф аломати و (18-dars, 23.12.2026) */
     var c = String(t).replace(/ا$/, '').slice(-1); return c == 'ٌ' || c == 'ُ' ? 'R' : c == 'ً' || c == 'َ' ? 'N' : c == 'ٍ' || c == 'ِ' ? 'J' : '' }
   function ghInfo(o) {
     if (o.I) return o.I;
@@ -1510,7 +1643,7 @@
   function ghOp(g) {
     var o = GH[+g.getAttribute('data-h')], sb = document.getElementById('sb'), sh = document.getElementById('sh'); if (!o || !sb || !sh) return;
     var I = ghInfo(o), Z = ghZ(o), j = Z.j, JN = window.JN || {};
-    window.OPK = g;
+    window.OPK = g; sb.removeAttribute('data-al');
     [].forEach.call(document.querySelectorAll('.ws span.on,.ts.on'), function (x) { x.classList.remove('on') });
     /* arabcha e'rob jumlasi: vazifa + hukm, bino + o'rni — bo'shliq bilan; qolganlari vergul bilan */
     var arT = '', pv = '';
@@ -1520,7 +1653,7 @@
     sb.innerHTML = '<button type="button" class="zo-cl" onclick="zoCl()" aria-label="Ёпиш">✕</button><div class="zo-hd"><button type="button" class="zo-nv" onclick="zoNav(-1)" aria-label="Олдинги сўз">‹</button><div class="zo-mid"><div class="big"><b class="c' + j + ' t3hz">' + esc(o.t) + '</b></div>' + (I.mn ? '<div class="mnl">' + esc(I.mn) + '</div>' : '') + '</div><button type="button" class="zo-nv" onclick="zoNav(1)" aria-label="Кейинги сўз">›</button></div>' +
       '<div class="hk"><span class="t3vz">' + esc(Z.vz) + '</span> <span class="c' + (j || 'M') + '">● ' + (j ? JN[j] || GJ[j][0] : 'мабний') + '</span> <span class="t3hzt">маҳзуф</span></div>' +
       '<div class="tk"><div class="zo-tkh"><i>📘 Таркиб</i><span class="zo-til"><button type="button" data-l="uz" onclick="zoTil(this.dataset.l)">Ўзбекча</button><button type="button" data-l="ar" onclick="zoTil(this.dataset.l)">Арабча</button></span></div><div class="zo-uz">' + ztH(Z) + '</div><div class="zo-ar irb">' + ar + '</div>' + (gt ? '<div class="jt">' + esc(gt) + '</div>' : '') + '</div>';
-    sh.classList.add('on'); g.classList.add('on');
+    sh.classList.add('on'); g.classList.add('on'); gapQ(g, sb);
     if (typeof window.zoVis == 'function') window.zoVis(g);
   }
   /* ‹ › va surish: mahzuf so'z ham navbatda (faqat Таркибda ko'rinadi) */
@@ -1687,5 +1820,5 @@
   if (window.ResizeObserver) { var prb = document.createElement('span'), pw0 = 0; prb.id = 't3prb'; prb.textContent = 'الْجَامِعَاتِ'; prb.setAttribute('aria-hidden', 'true'); tx.parentNode.appendChild(prb);
     new ResizeObserver(function () { var w = prb.offsetWidth; if (w && w != pw0) { pw0 = w; requestAnimationFrame(relayout) } }).observe(prb) }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { QB++; requestAnimationFrame(relayout) });
-  window.T3 = { again: function () { if (CUR) show(CUR, true) }, WD: function () { return WD }, RELS: function () { return RELS }, GH: function () { return GH }, FR: function () { return FR }, zt: zt, show: show, relayout: relayout, qator: qator };
+  window.T3 = { ghOp: ghOp, again: function () { if (CUR) show(CUR, true) }, WD: function () { return WD }, RELS: function () { return RELS }, GH: function () { return GH }, FR: function () { return FR }, zt: zt, show: show, relayout: relayout, qator: qator };
 })();

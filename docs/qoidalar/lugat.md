@@ -60,13 +60,13 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
 - **Misol yo'q.** Bu harflarning ma'nosi oldingi gapga bog'liq, bo'lak gap chalkashtiradi.
 - **Takrorda bitta karta.** Boshqa darslardagi yozuvlar birinchisiga `ay` bilan bog'lanadi.
 - **Ma'nolar bitta joyda:** `src/build/harf_manolar.json` (o'zbekcha va ruscha).
-  - Ma'nolar tartibi o'zgarmaydi, chunki `hm` raqami shunga bog'langan. Yangi ma'no ro'yxat oxiriga qo'shiladi.
+  - Ma'nolar tartibi o'zgarmaydi, chunki `hm` raqami shunga bog'langan. Yangi ma'no ro'yxat oxiriga qo'shiladi. Masalan, فَـ ning 7-ma'nosi «масалан» (27.12.2026, 91-dars; foydalanuvchi: «Buni manosi masalan bolmaydimi» → «Qil»): oldingi gapni misol bilan ochsa — «масалан», izohlasa — «яъни, бунда».
   - Turni dastur ma'nodagi «…ҳарфи)» so'zidan aniqlaydi (`ajrat.py turi()`). Shuning uchun qavs «ҳарфи)» bilan tugashi kerak, aks holda yozuv «so'z» bo'lib qoladi.
 - **Qo'llash:** `src/build/lugat_harf.py`. Shu darsdagi ma'noni eski ma'nodan topadi; topa olmasa yoki xato topsa, `HM` ga qo'lda yoziladi.
 - **Takrorda har ma'no — alohida karta** (27.11.2026, foydalanuvchi: «har bir ma'nosini bilish uchun alohida saqlab eslab qolish kerak emasmikin — hozir bitta bo'lib o'tib ketadi», → «qil»).
   - Ma'noning kursda birinchi uchragan yozuvi o'sha ma'noning kartasi bo'ladi: `asl` — bosh kartaga. Bosh karta — harfning kursdagi birinchi yozuvi, u o'z ma'nosining kartasi.
   - Shu ma'no keyin yana uchrasa, `ay` bilan o'sha kartaga bog'lanadi.
-  - Karta o'quvchi o'sha darsni o'tganda ochiladi. Hozirgi darslar bo'yicha وَ da 5 ta, فَـ da 6 ta karta.
+  - Karta o'quvchi o'sha darsni o'tganda ochiladi. Hozirgi darslar bo'yicha وَ da 5 ta, فَـ da 7 ta karta.
   - Karta «Маъноси?» turida:
     - old tomonda harf va matndagi gap turadi; harf yashil, harf gap boshida bo'lsa oldingi bo'lak ham beriladi;
     - orqa tomonda faqat shu ma'no (`km` = `uz[hm]`, `ajrat.py`) va gap tarjimasi chiqadi.

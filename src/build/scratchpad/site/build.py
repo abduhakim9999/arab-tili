@@ -4,7 +4,7 @@ import tarkib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.environ.get('OUT') or '/mnt/user-data/outputs/arab-tili'
-VER = '424'
+VER = '425'
 ZO = json.load(open(os.path.join(HERE, 'zo_patch.json'), encoding='utf-8'))
 
 LESSONS = [
@@ -60,7 +60,7 @@ LESSONS = [
     (100, '/mnt/user-data/outputs/lesson100/index.html', 'Идеал ўқувчини танлаш', 'اِخْتِيَارُ الطَّالِبِ الْمِثَالِيِّ', 'dars100-holat', 17),
     (101, '/mnt/user-data/outputs/lesson101/index.html', 'Қирол Файсал халқаро мукофоти', 'جَائِزَةُ الْمَلِكِ فَيْصَلٍ الْعَالَمِيَّةُ', 'dars101-holat', 18),
     (102, '/mnt/user-data/outputs/lesson102/index.html', 'Халқаро интернет тармоғи', 'الشَّبَكَةُ الدَّوْلِيَّةُ', 'dars102-holat', 27),
-    (103, '/mnt/user-data/outputs/lesson103/index.html', 'Қадимда ва ҳозирда транспорт ва алоқа воситалари', 'وَسَائِلُ النَّقْلِ وَالِاتِّصَالِ قَدِيماً وَحَدِيثاً', 'dars103-holat', 40),
+    (103, '/mnt/user-data/outputs/lesson103/index.html', 'Қадимдаги ва ҳозирдаги транспорт ва алоқа воситалари', 'وَسَائِلُ النَّقْلِ وَالِاتِّصَالِ قَدِيماً وَحَدِيثاً', 'dars103-holat', 40),
 ]
 
 LISTEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103]
@@ -326,7 +326,7 @@ tp = open(os.path.join(HERE, 'tinglash.tpl.html'), encoding='utf-8').read().repl
 open(OUT + '/tinglash.html', 'w', encoding='utf-8').write(tp)
 
 files = ['./', 'index.html', 'tinglash.html', 'yoriqnoma.html', 'nahv.html', 'soat.html', 'soat-data.js', 'takror.html', 'takror.js', 'baza.js', 'yol.html', 'sozlamalar.html', 'qobiq.js', 'qollanma.js', 'qol/mavzu.js', 'qol/mavzu-ru.js', 'qoidalar.html', 'reyting.html', 'yana.html', 'data/lugat.json', 'data/mashq.json', 'data/darslar.json', 'data/ikonka.json', 'tg.js', 'shell.js', 'shell.css', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png'] + \
-        ['%s.html' % l[0] for l in LESSONS] + ['sarf.html', 'sarf-idx.json', 'sarflink.js', 'tarkib.js', 'tarkib2.js', 'tarkib3.js', 'hdr.js', 'naskh.woff'] + \
+        ['%s.html' % l[0] for l in LESSONS] + ['sarf.html', 'data/soz-kitob.json', 'sarflink.js', 'tarkib.js', 'tarkib2.js', 'tarkib3.js', 'hdr.js', 'naskh.woff'] + \
         [f for f in ['fiqh.html', 'fkitob.html'] + sorted(os.path.basename(x) for x in __import__('glob').glob(OUT + '/f[0-9]*.html')) if os.path.exists(os.path.join(OUT, f))] + \
         [f for f in ['ru.js', 'ru-index.js'] if os.path.exists(os.path.join(OUT, f))]  # ruscha (src/ru); ruN.html oldindan yuklanmaydi (24.11.2026); audio (AUD) versiyaga kirmaydi — sw.js o'zi keshlaydi
 sw = open(os.path.join(HERE, 'sw.tpl.js'), encoding='utf-8').read()

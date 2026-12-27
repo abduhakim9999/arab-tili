@@ -993,6 +993,8 @@ document.addEventListener('click', function (e) {
   var s = e.target.closest && e.target.closest('#sb .hk span');
   if (!s) return;
   var c = (s.className.match(/(?:^|\s)c([RNJZ])(?:\s|$)/) || [])[1]; if (!c) return;
+  var al = document.getElementById('sb').getAttribute('data-al');   /* 27.12.2026: aniq qator — tarkib3.js alH (oynadagi matndan topish «Аломати» yorlig'ida ishlamay qolgandi) */
+  if (al && al.charAt(0) === c) { location.href = 'nahv.html#' + al; return; }
   var t = (document.querySelector('#sb .tk') || {}).textContent || '', g = '', m = t.match(/аломати[^,.;]*?(замма|фатҳа|касра|сукун)/);
   if (!m) m = t.match(/признак[^,.;]*?(дамма|фатха|касра|сукун)/);
   if (m) g = { 'замма': 'zamma', 'фатҳа': 'fatha', 'касра': 'kasra', 'сукун': 'sukun', 'дамма': 'zamma', 'фатха': 'fatha' }[m[1]];

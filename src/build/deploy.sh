@@ -36,6 +36,12 @@ for TRY in 1 2 3; do
   # o'zbekcha imlo: so'z + qo'shimcha (09.12.2026, foydalanuvchi, 99-dars: «Nega Shudan deb yozilgan?» → «bundan keyin bunday xato bo'lmaydigan bo'lsin»):
   # «шу{дан}» kabi — olmosh + qo'shimcha orada «н»siz, мен/сен + -ни, к/қ/ғ + -га — docs/qoidalar/tarjima.md 5
   if [ -f src/build/imlo_tekshir.py ]; then IM=$(python3 src/build/imlo_tekshir.py 2>&1) || { printf '%s\n' "$IM"; echo "TO'XTA: o'zbekcha imlo xatosi — manbada tuzating (python3 src/build/imlo_tekshir.py)"; exit 10; }; fi
+  # ovoz balandligi (26.12.2026, foydalanuvchi: «bismillah degan joyida baland aytib yuboryapti»): yangi/almashgan dars audiosida hamma bo'lak
+  # teng — docs/texnik/06-ovozlar.md «Ovoz balandligi». Ko'p dars birga almashsa (> 8) — hammasi o'lchanmaydi, birinchi 8 tasi
+  if [ -f src/build/ovoz_teng.py ] && python3 -c 'import numpy, scipy' 2>/dev/null && command -v ffmpeg >/dev/null 2>&1; then
+    OD=$( { git diff --name-only --diff-filter=AM origin/main; git ls-files --others --exclude-standard; } | sed -n -E 's/^[alt]([0-9]+)-[0-9a-f]{8}\.mp3$/\1/p' | sort -un | head -8)
+    if [ -n "$OD" ]; then OV=$(python3 src/build/ovoz_teng.py --tekshir $OD 2>&1) || { printf '%s\n' "$OV"; echo "TO'XTA: ovoz balandligi notekis — python3 src/build/ovoz_teng.py $(echo $OD), keyin qayta"; exit 15; }; fi
+  fi
   # so'z kartasi variantlari (09.12.2026, foydalanuvchi, 91-dars بِـ... kartasi: «Hammasini tuzat bunday hato bo'lmasin»): to'g'ri javob bitta,
   # chalg'ituvchi javobni o'z ichiga olmaydi / iborasi emas, variantlar o'zaro ichma-ich emas — docs/texnik/14-takror-malumot.md «Variantlar tekshiruvi»
   if [ -f src/build/variant_tekshir.js ] && command -v node >/dev/null 2>&1; then VT=$(node src/build/variant_tekshir.js --marta 4 2>&1) || { printf '%s\n' "$VT" | tail -25; echo "TO'XTA: so'z kartasi variantida xato — node src/build/variant_tekshir.js (takror.js variant() yoki lug'at ma'nosini tuzating)"; exit 11; }; fi

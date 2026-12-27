@@ -16,6 +16,7 @@ sys.argv = sv
 L, ting, oi, oend = G['L'], G['ting'], G['oi'], G['oend']
 CH = {c['key']: c for c in G['chunks']}; T = L['t']
 TMP = tempfile.mkdtemp(prefix='tka')
+sys.path.insert(0, 'src/build'); import ovoz_teng as OT
 FR = 576 / 24000.0; MARG = 0.25; DELAY = 1105 / 24000.0
 TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse'
 if CLR: TRIM += ',highpass=f=90,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=1.5'
@@ -29,7 +30,10 @@ def ovoz(clips, a):
         run('ffmpeg', '-v', 'error', '-y', '-i', f + '.mp3', '-af', TRIM, '-ar', '24000', '-ac', '1', f + '.wav'); seq.append(f + '.wav')
         if g: run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', str(g), f + '_z.wav'); seq.append(f + '_z.wav')
     open(a + '.txt', 'w').write(''.join("file '%s'\n" % f for f in seq))
-    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', a + '.txt', '-ar', '24000', '-ac', '1', a + '.wav')
+    run('ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', a + '.txt', '-ar', '24000', '-ac', '1', a + '.0.wav')
+    # balandligi qolgan bo'laklar bilan bir xil (26.12.2026, ovoz_teng.py; docs/texnik/06-ovozlar.md «Ovoz balandligi»)
+    e = OT.env(OT.pcm(a + '.0.wav', TMP)); g = OT.T - .5 - OT.lk(e, 0, len(e) / 100)
+    run('ffmpeg', '-v', 'error', '-y', '-i', a + '.0.wav', '-af', 'volume=%.2fdB,alimiter=limit=0.84:level=0:latency=1' % g, '-ar', '24000', '-ac', '1', a + '.wav')
     return dur(a + '.wav')
 def frames(b):
     """MPEG-2 Layer III 24 kHz kadrlari: (bayt boshi, uzunligi)."""
@@ -57,6 +61,7 @@ async def syn(t, f):
         except Exception as e: err = e; await asyncio.sleep(2)
     raise err
 src = open(T['f'], 'rb').read(); F = frames(src)
+BIT = {96: '32k', 144: '48k', 192: '64k'}[F[len(F) // 2][1] & ~1]   # manba faylniki bilan bir xil
 ih = info(src, F[0]); assert ih > 0, 'Info kadri yo\'q'
 body = F[1:]                                   # 0-kadr — Info (dekoder tashlaydi)
 M = [list(m) for m in T['m']]; ar = [m for m in M if m[1] == 'ar']
@@ -70,7 +75,7 @@ if YANGI:
         pc.append((k, len(ins))); ins += c['clips'][:-1] + [(c['clips'][-1][0], g)]
     a = os.path.join(TMP, 'yangi'); d = ovoz(ins, a)
     run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-t', str(MARG), '-i', 'anullsrc=r=24000:cl=mono', '-i', a + '.wav', '-f', 'lavfi', '-t', '0.5', '-i', 'anullsrc=r=24000:cl=mono',
-        '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[o]', '-map', '[o]', '-ar', '24000', '-ac', '1', '-b:a', '32k', a + '.seg.mp3')
+        '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[o]', '-map', '[o]', '-ar', '24000', '-ac', '1', '-b:a', BIT, a + '.seg.mp3')
     sb = open(a + '.seg.mp3', 'rb').read(); sf = frames(sb); sf = sf[1:] if info(sb, sf[0]) > 0 else sf
     k1 = rawf(f0[2] - MARG); sf = sf[:int(round((MARG + d + DELAY) / FR))]
     out += [src[p:p + n] for p, n in body[:k1]] + [sb[p:p + n] for p, n in sf]; prev = k1; shift = len(sf)
@@ -85,7 +90,7 @@ for st, en, m in jobs:
     a = os.path.join(TMP, re.sub(r'\W', '_', m[0]))
     d = ovoz(CH[m[0]]['clips'], a)
     run('ffmpeg', '-v', 'error', '-y', '-f', 'lavfi', '-t', str(MARG), '-i', 'anullsrc=r=24000:cl=mono', '-i', a + '.wav', '-f', 'lavfi', '-t', '0.5', '-i', 'anullsrc=r=24000:cl=mono',
-        '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[o]', '-map', '[o]', '-ar', '24000', '-ac', '1', '-b:a', '32k', a + '.seg.mp3')
+        '-filter_complex', '[0:a][1:a][2:a]concat=n=3:v=0:a=1[o]', '-map', '[o]', '-ar', '24000', '-ac', '1', '-b:a', BIT, a + '.seg.mp3')
     sb = open(a + '.seg.mp3', 'rb').read(); sf = frames(sb); sf = sf[1:] if info(sb, sf[0]) > 0 else sf
     k1, k2 = rawf(st - MARG), rawf(en + MARG)
     need = int(round((MARG + d + MARG + DELAY) / FR)); sf = sf[:need]

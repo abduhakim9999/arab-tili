@@ -250,7 +250,7 @@ s = s[:i] + 'var QOV=' + J(QOV) + ';' + s[j:]
 
 # ---- sarlavha, audio, kalit ----
 assert s.count('71-дарс: Зайнаб ва Марям дугонадир') == 2
-s = s.replace('71-дарс: Зайнаб ва Марям дугонадир', '103-дарс: Қадимда ва ҳозирда транспорт ва алоқа воситалари')
+s = s.replace('71-дарс: Зайнаб ва Марям дугонадир', '103-дарс: Қадимдаги ва ҳозирдаги транспорт ва алоқа воситалари')
 b64 = base64.b64encode(open(os.path.join(HERE, 'dlg103.mp3'), 'rb').read()).decode()
 s, nsub = re.subn(r'src="data:audio/mpeg;base64,[A-Za-z0-9+/=]+"', 'src="data:audio/mpeg;base64,' + b64 + '"', s)
 assert nsub == 1, nsub

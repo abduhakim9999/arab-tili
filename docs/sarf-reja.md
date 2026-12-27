@@ -257,7 +257,7 @@ I'lol qoidalari ro'yxati (3.12) tayyor bo'lgach, yana uch tur (03.12.2026; 5-bo'
 Yakuniy bosqichda yasaladi (5-bo'lim, 7-bosqich; 03.12.2026 — ilgari «Ўрганиш»ning birinchi darslari bilan birga rejalangan edi); har yangi bobda yangilanadi.
 
 ### 4.5. Qulayliklar — taklif, hali qaror emas
-Tasrifni ovoz bilan yodlash rejimi (shakllar yashirilib); istalgan shaklni qidirganda bobi, turi va siyg'asi chiqishi (qidiruv va `sarf-idx.json` bor — kengaytiriladi); darslardagi fe'ldan sarf jadvaliga havola (`sarflink.js` bor — boblar ko'paygani sari o'zi kengayadi).
+Tasrifni ovoz bilan yodlash rejimi (shakllar yashirilib); istalgan shaklni qidirganda bobi, turi va siyg'asi chiqishi (qidiruv va `sarf-idx.json` bor — kengaytiriladi); darslardagi fe'ldan sarf jadvaliga havola (so'z oynasi «Тури ›» kartasi, `tarkib3.js` `felK` — boblar ko'paygani sari o'zi kengayadi; qaysi fe'llar yetishmaydi — `docs/mavzular-hisobi.md` «Umumiy hisob»).
 
 ### 4.6. Bosh sahifa — ko'rinish (06.12.2026)
 Foydalanuvchi skrinshot bilan: «Bu oynada nimani takomillashtirsak bo'ladi, g'alati emasmi?» → kamchiliklar ro'yxati → maket → «Qilaver» + «(3.20) degani tushunarsiz», «/ mana shuni nazarda tutgan edim» → «Qil»:

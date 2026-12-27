@@ -658,6 +658,9 @@
     }
   },
   "3": {
+    "mos_ok": {
+      "7-4": "27.12.2026: noto'g'ri «Жар, тақдирий касра» — tahlilda «касра ўрнига келган тақдирий … фатҳа» iborasi bo'lgani uchun so'zlar mos kelgan; javob («Жар, тақдирий фатҳа») tahlilga mos (101-dars 11-21 kabi)."
+    },
     "qov": {
       "4-2": {
         "v": [
@@ -1713,6 +1716,9 @@
     }
   },
   "8": {
+    "mos_ok": {
+      "7-2": "27.12.2026: الْعَبَّاسُ ning o'zida ال bor, izohda ham aytilgan; ism ال bilan tanvin olmasligi — umumiy qoida, tahlilda alohida yozilmaydi."
+    },
     "qur": {
       "13-3": "أُمُّ كُلْثُومَ — ғайри мунсариф деб ўргатилади, лекин куняда бу исм кўпинча танвин билан (كُلْثُومٍ) ўқилади — шубҳали мисол синов савол бўлмайди. Матн ўзгармади (китобдагидек).",
       "3-1": "صَلَّى اللَّهُ — ёдланган ибора; феъл → фоил 7-дарсда («Сабабчини топ»).",
@@ -3468,6 +3474,10 @@
     }
   },
   "71": {
+    "mos_ok": {
+      "13-2": "27.12.2026: izohdagi «насб ўринда» — fe'lning o'zi emas, jumlasi (tahlil ↳: «жумла أَخَذَتْ нинг хабари бўлиб, насб ўринда»); fe'lning o'zi — raf.",
+      "23-0": "27.12.2026: savol fe'l (يَجِبُ) dan, izoh javobdan — uning foilidan (أَنْ يَصِلَ) boshlanadi; tahlil ↳: «фоили — кейинги أَنْ يَصِلَ … (масдари: وُصُولُ وَزْنِهَا)»."
+    },
     "qoldi": {
       "14-12": "الْفَوَاكِهُ — ه o'zak harfi (فَاكِهَةٌ), olmosh emas: variant shakllari to'g'ri."
     },
@@ -4399,6 +4409,9 @@
     }
   },
   "73": {
+    "mos_ok": {
+      "6-3": "27.12.2026: «Мубтадо» tahlilda «маҳзуф мубтадонинг (هِيَ) хабари» ichida — مِثْلُ ning o'zi xabar, javob to'g'ri."
+    },
     "qov": {
       "11-1": {
         "v": [
@@ -4730,6 +4743,9 @@
     }
   },
   "74": {
+    "mos_ok": {
+      "5-2": "27.12.2026: izohdagi «насб ўринда» — وَ emas, undan keyingi hol jumlasi haqida."
+    },
     "qur": {
       "2-0": "اَلْحَمْدُ لِلَّهِ — ёдланган ибора, 1–2-дарсларда ҳам бор.",
       "3-0": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): yodlangan ibora (شُكْراً).",
@@ -5215,6 +5231,9 @@
     }
   },
   "92": {
+    "mos_ok": {
+      "10-0": "27.12.2026: لَنْ — насб ҳарфи, muzoriyni kelasi zamonda inkor qiladi (umumiy qoida; gap tarjimasi — «бормайман»); tahlilda faqat e'robi yozilgan."
+    },
     "qur": {
       "12-2": "شُكْراً — ёдланган ибора (74-дарсда ҳам бор эди).",
       "3-4": "29.11.2026 (2-kitob bo'limli «Эъроб»ga — zanjir, qism, qavat; 23-savollar.md «Zanjir, qism va kirishlar»): «Бўш жой»ga aylandi.",
@@ -7035,6 +7054,9 @@
     }
   },
   "93": {
+    "mos_ok": {
+      "17-6": "27.12.2026: لَا ning xabari mahzuf (مَوْجُودٌ) — غَيْرَ nasb, شَيْءَ ning sifati (audio bo'yicha, `ish/audio-mos`); mahzuf so'z غَيْرَ tahlilida emas, izohda aytilgan."
+    },
     "trk": {
       "8-8": {
         "v": [
@@ -13170,7 +13192,7 @@
         "bq": 5,
         "sabab": "24.12.2026 (84-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — «Бўш жой»: sifat moslashuvi; 7-qatorda boshqa savol yo'q."
       },
-      "8-3": {
+      "8-4": {
         "t": "v",
         "s": "Белгиланган сўз нима учун жар?",
         "o": [
@@ -13182,7 +13204,7 @@
         "iz": "خَالِدِ — طَرِيقِ унга музоф бўлгани учун музофун илайҳ, فِي эса طَرِيقِ нинг ўзини жар қилган.",
         "bq": 3,
         "qv": 2,
-        "sabab": "24.12.2026 (84-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — «Нима учун?»: jar sababi muzof. Tuzoq — فِي."
+        "sabab": "24.12.2026 (84-dars, boshidanoq bo'limli «Эъроб» — 23-savollar.md «Qolip», «Zanjir…» 9, «Таржима йўналиши»): Мустаҳкамлаш — «Нима учун?»: jar sababi muzof. Tuzoq — فِي. 27.12.2026: belgi 8-3 (طَرِيقِ) da turgan edi — javob va izoh خَالِدِ niki; 8-4 ga ko'chirildi (foydalanuvchi skrinshoti)."
       },
       "9-6": {
         "t": "v",
@@ -13358,7 +13380,6 @@
     },
     "mos_ok": {
       "5-0": "24.12.2026: tahlilda «амр феъли» — «Буйруқ: «йўл олинг»» shu; variantlar ma'no bo'yicha.",
-      "8-3": "24.12.2026: tahlilda «музофун илайҳ, жар қилинган» — muzofi طَرِيقِ (8-3 oldidagi so'z), javob mazmunan shu.",
       "15-0": "24.12.2026: tahlilning izoh qatorida «икки ر бир-бирига идғом қилинган, 2 сукун йўлиқмаслиги учун охири фатҳа қилинган» — javob shu."
     }
   },

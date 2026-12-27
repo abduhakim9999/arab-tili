@@ -97,11 +97,20 @@ def speak(t):
 # --- бўлаклар ---
 chunks = []   # {key, clips:[(text, gap_after)], sa, su}
 lines = sorted(L['l'], key=int)
-for ln in lines:
-    ar, uz = L['l'][ln][0], L['l'][ln][1]
+# Матнда бир бўлак қилиб ўқилган икки қатор (93: 12 + 13 — битта гап): матн audiosida бор (TM), лекин `l` да алоҳида калити йўқ қатор
+# сўзлари олдинги қатордан кейин айтилади, гап қайта ўқилмайди (27.12.2026 гача бундай қатор тушиб қоларди). TM да йўғи — овозсиз (100: 9-қатор).
+OVOZLI = {str(t[0]) for t in var(page, 'TM')}
+QOSH = {}
+for r in sorted({k.split('-')[0] for k in IRB} - set(lines), key=int):
+    old = [x for x in lines if int(x) < int(r)]
+    if r in OVOZLI and old: QOSH[r] = old[-1]
+for ln in sorted(lines + list(QOSH), key=int):
+    if ln in QOSH: ar = uz = ''
+    else: ar, uz = L['l'][ln][0], L['l'][ln][1]
     keys = sorted([k for k in IRB if k.split('-')[0] == ln], key=lambda k: int(k.split('-')[1]))
     if not keys: continue
-    chunks.append({'key': ln + 's', 'clips': [(speak(ar), 0)], 'sa': ar, 'su': uz, 'gap': 1.0})
+    if ln not in QOSH: chunks.append({'key': ln + 's', 'clips': [(speak(ar), 0)], 'sa': ar, 'su': uz, 'gap': 1.0})
+    else: chunks[-1]['gap'] = 0.7
     bounds = sorted(b[0] for b in GT.get(ln, [])) or [10**6]
     def sent(idx):
         for b in bounds:

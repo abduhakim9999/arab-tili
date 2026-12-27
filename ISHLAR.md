@@ -3,7 +3,7 @@
 `python3 src/build/ish.py` yozadi — qo'lda tahrir qilinmaydi (docs/texnik/01-sayt-joylash.md «tayyor tizimi»).
 Holat: **ishda** — chat ishlayapti (`ish/<nom>`); **tayyor** — `tayyor` tarmog'ida, «joyla»ni kutyapti; **patch** — repoga yozolmagan chat, claude.ai loyihasida `claude/patch-<nom>.md`; **joylandi vN**; **tashlandi**.
 
-Oxirgi joylash: v425 · 27.12.2026 13:22 · tayyor 26dc5b8b9bc222c53548af6b29352f04f5a45298 · sinx: kutilmoqda
+Oxirgi joylash: v425 · 27.12.2026 13:22 · tayyor 26dc5b8b9bc222c53548af6b29352f04f5a45298 · sinx: bajarildi
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|

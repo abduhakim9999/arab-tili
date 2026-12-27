@@ -7,10 +7,10 @@ Oxirgi joylash: v425 · 27.12.2026 13:22 · tayyor 26dc5b8b9bc222c53548af6b29352
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| harf-belgi | ishda | 27.12.2026 22:49 | «Эъроб» savollarida bir harfli so'z belgisi (لِ، بِ، وَ) so'z boshida turishi | savol.js | ochish: 89.html#t3 |
 | 98-6gap | tayyor | 27.12.2026 12:39 | 98-dars 6-gap: «Ҳақиқатан ҳам» (tarjima va ЎЗ ovozi) | 98.html, tinglash.html | ochish: 98.html#g6 |
 | 93-tarkib | tayyor | 27.12.2026 13:08 | 93-dars Эшитиш tarkibida 13-gap to'liq; 60 shubhali savol ko'rib chiqildi | 93.html, tinglash.html, src/build/savol-tuzatish.json | ochish: tinglash.html?d=93&t=t |
 | belgi-mos | tayyor | 27.12.2026 18:36 | «Нима учун?» savollarida belgi, javob va izoh bitta so'zga mosligi | src/build/savol-tuzatish.json | ochish: 84.html#t3 |
+| harf-belgi | tayyor | 27.12.2026 22:53 | «Эъроб» savollarida bir harfli so'z belgisi (لِ، بِ، وَ) so'z boshida turishi | savol.js | ochish: 89.html#t3 |
 | dagi-tarjima | joylandi v425 | 27.12.2026 13:22 | 103 sarlavha «-даги» + tarjima qoidasi | 103.html | ochish: 103.html#g1 |
 | ovoz-teng | joylandi v425 | 27.12.2026 13:22 | Hamma darslarda ovoz balandligi teng (dars, Matn, Tarkib audiolari) | *.html | ochish: tinglash.html?d=97&t=t |
 | 91-fa | joylandi v425 | 27.12.2026 13:22 | 91-dars فَـ — «масалан» ma'nosi (lug'at kartasi, tarkib) | 91.html, 89.html, data/ | ochish: takror.html#karta=390 |

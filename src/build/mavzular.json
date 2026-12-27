@@ -1,0 +1,10 @@
+{
+ "_izoh": "Nahv mavzulari → «Татбиқ» darslari (qo'lda yuritiladi; docs/mavzular-hisobi.md «Umumiy hisob» shundan yasaladi — src/build/mavzu_hisob.py). Kalit — qoida kartasi (QT). Ro'yxat — kitob darslari, asosiysi birinchi (1–53 — 1-jild, 54–94 — 2-jild); [] — kitobda yo'q, yangi dars yoziladi. Dars sahifasi tayyor bo'lsa (qoidalar.html TB), so'z oynasidagi kartada «Татбиқ» tugmasi o'zi chiqadi.",
+ "JARR": [54, 55, 56], "IDAFA": [60, 62, 63], "MUBXAB": [29, 30, 92, 93], "PRON": [16, 32, 33, 34, 38, 57, 61], "MUDRAF": [74], "MAFUL": [35, 36, 37],
+ "ATF": [89], "SIFAT": [81, 82, 83, 84, 85, 86, 87, 88], "KANA": [46, 47, 48, 49, 50], "FAIL": [31], "ZARF": [65, 66], "GHAYR": [], "ISTIF": [12],
+ "ISHARA": [13, 14], "DAMIR": [15], "ADAD": [], "BADAL": [91], "MUTLAQ": [67], "NIDA": [70], "HAL": [71], "AMR": [22, 19, 20], "MAWSUL": [], "MOZI": [21, 17],
+ "JAZM": [77, 78, 79], "NASB": [74, 75, 76], "TAMYIZ": [72], "SIN": [], "JMSM": [6, 27], "FA": [], "DUA": [], "MUQ": [27], "SHART": [], "ZAID": [], "ANNA": [51],
+ "MUTANNA": [5], "YA": [], "AF5": [74], "JMS": [6, 27], "QAD": [], "MANQUS": [], "NAIB": [42], "MASDARM": [75], "AMMA": [], "LAKINNA": [51], "INNA": [51, 52],
+ "LANAFI": [], "JAZMK": [], "FASL": [], "WIQ": [38], "NAHY": [80], "SHURU": [], "TAAJ": [], "WAWHAL": [71], "LAYSA": [], "LAMJ": [77], "ISMF": [], "DHAT": [],
+ "ITIRAZ": [], "MULHAQ": [], "LAALLA": [], "QASAM": [], "JAWT": [], "TAKID": [90], "FASIHA": [], "TAALA": [], "MIM": [], "QAT": [], "MAMNU": [], "AKH": [], "WAHD": []
+}

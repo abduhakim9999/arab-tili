@@ -690,6 +690,8 @@ def main():
     nog = [r['k'] for r in qrows if r['k'] not in GUR]
     if nog:
         print("eslatma: guruhi yozilmagan qoidalar (src/build/qoida-guruh.json):", nog)
+    import mavzu_hisob   # so'z oynasi → «Сарф» / «Татбиқ» (data/soz-kitob.json) va docs/mavzular-hisobi.md jadvali (27.12.2026)
+    mavzu_hisob.main()
 
 
 if __name__ == '__main__':

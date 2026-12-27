@@ -11,6 +11,114 @@ Foydalanuvchi: «hech bir mavzu qolib ketmasin; qaysi mavzu qaysi darsga kirishi
 5. Mavzu foydalanuvchi qarori bilan butunlay olib tashlansa — o'chirilmaydi, «olib tashlandi (sana, sabab)» deb yoziladi.
 6. CLAUDE.md dagi dars yozuvida takrorlanmaydi — u yerda faqat «mavzular hisobi yangilandi».
 
+## Umumiy hisob — darslar, «Татбиқ» va «Сарф» birga (27.12.2026)
+
+Foydalanuvchi: «Buni ketma-ket qilib borish kerak bir joyga. Nima qilingan, nima qilinmagan saqlab borilsa … Agar u kitobda yo'q bo'lsa, kitobga ham qo'shib ketilaveradi. Bir-birini to'ldirib ketish kerak» → «Татбиқ o'zimizni kitob. Qolganini o'zing o'ylab chiqib eng yaxshisini qilamiz».
+
+- **Har mavzu bitta joyda to'liq yoziladi:** nahv — «Татбиқ» darsi, fe'l — «Сарф». Dars so'z oynasida — qisqasi (qoida kartasi `QT` / fe'l shakllari) va to'lig'iga tugma (`docs/tarkib-korinishi.md` 6а «Qatordan kitobga»).
+- **Kitobda yo'q mavzu (❌) — kitobning o'ziga qo'shiladi** (yangi dars yoki tegishli darsning matniga; «Татбиқ» — o'zimizniki). Mazmuni — mashhur nahv/sarf kitoblaridan, to'qilmaydi.
+- **Yangi dars chiqqanda:** yangi mavzu bo'lsa — avval qisqa qoida kartasi (`qt-yangi.json`), keyin `src/build/mavzular.json` ga qator; jadval `ajrat.py` bilan o'zi yangilanadi.
+- **Kitob darsi tayyor bo'lgach** (`qoidalar.html` `TB`) yoki «Сарф»ga fe'l qo'shilgach — `python3 src/build/mavzu_hisob.py`: tugma so'z oynasida o'zi chiqadi.
+- **Navbat — eng ko'p uchraganidan** (2-jild darslari ham, tartib raqamini kutmay): nahv — JARR (54–56) → IDAFA (60, 62, 63) → MUBXAB (29, 30) → PRON (16, 32–34) → MUDRAF (74) → MAFUL (35–37) …; sarf — 3-bob → 4-bob → mazid boblar (Ифъол, Тафъил, Ифтиъол …; `docs/sarf-reja.md` 5). Har dars alohida ish, avval ro'yxati/maketi ko'rsatiladi.
+
+Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» — so'z oynalari soni.
+
+<!-- HISOB:BOSHI -->
+### Nahv — 70 mavzu: 2 tayyor, 36 navbatda, 32 kitobda yo'q
+
+| Mavzu | Uchrashi | Qisqa qoida (karta) | «Татбиқ» darsi | Holati |
+|---|---|---|---|---|
+| Жар ҳарфлари (`JARR`) | 1324 | ✅ | 54, 55, 56 (2-jild) | ⏳ navbatda |
+| Изофа (`IDAFA`) | 753 | ✅ | 60, 62, 63 (2-jild) | ⏳ navbatda |
+| Мубтадо ва хабар (`MUBXAB`) | 698 | ✅ | 29, 30, 92, 93 | ⏳ navbatda |
+| Муттасил замирлар (`PRON`) | 539 | ✅ | 16, 32, 33, 34, 38, 57, 61 | ⏳ navbatda |
+| Музорийнинг рафи (`MUDRAF`) | 490 | ✅ | 74 (2-jild) | ⏳ navbatda |
+| Мафъулун биҳ (`MAFUL`) | 329 | ✅ | 35, 36, 37 | ⏳ navbatda |
+| Атф ҳарфлари (`ATF`) | 290 | ✅ | 89 (2-jild) | ⏳ navbatda |
+| Сифат (наът) (`SIFAT`) | 240 | ✅ | 81, 82, 83, 84, 85, 86, 87, 88 (2-jild) | ⏳ navbatda |
+| كَانَ ва синглилари (`KANA`) | 233 | ✅ | 46, 47, 48, 49, 50 | ✅ tayyor |
+| Фоил (`FAIL`) | 228 | ✅ | 31 | ⏳ navbatda |
+| Зарф (мафъулун фийҳ) (`ZARF`) | 208 | ✅ | 65, 66 (2-jild) | ⏳ navbatda |
+| Ғайри мунсариф исм (`GHAYR`) | 198 | ✅ | — | ❌ kitobda yo'q |
+| Савол сўзлари (`ISTIF`) | 173 | ✅ | 12 | ⏳ navbatda |
+| Исм ишоралар (`ISHARA`) | 130 | ✅ | 13, 14 | ⏳ navbatda |
+| Мунфасил замирлар (`DAMIR`) | 83 | ✅ | 15 | ⏳ navbatda |
+| Сонлар (21–99) (`ADAD`) | 80 | ✅ | — | ❌ kitobda yo'q |
+| Бадал (`BADAL`) | 74 | ✅ | 91 (2-jild) | ⏳ navbatda |
+| Мафъулун мутлақ (`MUTLAQ`) | 70 | ✅ | 67 (2-jild) | ⏳ navbatda |
+| Нидо (мунодо) (`NIDA`) | 65 | ✅ | 70 (2-jild) | ⏳ navbatda |
+| Ҳол (`HAL`) | 64 | ✅ | 71 (2-jild) | ⏳ navbatda |
+| Амр феълининг биноси (`AMR`) | 60 | ✅ | 22, 19, 20 | ⏳ navbatda |
+| Исм мавсул (`MAWSUL`) | 59 | ✅ | — | ❌ kitobda yo'q |
+| Мозий феълнинг биноси (`MOZI`) | 49 | ✅ | 21, 17 | ⏳ navbatda |
+| لَمْ ва жазм (`JAZM`) | 44 | ✅ | 77, 78, 79 (2-jild) | ⏳ navbatda |
+| Музорийни насб қилувчи ҳарфлар (`NASB`) | 37 | ✅ | 74, 75, 76 (2-jild) | ⏳ navbatda |
+| Тамйиз (`TAMYIZ`) | 36 | ✅ | 72 (2-jild) | ⏳ navbatda |
+| سَ ва سَوْفَ (`SIN`) | 36 | ✅ | — | ❌ kitobda yo'q |
+| Жамъ музаккар солим (`JMSM`) | 33 | ✅ | 6, 27 | ⏳ navbatda |
+| فَ ҳарфи (`FA`) | 28 | ✅ | — | ❌ kitobda yo'q |
+| Дуо маъносидаги мозий (`DUA`) | 28 | ✅ | — | ❌ kitobda yo'q |
+| Муқаддар замма (`MUQ`) | 28 | ✅ | 27 | ⏳ navbatda |
+| Шарт гапи (`SHART`) | 28 | ✅ | — | ❌ kitobda yo'q |
+| Зоида بِ (`ZAID`) | 26 | ✅ | — | ❌ kitobda yo'q |
+| أَنَّ ва масдар (`ANNA`) | 25 | ✅ | 51 | ⏳ navbatda |
+| Тасния (`MUTANNA`) | 23 | ✅ | 5 | ✅ tayyor |
+| Мутакаллим ي си (`YA`) | 23 | ✅ | — | ❌ kitobda yo'q |
+| Афъоли хамса (`AF5`) | 21 | ✅ | 74 (2-jild) | ⏳ navbatda |
+| Жам муаннас солим (`JMS`) | 21 | ✅ | 6, 27 | ⏳ navbatda |
+| قَدْ ҳарфи (`QAD`) | 20 | ✅ | — | ❌ kitobda yo'q |
+| Исм манқус (`MANQUS`) | 20 | ✅ | — | ❌ kitobda yo'q |
+| Ноиби фоил (`NAIB`) | 18 | ✅ | 42 | ⏳ navbatda |
+| أَنْ + феъл = масдар (`MASDARM`) | 18 | ✅ | 75 (2-jild) | ⏳ navbatda |
+| أَمَّا … فَـ (`AMMA`) | 17 | ✅ | — | ❌ kitobda yo'q |
+| لَكِنَّ — إِنَّ нинг синглиси (`LAKINNA`) | 17 | ✅ | 51 | ⏳ navbatda |
+| إِنَّ ва أَنَّ (`INNA`) | 14 | ✅ | 51, 52 | ⏳ navbatda |
+| Зотни инкор қилувчи لَا (`LANAFI`) | 13 | ✅ | — | ❌ kitobda yo'q |
+| Жазм ва 2 сукун (`JAZMK`) | 12 | ✅ | — | ❌ kitobda yo'q |
+| Фасл замири (`FASL`) | 11 | ✅ | — | ❌ kitobda yo'q |
+| Виқоя нуни (`WIQ`) | 11 | ✅ | 38 | ⏳ navbatda |
+| Наҳий لَا си (`NAHY`) | 10 | ✅ | 80 (2-jild) | ⏳ navbatda |
+| Бошлаш феъллари (`SHURU`) | 8 | ✅ | — | ❌ kitobda yo'q |
+| Таажжуб: يَا لَهُ مِنْ … (`TAAJ`) | 8 | ✅ | — | ❌ kitobda yo'q |
+| Ҳол вови (`WAWHAL`) | 6 | ✅ | 71 (2-jild) | ⏳ navbatda |
+| لَيْسَ — كَانَ нинг синглиси (`LAYSA`) | 6 | ✅ | — | ❌ kitobda yo'q |
+| لَمْ — жазм ҳарфи (`LAMJ`) | 6 | ✅ | 77 (2-jild) | ⏳ navbatda |
+| Исм феъл (`ISMF`) | 5 | ✅ | — | ❌ kitobda yo'q |
+| ذَاتُ — «эгаси» (`DHAT`) | 4 | ✅ | — | ❌ kitobda yo'q |
+| Эътирозий жумла (`ITIRAZ`) | 3 | ✅ | — | ❌ kitobda yo'q |
+| Жам музаккар солимга мулҳақ сўзлар (`MULHAQ`) | 3 | ✅ | — | ❌ kitobda yo'q |
+| لَعَلَّ — умид ҳарфи (`LAALLA`) | 3 | ✅ | — | ❌ kitobda yo'q |
+| Қасам ва унинг жавоби (`QASAM`) | 3 | ✅ | — | ❌ kitobda yo'q |
+| Буйруқ жавобида жазм (`JAWT`) | 3 | ✅ | — | ❌ kitobda yo'q |
+| Таъкид (`TAKID`) | 2 | ✅ | 90 (2-jild) | ⏳ navbatda |
+| Фасиҳа фа си (`FASIHA`) | 2 | ✅ | — | ❌ kitobda yo'q |
+| تَعَالَى (`TAALA`) | 2 | ✅ | — | ❌ kitobda yo'q |
+| Жам мими (`MIM`) | 1 | ✅ | — | ❌ kitobda yo'q |
+| فَقَطْ (`QAT`) | 1 | ✅ | — | ❌ kitobda yo'q |
+| Ғайри мунсариф (`MAMNU`) | 1 | ✅ | — | ❌ kitobda yo'q |
+| Беш исм (أَخٌ، أَبٌ …) (`AKH`) | 1 | ✅ | — | ❌ kitobda yo'q |
+| وَحْدَ (`WAHD`) | 1 | ✅ | — | ❌ kitobda yo'q |
+
+### Sarf — 234 fe'l: 55 «Сарф»da bor, 179 yo'q
+
+| Bob | Darslardagi fe'llar | Uchrashi | Sarfda bor | Yo'qlari (ko'p uchragani oldin) |
+|---|---|---|---|---|
+| 2-боб (نَصَرَ – يَنْصُرُ) | 39 | 282 | 29 | حَصَلَ، حَدَثَ، نَقَصَ، حَلَّ، خَدَمَ، شَعَرَ، ثَارَ، عَمَّ، غَدَا، هَجَرَ |
+| 1-боб (ضَرَبَ – يَضْرِبُ) | 35 | 139 | 26 | أَتَى، جَاءَ، دَرَى، نَصَبَ، شَاعَ، نَطَقَ، عَقَلَ، رَبَطَ، صَارَ |
+| Ифтиъол боби | 24 | 106 | 0 | اِحْتَاجَ، اِخْتَلَفَ، اِلْتَحَقَ، اِشْتَرَى، اِبْتَعَدَ، اِتَّبَعَ، اِهْتَمَّ، اِغْتَرَبَ، اِعْتَقَدَ، اِتَّجَهَ، اِنْتَقَلَ، اِسْتَمَعَ، اِخْتَفَى، اِزْدَادَ، اِشْتَهَرَ، اِنْتَشَرَ، اِعْتَمَدَ، اِحْتَطَبَ، اِقْتَرَضَ، اِصْطَادَ، اِتَّصَلَ، اِزْدَهَرَ، اِجْتَمَعَ، اِخْتَارَ |
+| Тафъил боби | 22 | 101 | 0 | فَكَّرَ، صَلَّى، فَضَّلَ، سَلَّمَ، قَدَّمَ، وَفَّقَ، رَوَّحَ، أَدَّى، حَذَّرَ، غَيَّرَ، حَقَّقَ، رَبَّى، كَوَّنَ، عَلَّمَ، خَيَّمَ، صَوَّرَ، دَرَّسَ، وَفَّرَ، نَظَّفَ، أَثَّرَ، أَلَّفَ، شَجَّعَ |
+| 3-боб (فَتَحَ – يَفْتَحُ) | 24 | 98 | 0 | ذَهَبَ، فَعَلَ، مَنَحَ، قَرَأَ، رَأَى، ظَهَرَ، وَضَعَ، وَقَعَ، جَعَلَ، سَأَلَ، صَنَعَ، رَحَلَ، نَشَأَ، نَجَحَ، مَلَأَ، فَحَصَ، نَصَحَ، سَبَحَ، سَمَحَ، دَفَعَ، مَنَعَ، رَفَعَ، جَمَعَ، بَعَثَ |
+| Ифъол боби | 23 | 91 | 0 | أَرَادَ، أَحَبَّ، أَعْطَى، أَحْسَنَ، أَعَدَّ، أَشْرَفَ، أَقَامَ، أَصْبَحَ، أَصَابَ، أَنْهَى، أَنْزَلَ، أَسْرَفَ، أَفَاقَ، أَدْرَكَ، أَنْشَأَ، أَدَارَ، أَفْسَدَ، أَصْلَحَ، أَبْعَدَ، أَمْسَكَ، أَقْرَضَ، أَعْلَنَ، أَرْسَلَ |
+| 4-боб (سَمِعَ – يَسْمَعُ) | 20 | 80 | 0 | عَمِلَ، شَاءَ، رَغِبَ، شَرِبَ، سَمِعَ، قَبِلَ، سَهِرَ، حَيِيَ، صَحِبَ، نَامَ، رَضِيَ، رَكِبَ، حَفِظَ، فَهِمَ، نَالَ، لَعِبَ، تَرِبَ، ظَفِرَ، بَقِيَ، قَوِيَ |
+| Муфоъала боби | 19 | 64 | 0 | مَارَسَ، شَاهَدَ، قَابَلَ، هَاجَرَ، وَاجَهَ، حَاوَلَ، وَافَقَ، سَافَرَ، نَادَى، نَاقَشَ، غَادَرَ، نَاسَبَ، سَاعَدَ، حَافَظَ، شَارَكَ، عَالَجَ، خَالَطَ، بَارَكَ، حَارَبَ |
+| Тафаъъул боби | 16 | 48 | 0 | تَعَلَّمَ، تَكَلَّمَ، تَحَدَّثَ، تَكَوَّنَ، تَقَدَّمَ، تَغَيَّرَ، تَخَصَّصَ، تَفَضَّلَ، تَأَثَّرَ، تَأَخَّرَ، تَخَرَّجَ، تَوَضَّأَ، تَسَوَّلَ، تَصَدَّقَ، تَطَهَّرَ، تَحَقَّقَ |
+| Истифъол боби | 4 | 20 | 0 | اِسْتَطَاعَ، اِسْتَيْقَظَ، اِسْتَمَرَّ، اِسْتَعْمَلَ |
+| Тафоъул боби | 3 | 12 | 0 | تَنَاوَلَ، تَرَاوَحَ، تَشَابَهَ |
+| 6-боб (كَرُمَ – يَكْرُمُ) | 2 | 6 | 0 | كَثُرَ، ضَعُفَ |
+| Инфиъол боби | 2 | 3 | 0 | اِنْعَطَفَ، اِنْقَسَمَ |
+| Фаълала боби | 1 | 2 | 0 | تَرْجَمَ |
+<!-- HISOB:OXIRI -->
+
 ## Holat
 
 | Dars | Sahifa («Татбиқ») | Video |

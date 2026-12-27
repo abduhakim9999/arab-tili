@@ -486,6 +486,7 @@ function irb(k){
   if(o.c=="M"&&/олмош/.test(o.role+" "+o.why)&&!/^(Ҳарф|Жар)/.test(o.ty)){var p=plain(v);if(/(هم|ها|نا|كم)$/.test(p))sk=2;else if(/[هك]$/.test(p))sk=1}
   if(!sk&&/аломати (و|ي|ن)/.test(o.role+" "+o.why)&&/(ون|ين|ان)$/.test(plain(v)))sk=1;
   if(!sk&&/ي га уланганлиги/.test(o.why))sk=1;
+  if(!L.length)return {pre:"",mid:v,post:"",sk:0,o:o};
   var ix=L.length-1-sk;if(ix<0)ix=L.length-1;
   if(L[ix][1]=="ا"&&ix>0&&/\u064B/.test(L[ix-1][1]))ix--;
   if(L[ix][1]=="\u0627\u064B"&&ix>0){var u0=L[ix-1],e0=L[ix][0]+L[ix][1].length;return {pre:v.slice(0,u0[0]),mid:v.slice(u0[0],e0),post:v.slice(e0),sk:sk,o:o}}

@@ -103,6 +103,10 @@ try:
         X.append(_kt.stdout.strip())
 except FileNotFoundError:
     print("ogohlantirish: node yo'q — karta tarjimasi tekshirilmadi")
+# so'z oynasi → «Сарф» / «Татбиқ» ma'lumoti eskirmagan (27.12.2026; docs/mavzular-hisobi.md «Umumiy hisob»)
+_mh = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mavzu_hisob.py'), '--tekshir'], capture_output=True, text=True)
+if _mh.returncode:
+    X.append((_mh.stdout + _mh.stderr).strip()[-400:])
 if X:
     print("data/ XATO:"); [print('  -', x) for x in X]
     print("Yechim: python3 src/build/ajrat.py (repo ildizidan), keyin qayta joylash.")

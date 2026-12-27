@@ -24,11 +24,11 @@ Foydalanuvchi: «Buni ketma-ket qilib borish kerak bir joyga. Nima qilingan, nim
 Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» — so'z oynalari soni.
 
 <!-- HISOB:BOSHI -->
-### Nahv — 70 mavzu: 2 tayyor, 36 navbatda, 32 kitobda yo'q
+### Nahv — 70 mavzu: 2 tayyor, 1 qisman, 35 navbatda, 32 kitobda yo'q
 
 | Mavzu | Uchrashi | Qisqa qoida (karta) | «Татбиқ» darsi | Holati |
 |---|---|---|---|---|
-| Жар ҳарфлари (`JARR`) | 1325 | ✅ | 54, 55, 56 (2-jild) | ⏳ navbatda |
+| Жар ҳарфлари (`JARR`) | 1325 | ✅ | 54, 55, 56 (2-jild) | 🟡 qisman (54 tayyor) |
 | Изофа (`IDAFA`) | 754 | ✅ | 60, 62, 63 (2-jild) | ⏳ navbatda |
 | Мубтадо ва хабар (`MUBXAB`) | 697 | ✅ | 29, 30, 92, 93 | ⏳ navbatda |
 | Муттасил замирлар (`PRON`) | 539 | ✅ | 16, 32, 33, 34, 38, 57, 61 | ⏳ navbatda |
@@ -132,6 +132,8 @@ Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» —
 | 49 | ✅ saytda (23.11.2026) | ⏳ |
 | 50 | ✅ saytda — 18.12.2026, «joyla» (`ish/tatbiq-50`) | ⏳ |
 | 51–53 | ⏳ | U (53 — umumiy) ⏳ |
+| 54 (2-jild, 11-bob boshi) | ✅ tayyor, joylanmagan (`ish/tatbiq-jar`, 27.12.2026) | — |
+| 55, 56 | ⏳ navbatdagisi — 55 «Жар ҳарфлари (2)» | — |
 | Q1, Q2 | — (qarang: «Sahifada joyi») | ⏳ |
 
 Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 5766–5923; 48 — 5924–6077; 49 — 6078–6221; 50 — 6222–6303. Kana yana: 28-dars (2466; raf/nasb o'rinlari ro'yxati), 53-dars (6728; umumiy takror). Lam va jazm — ~20-dars (2270–2296).
@@ -193,6 +195,15 @@ Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 
 - **Video — ⏳:**
   - ⏳ O'zi: «كُنْ، كُونِي، كُونَا، كُونُوا، كُنَّ» va tarjimasi; zamirlar = amr fe'lidagi fo'il zamirlari; «كُنْ» — vojib «أَنْتَ»; «كُونِي» — nun hazfiga mabniy; xabar nasbda; jumla talabiyya; sarf (asli «كَوَنَ», vovning tushishi va qaytishi).
   - ⏳ 48 dagi va'daning javobi: «Nega «kuntu»?» (kelishilganlar — video rejasi 4-bo'lim oxiri).
+
+### 54-dars — Жар ҳарфлари (1) (2-jild boshi)
+- **Sahifa — ✅ tayyor, joylanmagan (`ish/tatbiq-jar`, 27.12.2026; foydalanuvchi: «Татбиқ o'zimizni kitob. Qolganini o'zing o'ylab chiqib…» → «Yaxshilab o'ylab chiqib qil»):** kitob matni (`eski-54-94/54.txt`), «мутааллиқ» chizmalari qayta chizildi (`mt`), 8 harf — har biri o'z sarlavhasida, 4 tarkib kartasi, Машқ 7 savol (4-savol — tanlash, 7-savol — 13 savol–javob).
+  - **Kitobdan farqi:** «أَنَا بِخَيْرٍ» — kitobda zoida; sahifada oddiy jar harfi, mahzuf «كَائِنٌ» ga mutaalliq (grammatika fayli 4.6, 09.12.2026 qarori — darslardagidek); kitobdagi fikr «Юқори даража» 3 da. Zoida misoli o'rniga «لَيْسَ السَّفَرُ بِحَرَامٍ».
+  - «رَجَعَ عَنِ الْمَدْرَسَةِ» — kitobdagidek qoldi; «қайтди» uchun ko'proq «مِنْ» ishlatilishi «Қўшимча» 4 da aytildi.
+  - «Қўшимча»: nega «jar»; mutaalliqni topish; keyingi so'z «اَلْ» bilan boshlansa (yozilishi, o'qilishi); «مِنْ» va «عَنْ» farqi; Isro 1. «Юқори даража»: boshqa jar harflari; zoida qayerda keladi; «أَنَا بِخَيْرٍ» haqida boshqa fikr; «مِنْ» — ba'zi va bayon.
+  - ➡ **55 ga:** majrurning alomatlari (kasra, «ي», g'ayri munsarif — fatha; g'ayri munsarif kitobda yo'q — shu yerga qo'shiladi).
+  - ➡ **56 ga:** jar harfi + so'roq so'zi; yolg'iz jar-majrur gapi (mahzuf fe'l); «لِـ» — «кимники» ma'nosi.
+  - ➡ **57–59 ga:** zamir ulanganda «إِلَيْهِ، عَلَيْكَ», «لِـ» fatha oladi («لَهُ»), «هُ → هِ».
 
 ### Q1 «Kana xabari» (video) — ⏳
 - Xabar 3 turi; yashirin «كَائِنٌ»; xabarning oldinga o'tishi (video rejasi 6-bo'lim). Xabar ismdan oldin — sahifada ✅ 49 «Юқори даража».

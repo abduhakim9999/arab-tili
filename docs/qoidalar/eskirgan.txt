@@ -147,3 +147,4 @@ ma'no pillalari ko'rinmaydi, joyi saqlanadi	tarkib-korinishi «Qatorlarga bo'lin
 re:`visibility:hidden` \(joyi saqlanadi	tarkib-korinishi «Qatorlarga bo'linish» (23.12.2026)
 Testda fe'l moziyda so'raladi	lugat.md 4b: takror kartasida fe'l gapdagi shaklda (24.12.2026)
 re:kartada (uch shakl turadi|ma'no «-моқ»)	lugat.md 4b: «Матндаги маъноси?» da gapdagi shakl (24.12.2026)
+2-jild uchun hozircha karta yo'q	18-qobiq «2-jild»: 2-jild boshlandi (27.12.2026)

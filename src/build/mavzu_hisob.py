@@ -97,7 +97,7 @@ def main():
     yoq = sorted(set(c) - set(M)); assert not yoq, "mavzular.json da yo'q qoida: %s" % yoq
     def hol(v):
         t = [n for n in v if n in tb]
-        return "❌ kitobda yo'q" if not v else '✅ tayyor' if t and v[0] in t else '⏳ navbatda'
+        return "❌ kitobda yo'q" if not v else '✅ tayyor' if len(t) == len(v) else '🟡 qisman (%s tayyor)' % ', '.join(map(str, t)) if t else '⏳ navbatda'
     def dr(v): return ', '.join(map(str, v)) + (' (2-jild)' if v and v[0] > 53 else '') if v else '—'
     J = ['| Mavzu | Uchrashi | Qisqa qoida (karta) | «Татбиқ» darsi | Holati |', '|---|---|---|---|---|']
     J += ['| %s (`%s`) | %d | ✅ | %s | %s |' % (Q.get(k, k), k, n, dr(M[k]), hol(M[k])) for k, n in c.most_common()]
@@ -108,7 +108,7 @@ def main():
         y = [f[0] for n, f in sorted(v, key=lambda x: -x[0]) if not f[6]]
         T.append('| %s | %d | %d | %d | %s |' % ((b + '-боб (' + NAM[int(b)] + ')') if b.isdigit() else b + ' боби' if b else '?', len(v), sum(n for n, _ in v), len(v) - len(y), '، '.join(y) or '—'))
     p = 'docs/mavzular-hisobi.md'; s = oq(p); a, z = '<!-- HISOB:BOSHI -->', '<!-- HISOB:OXIRI -->'
-    txt = a + '\n### Nahv — %d mavzu: %d tayyor, %d navbatda, %d kitobda yo\'q\n\n' % (len(c), *[sum(hol(M[k])[0] == x for k in c) for x in '✅⏳❌']) + '\n'.join(J) + \
+    txt = a + '\n### Nahv — %d mavzu: %d tayyor, %d qisman, %d navbatda, %d kitobda yo\'q\n\n' % (len(c), *[sum(hol(M[k])[0] == x for k in c) for x in '✅🟡⏳❌']) + '\n'.join(J) + \
         '\n\n### Sarf — %d fe\'l: %d «Сарф»da bor, %d yo\'q\n\n' % (len(F), sum(bool(f[6]) for f in F), sum(not f[6] for f in F)) + '\n'.join(T) + '\n' + z
     if a in s: s = s[:s.index(a)] + txt + s[s.index(z) + len(z):]; open(p, 'w', encoding='utf-8').write(s)
     print("soz-kitob: %d fe'l (sarfda %d) · «Татбиқ»da tayyor mavzu: %s · bobi aniqlanmagan: %s" % (len(F), sum(bool(f[6]) for f in F), K, [f[0] for f in F if not f[4]]))

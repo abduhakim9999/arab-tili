@@ -132,7 +132,7 @@ Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» —
 | 49 | ✅ saytda (23.11.2026) | ⏳ |
 | 50 | ✅ saytda — 18.12.2026, «joyla» (`ish/tatbiq-50`) | ⏳ |
 | 51–53 | ⏳ | U (53 — umumiy) ⏳ |
-| 54 (2-jild, 11-bob boshi) | ✅ tayyor, joylanmagan (`ish/tatbiq-jar`, 27.12.2026) | — |
+| 54 (2-jild, 11-bob boshi) | ✅ saytda (`ish/tatbiq-jar`, 27.12.2026, «joyla») | — |
 | 55, 56 | ⏳ navbatdagisi — 55 «Жар ҳарфлари (2)» | — |
 | Q1, Q2 | — (qarang: «Sahifada joyi») | ⏳ |
 
@@ -197,7 +197,7 @@ Kitobdagi kana darslari (`kitob-1-53.md` qatorlari): 46 — 5596–5765; 47 — 
   - ⏳ 48 dagi va'daning javobi: «Nega «kuntu»?» (kelishilganlar — video rejasi 4-bo'lim oxiri).
 
 ### 54-dars — Жар ҳарфлари (1) (2-jild boshi)
-- **Sahifa — ✅ tayyor, joylanmagan (`ish/tatbiq-jar`, 27.12.2026; foydalanuvchi: «Татбиқ o'zimizni kitob. Qolganini o'zing o'ylab chiqib…» → «Yaxshilab o'ylab chiqib qil»):** kitob matni (`eski-54-94/54.txt`), «мутааллиқ» chizmalari qayta chizildi (`mt`), 8 harf — har biri o'z sarlavhasida, 4 tarkib kartasi, Машқ 7 savol (4-savol — tanlash, 7-savol — 13 savol–javob).
+- **Sahifa — ✅ saytda (`ish/tatbiq-jar`, 27.12.2026, «joyla»; foydalanuvchi: «Татбиқ o'zimizni kitob. Qolganini o'zing o'ylab chiqib…» → «Yaxshilab o'ylab chiqib qil»):** kitob matni (`eski-54-94/54.txt`), «мутааллиқ» chizmalari qayta chizildi (`mt`), 8 harf — har biri o'z sarlavhasida, 4 tarkib kartasi, Машқ 7 savol (4-savol — tanlash, 7-savol — 13 savol–javob).
   - **Kitobdan farqi:** «أَنَا بِخَيْرٍ» — kitobda zoida; sahifada oddiy jar harfi, mahzuf «كَائِنٌ» ga mutaalliq (grammatika fayli 4.6, 09.12.2026 qarori — darslardagidek); kitobdagi fikr «Юқори даража» 3 da. Zoida misoli o'rniga «لَيْسَ السَّفَرُ بِحَرَامٍ».
   - «رَجَعَ عَنِ الْمَدْرَسَةِ» — kitobdagidek qoldi; «қайтди» uchun ko'proq «مِنْ» ishlatilishi «Қўшимча» 4 da aytildi.
   - «Қўшимча»: nega «jar»; mutaalliqni topish; keyingi so'z «اَلْ» bilan boshlansa (yozilishi, o'qilishi); «مِنْ» va «عَنْ» farqi; Isro 1. «Юқори даража»: boshqa jar harflari; zoida qayerda keladi; «أَنَا بِخَيْرٍ» haqida boshqa fikr; «مِنْ» — ba'zi va bayon.

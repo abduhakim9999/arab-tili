@@ -7,10 +7,10 @@ Oxirgi joylash: v424 · 25.12.2026 20:34 · tayyor 4c08ebd1781498570e406195039e4
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| 91-tarjima | ishda | 27.12.2026 08:38 | 91-dars tarjimasi yangi hujjat bo'yicha (14, 15, 19–21-gap) | 91.html, data/ | ochish: 91.html#g19 |
 | dagi-tarjima | tayyor | 26.12.2026 08:27 | 103 sarlavha «-даги» + tarjima qoidasi | 103.html | ochish: 103.html#g1 |
 | ovoz-teng | tayyor | 26.12.2026 22:26 | Hamma darslarda ovoz balandligi teng (dars, Matn, Tarkib audiolari) | *.html | ochish: tinglash.html?d=97&t=t |
 | 91-fa | tayyor | 27.12.2026 08:32 | 91-dars فَـ — «масалан» ma'nosi (lug'at kartasi, tarkib) | 91.html, 89.html, data/ | ochish: takror.html#karta=390 |
+| 91-tarjima | tayyor | 27.12.2026 08:46 | 91-dars tarjimasi yangi hujjat bo'yicha (14, 15, 19–21-gap) | 91.html, data/ | ochish: 91.html#g19 |
 | 86-dars | joylandi v424 | 25.12.2026 20:34 | 86-dars | 86.html, tinglash.html, index.html, yol.html, data/ | — |
 | 88-dars | joylandi v424 | 25.12.2026 20:34 | 88-dars | 88.html, tinglash.html, index.html, data/ | ochish: 88.html |
 | 89-dars | joylandi v424 | 25.12.2026 20:34 | 89-dars | 89.html, tinglash.html, index.html, data/ | ochish: 89.html |

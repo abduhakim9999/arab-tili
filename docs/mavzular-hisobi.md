@@ -28,9 +28,9 @@ Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» —
 
 | Mavzu | Uchrashi | Qisqa qoida (karta) | «Татбиқ» darsi | Holati |
 |---|---|---|---|---|
-| Жар ҳарфлари (`JARR`) | 1324 | ✅ | 54, 55, 56 (2-jild) | ⏳ navbatda |
-| Изофа (`IDAFA`) | 753 | ✅ | 60, 62, 63 (2-jild) | ⏳ navbatda |
-| Мубтадо ва хабар (`MUBXAB`) | 698 | ✅ | 29, 30, 92, 93 | ⏳ navbatda |
+| Жар ҳарфлари (`JARR`) | 1325 | ✅ | 54, 55, 56 (2-jild) | ⏳ navbatda |
+| Изофа (`IDAFA`) | 754 | ✅ | 60, 62, 63 (2-jild) | ⏳ navbatda |
+| Мубтадо ва хабар (`MUBXAB`) | 697 | ✅ | 29, 30, 92, 93 | ⏳ navbatda |
 | Муттасил замирлар (`PRON`) | 539 | ✅ | 16, 32, 33, 34, 38, 57, 61 | ⏳ navbatda |
 | Музорийнинг рафи (`MUDRAF`) | 490 | ✅ | 74 (2-jild) | ⏳ navbatda |
 | Мафъулун биҳ (`MAFUL`) | 329 | ✅ | 35, 36, 37 | ⏳ navbatda |
@@ -44,7 +44,7 @@ Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» —
 | Исм ишоралар (`ISHARA`) | 130 | ✅ | 13, 14 | ⏳ navbatda |
 | Мунфасил замирлар (`DAMIR`) | 83 | ✅ | 15 | ⏳ navbatda |
 | Сонлар (21–99) (`ADAD`) | 80 | ✅ | — | ❌ kitobda yo'q |
-| Бадал (`BADAL`) | 74 | ✅ | 91 (2-jild) | ⏳ navbatda |
+| Бадал (`BADAL`) | 73 | ✅ | 91 (2-jild) | ⏳ navbatda |
 | Мафъулун мутлақ (`MUTLAQ`) | 70 | ✅ | 67 (2-jild) | ⏳ navbatda |
 | Нидо (мунодо) (`NIDA`) | 65 | ✅ | 70 (2-jild) | ⏳ navbatda |
 | Ҳол (`HAL`) | 64 | ✅ | 71 (2-jild) | ⏳ navbatda |
@@ -56,10 +56,10 @@ Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» —
 | Тамйиз (`TAMYIZ`) | 36 | ✅ | 72 (2-jild) | ⏳ navbatda |
 | سَ ва سَوْفَ (`SIN`) | 36 | ✅ | — | ❌ kitobda yo'q |
 | Жамъ музаккар солим (`JMSM`) | 33 | ✅ | 6, 27 | ⏳ navbatda |
-| فَ ҳарфи (`FA`) | 28 | ✅ | — | ❌ kitobda yo'q |
 | Дуо маъносидаги мозий (`DUA`) | 28 | ✅ | — | ❌ kitobda yo'q |
 | Муқаддар замма (`MUQ`) | 28 | ✅ | 27 | ⏳ navbatda |
 | Шарт гапи (`SHART`) | 28 | ✅ | — | ❌ kitobda yo'q |
+| فَ ҳарфи (`FA`) | 27 | ✅ | — | ❌ kitobda yo'q |
 | Зоида بِ (`ZAID`) | 26 | ✅ | — | ❌ kitobda yo'q |
 | أَنَّ ва масдар (`ANNA`) | 25 | ✅ | 51 | ⏳ navbatda |
 | Тасния (`MUTANNA`) | 23 | ✅ | 5 | ✅ tayyor |
@@ -85,10 +85,10 @@ Jadvallar qo'lda o'zgartirilmaydi (`src/build/mavzu_hisob.py`). «Uchrashi» —
 | لَمْ — жазм ҳарфи (`LAMJ`) | 6 | ✅ | 77 (2-jild) | ⏳ navbatda |
 | Исм феъл (`ISMF`) | 5 | ✅ | — | ❌ kitobda yo'q |
 | ذَاتُ — «эгаси» (`DHAT`) | 4 | ✅ | — | ❌ kitobda yo'q |
+| Қасам ва унинг жавоби (`QASAM`) | 4 | ✅ | — | ❌ kitobda yo'q |
 | Эътирозий жумла (`ITIRAZ`) | 3 | ✅ | — | ❌ kitobda yo'q |
 | Жам музаккар солимга мулҳақ сўзлар (`MULHAQ`) | 3 | ✅ | — | ❌ kitobda yo'q |
 | لَعَلَّ — умид ҳарфи (`LAALLA`) | 3 | ✅ | — | ❌ kitobda yo'q |
-| Қасам ва унинг жавоби (`QASAM`) | 3 | ✅ | — | ❌ kitobda yo'q |
 | Буйруқ жавобида жазм (`JAWT`) | 3 | ✅ | — | ❌ kitobda yo'q |
 | Таъкид (`TAKID`) | 2 | ✅ | 90 (2-jild) | ⏳ navbatda |
 | Фасиҳа фа си (`FASIHA`) | 2 | ✅ | — | ❌ kitobda yo'q |

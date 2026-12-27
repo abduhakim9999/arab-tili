@@ -7,7 +7,7 @@ Oxirgi joylash: v425 · 27.12.2026 13:22 · tayyor 26dc5b8b9bc222c53548af6b29352
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| belgi-mos | ishda | 27.12.2026 18:30 | «Нима учун?» savollarida belgi, javob va izoh bitta so'zga mosligi | src/build/savol-tuzatish.json | — |
+| belgi-mos | ishda | 27.12.2026 18:30 | «Нима учун?» savollarida belgi, javob va izoh bitta so'zga mosligi | src/build/savol-tuzatish.json | ochish: 84.html#t3 |
 | 98-6gap | tayyor | 27.12.2026 12:39 | 98-dars 6-gap: «Ҳақиқатан ҳам» (tarjima va ЎЗ ovozi) | 98.html, tinglash.html | ochish: 98.html#g6 |
 | 93-tarkib | tayyor | 27.12.2026 13:08 | 93-dars Эшитиш tarkibida 13-gap to'liq; 60 shubhali savol ko'rib chiqildi | 93.html, tinglash.html, src/build/savol-tuzatish.json | ochish: tinglash.html?d=93&t=t |
 | dagi-tarjima | joylandi v425 | 27.12.2026 13:22 | 103 sarlavha «-даги» + tarjima qoidasi | 103.html | ochish: 103.html#g1 |

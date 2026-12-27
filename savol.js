@@ -81,8 +81,21 @@
   function oxHarf(s) { s = s.replace(/[ً-ٰٟـ]/g, ''); return s.charAt(s.length - 1); }
   function boshHarf(s) { s = s.replace(/[ً-ٰٟـ]/g, ''); return s.charAt(0); }
   function ulanadi(a, b) { return !!a && !!b && /[ؠ-ي]/.test(a) && ULANMAS.indexOf(a) < 0 && /[ؠ-ي]/.test(b) && b !== 'ء'; }
-  function qism(v, p) {
-    var w = String(v).replace(/<[^>]*>/g, ''), i = w.lastIndexOf(p);
+  /* qismning so'zdagi o'rni (27.12.2026): harf so'zda bir necha marta bo'lsa (لِلتَّعْلِيمِ — 2 ta لِ), o'rni so'z tahlilidagi (IRB k) bo'laklar
+     tartibidan topiladi — oldingi bo'laklar nechta harf bo'lsa, qism o'shancha harfdan keyin. Avval doim oxirgisi olinardi (lastIndexOf) */
+  function qismJoy(w, p, b) {
+    var hf = function (s) { return s.replace(/[^ء-غف-يٱ]/g, ''); }, J = [], i = p ? w.indexOf(p) : -1;
+    for (; i >= 0; i = w.indexOf(p, i + 1)) J.push(i);
+    if (J.length < 2) return J.length ? J[0] : -1;
+    var E = (typeof IRB !== 'undefined' && IRB[b]) || {}, K = (E.k || []).filter(function (x) { return x[0]; }).map(function (x) { return x[0]; });
+    var n = K.indexOf(p), old = 0;
+    if (n < 0) K.some(function (x, m) { if (hf(x) === hf(p)) { n = m; return true; } return false; });
+    if (n < 0) return J[J.length - 1];
+    K.slice(0, n).forEach(function (x) { old += hf(x).length; });
+    return J.reduce(function (a, c) { return Math.abs(hf(w.slice(0, c)).length - old) < Math.abs(hf(w.slice(0, a)).length - old) ? c : a; });
+  }
+  function qism(v, p, b) {
+    var w = String(v).replace(/<[^>]*>/g, ''), i = qismJoy(w, p, b);
     if (!p || i < 0) return null;
     var a = w.slice(0, i), c = w.slice(i + p.length), z = '‍';
     var j1 = ulanadi(oxHarf(a), boshHarf(p)), j2 = ulanadi(oxHarf(p), boshHarf(c));
@@ -213,7 +226,7 @@
     var h = '';
     soz(l).forEach(function (w, j) {
       var x = info(w), k = l + '-' + j, i = tap ? tap.indexOf(k) : -1, v = alm && alm[j] != null ? alm[j] : x.v,
-          qp = j === tw && part ? qism(v, part) : null;
+          qp = j === tw && part ? qism(v, part, k) : null;
       h += '<span data-q="' + k + '"' + (j === tw && !qp ? ' class="qt"' : (i >= 0 ? ' class="qw" data-x="' + i + '" onclick="qans(this)"' : '')) + '>' + (qp || v) + '</span>' + x.pu + ' ';
     });
     return '<div class="qs' + (cls ? ' ' + cls : '') + '">' + h + '</div>';
@@ -435,5 +448,5 @@
   function boshdan() { BOSH = 1; qstart(); }
   window.QTX = { plan: plan, ops: ops, mos: mos, show: show, ans: ans, fb: fb, iz: iz, savol: savol, bq: bq, qv: qv, TUR: TUR,
                  kir: kir, kirYuk: kirYuk, kirmi: kirmi, res: res, takror: takror, nav: nav, tanlov: tanlov, davom: davom, boshdan: boshdan,
-                 oldinga: oldinga };
+                 oldinga: oldinga, qismJoy: qismJoy };
 })();

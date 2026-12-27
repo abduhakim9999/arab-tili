@@ -18,6 +18,9 @@ noto'g'ri variantlardan biri ham tahlilga ko'ra to'g'ri bo'lib qolmaydimi:
   6. qolgan «Нима учун / қайси» savollari — javobning asosiy so'zlari tahlilda bor, boshqa variantniki yo'q;
   6a. «Нима учун …?» — noto'g'ri variant so'z haqida ROST gap emas (yarim to'g'ri chalg'ituvchi: amili, vazifasi,
       ғайри мунсарифлик sababi; 14.12.2026, 101-dars أَشْهَرِ «مِنْ сабаб жар») — XATO; qoidasi savol-mos-qoida.json «yarim»;
+  6b. BELGI (27.12.2026, 84-dars 8-gap: belgi طَرِيقِ da, javob va izoh خَالِدِ niki edi) — izoh belgilangan so'z haqida
+      boshlanadi; to'g'ri javob so'zni o'ziga bog'lamaydi («طَرِيقِ — طَرِيقِ га музофун илайҳ»); noto'g'ri variant so'zdan
+      oldin rostdan turgan harfni aytmaydi («فِي дан кейин келгани учун»). Uchalasi — XATO, `mos_ok` bilan O'CHIRILMAYDI;
   7. izoh — so'z bilan boshlanadi va tahlilga zid holat aytmaydi.
 XATO — tuzatiladi; SHUBHA — Claude o'ylab hal qiladi (to'g'ri bo'lsa `savol-tuzatish.json` → `mos_ok` ga sababi bilan).
 """
@@ -139,15 +142,56 @@ def yarim(x, j, s, an, word, izoh=''):
     return None
 
 
+AR = '[\u0600-\u06ff]+'
+JARH = {'في', 'من', 'عن', 'الي', 'علي', 'حتي', 'منذ', 'مذ'}
+
+
+def _f(x):
+    return re.sub('^ال', '', plain(x)).replace('ى', 'ي')
+
+
+def belgi(t, w, prev, e):
+    """savol belgisi javob va izoh bilan bitta so'zda turibdimi (6b). Qaytaradi: xato matnlari ro'yxati."""
+    out = []; s = low(t.get('s', '') or ''); iz = t.get('iz', ''); j = t.get('j', '') or ''; p = t.get('p') if isinstance(t.get('p'), str) else None
+    bol = {_f(x[0]) for x in e.get('k', []) if x[0]}          # so'zning tahlildagi bo'laklari
+    men = {_f(w)} | ({_f(p)} if p else set())
+    if iz and t['t'] != 'x' and not t.get('gap') and re.search(AR, iz):
+        bosh = iz.split('—')[0] if re.match(AR, iz) else iz    # «خَالِدِ — …»; «Исм истифҳомлар … مَا ҳам …»
+        so = [_f(x) for x in re.findall(AR, bosh)]
+        ok = any(x in men or x in bol or x.rstrip('ةت') in {m.rstrip('ةت') for m in men | bol} for x in so)
+        ok = ok or any(len(m) > 1 and x.endswith(m) and len(x) - len(m) <= 3 for x in so for m in men)      # عِنْدَمَا, بِالرَّغْمِ — belgi bir bo'lagi
+        ok = ok or any(len(m) > 1 and x.startswith(m) for x in so for m in men)
+        if not ok and ('агар' in s or 'қайси' in s or 'ўқилади' in s):    # o'zgargan shakl yoki javobning o'zi bilan boshlanadi
+            ok = bool(so) and ('ўқилади' not in s or w.isdigit()) and all(x in [_f(y) for y in re.findall(AR, j + ' ' + (t.get('s') or ''))] for x in so)
+        if ok and 'агар' in s and re.search(AR, j):               # o'zgargan shakl — belgilangan so'zning o'z shakli bo'lsin
+            ok = any(y[:3] == x[:3] for y in [_f(z) for z in re.findall(AR, j)] for x in men | bol if len(x) > 2)
+        if not ok: out.append('BELGI: izoh «%s» haqida, belgi boshqa so\'zda' % bosh.strip()[:40])
+    m = re.match(r'\s*(' + AR + r') (га|нинг|дан) ', j)
+    if m and _f(m.group(1)) == _f(p or w): out.append('BELGI: javob so\'zni o\'ziga bog\'laydi («%s»)' % j)
+    if t['t'] == 'v' and 'нима учун' in s:
+        old = {_f(prev)} if prev else set()
+        old |= {x for x in bol if len(x) == 1 and p and x != _f(p)} | ({x for x in bol if len(x) == 1} if not p else set())   # old harf: بِـ، لِـ، كَـ
+        for x in t.get('o', []):
+            if x == j: continue
+            g = re.search(r'(' + AR + r')\s+(дан кейин|келгани|сабаб)', x)
+            if g and _f(g.group(1)) in old: out.append('BELGI: noto\'g\'ri variant «%s» — bu harf so\'zdan oldin rostdan bor' % x)
+            if 'жар ҳарфидан кейин' in low(x) and 'касра билан' not in s and prev and re.sub('^[وف](?=..)', '', _f(prev)) in JARH: out.append('BELGI: noto\'g\'ri variant «%s» — oldida %s bor' % (x, prev))
+    return out
+
+
 def tekshir(n, tz, mashq, chiq=True):
     W, IRB, TR = dars(n)
     xato, shubha, ok = [], [], 0
     okset = tz.get('mos_ok', {})
 
-    def X(k, m): xato.append('%d %s: %s' % (n, k, m))
+    def bs(k):      # belgilangan so'z har xabarda ko'rinadi — raqamni qo'lda sanab adashilmasin (27.12.2026)
+        l_, w_ = map(int, k.split('~')[0].split('-')[:2]); p_ = tz.get('tur', {}).get(k, {}).get('p')
+        return W[l_][w_] + (' / %s' % p_ if p_ else '')
+
+    def X(k, m): xato.append('%d %s [%s]: %s' % (n, k, bs(k), m))
 
     def S(k, m):
-        if k not in okset: shubha.append('%d %s: %s' % (n, k, m))
+        if k not in okset: shubha.append('%d %s [%s]: %s' % (n, k, bs(k), m))
     # 1. harakat savollari
     for q in mashq:
         if q.get('d') != n: continue
@@ -173,6 +217,8 @@ def tekshir(n, tz, mashq, chiq=True):
         e = IRB.get(base, {}); kt = low(ktext(e, t.get('p'))); s = low(t.get('s', ''))
         li, wi = map(int, base.split('-')[:2]); w = W[li][wi]
         o = [low(x) for x in t.get('o', [])]; j = low(t.get('j', ''))
+        # 6b. belgi, javob va izoh — bitta so'z (hamma turda, birinchi bo'lib; mos_ok o'chirmaydi)
+        for m in belgi(t, w, W[li][wi - 1] if wi else '', e): X(k, m)
         if t['t'] == 'v' and 'вазифаси' in s:
             first = low(e.get('k', [['', '']])[0][1]) if not t.get('p') else kt
             nom = [low(x) for x in VZ.get(e.get('s', ''), [])]

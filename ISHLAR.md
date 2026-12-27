@@ -7,6 +7,7 @@ Oxirgi joylash: v424 · 25.12.2026 20:34 · tayyor 4c08ebd1781498570e406195039e4
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| soz-oynasi | ishda | 27.12.2026 09:40 | So'z oynasi: ixcham ko'rinish, gap qatori, qatordan sarf/Татбиқ/эъроб jadvaliga, mavzular hisobi | tarkib3.js | ochish: 103.html#g28 |
 | dagi-tarjima | tayyor | 26.12.2026 08:27 | 103 sarlavha «-даги» + tarjima qoidasi | 103.html | ochish: 103.html#g1 |
 | ovoz-teng | tayyor | 26.12.2026 22:26 | Hamma darslarda ovoz balandligi teng (dars, Matn, Tarkib audiolari) | *.html | ochish: tinglash.html?d=97&t=t |
 | 91-fa | tayyor | 27.12.2026 08:32 | 91-dars فَـ — «масалан» ma'nosi (lug'at kartasi, tarkib) | 91.html, 89.html, data/ | ochish: takror.html#karta=390 |

@@ -4,7 +4,7 @@
 // yoki UPSTASH_REDIS_REST_URL / UPSTASH_REDIS_REST_TOKEN — o'zi qo'yiladi). Ulanmagan bo'lsa — hech narsa qilmaydi (sayt ishlayveradi).
 // Kalitlar: rey:h:<hafta boshi ms> — haftalik ball (ZSET, 3 hafta saqlanadi); rey:t:<hafta boshi ms> — shu ball nimadan (HASH, 28.12.2026; tk()); rey:m — мустаҳкам so'zlar (ZSET); rey:v — билган so'zlar
 // (tekshirilgan биламан + мустаҳкам, ZSET; 08.12.2026); rey:ism — ism (HASH); rey:vx — rey:v uchun bir marta qayta hisoblangan o'quvchilar (HASH, api/reyting.js).
-// rey:vz (28.12.2026 gacha rey:vy) — shu qoida bilan (haftalik tarkib rey:t bilan) qayta hisoblangan o'quvchilar (HASH; yangila() qo'yadi; api/soz.js «ol» va
+// rey:wa (28.12.2026 gacha rey:vy, rey:vz) — shu qoida bilan (haftalik tarkib rey:t bilan) qayta hisoblangan o'quvchilar (HASH; yangila() qo'yadi; api/soz.js «ol» va
 // api/reyting.js — yo'q bo'lsa, saqlashni kutmay bir marta hisoblaydi: ilovani ochgan har o'quvchi ro'yxatga qaytadi).
 // rey:vk, rey:ru:vk (08.12–28.12.2026, «+N» — hali tekshirilmagan so'zlar soni) — endi yozilmaydi va o'qilmaydi (28.12.2026, ish/kutyapti).
 // 08.12.2026: «Билган» kaliti rey:b → rey:v (rey:ru:b → rey:ru:v), belgi rey:bx → rey:vx. Qoida o'zgardi (o'zi «Биламан» deb belgilagan so'z
@@ -29,8 +29,8 @@ function id(kod) { return crypto.createHash('sha256').update('rey:' + kod).diges
 function hk(hb, til) { return (til === 'ru' ? 'rey:ru:h:' : 'rey:h:') + hb; }
 function sk(til) { return til === 'ru' ? 'rey:ru:m' : 'rey:m'; }
 function bk(til) { return til === 'ru' ? 'rey:ru:v' : 'rey:v'; }     // «Сўзлар» → «Билган» (26.11.2026; 08.12.2026 dan rey:v — faqat tekshirilgan so'zlar)
-function tk(hb, til) { return (til === 'ru' ? 'rey:ru:t:' : 'rey:t:') + hb; }   // haftalik ball tarkibi: o'quvchi → «savol,lug'at,eshitish,bonus,olov,daqiqa» (HASH, 3 hafta; 28.12.2026)
-const VX = 'rey:vz';                                     // qayta hisoblangan o'quvchilar belgisi (avval rey:vy — tarkibsiz, rey:vx — vk siz; yuqorida)
+function tk(hb, til) { return (til === 'ru' ? 'rey:ru:t:' : 'rey:t:') + hb; }   // haftalik ball tarkibi: o'quvchi → «эъроб,луғат,эшитиш,якунлар,олов,daqiqa,сарф» (HASH, 3 hafta; 28.12.2026; Сарф keyin ajratilgan — shuning uchun oxirida)
+const VX = 'rey:wa';                                     // qayta hisoblangan o'quvchilar belgisi (avval rey:vz — Сарф ajratilmagan, rey:vy — tarkibsiz, rey:vx — vk siz; yuqorida)
 
 async function redis(cmds) {                            // pipeline: [[cmd, ...args], ...] → [natija, ...]
   const r = await fetch(RURL.replace(/\/$/, '') + '/pipeline', {
@@ -75,7 +75,7 @@ function hisob(d, t) {
   const j = Array.isArray(d && d.j) ? d.j.filter(function (e) { return Array.isArray(e) && typeof e[0] === 'string' && typeof e[1] === 'number'; }) : [];
   const c = d ? bilgan(Object.assign({}, d, { j: j })) : { m: 0, b: 0 };
   const x = Takror.tafsil(j, hb, 0, { otgan: otgan(d), yak: yakOt(d), soz: d && d.soz }, t || Date.now());   // jami = Takror.ball (ball_tekshir.js)
-  return { hb: hb, h: x.jami, t: [x.s, x.m, x.e, x.b, x.o, x.daq].join(','), s: c.m, b: c.b, n: tozaIsm(d && d.ism && d.ism.n) };
+  return { hb: hb, h: x.jami, t: [x.s, x.m, x.e, x.b, x.o, x.daq, x.f].join(','), s: c.m, b: c.b, n: tozaIsm(d && d.ism && d.ism.n) };
 }
 
 // o'quvchi hujjati saqlanganda — ro'yxatlarni yangilash

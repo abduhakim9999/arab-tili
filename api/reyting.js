@@ -35,7 +35,7 @@ module.exports = async (req, res) => {
     const hb = Rey.hisob(null).hb, i = kod ? Rey.id(kod) : '';
     const K = { h: Rey.hk(hb, til), s: Rey.sk(til), b: Rey.bk(til) }, T = ['h', 's', 'b'];
     if (kod) {
-      // Rey.VX (rey:vz; 28.12.2026 gacha rey:vy) — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v; avval rey:vx, rey:bx) bu o'quvchi
+      // Rey.VX (rey:wa; 28.12.2026 gacha rey:vy, rey:vz) — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v; avval rey:vx, rey:bx) bu o'quvchi
       // hisoblanganmi: yo'q bo'lsa, saqlashni kutmay bir marta hisoblaymiz (api/soz.js «ol» ham — ilova ochilganda)
       const [bor, bx] = await Rey.redis([['HEXISTS', 'rey:ism', i], ['HEXISTS', Rey.VX, i]]);
       if (!bor || !bx) {
@@ -62,10 +62,10 @@ module.exports = async (req, res) => {
     const ro = Object.keys(ids);
     const r2 = ro.length ? await Rey.redis([['HMGET', 'rey:ism'].concat(ro)]) : [];
     const ism = {}; if (ro.length) ro.forEach(function (x, k) { ism[x] = r2[0][k] || ''; });
-    // «Ҳафта»: har kimning ball tarkibi (28.12.2026; reyting.html — qator bosilganda) — e.t = [savol, lug'at, eshitish, bonus, olov, daqiqa]
+    // «Ҳафта»: har kimning ball tarkibi (28.12.2026; reyting.html — qator bosilganda) — e.t = [эъроб, луғат, эшитиш, якунлар, олов, daqiqa, сарф]; eski 6 sonli yozuv (Сарф ajratilmagan) chiqmaydi — o'quvchi ilovani ochganda yangilanadi (Rey.VX)
     const hi = L.h.map(function (x) { return x[0]; }).concat((A.h || []).map(function (x) { return x[0]; }));
     const r4 = hi.length ? await Rey.redis([['HMGET', Rey.tk(hb, til)].concat(hi)]) : [];
-    const tar = {}; if (hi.length) hi.forEach(function (x, k) { const v = String(r4[0][k] || '').split(',').map(Number); if (v.length === 6 && v.every(isFinite)) tar[x] = v; });
+    const tar = {}; if (hi.length) hi.forEach(function (x, k) { const v = String(r4[0][k] || '').split(',').map(Number); if (v.length === 7 && v.every(isFinite)) tar[x] = v; });
     tash.forEach(function (t) {
       M[t].at = A[t].map(function (x) { const e = { n: ism[x[0]] || '', b: x[1], o: x[2] }; if (x[0] === i) e.men = true; if (t === 'h' && tar[x[0]]) e.t = tar[x[0]]; return e; });
     });

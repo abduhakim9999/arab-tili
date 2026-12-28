@@ -45,6 +45,8 @@ for TRY in 1 2 3; do
   # so'z kartasi variantlari (09.12.2026, foydalanuvchi, 91-dars بِـ... kartasi: «Hammasini tuzat bunday hato bo'lmasin»): to'g'ri javob bitta,
   # chalg'ituvchi javobni o'z ichiga olmaydi / iborasi emas, variantlar o'zaro ichma-ich emas — docs/texnik/14-takror-malumot.md «Variantlar tekshiruvi»
   if [ -f src/build/variant_tekshir.js ] && command -v node >/dev/null 2>&1; then VT=$(node src/build/variant_tekshir.js --marta 4 2>&1) || { printf '%s\n' "$VT" | tail -25; echo "TO'XTA: so'z kartasi variantida xato — node src/build/variant_tekshir.js (takror.js variant() yoki lug'at ma'nosini tuzating)"; exit 11; }; fi
+  # ball qoidasi (28.12.2026): takror.js, sahifa va server bir xil; kunlik olov boshlanish kuni (REY.OLV) — joylash kunining ertasi — docs/texnik/19-mashq-reyting.md «Kunlik olov»
+  if [ -f src/build/ball_tekshir.js ] && command -v node >/dev/null 2>&1; then BT=$(node src/build/ball_tekshir.js 2>&1) || { printf '%s\n' "$BT" | grep XATO | head; echo "TO'XTA: ball qoidasida xato — node src/build/ball_tekshir.js (OLV yozuvi chiqsa: takror.js REY.OLV ni ko'rsatilgan songa o'zgartiring)"; exit 16; }; fi
   # «Эъроб» savollari mazmuni (14.12.2026, foydalanuvchi, 101-dars أَشْهَرِ «مِنْ сабаб жар»: «Hammasini tuzat bunday bolmasin keyin»):
   # javob tahlilga mos, «Нима учун …?» chalg'ituvchisi so'z haqida rost gap emas (yarim to'g'ri) — docs/texnik/23-savollar.md «Yarim to'g'ri chalg'ituvchi»
   if [ -f src/build/savol_mos.py ] && [ -d data ]; then SM=$(python3 src/build/savol_mos.py --xato 2>&1) || { printf '%s\n' "$SM" | grep XATO | head -20; echo "TO'XTA: «Эъроб» savolida xato — src/build/savol-tuzatish.json ni tuzating (python3 src/build/savol_mos.py NN)"; exit 14; }; fi

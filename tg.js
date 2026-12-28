@@ -818,7 +818,7 @@
    - savol (xd…, xs…) — kunning birinchi javobi, yangi ham, takror ham 10 (28.12.2026 gacha takrori 3 edi — REY.TAK;
      foydalanuvchi: «birinchi topganda buncha, keyin topsa buncha emas, hammasini bir xil qilgan yaxshi»; takror.js kunHisob bilan bir xil — olsa);
    - ko'rinish: uch() — tanga aylanib, uchqunlar sochilib «+10» / «+3» ko'tariladi; katta() — bonus (dars +100, bob +1000, kitob +5000,
-     🔥 olov +50): o'rtada medal, nurlar, sanaladigan son, konfetti (bosilsa yopiladi, navbat bilan); toast() — tepada «Сўз «Биламан»га
+     🔥 olov — maqsadning yarmi): o'rtada medal, nurlar, sanaladigan son, konfetti (bosilsa yopiladi, navbat bilan); toast() — tepada «Сўз «Биламан»га
      чиқди +50», «Сўз «Мустаҳкам» бўлди +100» (ketma-ket bo'lsa son qo'shiladi, ekranni to'smaydi); Telegram'da tebranish; prefers-reduced-motion — harakatsiz;
    - olov(): bugun seriya sharti bajarilganda bir marta «Бугунги олов ёнди!» (takror.js kunlik; yuklanmagan bo'lsa — o'zi yuklaydi);
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
@@ -1002,7 +1002,7 @@
       var k = T.kunlik(j || ol(), t, kOpt(t));
       if (!k.ok) return;
       S(KO, d);
-      setTimeout(function () { katta(T.REY.SER_B, { i: 'olov', t: 'Бугунги олов ёнди!', s: k.seriya > 1 ? '🔥 ' + k.seriya + ' кун кетма-кет' : 'Эртага ҳам ёқинг' }); }, 650);
+      setTimeout(function () { katta(k.mukofot, { i: 'olov', t: 'Бугунги олов ёнди!', s: k.seriya > 1 ? '🔥 ' + k.seriya + ' кун кетма-кет' : 'Эртага ҳам ёқинг' }); }, 650);
     });
   }
   /* javob: [kalit, vaqt, 3 | 1, ms]; → berilgan ball (ko'rsatish uchun) */
@@ -1123,11 +1123,15 @@
      01.12.2026 (foydalanuvchi skrinshot bilan: «bu bo'limni yaxshila» → taklif → «qil»): guruhlar ilova bo'limlari bo'yicha (o'quvchi «qayerda
      ball olaman» deb qaraydi), sarlavha qisqa — sharti tagida (ikki qatorga bo'linmaydi), belgilar bitta uslubda (QI; dars/bob/kitob/so'z —
      tabrikdagi IKON chizmasining o'zi), video tugmasi tepada (.bq-vc), «Кунлик олов» qatorida bugungi holat (holat()). Ball qoidasi o'zgarmadi.
+     28.12.2026 (foydalanuvchi: «har birisini o'ziga mos nom bilan nomlash kerak» → maket → «Ha»): guruh nomi va tartibi — «Рейтинг»dagi ustunlar bilan bir xil (reyting.html TUR).
      Qator: [belgi kaliti, sarlavha, sharti, ball, sinf] */
   var QR = [
-    ['Дарс ва саволлар'],
-    ['savol', 'Савол', '«Эъроб», Сарф, «Боб\u00A0якуни», «Китоб\u00A0якуни» — янги ва такрор', '+10'],
-    ['dars', 'Дарс ўтилса', '«Эъроб»да «Асосий» тўлиқ ёки 80%', '+100'],
+    ['Эъроб'],
+    ['savol', 'Тўғри жавоб', 'Янги ва такрор савол, якунлардагиси ҳам', '+10'],
+    ['dars', 'Дарс ўтилса', '«Асосий» қисми тўлиқ ёки 80%', '+100'],
+    ['Сарф'],
+    ['savol', 'Тўғри жавоб', 'Янги ва такрор савол', '+10'],
+    ['Якунлар'],
     ['bob', '«Боб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+1000'],
     ['kitob', '«Китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+5000'],
     ['Луғат'],   /* 08.12.2026: pastki tugma «Машқ» → «Луғат» */
@@ -1136,8 +1140,8 @@
     ['mus', 'Сўз «Мустаҳкам» бўлса', '7 ва 21 кунлик текширувдан ўтса', '+100'],
     ['Эшитиш'],
     ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN ? 'Душанба, 14 декабрдан. Ҳозирча — 5 балл' : '', '+20'],   /* 12.12.2026: 5 → 20 (ESH_DAN dan) */
-    ['Ҳар куни'],
-    ['olov', 'Кунлик олов', 'Кунига 200 балл, камида 100 таси жавоблардан', '+50']
+    ['Олов'],
+    ['olov', 'Кунлик мақсадга етилса', 'Мақсад — ўтган ҳафтадаги ўртачангизга қараб. Камида 100 бали «Эшитиш»дан ташқари', '+150']
   ];
   /* belgilar — hammasi bitta uslubda: oq to'ldirish, qator rangidagi chiziq (currentColor) */
   function qsv(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
@@ -1180,15 +1184,16 @@
     (document.head || document.documentElement).appendChild(s);
   }
   /* «Кунлик олов» qatorida bugungi holat (01.12.2026) — «Машқ» sarlavhasidagi «🔥 N кун» bloki bilan bir xil hisob (takror.html seriya bloki,
-     takror.js kunlik): 200 gacha — «Бугун: N / 200», 200 bor-u javoblardan 100 yo'q — «Яна N балл жавобдан», yongan — «Бугун ёнди ✓» */
+     takror.js kunlik): maqsadgacha — «Бугун: 320 / 550», maqsadcha bor-u javoblardan 100 yo'q — «Эшитишсиз: 10 / 100», yongan — «Бугун ёнди ✓» */
   function holat(el) {
     if (!el || !LS) return;
     takrorOl(function (T) {
       var t = Date.now(), k = T.kunlik(ol(), t, kOpt(t)), kj = !k.ok && k.bugun >= k.chegara;
       var f = Math.min(100, Math.round((kj ? k.javob * k.chegara / k.chegaraJ : k.bugun) * 100 / k.chegara));
       el.innerHTML = k.ok ? '<span class="bq-ot">Бугун ёнди ✓</span>' + (k.seriya > 1 ? '<span class="bq-os">🔥 ' + k.seriya + ' кун кетма-кет</span>' : '')
-        : '<i class="bq-ob" aria-hidden="true"><u style="width:' + f + '%"></u></i><span class="bq-ot">' + (kj ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугун: ' + k.bugun + ' / ' + k.chegara) + '</span>';
+        : '<i class="bq-ob" aria-hidden="true"><u style="width:' + f + '%"></u></i><span class="bq-ot">' + (kj ? 'Эшитишсиз: ' + k.javob + ' / ' + k.chegaraJ : 'Бугун: ' + k.bugun + ' / ' + k.chegara) + '</span>';
       el.className = 'bq-ol' + (k.ok ? ' ok' : ''); el.hidden = false;
+      var em = el.closest('.bq-r'); em = em && em.querySelector('em'); if (em) em.textContent = '+' + k.mukofot;   /* mukofot — shaxsiy maqsadning yarmi */
     });
   }
   /* «Ҳар дақиқа тинглаш» qatorida bugungi holat (06.12.2026): «Бугун: N дақиқа · +B»; hali tinglanmagan bo'lsa — yo'q */

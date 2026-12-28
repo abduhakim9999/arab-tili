@@ -39,9 +39,9 @@ static float qalqon2(float x,float y){x=fabsf(x);float w=.80f,yo=.28f,a=.62f;flo
 static float D(V q){V p=v(q.x*CA+q.z*SA,q.y,-q.x*SA+q.z*CA);float d=9;
   if(TUR==0)bir(&d,tanga(p,1.f,1),OLTIN);
   else if(TUR==1){ // ochiq kitob
-    float ca=.66f,sa=.75f;V b=v(p.x,p.y+.46f,p.z);V k=v(b.x,b.y*ca+b.z*sa,-b.y*sa+b.z*ca);k=v(b.x,b.y*sa+b.z*0+b.y*0,0);
+    V b=v(p.x,p.y+.46f,p.z);
     // kitob tekisligi: tomoshabinga ~48° qiyalatilgan
-    float t=.80f,c=cosf(t),s=sinf(t);k=v(b.x,b.y*c-b.z*s*-1.f,b.z*c-b.y*s);   // k.y — sahifadan yuqoriga, k.z — kitob bo'yi
+    float t=.80f,c=cosf(t),s=sinf(t);V k=v(b.x,b.y*c+b.z*s,b.z*c-b.y*s);   // k.y — sahifadan yuqoriga, k.z — kitob bo'yi
     float u=fabsf(k.x),e=.045f+.25f*powf(cl(1-u/1.02f,0,1),.55f)*sm(0,.16f,u+.045f)+.05f*u;
     float ys=k.y-u*.10f;
     float pg=smax(smax(u-.98f,fabsf(k.z)-.64f,.03f),smax(ys-e,-ys+.0f,.02f),.03f)*.72f;bir(&d,pg,QOGOZ);

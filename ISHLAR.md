@@ -7,6 +7,7 @@ Oxirgi joylash: v427 · 28.12.2026 08:37 · tayyor 4feacc0572245d85c5ff988e798e5
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| yuklanish | ishda | 28.12.2026 08:37 | Yuklanish: avval telefondagi nusxa, birinchi kirishda bosh ekran oldin, yangi versiya jim | sw.js | ochish: yol.html |
 | harf-belgi | joylandi v427 | 28.12.2026 08:37 | «Эъроб» savollarida bir harfli so'z belgisi (لِ، بِ، وَ) so'z boshida turishi | savol.js | ochish: 89.html#t3 |
 | keyin-ganidan | joylandi v427 | 28.12.2026 08:37 | 89-dars «тугатишидан» → «тугатганидан» (بَعْدَ أَنْ), tekshiruvga qoida | 89.html | ochish: 89.html#t3 |
 | belgi-burchak | joylandi v427 | 28.12.2026 08:37 | «Эъроб» javob tugmasidagi ✓/✗ belgisi so'zni yopmasin — burchakka (maket) | shell.css | ochish: 89.html#t3 |

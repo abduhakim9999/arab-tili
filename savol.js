@@ -48,6 +48,9 @@
     st.textContent = '.qtur{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;border:1px solid var(--bd);color:var(--ac)}' +
       '.qsv{font-size:19px;font-weight:700;line-height:1.4;color:var(--tx);margin:6px 0 10px}' +
       '.qo.qk1{grid-template-columns:1fr}.qo.qk2{grid-template-columns:1fr 1fr}' +
+      /* sig'magan variantlar — ustma-ust, to'liq kenglikda (sigdir, 28.12.2026); so'z va harakat nomi bir qatorda */
+      '.qo.qks{grid-template-columns:1fr}.qo.qks button{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px}' +
+      '.qo.qks button span{font-size:13px}.qo.qks button b:not(.qtx){position:relative;top:5px}' +
       '.qo button b.qtx{font-family:inherit;font-size:16px;line-height:1.45;font-weight:500;padding:4px 2px}' +
       '.qs .qw{cursor:pointer;border-bottom:2px dashed var(--bd);border-radius:6px;padding:0 3px}' +
       '.qs .qw.ok{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}.qs .qw.no{background:rgba(220,38,38,.18);border-bottom-color:#dc2626}' +
@@ -254,6 +257,22 @@
       '<div class="qf" id="qf"></div><div class="qb hide" id="qb"><button class="pr" onclick="qgo(1)">' + (qi == QZ.length - 1 ? 'Натижа' : 'Кейинги') + '</button></div></div>';
     if (q.ch != null) fb(q);
   }
+  /* Variantlar yonma-yon sig'maydimi (28.12.2026, 18-dars «дастурхонда»: 3-tugma ekrandan chiqib, oxiri kesilardi) — haqiqiy
+     kenglik o'lchanadi, harf soniga qaralmaydi: sig'masa `.qks` (ustma-ust). Sahifaning o'z harakat savoli ham (qshow), burilganda
+     va shrift yuklangach ham — shuning uchun #p3 kuzatiladi. */
+  function sigdir() {
+    var o = document.querySelector('#p3 .qo'); if (!o) return;
+    o.classList.remove('qks');
+    if (!o.clientWidth) return;   /* yorliq yopiq */
+    var r = o.getBoundingClientRect().right + 1;
+    if ([].some.call(o.children, function (x) { return x.getBoundingClientRect().right > r || x.scrollWidth > x.clientWidth + 1; })) o.classList.add('qks');
+  }
+  (function () {
+    var p = document.getElementById('p3'), en = 0; if (!p) return;
+    if (window.MutationObserver) new MutationObserver(sigdir).observe(p, { childList: true });
+    if (window.ResizeObserver) new ResizeObserver(function () { var w = p.clientWidth; if (w !== en) { en = w; sigdir(); } }).observe(p);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+  })();
   function ans(b) {
     var q = QZ[qi];
     if (q.ch != null) return;

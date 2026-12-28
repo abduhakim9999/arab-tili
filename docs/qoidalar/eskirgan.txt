@@ -148,3 +148,6 @@ re:`visibility:hidden` \(joyi saqlanadi	tarkib-korinishi «Qatorlarga bo'linish�
 Testda fe'l moziyda so'raladi	lugat.md 4b: takror kartasida fe'l gapdagi shaklda (24.12.2026)
 re:kartada (uch shakl turadi|ma'no «-моқ»)	lugat.md 4b: «Матндаги маъноси?» da gapdagi shakl (24.12.2026)
 2-jild uchun hozircha karta yo'q	18-qobiq «2-jild»: 2-jild boshlandi (27.12.2026)
+кейинги кунларда — 3	19-mashq-reyting «Teng ball»: takror savol ham 10 (04.01.2027)
+re:takror savol(i)? (— )?3\b	19-mashq-reyting «Teng ball»: takror savol ham 10 (04.01.2027)
+re:«Боб якуни» \+200	19-mashq-reyting «Teng ball»: 1000 / 5000, haftasiga bir marta (04.01.2027)

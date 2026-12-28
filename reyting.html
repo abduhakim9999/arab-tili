@@ -109,6 +109,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-tb i{display:block;min-width:4px}.r-tb .k-q{min-width:0;background:none}
 .r-tk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12.5px;line-height:1.35;color:var(--mu)}
 .r-tk b{flex:none;display:flex;align-items:center;gap:3px;font-weight:600;font-variant-numeric:tabular-nums}
+/* o'tgan hafta bilan solishtirish (28.12.2026): o'zining o'tgan haftasigacha yo'l; o'tgach — «+N» */
+.r-ob{height:6px;margin:10px 0 0;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mu) 14%,transparent)}.r-ob i{display:block;height:100%;border-radius:3px;background:#e3a008}
+.r-ob.ok i{background:var(--ac)}.r-tk.ok span,.r-tk.ok b{color:var(--ac);font-weight:700}
 .r-tg{margin:10px 0 0;padding:6px 0 0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent)}
 .r-tc{display:flex;align-items:center;gap:8px;min-width:0;padding:4px 0;font-size:14.5px;line-height:1.25}
 .r-tc>i{flex:none;width:9px;height:9px;border-radius:50%}
@@ -164,9 +167,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var ism = (J('ism', null) || {}).n || '';
     var R = J(SN ? 'yol-sinov' : 'yol', null), RD = (R && R.d) || {};   /* «dars o'tildi» bonusi faqat o'tilgan darsga (server — api/_rey.js otgan, 26.11.2026) */
     var RY = (R && R.y) || {};                         /* «Боб якуни» / «Китоб якуни» bonusi — faqat o'tilganiga (server — api/_rey.js yakOt, 28.11.2026) */
-    var opt = { otgan: function (n) { return !!(RD[n] && +RD[n].b >= 80); }, yak: function (k) { return !!(RY[k] && +RY[k].b >= 80); } };
+    var opt = { otgan: function (n) { return !!(RD[n] && +RD[n].b >= 80); }, yak: function (k) { return !!(RY[k] && +RY[k].b >= 80); }, soz: J(SN ? 'soz-sinov' : 'soz', null) };
     return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && (x.tb != null ? x.tb : x.bilgan)) || 0,
-      kut: x && x.tb != null ? Math.max(0, (x.bilgan || 0) - x.tb) : 0, hb: hb, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan); kut — o'zi belgilagan, hali tekshirilmagan so'zlar */
+      kut: x && x.tb != null ? Math.max(0, (x.bilgan || 0) - x.tb) : 0, hb: hb, ut: window.Takror && Takror.ball && hb ? Takror.ball(j, hb - 7 * 864e5, hb, opt) : 0, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan); kut — o'zi belgilagan, hali tekshirilmagan so'zlar */
   }
   /* «Бу ҳафта сиз» kartochkasi (06.12.2026; 08.12.2026 dan yangi ko'rinish — foydalanuvchi: «shu statistikani yaxshiroq ko'rsatadigan varianting
      bormi» → chizma → «Qil»): jami va o'rin; tasma — keyingi o'ringacha yo'l (to'lgan qismi tur ranglarida, bo'sh qismi — qolgan ball; o'rin
@@ -189,6 +192,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     if (x.jami || q) h += '<div class="r-tb" aria-hidden="true">' + bor.map(function (u) { return '<i class="k-' + u[0] + '" style="flex:' + x[u[0]] + '"></i>'; }).join('') + (q ? '<i class="k-q" style="flex:' + q + '"></i>' : '') + '</div>';
     var kap = q ? joy.k + '-ўринга ' + q + ' балл қолди' : joy && joy.o === 1 ? 'Биринчи ўриндасиз!' : '';
     if (kap) h += '<div class="r-tk"><span>' + kap + '</span>' + (q && joy.b != null ? '<b>' + BAYROQ + joy.b + '</b>' : '') + '</div>';
+    if (m.ut > 0) {                                     /* o'zining o'tgan haftasi — kamaygani yozilmaydi, faqat qancha qolgani yoki o'tgani */
+      var od = x.jami > m.ut;
+      h += '<div class="r-ob' + (od ? ' ok' : '') + '" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(x.jami * 100 / m.ut)) + '%"></i></div>' +
+        '<div class="r-tk' + (od ? ' ok' : '') + '"><span>' + (od ? 'Ўтган ҳафтангиздан ўтдингиз ✓' : 'Ўтган ҳафтангиздан ўтишга ' + (m.ut - x.jami + 1) + ' балл') + '</span><b>' + (od ? '+' + (x.jami - m.ut) : m.ut) + '</b></div>';
+    }
     h += '<div class="r-tg">' + bor.map(function (u) {
       return '<div class="r-tc"><i class="k-' + u[0] + '"></i><span>' + u[1] + '</span>' + (u[0] === 'e' && x.daq ? '<small>' + x.daq + ' дақиқа</small>' : '') + '<b>' + x[u[0]] + '</b></div>';
     }).join('') + (yoq.length ? '<p class="r-tz"><span>Ҳали йўқ:</span> ' + yoq.map(function (u) { return '<span>' + u[1] + '</span>'; }).join(' · ') + '</p>' : '') + '</div>';
@@ -263,7 +271,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m, joy) : '';   /* 06.12.2026 — o'z ball tarkibi */
     var izQ = tf && joy && (joy.q > 0 || joy.o === 1) ? '' : izoh;   /* «N-ўринга X балл қолди» kartada tursa — o'z qatorida takrorlanmaydi */
     $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
-      (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
+      (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : Date.now() >= Takror.REY.TENG ? 'Тўғри жавоб 10 · бонуслар' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
     /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
     var kutH = function (r) { return T === 'b' && r.k > 0 ? '<small class="k">+' + r.k + ' кутяпти</small>' : ''; };
     var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */

@@ -1583,9 +1583,12 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       }
       yoz();
       app.innerHTML = yakNatijaH(kl, R.y[kl], false);
-      /* BALL (28.11.2026, foydalanuvchi: «Боб якуни» +200, «Китоб якуни» +500 — birinchi marta qabul bo'lganda; takror.js REY, server — api/_rey.js yakOt) */
-      if (ok && avval < YAK && window.Ball && Ball.bonus) setTimeout(function () {
-        try { Ball.bonus('xy' + kl, b.kitob ? 500 : 200, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
+      /* BALL (28.11.2026: «Боб якуни» +200, «Китоб якуни» +500 — birinchi marta qabul bo'lganda; 04.01.2027 dan (REY.TENG) +1000 / +5000, har imtihon
+         haftasiga bir marta — foydalanuvchi, 28.12.2026: «juda qiyin, ko'p vaqt ketadi … ko'proq ball berish kerak»; takror.js REY, server — api/_rey.js yakOt).
+         Shu haftada olingan bo'lsa — Ball.bonus o'zi bermaydi */
+      var tng = !!(window.Ball && Ball.TENG && hoz >= Ball.TENG);
+      if (ok && (tng || avval < YAK) && window.Ball && Ball.bonus) setTimeout(function () {
+        try { Ball.bonus('xy' + kl, b.kitob ? (tng ? 5000 : 500) : tng ? 1000 : 200, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
       }, 450);
       tugma(ok ? '<button class="y-b y-b1" id="yq2">Йўлга қайтиш</button>' : '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="y-b" id="yq2">Йўлга қайтиш</button><button class="y-b y-b1" id="yn">Хатоларни тузатиш · ' + IM.xato.length + '</button></div>');
       var yn = document.getElementById('yn'); if (yn) yn.onclick = function () { yakBosh(kl, 'x'); };

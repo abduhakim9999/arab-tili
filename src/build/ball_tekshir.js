@@ -39,7 +39,7 @@ teng('olov: OLV dan oldin 200 / +50', kl(n(2026, 12, 20, 25), 2026, 12, 20), [20
 if (birinchi) teng('olov: birinchi hafta 300 / +150', [kl(n(2027, 1, 3, 29), 2027, 1, 3), kl(n(2027, 1, 3, 30), 2027, 1, 3)], [[300, 150, 0, false], [300, 150, 0, true]]);
 teng("olov: o'rtacha 800 — 550 / +275", kl(n(2027, 1, 4, 90).concat(n(2027, 1, 6, 70), n(2027, 1, 11, 54)), 2027, 1, 11), [550, 275, 800, false]);
 teng("olov: o'rtacha 350 — eng kami 300", kl(n(2027, 1, 5, 35), 2027, 1, 12), [300, 150, 350, false]);
-teng("olov: o'rtacha 3000 — eng ko'pi 1000", kl(n(2027, 1, 5, 100, 100), 2027, 1, 12), [1000, 500, 3000, false]);
+teng("olov: o'rtacha 2200 — eng ko'pi 1000", kl(n(2027, 1, 5, 100, 60), 2027, 1, 12), [1000, 500, 2200, false]);
 teng("olov: bonuslar o'rtachaga kirmaydi", kl(n(2027, 1, 5, 80).concat([['xyK1', D(2027, 1, 5, 20)], ['xyk1b1', D(2027, 1, 7, 9)], ['xo5', D(2027, 1, 8, 9)]]), 2027, 1, 12)[2], 800);
 teng("olov: o'tgan hafta kirmagan — 300", kl(n(2027, 1, 5, 80), 2027, 1, 19), [300, 150, 0, false]);
 teng('olov: faqat tinglash bilan yonmaydi', kl([['xm', D(2027, 1, 12, 9), 0, 60]], 2027, 1, 12)[3], false);

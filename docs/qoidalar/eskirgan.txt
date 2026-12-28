@@ -159,3 +159,6 @@ upd-parda	01-sayt-joylash «Yuklanish tartibi»: yangi versiya jim, parda yo'q (
 upd-bar	01-sayt-joylash «Yuklanish tartibi»: yangi versiya jim, «Янгилаш» tugmasi yo'q (28.12.2026)
 tepadagilar tugma bilan	19-mashq-reyting «Ro'yxat barmoq bilan suriladi»: tugma yo'q (28.12.2026)
 faqat o'quvchi, 2 ta yuqoridagi va 2 ta pastdagi	19-mashq-reyting «Ro'yxat barmoq bilan suriladi»: ro'yxat to'liq (28.12.2026)
+Кунига 200 балл	19-mashq-reyting «Kunlik olov»: shaxsiy maqsad, mukofot — yarmi (28.12.2026)
+re:кунига 200 балл 🔥	19-mashq-reyting «Kunlik olov» (28.12.2026)
+Бугунги оловга яна	19-mashq-reyting «Kunlik olov»: gulxan ostida «320 / 550» (28.12.2026)

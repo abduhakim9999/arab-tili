@@ -9,6 +9,7 @@ Oxirgi joylash: v427 · 28.12.2026 08:37 · tayyor 4feacc0572245d85c5ff988e798e5
 |---|---|---|---|---|---|
 | yuklanish | ishda | 28.12.2026 08:37 | Yuklanish: avval telefondagi nusxa, birinchi kirishda bosh ekran oldin, yangi versiya jim | sw.js | ochish: yol.html |
 | kutyapti | ishda | 28.12.2026 08:49 | Рейтинг: «+N кутяпти» va «Ҳозир текшириш» izohi yo'q; «Биламан» belgisi faqat testdan o'tgach (maket) | reyting.html, takror.html, takror.js | ochish: reyting.html |
+| reyting-surish | ishda | 28.12.2026 08:55 | Рейтинг: рўйхат қўл билан сурилади, «Тепадагиларни кўриш» йўқ; «Бу ҳафта сиз» ихчам (maket) | reyting.html | ochish: reyting.html |
 | harf-belgi | joylandi v427 | 28.12.2026 08:37 | «Эъроб» savollarida bir harfli so'z belgisi (لِ، بِ، وَ) so'z boshida turishi | savol.js | ochish: 89.html#t3 |
 | keyin-ganidan | joylandi v427 | 28.12.2026 08:37 | 89-dars «тугатишидан» → «тугатганидан» (بَعْدَ أَنْ), tekshiruvga qoida | 89.html | ochish: 89.html#t3 |
 | belgi-burchak | joylandi v427 | 28.12.2026 08:37 | «Эъроб» javob tugmasidagi ✓/✗ belgisi so'zni yopmasin — burchakka (maket) | shell.css | ochish: 89.html#t3 |

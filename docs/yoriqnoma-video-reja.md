@@ -12,7 +12,7 @@
 | 4 | Дарс «Эъроб»и ва «Боб якуни» | savol turlari, 80%, keyingi dars ochilishi, so'zlar «Машқ»ga tushishi, +100 ball; «Хатолар устида ишлаш», bob imtihoni (26.11.2026 dan; oldin yorliq nomi «Машқ» edi) | dars «Эъроб» yorlig'i | 2 | ovozli ko'rsatma bor (`erob`, saytda) |
 | 5 | «Машқ» қандай ишлайди | «Бугунги машқ» (26.11.2026 dan faqat so'z), ikki tomonli karta, «Кўрсатиш», «Билдим / Билмадим», «Луғат» belgilari | «Машқ» ⓘ | 1 | ovozli ko'rsatmalar bor (`takror`, `lugat`, saytda) |
 | 6 | Сўз йўли | so'z 4 pog'onadan qanday o'tadi | «Машқ» ⓘ | 1 | saytda (oxirgi yangilanish — 08.12.2026) |
-| 7 | Баллар ва рейтинг | nimaga qancha ball, 🔥 seriya, «Ҳафта» va «Сўзлар» | «Рейтинг» ⓘ va «Машқ»dagi «🔥 N кун» | 1 | saytda, ovozi bilan (oxirgi yangilanish — 08.12.2026) |
+| 7 | Баллар ва рейтинг | nimaga qancha ball, 🔥 seriya, «Ҳафта» va «Сўзлар» | «Нимага қанча балл» oynasidagi «Видео», «Луғат»dagi «🔥 N кун» | 1 | eskirgan — 28.12.2026 dan ilovada vaqtincha yopiq, 10-nusxa kerak (`docs/ball-video.md`) |
 | 8 | Эшитиш | «Матн / Луғат / Таркиб» yo'laklari, sozlash, oflayn | «Эшитиш» | keyin | ovozli ko'rsatma bor (`esh`, saytda); pleyer qayta qilinsa — yangilanadi |
 | 9 | Грамматика | «Сарф», «Наҳв», «Татбиқ» | «Грамматика» | keyin | ovozli ko'rsatma bor (`gram`, saytda) |
 | 10 | Созламалар ва аккаунт | Telegram orqali kirish, natijalar saqlanishi, til, ko'rinish, kunlik so'zlar soni | «Яна» / «Созламалар» | 3 | ovozli ko'rsatma bor (`yana`, saytda) |
@@ -31,7 +31,7 @@
 
 ## 3. Ilovadagi joyi
 
-26.11.2026 (foydalanuvchi: «yaxshi variantni o'ylab, o'shani qil») — qilindi (`tayyor-video-ball`): umumiy oyna va ro'yxat `tg.js` `Vid` (`docs/texnik/20-yoriqnoma.md`); «Рейтинг» ⓘ, «Машқ»dagi «🔥 N кун», «Йўриқнома» → «🎬 Видеолар». Qoralama video asosiy saytda ko'rinmaydi (`q`).
+26.11.2026 (foydalanuvchi: «yaxshi variantni o'ylab, o'shani qil») — qilindi (`tayyor-video-ball`): umumiy oyna va ro'yxat `tg.js` `Vid` (`docs/texnik/20-yoriqnoma.md`); «Рейтинг» (28.12.2026 dan ⓘ — ball ro'yxati, `docs/texnik/19-mashq-reyting.md`), «Луғат»dagi «🔥 N кун», «Йўриқнома» → «🎬 Видеолар». Qoralama video asosiy saytda ko'rinmaydi (`q`).
 
 - Har video — o'z bo'limidagi ⓘ ortida, pastdan chiqadigan oynada («Машқ»dagidek: birinchi kirishda bir marta o'zi ochiladi, video o'zi boshlanmaydi; ko'rilmaguncha ⓘ yonida sariq nuqta).
 - Hammasi — «Яна» → «Йўриқнома» tepasida, shu jadval tartibida.

@@ -13,7 +13,7 @@ function isMp3(u) { return /\.mp3$/i.test(new URL(u).pathname); }
 
 /* 08.11.2026: yangilanish bo'lak-bo'lak — har fayl alohida; o'zgarmagani (H dagi xesh bir xil) eski keshdan ko'chiriladi,
    internetdan kelmagani ham eski nusxada qoladi — o'rnatish hech qachon butunlay bekor bo'lmaydi (sekin internetda ham).
-   28.12.2026: (1) fayllar 6 tadan, FILES tartibida (avval qobiq, keyin darslar) — 98 tasi birdan so'ralsa ochiq sahifaga internet qolmasdi;
+   28.12.2026: (1) fayllar 3 tadan, FILES tartibida (avval qobiq, keyin darslar) — 98 tasi birdan so'ralsa ochiq sahifaga internet qolmasdi;
    (2) o'rnatish yarmida uzilsa (ilova yopildi) — keyingi safar davomidan; (3) HK (sw-hash.json) — kesh to'liq degan belgi, eng oxirida yoziladi:
    {fayl: xesh, _yoq: {kelmagan fayllar}, _t: vaqt, _jim: 1, _majbur: 1 — darhol almashgan}. */
 var HK = 'sw-hash.json', YQ = 'sw-yoq.json';
@@ -62,7 +62,7 @@ self.addEventListener('install', function (e) {
       var fl = FILES.filter(function (f) { return !/\.mp3$/i.test(f); });
       function yangimi(f) { return !(H[f] && (oh[f] === H[f] && !(oh._yoq && oh._yoq[f]))); }
       jami = fl.filter(function (f) { return yangimi(f) && !bor[f]; }).length;
-      return navbat(fl, 6, function (f) {
+      return navbat(fl, 3, function (f) {
         if (bor[f]) { got[f] = H[f] || ''; return Promise.resolve(); }
         if (!yangimi(f)) return fromOld(f).then(function (ok) { if (!ok) return fromNet(f); }).catch(function () {});
         return fromNet(f).catch(function () {}).then(function () { bitdi++; xabar(bitdi === jami); });

@@ -339,10 +339,10 @@
         }, 300);
       };
       if (!SWK.controller) {
-        /* birinchi kirish: oflayn nusxa (hamma darslar, ≈7 MB) bosh ekran chizilgandan keyin yuklana boshlaydi — oldin birga yuklanib,
+        /* birinchi kirish: oflayn nusxa (hamma darslar, ≈7 MB) bosh ekran chizilgach 4 s dan keyin yuklana boshlaydi (o'quvchi darhol dars bossa, internet darsga qolsin) — oldin birga yuklanib,
            sekin internetda bosh ekranni to'sib qo'yardi. Ro'yxatdan o'tkazish hamma sahifada bor (qobiq.js, NN.html…) — shu yerda kechiktiriladi */
         var reg0 = SWK.register;
-        SWK.register = function () { var a = arguments; return new Promise(function (ok, no) { ochilgach(500, function () { reg0.apply(SWK, a).then(ok, no); }); }); };
+        SWK.register = function () { var a = arguments; return new Promise(function (ok, no) { ochilgach(4000, function () { reg0.apply(SWK, a).then(ok, no); }); }); };
       } else {
         /* 10.11.2026: yangi versiyani ilovaga qaytganda va ochiq turganda (10 daqiqada bir) so'rash —
            brauzer o'zi faqat sahifa qayta ochilganda tekshiradi (orqa fondan qaytganda emas) */

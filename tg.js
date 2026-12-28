@@ -424,6 +424,7 @@
   var OYNA = [
     ['.qsl', function () { if (window.Qollanma) Qollanma.yop(); }, 1],
     ['#vo', function (e) { e.querySelector('.vo-x').click(); }],                                     /* yo'riqnoma videosi (Vid.och, shu faylning oxirida) */
+    ['#bq-o', function (e) { e.querySelector('.bq-x').click(); }],                                   /* pastdan chiqadigan ball oynasi (Ball.oyna; 28.12.2026) — ikki qavat bo'lsa, avval ustidagisi */
     ['#lyd', function (e) { e.querySelector('.ly-x').click(); }],                                    /* dars «Луғат»: «Белгиланганларни ёдлаш» (shell.js; 06.12.2026) */
     ['.tour', function (e) { var x = e.querySelector('.tx'); if (x) x.click(); else e.remove(); }],   /* dars turi */
     ['#ysm.on', function (e) { if (window.yClose) yClose(); else e.classList.remove('on'); }],          /* sarf.html: shakl qanday yasalgani oynasi (03.12.2026) — jadval oynasidan oldin yopiladi */
@@ -1218,11 +1219,14 @@
   }
   /* pastdan chiqadigan oyna (qoida(); 28.12.2026 — «Рейтинг»da o'quvchi ball tarkibi ham): h — ichi (.bq-x tugmasi bilan), nom — aria-label */
   function oyna(h, nom) {
-    if (!document.body || document.getElementById('bq-o')) return null;
-    qcss();
+    /* 28.12.2026 (foydalanuvchi: «Нимага қанча балл» bosilmayapti): oyna ichidan ikkinchisi ustidan ochiladi (ko'pi bilan ikki qavat); ostidagisi — #bq-ost,
+       ustidagisi yopilgach yana #bq-o bo'ladi — #bq-o doim eng ustidagi oyna (Escape, «orqaga» — OYNA) */
+    var ost = document.getElementById('bq-o');
+    if (!document.body || (ost && document.getElementById('bq-ost'))) return null;
+    qcss(); if (ost) ost.id = 'bq-ost';
     var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o';
     d.innerHTML = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="' + esc(nom) + '"><div class="bq-tut"></div>' + h + '</div>';
-    var yop = function () { if (!d.id) return; d.id = ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
+    var yop = function () { if (!d.id) return; d.id = ''; if (ost && ost.id) ost.id = 'bq-o'; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
     d.querySelector('.bq-x').onclick = yop;
     d.onclick = function (e) { if (e.target === d) yop(); };
     document.body.appendChild(d);

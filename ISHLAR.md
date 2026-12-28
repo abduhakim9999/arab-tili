@@ -7,6 +7,7 @@ Oxirgi joylash: v426 · 27.12.2026 22:56 · tayyor e8aacb21120ca4fe12208414d55be
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
+| ball-hozir | ishda | 28.12.2026 08:28 | Teng ball 4 yanvardan emas, shu haftadan (28.12.2026 00:00) | takror.js | — |
 | harf-belgi | tayyor | 27.12.2026 22:53 | «Эъроб» savollarida bir harfli so'z belgisi (لِ، بِ، وَ) so'z boshida turishi | savol.js | ochish: 89.html#t3 |
 | keyin-ganidan | tayyor | 28.12.2026 07:54 | 89-dars «тугатишидан» → «тугатганидан» (بَعْدَ أَنْ), tekshiruvga qoida | 89.html | ochish: 89.html#t3 |
 | belgi-burchak | tayyor | 28.12.2026 08:12 | «Эъроб» javob tugmasidagi ✓/✗ belgisi so'zni yopmasin — burchakka (maket) | shell.css | ochish: 89.html#t3 |

@@ -154,3 +154,6 @@ re:«Боб якуни» \+200	19-mashq-reyting «Teng ball»: 1000 / 5000, haft
 «+N кутяпти»	19-mashq-reyting «Tekshirilmagan belgi»: reytingda ko'rsatilmaydi (28.12.2026)
 Ҳозир текшириш	19-mashq-reyting «Tekshirilmagan belgi»: «Бугунги машқ»da o'zi chiqadi (28.12.2026)
 re:«Барча сўзлар» tepasidagi «Текшириш»	19-mashq-reyting «Tekshirilmagan belgi»: qator olib tashlandi (28.12.2026)
+Саҳифа 1.5 с кутади	01-sayt-joylash «Yuklanish tartibi»: telefondagi nusxa darhol (28.12.2026)
+upd-parda	01-sayt-joylash «Yuklanish tartibi»: yangi versiya jim, parda yo'q (28.12.2026)
+upd-bar	01-sayt-joylash «Yuklanish tartibi»: yangi versiya jim, «Янгилаш» tugmasi yo'q (28.12.2026)

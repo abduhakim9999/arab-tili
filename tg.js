@@ -325,92 +325,52 @@
   });
   window.addEventListener('pageshow', goOff);
 
-  /* yangi versiya yuklanib bo'lishi bilan sahifa bir marta o'zi yangilanadi */
+  /* YUKLANISH (28.12.2026; docs/texnik/01-sayt-joylash.md «Yuklanish tartibi»): sahifa telefondagi nusxadan ochiladi, yangi versiya jim yuklanadi
+     va keyingi sahifaga o'tganda yoki ilova qayta ochilganda chiqadi — parda, «Янгилаш» tugmasi va o'zi qayta yuklanish yo'q */
   try {
-    if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
-      /* 06.11.2026: o'xshamasa o'zi qayta urinadi — internet qaytganda, ilovaga qaytganda, audio to'xtaganda;
-         audio o'ynayotganda yoki yozish maydonida turganda yangilanmaydi (eshitish bo'linmasin) */
-      var upd = false, rlAt = 0;
-      var busy = function () {
-        var a = document.querySelectorAll('audio'), i;
-        for (i = 0; i < a.length; i++) if (!a[i].paused && !a[i].ended) return true;
-        var f = document.activeElement; return !!(f && /^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName));
+    if ('serviceWorker' in navigator) {
+      var SWK = navigator.serviceWorker, bosh0 = Date.now();
+      /* sahifa ochilib bo'ldimi: hamma fayli keldi va #app (bo'lsa) chizildi; ko'pi bilan 30 s kutiladi */
+      var ochilgach = function (kut, fn) {
+        var i = setInterval(function () {
+          var el = document.getElementById('app');
+          if ((document.readyState !== 'complete' || (el && (el.textContent || '').length < 150)) && Date.now() - bosh0 < 30000) return;
+          clearInterval(i); setTimeout(fn, kut);
+        }, 300);
       };
-      /* 10.11.2026: audio sabab o'zi yangilana olmasa — tepada «Янгилаш» tugmasi (bosilsa darhol, bosilmasa audio to'xtaganda o'zi) */
-      var bar = null;
-      var showBar = function () {
-        if (bar || !document.body) return;
-        bar = document.createElement('button'); bar.type = 'button'; bar.className = 'upd-bar';
-        bar.textContent = '\u21bb Янги версия тайёр \u00b7 Янгилаш';
-        bar.style.cssText = 'position:fixed;top:calc(10px + var(--tgt,env(safe-area-inset-top,0px)));left:50%;transform:translateX(-50%);' +
-          'z-index:2147483000;border:0;border-radius:999px;padding:10px 18px;background:#167a4f;color:#fff;' +
-          'font:600 15px/1.2 system-ui,-apple-system,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25);white-space:nowrap;cursor:pointer';
-        bar.addEventListener('click', function () { rlAt = Date.now(); goOn(); location.reload(); });
-        document.body.appendChild(bar);
-      };
-      var rel = function () {
-        if (!upd || document.hidden || !navigator.onLine) return;
-        if (busy()) { showBar(); return; }
-        if (Date.now() - rlAt < 10000) return;
-        rlAt = Date.now(); goOn(); location.reload();
-      };
-      /* 10.11.2026: yangi versiyani ilovaga qaytganda va ochiq turganda (10 daqiqada bir) so'rash —
-         brauzer o'zi faqat sahifa qayta ochilganda tekshiradi (orqa fondan qaytganda emas) */
-      var chkAt = Date.now();
-      var check = function () {
-        if (upd || document.hidden || !navigator.onLine || Date.now() - chkAt < 60000) return;
-        chkAt = Date.now();
-        navigator.serviceWorker.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
-      };
-      /* 25.11.2026 (foydalanuvchi: «ochganda eski versiyasi ko'rinib qolyapti, keyin yana qayta olyapti»): yangi versiya ilova endi
-         ochilganda yoki orqa fondan qaytganda (12 s ichida, hali hech narsa bosilmagan) topilsa — eski sahifa ustida «Янги версия
-         юкланмоқда… N%» pardasi, tayyor bo'lishi bilan darhol yangilanadi. 25 s da tugamasa yoki o'rnatish buzilsa — parda yo'qoladi,
-         eski versiyada davom etadi (keyin avvalgidek). Ishlatib turgan paytda topilsa — avvalgidek, pardasiz. Foiz — sw.js install xabari. */
-      var ochAt = Date.now(), tegdi = false, parda = null, pT = 0;
-      ['pointerdown', 'touchstart', 'keydown'].forEach(function (t) { document.addEventListener(t, function () { if (!parda) tegdi = true; }, true); });
-      document.addEventListener('visibilitychange', function () { if (!document.hidden) { ochAt = Date.now(); tegdi = false; } });
-      var pardaYop = function () { clearTimeout(pT); if (parda) { try { parda.remove(); } catch (x) {} parda = null; } };
-      var pardaOch = function () {
-        if (parda || upd || tegdi || document.hidden || busy() || Date.now() - ochAt > 12000 || !document.body) return;
-        var ru = window.Profil && Profil.til === 'ru', bs = getComputedStyle(document.body), fon = bs.backgroundColor;
-        if (!fon || /rgba\(0, 0, 0, 0\)|transparent/.test(fon)) fon = matchMedia('(prefers-color-scheme: dark)').matches ? '#15171a' : '#fbf8f1';
-        parda = document.createElement('div'); parda.className = 'upd-parda';
-        parda.style.cssText = 'position:fixed;inset:0;z-index:2147483001;display:flex;flex-direction:column;align-items:center;justify-content:center;' +
-          'gap:14px;background:' + fon + ';color:' + bs.color + ';font:600 16px/1.3 system-ui,-apple-system,sans-serif;text-align:center;padding:24px';
-        var sp = document.createElement('div');
-        sp.style.cssText = 'width:38px;height:38px;border-radius:50%;border:4px solid rgba(22,122,79,.2);border-top-color:#167a4f';
-        var tx = document.createElement('div'); tx.textContent = ru ? 'Загружается новая версия…' : 'Янги версия юкланмоқда…';
-        var n = document.createElement('div'); n.className = 'upd-n'; n.style.cssText = 'font-size:14px;opacity:.7;min-height:18px';
-        parda.appendChild(sp); parda.appendChild(tx); parda.appendChild(n);
-        document.body.appendChild(parda);
-        try { sp.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 900, iterations: Infinity }); } catch (x) {}
-        pT = setTimeout(pardaYop, 25000);
-      };
-      var kuzat = function (w) {
-        if (!w || w === navigator.serviceWorker.controller) return;
-        pardaOch();
-        w.addEventListener('statechange', function () { if (w.state === 'redundant') pardaYop(); });
-      };
-      navigator.serviceWorker.getRegistration().then(function (r) {
-        if (!r) return;
-        kuzat(r.installing || r.waiting);
-        r.addEventListener('updatefound', function () { kuzat(r.installing); });
-      }).catch(function () {});
-      navigator.serviceWorker.addEventListener('message', function (ev) {
-        var d = ev.data || {};
-        if (d.t !== 'upd' || !parda || !d.n) return;
-        var el = parda.querySelector('.upd-n'); if (el) el.textContent = Math.min(100, Math.round(d.k * 100 / d.n)) + '%';
-      });
-      try { navigator.serviceWorker.startMessages(); } catch (x) {}
-      navigator.serviceWorker.addEventListener('controllerchange', function () { upd = true; rel(); });
-      window.addEventListener('online', function () { rel(); check(); });
-      window.addEventListener('focus', check);
-      document.addEventListener('visibilitychange', function () { setTimeout(rel, 300); setTimeout(check, 500); });
-      setInterval(check, 600000);
-      try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.onEvent) Telegram.WebApp.onEvent('activated', check); } catch (e2) {}
-      document.addEventListener('pause', function () { setTimeout(rel, 800); }, true);
-      document.addEventListener('ended', function () { setTimeout(rel, 800); }, true);
-      setInterval(rel, 15000);
+      if (!SWK.controller) {
+        /* birinchi kirish: oflayn nusxa (hamma darslar, ≈7 MB) bosh ekran chizilgach 4 s dan keyin yuklana boshlaydi (o'quvchi darhol dars bossa, internet darsga qolsin) — oldin birga yuklanib,
+           sekin internetda bosh ekranni to'sib qo'yardi. Ro'yxatdan o'tkazish hamma sahifada bor (qobiq.js, NN.html…) — shu yerda kechiktiriladi */
+        var reg0 = SWK.register;
+        SWK.register = function () { var a = arguments; return new Promise(function (ok, no) { ochilgach(4000, function () { reg0.apply(SWK, a).then(ok, no); }); }); };
+      } else {
+        /* 10.11.2026: yangi versiyani ilovaga qaytganda va ochiq turganda (10 daqiqada bir) so'rash —
+           brauzer o'zi faqat sahifa qayta ochilganda tekshiradi (orqa fondan qaytganda emas) */
+        var chkAt = Date.now();
+        var check = function () {
+          if (document.hidden || !navigator.onLine || Date.now() - chkAt < 60000) return;
+          chkAt = Date.now();
+          SWK.getRegistration().then(function (r) { if (r) return r.update(); }).catch(function () {});
+        };
+        window.addEventListener('online', check);
+        window.addEventListener('focus', check);
+        document.addEventListener('visibilitychange', function () { setTimeout(check, 500); });
+        setInterval(check, 600000);
+        try { if (window.Telegram && Telegram.WebApp && Telegram.WebApp.onEvent) Telegram.WebApp.onEvent('activated', check); } catch (e2) {}
+        /* yangi versiya kutayotgan va shu sahifa allaqachon undan ochilgan bo'lsa (sw.js «ALMASHISH») — ishga tushirish.
+           Audio yuklanayotgan yoki o'ynayotgan bo'lsa — keyinroq (uni eski worker berib turibdi) */
+        var almash = function () {
+          var a = document.querySelectorAll('audio'), i;
+          for (i = 0; i < a.length; i++) if (a[i].networkState === 2 || (!a[i].paused && !a[i].ended)) { setTimeout(almash, 10000); return; }
+          SWK.getRegistration().then(function (r) {
+            if (!r || !r.waiting || !SWK.controller) return;
+            var ch = new MessageChannel();
+            ch.port1.onmessage = function (e) { if (e.data && e.data.ok && r.waiting) r.waiting.postMessage({ t: 'yangi' }); };
+            SWK.controller.postMessage({ t: 'almash' }, [ch.port2]);
+          }).catch(function () {});
+        };
+        ochilgach(2000, almash);
+      }
     }
   } catch (e) {}
 

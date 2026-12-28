@@ -24,7 +24,7 @@ import sys
 import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from imlo_tekshir import tekshir_matn  # noqa: E402
+from imlo_tekshir import komakchi, tekshir_matn  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 
@@ -124,6 +124,13 @@ def tekshir_imlo(sx, sz, ym=None):
         for t in g:
             for notogri, togri, nomi in tekshir_matn(t):
                 xato.append('sz %s: imlo «%s» → «%s» (%s) — yozuv «%s»' % (k, notogri, togri, nomi, t))
+        # «кейин» pillasi arabchada oldin turadi: «кейин | + | тугатиши{дан}» — tartiblab tekshiriladi (28.12.2026, tarjima.md 7)
+        for i, t in enumerate(g):
+            m = re.search(r'(кейин|сўнг|олдин|аввал|илгари)$', re.sub(r'[{}\[\]<>]', '', t))
+            if not m: continue
+            q = [x for x in g[i + 1:i + 3] if x != '+'][:1]
+            for notogri, togri, nomi in komakchi(re.sub(r'[{}\[\]<>]', '', q[0]) + ' ' + m.group(1)) if q else []:
+                xato.append('sz %s: «%s %s» → «%s» (%s) — yozuv «%s»' % (k, notogri, m.group(1), togri, nomi, q[0]))
     for k, t in (ym or {}).items():
         for notogri, togri, nomi in tekshir_matn(t or ''):
             xato.append('ym %s: imlo «%s» → «%s» (%s)' % (k, notogri, togri, nomi))

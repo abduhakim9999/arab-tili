@@ -24,10 +24,14 @@ noto'g'ri variantlardan biri ham tahlilga ko'ra to'g'ri bo'lib qolmaydimi:
   6v. QISM O'RNI (27.12.2026, 89-dars لِلتَّعْلِيمِ: old harf لِ o'rniga o'zakdagi لِ bo'yalgan edi) — so'zning bo'yaladigan
       qismi tahlildagi o'rnida: birinchi bo'lak — so'z boshida, oxirgi bo'lak — so'z oxirida; savolda nomi aytilgan
       harf bo'yalgan harfning o'zi. XATO, `mos_ok` bilan O'CHIRILMAYDI;
+  6g. KO'MAKCHI (28.12.2026, 89-dars بَعْدَ أَنْ يُنْهِيَ: javob «тугатишидан» edi) — بَعْدَ (أَنْ) dan keyingi so'zning tarjima
+      javobi «-ганидан», قَبْلَ (أَنْ) dan keyingisiniki «-ишидан» (docs/qoidalar/tarjima.md 7). XATO, `mos_ok` bilan O'CHIRILMAYDI;
   7. izoh — so'z bilan boshlanadi va tahlilga zid holat aytmaydi.
 XATO — tuzatiladi; SHUBHA — Claude o'ylab hal qiladi (to'g'ri bo'lsa `savol-tuzatish.json` → `mos_ok` ga sababi bilan).
 """
 import sys, os, re, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imlo_tekshir import komakchi  # noqa: E402
 
 ROOT = os.getcwd()
 HK = re.compile('[ً-ْٰـ]')
@@ -243,6 +247,12 @@ def tekshir(n, tz, mashq, chiq=True):
         # 6b. belgi, javob va izoh — bitta so'z (hamma turda, birinchi bo'lib; mos_ok o'chirmaydi)
         for m in belgi(t, w, W[li][wi - 1] if wi else '', e): X(k, m)
         for m in qism_orni(t, w, e, QJOY.get((n, k))): X(k, m)   # 6v
+        # 6g. «кейин» / «олдин» ga mos shakl
+        if 'таржима' in s or 'маъноси' in s:
+            old = [plain(x).lstrip('وف') for x in W[li][max(0, wi - 2):wi]]
+            for z, km in (('بعد', 'кейин'), ('قبل', 'олдин')):
+                if old and (old[-1] == z or (len(old) == 2 and old[0] == z and old[1] in ('ان', 'ما'))):
+                    for a, b, m in komakchi(j.strip('« ».') + ' ' + km): X(k, 'ko\'makchi: javob «%s %s» → «%s» (%s)' % (a, km, b, m))
         if t['t'] == 'v' and 'вазифаси' in s:
             first = low(e.get('k', [['', '']])[0][1]) if not t.get('p') else kt
             nom = [low(x) for x in VZ.get(e.get('s', ''), [])]

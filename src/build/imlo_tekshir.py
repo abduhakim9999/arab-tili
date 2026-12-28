@@ -11,6 +11,10 @@ Tekshiriladi (qavslar {} [] olib tashlangach, butun so'z):
   1. у / бу / шу / ўша + -га, -гача, -да, -дан, -дай, -даги  → орада «н»: унга, бундан, шунда, ўшандан
   2. мен / сен + -ни, -нинг                                     → мени, сени, менинг, сенинг
   3. к / қ / ғ билан тугаган сўз + -га, -гача                    → -кка, -ққа: юракка, тупроққа, тоққа
+  4. «…ишидан кейин / сўнг»  → «…ганидан кейин» («тугатганидан кейин»); «…ганидан олдин / аввал» →
+     «…ишидан олдин» (28.12.2026, 89-dars بَعْدَ أَنْ يُنْهِيَ; qoida — docs/qoidalar/tarjima.md 7). Ot (иши, боши,
+     уруши … — ISH_OT) mustasno. Faqat ko'makchi shu so'zdan keyin turgan joyni ko'radi; so'zma-so'z pilla —
+     sinxron_tekshir.py, «Эъроб» savoli — savol_mos.py 6g.
 
   python3 src/build/imlo_tekshir.py            # o'quvchiga chiqadigan hamma fayl (html, js, json, txt)
   python3 src/build/imlo_tekshir.py 99.html …  # faqat shu fayllar
@@ -44,6 +48,25 @@ QOIDALAR = [
      'к/қ/ғ + -га → -кка/-ққа'),
 ]
 
+# 4. ko'makchiga mos harakat nomi (28.12.2026): «кейин» — -ганидан, «олдин» — -ишидан
+EGA = '(?:и|им|инг|имиз|ингиз|лари)'
+KEYIN_RX = re.compile(CHEGARA_OLD + r'([%s]*?)(и?ш)(%s)дан(?=[ (]{1,2}(?:кейин|сўнг))' % (H, EGA))
+OLDIN_RX = re.compile(CHEGARA_OLD + r'([%s]{2,}?)([гкқ]ан)(%s)дан(?=[ (]{1,2}(?:олдин|аввал|илгари))' % (H, EGA))
+# «ш» bilan tugagan otlar — fe'l emas, «-дан кейин» to'g'ri («ишидан кейин» — ishidan so'ng)
+ISH_OT = {'иш', 'бош', 'қиш', 'уруш', 'туш', 'тош', 'қуёш', 'кенгаш', 'ёш', 'қош', 'юмуш', 'турмуш', 'ўқиш'}
+
+
+def komakchi(t):
+    """«…ишидан кейин», «…ганидан олдин» — [(noto'g'ri, to'g'ri, qoida)]."""
+    n = []
+    for m in KEYIN_RX.finditer(t):
+        if (m.group(1) + m.group(2)).lower() not in ISH_OT:
+            n.append((m.group(0), '…ган' + m.group(3) + 'дан', '«кейин» олдида -ганидан'))
+    for m in OLDIN_RX.finditer(t):
+        n.append((m.group(0), '…иш' + m.group(3) + 'дан', '«олдин» олдида -ишидан'))
+    return n
+
+
 KENGAYTMA = ('.html', '.js', '.json', '.txt')
 OTKAZ_PAPKA = {'.git', 'node_modules', 'align', 'docs', 'scratchpad', 'manba'}
 OTKAZ_FAYL = {'joylangan.txt'}
@@ -60,7 +83,7 @@ def tekshir_matn(t):
     for rx, tuzat, nomi in QOIDALAR:
         for m in rx.finditer(t):
             natija.append((m.group(0), tuzat(m), nomi))
-    return natija
+    return natija + komakchi(t)
 
 
 def fayllar():

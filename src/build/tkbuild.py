@@ -188,7 +188,7 @@ if os.environ.get('TKSRC'):
     for t in texts: shutil.copy(os.path.join(os.environ['TKSRC'], _tk(t) + '.mp3'), fn[t] + '.mp3')
 else:
     asyncio.run(allv())
-TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse'
+TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.1,areverse'
 def run(*a): subprocess.run(list(a), check=True)
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))
 for t in texts: run('ffmpeg', '-v', 'error', '-y', '-i', fn[t] + '.mp3', '-af', TRIM + (',highpass=f=90,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=1.5' if CLR else ''), '-ar', '24000', '-ac', '1', fn[t] + '.wav')

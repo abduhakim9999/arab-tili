@@ -11,7 +11,7 @@ S0=3.2; GAP=0.18; TARGET=mean(S+'/h3_old.mp3')
 out={}
 for n in (3,4):
     t=S+'/n%d_trim.wav'%n
-    run('ffmpeg','-v','error','-y','-i',SRC[n],'-af','silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,aformat=sample_rates=44100:channel_layouts=mono',t)
+    run('ffmpeg','-v','error','-y','-i',SRC[n],'-af','silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.05,areverse,aformat=sample_rates=44100:channel_layouts=mono',t)
     g=TARGET-mean(t)
     nm=S+'/n%d.wav'%n
     run('ffmpeg','-v','error','-y','-i',t,'-af','volume=%.2fdB,alimiter=limit=0.95'%g,nm)

@@ -18,7 +18,7 @@ CH = {c['key']: c for c in G['chunks']}; T = L['t']
 TMP = tempfile.mkdtemp(prefix='tka')
 sys.path.insert(0, 'src/build'); import ovoz_teng as OT
 FR = 576 / 24000.0; MARG = 0.25; DELAY = 1105 / 24000.0
-TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse'
+TRIM = 'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.1,areverse'
 if CLR: TRIM += ',highpass=f=90,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=1.5'
 def run(*a): subprocess.run(list(a), check=True)
 def dur(f): return float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', f]))

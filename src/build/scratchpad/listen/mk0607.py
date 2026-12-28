@@ -26,7 +26,7 @@ os.chdir(S + '/d%02d' % N)
 exec(open('../d71/data71.py', encoding='utf-8').read()); exec(open('data%02d.py' % N, encoding='utf-8').read())
 os.chdir(HERE)
 if N == 6:
-    UZF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
+    UZF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.03,areverse,'
            'atempo=0.9,highpass=f=90,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=1.5,'
            'acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90')
 else:

@@ -66,7 +66,7 @@ function otgan(d) {
   return function (n) { const x = y[n]; return !!(x && +x.b >= 80); };
 }
 
-// «Боб якуни» / «Китоб якуни» 80% dan o'tilganmi (yol.y[kalit].b — yol.html yakNatija yozadi) — imtihon bonusi (xy<kalit>) faqat shunda (28.11.2026; 04.01.2027 dan haftasiga bir marta; takror.js REY)
+// «Боб якуни» / «Китоб якуни» 80% dan o'tilganmi (yol.y[kalit].b — yol.html yakNatija yozadi) — imtihon bonusi (xy<kalit>) faqat shunda (28.11.2026; 28.12.2026 dan haftasiga bir marta; takror.js REY)
 function yakOt(d) {
   const y = d && d.yol && d.yol.y && typeof d.yol.y === 'object' ? d.yol.y : {};
   return function (kl) { const x = y[kl]; return !!(x && +x.b >= 80); };

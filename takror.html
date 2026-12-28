@@ -614,7 +614,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var t = hozir(), o = { dan: 0, soz: W }, b0 = ok && window.Ball ? Takror.kunlik(E.jurnal, t, o).bugun : 0;
     E.javob(id, ok, Date.now() - t0, t);
     if (ok && window.Ball) {
-      var b = Takror.kunlik(E.jurnal, t, o).bugun - b0, mu = b >= Takror.REY.MUS, w = mu ? Takror.REY.MUS : b >= Takror.REY.BILAN ? Takror.REY.BILAN : 0;   /* 28.11.2026: so'z «Биламан»ga chiqdi — tepada toast; 04.01.2027 dan «Мустаҳкам» — +100 */
+      var b = Takror.kunlik(E.jurnal, t, o).bugun - b0, mu = b >= Takror.REY.MUS, w = mu ? Takror.REY.MUS : b >= Takror.REY.BILAN ? Takror.REY.BILAN : 0;   /* 28.11.2026: so'z «Биламан»ga chiqdi — tepada toast; 28.12.2026 dan «Мустаҳкам» — +100 */
       if (b - w > 0) Ball.uch(b - w);
       if (w && Ball.toast) Ball.toast(w, mu ? { i: 'mus', t: 'Сўз «Мустаҳкам» бўлди' } : { i: 'soz', t: 'Сўз «Биламан»га чиқди' });
       if (b > 0 && Ball.olov) Ball.olov(E.jurnal);

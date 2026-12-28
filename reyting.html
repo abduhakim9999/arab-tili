@@ -278,7 +278,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m, joy) : '';   /* 06.12.2026 — o'z ball tarkibi */
     var izQ = tf && joy && (joy.q > 0 || joy.o === 1) ? '' : izoh;   /* «N-ўринга X балл қолди» kartada tursa — o'z qatorida takrorlanmaydi */
     $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
-      (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : Date.now() >= Takror.REY.TENG ? 'Тўғри жавоб 10 · бонуслар' : 'Янги савол 10 · такрор 3 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
+      (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Тўғри жавоб 10 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
     /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
     var kutH = function (r) { return T === 'b' && r.k > 0 ? '<small class="k">+' + r.k + ' кутяпти</small>' : ''; };
     var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */

@@ -769,7 +769,7 @@ function yarat(o) {
      har daqiqa ESH_DAQ2 (20); undan oldingilari — ESH_DAQ (5) (hafta o'rtasida reyting aralashmasin, REY.QAT kabi).
      28.12.2026 TENG BALL (foydalanuvchi: «hammasini bir xil qilgan yaxshi, chunki birinchi qilib olganlar hammadan o'tib ketyapti va oldin
      darslarni o'tib bo'lganlar qolib ketyapti», «Боб якуни va Китоб якуни juda qiyin … ko'proq ball berish kerak» → maket → «Ha»):
-     TENG (04.01.2027 00:00, dushanba) dan —
+     TENG (28.12.2026 00:00, dushanba — shu hafta boshi; foydalanuvchi: «hozirdan yangi sistema ishlasin») dan —
      - takror savol ham B (10) (TAK faqat undan oldingi javoblarga);
      - «Боб якуни» — BOB2 (1000), «Китоб якуни» — KITOB2 (5000), har imtihon HAFTASIGA bir marta (oldin topshirganlar ham olsin);
      - so'z birinchi marta «мустаҳкам» bo'lsa — MUS (100) (birlik().m1; TENG dan oldin bo'lgani — yo'q);
@@ -780,7 +780,7 @@ function yarat(o) {
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
     QAT: SOZ.qattiq,                                       /* 14.12.2026 00:00 (Toshkent) — «Машқ» kartasida ham kunning birinchi javobi hal qiladi (yuqorida SOZ.qattiq izohi) */
     B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, SER: 200, SER_J: 100, SER_B: 50,
-    TENG: 1799002800000, MUS: 100, BOB2: 1000, KITOB2: 5000 };                       /* 04.01.2027 00:00 (Toshkent, dushanba) dan: takror savol ham B (10); so'z birinchi marta «мустаҳкам» — MUS; o'zi «Биламан» deb belgilagan so'z 7 kunlik tekshiruvdan o'tsa — BILAN */
+    TENG: 1798398000000, MUS: 100, BOB2: 1000, KITOB2: 5000 };                       /* 28.12.2026 00:00 (Toshkent, dushanba) dan: takror savol ham B (10); so'z birinchi marta «мустаҳкам» — MUS; o'zi «Биламан» deb belgilagan so'z 7 kunlik tekshiruvdan o'tsa — BILAN */
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
   function saralangan(jurnal) {

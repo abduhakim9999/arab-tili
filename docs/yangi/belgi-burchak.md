@@ -1,1 +1,0 @@
-**«Эъроб» javob tugmasidagi ✓ — burchakda, so'zni yopmaydi** (28.12.2026; `ish/belgi-burchak`; foydalanuvchi maketni ko'rib «Ha»): `shell.css` `.qo button.ok::after` — hamma dars va ruscha. Sinov: 13 dars va 3 ruscha sahifa (320–393 px, har savol) — belgi hech bir yozuvga tegmaydi, tungi rejim, sahifa xatosi yo'q.

@@ -761,7 +761,7 @@ function yarat(o) {
        keyingi kunlarda qayta to'g'ri — TAK (3). DAN dan oldingi jurnal yozuvlari ham «ilgari topilgan» sanaladi (26.11.2026 dan yoziladi);
      - «Боб якуни» birinchi marta 80% — BOB (200), «Китоб якуни» — KITOB (500): yozuv xy<kalit> (bob kaliti yoki K<kitob>), bir marta;
        opt.yak(kalit) — serverda yol.y[kalit].b >= 80;
-     - seriya kuni: kamida SER (200) ball VA shundan kamida SER_J (100) tasi «Эшитиш»dan boshqa (javob, bonus) — faqat tinglash bilan olov yonmaydi.
+     - seriya kuni: kunlik olov maqsadiga (olovM()) yetgan kun, tinglash bilan ham (28.12.2026 dan; SER_JG gacha — SER (200) ball VA kamida SER_J (100) tasi «Эшитиш»dan boshqa).
      06.12.2026 «ЭШИТИШ» — HAR DAQIQA (foydalanuvchi: «har minutiga beradigan qilsak», «ball kam emasmi, biroz ko'tarsak» → taklif → «Qil»):
      - yozuv xm: [ 'xm', vaqt, 0, daqiqa ] — har to'liq daqiqa ESH_DAQ (5) ball, kunlik chegara YO'Q (foydalanuvchi: «300 lik limitni ol,
        ortiqcha narsa kerakmas, tushunarli bo'lsin»);
@@ -785,7 +785,7 @@ function yarat(o) {
   var REY = { TZ: 5 * 3600000, KUN_MAX: 200, TEZ: 700, BILDI: 3, YANGI: 5,
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
     QAT: SOZ.qattiq,                                       /* 14.12.2026 00:00 (Toshkent) — «Машқ» kartasida ham kunning birinchi javobi hal qiladi (yuqorida SOZ.qattiq izohi) */
-    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, SER: 200, SER_J: 100, SER_B: 50,
+    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, SER: 200, SER_J: 100, SER_JG: 1798398000000, SER_B: 50,
     OLV: 1798484400000, OLV_H: 1799002800000, OLV_K: 0.7, OLV_MIN: 300, OLV_MAX: 1000,   /* kunlik olov maqsadi — o'quvchining o'tgan haftadagi o'rtachasidan (olovM()); OLV — boshlanish kuni (birinchi haftada hammaga OLV_MIN), OLV_H — shaxsiy maqsadli birinchi dushanba (04.01.2027) */
     TENG: 1798398000000, MUS: 100, BOB2: 1000, KITOB2: 5000 };                       /* 28.12.2026 00:00 (Toshkent, dushanba) dan: takror savol ham B (10); so'z birinchi marta «мустаҳкам» — MUS; o'zi «Биламан» deb belgilagan so'z 7 kunlik tekshiruvdan o'tsa — BILAN */
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
@@ -870,8 +870,9 @@ function yarat(o) {
     });
     return { K: K, E: E, C: C, M: M, A: A, O: O };
   }
-  /* seriya kuni: kunlik olov maqsadi (olovM()), shundan kamida SER_J tasi «Эшитиш»dan boshqa (28.11.2026) */
-  function serKun(H, d) { var k = H.K[d] || 0; return k >= olovM(H, d).m && k - (H.E[d] || 0) >= REY.SER_J; }
+  /* seriya kuni: kunlik olov maqsadiga (olovM()) yetgan kun — ball qayerdan kelgani farqsiz, tinglash bilan ham yonadi (28.12.2026, foydalanuvchi:
+     «Eshitib ham bo'laversachi, oddiy, tushunarli»). SER_JG (28.12.2026 00:00) gacha bo'lgan kunlar — eski shart: kamida SER_J tasi «Эшитиш»dan boshqa */
+  function serKun(H, d) { var k = H.K[d] || 0; return k >= olovM(H, d).m && (d >= tkun(REY.SER_JG) || k - (H.E[d] || 0) >= REY.SER_J); }
   /* d kunining olov maqsadi va mukofoti: OLV gacha — SER / SER_B; birinchi hafta — OLV_MIN; keyin har dushanba — o'tgan haftada shug'ullangan
      kunlarning o'rtacha bali × OLV_K (50 gacha yaxlit, OLV_MIN…OLV_MAX). O'rtachaga faqat javob va tinglash bali kiradi (A) — bir martalik
      bonuslar (dars, bob/kitob yakuni, «Биламан» +50, «Мустаҳкам» +100) va olovning o'zi kirmaydi. Mukofot — maqsadning yarmi.
@@ -915,12 +916,12 @@ function yarat(o) {
     return r;
   }
   /* bugungi ball (seriya bonusisiz) va seriya: shartga yetgan ketma-ket kunlar; bugun hali yetmagan bo'lsa — kechagacha.
-     → { bugun, javob (bugungi balldan «Эшитиш»siz qismi), ok (bugun olov yondi), seriya, chegara (bugungi maqsad), chegaraJ, mukofot, orta (o'tgan
+     → { bugun, ok (bugun olov yondi), seriya, chegara (bugungi maqsad), mukofot, orta (o'tgan
      hafta o'rtachasi; 0 — hisoblanmagan), hafta (dushanbadan 7 kun: 1 — yongan), bk (bugun nechanchi) } (DAN dan oldin — 0) */
   function kunlik(jurnal, t, opt) {
     var H = kunHisob(jurnal, opt), d = tkun(t || Date.now()), bug = H.K[d] || 0, ok = serKun(H, d), n = 0, i = ok ? d : d - 1, d0 = tkun(boshi(opt)), mq = olovM(H, d);
     while (i >= d0 && serKun(H, i)) { n++; i--; }
-    return { bugun: bug, javob: bug - (H.E[d] || 0), ok: ok, seriya: n, chegara: mq.m, chegaraJ: REY.SER_J, mukofot: mq.b, orta: mq.o,
+    return { bugun: bug, ok: ok, seriya: n, chegara: mq.m, mukofot: mq.b, orta: mq.o,
       hafta: [0, 1, 2, 3, 4, 5, 6].map(function (q) { return serKun(H, d - ((d + 3) % 7) + q) ? 1 : 0; }), bk: (d + 3) % 7 };   /* hafta — dushanbadan 7 kun: olov yonganmi; bk — bugun nechanchisi (0 — dushanba) */
   }
 

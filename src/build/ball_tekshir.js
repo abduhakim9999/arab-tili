@@ -42,7 +42,8 @@ teng("olov: o'rtacha 350 — eng kami 300", kl(n(2027, 1, 5, 35), 2027, 1, 12), 
 teng("olov: o'rtacha 2200 — eng ko'pi 1000", kl(n(2027, 1, 5, 100, 60), 2027, 1, 12), [1000, 500, 2200, false]);
 teng("olov: bonuslar o'rtachaga kirmaydi", kl(n(2027, 1, 5, 80).concat([['xyK1', D(2027, 1, 5, 20)], ['xyk1b1', D(2027, 1, 7, 9)], ['xo5', D(2027, 1, 8, 9)]]), 2027, 1, 12)[2], 800);
 teng("olov: o'tgan hafta kirmagan — 300", kl(n(2027, 1, 5, 80), 2027, 1, 19), [300, 150, 0, false]);
-teng('olov: faqat tinglash bilan yonmaydi', kl([['xm', D(2027, 1, 12, 9), 0, 60]], 2027, 1, 12)[3], false);
+teng('olov: faqat tinglash bilan ham yonadi (28.12.2026 dan)', [kl([['xm', D(2027, 1, 12, 9), 0, 15]], 2027, 1, 12)[3], kl([['xm', D(2027, 1, 12, 9), 0, 14]], 2027, 1, 12)[3], kl([['xm', D(2026, 12, 28, 9), 0, 10]], 2026, 12, 28)[3]], [true, false, true]);
+teng("olov: 28.12.2026 dan oldingi kunlar — eski shart (100 bali «Эшитиш»dan boshqa)", [kl([['xm', D(2026, 12, 27, 9), 0, 60]], 2026, 12, 27)[3], kl(n(2026, 12, 27, 10, 20), 2026, 12, 27)[3]], [false, true]);
 teng('olov: 7 kun qatori', (x => [x.hafta, x.bk])(T.kunlik(J(n(2027, 1, 11, 30).concat(n(2027, 1, 13, 30))), D(2027, 1, 13, 22))), [[1, 0, 1, 0, 0, 0, 0], 2]);
 /* OLV — joylanadigan kunning ertasi: bugun yonib bo'lgan olovlar o'chmasin. main'da hali yo'q bo'lsa tekshiriladi (deploy.sh joylashdan oldin chaqiradi) */
 let asl = ''; try { asl = require('child_process').execSync('git show origin/main:takror.js', { cwd: R, stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }).toString(); } catch (e) {}

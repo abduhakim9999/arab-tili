@@ -139,7 +139,7 @@ body.nop .pbar{transform:translateY(24px);opacity:0;pointer-events:none}
 .qo button{position:relative}
 .qo button.no{animation:shk .45s}
 .qo button.ok{animation:okp .4s}
-.qo button.ok::after{content:"";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:11px;background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;animation:pop .35s .08s both}
+.qo button.ok::after{content:"";position:absolute;top:-10px;right:-8px;width:22px;height:22px;border-radius:11px;box-shadow:0 0 0 2px var(--cd);background:#16a34a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/14px no-repeat;animation:pop .35s .08s both}
 .qsc{position:relative}
 .qstar{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;pointer-events:none}
 

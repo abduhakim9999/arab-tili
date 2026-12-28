@@ -12,7 +12,7 @@ TARGET=mean(S+'/_h10n.wav')
 cfg=json.load(open(S+'/hcfg.json'))
 for n in (11,12):
     t=S+'/_n%d.wav'%n
-    run('ffmpeg','-v','error','-y','-i',S+'/H%dar.mp3'%n,'-af','silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,aformat=sample_rates=44100:channel_layouts=mono',t)
+    run('ffmpeg','-v','error','-y','-i',S+'/H%dar.mp3'%n,'-af','silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.05,areverse,aformat=sample_rates=44100:channel_layouts=mono',t)
     g=TARGET-mean(t); nm=S+'/_m%d.wav'%n
     run('ffmpeg','-v','error','-y','-i',t,'-af','volume=%.2fdB,alimiter=limit=0.95'%g,nm)
     nd=dur(nm)

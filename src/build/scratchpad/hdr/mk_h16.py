@@ -6,7 +6,7 @@ def dur(p): return float(run('ffprobe','-v','error','-show_entries','format=dura
 def mean(p):
     r=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',p,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
     return float(re.search(r'mean_volume: (-?[\d.]+)',r).group(1))
-TR='silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,aformat=sample_rates=44100:channel_layouts=mono'
+TR='silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.05,areverse,aformat=sample_rates=44100:channel_layouts=mono'
 def prep(src, ref_from, ref_to, out):
     run('ffmpeg','-v','error','-y','-i',S+'/h10.mp3','-af','atrim=%.2f:%.2f'%(ref_from,ref_to),S+'/_ref.wav')
     run('ffmpeg','-v','error','-y','-i',src,'-af',TR,S+'/_t.wav')

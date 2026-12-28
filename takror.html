@@ -611,12 +611,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (ok) TEK.ok++; else { TEK.no++; delete W.a[w]; wYoz(); }
       return;
     }
-    var t = hozir(), o = { dan: 0 }, b0 = ok && window.Ball ? Takror.kunlik(E.jurnal, t, o).bugun : 0;
+    var t = hozir(), o = { dan: 0, soz: W }, b0 = ok && window.Ball ? Takror.kunlik(E.jurnal, t, o).bugun : 0;
     E.javob(id, ok, Date.now() - t0, t);
     if (ok && window.Ball) {
-      var b = Takror.kunlik(E.jurnal, t, o).bugun - b0, w = b >= Takror.REY.BILAN ? Takror.REY.BILAN : 0;   /* 28.11.2026: so'z «Биламан»ga chiqdi — tepada toast */
+      var b = Takror.kunlik(E.jurnal, t, o).bugun - b0, mu = b >= Takror.REY.MUS, w = mu ? Takror.REY.MUS : b >= Takror.REY.BILAN ? Takror.REY.BILAN : 0;   /* 28.11.2026: so'z «Биламан»ga chiqdi — tepada toast; 28.12.2026 dan «Мустаҳкам» — +100 */
       if (b - w > 0) Ball.uch(b - w);
-      if (w && Ball.toast) Ball.toast(w, { i: 'soz', t: 'Сўз «Биламан»га чиқди' });
+      if (w && Ball.toast) Ball.toast(w, mu ? { i: 'mus', t: 'Сўз «Мустаҳкам» бўлди' } : { i: 'soz', t: 'Сўз «Биламан»га чиқди' });
       if (b > 0 && Ball.olov) Ball.olov(E.jurnal);
     }
   }
@@ -787,7 +787,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     /* 28.11.2026 (foydalanuvchi: «necha kun qolganini bilinib tursin»): yangi qoidagacha — «⏳ N кундан кейин · Янги баллар», bosilsa «Баллар» oynasi (tg.js qoida) */
     if (Ball.qoldi && Ball.qoldi()) { var qk = Ball.qoldi(); return '<button class="mq-sr mq-sk" type="button" data-bq aria-label="Янги баллар — нимага қанча"><span class="mq-sf"><i aria-hidden="true">⏳</i>' + (qk > 1 ? qk + ' кундан кейин' : 'Эртадан') + '</span><span class="mq-sb">Янги баллар</span></button>'; }
     if (!Ball.faol()) return '';
-    var k = Takror.kunlik(E.jurnal, t, Date.now() >= Takror.REY.DAN ? null : { dan: 0 }), ok = k.ok, kj = !ok && k.bugun >= k.chegara;   /* kj — 200 bor, lekin javoblardan 100 yo'q (asosan tinglash; takror.js serKun) */
+    var k = Takror.kunlik(E.jurnal, t, { soz: W, dan: Date.now() >= Takror.REY.DAN ? null : 0 }), ok = k.ok, kj = !ok && k.bugun >= k.chegara;   /* kj — 200 bor, lekin javoblardan 100 yo'q (asosan tinglash; takror.js serKun) */
     /* 26.11.2026 (Claude taklifi, foydalanuvchi: «yaxshi variantni qil»): «🔥 N кун» bosilsa — «Баллар ва рейтинг» videosi (tg.js Vid, [data-vid]) */
     var vb = !!(window.Vid && Vid.bor('ball')), tg = vb ? 'button' : 'div';
     return '<' + tg + ' class="mq-sr' + (ok ? ' ok' : '') + '"' + (vb ? ' type="button" data-vid="ball" aria-label="Баллар ҳақида видео"' : '') + '><span class="mq-sf"><i aria-hidden="true">🔥</i>' + k.seriya + ' кун</span><span class="mq-sb">' + (kj ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугун ' + k.bugun + ' балл') + '</span>' +

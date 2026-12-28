@@ -21,10 +21,17 @@ noto'g'ri variantlardan biri ham tahlilga ko'ra to'g'ri bo'lib qolmaydimi:
   6b. BELGI (27.12.2026, 84-dars 8-gap: belgi طَرِيقِ da, javob va izoh خَالِدِ niki edi) — izoh belgilangan so'z haqida
       boshlanadi; to'g'ri javob so'zni o'ziga bog'lamaydi («طَرِيقِ — طَرِيقِ га музофун илайҳ»); noto'g'ri variant so'zdan
       oldin rostdan turgan harfni aytmaydi («فِي дан кейин келгани учун»). Uchalasi — XATO, `mos_ok` bilan O'CHIRILMAYDI;
+  6v. QISM O'RNI (27.12.2026, 89-dars لِلتَّعْلِيمِ: old harf لِ o'rniga o'zakdagi لِ bo'yalgan edi) — so'zning bo'yaladigan
+      qismi tahlildagi o'rnida: birinchi bo'lak — so'z boshida, oxirgi bo'lak — so'z oxirida; savolda nomi aytilgan
+      harf bo'yalgan harfning o'zi. XATO, `mos_ok` bilan O'CHIRILMAYDI;
+  6g. KO'MAKCHI (28.12.2026, 89-dars بَعْدَ أَنْ يُنْهِيَ: javob «тугатишидан» edi) — بَعْدَ (أَنْ) dan keyingi so'zning tarjima
+      javobi «-ганидан», قَبْلَ (أَنْ) dan keyingisiniki «-ишидан» (docs/qoidalar/tarjima.md 7). XATO, `mos_ok` bilan O'CHIRILMAYDI;
   7. izoh — so'z bilan boshlanadi va tahlilga zid holat aytmaydi.
 XATO — tuzatiladi; SHUBHA — Claude o'ylab hal qiladi (to'g'ri bo'lsa `savol-tuzatish.json` → `mos_ok` ga sababi bilan).
 """
 import sys, os, re, json
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from imlo_tekshir import komakchi  # noqa: E402
 
 ROOT = os.getcwd()
 HK = re.compile('[ً-ْٰـ]')
@@ -179,6 +186,26 @@ def belgi(t, w, prev, e):
     return out
 
 
+def qism_orni(t, w, e, pj):
+    """bo'yaladigan qism (p) so'zning to'g'ri joyidami (6v). pj — mashq.json dagi o'rin (harf bir necha marta bo'lsa), yo'q bo'lsa None.
+    Sahifa kodidan (savol.js qismJoy) mustaqil: u harf sanaydi, bu — so'z boshi / oxiriga qaraydi."""
+    out = []; p = t.get('p'); s = t.get('s') or ''
+    m = re.search(r'Белгиланган (' + AR + ')', s)
+    if m and m.group(1) != (p or w): out.append('QISM: savolda «%s», bo\'yalgani «%s»' % (m.group(1), p or w))
+    if not p: return out
+    if p not in w: return out + ['QISM: «%s» so\'zda yo\'q — butun so\'z bo\'yaladi' % p]
+    if w.count(p) > 1 and pj is None: return out + ['QISM: «%s» so\'zda %d marta, o\'rni aniqlanmagan (ajrat.py ni yurgizing)' % (p, w.count(p))]
+    i = pj if pj is not None else w.index(p)      # تَسْكُنَانِ ning ا si — oxirgi bo'lak, keyingi ن — raf alomati (71-dars), xato emas
+    K = [x[0] for x in e.get('k', []) if x[0]]
+    n = next((a for a, x in enumerate(K) if x == p), next((a for a, x in enumerate(K) if qism(x, p)), None))
+    if n is None:
+        return out + (['QISM: «%s» so\'zda %d marta, tahlilda alohida bo\'lak emas' % (p, w.count(p))] if w.count(p) > 1 else [])
+    if w[i:i + len(p)] != p: out.append('QISM: o\'rin (%d) «%s» ga to\'g\'ri kelmaydi' % (i, p))
+    elif n == 0 and len(K) > 1 and i != 0: out.append('QISM: «%s» — so\'zning birinchi bo\'lagi, lekin belgi so\'z ichida' % p)
+    elif n == len(K) - 1 and n and plain(w[i + len(p):]) and not (plain(p) in 'اوي' and plain(w[i + len(p):]) == 'ن'): out.append('QISM: «%s» — so\'zning oxirgi bo\'lagi, lekin belgidan keyin yana harf bor' % p)
+    return out
+
+
 def tekshir(n, tz, mashq, chiq=True):
     W, IRB, TR = dars(n)
     xato, shubha, ok = [], [], 0
@@ -219,6 +246,13 @@ def tekshir(n, tz, mashq, chiq=True):
         o = [low(x) for x in t.get('o', [])]; j = low(t.get('j', ''))
         # 6b. belgi, javob va izoh — bitta so'z (hamma turda, birinchi bo'lib; mos_ok o'chirmaydi)
         for m in belgi(t, w, W[li][wi - 1] if wi else '', e): X(k, m)
+        for m in qism_orni(t, w, e, QJOY.get((n, k))): X(k, m)   # 6v
+        # 6g. «кейин» / «олдин» ga mos shakl
+        if 'таржима' in s or 'маъноси' in s:
+            old = [plain(x).lstrip('وف') for x in W[li][max(0, wi - 2):wi]]
+            for z, km in (('بعد', 'кейин'), ('قبل', 'олдин')):
+                if old and (old[-1] == z or (len(old) == 2 and old[0] == z and old[1] in ('ان', 'ما'))):
+                    for a, b, m in komakchi(j.strip('« ».') + ' ' + km): X(k, 'ko\'makchi: javob «%s %s» → «%s» (%s)' % (a, km, b, m))
         if t['t'] == 'v' and 'вазифаси' in s:
             first = low(e.get('k', [['', '']])[0][1]) if not t.get('p') else kt
             nom = [low(x) for x in VZ.get(e.get('s', ''), [])]
@@ -327,10 +361,14 @@ def tekshir(n, tz, mashq, chiq=True):
     return ok, xato, shubha
 
 
+QJOY = {}     # (dars, kalit) → mashq.json pj
+
+
 def main():
     tz = json.load(open(os.path.join(ROOT, 'src/build/savol-tuzatish.json'), encoding='utf-8'))
     mq = json.load(open(os.path.join(ROOT, 'data/mashq.json'), encoding='utf-8'))
     hs = mq['s'] if isinstance(mq, dict) else mq
+    QJOY.update({(q['d'], q['k']): q['pj'] for q in (mq.get('t', []) if isinstance(mq, dict) else []) if 'pj' in q})
     xm = '--xato' in sys.argv          # «joyla» (deploy.sh): XATO bo'lsa chiqish kodi 1, faqat XATO qatorlari
     ns = [int(a) for a in sys.argv[1:] if a != '--xato'] or sorted(int(k) for k in tz if k.isdigit())
     T = [0, 0, 0]

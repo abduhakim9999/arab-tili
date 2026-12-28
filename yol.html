@@ -1422,17 +1422,17 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
   }
   var TAPT = { s: 1, f: 1, x: 1 };   /* so'z bosiladigan savol turlari (savol.js; qolip 26.11.2026) */
   /* so'zning bir qismi belgilanadi (q.p, 28.11.2026): وَالِدِ | ي — oraliqda harflar ulanishi uzilmasin (ZWJ; savol.js qism bilan bir xil) */
-  function qismT(w, p) {
-    var i = w.lastIndexOf(p), oh = function (x) { x = x.replace(/[\u064B-\u065F\u0670\u0640]/g, ''); return x; };
+  function qismT(w, p, pj) {   /* pj — qismning so'zdagi o'rni (mashq.json; savol.js qismJoy, 27.12.2026) */
+    var i = pj != null && w.substr(pj, p.length) === p ? pj : w.lastIndexOf(p), oh = function (x) { x = x.replace(/[\u064B-\u065F\u0670\u0640]/g, ''); return x; };
     if (!p || i < 0) return null;
     var a = w.slice(0, i), c = w.slice(i + p.length), z = '\u200d',
         ul = function (x, y) { x = oh(x).slice(-1); y = oh(y).charAt(0); return !!x && !!y && /[\u0620-\u064A]/.test(x) && 'اأإآٱدذرزوؤةء'.indexOf(x) < 0 && /[\u0620-\u064A]/.test(y) && y !== 'ء'; },
         j1 = ul(a, p), j2 = ul(p, c);
     return esc(a) + (j1 ? z : '') + '<span class="t tp">' + (j1 ? z : '') + esc(p) + (j2 ? z : '') + '</span>' + (j2 ? z : '') + esc(c);
   }
-  function qatorT(ws, ti, cand, ochiq, part) {
+  function qatorT(ws, ti, cand, ochiq, part, pj) {
     return ws.map(function (w, j) {
-      var i = cand ? cand.indexOf(j) : -1, qp = j === ti && part ? qismT(w[0], part) : null;
+      var i = cand ? cand.indexOf(j) : -1, qp = j === ti && part ? qismT(w[0], part, pj) : null;
       return '<span' + (j === ti && !qp ? ' class="t"' : i >= 0 ? ' class="qw" data-n="' + i + '"' : '') + '>' + (qp || esc(w[0])) + '</span>' + esc(w[1].replace('?', '؟'));
     }).join(' ');
   }
@@ -1463,7 +1463,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       else po = yakTartib(k, q.o.length, q.to);                                  /* «Ҳолати?» / «Нима учун?» / «Бўш жой» — variantlar aralash */
       if (tur === 'b') gap = q.gap.map(function (w, j) { return j === q.w ? ['……', w[1]] : w; });   /* bo'sh joy */
       if (q.bt) ti = -1;                                                         /* «Гапнинг тўғри таржимаси» — so'z belgilanmaydi (05.12.2026) */
-      h = bosh + '<div class="y-g ar" lang="ar">' + qatorT(gap, ti, cand, false, tur === 'b' || tur === 'x' || tur === 'f' || q.bt ? null : q.p) + '</div>' + (q.tr ? '<div class="y-tr">' + esc(q.tr) + '</div>' : '') +
+      h = bosh + '<div class="y-g ar" lang="ar">' + qatorT(gap, ti, cand, false, tur === 'b' || tur === 'x' || tur === 'f' || q.bt ? null : q.p, q.pj) + '</div>' + (q.tr ? '<div class="y-tr">' + esc(q.tr) + '</div>' : '') +
         (TAPT[tur] ? '' : '<div class="y-o">' + po.map(function (i, n) { return '<button data-n="' + n + '"><span class="uz">' + mix(q.o[i]) + '</span></button>'; }).join('') + '</div>');
     }
     app.innerHTML = '<div class="y-in">' + imBosh() + '<section class="y-c y-k">' + h + '<div class="y-s" id="qs" aria-live="polite"></div></section></div>';
@@ -1583,9 +1583,11 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       }
       yoz();
       app.innerHTML = yakNatijaH(kl, R.y[kl], false);
-      /* BALL (28.11.2026, foydalanuvchi: «Боб якуни» +200, «Китоб якуни» +500 — birinchi marta qabul bo'lganda; takror.js REY, server — api/_rey.js yakOt) */
-      if (ok && avval < YAK && window.Ball && Ball.bonus) setTimeout(function () {
-        try { Ball.bonus('xy' + kl, b.kitob ? 500 : 200, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
+      /* BALL (28.11.2026: «Боб якуни» +200, «Китоб якуни» +500 — birinchi marta qabul bo'lganda; 28.12.2026 dan (REY.TENG) +1000 / +5000, har imtihon
+         haftasiga bir marta — foydalanuvchi, 28.12.2026: «juda qiyin, ko'p vaqt ketadi … ko'proq ball berish kerak»; takror.js REY, server — api/_rey.js yakOt).
+         Shu haftada olingan bo'lsa — Ball.bonus o'zi bermaydi */
+      if (ok && window.Ball && Ball.bonus) setTimeout(function () {
+        try { Ball.bonus('xy' + kl, b.kitob ? 5000 : 1000, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
       }, 450);
       tugma(ok ? '<button class="y-b y-b1" id="yq2">Йўлга қайтиш</button>' : '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="y-b" id="yq2">Йўлга қайтиш</button><button class="y-b y-b1" id="yn">Хатоларни тузатиш · ' + IM.xato.length + '</button></div>');
       var yn = document.getElementById('yn'); if (yn) yn.onclick = function () { yakBosh(kl, 'x'); };

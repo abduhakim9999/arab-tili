@@ -139,7 +139,7 @@ JS = """() => {
     return {k: k, l: +p[0], w: +p[1], t: d.t, s: QTX.savol(qq),
             o: o.map(function(x){ return x.w; }), ok: o.map(function(x){ return x.k || ''; }),
             to: o.map(function(x){ return !!x.ok; }).indexOf(true), iz: QTX.iz(qq), v: get(b).v, x: d.x || '', bq: QTX.bq ? QTX.bq(qq) : 0,
-            p: d.p || '', qv: QTX.qv ? QTX.qv(qq) : 1, yt: d.yt ? 1 : 0, bt: d.gap ? 1 : 0};
+            p: d.p || '', pj: d.p ? QTX.qismJoy(String(get(b).v).replace(/<[^>]*>/g, ''), d.p, b) : -1, qv: QTX.qv ? QTX.qv(qq) : 1, yt: d.yt ? 1 : 0, bt: d.gap ? 1 : 0};
   });
   return {lines: lines, q: q, t: t, kir: !!TU._kir};
 }"""
@@ -574,6 +574,8 @@ def main():
                 r['iz'] = q['iz']
             if q.get('p'):                          # so'zning faqat shu qismi belgilanadi (28.11.2026)
                 r['p'] = q['p']
+                if ln['w'][q['w']][0].count(q['p']) > 1:   # harf so'zda bir necha marta — o'rni (savol.js qismJoy; yol.html qismT, 27.12.2026)
+                    r['pj'] = q['pj']
             if P.get('kir'):
                 r['qv'] = q.get('qv') or 1
             if ln['sp']:

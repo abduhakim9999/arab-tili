@@ -855,15 +855,16 @@
    hisoblanadi. Shu yerda: yozish (o'qib-qo'shib-yozish — boshqa sahifa yozganini o'chirmaydi), ball ko'rinishi, tinglash vaqti.
    28.11.2026 (foydalanuvchi: «qilinsin va necha kun qolganini bilinib tursin … nima qancha ball berishi yo'riqnomalar bo'lishi kerak. Va ball
    olganda odam ekranda rag'batlanadigan, ball berilganini ko'rsatadigan bir motion … chiqadigan bo'lsin»):
-   - savol (xd…, xs…) — kunning birinchi javobi; birinchi marta 10, keyingi kunlarda 3 (TAK; takror.js kunHisob bilan bir xil — olsa);
-   - ko'rinish: uch() — tanga aylanib, uchqunlar sochilib «+10» / «+3» ko'tariladi; katta() — bonus (dars +100, bob +200, kitob +500,
+   - savol (xd…, xs…) — kunning birinchi javobi, yangi ham, takror ham 10 (28.12.2026 gacha takrori 3 edi — REY.TAK;
+     foydalanuvchi: «birinchi topganda buncha, keyin topsa buncha emas, hammasini bir xil qilgan yaxshi»; takror.js kunHisob bilan bir xil — olsa);
+   - ko'rinish: uch() — tanga aylanib, uchqunlar sochilib «+10» / «+3» ko'tariladi; katta() — bonus (dars +100, bob +1000, kitob +5000,
      🔥 olov +50): o'rtada medal, nurlar, sanaladigan son, konfetti (bosilsa yopiladi, navbat bilan); toast() — tepada «Сўз «Биламан»га
-     чиқди +50» (ketma-ket bo'lsa son qo'shiladi, ekranni to'smaydi); Telegram'da tebranish; prefers-reduced-motion — harakatsiz;
+     чиқди +50», «Сўз «Мустаҳкам» бўлди +100» (ketma-ket bo'lsa son qo'shiladi, ekranni to'smaydi); Telegram'da tebranish; prefers-reduced-motion — harakatsiz;
    - olov(): bugun seriya sharti bajarilganda bir marta «Бугунги олов ёнди!» (takror.js kunlik; yuklanmagan bo'lsa — o'zi yuklaydi);
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
   if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
-  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, TAK = 3, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000;   /* takror.js REY bilan bir xil */
+  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000;   /* takror.js REY bilan bir xil */
   function eNarx(t) { return t >= ESH_DAN ? ESH_DAQ2 : ESH_DAQ; }   /* tinglash daqiqasi bali: 14.12.2026 dushanbadan — 20 (12.12.2026), oldin — 5 */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
     KO = SN ? 'ball-sinov-olov' : 'ball-olov';
@@ -884,14 +885,14 @@
   function tezmi(ms) { return ms > 0 && ms < TEZ; }
   function savolmi(k) { return /^x[ds]/.test(k); }
   /* shu TO'G'RI javob qancha ball beradi (takror.js kunHisob bilan bir xil; j — yangi yozuvdan oldingi jurnal):
-     savol — bugun bu savolga javob berilgan bo'lsa 0, ilgari ball bergan bo'lsa TAK, aks holda B; boshqasi — bugun hali ball bermagan bo'lsa B */
+     savol — bugun bu savolga javob berilgan bo'lsa 0, aks holda B; boshqasi — bugun hali ball bermagan bo'lsa B */
   function olsa(j, k, ms, t) {
     if (tezmi(ms)) return 0;
     var d = kun(t || Date.now()), x = (j || []).filter(function (e) { return e && e[0] === k && typeof e[1] === 'number'; }).sort(function (a, b) { return a[1] - b[1]; }), i;
     if (!savolmi(k)) { for (i = 0; i < x.length; i++) if (x[i][2] === 3 && kun(x[i][1]) === d && !tezmi(x[i][3])) return 0; return B; }
-    var kd = {}, st = false;
-    for (i = 0; i < x.length; i++) { var dd = kun(x[i][1]); if (kd[dd]) continue; kd[dd] = 1; if (dd === d) return 0; if (x[i][2] === 3 && !tezmi(x[i][3])) st = true; }
-    return st ? TAK : B;
+    var kd = {};
+    for (i = 0; i < x.length; i++) { var dd = kun(x[i][1]); if (kd[dd]) continue; kd[dd] = 1; if (dd === d) return 0; }
+    return B;
   }
   var XY = null, XT = 0;                               /* oxirgi bosilgan joy — «+10» o'sha yerdan chiqadi */
   document.addEventListener('pointerdown', function (e) { XY = [e.clientX, e.clientY]; XT = Date.now(); }, true);
@@ -907,6 +908,7 @@
       '<path d="M7 5H4.2v1.6A3.4 3.4 0 0 0 7.3 10M17 5h2.8v1.6a3.4 3.4 0 0 1-3.1 3.4" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>' +
       '<path d="M12 13.5v3.3M8.2 20.5h7.6l-.9-3.7H9.1z" fill="#fff" stroke="#b86e00" stroke-width="1.3" stroke-linejoin="round"/></svg>',
     soz: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l6.5 7h-4v8.5h-5V11h-4z" fill="#fff" stroke="#b86e00" stroke-width="1.3" stroke-linejoin="round"/></svg>',
+    mus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.6v5.6c0 4.4-2.9 7.9-7 9.8-4.1-1.9-7-5.4-7-9.8V5.6z" fill="#fff" stroke="#b86e00" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.7 12.1l2.4 2.4 4.3-4.8" fill="none" stroke="#b86e00" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     olov: '<span class="bt-e">🔥</span>'
   };
   var RANG = ['#f6c343', '#ef8a3a', '#3fb27f', '#5b9cf0', '#e75d7c', '#a678e8', '#ffd966'];
@@ -1010,7 +1012,7 @@
     css(); o = o || {};
     if (BK && BK.parentNode && !BK.classList.contains('ket')) {
       BKn += n; BKc++; var b = BK.querySelector('b'); b.textContent = '+' + BKn;
-      if (o.i === 'soz') BK.querySelector('span+span').textContent = BKc + ' та сўз «Биламан»га чиқди'; b.classList.remove('zarb'); void b.offsetWidth; b.classList.add('zarb');
+      if (o.i === 'soz' || o.i === 'mus') BK.querySelector('span+span').textContent = BKc + ' та сўз ' + (o.i === 'mus' ? '«Мустаҳкам» бўлди' : '«Биламан»га чиқди'); b.classList.remove('zarb'); void b.offsetWidth; b.classList.add('zarb');
     } else {
       BKn = n; BKc = 1; BK = document.createElement('div'); BK.className = 'bk'; BK.setAttribute('role', 'status'); BK.setAttribute('aria-live', 'polite');
       BK.innerHTML = '<span class="bk-m">' + (IKON[o.i] || IKON.soz) + '</span><span>' + esc(o.t || '') + '</span><b>+' + n + '</b>';
@@ -1037,7 +1039,7 @@
     takrorOl(function (T) {
       var t = Date.now(), d = String(kun(t));
       if (L(KO) === d) return;
-      var k = T.kunlik(j || ol(), t, t >= DAN ? null : { dan: 0 });
+      var k = T.kunlik(j || ol(), t, kOpt(t));
       if (!k.ok) return;
       S(KO, d);
       setTimeout(function () { katta(T.REY.SER_B, { i: 'olov', t: 'Бугунги олов ёнди!', s: k.seriya > 1 ? '🔥 ' + k.seriya + ' кун кетма-кет' : 'Эртага ҳам ёқинг' }); }, 650);
@@ -1050,11 +1052,13 @@
     if (b) { uch(b, el); olov(); }
     return b;
   }
-  /* bir martalik bonus (xo<dars> — dars, xy<kalit> — bob/kitob imtihoni birinchi marta o'tildi): jurnalda bo'lsa — yozilmaydi.
+  /* takror.js kunlik uchun: so'z belgilari («Биламан» — 7 kunlik tekshiruvdan o'tsa +50) va DAN gacha — sinov */
+  function kOpt(t) { var w = null; try { w = JSON.parse(LS.getItem(SN ? 'soz-sinov' : 'soz') || 'null'); } catch (e) {} return { soz: w, dan: t >= DAN ? null : 0 }; }
+  /* bonus (xo<dars> — dars birinchi marta o'tildi; xy<kalit> — bob/kitob imtihoni 80%): jurnalda bo'lsa — yozilmaydi; xy — har haftada bir marta.
      o — katta tabrik matni ({ i, t, s }; bo'lmasa — kichik «+N») */
   function bonus(k, n, el, o) {
-    var j = ol();
-    for (var i = 0; i < j.length; i++) if (j[i] && j[i][0] === k) return 0;
+    var j = ol(), t = Date.now(), d = kun(t), h0 = k.slice(0, 2) === 'xy' ? d - ((d + 3) % 7) : -Infinity;   /* hafta boshi — dushanba (takror.js haftaBoshi) */
+    for (var i = 0; i < j.length; i++) if (j[i] && j[i][0] === k && kun(j[i][1]) >= h0) return 0;
     qosh([k, Date.now(), 0]);
     if (o) katta(n, o); else uch(n, el);
     olov();
@@ -1162,14 +1166,14 @@
      Qator: [belgi kaliti, sarlavha, sharti, ball, sinf] */
   var QR = [
     ['Дарс ва саволлар'],
-    ['savol', 'Янги савол', '«Эъроб», Сарф, «Боб\u00A0якуни», «Китоб\u00A0якуни» — биринчи марта тўғри', '+10'],
-    ['takror', 'Такрор савол', 'Аввал топилгани, кунига бир марта', '+3', 't'],
+    ['savol', 'Савол', '«Эъроб», Сарф, «Боб\u00A0якуни», «Китоб\u00A0якуни» — янги ва такрор', '+10'],
     ['dars', 'Дарс ўтилса', '«Эъроб»да «Асосий» тўлиқ ёки 80%', '+100'],
-    ['bob', '«Боб якуни»', 'Биринчи марта 80%', '+200'],
-    ['kitob', '«Китоб якуни»', 'Биринчи марта 80%', '+500'],
+    ['bob', '«Боб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+1000'],
+    ['kitob', '«Китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+5000'],
     ['Луғат'],   /* 08.12.2026: pastki tugma «Машқ» → «Луғат» */
     ['mashq', 'Тўғри топилган сўз', 'Куннинг биринчи жавобида', '+10'],   /* 08.12.2026: xato qilingan kuni qayta topilgani ball bermaydi (takror.js REY.QAT — 14.12.2026 dan) */
     ['soz', 'Сўз «Биламан»га чиқса', '', '+50'],
+    ['mus', 'Сўз «Мустаҳкам» бўлса', '7 ва 21 кунлик текширувдан ўтса', '+100'],
     ['Эшитиш'],
     ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN ? 'Душанба, 14 декабрдан. Ҳозирча — 5 балл' : '', '+20'],   /* 12.12.2026: 5 → 20 (ESH_DAN dan) */
     ['Ҳар куни'],
@@ -1181,7 +1185,7 @@
   var QI = {
     savol: qsv('<circle cx="12" cy="12" r="8.6"/><path d="M8.3 12.4l2.6 2.6 4.9-5.4" fill="none" stroke-width="1.8"/>'),
     takror: qsv('<path d="M19 12a7 7 0 1 1-2.1-5" fill="none" stroke-width="1.8"/><path d="M19.3 4.4v4.4h-4.4" fill="none" stroke-width="1.8"/>'),
-    dars: qik('dars'), bob: qik('bob'), kitob: qik('kitob'), soz: qik('soz'),
+    dars: qik('dars'), bob: qik('bob'), kitob: qik('kitob'), soz: qik('soz'), mus: qik('mus'),
     mashq: qsv('<rect x="3.8" y="5.6" width="16.4" height="12.8" rx="2.6"/><path d="M8 10.3h8M8 13.9h4.6" fill="none" stroke-width="1.6"/>'),
     eshit: qsv('<path d="M5.4 14.6V12a6.6 6.6 0 0 1 13.2 0v2.6" fill="none" stroke-width="1.6"/><rect x="3.6" y="13.2" width="4.4" height="6.6" rx="1.9"/><rect x="16" y="13.2" width="4.4" height="6.6" rx="1.9"/>'),
     olov: qsv('<g transform="translate(-1.75 -.76) scale(1.1)"><path d="M12.4 2.6c.5 2.9-.9 4.5-2.5 6.3-1.5 1.7-3 3.5-3 6.1a5.6 5.6 0 0 0 11.2 0c0-2.1-.9-3.7-2-5-.3 1.2-.9 2-1.9 2.5.6-3-.1-6.8-1.8-9.9z" fill="#ffb648"/>' +
@@ -1220,7 +1224,7 @@
   function holat(el) {
     if (!el || !LS) return;
     takrorOl(function (T) {
-      var t = Date.now(), k = T.kunlik(ol(), t, t >= DAN ? null : { dan: 0 }), kj = !k.ok && k.bugun >= k.chegara;
+      var t = Date.now(), k = T.kunlik(ol(), t, kOpt(t)), kj = !k.ok && k.bugun >= k.chegara;
       var f = Math.min(100, Math.round((kj ? k.javob * k.chegara / k.chegaraJ : k.bugun) * 100 / k.chegara));
       el.innerHTML = k.ok ? '<span class="bq-ot">Бугун ёнди ✓</span>' + (k.seriya > 1 ? '<span class="bq-os">🔥 ' + k.seriya + ' кун кетма-кет</span>' : '')
         : '<i class="bq-ob" aria-hidden="true"><u style="width:' + f + '%"></u></i><span class="bq-ot">' + (kj ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугун: ' + k.bugun + ' / ' + k.chegara) + '</span>';
@@ -1234,9 +1238,7 @@
     return x.d ? '<span class="bq-ol"><span class="bq-ot">Бугун: ' + x.d + ' дақиқа · +' + x.b + '</span></span>' : '';
   }
   function qoida() {
-    if (!document.body || document.getElementById('bq-o')) return;
-    qcss();
-    var q = qoldi(), h = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="Баллар"><div class="bq-tut"></div><div class="bq-hd"><b>Нимага қанча балл</b>' +
+    var q = qoldi(), h = '<div class="bq-hd"><b>Нимага қанча балл</b>' +
       (window.Vid && Vid.bor && Vid.bor('ball') ? '<button class="bq-vc" type="button" data-vid="ball" aria-label="Баллар ҳақида видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Видео</span></button>' : '') +
       '<button class="bq-x" aria-label="Ёпиш">✕</button></div>';
     if (q) h += '<div class="bq-yn"><span class="bq-k">' + q + '<small>кун</small></span><span><b>Янги баллар ' + (q > 1 ? q + ' кундан кейин' : 'эртадан') + '</b>' +
@@ -1247,17 +1249,24 @@
         (r[0] === 'olov' ? '<span class="bq-ol" data-o hidden></span>' : r[0] === 'eshit' ? eHolat() : '') + '</span><em>' + r[3] + '</em></div>';
     });
     h += '<ul class="bq-e">' + QE.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o'; d.innerHTML = h + '</div>';
-    holat(d.querySelector('[data-o]'));
+    var d = oyna(h, 'Баллар'); if (d) holat(d.querySelector('[data-o]'));
+  }
+  /* pastdan chiqadigan oyna (qoida(); 28.12.2026 — «Рейтинг»da o'quvchi ball tarkibi ham): h — ichi (.bq-x tugmasi bilan), nom — aria-label */
+  function oyna(h, nom) {
+    if (!document.body || document.getElementById('bq-o')) return null;
+    qcss();
+    var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o';
+    d.innerHTML = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="' + esc(nom) + '"><div class="bq-tut"></div>' + h + '</div>';
     var yop = function () { if (!d.id) return; d.id = ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
     d.querySelector('.bq-x').onclick = yop;
     d.onclick = function (e) { if (e.target === d) yop(); };
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
+    return d;
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, B: B, TAK: TAK, DAN: DAN };
+  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, oyna: oyna, B: B, DAN: DAN };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:

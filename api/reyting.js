@@ -7,7 +7,7 @@
 //          «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi» → «Qil»; reyting.html kirganda shu bo'lakni ko'rsatadi).
 //          «b» qatorlarida k — o'quvchining kutayotgan so'zlari (o'zi belgilagan, hali tekshirilmagan; 0 bo'lsa — yo'q; 08.12.2026 kech).
 //          Ombor ulanmagan bo'lsa: {"ok": false, "xato": "ulanmagan"} — sahifa faqat o'quvchining o'zini ko'rsatadi.
-// Kod hech qachon javobda qaytmaydi; boshqa o'quvchilardan faqat ism va ball ko'rinadi.
+// Kod hech qachon javobda qaytmaydi; boshqa o'quvchilardan faqat ism, ball va (28.12.2026 dan) haftalik ball tarkibi — t — ko'rinadi.
 const crypto = require('crypto');
 const Rey = require('./_rey.js');
 const Ombor = require('./_ombor.js');                   // 24.11.2026: hujjat Redis'da (eski Blob — zaxira)
@@ -36,7 +36,7 @@ module.exports = async (req, res) => {
     const hb = Rey.hisob(null).hb, i = kod ? Rey.id(kod) : '';
     const K = { h: Rey.hk(hb, til), s: Rey.sk(til), b: Rey.bk(til) }, T = ['h', 's', 'b'];
     if (kod) {
-      // Rey.VX (rey:vy) — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v + kutayotganlar rey:vk; avval rey:vx, rey:bx) bu o'quvchi
+      // Rey.VX (rey:vz; 28.12.2026 gacha rey:vy) — «Билган» ro'yxati yangi qoidaga o'tgandan beri (08.12.2026, rey:v + kutayotganlar rey:vk; avval rey:vx, rey:bx) bu o'quvchi
       // hisoblanganmi: yo'q bo'lsa, saqlashni kutmay bir marta hisoblaymiz (api/soz.js «ol» ham — ilova ochilganda)
       const [bor, bx] = await Rey.redis([['HEXISTS', 'rey:ism', i], ['HEXISTS', Rey.VX, i]]);
       if (!bor || !bx) {
@@ -66,12 +66,16 @@ module.exports = async (req, res) => {
     const bi = L.b.map(function (x) { return x[0]; }).concat((A.b || []).map(function (x) { return x[0]; }));
     const r3 = bi.length ? await Rey.redis([['HMGET', Rey.kk(til)].concat(bi)]) : [];
     const kut = {}; if (bi.length) bi.forEach(function (x, k) { const v = +(r3[0][k] || 0); if (v > 0) kut[x] = v; });
+    // «Ҳафта»: har kimning ball tarkibi (28.12.2026; reyting.html — qator bosilganda) — e.t = [savol, lug'at, eshitish, bonus, olov, daqiqa]
+    const hi = L.h.map(function (x) { return x[0]; }).concat((A.h || []).map(function (x) { return x[0]; }));
+    const r4 = hi.length ? await Rey.redis([['HMGET', Rey.tk(hb, til)].concat(hi)]) : [];
+    const tar = {}; if (hi.length) hi.forEach(function (x, k) { const v = String(r4[0][k] || '').split(',').map(Number); if (v.length === 6 && v.every(isFinite)) tar[x] = v; });
     tash.forEach(function (t) {
-      M[t].at = A[t].map(function (x) { const e = { n: ism[x[0]] || '', b: x[1], o: x[2] }; if (x[0] === i) e.men = true; if (t === 'b' && kut[x[0]]) e.k = kut[x[0]]; return e; });
+      M[t].at = A[t].map(function (x) { const e = { n: ism[x[0]] || '', b: x[1], o: x[2] }; if (x[0] === i) e.men = true; if (t === 'b' && kut[x[0]]) e.k = kut[x[0]]; if (t === 'h' && tar[x[0]]) e.t = tar[x[0]]; return e; });
     });
     const top = function (t) {
       return L[t].map(function (x, k) {
-        const e = { n: ism[x[0]] || '', b: x[1] }; if (kod && x[0] === i) e.men = true; if (t === 'b' && kut[x[0]]) e.k = kut[x[0]];
+        const e = { n: ism[x[0]] || '', b: x[1] }; if (kod && x[0] === i) e.men = true; if (t === 'b' && kut[x[0]]) e.k = kut[x[0]]; if (t === 'h' && tar[x[0]]) e.t = tar[x[0]];
         if (kod && x[0] === i) M[t].o = k + 1;
         return e;
       });

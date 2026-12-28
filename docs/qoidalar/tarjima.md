@@ -76,3 +76,11 @@ Bo'laklash qoidasi:
 - «орасида», «ҳузурида», «ташқарида» kabi o'zi tugal sarlavha («Қишлоқ билан шаҳар орасида», «Врач ҳузурида») shundayligicha qoladi — undan keyin ot yo'q.
 - Bu «Маъноси», ovoz va lug'at misoliga tegishli. Tahlil va so'zma-so'z ma'no («қадимда», «қадим замонда») o'zgarmaydi — u arabcha so'zning o'z ma'nosi.
 - 26.12.2026 tekshiruvi: hamma darslarning «Маъноси» (886 qator), «Синхрон» bo'laklari va lug'at misollari ko'rildi — xato faqat 103-dars sarlavhasida edi, tuzatildi.
+
+## 7. «Кейин» олдида «-ганидан», «олдин» олдида «-ишидан» (28.12.2026, foydalanuvchi, 89-dars يُنْهِيَ savoli skrinshoti: «Tugatganidan...» → «Tog'irla buday hato bolmasin»)
+- بَعْدَ (أَنْ) + fe'l — «…**ганидан** кейин»: بَعْدَ أَنْ يُنْهِيَ — «тугатганидан кейин» («тугатишидан кейин» emas). قَبْلَ (أَنْ) + fe'l — «…**ишидан** олдин»: «тугатишидан олдин» («тугатганидан олдин» emas).
+- أَنْ fe'lni masdar ma'nosiga o'tkazadi, lekin o'zbekcha shakl lug'atdagi masdar («тугатиш») bo'yicha emas, **ko'makchiga qarab** tanlanadi. So'zma-so'z pilla ham shunday: «тугатгани{дан}»; so'z oynasida أَنْ — «…ган(и)дан», fe'l — «тугатгани».
+- Umumiy qoida: so'zma-so'z ma'no va savol javobi gapga qo'yib o'qiladi — o'zbekchada aytiladigan shakl va «Маъноси»dagi shakl bilan bir xil chiqsin.
+- Sabab: ustoz tarjimasi («Маъноси») to'g'ri edi, so'zma-so'z ma'no va savol javobi esa undan ajralib, masdardan yasalgan. Tekshiruv bu farqni ko'rsatgan («бўлакда йўқ»), lekin `mos_ok` bilan o'tkazib yuborilgan.
+- Tekshiruv: `imlo_tekshir.py` 4 (o'quvchiga chiqadigan hamma matn), `sinxron_tekshir.py` (pilla), `savol_mos.py` 6g («Эъроб» javobi; `mos_ok` o'chirmaydi) — «joyla»ni to'xtatadi. «ш» bilan tugagan otlar («ишидан кейин», «урушидан кейин») — mustasno (`ISH_OT`).
+- 28.12.2026: hamma dars ko'rildi — xato faqat 89-darsda edi (17-gap «тугатгани», 18-gap «қўлга киритгани»); 70-dars «ичирганидан кейин» to'g'ri.

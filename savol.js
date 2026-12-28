@@ -48,6 +48,9 @@
     st.textContent = '.qtur{display:inline-block;font-size:12px;padding:2px 10px;border-radius:10px;border:1px solid var(--bd);color:var(--ac)}' +
       '.qsv{font-size:19px;font-weight:700;line-height:1.4;color:var(--tx);margin:6px 0 10px}' +
       '.qo.qk1{grid-template-columns:1fr}.qo.qk2{grid-template-columns:1fr 1fr}' +
+      /* sig'magan variantlar — ustma-ust, to'liq kenglikda (sigdir, 28.12.2026); so'z va harakat nomi bir qatorda */
+      '.qo.qks{grid-template-columns:1fr}.qo.qks button{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 12px}' +
+      '.qo.qks button span{font-size:13px}.qo.qks button b:not(.qtx){position:relative;top:5px}' +
       '.qo button b.qtx{font-family:inherit;font-size:16px;line-height:1.45;font-weight:500;padding:4px 2px}' +
       '.qs .qw{cursor:pointer;border-bottom:2px dashed var(--bd);border-radius:6px;padding:0 3px}' +
       '.qs .qw.ok{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}.qs .qw.no{background:rgba(220,38,38,.18);border-bottom-color:#dc2626}' +
@@ -81,8 +84,21 @@
   function oxHarf(s) { s = s.replace(/[ً-ٰٟـ]/g, ''); return s.charAt(s.length - 1); }
   function boshHarf(s) { s = s.replace(/[ً-ٰٟـ]/g, ''); return s.charAt(0); }
   function ulanadi(a, b) { return !!a && !!b && /[ؠ-ي]/.test(a) && ULANMAS.indexOf(a) < 0 && /[ؠ-ي]/.test(b) && b !== 'ء'; }
-  function qism(v, p) {
-    var w = String(v).replace(/<[^>]*>/g, ''), i = w.lastIndexOf(p);
+  /* qismning so'zdagi o'rni (27.12.2026): harf so'zda bir necha marta bo'lsa (لِلتَّعْلِيمِ — 2 ta لِ), o'rni so'z tahlilidagi (IRB k) bo'laklar
+     tartibidan topiladi — oldingi bo'laklar nechta harf bo'lsa, qism o'shancha harfdan keyin. Avval doim oxirgisi olinardi (lastIndexOf) */
+  function qismJoy(w, p, b) {
+    var hf = function (s) { return s.replace(/[^ء-غف-يٱ]/g, ''); }, J = [], i = p ? w.indexOf(p) : -1;
+    for (; i >= 0; i = w.indexOf(p, i + 1)) J.push(i);
+    if (J.length < 2) return J.length ? J[0] : -1;
+    var E = (typeof IRB !== 'undefined' && IRB[b]) || {}, K = (E.k || []).filter(function (x) { return x[0]; }).map(function (x) { return x[0]; });
+    var n = K.indexOf(p), old = 0;
+    if (n < 0) K.some(function (x, m) { if (hf(x) === hf(p)) { n = m; return true; } return false; });
+    if (n < 0) return J[J.length - 1];
+    K.slice(0, n).forEach(function (x) { old += hf(x).length; });
+    return J.reduce(function (a, c) { return Math.abs(hf(w.slice(0, c)).length - old) < Math.abs(hf(w.slice(0, a)).length - old) ? c : a; });
+  }
+  function qism(v, p, b) {
+    var w = String(v).replace(/<[^>]*>/g, ''), i = qismJoy(w, p, b);
     if (!p || i < 0) return null;
     var a = w.slice(0, i), c = w.slice(i + p.length), z = '‍';
     var j1 = ulanadi(oxHarf(a), boshHarf(p)), j2 = ulanadi(oxHarf(p), boshHarf(c));
@@ -213,7 +229,7 @@
     var h = '';
     soz(l).forEach(function (w, j) {
       var x = info(w), k = l + '-' + j, i = tap ? tap.indexOf(k) : -1, v = alm && alm[j] != null ? alm[j] : x.v,
-          qp = j === tw && part ? qism(v, part) : null;
+          qp = j === tw && part ? qism(v, part, k) : null;
       h += '<span data-q="' + k + '"' + (j === tw && !qp ? ' class="qt"' : (i >= 0 ? ' class="qw" data-x="' + i + '" onclick="qans(this)"' : '')) + '>' + (qp || v) + '</span>' + x.pu + ' ';
     });
     return '<div class="qs' + (cls ? ' ' + cls : '') + '">' + h + '</div>';
@@ -241,6 +257,22 @@
       '<div class="qf" id="qf"></div><div class="qb hide" id="qb"><button class="pr" onclick="qgo(1)">' + (qi == QZ.length - 1 ? 'Натижа' : 'Кейинги') + '</button></div></div>';
     if (q.ch != null) fb(q);
   }
+  /* Variantlar yonma-yon sig'maydimi (28.12.2026, 18-dars «дастурхонда»: 3-tugma ekrandan chiqib, oxiri kesilardi) — haqiqiy
+     kenglik o'lchanadi, harf soniga qaralmaydi: sig'masa `.qks` (ustma-ust). Sahifaning o'z harakat savoli ham (qshow), burilganda
+     va shrift yuklangach ham — shuning uchun #p3 kuzatiladi. */
+  function sigdir() {
+    var o = document.querySelector('#p3 .qo'); if (!o) return;
+    o.classList.remove('qks');
+    if (!o.clientWidth) return;   /* yorliq yopiq */
+    var r = o.getBoundingClientRect().right + 1;
+    if ([].some.call(o.children, function (x) { return x.getBoundingClientRect().right > r || x.scrollWidth > x.clientWidth + 1; })) o.classList.add('qks');
+  }
+  (function () {
+    var p = document.getElementById('p3'), en = 0; if (!p) return;
+    if (window.MutationObserver) new MutationObserver(sigdir).observe(p, { childList: true });
+    if (window.ResizeObserver) new ResizeObserver(function () { var w = p.clientWidth; if (w !== en) { en = w; sigdir(); } }).observe(p);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
+  })();
   function ans(b) {
     var q = QZ[qi];
     if (q.ch != null) return;
@@ -435,5 +467,5 @@
   function boshdan() { BOSH = 1; qstart(); }
   window.QTX = { plan: plan, ops: ops, mos: mos, show: show, ans: ans, fb: fb, iz: iz, savol: savol, bq: bq, qv: qv, TUR: TUR,
                  kir: kir, kirYuk: kirYuk, kirmi: kirmi, res: res, takror: takror, nav: nav, tanlov: tanlov, davom: davom, boshdan: boshdan,
-                 oldinga: oldinga };
+                 oldinga: oldinga, qismJoy: qismJoy };
 })();

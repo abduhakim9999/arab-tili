@@ -189,7 +189,7 @@
      kalitlarining o'zgargan vaqti (baza.js birlashtirishda yangisini tanlaydi; ro'yxat — baza.js GEN bilan bir xil) va «baza-oz» (yuborilmagan
      o'zgarish bor). Hamma sahifada — baza.js yo'q sahifada (dars, Сарф, Феъллар) ham. baza.js serverdan yozganda (BAZA_ICHKI) belgilanmaydi. */
   try {
-    var GEN = /^(dars\d+-holat|sarf-holat|soat-holat|fl200_(best|mist|t)|sozlama|sozlama-q|til|dars-uz|dars-tezlik|izoh-til|tinglash-(opt|mode|dars)|fe-pref|fe-tour|takror-qol|reyting-qol|erob-qol|matn-qol|bosh-qol|esh-qol|dlug-qol|gram-qol|yana-qol|oxirgi-dars)$/;
+    var GEN = /^(dars\d+-holat|sarf-holat|soat-holat|fl200_(best|mist|t)|sozlama|sozlama-q|til|dars-uz|dars-tezlik|izoh-til|tinglash-(opt|mode|dars)|fe-pref|fe-tour|takror-qol|reyting-qol|erob-qol|matn-qol|bosh-qol|esh-qol|dlug-qol|gram-qol|yana-qol|bq-kor|oxirgi-dars)$/;
     var s0 = Storage.prototype.setItem, r0 = Storage.prototype.removeItem;
     var belgi = function (st, k) {
       if (window.BAZA_ICHKI || !GEN.test(k)) return;
@@ -1174,7 +1174,7 @@
     ['Эшитиш'],
     ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN ? 'Душанба, 14 декабрдан. Ҳозирча — 5 балл' : '', '+20'],   /* 12.12.2026: 5 → 20 (ESH_DAN dan) */
     ['Олов'],
-    ['olov', 'Кунлик мақсадга етилса', 'Мақсад — ўтган ҳафтадаги ўртачангизга қараб. Камида 100 бали «Эшитиш»дан ташқари', '+150']
+    ['olov', 'Кунлик мақсадга етилса', 'Мақсад — ўтган ҳафтадаги ўртачангизга қараб', '+150']
   ];
   /* belgilar — hammasi bitta uslubda: oq to'ldirish, qator rangidagi chiziq (currentColor) */
   function qsv(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
@@ -1217,14 +1217,14 @@
     (document.head || document.documentElement).appendChild(s);
   }
   /* «Кунлик олов» qatorida bugungi holat (01.12.2026) — «Машқ» sarlavhasidagi «🔥 N кун» bloki bilan bir xil hisob (takror.html seriya bloki,
-     takror.js kunlik): maqsadgacha — «Бугун: 320 / 550», maqsadcha bor-u javoblardan 100 yo'q — «Эшитишсиз: 10 / 100», yongan — «Бугун ёнди ✓» */
+     takror.js kunlik): maqsadgacha — «Бугун: 320 / 550», yongan — «Бугун ёнди ✓» */
   function holat(el) {
     if (!el || !LS) return;
     takrorOl(function (T) {
-      var t = Date.now(), k = T.kunlik(ol(), t, kOpt(t)), kj = !k.ok && k.bugun >= k.chegara;
-      var f = Math.min(100, Math.round((kj ? k.javob * k.chegara / k.chegaraJ : k.bugun) * 100 / k.chegara));
+      var t = Date.now(), k = T.kunlik(ol(), t, kOpt(t));
+      var f = Math.min(100, Math.round(k.bugun * 100 / k.chegara));
       el.innerHTML = k.ok ? '<span class="bq-ot">Бугун ёнди ✓</span>' + (k.seriya > 1 ? '<span class="bq-os">🔥 ' + k.seriya + ' кун кетма-кет</span>' : '')
-        : '<i class="bq-ob" aria-hidden="true"><u style="width:' + f + '%"></u></i><span class="bq-ot">' + (kj ? 'Эшитишсиз: ' + k.javob + ' / ' + k.chegaraJ : 'Бугун: ' + k.bugun + ' / ' + k.chegara) + '</span>';
+        : '<i class="bq-ob" aria-hidden="true"><u style="width:' + f + '%"></u></i><span class="bq-ot">Бугун: ' + k.bugun + ' / ' + k.chegara + '</span>';
       el.className = 'bq-ol' + (k.ok ? ' ok' : ''); el.hidden = false;
       var em = el.closest('.bq-r'); em = em && em.querySelector('em'); if (em) em.textContent = '+' + k.mukofot;   /* mukofot — shaxsiy maqsadning yarmi */
     });
@@ -1235,6 +1235,7 @@
     var x = eshBugun();
     return x.d ? '<span class="bq-ol"><span class="bq-ot">Бугун: ' + x.d + ' дақиқа · +' + x.b + '</span></span>' : '';
   }
+  var BQK = /\/sinov-[^\/]*$/.test(location.pathname) ? 'bq-sinov-kor' : 'bq-kor';   /* «Нимага қанча балл» ochilgan — «Рейтинг» ⓘ yonidagi sariq nuqta yo'qoladi */
   function qoida() {
     var q = qoldi(), h = '<div class="bq-hd"><b>Нимага қанча балл</b>' +
       (window.Vid && Vid.bor && Vid.bor('ball') ? '<button class="bq-vc" type="button" data-vid="ball" aria-label="Баллар ҳақида видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Видео</span></button>' : '') +
@@ -1247,7 +1248,10 @@
         (r[0] === 'olov' ? '<span class="bq-ol" data-o hidden></span>' : r[0] === 'eshit' ? eHolat() : '') + '</span><em>' + r[3] + '</em></div>';
     });
     h += '<ul class="bq-e">' + QE.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    var d = oyna(h, 'Баллар'); if (d) holat(d.querySelector('[data-o]'));
+    var d = oyna(h, 'Баллар'); if (!d) return;
+    holat(d.querySelector('[data-o]'));
+    try { if (LS) LS.setItem(BQK, '1'); } catch (e) {}
+    [].forEach.call(document.querySelectorAll('.vd-nq[data-bn]'), function (n) { n.remove(); });
   }
   /* pastdan chiqadigan oyna (qoida(); 28.12.2026 — «Рейтинг»da o'quvchi ball tarkibi ham): h — ichi (.bq-x tugmasi bilan), nom — aria-label */
   function oyna(h, nom) {
@@ -1267,7 +1271,7 @@
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, oyna: oyna, B: B, DAN: DAN };
+  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:
@@ -1283,6 +1287,7 @@
   var R = {
     soz: { mp4: 'vsoz-d8687017.mp4', p: 'vsoz-be735e75.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:58' },   /* 08.12.2026 kech: 6-sahna — ✓ dan keyin belgi tekshiruvi savoli (`ish/yoriqnoma-belgi`) */   /* 30.11.2026: 2-sahna — «Асосий» */
     ball: { mp4: 'vball-13344bc3.mp4', p: 'vball-385e2121.jpg', nom: 'Баллар ва рейтинг', iz: 'Нимага қанча балл, 🔥 олов, «Рейтинг»', v: '2:29',   /* 23.12.2026: tinglash har daqiqa 20 (9-nusxa); 06.12.2026: reytingda o'z ball tarkibi va o'z atrofi (6-nusxa, docs/ball-video.md) */   /* Farruh ovozi bilan (26.11.2026); foydalanuvchi eshitib «hammasini joyla» dedi — q olib tashlandi */
+      esk: 1,   /* 28.12.2026: eski ballarni aytadi (docs/ball-video.md «Eskirgan joylari») — yangi nusxa qo'yilgach esk olib tashlanadi */
       kq: SN ? 'reyting-sinov-qol' : 'reyting-qol' }
   };
   var LS = null; try { LS = window.localStorage; } catch (e) {}
@@ -1290,7 +1295,7 @@
   function S(k, v) { try { if (LS) LS.setItem(k, v); } catch (e) {} }
   function bor(k) {
     var x = R[k];
-    if (!x || (window.Profil ? Profil.til : 'uz') === 'ru') return false;
+    if (!x || x.esk || (window.Profil ? Profil.til : 'uz') === 'ru') return false;
     return !x.q || !/(^|\.)nurut-tolib\.vercel\.app$/.test(location.hostname);
   }
   function korgan(k) { var x = R[k]; return !x || !x.kq || L(x.kq) === '2'; }

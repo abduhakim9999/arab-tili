@@ -109,6 +109,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-tb i{display:block;min-width:4px}.r-tb .k-q{min-width:0;background:none}
 .r-tk{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0;font-size:12.5px;line-height:1.35;color:var(--mu)}
 .r-tk b{flex:none;display:flex;align-items:center;gap:3px;font-weight:600;font-variant-numeric:tabular-nums}
+/* qator bosilsa — o'quvchining ball tarkibi (28.12.2026; odam()) */
+.r-r.bs{cursor:pointer;gap:9px;padding-right:9px}.r-r.p1.bs,.r-ls .r-r.men.bs{padding-right:5px}.r-r.bs:active{background-color:color-mix(in srgb,var(--mu) 12%,transparent)}.r-ch{flex:none;margin:0 0 0 -5px;font-style:normal;font-size:20px;line-height:1;color:var(--mu)}
+.r-oh{gap:12px;padding-top:4px}.r-oh .av{width:44px;height:44px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800}
+.r-oh b>span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.r-oh b small{display:block;font-size:12.5px;font-weight:500;color:var(--mu)}.r-oh~.r-tg{padding-top:8px}.r-oh~.r-tg .r-tc{padding:7px 0;font-size:16px}
+.r-oy{margin:10px 0 6px;font-size:14px;line-height:1.45;color:var(--mu)}
 /* o'tgan hafta bilan solishtirish (28.12.2026): o'zining o'tgan haftasigacha yo'l; o'tgach — «+N» */
 .r-ob{height:6px;margin:10px 0 0;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mu) 14%,transparent)}.r-ob i{display:block;height:100%;border-radius:3px;background:#e3a008}
 .r-ob.ok i{background:var(--ac)}.r-tk.ok span,.r-tk.ok b{color:var(--ac);font-weight:700}
@@ -145,7 +150,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   /* ko'rish (github.io), sinov va kompyuterdagi nusxa — server yo'q: namuna ro'yxat bilan ko'rsatiladi */
   var NAMUNA = !!SN || window.KORISH || /github\.io$|^(localhost|127\.)/.test(location.hostname);
   var NR = {
-    h: [['Муҳаммадали', 412], ['Зайнаб', 388], ['Абдуллоҳ', 351], ['Мадина', 297], ['Ҳасан', 276], ['Ўғилой', 241], ['Беҳруз', 228], ['Солиҳа', 205], ['Жавоҳир', 190], ['Нигора', 182]],
+    h: [['Муҳаммадали', 4120, [1450, 980, 1340, 0, 350, 67]], ['Зайнаб', 3610, [620, 1890, 800, 0, 300, 40]], ['Абдуллоҳ', 3240, [890, 540, 460, 1100, 250, 23]], ['Мадина', 2880, [410, 1520, 700, 0, 250, 35]], ['Ҳасан', 2640, [300, 340, 1800, 0, 200, 90]],
+      ['Ўғилой', 2310, [760, 900, 400, 0, 250, 20]], ['Беҳруз', 1960, [980, 420, 360, 0, 200, 18]], ['Солиҳа', 1480, [250, 870, 210, 0, 150, 10]], ['Жавоҳир', 1120, [370, 190, 460, 0, 100, 23]], ['Нигора', 900, [150, 480, 220, 0, 50, 11]]],
     b: [['Мадина', 534], ['Зайнаб', 497], ['Ҳасан', 462], ['Абдуллоҳ', 430], ['Муҳаммадали', 401], ['Солиҳа', 377], ['Жавоҳир', 342], ['Нигора', 318], ['Ўғилой', 296], ['Беҳруз', 271]],
     s: [['Зайнаб', 318], ['Абдуллоҳ', 301], ['Муҳаммадали', 287], ['Ҳасан', 254], ['Солиҳа', 233], ['Мадина', 219], ['Нигора', 196], ['Беҳруз', 181], ['Ўғилой', 170], ['Жавоҳир', 162]]
   };
@@ -218,11 +224,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     $('s2').hidden = T === 'h';
     [].forEach.call(document.querySelectorAll('.r-s2 button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === T)); });
     var me = { n: m.n || 'Сиз', b: m[T], men: true, k: T === 'b' ? m.kut : 0 };
+    if (T === 'h' && window.Takror && Takror.tafsil) { var mt = Takror.tafsil(m.j, m.hb, 0, m.opt); me.t = [mt.s, mt.m, mt.e, mt.b, mt.o, mt.daq]; }   /* o'z tarkibi — boshqalarniki kabi oynada ham (28.12.2026) */
     var sv = SERV && (SERV.hb === m.hb || T !== 'h') && SERV[T] ? SERV : null;   /* o'tgan haftaniki «Ҳафта»da ko'rsatilmaydi; eski keshda «b» yo'q */
     var so = null;                                     /* serverdagi o'z o'rni (ro'yxatdan tashqarida bo'lsa) */
     if (sv && !NAMUNA) {
       /* boshqalar — serverdan; o'zi — telefondagi (eng yangi) natija bilan */
-      rows = sv[T].top.map(function (r) { return { n: r.n || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'), b: r.b, men: r.men, k: r.k }; });   /* k — kutayotgan so'zlar («Билган», server) */
+      rows = sv[T].top.map(function (r) { return { n: r.n || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'), b: r.b, men: r.men, k: r.k, t: r.t }; });   /* k — kutayotgan so'zlar («Билган», server) */
       rows = rows.filter(function (r) { return !r.men; });
       if (kirgan && (me.b > 0 || sv[T].o)) rows.push(me);
       rows.sort(function (a, b) { return b.b - a.b || (a.men ? -1 : b.men ? 1 : 0); });
@@ -231,7 +238,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
         so = { o: Math.max(sv[T].o || 0, 51), ol: sv[T].ol };
       }
     } else if (NAMUNA) {
-      rows = NR[T].map(function (r) { return { n: r[0], b: r[1] }; });
+      rows = NR[T].map(function (r) { return { n: r[0], b: r[1], t: r[2] }; });
       if (kirgan || SN || window.KORISH) rows.push(me);
       rows.sort(function (a, b) { return b.b - a.b; });
       nm = 'Намуна: бошқа ўқувчилар исмлари ва баллари мисол учун. Рейтинг сервери улангач, ҳақиқий рўйхат чиқади.';
@@ -257,7 +264,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var at = null, a0 = 0;
     if (so) {
       var sa = (sv && sv[T].at) || [];
-      at = sa.filter(function (x) { return !x.men && x.o > 50; }).map(function (x) { return { n: x.n || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'), b: x.b, o: x.o, k: x.k }; });
+      at = sa.filter(function (x) { return !x.men && x.o > 50; }).map(function (x) { return { n: x.n || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'), b: x.b, o: x.o, k: x.k, t: x.t }; });
       a0 = Math.min.apply(null, [so.o].concat(at.map(function (x) { return x.o; })));
       at.push(me); at.sort(function (a, b) { return b.b - a.b || (a.men ? -1 : b.men ? 1 : 0); });
     }
@@ -276,13 +283,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var kutH = function (r) { return T === 'b' && r.k > 0 ? '<small class="k">+' + r.k + ' кутяпти</small>' : ''; };
     var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */
       var nm = '<span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '');
-      return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
-        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izQ ? '<small>' + izQ + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small>' + kutH(r) + '</span></div>';
+      var bos = T === 'h' && window.Ball && Ball.oyna; if (bos) OD[o] = r;   /* bosilsa — balli nimadan (odam()) */
+      return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + (bos ? ' bs" role="button" tabindex="0" data-od="' + o : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
+        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izQ ? '<small>' + izQ + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small>' + kutH(r) + '</span>' + (bos ? '<i class="r-ch" aria-hidden="true">›</i>' : '') + '</div>';
     };
     /* (at, a0 — yuqorida, karta uchun ham kerak) 06.12.2026 (foydalanuvchi: «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi; kirishi bilan
        boshqalarni ko'ryapti, motivatsiyasi tushib ketishi mumkin» → A variant → «Qil»): kirganda ro'yxatda faqat o'quvchining atrofi —
        2 ta yuqoridagi, o'zi, 2 ta pastdagi; tepasida «↑ Тепадагиларни кўриш» (bosilsa — 1-o'rindan hammasi). 1–3-o'rinda bo'lsa — butun ro'yxat.
        50 dan pastda — server atrofi (api/reyting.js «at»); o'zi telefondagi bali bilan, o'rni — atrofdagilar bo'yicha */
+    OD = {};
     var h = '', tepa = 0;
     if (!OCH[T] && at) { tepa = a0 - 1; h = at.map(function (r, k) { return qator(r, a0 + k); }).join(''); }
     else if (!OCH[T] && oz > 2) { tepa = oz - 2; h = rows.slice(oz - 2, oz + 3).map(function (r, k) { return qator(r, oz - 1 + k); }).join(''); }
@@ -299,6 +308,22 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     if (!bor) $('me').innerHTML = '<span class="o">' + (oz > -1 ? oz + 1 : so ? so.o : '–') + '</span><span class="av a0" aria-hidden="true">' + esc(bosh(me.n)) + '</span>' +
       '<span class="t"><b>' + (m.n ? esc(m.n) + '⁣' : 'Сиз') + '</b><small>' + izoh + '</small></span><span class="s">' + me.b + ' <small>' + bir + '</small>' + kutH(me) + '</span>';
   }
+  /* O'quvchining haftalik balli nimadan (28.12.2026, foydalanuvchi: «hammani nimadan qancha olganini kirib ko'rsa bo'ladigan qil»): qator bosilsa
+     pastdan oyna (tg.js Ball.oyna) — «Бу ҳафта сиз» kartasidagi turlar va ranglar. r.t = [savol, lug'at, eshitish, bonus, olov, daqiqa] — server (rey:t:<hafta>) */
+  var OD = {};
+  function odam(o) {
+    var r = OD[o]; if (!r || !window.Ball || !Ball.oyna) return;
+    var x = {}, t = r.t; if (t) TUR.forEach(function (u, k) { x[u[0]] = +t[k] || 0; });
+    var bor = t ? TUR.filter(function (u) { return x[u[0]] > 0; }).sort(function (a, b) { return x[b[0]] - x[a[0]]; }) : [], yoq = t ? TUR.filter(function (u) { return !(x[u[0]] > 0); }) : [];
+    Ball.oyna('<div class="bq-hd r-oh"><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span><b><span>' + esc(r.n) + '\u2063</span><small>Бу ҳафта</small></b><em class="r-to">' + o + '-ўрин</em><button class="bq-x" aria-label="Ёпиш">✕</button></div>' +
+      '<div class="r-tj"><b>' + r.b + '</b><small>балл</small></div>' +
+      (bor.length ? '<div class="r-tb" aria-hidden="true">' + bor.map(function (u) { return '<i class="k-' + u[0] + '" style="flex:' + x[u[0]] + '"></i>'; }).join('') + '</div><div class="r-tg">' + bor.map(function (u) {
+        return '<div class="r-tc"><i class="k-' + u[0] + '"></i><span>' + u[1] + '</span>' + (u[0] === 'e' && t[5] ? '<small>' + t[5] + ' дақиқа</small>' : '') + '<b>' + x[u[0]] + '</b></div>';
+      }).join('') + (yoq.length ? '<p class="r-tz"><span>Ҳали йўқ:</span> ' + yoq.map(function (u) { return '<span>' + u[1] + '</span>'; }).join(' · ') + '</p>' : '') + '</div>'
+        : '<p class="r-oy">Бу ўқувчи иловани кейинги очганида балли нимадан экани кўринади.</p>'), (r.n || 'Ўқувчи') + '\u2063');   /* \u2063 — ism tarjima qilinmaydi (ru.js) */
+  }
+  $('ls').addEventListener('click', function (e) { var q = e.target.closest && e.target.closest('[data-od]'); if (q) odam(+q.getAttribute('data-od')); });
+  $('ls').addEventListener('keydown', function (e) { if ((e.key === 'Enter' || e.key === ' ') && e.target.hasAttribute('data-od')) { e.preventDefault(); odam(+e.target.getAttribute('data-od')); } });
   function tanla(t) { T = t; if (t !== 'h') S2 = t; try { sessionStorage.setItem('reyting-t', T); } catch (e) {} chiz(); }
   [].forEach.call(document.querySelectorAll('.r-sg button'), function (b) {
     b.onclick = function () { tanla(b.getAttribute('data-t') === 'w' ? S2 : 'h'); };

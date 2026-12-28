@@ -2,6 +2,7 @@
 /* Ball qoidasi tekshiruvi (28.12.2026, `ish/soz-ball`): node src/build/ball_tekshir.js — takror.js REY / kunHisob, tg.js doimiylari, server api/_rey.js hisob().
    Qoida — docs/texnik/19-mashq-reyting.md «Teng ball». Qoida o'zgarsa — shu yerda ham. */
 const fs = require('fs'), path = require('path'), R = path.join(__dirname, '../..');
+process.env.KV_REST_API_URL = 'http://soxta'; process.env.KV_REST_API_TOKEN = 'x';   // soxta Redis (pastda) — tarmoqqa chiqmaydi
 const T = require(path.join(R, 'takror.js')), Rey = require(path.join(R, 'api/_rey.js')), REY = T.REY, J4 = REY.TENG;
 const D = (y, m, d, h, mi) => Date.UTC(y, m - 1, d, h - 5, mi || 0);          // Toshkent vaqti
 let xato = 0;
@@ -47,4 +48,25 @@ const yol = fs.readFileSync(path.join(R, 'yol.html'), 'utf8');
 teng('yol.html bonusi = REY', yol.includes('b.kitob ? (tng ? ' + REY.KITOB2 + ' : ' + REY.KITOB + ') : tng ? ' + REY.BOB2 + ' : ' + REY.BOB), true);
 const d = { j: J([['w1u', D(2027, 1, 12, 9)], ['xyk1b1', D(2027, 1, 12, 10)], ['xyk1b2', D(2027, 1, 12, 11)]]), soz: { a: { 1: D(2027, 1, 5, 9) } }, yol: { y: { k1b1: { b: 85 }, k1b2: { b: 60 } } } };
 teng("server hisob(): o'z belgisi 60 + bob 1000 + olov 50", Rey.hisob(d, D(2027, 1, 13, 9)).h, 60 + REY.BOB2 + S);
-console.log(xato ? 'XATO: ' + xato : 'HAMMASI TO‘G‘RI'); process.exit(xato ? 1 : 0);
+// «Рейтинг»: har kimning ball tarkibi (28.12.2026, `ish/reyting-tarkib`) — saqlash (yangila) va ro'yxat (api/reyting.js), soxta Redis bilan
+const DB = {}, H = k => (DB[k] = DB[k] || {}), sar = k => Object.keys(H(k)).sort((a, b) => H(k)[b] - H(k)[a] || (a < b ? 1 : -1));
+const BUY = {
+  ZADD: (k, s, m) => { H(k)[m] = +s; return 1; }, ZREM: (k, m) => { delete H(k)[m]; return 1; }, HSET: (k, m, v) => { H(k)[m] = String(v); return 1; }, HDEL: (k, m) => { delete H(k)[m]; return 1; },
+  EXPIRE: () => 1, HEXISTS: (k, m) => (m in H(k) ? 1 : 0), HMGET: (k, ...m) => m.map(x => (x in H(k) ? H(k)[x] : null)), ZSCORE: (k, m) => (m in H(k) ? String(H(k)[m]) : null),
+  ZREVRANK: (k, m) => { const i = sar(k).indexOf(m); return i < 0 ? null : i; }, ZREVRANGE: (k, a, b) => sar(k).slice(a, +b + 1).reduce((o, m) => o.concat(m, String(H(k)[m])), [])
+};
+global.fetch = async (u, o) => ({ ok: true, json: async () => JSON.parse(o.body).map(c => ({ result: BUY[c[0]] ? BUY[c[0]](...c.slice(1)) : 1 })) });
+(async () => {
+  const hb = T.haftaBoshi(Date.now()), t0 = Math.max(hb + 1000, Date.now() - 6e4), kod = n => ('oquvchi' + n + 'aaaaaaaaaaaaaaaaaaaaaaaa').slice(0, 26).toLowerCase(), hj = n => ({ v: 1, ism: { n: 'O' + n }, soz: {}, yol: {}, j: J(Array.from({ length: n }, (_, i) => ['xd1:s' + i, t0 + i]).concat([['xm', t0, 0, 2], ['w1o', t0]])) });
+  for (let n = 1; n <= 60; n++) await Rey.yangila(kod(n), Object.assign(hj(n), n === 60 ? { ru: hj(3) } : {}));
+  const reyting = require(path.join(R, 'api/reyting.js'));
+  const sora = async b => { let j; const res = { setHeader() {}, status() { return this; }, json(x) { j = x; return this; }, end() { return this; } }; await reyting({ method: 'POST', headers: {}, body: b, socket: {} }, res); return j; };
+  const a = await sora({ kod: kod(3) }), jami = r => r.t && r.t[0] + r.t[1] + r.t[2] + r.t[3] + r.t[4] === r.b;
+  teng("server: 50 ta qatorning hammasida tarkib, yig'indisi = ball", [a.h.top.length, a.h.top.filter(jami).length], [50, 50]);
+  teng("server: 50 dan pastdagi o'quvchi atrofida ham", [a.h.at.length, a.h.at.filter(jami).length, a.h.at.filter(r => r.men).length], [5, 5, 1]);
+  teng("server: tarkib turlari (60 savol, 1 so'z, 2 daqiqa, olov)", a.h.top[0].t, [600, 10, 40 * (hb >= REY.ESH_DAN ? 1 : 0.25), 0, 50, 2]);
+  teng('server: «Сўзлар» qatorlarida tarkib yo‘q', a.b.top.concat(a.s.top).some(r => r.t), false);
+  const r = await sora({ til: 'ru' }); teng('server: ruscha profil tarkibi alohida', r.h.top.map(x => x.t[0]), [30]);
+  delete H(Rey.tk(hb))[Rey.id(kod(60))]; teng("server: hali hisoblanmagan o'quvchi — t yo'q, ro'yxat ishlaydi", (await sora({})).h.top[0].t, undefined);
+  console.log(xato ? 'XATO: ' + xato : 'HAMMASI TO‘G‘RI'); process.exit(xato ? 1 : 0);
+})().catch(e => { console.log('XATO', e); process.exit(1); });

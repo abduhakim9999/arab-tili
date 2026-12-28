@@ -1239,9 +1239,7 @@
     return x.d ? '<span class="bq-ol"><span class="bq-ot">Бугун: ' + x.d + ' дақиқа · +' + x.b + '</span></span>' : '';
   }
   function qoida() {
-    if (!document.body || document.getElementById('bq-o')) return;
-    qcss();
-    var q = qoldi(), h = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="Баллар"><div class="bq-tut"></div><div class="bq-hd"><b>Нимага қанча балл</b>' +
+    var q = qoldi(), h = '<div class="bq-hd"><b>Нимага қанча балл</b>' +
       (window.Vid && Vid.bor && Vid.bor('ball') ? '<button class="bq-vc" type="button" data-vid="ball" aria-label="Баллар ҳақида видео"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg><span>Видео</span></button>' : '') +
       '<button class="bq-x" aria-label="Ёпиш">✕</button></div>';
     if (q) h += '<div class="bq-yn"><span class="bq-k">' + q + '<small>кун</small></span><span><b>Янги баллар ' + (q > 1 ? q + ' кундан кейин' : 'эртадан') + '</b>' +
@@ -1252,17 +1250,24 @@
         (r[0] === 'olov' ? '<span class="bq-ol" data-o hidden></span>' : r[0] === 'eshit' ? eHolat() : '') + '</span><em>' + r[3] + '</em></div>';
     });
     h += '<ul class="bq-e">' + QE.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
-    var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o'; d.innerHTML = h + '</div>';
-    holat(d.querySelector('[data-o]'));
+    var d = oyna(h, 'Баллар'); if (d) holat(d.querySelector('[data-o]'));
+  }
+  /* pastdan chiqadigan oyna (qoida(); 28.12.2026 — «Рейтинг»da o'quvchi ball tarkibi ham): h — ichi (.bq-x tugmasi bilan), nom — aria-label */
+  function oyna(h, nom) {
+    if (!document.body || document.getElementById('bq-o')) return null;
+    qcss();
+    var d = document.createElement('div'); d.className = 'bq'; d.id = 'bq-o';
+    d.innerHTML = '<div class="bq-v" role="dialog" aria-modal="true" aria-label="' + esc(nom) + '"><div class="bq-tut"></div>' + h + '</div>';
     var yop = function () { if (!d.id) return; d.id = ''; d.classList.remove('on'); setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 300); };
     d.querySelector('.bq-x').onclick = yop;
     d.onclick = function (e) { if (e.target === d) yop(); };
     document.body.appendChild(d);
     requestAnimationFrame(function () { requestAnimationFrame(function () { d.classList.add('on'); }); });
+    return d;
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, B: B, TAK: TAK, DAN: DAN, TENG: TENG };
+  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, oyna: oyna, B: B, TAK: TAK, DAN: DAN, TENG: TENG };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:

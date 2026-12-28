@@ -49,6 +49,17 @@
   } catch (e) {}
   try { if (navigator.sendBeacon) { var sb = navigator.sendBeacon.bind(navigator); navigator.sendBeacon = function (u, d) { return api.test(String(u)) ? false : sb(u, d); }; } } catch (e) {}
   try { var xo = XMLHttpRequest.prototype.open; XMLHttpRequest.prototype.open = function (m, u) { if (api.test(String(u))) arguments[1] = 'data:,'; return xo.apply(this, arguments); }; } catch (e) {}
+  /* sahifa.html?ball=1 (28.12.2026): ball belgilari ketma-ket ko'rsatiladi (tg.js Ball; natijalarga yozilmaydi) */
+  try {
+    if (/[?&]ball=1/.test(location.search)) addEventListener('load', function () {
+      var B = function () { return window.Ball; }, n = 0, Q = [
+        [1500, function () { B().uch(10); }], [1500, function () { B().uch(10); }],
+        [3200, function () { B().toast(50, { i: 'soz', t: 'Сўз «Биламан»га чиқди' }); }], [3200, function () { B().toast(100, { i: 'mus', t: 'Сўз «Мустаҳкам» бўлди' }); }],
+        [3400, function () { B().katta(100, { i: 'dars', t: 'Дарс ўтилди!', s: '98-дарс' }); }], [3400, function () { B().katta(150, { i: 'olov', t: 'Бугунги олов ёнди!', s: '🔥 3 кун кетма-кет' }); }],
+        [3800, function () { B().katta(1000, { i: 'bob', t: '«Боб якуни» қабул қилинди!', s: '92% тўғри' }); }], [6500, function () { B().katta(5000, { i: 'kitob', t: '«Китоб якуни» қабул қилинди!', s: '88% тўғри' }); }]];
+      (function yur() { if (B()) Q[n][1](); var k = Q[n][0]; n = (n + 1) % Q.length; setTimeout(yur, B() ? k : 500); })();
+    });
+  } catch (e) {}
   /* havoladagi joy (09.12.2026): dars sahifasida #t2 — «Луғат» yorlig'i, #g15 — 15-gapga siljitadi (data-i «15-…»; ish.py --ochish «99.html#g15») */
   try {
     var hm = /^#(t[1-3]|g\d+)$/.exec(location.hash);

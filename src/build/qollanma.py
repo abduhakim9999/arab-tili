@@ -146,7 +146,7 @@ MAVZU = [
        v="So'zning yonida ko'pligi va muannasi, tagida ma'nosi yozilgan. So'zni bossangiz, uni o'qib ham beradi.",
        b=[('tagida', dict(t='mn', f='row2')), ("So'zni bossangiz", dict(t='a1', f='row2', a='tap', fx='ovoz'))]),
   # 08.12.2026 kech (`ish/yoriqnoma-belgi`; foydalanuvchi: «Ha yangilanadi» → matn ko'rsatildi → «Qil»): ✓ bosilganda belgi tekshiruvi savoli
-  # (takror.html «BELGI TEKSHIRUVI») — to'g'ri topilsa «Билган»ga darrov; oldin belgilanganlar uchun — «Текшириш» qatori (keyingi qadam)
+  # (takror.html «BELGI TEKSHIRUVI») — to'g'ri topilsa «Билган»ga darrov («Текшириш» qatori va uning qadami 28.12.2026 da olib tashlandi, ish/kutyapti)
   dict(s='lugat', t=['ab', 'bm'], f='row', a='look',
        c='«✓ Биламан» — битта савол чиқади: тўғри топсангиз, «Билган»га дарров қўшилади. «🔖 Билмайман» — сўз йўлни бошидан ўтади',
        r='«✓ Знаю» — появится один вопрос: ответите верно — слово сразу попадёт в «Знаю». «🔖 Не знаю» — слово пройдёт путь заново',
@@ -154,11 +154,6 @@ MAVZU = [
        b=[('ko\'k «Bilaman»', dict(t='absal', f='rowsal', a='tap', go='lugattk')), ('bitta savol', dict(s='lugattk', t='vo')),
           ("to'g'ri topsangiz", dict(s='lugattk', t='to', a='tap', go='lugattko')), ('«Bilgan»', dict(s='lugattko', t='ok')),
           ('yetti kundan', dict(s='lugatab', t='ts')), ('Unutgan', dict(s='lugatab', t='bm', f='row'))]),
-  dict(s='lugattb', t='tk', a='look',
-       c='Олдин белгилаган, ҳали текширилмаган сўзлар бўлса — тепада «Текшириш»: ҳаммасини бир йўла текширасиз',
-       r='Есть отмеченные, но ещё не проверенные слова — сверху «Проверить»: проверите все сразу',
-       v="Oldin «Bilaman» deb belgilab qo'ygan so'zlaringiz bo'lsa, ro'yxat tepasida «Tekshirish» tugmasi chiqadi. Uni bossangiz, hammasini bir yo'la tekshirib olasiz.",
-       b=[('«Tekshirish»', dict(t='tkb')), ('bossangiz', dict(t='tkb', a='tap', go='lugattk'))]),
   dict(s='lugat2', t='q', a='tap', go='lugatq',
        c='Қидириш — арабча ёки ўзбекча. Остидаги тугмалар сўз турини ажратади: исм, феъл, ҳарф',
        r='Поиск — по-арабски или по-русски. Кнопки под ним разделяют слова по видам: имена, глаголы, частицы',
@@ -723,12 +718,9 @@ def ssenariy(br, U, tema, ish, til):
     pg.click('#kn'); pg.wait_for_selector('#lts:not([hidden])')
     ol('lugatab', {'ts': '#lts', 'bm': '.lg-l .lg-r .lg-bm', 'row': '.lg-l .lg-r', 'hbg': '.lg-hb[data-h="g"]'}, 600)
     pg.wait_for_timeout(4300)
-    # «Текшириш» qatori: yana bir so'z ✓ bilan belgilanadi, savolda ✕ — belgi qoladi, tekshirilmagan; qator chiqadi. Keyin «Текшириш» → to'g'ri
-    pg.evaluate('scrollTo(0,0)'); pg.locator('.lg-l .lg-r .lg-ab[aria-pressed="false"]').nth(1).click(); pg.wait_for_selector('#tqv button'); pg.click('#yop')   # nth(1): 1-qator — mashqda «Билмадим» bosilgan so'z (bugun xato bo'lgan so'zga savol chiqmaydi; ro'yxat tartibi 22.12.2026 dan qotadi)
-    pg.wait_for_selector('.lg-tk'); pg.evaluate('scrollTo(0,0)')
-    ol('lugattb', {'tk': '.lg-tk', 'tkb': '#tkb'}, 500)
-    pg.click('#tkb'); pg.wait_for_selector('#tqv button')
-    assert pg.evaluate(TOGRI_BOS), 'Луғат: «Текшириш»da to`g`ri variant topilmadi'
+    # yana bir so'z ✓ → savolda to'g'ri javob (keyingi ekranlarda «Биламан» sonlari uchun; 28.12.2026 gacha bu yerda «Текшириш» qatori ham olinardi)
+    pg.evaluate('scrollTo(0,0)'); pg.locator('.lg-l .lg-r .lg-ab[aria-pressed="false"]').nth(1).click(); pg.wait_for_selector('#tqv button')   # nth(1): 1-qator — mashqda «Билмадим» bosilgan so'z (bugun xato bo'lgan so'zga savol chiqmaydi; ro'yxat tartibi 22.12.2026 dan qotadi)
+    assert pg.evaluate(TOGRI_BOS), 'Луғат: belgi tekshiruvida to`g`ri variant topilmadi (2-so`z)'
     pg.wait_for_selector('#kn'); pg.click('#kn'); pg.wait_for_timeout(4300); pg.evaluate('scrollTo(0,0)')
     ol('lugat2', {'sonlar': '*.lg-hb', 'q': '#lq', 'tur': '.lg-ch', 'fel': '.lg-ch button[data-t="f"]', 'hbo': '.lg-hb[data-h="o"]'})
     pg.fill('#lq', 'درس'); pg.wait_for_timeout(500); pg.evaluate('scrollTo(0,0)')   # arabcha qidiruv (ikkala tilda bir xil topadi)

@@ -58,8 +58,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-r .s{flex-shrink:0;font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
 .r-r .s small,.r-me .s small{font-size:12.5px;font-weight:500;color:var(--mu)}
 /* «Билган»: o'zi belgilagan, hali tekshirilmagan so'zlar — sonning tagida kichik (08.12.2026 kech) */
-.r-r .s,.r-me .s{text-align:right}.r-r .s small.k,.r-me .s small.k{display:block;font-size:11px;line-height:1.25;font-weight:600}
-.r-nm a{color:var(--ac);font-weight:700;white-space:nowrap}
+.r-r .s,.r-me .s{text-align:right}
 .r-r .o.t{font-weight:800;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.25);box-shadow:inset 0 -2px 0 rgba(0,0,0,.14),0 1px 3px rgba(0,0,0,.15)}
 .r-r.p1{margin:6px;padding-left:6px;padding-right:10px;border-radius:14px;background:color-mix(in srgb,#f6dc94 26%,transparent)}.r-r.p1+.r-r{border-top:0}
 .r-r .t1{background:linear-gradient(145deg,#f8dc7c,#d9a83a 62%,#b9862a)}.r-r .t2{background:linear-gradient(145deg,#eef1f3,#b9c1c8 62%,#9aa3ab)}.r-r .t3{background:linear-gradient(145deg,#f0b48a,#c27a48 62%,#a2602f)}
@@ -144,6 +143,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   function J(k, d) { try { return JSON.parse(localStorage.getItem(k) || 'null') || d; } catch (e) { return d; } }
   function L(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* ism: boshi va oxiridagi ko'rinmas belgilar (Hangul to'ldirgich U+3164, Brayl bo'shlig'i U+2800 …) ismni o'ngga surib yuborardi (28.12.2026; server — api/_rey.js tozaIsm) */
+  function ismK(n) { return String(n || '').replace(/[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u2800\u3164\uffa0]+/g, ' ').replace(/\s+/g, ' ').trim() || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'); }
   function rang(n) { var h = 0; for (var i = 0; i < (n || '').length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return 'a' + (h % 6); }
   var TOJ = '<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/></svg></i>';
   function bosh(n) { var m = /[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ؀-ۿ]/.exec(n || ''); return m ? m[0].toUpperCase() + '\u2063' : '•'; }   /* \u2063 — tarjima qilinmaydi (ru.js) */
@@ -170,12 +171,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   function men() {
     var j = (J(SN ? 'takror-sinov-j' : 'takror-j', {}) || {}).j || [], x = J(SN ? 'takror-sinov-xulosa' : 'takror-xulosa', null);
     var hb = window.Takror && Takror.haftaBoshi ? Takror.haftaBoshi(Date.now()) : 0;
-    var ism = (J('ism', null) || {}).n || '';
+    var ism = (J('ism', null) || {}).n || ''; if (ism) ism = ismK(ism);
     var R = J(SN ? 'yol-sinov' : 'yol', null), RD = (R && R.d) || {};   /* «dars o'tildi» bonusi faqat o'tilgan darsga (server — api/_rey.js otgan, 26.11.2026) */
     var RY = (R && R.y) || {};                         /* «Боб якуни» / «Китоб якуни» bonusi — faqat o'tilganiga (server — api/_rey.js yakOt, 28.11.2026) */
     var opt = { otgan: function (n) { return !!(RD[n] && +RD[n].b >= 80); }, yak: function (k) { return !!(RY[k] && +RY[k].b >= 80); }, soz: J(SN ? 'soz-sinov' : 'soz', null) };
     return { n: ism, h: window.Takror && Takror.ball ? Takror.ball(j, hb, 0, opt) : 0, s: (x && x.must) || 0, b: (x && (x.tb != null ? x.tb : x.bilgan)) || 0,
-      kut: x && x.tb != null ? Math.max(0, (x.bilgan || 0) - x.tb) : 0, hb: hb, ut: window.Takror && Takror.ball && hb ? Takror.ball(j, hb - 7 * 864e5, hb, opt) : 0, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan); kut — o'zi belgilagan, hali tekshirilmagan so'zlar */
+      hb: hb, ut: window.Takror && Takror.ball && hb ? Takror.ball(j, hb - 7 * 864e5, hb, opt) : 0, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan) */
   }
   /* «Бу ҳафта сиз» kartochkasi (06.12.2026; 08.12.2026 dan yangi ko'rinish — foydalanuvchi: «shu statistikani yaxshiroq ko'rsatadigan varianting
      bormi» → chizma → «Qil»): jami va o'rin; tasma — keyingi o'ringacha yo'l (to'lgan qismi tur ranglarida, bo'sh qismi — qolgan ball; o'rin
@@ -223,13 +224,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     [].forEach.call(document.querySelectorAll('.r-sg button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-t') === (T === 'h' ? 'h' : 'w'))); });
     $('s2').hidden = T === 'h';
     [].forEach.call(document.querySelectorAll('.r-s2 button'), function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-s') === T)); });
-    var me = { n: m.n || 'Сиз', b: m[T], men: true, k: T === 'b' ? m.kut : 0 };
+    var me = { n: m.n || 'Сиз', b: m[T], men: true };
     if (T === 'h' && window.Takror && Takror.tafsil) { var mt = Takror.tafsil(m.j, m.hb, 0, m.opt); me.t = [mt.s, mt.m, mt.e, mt.b, mt.o, mt.daq]; }   /* o'z tarkibi — boshqalarniki kabi oynada ham (28.12.2026) */
     var sv = SERV && (SERV.hb === m.hb || T !== 'h') && SERV[T] ? SERV : null;   /* o'tgan haftaniki «Ҳафта»da ko'rsatilmaydi; eski keshda «b» yo'q */
     var so = null;                                     /* serverdagi o'z o'rni (ro'yxatdan tashqarida bo'lsa) */
     if (sv && !NAMUNA) {
       /* boshqalar — serverdan; o'zi — telefondagi (eng yangi) natija bilan */
-      rows = sv[T].top.map(function (r) { return { n: r.n || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'), b: r.b, men: r.men, k: r.k, t: r.t }; });   /* k — kutayotgan so'zlar («Билган», server) */
+      rows = sv[T].top.map(function (r) { return { n: ismK(r.n), b: r.b, men: r.men, t: r.t }; });
       rows = rows.filter(function (r) { return !r.men; });
       if (kirgan && (me.b > 0 || sv[T].o)) rows.push(me);
       rows.sort(function (a, b) { return b.b - a.b || (a.men ? -1 : b.men ? 1 : 0); });
@@ -246,11 +247,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       rows = kirgan ? [me] : [];
       if (!SERV) nm = 'Бошқа ўқувчилар натижаси тез орада кўринади.';   /* server bir marta javob bergan bo'lsa — yangisi kelguncha faqat o'zi */
     }
-    /* 08.12.2026: «Билган»da o'zi «Биламан» deb belgilagan so'z tekshiruvdan o'tgach sanaladi — faqat shunday so'zi bor o'quvchiga bir qator izoh.
-       08.12.2026 kech (foydalanuvchi: «Qahramon … chiqib qoldi» → taklif → «Yaxshi»): 7 kun kutish shart emas — «Ҳозир текшириш» «Луғат»dagi
-       belgi tekshiruvini ochadi (takror.html#tekshir: variantli savollar, to'g'ri topilgani darhol qo'shiladi); har qatorda — «+N кутяпти» */
-    var nmA = '';
-    if (!nm && T === 'b' && m.kut > 0 && kirgan) { nm = 'Ўзингиз «Биламан» деб белгилаган ' + m.kut + ' та сўз текширувдан ўтгач қўшилади.'; nmA = ' <a href="' + SN + 'takror.html#tekshir">Ҳозир текшириш</a>'; }
     var oz = -1; rows.forEach(function (r, i) { if (r.men) oz = i; });
     var izoh = (function () {                         /* o'z qatori izohi */
       if (!kirgan && !SN && !window.KORISH) return '<a href="' + SN + 'yana.html">Telegram орқали киринг</a> — рейтингга қўшиласиз';
@@ -259,12 +255,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       if (oz === 0) return 'Биринчи ўриндасиз!';
       return T === 'h' ? (window.Takror && Takror.REY && Takror.REY.DAN && Date.now() >= Takror.REY.DAN ? 'Тўғри жавоблар ва тинглаш — балл' : 'Тўғри жавоб — балл') : T === 'b' ? 'Билган сўзларингиз' : 'Мустаҳкам сўзларингиз';
     })();
-    $('nm').innerHTML = nm ? '<p class="r-nm">' + esc(nm) + nmA + '</p>' : '';
+    $('nm').innerHTML = nm ? '<p class="r-nm">' + esc(nm) + '</p>' : '';
     var qk = window.Ball && Ball.qoldi ? Ball.qoldi() : 0;   /* «Ҳафта»da — «Нимага қанча балл?» (28.11.2026) */
     var at = null, a0 = 0;
     if (so) {
       var sa = (sv && sv[T].at) || [];
-      at = sa.filter(function (x) { return !x.men && x.o > 50; }).map(function (x) { return { n: x.n || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'), b: x.b, o: x.o, k: x.k, t: x.t }; });
+      at = sa.filter(function (x) { return !x.men && x.o > 50; }).map(function (x) { return { n: ismK(x.n), b: x.b, o: x.o, t: x.t }; });
       a0 = Math.min.apply(null, [so.o].concat(at.map(function (x) { return x.o; })));
       at.push(me); at.sort(function (a, b) { return b.b - a.b || (a.men ? -1 : b.men ? 1 : 0); });
     }
@@ -280,12 +276,11 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
       (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Тўғри жавоб 10 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
     /* 14.11.2026 (foydalanuvchi): shohsupa emas — bitta ro'yxat, har kishi bir qatorda; birinchi uchtasi rangli belgi bilan */
-    var kutH = function (r) { return T === 'b' && r.k > 0 ? '<small class="k">+' + r.k + ' кутяпти</small>' : ''; };
     var qator = function (r, o) {                      /* o — o'rin (1 dan); o'z qatorida ism ostida izoh */
       var nm = '<span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '');
       var bos = T === 'h' && window.Ball && Ball.oyna; if (bos) OD[o] = r;   /* bosilsa — balli nimadan (odam()) */
       return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + (bos ? ' bs" role="button" tabindex="0" data-od="' + o : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
-        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izQ ? '<small>' + izQ + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small>' + kutH(r) + '</span>' + (bos ? '<i class="r-ch" aria-hidden="true">›</i>' : '') + '</div>';
+        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izQ ? '<small>' + izQ + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span>' + (bos ? '<i class="r-ch" aria-hidden="true">›</i>' : '') + '</div>';
     };
     /* (at, a0 — yuqorida, karta uchun ham kerak) 06.12.2026 (foydalanuvchi: «reytingda ham o'zini turgan pozitsiyasini ko'rsatsin, tepadagilarni o'zi xohlasa ko'radi; kirishi bilan
        boshqalarni ko'ryapti, motivatsiyasi tushib ketishi mumkin» → A variant → «Qil»): kirganda ro'yxatda faqat o'quvchining atrofi —
@@ -306,7 +301,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var bor = !!$('ls').querySelector('.r-r.men');
     $('me').hidden = bor;
     if (!bor) $('me').innerHTML = '<span class="o">' + (oz > -1 ? oz + 1 : so ? so.o : '–') + '</span><span class="av a0" aria-hidden="true">' + esc(bosh(me.n)) + '</span>' +
-      '<span class="t"><b>' + (m.n ? esc(m.n) + '⁣' : 'Сиз') + '</b><small>' + izoh + '</small></span><span class="s">' + me.b + ' <small>' + bir + '</small>' + kutH(me) + '</span>';
+      '<span class="t"><b>' + (m.n ? esc(m.n) + '⁣' : 'Сиз') + '</b><small>' + izoh + '</small></span><span class="s">' + me.b + ' <small>' + bir + '</small></span>';
   }
   /* O'quvchining haftalik balli nimadan (28.12.2026, foydalanuvchi: «hammani nimadan qancha olganini kirib ko'rsa bo'ladigan qil»): qator bosilsa
      pastdan oyna (tg.js Ball.oyna) — «Бу ҳафта сиз» kartasidagi turlar va ranglar. r.t = [savol, lug'at, eshitish, bonus, olov, daqiqa] — server (rey:t:<hafta>) */

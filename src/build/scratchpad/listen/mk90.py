@@ -32,7 +32,7 @@ os.chdir(HERE)
 UZF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.25,areverse,atempo=0.95')
 ARF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
-       'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse')
+       'silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.08,areverse')
 def pp(src, flt, dst):
     run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', flt, '-ar', str(SR), '-ac', '1', dst + '.p.wav'])
     return cut(dst + '.p.wav', dst, gain=TGT - lufs(dst + '.p.wav'))

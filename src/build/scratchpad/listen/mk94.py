@@ -27,7 +27,7 @@ uz = {}
 for li in lis:
     src = HERE + '/u94/u%02d.mp3' % li; mid = T + '/p%02d.wav' % li
     run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af',
-         'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
+         'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.03,areverse,'
          'atempo=0.9,highpass=f=90,equalizer=f=220:t=q:w=1:g=-2,equalizer=f=3200:t=q:w=1.2:g=3,equalizer=f=6000:t=q:w=1:g=1.5,'
          'acompressor=threshold=-20dB:ratio=2.5:attack=5:release=90', '-ar', str(SR), '-ac', '1', mid])
     uz[li] = cut(mid, T + '/u%02d.wav' % li, gain=TGT - lufs(mid))

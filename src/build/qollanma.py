@@ -1296,7 +1296,7 @@ def ovoz_qosh(papka):
     import subprocess
     os.makedirs(OVOZ, exist_ok=True)
     AF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04,areverse,'
-          'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.08,areverse,loudnorm=I=-17:TP=-1.5:LRA=11')
+          'silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.08,areverse,loudnorm=I=-17:TP=-1.5:LRA=11')
     for f in sorted(os.listdir(papka)):
         if not f.endswith('.mp3'): continue
         tmp = '/tmp/qollanma-ovoz.wav'   # ikki bosqich: bitta zanjirda (silenceremove … loudnorm) ffmpeg ba'zi faylda osilib qoldi (27.11.2026)

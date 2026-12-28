@@ -55,7 +55,7 @@ if (cmd === 'tts') {
     if (!fs.existsSync(dst)) {
       if (!fs.existsSync(src) || fs.statSync(src).size < 1000) { yoq++; console.log('yo`q:', t); return; }
       cp.execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', src, '-af',
-        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.1,areverse,loudnorm=I=-18:TP=-1.5:LRA=11',
+        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.1,areverse,loudnorm=I=-18:TP=-1.5:LRA=11',
         '-ar', '24000', '-ac', '1', '-b:a', '48k', dst]);
     }
     OV[t] = k;

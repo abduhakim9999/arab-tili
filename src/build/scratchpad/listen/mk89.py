@@ -64,7 +64,7 @@ json.dump({'m': M, 'l': LN}, open(HERE + '/l%d.json' % N, 'w'), ensure_ascii=Fal
 print('l%d' % N, round(t, 1), len(M), 'uz:', len(uz), 'lines:', len(lis))
 # Луғат
 ARF = ('silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.03,areverse,'
-       'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.05,areverse,atempo=0.88')
+       'silenceremove=start_periods=1:start_threshold=-65dB:start_silence=0.05,areverse,atempo=0.88')
 REUSE = {8: {9: U + '/v/a06.mp3'}, 9: {8: U + '/v/a07.mp3', 19: HERE + '/u08/v/a06.mp3'}}[N]
 def pp(src, flt, dst):
     run(['ffmpeg', '-v', 'error', '-y', '-i', src, '-af', flt, '-ar', str(SR), '-ac', '1', dst + '.p.wav'])

@@ -841,7 +841,7 @@ function yarat(o) {
       }
       var k2 = k.slice(0, 2);
       if (k2 === 'xo') {                                    /* dars birinchi marta o'tildi */
-        var n = k.slice(2); tr = 'b';
+        var n = k.slice(2); tr = 's';
         if (!xo[n]) { xo[n] = 1; if (!otg || otg(n)) b += REY.OTDI; }
       } else if (k2 === 'xy') {                             /* «Боб якуни» / «Китоб якуни» birinchi marta o'tildi (28.11.2026) */
         var kl = k.slice(2); tr = 'b';
@@ -853,7 +853,7 @@ function yarat(o) {
         else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = (t >= REY.ESH_DAN ? REY.ESH_DAQ2 : REY.ESH_DAQ) * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5); ESH_DAN dan — 20 (12.12.2026) */
         b += eb;
       } else if (savolmi(k)) {                              /* savol: kunning birinchi javobi; birinchi marta — B, keyin — TAK (28.11.2026) */
-        tr = 's';
+        tr = k2 === 'xs' ? 'f' : 's';
         if (!sb[k + '|' + d]) {
           sb[k + '|' + d] = 1;
           if (e[2] === 3 && !tez(e)) { ab = st[k] && t < REY.TENG ? REY.TAK : REY.B; b += ab; st[k] = 1; }
@@ -899,17 +899,17 @@ function yarat(o) {
   }
   /* «Рейтинг» → «Ҳафта»dagi o'z ball tarkibi (06.12.2026, foydalanuvchi: «reytingga kirgan paytda nimadan qanaqa ball olgani ko'rinsin …
      oxirgi marta qancha olganini» → «Qil»): oraliq (DAN dan keyingi qismi) bo'yicha — ball() bilan bir xil hisob, turlarga bo'lingan.
-     → { jami, s (savollar), m («Машқ»), e («Эшитиш»), b (dars/bob/kitob bonusi), o (olov), daq (tinglangan daqiqa), bugun (seriya bonusi bilan),
+     → { jami, s («Эъроб»: xd javoblari va «дарс ўтилди» +100; bob/kitob yakunidagi javoblar ham — savollar o'shaniki), f (Сарф: xs), b («Якунлар»: bob/kitob yakuni mukofoti), m («Луғат»), e («Эшитиш»), o (olov), daq (tinglangan daqiqa), bugun (seriya bonusi bilan),
      oxir: [vaqt, ball, tur] | null — oxirgi ball (oraliqdan qat'i nazar) } */
   function tafsil(jurnal, dan, gacha, opt, t) {
     var H = kunHisob(jurnal, opt ? { otgan: opt.otgan, yak: opt.yak, soz: opt.soz } : null);
     gacha = gacha || Infinity;
     var d0 = tkun(Math.max(dan || 0, REY.DAN)), d1 = gacha === Infinity ? Infinity : tkun(gacha - 1), bd = tkun(t || Date.now()),
-      r = { jami: 0, s: 0, m: 0, e: 0, b: 0, o: 0, daq: 0, bugun: 0, oxir: H.O };
+      r = { jami: 0, s: 0, f: 0, m: 0, e: 0, b: 0, o: 0, daq: 0, bugun: 0, oxir: H.O };
     for (var d in H.K) {
       d = +d; if (d < d0 || d > d1) continue;
       var c = H.C[d] || {}, sr = serKun(H, d) ? olovM(H, d).b : 0;
-      r.s += c.s || 0; r.m += c.m || 0; r.e += c.e || 0; r.b += c.b || 0; r.o += sr; r.daq += H.M[d] || 0;
+      r.s += c.s || 0; r.f += c.f || 0; r.m += c.m || 0; r.e += c.e || 0; r.b += c.b || 0; r.o += sr; r.daq += H.M[d] || 0;
       r.jami += H.K[d] + sr; if (d === bd) r.bugun = H.K[d] + sr;
     }
     return r;

@@ -58,9 +58,13 @@ for (let k = 0; k < 300; k++) {
   const q = []; for (let i = 0; i < 120; i++) q.push([['xd1:s' + rn(9), 'xs' + rn(9), 'w' + rn(6) + 'auos'[rn(4)], 'w' + rn(6) + 'b', 'q' + rn(5), 'xm', 'xo' + rn(3), 'xyk1b' + rn(2), 'xyK1'][rn(9)], D(2026, 12, 1, 8) + rn(60 * 1440) * 6e4, rn(4) ? 3 : 1, 300 + rn(4000)]);
   const h = T.haftaBoshi(D(2026, 12, 1, 8) + rn(60) * 864e5), o = { soz: { a: { 1: D(2026, 12, 20, 9), 2: D(2027, 1, 1, 9) } } };
   const a = T.ball(q, h, h + 7 * 864e5, o), t = T.tafsil(q, h, h + 7 * 864e5, o);
-  if (a !== t.jami || t.jami !== t.s + t.m + t.e + t.b + t.o) farq++;
+  if (a !== t.jami || t.jami !== t.s + t.f + t.m + t.e + t.b + t.o) farq++;
 }
 teng('300 tasodifiy jurnal: jami = tarkib', farq, 0);
+// ball turlari — bo'lim nomi bilan (28.12.2026, `ish/ball-nomlari`): Эъроб — xd + «дарс ўтилди», Сарф — xs, Якунлар — bob / kitob mukofoti, Луғат — so'z
+teng('turlar: Эъроб 110, Сарф 20, Якунлар 6000, Луғат 10, Эшитиш 40', (x => [x.s, x.f, x.b, x.m, x.e, x.oxir[2]])(T.tafsil(J([['xd1:s1', J4 + 1e6], ['xo1', J4 + 2e6], ['xyk1b1', J4 + 3e6], ['xyK1', J4 + 4e6], ['w1o', J4 + 5e6], ['xm', J4 + 6e6, 0, 2], ['xs1', J4 + 7e6], ['xs2', J4 + 8e6]]), J4, 0, {})), [110, 20, 6000, 10, 40, 'f']);
+const nomR = (/var TUR = (\[\[.*?\]\])/.exec(fs.readFileSync(path.join(R, 'reyting.html'), 'utf8')) || [])[1] || '', nomT = tgM(); let oi = -1;
+teng('turlar: «Нимага қанча балл» guruhlari = ustun nomlari, tartibi bir xil', ['Эъроб', 'Сарф', 'Якунлар', 'Луғат', 'Эшитиш', 'Олов'].map(x => { const a = nomR.indexOf("'" + x + "'"), b = nomT.indexOf("    ['" + x + "'],"), ok = a > 0 && b > oi; oi = b; return ok; }), [true, true, true, true, true, true]);
 // sahifa (tg.js) va server bilan bir xilligi
 const tg = fs.readFileSync(path.join(R, 'tg.js'), 'utf8'), son = n => +(new RegExp('\\b' + n + ' = (\\d+)').exec(tg.slice(tg.indexOf('var DAN = '))) || [])[1];
 teng('tg.js doimiylari = REY', ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN'].map(son), ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN'].map(n => REY[n]));
@@ -82,10 +86,10 @@ global.fetch = async (u, o) => ({ ok: true, json: async () => JSON.parse(o.body)
   for (let n = 1; n <= 60; n++) await Rey.yangila(kod(n), Object.assign(hj(n), n === 60 ? { ru: hj(3) } : {}));
   const reyting = require(path.join(R, 'api/reyting.js'));
   const sora = async b => { let j; const res = { setHeader() {}, status() { return this; }, json(x) { j = x; return this; }, end() { return this; } }; await reyting({ method: 'POST', headers: {}, body: b, socket: {} }, res); return j; };
-  const a = await sora({ kod: kod(3) }), jami = r => r.t && r.t[0] + r.t[1] + r.t[2] + r.t[3] + r.t[4] === r.b;
+  const a = await sora({ kod: kod(3) }), jami = r => r.t && r.t[0] + r.t[1] + r.t[2] + r.t[3] + r.t[4] + r.t[6] === r.b;
   teng("server: 50 ta qatorning hammasida tarkib, yig'indisi = ball", [a.h.top.length, a.h.top.filter(jami).length], [50, 50]);
   teng("server: 50 dan pastdagi o'quvchi atrofida ham", [a.h.at.length, a.h.at.filter(jami).length, a.h.at.filter(r => r.men).length], [5, 5, 1]);
-  teng("server: tarkib turlari (60 savol, 1 so'z, 2 daqiqa, olov)", a.h.top[0].t, [600, 10, 40 * (hb >= REY.ESH_DAN ? 1 : 0.25), 0, t0 < REY.OLV ? 50 : 150, 2]);
+  teng("server: tarkib turlari (60 savol, 1 so'z, 2 daqiqa, olov)", a.h.top[0].t, [600, 10, 40 * (hb >= REY.ESH_DAN ? 1 : 0.25), 0, t0 < REY.OLV ? 50 : 150, 2, 0]);
   teng('server: «Сўзлар» qatorlarida tarkib yo‘q', a.b.top.concat(a.s.top).some(r => r.t), false);
   const r = await sora({ til: 'ru' }); teng('server: ruscha profil tarkibi alohida', r.h.top.map(x => x.t[0]), [30]);
   delete H(Rey.tk(hb))[Rey.id(kod(60))]; teng("server: hali hisoblanmagan o'quvchi — t yo'q, ro'yxat ishlaydi", (await sora({})).h.top[0].t, undefined);

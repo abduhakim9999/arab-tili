@@ -24,7 +24,7 @@
 
    08.12.2026 kech (foydalanuvchi: «ba'zi odamlar statistikadan so'z yodlashdan chiqib qoldi … Qahramon 800 qanchadir» → «O'zi bilaman
    deganlarni ham qo'shish kerakmi yo shunday qolgani yaxshimi» → taklif → «Yaxshi»): BELGI TEKSHIRUVI — «Биламан» bosilganda (yoki
-   «Луғат»dagi «Текшириш» bilan hali tekshirilmagan belgilarga) shu so'zga bitta variantli savol (7 kunlik «Биламан текшируви» kartasi — karta(u, 't'), 6 variant).
+   «Бугунги машқ»da hali tekshirilmagan belgiga — 28.12.2026, avval «Луғат»dagi «Текшириш» tugmasi) shu so'zga bitta variantli savol (7 kunlik «Биламан текшируви» kartasi — karta(u, 't'), 6 variant).
    Javob jurnalga «w<id>b» kaliti bilan (bKalit — so'z birligi): to'g'ri → oz = 0, «Билган»da darhol sanaladi, 7 kunlik tekshiruv o'z
    kunida qoladi (h o'zgarmaydi); xato → sahifa belgini oladi, javob oddiy xato bo'lib so'z ўрганяпман 0/3 ga tushadi. Shu kuni shu so'zda
    xato bo'lgan bo'lsa (x.xk) — to'g'ri javob oz ni olmaydi (bir kunda qayta-qayta tavakkal bosib bo'lmasin). Ball bermaydi (kunHisob,
@@ -84,7 +84,7 @@
       if (x.g) {
         if (!x.h) {
           if (kun(t) >= kun(x.g) + cfg.kutish) { if (e.some(function (q) { return q[2] === 'A' && q[1] === x.g; }) && !x.o1) x.o1 = t; x.h = t; x.oz = 0; }
-          else if (x.oz && /b$/.test(e[i][0] || '') && kun(t) !== x.xk) x.oz = 0;   /* belgi tekshiruvi (08.12.2026) — «Билган»ga darhol */
+          else if (x.oz && /[ab]$/.test(e[i][0] || '') && kun(t) !== x.xk) x.oz = 0;   /* belgi tekshiruvi (b — ✓ bosilganda, a — «Бугунги машқ»da; 28.12.2026) — «Билган»ga darhol */
         }
         else if (kun(t) >= kun(x.h) + cfg.kutish2) { x.m = t; if (!x.m1) x.m1 = t; }
         continue;
@@ -101,7 +101,9 @@
      avvalgidek «биламан» (zina, «Луғат», bosh sahifa) — faqat reyting sanamaydi. 26.11.2026 dagi «darhol sanaladi» o'rniga. */
   function tasdiq(x) { return !!x && (x.st === 'm' || x.st === 'g' && !x.oz); }
   /* «биламан» birlik «Такрор»da qaysi kuni so'raladi (kun raqami): 1-tekshiruv — g + kutish, 2-si — h + kutish2 */
-  function muddat(x, kun, cfg) { cfg = cfg || SOZ; return x.h ? kun(x.h) + cfg.kutish2 : kun(x.g) + cfg.kutish; }
+  /* 28.12.2026 (ish/kutyapti): o'zi «Биламан» deb belgilagan, hali test bilan tasdiqlanmagan so'z (oz) — 7 kun kutmaydi, shu kunning o'zida
+     «Бугунги машқ»da; belgilagan kuni o'sha so'zda xato qilgan bo'lsa — ertasi kuni (o'sha kungi to'g'ri javob tasdiqlamaydi — birlik()) */
+  function muddat(x, kun, cfg) { cfg = cfg || SOZ; return x.h ? kun(x.h) + cfg.kutish2 : x.oz ? kun(x.g) + (x.xk === kun(x.g) ? 1 : 0) : kun(x.g) + cfg.kutish; }
   /* jurnal kartasi → birlik kaliti: w12a / w12u / w12o / w12s → w12; q5 → q5 */
   function bKalit(id) { var m = /^(w\d+)[auosb]$/.exec(id);   /* b — belgi tekshiruvi (08.12.2026) */ return m ? m[1] : /^q\d+$/.test(id) ? id : null; }
   /* butun jurnal → {birlik: [javoblar]} (vaqt tartibida) */

@@ -47,14 +47,14 @@ Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta sa
 
 | Belgi | Nima qiladi |
 |---|---|
-| ✓ Биламан | bitta variantli savol (belgi tekshiruvi, 08.12.2026 kech): to'g'ri — so'z Биламан, «Рейтинг → Билган»da darhol sanaladi, 7 kunlik tekshiruv o'z kunida; xato — belgi olinadi, Ўрганяпман. Oldin belgilanib tekshirilmaganlar — «Барча сўзлар» tepasidagi «Текшириш» |
+| ✓ Биламан | bitta variantli savol (belgi tekshiruvi, 08.12.2026 kech): to'g'ri — so'z Биламан, «Рейтинг → Билган»da darhol sanaladi, 7 kunlik tekshiruv o'z kunida; xato — belgi olinadi, Ўрганяпман. Javobsiz yopilsa — belgi qo'yilmaydi; tekshirilmagan eski belgilar «Бугунги машқ»da chiqadi (28.12.2026) |
 | 🔖 Билмайман | istalgan pog'onadan (Мустаҳкам ham) — Билмайман, yo'l boshidan |
 
 ## 6. Bilish kerak bo'lgan mayda narsalar
 - Kunlik chegara yo'q (26.11.2026): dars o'tilgan kuni («Эъроб»dagi «Асосий» savollarning hammasi yechilganda; 29.11.2026 gacha — 80%) uning hamma yangi so'zi «Бугунги машқ»ga tushadi; tartib — Мустаҳкамга чиқади → Биламан текшируви → Ўрганяпман → Янги сўзлар.
 - «Такрор» bo'sh bo'lsa — «кейингиси N кундан кейин» yozuvi chiqadi.
 - «Луғат» qatorida «N кундан кейин «Такрор»да сўралади» — keyingi tekshiruvgacha qolgan kun (1-tekshiruvdan keyin 21 dan sanaydi).
-- «Рейтинг» → «Сўзлар» — ikki ro'yxat: «Билган» (tekshirilgan биламан + мустаҳкам; o'zi belgilagan, tekshirilmagani — qatorda «+N кутяпти») va «Мустаҳкам» (`docs/texnik/19-mashq-reyting.md`).
+- «Рейтинг» → «Сўзлар» — ikki ro'yxat: «Билган» (tekshirilgan биламан + мустаҳкам; o'zi belgilagan, tekshirilmagani sanalmaydi va ko'rsatilmaydi — «Бугунги машқ»da chiqadi, 28.12.2026) va «Мустаҳкам» (`docs/texnik/19-mashq-reyting.md`).
 - Fe'l shakllari «Машқ»da so'ralmaydi — ular Сарфning o'z mashqida.
 
 ## 7. Video ssenariy (ekrandagi yozuv — kirilcha; ovoz matni — Farruh)

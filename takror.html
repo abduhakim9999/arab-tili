@@ -764,17 +764,17 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     return '<div class="top mq-top"><div class="mq-t1"><div><small>' + dnom() + '</small><h1 class="mq-h1">Луғат<button class="mq-hi" data-yo aria-label="Қандай ишлатилади — кўрсатма">' +
       INF + (L(KQO) !== '2' ? '<i class="mq-nq"></i>' : '') + '</button></h1></div>' + seriya(t) + '</div>' + karta + '</div>';
   }
-  /* Kunlik seriya (26.11.2026, foydalanuvchi: «ha»): kunida kamida 200 ball — seriya davom etadi (+50, takror.js kunlik). «🔥 N кун» —
-     bugun 200 ga yetmaguncha xira; ostida bugungi ball va 200 gacha chiziq. Yangi qoida kuchga kirgach (30.11.2026; ko'rish/sinovda — hozirdan). */
+  /* Kunlik seriya (26.11.2026, foydalanuvchi: «ha»): kunlik olov maqsadiga yetgan kun — seriya davom etadi (maqsad va mukofot — takror.js olovM(), kunlik()). «🔥 N кун» —
+     bugun maqsadga yetmaguncha xira; ostida «Бугун 320 / 550» va maqsadgacha chiziq. Yangi qoida kuchga kirgach (30.11.2026; ko'rish/sinovda — hozirdan). */
   function seriya(t) {
     if (!window.Ball) return '';
     /* 28.11.2026 (foydalanuvchi: «necha kun qolganini bilinib tursin»): yangi qoidagacha — «⏳ N кундан кейин · Янги баллар», bosilsa «Баллар» oynasi (tg.js qoida) */
     if (Ball.qoldi && Ball.qoldi()) { var qk = Ball.qoldi(); return '<button class="mq-sr mq-sk" type="button" data-bq aria-label="Янги баллар — нимага қанча"><span class="mq-sf"><i aria-hidden="true">⏳</i>' + (qk > 1 ? qk + ' кундан кейин' : 'Эртадан') + '</span><span class="mq-sb">Янги баллар</span></button>'; }
     if (!Ball.faol()) return '';
-    var k = Takror.kunlik(E.jurnal, t, { soz: W, dan: Date.now() >= Takror.REY.DAN ? null : 0 }), ok = k.ok, kj = !ok && k.bugun >= k.chegara;   /* kj — 200 bor, lekin javoblardan 100 yo'q (asosan tinglash; takror.js serKun) */
+    var k = Takror.kunlik(E.jurnal, t, { soz: W, dan: Date.now() >= Takror.REY.DAN ? null : 0 }), ok = k.ok, kj = !ok && k.bugun >= k.chegara;   /* kj — maqsadcha ball bor, lekin javoblardan 100 yo'q (asosan tinglash; takror.js serKun) */
     /* 26.11.2026 (Claude taklifi, foydalanuvchi: «yaxshi variantni qil»): «🔥 N кун» bosilsa — «Баллар ва рейтинг» videosi (tg.js Vid, [data-vid]) */
     var vb = !!(window.Vid && Vid.bor('ball')), tg = vb ? 'button' : 'div';
-    return '<' + tg + ' class="mq-sr' + (ok ? ' ok' : '') + '"' + (vb ? ' type="button" data-vid="ball" aria-label="Баллар ҳақида видео"' : '') + '><span class="mq-sf"><i aria-hidden="true">🔥</i>' + k.seriya + ' кун</span><span class="mq-sb">' + (kj ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугун ' + k.bugun + ' балл') + '</span>' +
+    return '<' + tg + ' class="mq-sr' + (ok ? ' ok' : '') + '"' + (vb ? ' type="button" data-vid="ball" aria-label="Баллар ҳақида видео"' : '') + '><span class="mq-sf"><i aria-hidden="true">🔥</i>' + k.seriya + ' кун</span><span class="mq-sb">' + (kj ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : ok ? 'Бугун ' + k.bugun + ' балл' : 'Бугун ' + k.bugun + ' / ' + k.chegara) + '</span>' +
       (ok ? '' : '<i class="mq-sl" aria-hidden="true"><u style="width:' + Math.min(100, Math.round((kj ? k.javob * k.chegara / k.chegaraJ : k.bugun) * 100 / k.chegara)) + '%"></u></i>') + '</' + tg + '>';
   }
   var HN5 = { m: 'Мустаҳкам', g: 'Биламан', o: 'Ўрганяпман', b: 'Билмайман', n: 'Ҳали ўтилмаган' };

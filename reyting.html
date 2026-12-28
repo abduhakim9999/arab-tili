@@ -83,7 +83,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   .r-ls .r-r.men{top:5px;bottom:5px}
 }
 @media (hover:hover) and (pointer:fine){.r-ls{scrollbar-width:thin}.r-ls::-webkit-scrollbar{display:block;width:8px}.r-ls::-webkit-scrollbar-thumb{border-radius:4px;background:color-mix(in srgb,var(--mu) 35%,transparent)}}   /* sichqoncha — yupqa siljitgich */
-@media (min-height:520px) and (max-height:690px){.r-tf.ix .r-lo,.r-tf.ix .r-tk.ut{display:none}}   /* past ekranda ro'yxatga joy — bu ikkisi oynada */
 @media (min-width:1000px) and (hover:hover) and (pointer:fine),(min-width:1000px) and (min-height:600px) and (pointer:coarse){html.kq .r-w{padding-bottom:24px}html.kq body.r-ch2 .r-w{padding-bottom:calc(34px + var(--meh,64px))}}
 .r-ls{position:relative}
 .r-r.men .r-ch{display:none}.r-r.men.bs .r-ch,.r-r.men.yp .r-ch{display:block}.r-r.men.yp .r-ch{width:26px;height:26px;margin:0;border-radius:50%;background:var(--ac);color:var(--cd);font-size:15px;font-weight:800;line-height:26px;text-align:center}
@@ -135,13 +134,38 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-tl{display:flex;flex-direction:column;gap:3px;margin:8px 0 0;padding:9px 0 0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);font-size:12.5px;line-height:1.35;color:var(--mu)}
 .r-tl b{color:var(--tx);font-variant-numeric:tabular-nums}.r-tl .p{color:#c77800}
 .r-tl .f{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;font-size:13px;color:var(--tx)}.r-tl .f i{font-style:normal}.r-tl .f.ok{font-weight:700;color:#c77800}
-/* ixcham karta (28.12.2026): ro'yxatga joy qolsin — tarkib bitta satrda, olov va «Нимага қанча балл?» bosilganda ochiladigan oynada */
-.r-tf.ix{padding:9px 14px 10px;cursor:pointer}.r-tf.ix .r-tj{align-items:center;margin:0}.r-tf.ix .r-tj>b{font-size:26px}.r-tf.ix .r-tj>small{align-self:flex-end;padding-bottom:4px}.r-tf.ix .r-to{margin-left:4px}
-.r-tf.ix .r-tj>i{flex:none;margin:0 -4px 0 2px;font-style:normal;font-size:20px;line-height:1;color:var(--mu)}
-.r-tf.ix .r-tb{height:8px;margin-top:5px}.r-tf.ix .r-tk{margin-top:4px}
-.r-lg{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:2px 8px;margin:7px 0 0;font-size:13px;line-height:1.4}.r-lg.qt{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:2px 12px}.r-lg span{display:inline-flex;align-items:center;gap:5px}.r-lg i{width:8px;height:8px;border-radius:50%}.r-lg b{font-weight:750;font-variant-numeric:tabular-nums}
-.r-tf.ix .r-tj>span{white-space:nowrap}.r-tf.ix .r-tj.qt>span>span{display:none}@media (max-width:350px){.r-tf.ix .r-tj{gap:4px}.r-tf.ix .r-tj>b{font-size:22px}.r-tf.ix .r-to{margin-left:0;padding:3px 7px}}
-.r-lq{margin:5px 0 0;color:var(--ac);font-size:13.5px;font-weight:700}.r-lo{margin:4px 0 0;font-size:12.5px;line-height:1.35;color:var(--mu)}.r-lo .p{color:#c77800;font-variant-numeric:tabular-nums}
+/* karta: chapda gulxan, o'ngda jami, keyingi o'ringa yo'l va 7 kun */
+.r-tf.ix{display:flex;align-items:stretch;gap:10px;padding:8px 12px 10px 8px;cursor:pointer}.r-tf.ix .g{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.r-tf.ix .g .s{margin-top:2px;font-size:13.5px;line-height:1.3;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}.r-tf.ix .g .s b{font-size:16px;font-weight:800;color:var(--tx)}
+.r-tf .s b.y{color:#dd7010!important}.r-tf.ix .g .s svg{width:17px;height:17px;vertical-align:-3px}.r-tf.ix .d{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px}.r-tf.ix .r-tj{align-items:center;margin:0}.r-tf.ix .r-tj>b{font-size:27px}.r-tf.ix .r-tj>small{align-self:flex-end;padding-bottom:5px}.r-tf.ix .r-to{margin-left:auto}.r-tf.ix .r-tj>i{flex:none;font-style:normal;font-size:20px;line-height:1;color:var(--mu)}
+/* gulxan */
+.g3{position:relative;width:96px;height:112px}.g3 i,.g3>span{position:absolute;inset:0;display:block}.g3 .o{background:url(olov-o-a372c46f.webp) 0 0/200% 100%}.g3 .o.f{background-position:100% 0}
+.g3>span{overflow:hidden;transform-origin:50% 88%;transform:scale(var(--k));transition:transform .8s cubic-bezier(.3,1.5,.5,1)}.g3>span i{right:auto;width:1600%;background:url(olov-h-7510007e.webp) 0 0/100% 100%;animation:g3 1.3s steps(16) infinite}@keyframes g3{to{transform:translateX(-100%)}}
+.g3 .y{inset:-6px -6px 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,40,.5),rgba(255,150,40,0));opacity:calc(var(--k)*.75)}.g3.ok .y{animation:g3y 1.3s ease-in-out infinite alternate}@keyframes g3y{from{opacity:.65}to{opacity:1}}
+.g3.s0>span,.g3.s0 .y{display:none}.g3.s0 .o{filter:grayscale(.85) brightness(1.25);opacity:.75}
+.g3 u{position:absolute;left:50%;bottom:42px;width:4px;height:4px;border-radius:50%;background:#ff9d2e;opacity:0;animation:g3u 1.6s linear infinite}.g3 u:nth-of-type(1){--x:-26px}.g3 u:nth-of-type(2){--x:22px;animation-delay:.5s}.g3 u:nth-of-type(3){--x:-10px;animation-delay:.9s}.g3 u:nth-of-type(4){--x:34px;animation-delay:1.2s}
+@keyframes g3u{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-74px) scale(.4)}}
+@media (prefers-reduced-motion:reduce){.g3>span i,.g3 .y,.g3 u{animation:none!important}}
+/* keyingi o'ringa yo'l */
+.y3{display:flex;align-items:center;gap:7px}.y3 .av{position:relative;flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}.y3 .av em{position:absolute;right:-5px;bottom:-4px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--mu);color:#fff;font-size:10.5px;line-height:16px;font-style:normal;font-weight:800;text-align:center;box-shadow:0 0 0 2px var(--cd)}.y3 .av em.t{text-shadow:0 1px 1px rgba(0,0,0,.25)}
+.y3 .av em.t1{background:linear-gradient(145deg,#f8dc7c,#d9a83a 62%,#b9862a)}.y3 .av em.t2{background:linear-gradient(145deg,#cfd5da,#a7b0b8 62%,#8a939b)}.y3 .av em.t3{background:linear-gradient(145deg,#f0b48a,#c27a48 62%,#a2602f)}
+.y3 .c{position:relative;flex:1;height:30px;display:flex;align-items:center;justify-content:center}.y3 .c::before{content:"";position:absolute;left:4px;right:9px;top:14px;height:2px;background:repeating-linear-gradient(90deg,var(--ac) 0 6px,transparent 6px 11px)}.y3 .c::after{content:"";position:absolute;right:3px;top:10.5px;width:7px;height:7px;border:solid var(--ac);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.y3 .c b{position:relative;padding:2px 9px;border-radius:999px;background:var(--cd);box-shadow:0 0 0 1.5px var(--ac);color:var(--ac);font-size:13px;line-height:1.35;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.y3 .av.r{background:color-mix(in srgb,var(--mu) 16%,transparent);color:var(--mu);font-size:13px}.y3.bir b{font-size:14px;color:var(--ac)}
+/* 7 kun */
+.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}.g7 span{display:flex;flex-direction:column;align-items:center;gap:2px}.g7 i{width:24px;height:24px;box-sizing:border-box;border-radius:50%}.g7 em{font-style:normal;font-size:11px;line-height:1.1;color:var(--mu)}.g7 .bu em{color:var(--ac);font-weight:800}
+.g7 .y i{border-radius:0;background:url(olov-k-0131b768.webp) center/contain no-repeat}.g7 .x i{background:color-mix(in srgb,var(--mu) 20%,transparent);transform:scale(.72)}.g7 .k i{border:1.5px dashed color-mix(in srgb,var(--mu) 45%,transparent);transform:scale(.72)}
+.g7 .b i{background:radial-gradient(closest-side,var(--cd) 68%,transparent 71%),conic-gradient(#ef7a2a var(--p),color-mix(in srgb,var(--mu) 22%,transparent) 0)}
+/* oyna: 3D ustunlar */
+.u3{padding-bottom:14px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;align-items:end;margin:14px 0 0}.u3>div{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;color:var(--c)}.u3 b{font-size:15px;font-weight:800;line-height:1;margin:0 0 14px 8px;color:var(--tx);font-variant-numeric:tabular-nums}
+.u3 .p{position:relative;display:block;width:32px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 86%,#fff),var(--c));border-radius:0 0 3px 3px}.u3 .p::before{content:"";position:absolute;left:0;bottom:100%;width:100%;height:9px;margin-bottom:-.5px;transform-origin:0 100%;transform:skewX(-45deg);background:color-mix(in srgb,var(--c) 55%,#fff)}.u3 .p::after{content:"";position:absolute;left:100%;top:0;width:9px;height:100%;margin-left:-.5px;transform-origin:0 0;transform:skewY(-45deg);background:color-mix(in srgb,var(--c) 74%,#000)}
+.u3 .i{display:flex;align-items:center;justify-content:center;width:34px;height:34px;margin:9px 0 3px;border-radius:11px;background:color-mix(in srgb,var(--c) 15%,transparent)}.u3 svg{width:21px;height:21px}.u3 img{width:25px;height:25px}.u3 small{font-size:12px;line-height:1.2;color:var(--mu)}.u3 em{position:absolute;top:100%;font-style:normal;font-size:11.5px;line-height:1.2;color:var(--mu);white-space:nowrap}.u3 .n{--c:#9aa39e!important}.u3 .n b{color:var(--mu);font-weight:600}
+.k3-s{--c:#4f8fe6}.k3-m{--c:#2fa064}.k3-e{--c:#9b6ee0}.k3-b{--c:#e3a008}.k3-o{--c:#ef7a2a}
+/* oyna: olov bloki */
+.r-ov{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0 0;padding:6px 14px 10px 10px;border-radius:16px;background:color-mix(in srgb,#ef7a2a 10%,transparent)}.r-ov .g3{flex:none}.r-ov .t{flex:1;min-width:0}.r-ov .s{font-size:18px;color:var(--mu);font-variant-numeric:tabular-nums}.r-ov .s b{font-size:28px;font-weight:800;color:var(--tx)}
+.r-ov .r-ob{height:9px;margin:5px 0 0;border-radius:5px}.r-ov .r-ob i{border-radius:5px;background:linear-gradient(90deg,#ffb52e,#ef5f1a)}.r-ov .m{display:flex;align-items:center;gap:7px;margin:9px 0 0;font-size:14px;color:var(--mu)}.r-ov .m b{padding:2px 11px;border-radius:999px;background:#e8791a;color:#fff;font-size:15px;font-weight:800}
+.r-ov details{position:static}.r-ov summary{position:absolute;right:4px;top:4px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;list-style:none;cursor:pointer}.r-ov summary::-webkit-details-marker{display:none}.r-ov summary span{width:20px;height:20px;box-sizing:border-box;border:1.6px solid var(--mu);border-radius:50%;color:var(--mu);font:700 13px/17px Georgia,serif;text-align:center}.r-ov details[open]{flex-basis:100%}.r-ov details p{margin:0;font-size:13px;line-height:1.45;color:var(--mu)}
+/* oyna: o'tgan hafta bilan */
+.h2{margin:14px 0 4px;display:grid;gap:7px}.h2 div{display:grid;grid-template-columns:88px 1fr auto;align-items:center;gap:8px;font-size:13.5px}.h2 span{color:var(--mu)}.h2 i{height:12px;border-radius:6px;overflow:hidden;background:color-mix(in srgb,var(--mu) 12%,transparent)}.h2 u{display:block;height:100%;border-radius:6px;background:color-mix(in srgb,var(--mu) 55%,transparent)}.h2 b{min-width:38px;text-align:right;font-weight:800;font-variant-numeric:tabular-nums}.h2 .bu span{color:var(--tx);font-weight:700}.h2 .bu u{background:var(--ac)}
+.r-qt{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:10px 0 0;font-size:14px;color:var(--mu)}.r-qt b{color:var(--tx);font-weight:800;font-variant-numeric:tabular-nums}.r-qt b small{font-size:12.5px;font-weight:500;color:var(--mu)}
 .r-tf.oy{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}.r-tf.oy .r-tq{border-radius:0}
 .r-tq{display:flex;align-items:center;gap:8px;width:calc(100% + 28px);margin:10px -14px 0;padding:10px 14px;box-sizing:border-box;border:0;border-top:1px solid color-mix(in srgb,var(--bd) 70%,transparent);border-radius:0 0 16px 16px;background:none;color:var(--ac);font:inherit;font-size:14px;font-weight:700;text-align:left}
 .r-tq span{flex:1}.r-tq .a{font-size:20px;line-height:1;color:var(--mu)}
@@ -164,7 +188,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   function ismK(n) { return String(n || '').replace(/[\u00ad\u034f\u061c\u115f\u1160\u17b4\u17b5\u180b-\u180e\u2800\u3164\uffa0]+/g, ' ').replace(/\s+/g, ' ').trim() || (L('til') === 'ru' ? 'Ученик' : 'Ўқувчи'); }
   function rang(n) { var h = 0; for (var i = 0; i < (n || '').length; i++) h = (h * 31 + n.charCodeAt(i)) % 997; return 'a' + (h % 6); }
   var TOJ = '<i aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 18 2 7l5.5 4L12 4l4.5 7L22 7l-1 11z"/></svg></i>';
-  function bosh(n) { var m = /[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ؀-ۿ]/.exec(n || ''); return m ? m[0].toUpperCase() + '\u2063' : '•'; }   /* \u2063 — tarjima qilinmaydi (ru.js) */
+  function bosh(n) { var m = /[A-Za-zА-Яа-яЁёЎўҚқҒғҲҳ؀-ۿ]/.exec(n || ''); if (!m) m = /[0-9]/.exec(n || ''); return m ? m[0].toUpperCase() + '\u2063' : '•'; }   /* \u2063 — tarjima qilinmaydi (ru.js) */
   /* ko'rish (github.io), sinov va kompyuterdagi nusxa — server yo'q: namuna ro'yxat bilan ko'rsatiladi */
   var NAMUNA = !!SN || window.KORISH || /github\.io$|^(localhost|127\.)/.test(location.hostname);
   var NR = {
@@ -206,42 +230,60 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var hm = ('0' + x.getUTCHours()).slice(-2) + ':' + ('0' + x.getUTCMinutes()).slice(-2);
     return k === kn ? hm : k === kn - 1 ? '<span>кеча</span> ' + hm : ('0' + x.getUTCDate()).slice(-2) + '.' + ('0' + (x.getUTCMonth() + 1)).slice(-2);
   }
-  var BAYROQ = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h12l-2.5 4 2.5 4H5"/></svg>';
+  function olovH(m, t) { return Takror.kunlik ? Takror.kunlik(m.j, t, { soz: m.opt.soz, dan: t >= Takror.REY.DAN ? null : 0 }) : null; }
+  /* gulxan (28.12.2026, foydalanuvchi: «3D mi, visualmi, yaxshi tushunarli bo'lsin, odam hammasini o'qib tushunishga qiynalmasin»): olov-o-a372c46f.webp — o'tin (orqa | old), olov-h-7510007e.webp —
+     16 kadrlik olov (3D chizilgan). Kattaligi — bugungi maqsadning qanchasi bo'lgani; yongani — to'liq, uchqunlari bilan; 0 ball — sovuq o'tin */
+  function gulxan(k) {
+    var p = k.ok ? 1 : Math.min(1, k.bugun >= k.chegara ? k.javob / k.chegaraJ : k.bugun / k.chegara);
+    return '<div class="g3' + (k.ok ? ' ok' : p ? '' : ' s0') + '" style="--k:' + (k.ok ? 1 : (.3 + .46 * p).toFixed(3)) + '" aria-hidden="true"><i class="y"></i><i class="o"></i><span><i></i></span><i class="o f"></i>' + (k.ok ? '<u></u><u></u><u></u><u></u>' : '') + '</div>';
+  }
+  function olovS(k, ix) { return k.ok ? '<b class="y">Ёнди ✓</b>' : k.bugun >= k.chegara ? (ix ? '<svg viewBox="0 0 24 24" fill="none" stroke="#4f8fe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Жавобдан">' + UB.s + '</svg> ' : 'Жавобдан ') + '<b>' + k.javob + '</b> / ' + k.chegaraJ : '<b>' + k.bugun + '</b> / ' + k.chegara; }
+  var KH = L('til') === 'ru' ? ['П', 'В', 'С', 'Ч', 'П', 'С', 'В'] : ['Д', 'С', 'Ч', 'П', 'Ж', 'Ш', 'Я'];   /* dushanbadan; ruschasi shu yerda — bitta harf lug'at bilan tarjima qilinmaydi (\u2063) */
+  function haftaQ(k) {                                 /* 7 kun: yongan — olov, bugun — to'layotgan halqa, o'tgani yonmagan — bo'sh, kelasi — nuqtali */
+    var p = k.ok ? 100 : Math.min(100, Math.round((k.bugun >= k.chegara ? k.javob / k.chegaraJ : k.bugun / k.chegara) * 100));
+    return '<div class="g7" role="img" aria-label="Шу ҳафта олов ёнган кунлар: ' + k.hafta.reduce(function (a, b) { return a + b; }, 0) + '">' + k.hafta.map(function (y, i) {
+      return '<span class="' + (y ? 'y' : i === k.bk ? 'b' : i < k.bk ? 'x' : 'k') + (i === k.bk ? ' bu' : '') + '"' + (i === k.bk && !y ? ' style="--p:' + p + '%"' : '') + '><i></i><em>' + KH[i] + '⁣</em></span>';
+    }).join('') + '</div>';
+  }
+  function avt(n, men, o) { return '<span class="av ' + (men ? 'a0' : rang(n)) + '">' + esc(bosh(n)) + (o ? '<em class="' + (o <= 3 ? 't t' + o : '') + '">' + o + '</em>' : '') + '</span>'; }
+  /* keyingi o'ringa yo'l: o'zi ——— farq ——› oldidagi o'quvchi */
+  function yolQ(m, joy, q) {
+    if (!joy) return '';
+    if (!q) return '<div class="y3 bir">' + avt(m.n || 'Сиз', true, 1) + '<b>Биринчи ўриндасиз!</b></div>';
+    return '<div class="y3" role="img" aria-label="' + joy.k + '-ўринга ' + q + ' балл қолди">' + avt(m.n || 'Сиз', true, 0) + '<span class="c"><b>' + q + ' балл</b></span>' + (joy.n ? avt(joy.n, false, joy.k) : '<span class="av r">' + joy.k + '</span>') + '</div>';
+  }
+  var UB = {                                           /* ustun belgilari */
+    m: '<path d="M4.5 5.2c2.6-.9 5.2-.7 7.5.9 2.3-1.6 4.9-1.8 7.5-.9v13c-2.6-.9-5.2-.7-7.5.9-2.3-1.6-4.9-1.8-7.5-.9z"/><path d="M12 6.1v13"/>',
+    e: '<path d="M5 14.5V12a7 7 0 0 1 14 0v2.5"/><rect x="3.5" y="13.5" width="4.2" height="6.2" rx="1.8"/><rect x="16.3" y="13.5" width="4.2" height="6.2" rx="1.8"/>',
+    s: '<circle cx="12" cy="12" r="8.5"/><path d="M8.2 12.3l2.7 2.7 5-5.6"/>',
+    b: '<path d="M12 3.6l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/>' };
+  function ustun(x) {
+    var mx = Math.max.apply(null, TUR.map(function (u) { return x[u[0]] || 0; })) || 1;
+    return '<div class="u3">' + TUR.map(function (u) {
+      var v = x[u[0]] || 0;
+      return '<div class="k3-' + u[0] + (v ? '' : ' n') + '"><b>' + v + '</b><i class="p" style="height:' + (v ? Math.round(12 + 84 * v / mx) : 4) + 'px"></i><span class="i">' +
+        (u[0] === 'o' ? '<img src="olov-k-0131b768.webp" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + UB[u[0]] + '</svg>') + '</span><small>' + u[1] + '</small>' + (u[0] === 'e' && x.daq ? '<em>' + x.daq + ' дақиқа</em>' : '') + '</div>';
+    }).join('') + '</div>';
+  }
   function tarkib(m, joy, toliq) {                     /* toliq — oynadagi to'liq karta (kartam()); aks holda ro'yxat ustidagi ixchami */
     if (!window.Takror || !Takror.tafsil) return '';
-    var t = Date.now(), x = Takror.tafsil(m.j, m.hb, 0, m.opt, t), q = joy && joy.q > 0 ? joy.q : 0;
-    var bor = TUR.filter(function (u) { return x[u[0]] > 0; }).sort(function (a, b) { return x[b[0]] - x[a[0]]; }), yoq = TUR.filter(function (u) { return !(x[u[0]] > 0); });
-    if (!toliq) return ixcham(m, joy, x, q, bor);
-    var h = '<section class="r-tf oy" aria-label="Бу ҳафта сизнинг балларингиз">' +
-      '<div class="r-tj"><b>' + x.jami + '</b><small>балл</small><span><span>Бугун</span> <b>+' + x.bugun + '</b></span></div>';
-    if (x.jami || q) h += '<div class="r-tb" aria-hidden="true">' + bor.map(function (u) { return '<i class="k-' + u[0] + '" style="flex:' + x[u[0]] + '"></i>'; }).join('') + (q ? '<i class="k-q" style="flex:' + q + '"></i>' : '') + '</div>';
-    var kap = q ? joy.k + '-ўринга ' + q + ' балл қолди' : joy && joy.o === 1 ? 'Биринчи ўриндасиз!' : '';
-    if (kap) h += '<div class="r-tk"><span>' + kap + '</span>' + (q && joy.b != null ? '<b>' + BAYROQ + joy.b + '</b>' : '') + '</div>';
-    if (m.ut > 0) {                                     /* o'zining o'tgan haftasi — kamaygani yozilmaydi, faqat qancha qolgani yoki o'tgani */
-      var od = x.jami > m.ut;
-      h += '<div class="r-ob' + (od ? ' ok' : '') + '" aria-hidden="true"><i style="width:' + Math.min(100, Math.round(x.jami * 100 / m.ut)) + '%"></i></div>' +
-        '<div class="r-tk' + (od ? ' ok' : '') + '"><span>' + (od ? 'Ўтган ҳафтангиздан ўтдингиз ✓' : 'Ўтган ҳафтангиздан ўтишга ' + (m.ut - x.jami + 1) + ' балл') + '</span><b>' + (od ? '+' + (x.jami - m.ut) : m.ut) + '</b></div>';
+    var t = Date.now(), x = Takror.tafsil(m.j, m.hb, 0, m.opt, t), q = joy && joy.q > 0 ? joy.q : 0, k = olovH(m, t);
+    if (!toliq) return ixcham(m, joy, x, q, k);
+    var h = '<section class="r-tf oy" aria-label="Бу ҳафта сизнинг балларингиз"><div class="r-tj"><b>' + x.jami + '</b><small>балл</small></div>' + ustun(x);
+    if (k) h += '<div class="r-ov">' + gulxan(k) + '<div class="t"><div class="s">' + olovS(k) + '</div><div class="r-ob"><i style="width:' + (k.ok ? 100 : Math.min(100, Math.round((k.bugun >= k.chegara ? k.javob / k.chegaraJ : k.bugun / k.chegara) * 100))) + '%"></i></div>' +
+      '<div class="m"><span>' + (k.ok ? 'Бугунги олов' : 'Ёнса') + '</span><b>+' + k.mukofot + '</b></div></div><details><summary aria-label="Мақсад қаердан чиқади"><span aria-hidden="true">i</span></summary><p>' +
+      (k.orta ? 'Мақсад ўтган ҳафтадаги ўртачангиздан чиқади (кунига ' + k.orta + ' балл) ва ҳар душанба янгиланади.' : 'Мақсад ҳар душанба ўтган ҳафтадаги ўртачангиздан чиқади.') + ' Камида ' + k.chegaraJ + ' балл жавоблардан бўлсин.</p></details></div>';
+    if (m.ut > 0 && m.hb > Takror.REY.TENG) {           /* o'tgan hafta — faqat ikkalasi ham bir xil (yangi) qoidada bo'lsa */
+      var mm = Math.max(m.ut, x.jami);
+      h += '<div class="h2"><div><span>Ўтган ҳафта</span><i><u style="width:' + (m.ut * 100 / mm) + '%"></u></i><b>' + m.ut + '</b></div><div class="bu"><span>Бу ҳафта</span><i><u style="width:' + (x.jami * 100 / mm) + '%"></u></i><b>' + x.jami + (x.jami > m.ut ? ' ✓' : '') + '</b></div></div>';
     }
-    h += '<div class="r-tg">' + bor.map(function (u) {
-      return '<div class="r-tc"><i class="k-' + u[0] + '"></i><span>' + u[1] + '</span>' + (u[0] === 'e' && x.daq ? '<small>' + x.daq + ' дақиқа</small>' : '') + '<b>' + x[u[0]] + '</b></div>';
-    }).join('') + (yoq.length ? '<p class="r-tz"><span>Ҳали йўқ:</span> ' + yoq.map(function (u) { return '<span>' + u[1] + '</span>'; }).join(' · ') + '</p>' : '') + '</div>';
-    var o = x.oxir, k = Takror.kunlik ? Takror.kunlik(m.j, t, t >= Takror.REY.DAN ? null : { dan: 0 }) : null, f = '', OL = '<i aria-hidden="true">🔥</i>';
-    if (k) f = k.ok ? '<span class="f ok">' + (k.seriya > 1 ? '' : OL) + '<span>Бугун ёнди ✓</span>' + (k.seriya > 1 ? '<span>🔥 ' + k.seriya + ' кун кетма-кет</span>' : '') + '</span>'
-      : '<span class="f">' + OL + '<span>' + (k.bugun >= k.chegara ? 'Яна ' + (k.chegaraJ - k.javob) + ' балл жавобдан' : 'Бугунги оловга яна ' + (k.chegara - k.bugun) + ' балл') + '</span></span>';
-    if (f || o) h += '<div class="r-tl">' + f + (o ? '<span><span>Охирги:</span> <b class="p">+' + o[1] + '</b> <span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</span>' : '') + '</div>';
+    var o = x.oxir; if (o) h += '<div class="r-qt"><span>Охирги балл</span><b><small><span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</small> +' + o[1] + '</b></div>';
     return h + '<button class="r-tq" type="button" data-bq><span>Нимага қанча балл?</span><i class="a" aria-hidden="true">›</i></button></section>';
   }
-  /* ro'yxat ustidagi ixcham karta (28.12.2026): jami, o'rin, bugun; tasma; keyingi o'rin va o'tgan hafta; tarkib bitta satrda; oxirgi ball. Bosilsa — to'liq karta oynada */
-  function ixcham(m, joy, x, q, bor) {
-    var h = '<section class="r-tf ix" role="button" tabindex="0" data-tf aria-label="Бу ҳафта сизнинг балларингиз"><div class="r-tj"><b>' + x.jami + '</b><small>балл</small>' + (joy && joy.o ? '<em class="r-to">' + joy.o + '-ўрин</em>' : '') + '<span><span>Бугун</span> <b>+' + x.bugun + '</b></span><i aria-hidden="true">›</i></div>';
-    if (x.jami || q) h += '<div class="r-tb" aria-hidden="true">' + bor.map(function (u) { return '<i class="k-' + u[0] + '" style="flex:' + x[u[0]] + '"></i>'; }).join('') + (q ? '<i class="k-q" style="flex:' + q + '"></i>' : '') + '</div>';
-    if (bor.length) h += '<div class="r-lg">' + bor.map(function (u) { return '<span><i class="k-' + u[0] + '"></i><span>' + u[1] + '</span> <b>' + x[u[0]] + '</b></span>'; }).join('') + '</div>';
-    else h += '<p class="r-lq" data-bq>Нимага қанча балл?</p>';
-    var kap = q ? joy.k + '-ўринга ' + q + ' балл қолди' : joy && joy.o === 1 ? 'Биринчи ўриндасиз!' : '';
-    if (kap) h += '<div class="r-tk"><span>' + kap + '</span>' + (q && joy.b != null ? '<b>' + BAYROQ + joy.b + '</b>' : '') + '</div>';
-    if (m.ut > 0) { var od = x.jami > m.ut; h += '<div class="r-tk ut' + (od ? ' ok' : '') + '"><span>' + (od ? 'Ўтган ҳафтангиздан ўтдингиз ✓' : 'Ўтган ҳафтангиздан ўтишга ' + (m.ut - x.jami + 1) + ' балл') + '</span><b>' + (od ? '+' + (x.jami - m.ut) : m.ut) + '</b></div>'; }
-    var o = x.oxir; if (o) h += '<p class="r-lo"><span>Охирги:</span> <b class="p">+' + o[1] + '</b> <span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</p>';
-    return h + '</section>';
+  /* ro'yxat ustidagi karta — o'qimasdan tushunarli: gulxan (bugun), jami va o'rin, keyingi o'ringa yo'l, 7 kun. Bosilsa — to'liq karta oynada */
+  function ixcham(m, joy, x, q, k) {
+    return '<section class="r-tf ix" role="button" tabindex="0" data-tf aria-label="Бу ҳафта сизнинг балларингиз">' + (k ? '<div class="g">' + gulxan(k) + '<div class="s">' + olovS(k, true) + '</div></div>' : '') +
+      '<div class="d"><div class="r-tj"><b>' + x.jami + '</b><small>балл</small>' + (joy && joy.o ? '<em class="r-to">' + joy.o + '-ўрин</em>' : '') + '<i aria-hidden="true">›</i></div>' + yolQ(m, joy, q) + (k ? haftaQ(k) : '') + '</div></section>';
   }
   function vaqt(hb) {                                  /* «Янгиланишига N кун» — keyingi dushanba 00:00 gacha */
     var q = hb + 7 * 864e5 - Date.now(); if (q <= 0) return '';
@@ -280,8 +322,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var oz = -1; rows.forEach(function (r, i) { if (r.men) oz = i; });
     var izoh = (function () {                         /* o'z qatori izohi */
       if (!kirgan && !SN && !window.KORISH) return '<a href="' + SN + 'yana.html">Telegram орқали киринг</a> — рейтингга қўшиласиз';
-      if (oz > 0) { var ol = rows[oz - 1]; return oz + '-ўринга ' + (ol.b - me.b + 1) + ' ' + bir + ' қолди'; }
-      if (so && so.ol != null) return (so.o - 1) + '-ўринга ' + Math.max(1, so.ol - me.b + 1) + ' ' + bir + ' қолди';
+      if (oz > 0) { var ol = rows[oz - 1]; return oz + '-ўринга ' + (ol.b - me.b || 1) + ' ' + bir + ' қолди'; }
+      if (so && so.ol != null) return (so.o - 1) + '-ўринга ' + Math.max(1, so.ol - me.b) + ' ' + bir + ' қолди';
       if (oz === 0) return 'Биринчи ўриндасиз!';
       return T === 'h' ? (window.Takror && Takror.REY && Takror.REY.DAN && Date.now() >= Takror.REY.DAN ? 'Тўғри жавоблар ва тинглаш — балл' : 'Тўғри жавоб — балл') : T === 'b' ? 'Билган сўзларингиз' : 'Мустаҳкам сўзларингиз';
     })();
@@ -297,9 +339,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     /* 08.12.2026: o'rin va keyingi o'ringacha qolgani — kartada (ro'yxat ma'lum bo'lsa: server shu haftaniki yoki namuna) */
     var joy = null;
     if (T === 'h' && (sv || NAMUNA)) {
-      if (oz > 0) joy = { o: oz + 1, k: oz, q: rows[oz - 1].b - me.b + 1, b: rows[oz - 1].b };
+      if (oz > 0) joy = { o: oz + 1, k: oz, q: Math.max(1, rows[oz - 1].b - me.b), b: rows[oz - 1].b, n: rows[oz - 1].n };
       else if (oz === 0) joy = { o: 1 };
-      else if (so) joy = { o: at ? a0 + at.indexOf(me) : so.o, k: so.o - 1, q: so.ol != null ? Math.max(1, so.ol - me.b + 1) : 0, b: so.ol };
+      else if (so) joy = { o: at ? a0 + at.indexOf(me) : so.o, k: so.o - 1, q: so.ol != null ? Math.max(1, so.ol - me.b) : 0, b: so.ol, n: at && at.indexOf(me) > 0 ? at[at.indexOf(me) - 1].n : '' };
     }
     KART = [m, joy];
     var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m, joy) : '';   /* 06.12.2026 — o'z ball tarkibi */
@@ -328,9 +370,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       '<span class="t"><b>' + (m.n ? esc(m.n) + '⁣' : 'Сиз') + '</b><small>' + izoh + '</small></span><span class="s">' + me.b + ' <small>' + bir + '</small></span>';
     meJoy(); if (QOL !== T) joyiga(); else yopish();
   }
-  /* ixcham karta sig'ishi (tor ekran, ruscha, katta sonlar): tarkib uch ustundan oddiy satrga o'tadi, «Бугун» so'zi yashirinadi (soni qoladi) */
-  function sigdir() { [].forEach.call(document.querySelectorAll('.ix .r-lg,.ix .r-tj'), function (g) { g.classList.remove('qt'); g.classList.toggle('qt', g.scrollWidth > g.clientWidth + 1); }); }
-  function meJoy() { sigdir(); if (window.TIL === 'ru') requestAnimationFrame(function () { sigdir(); if (QOL !== T) joyiga(); }); var e = $('me'); if (!e.hidden) document.body.style.setProperty('--meh', e.offsetHeight + 'px'); }   /* pastdagi alohida qator (.r-me) ro'yxatni yopmasin */
+  function meJoy() { if (window.TIL === 'ru') requestAnimationFrame(function () { if (QOL !== T) joyiga(); }); var e = $('me'); if (!e.hidden) document.body.style.setProperty('--meh', e.offsetHeight + 'px'); }   /* pastdagi alohida qator (.r-me) ro'yxatni yopmasin */
   /* o'z qatorining ro'yxatdagi haqiqiy joyi (sticky surilganini hisobga olmaydi) */
   function ozY() { var q = $('ls').querySelector('.r-r.men'), p = q && q.previousElementSibling; return q ? { q: q, y: p ? p.offsetTop + p.offsetHeight + 4 : 0, h: q.offsetHeight, p: p ? p.offsetHeight : 0 } : null; }
   /* ochilganda va o'z qatori bosilganda: tepasida ikki yarim qator ko'rinadi — yana borligi bilinib turadi */
@@ -353,12 +393,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   function odam(o) {
     var r = OD[o]; if (!r || !window.Ball || !Ball.oyna) return;
     var x = {}, t = r.t; if (t) TUR.forEach(function (u, k) { x[u[0]] = +t[k] || 0; });
-    var bor = t ? TUR.filter(function (u) { return x[u[0]] > 0; }).sort(function (a, b) { return x[b[0]] - x[a[0]]; }) : [], yoq = t ? TUR.filter(function (u) { return !(x[u[0]] > 0); }) : [];
+    if (t) x.daq = +t[5] || 0;
     Ball.oyna('<div class="bq-hd r-oh"><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span><b><span>' + esc(r.n) + '\u2063</span><small>Бу ҳафта</small></b><em class="r-to">' + o + '-ўрин</em><button class="bq-x" aria-label="Ёпиш">✕</button></div>' +
       '<div class="r-tj"><b>' + r.b + '</b><small>балл</small></div>' +
-      (bor.length ? '<div class="r-tb" aria-hidden="true">' + bor.map(function (u) { return '<i class="k-' + u[0] + '" style="flex:' + x[u[0]] + '"></i>'; }).join('') + '</div><div class="r-tg">' + bor.map(function (u) {
-        return '<div class="r-tc"><i class="k-' + u[0] + '"></i><span>' + u[1] + '</span>' + (u[0] === 'e' && t[5] ? '<small>' + t[5] + ' дақиқа</small>' : '') + '<b>' + x[u[0]] + '</b></div>';
-      }).join('') + (yoq.length ? '<p class="r-tz"><span>Ҳали йўқ:</span> ' + yoq.map(function (u) { return '<span>' + u[1] + '</span>'; }).join(' · ') + '</p>' : '') + '</div>'
+      (t && r.b > 0 ? ustun(x)
         : '<p class="r-oy">Бу ўқувчи иловани кейинги очганида балли нимадан экани кўринади.</p>'), (r.n || 'Ўқувчи') + '\u2063');   /* \u2063 — ism tarjima qilinmaydi (ru.js) */
   }
   $('rbq').addEventListener('click', function (e) { if (e.target.closest('[data-tf]') && !e.target.closest('[data-bq]')) kartam(); });

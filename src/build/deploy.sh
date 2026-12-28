@@ -39,10 +39,14 @@ for TRY in 1 2 3; do
   # ovoz balandligi (26.12.2026, foydalanuvchi: «bismillah degan joyida baland aytib yuboryapti»): yangi/almashgan dars audiosida hamma bo'lak
   # teng — docs/texnik/06-ovozlar.md «Ovoz balandligi». Ko'p dars birga almashsa (> 8) — hammasi o'lchanmaydi, birinchi 8 tasi
   if [ -f src/build/ovoz_teng.py ] && python3 -c 'import numpy, scipy' 2>/dev/null && command -v ffmpeg >/dev/null 2>&1; then
-    OD=$( { git diff --name-only --diff-filter=AM origin/main; git ls-files --others --exclude-standard; } | sed -n -E 's/^[alt]([0-9]+)-[0-9a-f]{8}\.mp3$/\1/p' | sort -un | head -8)
+    # --no-renames: ozgina o'zgargan audio git uchun «nomi o'zgargan» (R) — usiz ro'yxatga tushmay, tekshirilmay qolardi (28.12.2026, 3-dars)
+    ODH=$( { git diff --no-renames --name-only --diff-filter=AM origin/main; git ls-files --others --exclude-standard; } | sed -n -E 's/^[alt]([0-9]+)-[0-9a-f]{8}\.mp3$/\1/p' | sort -un)
+    OD=$(printf '%s\n' $ODH | head -8)
     if [ -n "$OD" ]; then OV=$(python3 src/build/ovoz_teng.py --tekshir $OD 2>&1) || { printf '%s\n' "$OV"; echo "TO'XTA: ovoz balandligi notekis — python3 src/build/ovoz_teng.py $(echo $OD), keyin qayta"; exit 15; }; fi
     # bo'lak oxiridagi sokin undosh (ث ف س ح …) kesilib qolmasin (28.12.2026, foydalanuvchi, 3-dars «الدرس الثالي deyapti»: «Bunday xato bo'lmasin») — docs/texnik/06-ovozlar.md «Klip oxirini kesish»
-    if [ -n "$OD" ] && [ -f src/build/ovoz_oxiri.py ]; then OX=$(python3 src/build/ovoz_oxiri.py $OD 2>&1) || { printf '%s\n' "$OX"; echo "TO'XTA: ovoz oxirida harf yo'q yoki kesilgan — klip manbasini tekshirib, shu bo'lakni qayta qo'ying (python3 src/build/ovoz_oxiri.py $(echo $OD))"; exit 17; }; fi
+    if [ -n "$ODH" ] && [ -f src/build/ovoz_oxiri.py ]; then OX=$(python3 src/build/ovoz_oxiri.py $ODH 2>&1) || { printf '%s\n' "$OX"; echo "TO'XTA: ovoz oxirida harf yo'q yoki kesilgan — klip manbasini tekshirib, shu bo'lakni qayta qo'ying (python3 src/build/ovoz_oxiri.py $(echo $ODH))"; exit 17; }; fi
+    # dars raqami / bob nomi vaqf bilan tugasin («السَّادِسْ»; 6-dars «…disu», 28.12.2026 «Bunday xatolar bo'lmasin») — sarlavhasi eshitib tekshirilmagan audio joylanmaydi
+    if [ -n "$ODH" ] && [ -f src/build/ovoz_vaqf.py ]; then OW=$(python3 src/build/ovoz_vaqf.py --tekshir $ODH 2>&1) || { printf '%s\n' "$OW"; echo "TO'XTA: python3 src/build/ovoz_vaqf.py $(echo $ODH) (pulsiz; model yuklanmasa — spektrogrammada ko'rib --qolda NN «sabab»)"; exit 18; }; fi
   fi
   # so'z kartasi variantlari (09.12.2026, foydalanuvchi, 91-dars بِـ... kartasi: «Hammasini tuzat bunday hato bo'lmasin»): to'g'ri javob bitta,
   # chalg'ituvchi javobni o'z ichiga olmaydi / iborasi emas, variantlar o'zaro ichma-ich emas — docs/texnik/14-takror-malumot.md «Variantlar tekshiruvi»

@@ -79,7 +79,7 @@ def main():
         pg = sahifa(jurnal(20, 3), {'bilgan': 46, 'must': 0, 'jami': 60})
         pg.goto(U + 'reyting.html'); pg.wait_for_selector('.r-r'); pg.wait_for_timeout(1500)
         pg.evaluate("(()=>{const n=document.getElementById('nm'); if(n) n.style.display='none';})()")      # «Намуна…» izohi faqat ko'rish manzilida chiqadi
-        ol(pg, 'rey', {'seg': '.r-sg', 'hafta': '.r-sg button[data-t="h"]', 'sozlar': '.r-sg button[data-t="w"]', 'vq': '#vq',
+        ol(pg, 'rey', {'seg': '.r-sg', 'hafta': '.r-sg button[data-t="h"]', 'sozlar': '.r-sg button[data-t="w"]', 'vq': '#sub',
                        'tf': '.r-tf', 'to': '.r-to', 'tk': '.r-tk', 'tp': '#tp', 'ls': '#ls', 'men': '.r-r.men', 'nav': '.q-nav'})
         pg.click('.r-sg button[data-t="w"]'); pg.wait_for_timeout(900)
         pg.evaluate("(()=>{const n=document.getElementById('nm'); if(n) n.style.display='none';})()")

@@ -64,13 +64,14 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-r .t1{background:linear-gradient(145deg,#f8dc7c,#d9a83a 62%,#b9862a)}.r-r .t2{background:linear-gradient(145deg,#eef1f3,#b9c1c8 62%,#9aa3ab)}.r-r .t3{background:linear-gradient(145deg,#f0b48a,#c27a48 62%,#a2602f)}
 .r-r.men{background:color-mix(in srgb,var(--ac) 9%,transparent)}
 /* o'z qatori — bitta (06.12.2026, foydalanuvchi: «pastda ham yana ko'rsatib turibdi-ku, o'shan bilan keluvini bitta qilvorsa» → «Qil»):
-   ro'yxatdagi joyida turadi, ko'rinmay qolsa — ro'yxatning pastiga (yoki tepasiga) yopishib turadi; ism ostida «N-ўринга X балл қолди». Avvalgi pastdagi
+   ro'yxatdagi joyida turadi, ko'rinmay qolsa — ro'yxatning pastiga (yoki tepasiga) yopishib turadi; ism ostida «↑ яна X балл». Avvalgi pastdagi
    alohida qator (.r-me) faqat o'z qatori ro'yxatda yo'q bo'lsa (kirmagan, hali bali yo'q) chiqadi */
 .r-ls .r-r.men{position:sticky;z-index:3;top:calc(8px + var(--tgt,env(safe-area-inset-top,0px)));bottom:calc(84px + env(safe-area-inset-bottom,0px));margin:4px 6px;padding-left:6px;padding-right:10px;border-top:0;border-radius:14px;
   background:color-mix(in srgb,var(--ac) 9%,var(--cd));box-shadow:inset 0 0 0 2px var(--ac),0 4px 14px rgba(10,30,20,.12)}
 .r-ls .r-r.men+.r-r{border-top:0}
 .r-r.men .n{flex-direction:column;align-items:flex-start;gap:0}.r-r.men .n b{display:flex;align-items:center;gap:6px;max-width:100%;font-weight:650}
 .r-r.men .n small{display:block;max-width:100%;font-size:12.5px;line-height:1.3;font-weight:500;color:var(--mu);white-space:normal}
+.r-r.men .n small b.yn{display:inline;white-space:nowrap;font-size:13px;color:var(--ac);font-weight:700;font-variant-numeric:tabular-nums}.r-r.men .n small i{display:inline;color:inherit;font-style:normal}
 .r-r.men .s{color:var(--ac);font-weight:800}
 /* 28.12.2026 (foydalanuvchi: «tepadagilarni ko'rish emas, qo'l bilan suriladigan bo'lsa-chi»): sahifa surilmaydi — sarlavha va «Бу ҳафта сиз» joyida turadi,
    faqat ro'yxat barmoq bilan suriladi; ochilganda o'z qatori ko'rinib turadi (joyiga()), ekrandan chiqsa — ro'yxat chetiga yopishadi, bosilsa — qaytaradi */
@@ -116,25 +117,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
 .r-oy{margin:10px 0 6px;font-size:14px;line-height:1.45;color:var(--mu)}
 .r-ob{height:6px;margin:10px 0 0;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--mu) 14%,transparent)}.r-ob i{display:block;height:100%;border-radius:3px;background:#e3a008}
 
-/* karta: chapda gulxan, o'ngda jami, keyingi o'ringa yo'l va 7 kun */
+/* karta: chapda gulxan, o'ngda jami va 7 kun */
 .r-tf.ix{display:flex;align-items:stretch;gap:10px;padding:8px 12px 10px 8px;cursor:pointer}.r-tf.ix .g{flex:none;width:104px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}.r-tf.ix .g .s{margin-top:2px;font-size:13.5px;line-height:1.3;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}.r-tf.ix .g .s b{font-size:16px;font-weight:800;color:var(--tx)}
-.r-tf .s b.y{color:#dd7010!important}.r-tf.ix .g .s svg{width:17px;height:17px;vertical-align:-3px}.r-tf.ix .d{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px}.r-tf.ix .r-tj{align-items:center;margin:0}.r-tf.ix .r-tj>b{font-size:27px}.r-tf.ix .r-tj>small{align-self:flex-end;padding-bottom:5px}.r-tf.ix .r-to{margin-left:auto}.r-tf.ix .r-tj>i{flex:none;font-style:normal;font-size:20px;line-height:1;color:var(--mu)}
-@media (max-width:374px){.r-tf.ix{gap:7px;padding-left:5px}.r-tf.ix .g{width:88px}.r-tf.ix .g3{--g:82px}.r-tf.ix .g .s b{font-size:15px}.r-tf.ix .y3{gap:5px}}.r-tf.ix .r-tj.qt>small{display:none}.r-tf.ix .r-tj>b,.r-tf.ix .r-to{white-space:nowrap}
+.r-tf .s b.y{color:#dd7010!important}.r-tf.ix .g .s svg{width:17px;height:17px;vertical-align:-3px}.r-tf.ix .d{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-evenly;gap:8px}.r-tf.ix .g3{--g:80px}.r-tf.ix .r-tj{align-items:center;margin:0}.r-tf.ix .r-tj>b{font-size:27px}.r-tf.ix .r-tj>small{align-self:flex-end;padding-bottom:5px}.r-tf.ix .r-to{margin-left:auto}.r-tf.ix .r-tj>i{flex:none;font-style:normal;font-size:20px;line-height:1;color:var(--mu)}
+@media (max-width:374px){.r-r.men .s small{display:none}.r-tf.ix{gap:7px;padding-left:5px}.r-tf.ix .g{width:88px}.r-tf.ix .g3{--g:82px}.r-tf.ix .g .s b{font-size:15px}}.r-tf.ix .r-tj.qt>small{display:none}.r-tf.ix .r-tj>b,.r-tf.ix .r-to{white-space:nowrap}
 /* gulxan */
-.g3{--g:96px;position:relative;width:var(--g);height:calc(var(--g)*1.1667)}.g3 i,.g3>span{position:absolute;inset:0;display:block}.g3 .o{background:url(olov-o-26b2df9d.webp) 0 0/200% 100%}.g3 .o.f{background-position:100% 0}
+.g3{--g:92px;position:relative;width:var(--g);height:calc(var(--g)*1.1667)}.g3 i,.g3>span{position:absolute;inset:0;display:block}.g3 .o{background:url(olov-o-26b2df9d.webp) 0 0/200% 100%}.g3 .o.f{background-position:100% 0}
 .g3>span{overflow:hidden;transform-origin:50% 88%;transform:scale(var(--k));transition:transform .8s cubic-bezier(.3,1.5,.5,1)}.g3>span i{right:auto;width:1600%;background:url(olov-h-7510007e.webp) 0 0/100% 100%;animation:g3 1.3s steps(16) infinite}@keyframes g3{to{transform:translateX(-100%)}}
 .g3 .y{inset:-6px -6px 0;border-radius:50%;background:radial-gradient(closest-side,rgba(255,150,40,.5),rgba(255,150,40,0));opacity:calc(var(--k)*.75)}.g3.ok .y{animation:g3y 1.3s ease-in-out infinite alternate}@keyframes g3y{from{opacity:.65}to{opacity:1}}
 .g3.s0>span,.g3.s0 .y{display:none}.g3.s0 .o{filter:grayscale(.85) brightness(1.25);opacity:.75}
 .g3 u{position:absolute;left:50%;bottom:37%;width:4px;height:4px;border-radius:50%;background:#ff9d2e;opacity:0;animation:g3u 1.6s linear infinite}.g3 u:nth-of-type(1){--x:-26px}.g3 u:nth-of-type(2){--x:22px;animation-delay:.5s}.g3 u:nth-of-type(3){--x:-10px;animation-delay:.9s}.g3 u:nth-of-type(4){--x:34px;animation-delay:1.2s}
 @keyframes g3u{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}100%{opacity:0;transform:translate(var(--x),-74px) scale(.4)}}
 @media (prefers-reduced-motion:reduce){.g3>span i,.g3 .y,.g3 u{animation:none!important}}
-/* keyingi o'ringa yo'l */
-.y3{display:flex;align-items:center;gap:7px}.y3 .av{position:relative;flex:none;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800}.y3 .av em{position:absolute;right:-5px;bottom:-4px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:var(--mu);color:#fff;font-size:10.5px;line-height:16px;font-style:normal;font-weight:800;text-align:center;box-shadow:0 0 0 2px var(--cd)}.y3 .av em.t{text-shadow:0 1px 1px rgba(0,0,0,.25)}
-.y3 .av em.t1{background:linear-gradient(145deg,#f8dc7c,#d9a83a 62%,#b9862a)}.y3 .av em.t2{background:linear-gradient(145deg,#cfd5da,#a7b0b8 62%,#8a939b)}.y3 .av em.t3{background:linear-gradient(145deg,#f0b48a,#c27a48 62%,#a2602f)}
-.y3 .c{position:relative;flex:1;height:30px;display:flex;align-items:center;justify-content:center}.y3 .c::before{content:"";position:absolute;left:4px;right:9px;top:14px;height:2px;background:repeating-linear-gradient(90deg,var(--ac) 0 6px,transparent 6px 11px)}.y3 .c::after{content:"";position:absolute;right:3px;top:10.5px;width:7px;height:7px;border:solid var(--ac);border-width:2px 2px 0 0;transform:rotate(45deg)}
-.y3 .c b{position:relative;padding:2px 9px;border-radius:999px;background:var(--cd);box-shadow:0 0 0 1.5px var(--ac);color:var(--ac);font-size:13px;line-height:1.35;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}.y3 .av.r{background:color-mix(in srgb,var(--mu) 16%,transparent);color:var(--mu);font-size:13px}.y3.bir b{font-size:14px;color:var(--ac)}
 /* 7 kun */
-.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.g7 span{display:flex;flex-direction:column;align-items:center;gap:2px}.g7 i{width:100%;max-width:24px;aspect-ratio:1;box-sizing:border-box;border-radius:50%}.g7 em{font-style:normal;font-size:11px;line-height:1.1;color:var(--mu)}.g7 .bu em{color:var(--ac);font-weight:800}
+.g7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.g7 span{display:flex;flex-direction:column;align-items:center;gap:2px}.g7 i{width:100%;max-width:27px;aspect-ratio:1;box-sizing:border-box;border-radius:50%}.g7 em{font-style:normal;font-size:11px;line-height:1.1;color:var(--mu)}.g7 .bu em{color:var(--ac);font-weight:800}
 .g7 .y i{border-radius:0;background:url(olov-k-0131b768.webp) center/contain no-repeat}.g7 .x i{background:color-mix(in srgb,var(--mu) 20%,transparent);transform:scale(.72)}.g7 .k i{border:1.5px dashed color-mix(in srgb,var(--mu) 45%,transparent);transform:scale(.72)}
 .g7 .b i{background:radial-gradient(closest-side,var(--cd) 68%,transparent 71%),conic-gradient(#ef7a2a var(--p),color-mix(in srgb,var(--mu) 22%,transparent) 0)}
 /* oyna: 3D ustunlar */
@@ -204,9 +200,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       hb: hb, ut: window.Takror && Takror.ball && hb ? Takror.ball(j, hb - 7 * 864e5, hb, opt) : 0, j: j, opt: opt };   /* s — мустаҳкам (23.11.2026); b — билган: tekshirilganlari (tb, 08.12.2026; eski xulosada tb yo'q — «Машқ» ochilguncha bilgan) */
   }
   /* «Бу ҳафта сиз» (06.12.2026; ko'rinishi — 28.12.2026, foydalanuvchi: «3D mi, visualmi, yaxshi tushunarli bo'lsin, odam hammasini o'qib
-     tushunishga qiynalmasin» → maket → «Hop»): ro'yxat ustida — gulxan (bugungi olov), jami va o'rin, oldidagi o'quvchigacha yo'l, 7 kun; bosilsa — oynada
+     tushunishga qiynalmasin» → maket → «Hop»): ro'yxat ustida — gulxan (bugungi olov), jami va o'rin, 7 kun (tepasidagi o'quvchiga qancha qolgani — ro'yxatda, o'z ismi ostida: «↑ яна 1000 балл»); bosilsa — oynada
      3D ustunlar (ball nimadan), olov bloki (ⓘ — maqsad qayerdan), o'tgan hafta bilan ikki chiziq, oxirgi ball, «Нимага қанча балл?». Hisob — takror.js
-     tafsil(), kunlik(). joy — chiz() dan: { o: o'rni, k: keyingi o'rin, q: unga qolgan ball, b: undagi o'quvchi bali, n: ismi } yoki null */
+     tafsil(), kunlik(). joy — chiz() dan: { o: o'rni } yoki null */
   var TUR = [['s', 'Саволлар'], ['m', 'Луғат'], ['e', 'Эшитиш'], ['b', 'Бонуслар'], ['o', 'Олов']], TURN = { s: 'Савол', m: 'Луғат', e: 'Эшитиш', b: 'Бонус' };
   function soat(t) {                                   /* Toshkent vaqti: bugun — «15:42», kecha — «кеча 15:42», undan oldin — «04.12» */
     var x = new Date(t + 5 * 36e5), n = new Date(Date.now() + 5 * 36e5), k = Math.floor(t / 864e5 + 5 / 24), kn = Math.floor(Date.now() / 864e5 + 5 / 24);
@@ -238,13 +234,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       return '<span class="' + (y ? 'y' : i === k.bk ? 'b' : i < k.bk ? 'x' : 'k') + (i === k.bk ? ' bu' : '') + '"' + (i === k.bk && !y ? ' style="--p:' + p + '%"' : '') + '><i></i><em>' + KH[i] + '⁣</em></span>';
     }).join('') + '</div>';
   }
-  function avt(n, men, o) { return '<span class="av ' + (men ? 'a0' : rang(n)) + '">' + esc(bosh(n)) + (o ? '<em class="' + (o <= 3 ? 't t' + o : '') + '">' + o + '</em>' : '') + '</span>'; }
-  /* keyingi o'ringa yo'l: o'zi ——— farq ——› oldidagi o'quvchi */
-  function yolQ(m, joy, q) {
-    if (!joy) return '';
-    if (!q) return '<div class="y3 bir">' + avt(m.n || 'Сиз', true, 1) + '<b>Биринчи ўриндасиз!</b></div>';
-    return '<div class="y3" role="img" aria-label="' + joy.k + '-ўринга ' + q + ' балл қолди">' + avt(m.n || 'Сиз', true, 0) + '<span class="c"><b>' + q + ' балл</b></span>' + (joy.n ? avt(joy.n, false, joy.k) : '<span class="av r">' + joy.k + '</span>') + '</div>';
-  }
   var UB = {                                           /* ustun belgilari */
     m: '<path d="M4.5 5.2c2.6-.9 5.2-.7 7.5.9 2.3-1.6 4.9-1.8 7.5-.9v13c-2.6-.9-5.2-.7-7.5.9-2.3-1.6-4.9-1.8-7.5-.9z"/><path d="M12 6.1v13"/>',
     e: '<path d="M5 14.5V12a7 7 0 0 1 14 0v2.5"/><rect x="3.5" y="13.5" width="4.2" height="6.2" rx="1.8"/><rect x="16.3" y="13.5" width="4.2" height="6.2" rx="1.8"/>',
@@ -260,8 +249,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
   }
   function tarkib(m, joy, toliq) {                     /* toliq — oynadagi to'liq karta (kartam()); aks holda ro'yxat ustidagi ixchami */
     if (!window.Takror || !Takror.tafsil) return '';
-    var t = Date.now(), x = Takror.tafsil(m.j, m.hb, 0, m.opt, t), q = joy && joy.q > 0 ? joy.q : 0, k = olovH(m, t);
-    if (!toliq) return ixcham(m, joy, x, q, k);
+    var t = Date.now(), x = Takror.tafsil(m.j, m.hb, 0, m.opt, t), k = olovH(m, t);
+    if (!toliq) return ixcham(joy, x, k);
     var h = '<section class="r-tf oy" aria-label="Бу ҳафта сизнинг балларингиз"><div class="r-tj"><b>' + x.jami + '</b><small>балл</small></div>' + ustun(x);
     if (k) h += '<div class="r-ov">' + gulxan(k) + '<div class="t"><div class="s">' + olovS(k) + '</div><div class="r-ob"><i style="width:' + (k.ok ? 100 : Math.min(100, Math.round((k.bugun >= k.chegara ? k.javob / k.chegaraJ : k.bugun / k.chegara) * 100))) + '%"></i></div>' +
       '<div class="m"><span>' + (k.ok ? 'Бугунги олов' : 'Ёнса') + '</span><b>+' + k.mukofot + '</b></div></div><details><summary aria-label="Мақсад қаердан чиқади"><span aria-hidden="true">i</span></summary><p>' +
@@ -273,10 +262,10 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
     var o = x.oxir; if (o) h += '<div class="r-qt"><span>Охирги балл</span><b><small><span>' + (TURN[o[2]] || '') + '</span> · ' + soat(o[0]) + '</small> +' + o[1] + '</b></div>';
     return h + '<button class="r-tq" type="button" data-bq><span>Нимага қанча балл?</span><i class="a" aria-hidden="true">›</i></button></section>';
   }
-  /* ro'yxat ustidagi karta — o'qimasdan tushunarli: gulxan (bugun), jami va o'rin, keyingi o'ringa yo'l, 7 kun. Bosilsa — to'liq karta oynada */
-  function ixcham(m, joy, x, q, k) {
+  /* ro'yxat ustidagi karta — o'qimasdan tushunarli: gulxan (bugun), jami va o'rin, 7 kun. Bosilsa — to'liq karta oynada */
+  function ixcham(joy, x, k) {
     return '<section class="r-tf ix" role="button" tabindex="0" data-tf aria-label="Бу ҳафта сизнинг балларингиз">' + (k ? '<div class="g">' + gulxan(k) + '<div class="s">' + olovS(k, true) + '</div></div>' : '') +
-      '<div class="d"><div class="r-tj"><b>' + x.jami + '</b><small>балл</small>' + (joy && joy.o ? '<em class="r-to">' + joy.o + '-ўрин</em>' : '') + '<i aria-hidden="true">›</i></div>' + yolQ(m, joy, q) + (k ? haftaQ(k) : '') + '</div></section>';
+      '<div class="d"><div class="r-tj"><b>' + x.jami + '</b><small>балл</small>' + (joy && joy.o ? '<em class="r-to">' + joy.o + '-ўрин</em>' : '') + '<i aria-hidden="true">›</i></div>' + (k ? haftaQ(k) : '') + '</div></section>';
   }
   function vaqt(hb) {                                  /* «Янгиланишига N кун» — keyingi dushanba 00:00 gacha */
     var q = hb + 7 * 864e5 - Date.now(); if (q <= 0) return '';
@@ -313,11 +302,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       if (!SERV) nm = 'Бошқа ўқувчилар натижаси тез орада кўринади.';   /* server bir marta javob bergan bo'lsa — yangisi kelguncha faqat o'zi */
     }
     var oz = -1; rows.forEach(function (r, i) { if (r.men) oz = i; });
+    var YANA = function (q) { return '<b class="yn"><i aria-hidden="true">↑</i> <span>яна ' + Math.max(1, q) + ' ' + bir + '</span></b>'; };   /* tepasidagi o'quvchiga yetish uchun */
     var izoh = (function () {                         /* o'z qatori izohi */
       if (!kirgan && !SN && !window.KORISH) return '<a href="' + SN + 'yana.html">Telegram орқали киринг</a> — рейтингга қўшиласиз';
-      if (oz > 0) { var ol = rows[oz - 1]; return oz + '-ўринга ' + (ol.b - me.b || 1) + ' ' + bir + ' қолди'; }
-      if (so && so.ol != null) return (so.o - 1) + '-ўринга ' + Math.max(1, so.ol - me.b) + ' ' + bir + ' қолди';
-      if (oz === 0) return 'Биринчи ўриндасиз!';
+      if (oz > 0) { var ol = rows[oz - 1]; return YANA(ol.b - me.b); }
+      if (so && so.ol != null) return YANA(so.ol - me.b);
+      if (oz === 0) return '';
       return T === 'h' ? (window.Takror && Takror.REY && Takror.REY.DAN && Date.now() >= Takror.REY.DAN ? 'Тўғри жавоблар ва тинглаш — балл' : 'Тўғри жавоб — балл') : T === 'b' ? 'Билган сўзларингиз' : 'Мустаҳкам сўзларингиз';
     })();
     $('nm').innerHTML = nm ? '<p class="r-nm">' + esc(nm) + '</p>' : '';
@@ -329,16 +319,15 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       a0 = Math.min.apply(null, [so.o].concat(at.map(function (x) { return x.o; })));
       at.push(me); at.sort(function (a, b) { return b.b - a.b || (a.men ? -1 : b.men ? 1 : 0); });
     }
-    /* 08.12.2026: o'rin va keyingi o'ringacha qolgani — kartada (ro'yxat ma'lum bo'lsa: server shu haftaniki yoki namuna) */
+    /* 08.12.2026: o'rin — kartada (ro'yxat ma'lum bo'lsa: server shu haftaniki yoki namuna) */
     var joy = null;
     if (T === 'h' && (sv || NAMUNA)) {
-      if (oz > 0) joy = { o: oz + 1, k: oz, q: Math.max(1, rows[oz - 1].b - me.b), b: rows[oz - 1].b, n: rows[oz - 1].n };
+      if (oz > 0) joy = { o: oz + 1 };
       else if (oz === 0) joy = { o: 1 };
-      else if (so) joy = { o: at ? a0 + at.indexOf(me) : so.o, k: so.o - 1, q: so.ol != null ? Math.max(1, so.ol - me.b) : 0, b: so.ol, n: at && at.indexOf(me) > 0 ? at[at.indexOf(me) - 1].n : '' };
+      else if (so) joy = { o: at ? a0 + at.indexOf(me) : so.o };
     }
     KART = [m, joy];
     var tf = T === 'h' && !qk && window.Ball && Ball.qoida && (kirgan || SN || window.KORISH) ? tarkib(m, joy) : '';   /* 06.12.2026 — o'z ball tarkibi */
-    var izQ = tf && joy && (joy.q > 0 || joy.o === 1) ? '' : izoh;   /* «N-ўринга X балл қолди» kartada tursa — o'z qatorida takrorlanmaydi */
     $('rbq').innerHTML = tf ? tf : T !== 'h' || !window.Ball || !Ball.qoida ? '' : '<button class="r-bq' + (qk ? ' yn' : '') + '" type="button" data-bq><span class="i" aria-hidden="true">' + (qk ? '⏳' : '★') + '</span><span class="t"><b>' +
       (qk ? 'Янги баллар ' + (qk > 1 ? qk + ' кундан кейин' : 'эртадан') : 'Нимага қанча балл?') + '</b><small>' + (qk ? 'Душанба, 30 ноябрдан · нимага қанча балл' : 'Тўғри жавоб 10 · бонуслар') + '</small></span><span class="a" aria-hidden="true">›</span></button>';
     osir();
@@ -347,7 +336,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
       var nm = '<span>' + esc(r.n) + '⁣</span>' + (o === 1 ? TOJ : '');
       var bos = T === 'h' && window.Ball && Ball.oyna; if (bos) OD[o] = r;   /* bosilsa — balli nimadan (odam()) */
       return '<div class="r-r' + (r.men ? ' men' : '') + (o === 1 && !r.men ? ' p1' : '') + (bos ? ' bs" role="button" tabindex="0" data-od="' + o : '') + '"><span class="o' + (o <= 3 ? ' t t' + o : '') + '">' + o + '</span><span class="av ' + (r.men ? 'a0' : rang(r.n)) + '" aria-hidden="true">' + esc(bosh(r.n)) + '</span>' +
-        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izQ ? '<small>' + izQ + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span>' + (bos || r.men ? '<i class="r-ch" aria-hidden="true">›</i>' : '') + '</div>';
+        '<span class="n">' + (r.men ? '<b>' + nm + '</b>' + (izoh ? '<small>' + izoh + '</small>' : '') : nm) + '</span><span class="s">' + r.b + ' <small>' + bir + '</small></span>' + (bos || r.men ? '<i class="r-ch" aria-hidden="true">›</i>' : '') + '</div>';
     };
     /* (at, a0 — yuqorida, karta uchun ham kerak) 28.12.2026: ro'yxat doim to'liq va barmoq bilan suriladi, ochilganda o'z qatori ko'rinib turadi (joyiga()) —
        tepadagilar o'zi surib ko'rganda chiqadi (06.12.2026 maqsadi: «kirishi bilan boshqalarni ko'ryapti, motivatsiyasi tushib ketishi mumkin»;

@@ -8,6 +8,6 @@ Oxirgi joylash: v431 · 28.12.2026 16:40 · tayyor 53ae9f9448a01f0ce7f5f64c7bc78
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
-| 3-raqam | ishda | 28.12.2026 17:50 | 3-dars raqami ovozi: oxirgi «ث» kesilib qolgan — qayta yasaladi | 3.html, ru3.html, tinglash.html, data/darslar.json | ochish: 3.html |
+| 3-raqam | tayyor | 28.12.2026 17:55 | 3-dars raqami ovozi: oxirgi «ث» kesilib qolgan — qayta yasaladi | 3.html, ru3.html, tinglash.html, data/darslar.json | ochish: 3.html |
 | ball-i | joylandi v431 | 28.12.2026 16:40 | «Рейтинг» ⓘ — video o'rniga «Нимага қанча балл» ro'yxati; eskirgan ball videosi vaqtincha yopiq | reyting.html, tg.js, takror.html | ochish: reyting.html |
 | olov-oddiy | joylandi v431 | 28.12.2026 16:40 | Kunlik olov: «100 bali Эшитишдан ташқари» sharti olindi — tinglash bilan ham yonadi | takror.js | ochish: reyting.html |

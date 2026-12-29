@@ -5,7 +5,7 @@
 ## 1. Qisqacha
 Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta savol bilan** «Мустаҳкам» bo'ladi va kunlik mashqda so'ralmaydi.
 
-> **29.12.2026 dan (`ish/mustahkam-takror`):** mustahkam so'z ixtiyoriy «Мустаҳкамни такрорлаш»da 30 kunda bir chiqadi (`docs/texnik/14-takror-malumot.md`). «Сўзлар ва поғоналар» ko'rsatmasi (`qol/mavzu.js`) va «Сўз йўли» videosining ovozi hali eskicha («бошқа сўралмайди») — qayta ovoz foydalanuvchi ruxsati bilan.
+> **29.12.2026 dan (`ish/mustahkam-takror`):** mustahkam so'z ixtiyoriy «Мустаҳкамни такрорлаш»da 30 kunda bir chiqadi (`docs/texnik/14-takror-malumot.md`). «Сўзлар ва поғоналар» ko'rsatmasi (`qol/mavzu.js`) va «Сўз йўли» videosining ovozi hali eskicha («бошқа сўралмайди»), videodagi qator chizmasida tugmalar hali tepada (ilovada endi so'z tagida) — qayta ovoz foydalanuvchi ruxsati bilan.
 
 ## 2. Pog'onalar
 

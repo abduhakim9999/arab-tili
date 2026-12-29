@@ -556,6 +556,12 @@ button.mq-sr:active{background:rgba(255,255,255,.18)}
 .lg-tp .lg-bm{color:var(--tq-no)}
 .lg-tp .lg-ab[aria-pressed="true"]{background:var(--tq-an);border-color:var(--tq-an);color:var(--cd)}
 .lg-tp .lg-ab[aria-pressed="true"] circle{fill:none}
+/* 29.12.2026 (ish/mustahkam-takror): «Барча сўзлар» — har so'z alohida karta: so'z tepada, tugmalari o'sha kartaning tagida */
+.lg-l{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:10px}
+.lg-r,.lg-r:first-child,.lg-kn+.lg-r{border:1px solid var(--bd);border-radius:16px;background:var(--cd);overflow:hidden}
+.lg-w{padding:8px 14px 2px}
+.lg-tp{border-bottom:0;padding:4px 8px 9px 14px}
+.lg-kn,.lg-kn:first-child{border:0;border-radius:10px;padding:7px 12px}
 .lg-tp .lg-ab[aria-pressed="true"] path{stroke:currentColor}
 .lg-tp .lg-bm[aria-pressed="true"]{background:var(--tq-no);border-color:var(--tq-no);color:var(--cd)}
 /* «Барча сўзлар» qatori statistika ichida (08.12.2026; avvalgi alohida «Луғат» kartasi .mq-lg o'rnida) */
@@ -1072,15 +1078,19 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       /* 26.11.2026 (foydalanuvchi: «tugmalar tepada ingichka … alohida», «qil»): tepada tasma — daraja chiziqlari (мустаҳкам — to'q yashil
          uchtasi), Биламан'da yonida kun («бугун» / «эртага» / «N кундан кейин» — avval qator o'ng yuqori burchagida edi), o'ngda ✓ 🔖;
          daraja yozuvi («ўрганяпман» …) ko'rinmaydi — faqat ekran o'quvchi uchun aria-label */
-      return '<div class="lg-r ' + x.st + (x.qy ? ' qy' : '') + '"><div class="lg-tp">' +
+      /* 29.12.2026 (ish/mustahkam-takror; foydalanuvchi: «pastdagi so'zga tegishlimi tepasidagigami bilib bo'lmayapti»): har so'z — alohida karta,
+         avval so'z va ma'nosi, tugmalar (tasma) uning TAGIDA, orada chiziq yo'q (avval tasma tepada, ikki chiziq orasida edi) */
+      return '<div class="lg-r ' + x.st + (x.qy ? ' qy' : '') + '">' +
+        '<button class="lg-w"' + (r.au && lv[r.d] ? ' data-au="' + r.id + '"' : '') + '><span class="lg-a"><b class="ar" lang="ar">' + felQ(r) + shakllar(r) + '</b></span><span class="lg-mn">' + jinsH(mano(r)) + '</span>' +   /* 26.11.2026 (foydalanuvchi): mufradi yonida jami, keyin ma'nosi */
+        '</button>' +
+        '<div class="lg-tp">' +
         '<span class="lg-p d' + (x.st === 'm' ? 4 : x.dr) + '" role="img" aria-label="' + HN[x.st] + '"><i></i><i></i><i></i></span>' +
         '<span class="lg-kd"' + (q >= 0 ? ' aria-label="«Бугунги машқ»да сўралади">' + (q === 0 ? 'бугун' : q === 1 ? 'эртага' : q + ' кундан кейин') : '>') + '</span>' +
         /* 08.12.2026 (foydalanuvchi: o'quvchilar ✓ va 🔖 ni xira ko'rib, sezmay qolyapti): yozuvli rangli tugmalar — ko'k «Биламан», qizil
            «Билмайман», bosilgani ichi to'la; tepadagi «✓ биламан 🔖 билмайман» izoh qatori olib tashlandi */
         (ab ? '<button class="lg-ab" data-id="' + r.id + '" aria-pressed="' + (x.st === 'g' ? 'true' : 'false') + '" aria-label="«Биламан» деб белгилаш">' + AB + '<span>Биламан</span></button>' : '') +
-        '<button class="lg-bm" data-id="' + r.id + '" aria-pressed="' + (x.st === 'b' ? 'true' : 'false') + '" aria-label="«Билмайман» деб белгилаш">' + BM + '<span>Билмайман</span></button></div>' +
-        '<button class="lg-w"' + (r.au && lv[r.d] ? ' data-au="' + r.id + '"' : '') + '><span class="lg-a"><b class="ar" lang="ar">' + felQ(r) + shakllar(r) + '</b></span><span class="lg-mn">' + jinsH(mano(r)) + '</span>' +   /* 26.11.2026 (foydalanuvchi): mufradi yonida jami, keyin ma'nosi */
-        '</button></div>';
+        '<button class="lg-bm" data-id="' + r.id + '" aria-pressed="' + (x.st === 'b' ? 'true' : 'false') + '" aria-label="«Билмайман» деб белгилаш">' + BM + '<span>Билмайман</span></button></div>'
+        + '</div>';
     }
     /* 23.11.2026 (foydalanuvchi: «bilmaydiganlar teparoqda, pastga qarab», «hammasida ham qilaver — qidirish tizimi bor»): ro'yxat darslar
        bo'yicha emas, bilish darajasi bo'yicha — eng zaifi tepada. Guruhlar: Билмаганларим (қийин → билмайман → ўрганяпман 0/3 → 1/3 → 2/3),

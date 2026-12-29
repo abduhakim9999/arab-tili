@@ -77,7 +77,7 @@
       '.nh{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:14px 0 10px;--nr:var(--ac)}.nh.sar{--nr:#d08a1d}' +
       '.nh>i{width:96px;height:96px;margin-bottom:12px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--nr) 14%,transparent);color:var(--nr);font:700 42px/1 system-ui,sans-serif}' +
       '.nh>i svg{width:50px;height:50px}.nh h3{margin:0;font-size:26px;line-height:1.25;font-weight:700;color:var(--tx)}.nh p{margin:0;font-size:16px;line-height:1.45;color:var(--mu)}' +
-      '.nh .qsc{display:inline;margin:0;font-size:inherit;font-weight:700;color:var(--nr)}.nh em{margin-top:6px;padding:4px 12px;border-radius:12px;font-style:normal;font-size:13px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}' +
+      '.nh p b,.nh .qsc{display:inline;margin:0;font-size:inherit;font-weight:700;color:var(--nr)}.nh em{margin-top:6px;padding:4px 12px;border-radius:12px;font-style:normal;font-size:13px;font-weight:600;color:var(--ac);background:color-mix(in srgb,var(--ac) 12%,transparent)}' +
       '.nq{display:flex;gap:8px}.nq>div{flex:1 1 0;min-width:0;text-align:center}.nq b{display:block;margin-bottom:6px;font-size:12.5px;font-weight:600;color:var(--r);white-space:nowrap}' +
       '.nq small{display:block;margin-top:5px;font-size:12.5px;color:var(--mu)}.nq .qkt{height:8px}.nq .qkt,.nq .qkf{border-radius:4px}' +
       '.nl{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--ac) 7%,transparent);color:var(--tx);text-decoration:none}' +
@@ -499,7 +499,9 @@
     if (!kirmi() || !QZ.length) return false;
     var u = -1; for (var i = 0; i < QZ.length; i++) if (QZ[i].ch == null) { u = i; break; }
     if (u <= 0) return false;
-    natV('<div class="nh sar"><i>' + (u + 1) + '</i><h3>' + (u + 1) + '-саволда тўхтагансиз</h3><p>Жами ' + QZ.length + ' та савол</p></div>' + natQ(hovuz()) +
+    /* sonlar butun dars bo'yicha (29.12.2026): yo'l uzunligi xato qayta so'ralganda oshadi — «16-савол / 28» darsdagi 27 bilan mos kelmasdi */
+    var B = hovuz(), y = B.filter(function (q) { return H[hk(q)] === 1; }).length;
+    natV('<div class="nh sar"><i>' + (B.length - y) + '</i><h3>Яна ' + (B.length - y) + ' та савол қолди</h3><p><b>' + y + ' / ' + B.length + '</b> савол тўғри ечилди</p></div>' + natQ(B) +
       '<div class="na"><button class="nb pr" onclick="QTX.davom()">Давом этиш</button><button class="nb" onclick="QTX.boshdan()">Бошидан бошлаш</button></div>' +
       '<div class="nt bir"><a href="' + uy() + '">' + NI.uy + 'Бош саҳифа</a></div>');
     return true;

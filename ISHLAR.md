@@ -8,6 +8,7 @@ Oxirgi joylash: v432 · 28.12.2026 20:00 · tayyor 32eb4a81805b64c9e50821f856510
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
+| yoriqnoma-natija | ishda | 29.12.2026 10:48 | «Эъроб» yo'riqnomasi: natija qadami yangi oynaga moslanadi (ovoz Farruh, rasmlar) | src/build/qollanma.py, qol/ | — |
 | natija-oynasi | tayyor | 29.12.2026 10:27 | Dars «Эъроб» natija oynasi: bitta qolip, katta tugmalar, so'zlar qatori; bosh sahifadagi «Луғатга тушди» oynasi olib tashlanadi | savol.js, shell.js, yol.html | ochish: 9.html#t3 |
 | xato-joyi | tayyor | 29.12.2026 10:48 | Natijadagi xato bosilsa — darsning o'sha joyi shu oynaning o'zida ochiladi (dars «Эъроб»i, «Боб якуни», «Китоб якуни», «Хатолар устида ишлаш») | tg.js, yol.html, savol.js | ochish: 9.html#t3 |
 | 3-raqam | joylandi v432 | 28.12.2026 20:00 | 3-dars raqami ovozi: oxirgi «ث» kesilib qolgan — qayta yasaladi | 3.html, ru3.html, tinglash.html, data/darslar.json | ochish: 3.html |

@@ -1433,7 +1433,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
           return (q.oldgap ? '<div class="y-g og ar" lang="ar">' + qator(q.oldgap, -1, hk[1], false) + '</div>' : '') +
             '<div class="y-g ar" lang="ar">' + qator(q.gap, q.w, hk[0] === ql && hk[1] !== q.w ? hk[1] : -1, true) + '</div>'; })();
         var z = q.sabab || q.iz || '';
-        document.getElementById('qs').innerHTML = (ok ? '' : '<b class="no">Хато.</b> ') + mix(z);
+        document.getElementById('qs').innerHTML = (ok ? '' : '<b class="no">Хато.</b> ') + mix(z) + (!ok && IM.yak === 'x' && window.DarsJoy ? '<div' + joyA(q) + '>' + DarsJoy.belgi + '</div>' : '');   /* «Хатолар устида ишлаш»da — imtihonning o'zida emas */
         yakJavob(ok, k, q, javob, b);
       };
     });
@@ -1458,6 +1458,11 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
      qilsa», «o'zing o'ylab … qil»): natija sahifasi saqlangan R.y[kalit] dan chiziladi — imtihon tugaganda ham (eski = false), varaqdagi «Охирги
      натижани кўриш»da ham (eski = true: sana, tuzatilgan xatolar ✓). Urinishlar (r.h) — oxirgi 5 ta, o'sish ko'rinsin. */
   function sana(t, q) { var d = new Date(t || 0), z = function (x) { return (x < 10 ? '0' : '') + x; }; return z(d.getDate()) + '.' + z(d.getMonth() + 1) + (q ? '' : '.' + d.getFullYear()); }
+  /* xato bosilsa — darsning o'sha joyi shu yerning o'zida (tg.js DarsJoy; 29.12.2026, foydalanuvchi: «xatoni ko'rgan paytida qaysi darsda ekanligini topib uni ichiga kirib … qiyin») */
+  function joyA(q) {
+    var d = D.filter(function (x) { return x.n === q.d; })[0]; if (!window.DarsJoy || !d) return '';
+    return ' role="button" tabindex="0" data-dj="' + esc(sahifa(d) + '|' + String(q.k).split('~')[0] + '|' + d.n + '|' + (d.uz || '')) + '"';
+  }
   function yakNatijaH(kl, r, eski) {
     var b = yakTop(kl), p = r.s, ok = p >= YAK, xs = r.x || [], m = qmap(), qol = {}, tz = 0, h;
     if (eski && !ok) { yakXato(kl).forEach(function (k) { qol[k] = 1; }); xs.forEach(function (x) { if (!qol[x[0]]) tz++; }); }   /* yiqilgan imtihon xatolari R.xb da; tuzatilgani chiqib ketgan */
@@ -1481,10 +1486,10 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       xs.forEach(function (x) {
         var q = m[x[0]]; if (!q) return;
         var tu = x[0][0] === 't' ? q.t : '', tj = tu && tu !== 'x' ? q.o[q.to] : q.gap[q.w][0], ar = !tu || !!TAPT[tu] || (/[؀-ۿ]/.test(tj) && !/[Ѐ-ӿ]/.test(tj));
-        h += '<div class="y-yx"><em>' + q.d + '-дарс · ' + (tu ? TURN[tu] : 'Ҳаракати?') + '</em>' + (eski && !ok && !qol[x[0]] ? '<b class="y-tzb">' + IC.ok + 'Тузатилди</b>' : '') +
+        h += '<div class="y-yx"' + joyA(q) + '><em>' + q.d + '-дарс · ' + (tu ? TURN[tu] : 'Ҳаракати?') + '</em>' + (eski && !ok && !qol[x[0]] ? '<b class="y-tzb">' + IC.ok + 'Тузатилди</b>' : '') +
           '<div class="ar" lang="ar">' + qatorT(q.gap, q.w, null, true) + '</div>' +
           '<span class="no">Сиз: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(x[1]) + '</bdi>' : mix(x[1])) + '</span> · <span class="ok">Тўғриси: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(tj) + '</bdi>' : mix(tj)) + '</span>' +
-          '<div class="iz">' + mix(q.sabab || q.iz || '') + '</div></div>';
+          '<div class="iz">' + mix(q.sabab || q.iz || '') + '</div>' + (window.DarsJoy ? DarsJoy.belgi : '') + '</div>';
       });
       h += '</section>';
     }

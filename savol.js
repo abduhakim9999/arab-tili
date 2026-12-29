@@ -391,7 +391,7 @@
       (ok ? '' : '<div class="na"><button class="nb pr" onclick="qstart()">' + (yoq ? 'Давом этиш' : 'Хатоларни қайта ечиш') + '</button>' + kd + '</div>') +
       (mis.length ? '<div class="nx"><h4>Хато қилинган сўзлар</h4>' + mis.map(function (q) {
         var k = bz(kk(q)), o = get(k), d = T()[kk(q)] || {}, am = TRK[k], but = !!d.gap, w = but ? soz(q.l).map(function (x) { x = info(x); return x.v + x.pu; }).join(' ') : d.p || o.v, t = q.t ? iz(q) : am ? am[1] : '';
-        return '<div' + (but ? ' class="but"' : '') + '><p>' + (t ? arw(boshsiz(t, w)) : mainLine(k)) + '</p><span class="ar" lang="ar">' + w + '</span></div>';
+        return '<div' + (but ? ' class="but"' : '') + joy(q, but) + '><p>' + (t ? arw(boshsiz(t, w)) : mainLine(k)) + (window.DarsJoy ? '<br>' + DarsJoy.belgi : '') + '</p><span class="ar" lang="ar">' + w + '</span></div>';
       }).join('') + '</div>' : '') +
       (otdi ? NL : '') + (ok && kd ? '<div class="na">' + kd + '</div>' : '') +
       '<div class="nt">' + (ok ? '<button onclick="QTX.takror()">' + NI.qayta + 'Такрорлаш</button>' : '') +
@@ -414,6 +414,11 @@
       var Q = B.filter(function (q) { return qv(q) === i + 1; }), n = Q.length, y = Q.filter(function (q) { return H[hk(q)] === 1; }).length;
       return n ? '<div style="--r:' + QRANG[i][0] + ';--rt:' + QRANG[i][1] + '"><b>' + nom + '</b><span class="qkt"><span class="qkf" style="width:' + (y * 100 / n).toFixed(1) + '%"></span></span><small>' + (y === n ? n + ' та ✓' : y + ' / ' + n) + '</small></div>' : '';
     }).join('') + '</div>';
+  }
+  /* xato bosilsa — darsning o'sha joyi (tg.js DarsJoy; 29.12.2026) */
+  function joy(q, but) {
+    var f = location.pathname.match(/[^\/]*$/)[0], h = document.querySelector('.dh .tt b'), n = (f.match(/(\d+)\.html$/) || [0, ''])[1];
+    return window.DarsJoy && n ? ' role="button" tabindex="0" data-dj="' + f + '|' + (but ? q.l : bz(kk(q))) + '|' + n + '|' + (h ? h.textContent.replace(/["|<>]/g, '') : '') + '"' : '';
   }
   /* izoh boshidagi so'zning o'zi («الْمُصَلَّى — …») yonida yozilgan — takrorlanmaydi */
   function boshsiz(t, w) {

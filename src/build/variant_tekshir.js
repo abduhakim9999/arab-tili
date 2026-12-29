@@ -15,6 +15,7 @@
 //   7. (24.12.2026, `ish/mano-shakl`) fe'l kartasi matndagi shaklda: hamma variant — fe'l, shu shaklda («-моқ» qolmagan), o'zagi bo'yicha ham
 //      so'ralgan so'z ma'nosi bilan ichma-ich emas; gapli fe'l — kodsiz emas (src/build/karta-shakl.json);
 //   8. ma'nosi bir nechta harf / fe'l gapsiz so'ralmaydi; variantda harf turi yozuvi («(жар ҳарфи)») yo'q (docs/qoidalar/lugat.md 4b).
+//   9. (29.12.2026, `ish/karta-gap`) fe'lning «Арабчаси?» / «Мозийсини йиғинг» kartasida ma'no moziyda: `mz` bor va «-моқ» / «-маслик» qolmagan (lugat.md 4b).
 // Ma'lumot uchun (exit ga ta'sir qilmaydi): varianti to'liq chiqmagan kartalar soni; gapida so'z biror ibora ichida turgan kartalar.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -96,6 +97,19 @@ K.filter(c => c.tur === 'a').forEach(c => {
   const r = c.n.r, s = gapi(r), a = arSoz(r.ar); if (!s || a.length !== 1) return;
   const st = arSoz(s).join(' ');
   IB.forEach(p => { if ((p.asl || p.id) !== (r.asl || r.id) && arSoz(p.ar).includes(a[0]) && [...(p.x || []).map(e => e[0]), gapi(p)].filter(Boolean).some(z => arSoz(z).join(' ') === st)) ibGap.add(r.d + '-dars ' + r.ar + ' ⊂ ' + p.ar); });
+});
+// 9: «Арабчаси?» kartasi moziyni so'raydi — ma'nosi ham moziyda bo'lsin
+K.filter(c => c.tur === 'u' && c.n.r.tur === 'fel').forEach(c => {
+  const m = c.n.r.mz || [];
+  if (!m.length) yoz(c, "«Арабчаси?»: moziy ma'nosi (mz) yo'q — src/build/lugat-moziy.json");
+  else if (/(моқ|маслик)(?![\u0400-\u04FF])/i.test(m.join('; '))) yoz(c, "«Арабчаси?»: ma'no moziyda emas — " + m.join('; '));
+});
+// 9 (ruscha): ruschasi bor darsda (1-kitob) fe'lning ruscha o'tgan zamoni ham yozilgan — bo'lmasa karta ruschada infinitiv bilan chiqadi
+const RUV = {};
+L.filter(r => r.tur === 'fel' && r.d < 70).forEach(r => {
+  if (!(r.d in RUV)) { const p = path.join(ROOT, 'src/ru/d' + String(r.d).padStart(2, '0') + '.json'); RUV[r.d] = fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')).voc || {} : null; }
+  const v = RUV[r.d] && RUV[r.d][String(r.kn)];
+  if (v && v.m && !(v.mz && v.mz.length)) xato.push(r.d + '-dars ' + r.ar + " — ruscha o'tgan zamon ma'nosi (mz) yo'q: src/ru/d" + String(r.d).padStart(2, '0') + '.json voc["' + r.kn + '"]');
 });
 xato.forEach(x => console.log('XATO  ' + x));
 console.log('kartalar: ' + K.length + ', variant chaqiruvi: ' + jami + ' (har karta 4 va 6 variant × ' + MARTA + ')');

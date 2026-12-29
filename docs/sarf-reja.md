@@ -244,6 +244,14 @@ Asos: uch an'ana (Usmonli «Amsila → Bino → Maqsud», Dars-i Nizomiy, o'zbek
 Hozirgi bob sahifalari, 22 bobgacha. Qo'shiladi: turlar ro'yxati («келмайди» qatorlari bilan) va har turning sarfi sag'ir oynasi (3.5), bob nomi yonida boshqa kitobdagi nomi (3.1). Har bobda solim birinchi, qiyin turlar keyin.
 
 ### 4.3. «Машқ»
+**Ko'rinishi va izohi (29.12.2026, `ish/sarf-savol`; foydalanuvchi: «Savollar yaxshi ko'rinmayapti, bu yerni takomillashtirish yo'lini ishlab chiq» → maket → «Yaxshilab ko'rib qilaver»):**
+- Mashq to'liq ekranda: bob nomi va yorliqlar yashirin, tepada «✕» va kataklar, savol matni katta, javoblar 2 ustunda (uchta bo'lsa — 3). Pastda doim bitta tugma: javobgacha «Билмайман» (xato hisoblanadi), keyin «Кейинги».
+- Har savolda bo'sh katak («؟»), javobdan keyin to'ladi: qism — uch o'zak harfi («Аввал ўзагини топинг»), siyg'a — olmosh, shakl — fe'l shakli, muzoriy / amr — natija. O'zakdagi belgili harf — yashil katak (to'q sariq — faqat o'zakka qo'shilgan harf, 03.12.2026).
+- Izoh ikki qator: to'g'ri javobning **sababi** va o'quvchi tanlagan javob **nega** emasligi. Faqat «to'g'ri javob — …» deb yozilmaydi. Shakl savolida «Қандай ясалди ›» shu yerdan ochiladi.
+- Qism nomlari arabcha birinchi (3.6). Chalg'ituvchi qismlar: ikkitasi — eng ko'p adashtiriladigani (`QYQ`), qolgani — tasodifiy.
+- Natija: xatolar sababi bilan; «N та хатони қайта ечиш» (eng yaxshi natijaga yozilmaydi), «Янги 10 савол», «Бобга қайтиш». «✕» bilan chiqilsa — «Давом этиш — N-савол» / «Бошидан бошлаш» (sahifa yopilguncha).
+- Yangi savol turi qo'shilsa — shu qolipda: bo'sh katak + ikki qatorli izoh.
+
 Hozirgi 5 turga qo'shiladi: bobni topish (moziy + muzoriy juftidan), o'zakni topish (masalan يَضَعُ → و ض ع), bo'sh katakni to'ldirish, sarfi sag'irni takrorlash; tuzoqli savollar (bir xil yoziladigan ikki siyg'a — تَسْعَيْنَ; halq harfli, lekin 3-bobdan bo'lmagan fe'l).
 
 I'lol qoidalari ro'yxati (3.12) tayyor bo'lgach, yana uch tur (03.12.2026; 5-bo'lim, 5-bosqich): «аслини топ» (shakl → asli), «қайси қоида?» (o'zgarish → qoida nomi), «занжирни тартибла» (zanjir bo'laklarini tartibga qo'yish).

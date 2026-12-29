@@ -482,6 +482,7 @@
     ['#ysm.on', function (e) { if (window.yClose) yClose(); else e.classList.remove('on'); }],          /* sarf.html: shakl qanday yasalgani oynasi (03.12.2026) — jadval oynasidan oldin yopiladi */
     ['html:not(.kd) #sh.on', function (e) { e.classList.remove('on'); }],                                 /* dars: so'z / izoh oynasi (kompyuterda — panel, oyna emas: html.kd) */
     ['#tp.on', function (e) { var b = e.querySelector('.bk'); if (b) b.click(); }],                       /* sarf.html: tur oynasi (sarfi sag'ir; 02.12.2026) — jadval oynasi (#sh.on) undan oldin yopiladi */
+    ['#app.mq', function () { if (window.qchiq) qchiq(); }],                                              /* sarf.html: bob mashqi to'liq ekranda (29.12.2026) — ustidagi oynalar (#ysm, #sh, #tp) undan oldin yopiladi */
     ['#yp', ESC],                                                                                         /* yol.html: dars, imtihon, kitob oynasi */
     ['#bd.on', ESC],                                                                                      /* yol.html: boblar ro'yxati */
     ['.hpop.on', function (e) { e.classList.remove('on'); var q = document.querySelector('.dh .q'); if (q) q.classList.remove('on'); }],
@@ -1210,6 +1211,7 @@
      tabrikdagi IKON chizmasining o'zi), video tugmasi tepada (.bq-vc), «Кунлик олов» qatorida bugungi holat (holat()). Ball qoidasi o'zgarmadi.
      28.12.2026 (foydalanuvchi: «har birisini o'ziga mos nom bilan nomlash kerak» → maket → «Ha»): guruh nomi va tartibi — «Рейтинг»dagi ustunlar bilan bir xil (reyting.html TUR).
      Qator: [belgi kaliti, sarlavha, sharti, ball, sinf] */
+  var DAR_ = Date.now() >= 1799002800000;   /* 04.01.2027 00:00 — daraja bali bir xil 50 (takror.js REY.DAR) */
   var QR = [
     ['Эъроб'],
     ['savol', 'Тўғри жавоб', 'Янги ва такрор савол, якунлардагиси ҳам', '+10'],
@@ -1221,8 +1223,9 @@
     ['kitob', '«Китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+5000'],
     ['Луғат'],   /* 08.12.2026: pastki tugma «Машқ» → «Луғат» */
     ['mashq', 'Тўғри топилган сўз', 'Куннинг биринчи жавобида', '+10'],   /* 08.12.2026: xato qilingan kuni qayta topilgani ball bermaydi (takror.js REY.QAT — 14.12.2026 dan) */
-    ['soz', 'Сўз «Биламан»га чиқса', '', '+50'],
-    ['mus', 'Сўз «Мустаҳкам» бўлса', '7 ва 21 кунлик текширувдан ўтса', '+100'],
+    ['soz', 'Сўз «Биламан»га чиқса', DAR_ ? 'Ҳар сўзга бир марта' : '', '+50'],
+    ['mus', DAR_ ? 'Сўз «Мустаҳкам»га чиқса' : 'Сўз «Мустаҳкам» бўлса', DAR_ ? 'Ҳар чиққанида, қайта чиқса ҳам' : '7 ва 21 кунлик текширувдан ўтса', DAR_ ? '+50' : '+100'],
+    ['takror', 'Мустаҳкам сўз такрорланса', 'Ҳар сўз 30 кунда бир марта', '+10'],
     ['Эшитиш'],
     ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN ? 'Душанба, 14 декабрдан. Ҳозирча — 5 балл' : '', '+20'],   /* 12.12.2026: 5 → 20 (ESH_DAN dan) */
     ['Олов'],

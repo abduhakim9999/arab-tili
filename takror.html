@@ -155,6 +155,25 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--ac);outline-offset:
 .tq-ta.och .tq-sl .tq-vb .tq-m,.tq-to.och .tq-sl .tq-vb .tq-m{color:var(--ac)}
 .tq-k .tq-sl .tq-vb .tq-lm .tq-m{font-size:15px;line-height:1.35;font-weight:500;color:var(--mu);margin-top:5px}   /* lug'atdagi shakli (24.12.2026) */
 .tq-to .tq-sl .tq-vb .tq-wq{font-size:34px}
+/* «Матндаги маъноси?» — asosiysi gap (katta), fe'l shakllari yordamchi (kichik) */
+.tq-kt.tq-mg .tq-gx{margin-top:0}
+.tq-kt.tq-mg .tq-gx::before{display:none}
+.tq-kt.tq-mg .tq-gx .tq-gp{font-size:32px;line-height:1.7}
+.tq-kt.tq-mg.g2 .tq-gx .tq-gp{font-size:25px}
+.tq-kt.tq-mg.g3 .tq-gx .tq-gp{font-size:21px}
+.tq-kt.tq-mg .tq-gx .tq-gt{font-size:19px;line-height:1.45}
+.tq-kt.tq-mg.g2 .tq-gx .tq-gt{font-size:17px}
+.tq-kt.tq-mg.g3 .tq-gx .tq-gt{font-size:15px}
+.tq-kt.tq-mg .tq-sl::before{content:'';display:block;width:44px;height:2px;border-radius:1px;background:currentColor;opacity:.14;margin:12px auto 8px}
+.tq-kt.tq-mg .tq-sl .tq-wq{font-size:24px;color:var(--mu)}
+.tq-kt.tq-mg .tq-fs{padding:0;margin:0;background:none}
+.tq-kt.tq-mg .tq-pp{font-size:19px;padding:0 10px 2px}
+.tq-kt.tq-mg .tq-sl .tq-vb>.tq-m{font-size:24px}
+.tq-kt.tq-mg .tq-f>.tq-gd{margin-top:10px;font-size:11.5px}
+/* «Мозийсини йиғинг» / «Арабчаси?»: ma'no moziyda; gapda boshqa zamon bo'lsa yashil belgi va «-моқ» — javobdan keyin */
+.tq-tu .tq-sl .tq-vb .tq-lm{display:none}
+.tq-tu.och .tq-sl .tq-vb .tq-lm{display:block}
+.tq-yx:not(.och) .tq-gt .tq-th{color:inherit;background:none;padding:0}
 .tq-sx{width:34px;height:2px;border-radius:1px;background:currentColor;opacity:.16;margin:10px auto 12px}
 .tq-ex{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--cd);font-size:14.5px;color:var(--mu)}
 .tq-ex .ar{display:block;font-size:22px;line-height:1.8;color:var(--tx)}
@@ -265,6 +284,17 @@ body.tq-ses .tq-st{margin:2px 0 8px}
 .tq-yh{gap:6px}
 .tq-yh button{width:46px;height:50px;font-size:26px}
 .tq-yt{font-size:30px}
+.tq-kt.tq-mg .tq-gx .tq-gp{font-size:27px;line-height:1.6}
+.tq-kt.tq-mg.g2 .tq-gx .tq-gp{font-size:21px}
+.tq-kt.tq-mg.g3 .tq-gx .tq-gp{font-size:19px}
+.tq-kt.tq-mg .tq-gx .tq-gt{font-size:17px;line-height:1.4}
+.tq-kt.tq-mg.g2 .tq-gx .tq-gt{font-size:15.5px}
+.tq-kt.tq-mg.g3 .tq-gx .tq-gt{font-size:14.5px}
+.tq-kt.tq-mg .tq-sl::before{margin:6px auto 2px}
+.tq-kt.tq-mg .tq-sl .tq-wq{font-size:20px}
+.tq-kt.tq-mg .tq-pp{font-size:17px}
+.tq-kt.tq-mg .tq-sl .tq-vb>.tq-m{font-size:21px}
+.tq-kt.tq-mg .tq-f>.tq-gd{margin-top:3px}
 }
 
 /* ёрлиқлар: Такрор / Луғат */
@@ -355,9 +385,18 @@ body.tq-ses .tq-st{margin:2px 0 8px}
 .mq-h .mq-gr b{margin-left:auto;font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
 .mq-gb .m,.mq-gr.m i{background:#7fb0f5}.mq-gb .g,.mq-gr.g i{background:#6fd6a0}.mq-gb .o,.mq-gr.o i{background:#f2c14e}.mq-gb .y,.mq-gr.y i{background:rgba(255,255,255,.55)}
 .mq-hr .mq-go{width:100%;margin-top:10px}
+/* «Мустаҳкамни такрорлаш» — «Бугунга тамом» kartasi ichida, ixtiyoriy: tugmasi sariq emas (kunlik mashqniki sariq) */
+.mq-h>.mq-tm{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:12px}
+.mq-tm>div{display:flex;flex-direction:column;gap:1px}.mq-tm em{padding-bottom:4px}
+.mq-mt{margin-top:12px;border-top:1px solid rgba(255,255,255,.16)}
+.mq-mt .mq-gr{border-top:0;padding:12px 0 0;font-weight:650}
+.mq-mt .mq-gb{margin:9px 0 7px;background:rgba(255,255,255,.18)}.mq-mt .mq-gb u{border-radius:3px;min-width:0}
+.mq-tm em,.mq-mt .mq-gr b{white-space:nowrap}@media (max-width:350px){.mq-tm b{font-size:22px}}
+.mq-h .mq-mt small{display:block;font-size:13px;line-height:1.35;font-weight:500;letter-spacing:0;text-transform:none;color:#cfe3d8}
+.mq-hr .mq-g2{height:48px;margin-top:12px;background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.5);box-shadow:none;font-size:16px;font-weight:750}
 .tq-gr{display:flex;align-items:center;gap:8px;margin:-6px 2px 10px;font-size:13.5px;font-weight:700;color:var(--tx)}
 .tq-gr i{flex-shrink:0;width:9px;height:9px;border-radius:50%}
-.tq-gr.m i{background:#3a73cc}.tq-gr.b i{background:var(--tq-an)}.tq-gr.g i{background:#2fa36f}.tq-gr.o i{background:#d9a23a}.tq-gr.y i{background:color-mix(in srgb,var(--mu) 50%,transparent)}
+.tq-gr.m i,.tq-gr.r i{background:#3a73cc}.tq-gr.b i{background:var(--tq-an)}.tq-gr.g i{background:#2fa36f}.tq-gr.o i{background:#d9a23a}.tq-gr.y i{background:color-mix(in srgb,var(--mu) 50%,transparent)}
 .tq-gr em{margin-left:auto;font-style:normal;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums}
 .tq-gr+.tq-kt{min-height:46vh;min-height:min(calc(100dvh - 228px - env(safe-area-inset-bottom,0px)),700px)}
 /* ⓘ — йўриқнома (qollanma.js): «Луғат» сарлавҳасида; .mq-yn — янги ўқувчига бир қаторли эслатма.
@@ -517,6 +556,12 @@ button.mq-sr:active{background:rgba(255,255,255,.18)}
 .lg-tp .lg-bm{color:var(--tq-no)}
 .lg-tp .lg-ab[aria-pressed="true"]{background:var(--tq-an);border-color:var(--tq-an);color:var(--cd)}
 .lg-tp .lg-ab[aria-pressed="true"] circle{fill:none}
+/* 29.12.2026 (ish/mustahkam-takror): «Барча сўзлар» — har so'z alohida karta: so'z tepada, tugmalari o'sha kartaning tagida */
+.lg-l{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible;display:flex;flex-direction:column;gap:10px}
+.lg-r,.lg-r:first-child,.lg-kn+.lg-r{border:1px solid var(--bd);border-radius:16px;background:var(--cd);overflow:hidden}
+.lg-w{padding:8px 14px 2px}
+.lg-tp{border-bottom:0;padding:4px 8px 9px 14px}
+.lg-kn,.lg-kn:first-child{border:0;border-radius:10px;padding:7px 12px}
 .lg-tp .lg-ab[aria-pressed="true"] path{stroke:currentColor}
 .lg-tp .lg-bm[aria-pressed="true"]{background:var(--tq-no);border-color:var(--tq-no);color:var(--cd)}
 /* «Барча сўзлар» qatori statistika ichida (08.12.2026; avvalgi alohida «Луғат» kartasi .mq-lg o'rnida) */
@@ -561,6 +606,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      Yangi so'zlarga kunlik chegara yo'q (26.11.2026, foydalanuvchi: «konkretniy bo'laversin») — «Яна»ning yangi so'z yo'li olib tashlandi. */
   function navbat() {
     if (TEK) { var x0 = TEK.x0; TEK.x0 = null; return x0; }   /* belgi tekshiruvi (pastda) — bitta savol */
+    if (MUS) return (MUS.d < MUS.n && E.keyingi(hozir(), 'r')) || E.keyingi(hozir(), 'o');   /* mustahkam takrori: MUSN ta so'z, oxirida xato topilganlari */
     return E.keyingi(hozir(), 't') || E.keyingi(hozir(), 'o');
   }
   /* 08.12.2026 kech — BELGI TEKSHIRUVI (foydalanuvchi: «ba'zi odamlar statistikadan so'z yodlashdan chiqib qoldi … Qahramon 800 qanchadir»
@@ -573,6 +619,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
      (takror.js muddat()) — «Барча сўзлар» tepasidagi «Текшириш» qatori va takror.html#tekshir havolasi olib tashlandi.
      TEK: { x0: savol, id, eski: belgining oldingi holati, ok, no, y: ro'yxat joyi }; mashg'ulot oynasi o'sha — ✕, ←, surish */
   var TEK = null;
+  /* «Мустаҳкамни такрорлаш» — ixtiyoriy, «Бугунга тамом»dan keyin: MUS { n: bu galgi so'zlar, d: javob berilgani } */
+  var MUS = null, MUSN = 10, curG = '';
+  function musBoshla() { var m = E.musTak(hozir()); if (!m.n) return; MUS = { n: Math.min(MUSN, m.n), d: 0 }; boshla('r'); }
   function tekBoshla(id, eski) {                       /* false — savol chiqmadi (kartasi yoki varianti yo'q, bugun shu so'zda xato bo'lgan) */
     var x0 = E.tekshir(id, hozir());
     if (!x0) return false;
@@ -587,7 +636,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     return k.ok ? 'Тўғри! Сўз «Билган»га қўшилди. ' + KUT + ' кундан кейин яна текширилади.' : 'Нотўғри. Сўз «Ўрганяпман»да қолди — «Бугунги машқ»да такрорланади.';
   }
   /* «Бугунги машқ» guruhlari — kartada ham, mashq ichida ham shu tartibda (takror.js bugun().gr, keyingi().gr) */
-  var GRN = { m: 'Мустаҳкамга чиқади', g: 'Биламан текшируви', o: 'Ўрганяпман', y: 'Янги сўзлар', b: 'Белгини текшириш' }, GRS = {};   /* b — belgi tekshiruvi (08.12.2026) */   /* guruh sanoqlari: { g: { n, d } } — mashg'ulot boshida tozalanadi (26.11.2026) */
+  var GRN = { m: 'Мустаҳкамга чиқади', g: 'Биламан текшируви', o: 'Ўрганяпман', y: 'Янги сўзлар', b: 'Белгини текшириш', r: 'Мустаҳкам такрори' }, GRS = {};   /* b — belgi tekshiruvi (08.12.2026) */   /* guruh sanoqlari: { g: { n, d } } — mashg'ulot boshida tozalanadi (26.11.2026) */
   /* 26.11.2026 (foydalanuvchi: «keragi yo'q narsa ekan … olib tashlay qo'ya qolardik», «bo'sh bo'lsin», «qil»): «Яна 10 та сўз» — qo'shimcha
      takror (биламан/мустаҳкам so'zlar, daraja o'zgarmasdi, faqat ball) — olib tashlandi. Bugungi ish tugagach karta bo'sh: «Бугунга тамом» + «эртага N та».
      Eski «x» + karta id jurnal yozuvlari ball hisobida qoladi (takror.js). */
@@ -600,10 +649,11 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (ok) TEK.ok++; else { TEK.no++; delete W.a[w]; wYoz(); }
       return;
     }
+    if (MUS && curG === 'r') MUS.d++;
     var t = hozir(), o = { dan: 0, soz: W }, b0 = ok && window.Ball ? Takror.kunlik(E.jurnal, t, o).bugun : 0;
     E.javob(id, ok, Date.now() - t0, t);
     if (ok && window.Ball) {
-      var b = Takror.kunlik(E.jurnal, t, o).bugun - b0, mu = b >= Takror.REY.MUS, w = mu ? Takror.REY.MUS : b >= Takror.REY.BILAN ? Takror.REY.BILAN : 0;   /* 28.11.2026: so'z «Биламан»ga chiqdi — tepada toast; 28.12.2026 dan «Мустаҳкам» — +100 */
+      var b = Takror.kunlik(E.jurnal, t, o).bugun - b0, mu = cur.n && E.soz(cur.n.id).st === 'm', w = b >= Takror.REY.MUS ? Takror.REY.MUS : b >= Takror.REY.BILAN ? Takror.REY.BILAN : 0;   /* 28.11.2026: so'z «Биламан»ga chiqdi — tepada toast; 28.12.2026 dan «Мустаҳкам» — +100 */
       if (b - w > 0) Ball.uch(b - w);
       if (w && Ball.toast) Ball.toast(w, mu ? { i: 'mus', t: 'Сўз «Мустаҳкам» бўлди' } : { i: 'soz', t: 'Сўз «Биламан»га чиқди' });
       if (b > 0 && Ball.olov) Ball.olov(E.jurnal);
@@ -658,14 +708,15 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (KRT) { boshla('b'); return; }
       var mr = mash(), qy = false;
       try { var nv = performance.getEntriesByType('navigation')[0]; qy = !!nv && nv.type === 'reload'; } catch (e) {}
-      if (mr && qy && navbat()) { document.body.classList.add('tq-ses'); keyingi(); } else bosh();
+      if (mr === 'r' && qy && !E.bugun(hozir()).jami && E.musTak(hozir()).n) musBoshla();
+      else if (mr && qy && navbat()) { document.body.classList.add('tq-ses'); keyingi(); } else bosh();
     }).catch(function () {
       app.innerHTML = '<div class="tq-er">Маълумот юкланмади. Интернетни текширинг.<br><button class="tq-b" id="qy">Қайта уриниш</button></div>';
       document.getElementById('qy').onclick = yukla;
     });
   }
   /* faqat ko'rish sahifasida (korish-shim.js KORISH; 24.12.2026): takror.html#karta=316,397 — shu so'zlar «Матндаги маъноси?» / «Маъноси?» kartasi bilan darhol ochiladi */
-  var KRT = window.KORISH && /^#karta=([\d,]+)$/.exec(location.hash); KRT = KRT ? KRT[1].split(',').map(Number) : null;
+  var KRT = window.KORISH && /^#karta=([\d,y]+)$/.exec(location.hash), KRY = {}; KRT = KRT ? KRT[1].split(',').map(function (x) { var n = +x.replace(/\D/g, ''); if (/^y/.test(x)) KRY[n] = 1; return n; }) : null;   /* «y1867» — 21 kunlik tekshiruv: harflardan yig'ish kartasi (29.12.2026) */
   function qur() {
     var j = [];
     try { j = (JSON.parse(L(KJ) || '{}').j) || []; } catch (e) {}
@@ -685,7 +736,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     AKT = {};                                           /* 22.11.2026: faol darsdagi eski so'z (`ay`) — o'sha yozuv ham «mening so'zlarim»da */
     D.l.forEach(function (r) { if (r.ay && FAOL.indexOf(r.d) > -1) AKT[r.ay] = 1; });
     QAYTA = false;
-    if (KRT) { j = []; D.d.forEach(function (d) { if (FAOL.indexOf(d.n) < 0) FAOL.push(d.n); }); KRT.forEach(function (w, i) { [30, 29, 28].forEach(function (d) { j.push(['w' + w + 'a', Date.now() - d * 864e5 + i, 3, 3000]); }); }); }   /* 7 kunlik tekshiruv — «Маъноси?» */
+    if (KRT) { j = []; D.d.forEach(function (d) { if (FAOL.indexOf(d.n) < 0) FAOL.push(d.n); }); KRT.forEach(function (w, i) { (KRY[w] ? [40, 39, 38, 31] : [30, 29, 28]).forEach(function (d) { j.push(['w' + w + 'a', Date.now() - d * 864e5 + i, 3, 3000]); }); }); }   /* 7 kunlik tekshiruv — «Маъноси?» */
     E = Takror.yarat({ shakl: shaklTuri, lugat: KRT ? D.l.filter(function (r) { return KRT.indexOf(r.id) > -1; }) : D.l, barcha: D.l, mashq: [], darslar: D.d, faol: FAOL, jurnal: j, ustun: [],   /* 26.11.2026: grammatika savollari — dars «Эъроб»ида va «Боб якуни»da (yol.html); bu yerda faqat so'z */ ustunSoz: usz,
       belgi: function (id) { return { a: W.a[id], b: W.b[id] }; } });
     tozala();
@@ -751,7 +802,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     /* 26.11.2026: bitta karta «Бугунги машқ» (23.11 dagi ikki bo'lim — «Ўрганиш» va «Такрор» — birlashdi; navbat() — avval takror,
        keyin o'rganish); tugagach — «Бугунга тамом» + «эртага N та» (tugma yo'q) */
     var et = E.ertaga(t);
-    var ert = et.o + et.t;
+    var ert = et.o + et.t, mt = E.musTak ? E.musTak(t) : { n: 0, j: 0 };
     /* 26.11.2026 (A chizma): sarlavha + «N та сўз», guruhlar chizig'i, har guruh qatori (bo'sh guruh ko'rinmaydi), «Бошлаш» — to'liq kenglikda */
     var gk = ['m', 'g', 'o', 'y'].filter(function (k) { return bg.gr && bg.gr[k]; });
     var karta = bg.jami
@@ -759,6 +810,11 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
         '<i class="mq-gb" aria-hidden="true">' + gk.map(function (k) { return '<u class="' + k + '" style="flex:' + bg.gr[k] + '"></u>'; }).join('') + '</i>' +
         gk.map(function (k) { return '<p class="mq-gr ' + k + '"><i aria-hidden="true"></i>' + GRN[k] + '<b>' + bg.gr[k] + '</b></p>'; }).join('') +
         '<button class="mq-go" id="go">Бошлаш</button></div>'
+      : mt.j ? '<div class="mq-h mq-ho mq-hr"><div class="mq-tm"><div><span>Бугунги машқ</span><b>Бугунга тамом</b></div><em>' + (ert ? 'эртага ' + ert + ' та' : bg.nT ? 'кейингиси ' + bg.nT + ' кундан кейин' : 'эртага йўқ') + '</em></div>' +
+        '<div class="mq-mt"><p class="mq-gr m"><i aria-hidden="true"></i>Мустаҳкамни такрорлаш<b>' + (mt.j - mt.n) + ' / ' + mt.j + '</b></p>' +
+        '<i class="mq-gb" aria-hidden="true"><u class="m" style="width:' + ((mt.j - mt.n) * 100 / mt.j).toFixed(1) + '%"></u></i>' +
+        (mt.n ? '<small>Сўнгги 30 кунда такрорлангани</small><button class="mq-go mq-g2" id="mt">Такрорлаш · ' + Math.min(MUSN, mt.n) + ' та сўз</button>'
+          : '<small>Ҳаммаси такрорланди ✓ ' + mt.nR + ' кундан кейин яна</small>') + '</div></div>'
       : '<div class="mq-h mq-ho"><div><span>Бугунги машқ</span><b>Бугунга тамом</b><em>' + (ert ? 'эртага ' + ert + ' та' : bg.nT ? 'кейингиси ' + bg.nT + ' кундан кейин' : 'эртага йўқ') + '</em></div>' +
         '</div>';
     return '<div class="top mq-top"><div class="mq-t1"><div><small>' + dnom() + '</small><h1 class="mq-h1">Луғат<button class="mq-hi" data-yo aria-label="Қандай ишлатилади — кўрсатма">' +
@@ -958,6 +1014,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
         yoOch(true);
       }, 700);
       var go = document.getElementById('go'); if (go) go.onclick = function () { boshla('b'); };
+      var mtg = document.getElementById('mt'); if (mtg) mtg.onclick = musBoshla;
       if (SINOV) {
         document.getElementById('s1').onclick = function () { LS(KS, String(siljish() + 1)); bosh(); };
         document.getElementById('s0').onclick = function () { if (confirm('Синов натижалари ўчирилсинми?')) { LS(KJ, null); LS(KS, null); LS(KB, null); qur(); bosh(); } };
@@ -985,7 +1042,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       /* turlar (kalima uch qism; olmoshlar — ism) */
       '<div class="lg-ch" role="group" aria-label="Турлар">' + [['', 'Ҳамма тур', ML.length], ['i', 'Исм', TN.i], ['f', 'Феъл', TN.f], ['h', 'Ҳарф', TN.h]].filter(function (f) { return f[2] || !f[0]; }).map(function (f) {
         return '<button data-t="' + f[0] + '" aria-pressed="' + (LT === f[0]) + '">' + f[1] + ' · ' + f[2] + '</button>'; }).join('') + '</div>' +
-      (LF === 'm' ? '<p class="lg-mh">' + BM + '<span>Бу сўзлар энди сўралмайди. Унутганини белгиласангиз, «Бугунги машқ»га қайтади.</span></p>' : '') + '<div id="lr"></div><div class="lg-ts" id="lts" role="status" aria-live="polite" hidden></div>';
+      (LF === 'm' ? '<p class="lg-mh">' + BM + '<span>Кунлик машқда сўралмайди, «Мустаҳкамни такрорлаш»да чиқади. Унутганини белгиласангиз, «Бугунги машқ»га қайтади.</span></p>' : '') + '<div id="lr"></div><div class="lg-ts" id="lts" role="status" aria-live="polite" hidden></div>';
     [].forEach.call(app.querySelectorAll('.lg-ch button'), function (b) {
       b.onclick = function () { var y = window.pageYOffset; LT = b.getAttribute('data-t'); QOT = {}; lugat(); window.scrollTo(0, y); };
     });
@@ -1021,15 +1078,19 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       /* 26.11.2026 (foydalanuvchi: «tugmalar tepada ingichka … alohida», «qil»): tepada tasma — daraja chiziqlari (мустаҳкам — to'q yashil
          uchtasi), Биламан'da yonida kun («бугун» / «эртага» / «N кундан кейин» — avval qator o'ng yuqori burchagida edi), o'ngda ✓ 🔖;
          daraja yozuvi («ўрганяпман» …) ko'rinmaydi — faqat ekran o'quvchi uchun aria-label */
-      return '<div class="lg-r ' + x.st + (x.qy ? ' qy' : '') + '"><div class="lg-tp">' +
+      /* 29.12.2026 (ish/mustahkam-takror; foydalanuvchi: «pastdagi so'zga tegishlimi tepasidagigami bilib bo'lmayapti»): har so'z — alohida karta,
+         avval so'z va ma'nosi, tugmalar (tasma) uning TAGIDA, orada chiziq yo'q (avval tasma tepada, ikki chiziq orasida edi) */
+      return '<div class="lg-r ' + x.st + (x.qy ? ' qy' : '') + '">' +
+        '<button class="lg-w"' + (r.au && lv[r.d] ? ' data-au="' + r.id + '"' : '') + '><span class="lg-a"><b class="ar" lang="ar">' + felQ(r) + shakllar(r) + '</b></span><span class="lg-mn">' + jinsH(mano(r)) + '</span>' +   /* 26.11.2026 (foydalanuvchi): mufradi yonida jami, keyin ma'nosi */
+        '</button>' +
+        '<div class="lg-tp">' +
         '<span class="lg-p d' + (x.st === 'm' ? 4 : x.dr) + '" role="img" aria-label="' + HN[x.st] + '"><i></i><i></i><i></i></span>' +
         '<span class="lg-kd"' + (q >= 0 ? ' aria-label="«Бугунги машқ»да сўралади">' + (q === 0 ? 'бугун' : q === 1 ? 'эртага' : q + ' кундан кейин') : '>') + '</span>' +
         /* 08.12.2026 (foydalanuvchi: o'quvchilar ✓ va 🔖 ni xira ko'rib, sezmay qolyapti): yozuvli rangli tugmalar — ko'k «Биламан», qizil
            «Билмайман», bosilgani ichi to'la; tepadagi «✓ биламан 🔖 билмайман» izoh qatori olib tashlandi */
         (ab ? '<button class="lg-ab" data-id="' + r.id + '" aria-pressed="' + (x.st === 'g' ? 'true' : 'false') + '" aria-label="«Биламан» деб белгилаш">' + AB + '<span>Биламан</span></button>' : '') +
-        '<button class="lg-bm" data-id="' + r.id + '" aria-pressed="' + (x.st === 'b' ? 'true' : 'false') + '" aria-label="«Билмайман» деб белгилаш">' + BM + '<span>Билмайман</span></button></div>' +
-        '<button class="lg-w"' + (r.au && lv[r.d] ? ' data-au="' + r.id + '"' : '') + '><span class="lg-a"><b class="ar" lang="ar">' + felQ(r) + shakllar(r) + '</b></span><span class="lg-mn">' + jinsH(mano(r)) + '</span>' +   /* 26.11.2026 (foydalanuvchi): mufradi yonida jami, keyin ma'nosi */
-        '</button></div>';
+        '<button class="lg-bm" data-id="' + r.id + '" aria-pressed="' + (x.st === 'b' ? 'true' : 'false') + '" aria-label="«Билмайман» деб белгилаш">' + BM + '<span>Билмайман</span></button></div>'
+        + '</div>';
     }
     /* 23.11.2026 (foydalanuvchi: «bilmaydiganlar teparoqda, pastga qarab», «hammasida ham qilaver — qidirish tizimi bor»): ro'yxat darslar
        bo'yicha emas, bilish darajasi bo'yicha — eng zaifi tepada. Guruhlar: Билмаганларим (қийин → билмайман → ўрганяпман 0/3 → 1/3 → 2/3),
@@ -1275,7 +1336,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function bosh() {
     if (document.body.classList.contains('tq-ses')) yubor();
     clearTimeout(tmq); toxta(); cur = null; qD = 0; qT = 0; qW = 0; GRS = {}; mash(0); TAR = []; TK = -1; SAQ = null;
-    var tk = TEK; TEK = null;                          /* belgi tekshiruvi tugadi yoki ✕ — ro'yxatga, o'sha joyiga, natija yozuvi bilan */
+    MUS = null; var tk = TEK; TEK = null;                          /* belgi tekshiruvi tugadi yoki ✕ — ro'yxatga, o'sha joyiga, natija yozuvi bilan */
     document.body.classList.remove('tq-ses');
     if (tk && !(tk.ok + tk.no)) { ['a', 'b', 'k'].forEach(function (x) { if (tk.eski[x]) W[x][tk.id] = tk.eski[x]; else delete W[x][tk.id]; }); wYoz(); qur(); }   /* javobsiz yopildi — belgi qo'yilmaydi */
     if (QAYTA) qur();                                   /* «аниқ биламан» belgisi o'zgargan — kartalar qayta yig'iladi */
@@ -1290,12 +1351,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     clearTimeout(tmq); toxta();
     var x = navbat();
     if (!x) { bosh(); return; }
-    cur = x.k; t0 = Date.now(); KID++;
+    curG = x.gr; cur = x.k; t0 = Date.now(); KID++;
     /* 21.11.2026 (foydalanuvchi qarori, A variant): o'ngdagi son — tashqaridagi «N та» bilan bir xil birlikda: tugagan so'z/savol / jami
        («12 / 39»). Bir so'z bugungi hamma kartasi tugagandagina sanaladi (E.bugun().jami kamayadi); yangi karta endi bir marta so'raladi
        (takror.js learning_steps), shuning uchun har to'g'ri javob odatda bittaga oshiradi. Noto'g'ri javobda son ham, chiziq ham joyida;
        jami o'ssa (kamdan-kam) qT o'sadi — orqaga qaytmaydi. Oldin (13.11) qadamlar sanalardi: yangi karta = 2 qadam («39 та» → ichkarida 66). */
-    var bgx = TEK ? { jami: 1, gr: { b: 1 } } : E.bugun(hozir()), qol = bgx.jami, eski = qW;   /* belgi tekshiruvi — bitta savol */
+    var bgx = TEK ? { jami: 1, gr: { b: 1 } } : MUS ? musSon() : E.bugun(hozir()), qol = bgx.jami, eski = qW;   /* belgi tekshiruvi — bitta savol */
     qD = Math.max(qD, qT - qol);
     if (qD + qol > qT) qT = qD + qol;
     qW = qT ? Math.round(qD * 100 / qT) : 0;
@@ -1323,6 +1384,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     if (qi && qW !== eski) requestAnimationFrame(function () { requestAnimationFrame(function () { qi.style.width = qW + '%'; }); });
     window.scrollTo(0, 0);
   }
+  function musSon() { var b = E.bugun(hozir()), r = MUS.n - MUS.d; return { jami: r + b.jami, gr: { r: r, o: b.gr.o, y: b.gr.y, m: b.gr.m, g: b.gr.g } }; }
   function tugma(h, two) { bar.innerHTML = '<div' + (two ? ' class="two"' : '') + '>' + h + '</div>'; bar.hidden = false; }
   function javob(bildi) {
     if (!cur) return;
@@ -1649,6 +1711,14 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       while (q.scrollWidth > q.clientWidth + 1 && k > 24) { k -= 1; q.style.fontSize = k + 'px'; }
       if (q.scrollWidth > q.clientWidth + 1) q.classList.add('tq-ws');
     });
+    /* «Матндаги маъноси?»: qisqa gap bitta qatorga sig'sa — sig'gan kattaligida (asosiysining 80 foizigacha); sig'masa — shu 80 foizda ikki qator */
+    [].forEach.call(app.querySelectorAll('.tq-mg:not(.g2):not(.g3) .tq-gp'), function (q) {
+      if (!q.clientWidth) return;
+      q.style.fontSize = ''; q.style.whiteSpace = 'nowrap';
+      var k = parseFloat(getComputedStyle(q).fontSize), e = Math.round(k * .8);
+      while (q.scrollWidth > q.clientWidth + 1 && k > e) { k -= 1; q.style.fontSize = k + 'px'; }
+      q.style.whiteSpace = '';
+    });
   }
   var KARNAY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z" fill="currentColor"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>';
   /* 19.11.2026 (foydalanuvchi): kartada so'z kelgan gap — qaysi ma'no so'ralayotgani gapdan bilinadi. Gap — lugat.json `g`
@@ -1712,7 +1782,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var n = cur.n, r = n.r, t = cur.tur;
     var s = gapS(r), fe = !!s && (E.matnda ? E.matnda(n) : r.tur === 'fel');   /* «Матндаги маъноси?» — gapli fe'l va ma'nosi bir nechta harf (24.12.2026; takror.js matnda()) */
     /* 24.12.2026 (foydalanuvchi: «chaqirgan … demayapti-da. Chaqirmoq deyapti»): «Матндаги маъноси?» da fe'l ma'nosi matndagi shaklda («чақирди»),
-       orqa tomonda tagida lug'atdagi «-моқ» shakli kichik kulrang. «Арабчаси?» va «Эшитинг»da — «-моқ» (26.11.2026 dagidek) */
+       orqa tomonda tagida lug'atdagi «-моқ» shakli kichik kulrang. «Эшитинг»da — «-моқ» (26.11.2026 dagidek).
+       29.12.2026 (`ish/karta-gap`; foydalanuvchi, «Мозийсини йиғинг» / «уйғонмоқ» skrinshoti: «Moziysini so'ra deyapti, lekin masdar nega?»): «Арабчаси?» va «… йиғинг»da
+       fe'l ma'nosi — moziy (mz, «уйғонди»): so'raladigani moziy; «-моқ» — javobdan keyin, tagida kichik kulrang. mz bo'lmasa (ruschada tarjimasiz) — avvalgidek uz */
     var ms = t === 'a' && s && Takror.shaklM ? Takror.shaklM(r) : '';
     var sorov = { a: Takror.manosiz(n) ? 'Вазифаси?' : fe ? 'Матндаги маъноси?' : 'Маъноси?', u: 'Арабчаси?', o: 'Эшитинг' }[t];   /* «маъносиз» harf — vazifasi so'raladi (19.11.2026) */
     /* fe'lning harfi (21.11, 23.11.2026): shakllar tagidagi belgi, gapdagi harf va ma'nodagi «..га» bir rangda; «Арабчаси?» savolida — belgisiz */
@@ -1720,24 +1792,28 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + (s.xm ? trAniq(r, s.tr, s.xm, q) : trHtml(r, s.tr, q)) + '</div>' : '';
     /* 26.11.2026 (foydalanuvchi: «fe'lning uch shakli berilgandan keyin -моқ bilan qo'yilishi kerak. Masdar ma'nosi»): fe'l kartasida ma'no — «-моқ»
        (uz; ruschada — infinitiv), 18.11 dagi o'tgan zamon (mz) o'rniga; gap tarjimasidagi belgi mz bo'yicha qoladi */
-    var so = sozQator(r, 0, t === 'a' && s ? r.fs : null) + silaB(p), ma = ms ? manolar(n, q, true, ms) + '<div class="tq-lm">' + manolar(n, 0, true) + '</div>' : manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;
+    var so = sozQator(r, 0, t === 'a' && s ? r.fs : null) + silaB(p), mzk = t === 'u' && r.tur === 'fel' && !!r.mz, ma = ms || mzk ? manolar(n, q, !mzk, ms) + '<div class="tq-lm">' + manolar(n, 0, true) + '</div>' : manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;
     if (t === 'o') { pA = ''; pB = gA + gB; sA = '<button class="tq-pl" id="pl" aria-label="Тинглаш">▶</button>'; sB = so + '<div class="tq-sx" aria-hidden="true"></div>' + ma; }
     else { pA = gA; pB = gB || (t === 'a' ? gA : ''); sA = so; sB = ma; }   /* qo'shimcha misol yo'q — gap bitta (21.11, 23.11.2026) */
     var pan = s ? '<div class="tq-gx' + (s.a.length > 140 ? ' tq-gu' : '') + (pA ? '' : ' tq-a0') + (pB ? '' : ' tq-b0') + '">' + qat(pA, pB) +
-      '<div class="tq-gd">' + (r.g.d || r.d) + '-дарс</div></div>' : '';   /* uzun gap (.tq-gu) — kichikroq harf, so'z birinchi ekranda qolsin */
+      (t === 'a' && fe ? '' : '<div class="tq-gd">' + (r.g.d || r.d) + '-дарс</div>') + '</div>' : '';   /* uzun gap (.tq-gu) — kichikroq harf, so'z birinchi ekranda qolsin */
     /* tinglash: ochilganda o'zi o'qiladi («Эшитинг»da — yo'q, eshitib bo'lingan); qayta eshitish — burchakdagi tugma (joyi boshidanoq turadi) */
     var sp = n.au ? '<button class="tq-au" id="sp" aria-label="Қайта эшитиш" hidden>' + KARNAY + '</button>' : '';
     var yon = t === 'u' ? 'b' : 'a';                    /* old tomon */
+    /* mg — «Матндаги маъноси?» (29.12.2026, foydalanuvchi: «matndagi ma'no, lekin fe'l shakllari katta ko'rsatilib turibdi»): so'ralayotgani gapda — gap tepada va katta,
+       shakllar tagida kichik. yx — «Арабчаси?» kartasidagi gap tarjimasida fe'l o'tgan zamonda emas (sh: m, g, r dan boshqa): yashil belgi javobgacha yo'q, aks holda
+       o'quvchi moziy o'rniga gapdagi shaklni yig'adi («уйғонасан» → تَسْتَيْقِظُ) */
+    var mg = t === 'a' && fe, yx = mzk && !/^-?p?[mgr]/.test(r.sh || '');
     var sl = '<div class="tq-sl">' + qat(sA, sB) + '</div>';
     var kartaH = function (kv) {
-      return '<section class="tq-c tq-k tq-kt' + (kv ? ' tq-kv' : '') + ' tq-t' + t + ' tq-s' + yon + '" id="kk"><div class="tq-l"><span class="tq-q">' + sorov + '</span>' +
-        (x.yangi ? '<em>янги</em>' : x.qayta ? '<em class="qy">қайта</em>' : '') + sp + '</div><div class="tq-f">' + sl + pan + '</div><div class="tq-ay">' + AYL + '</div></section>';
+      return '<section class="tq-c tq-k tq-kt' + (kv ? ' tq-kv' : '') + ' tq-t' + t + ' tq-s' + yon + (mg ? ' tq-mg' + (s.a.length > 110 ? ' g3' : s.a.length > 60 ? ' g2' : '') : '') + (yx ? ' tq-yx' : '') + '" id="kk"><div class="tq-l"><span class="tq-q">' + sorov + '</span>' +
+        (x.yangi ? '<em>янги</em>' : x.qayta ? '<em class="qy">қайта</em>' : '') + sp + '</div><div class="tq-f">' + (mg ? pan + sl + '<div class="tq-gd">' + (r.g.d || r.d) + '-дарс</div>' : sl + pan) + '</div><div class="tq-ay">' + AYL + '</div></section>';
     };   /* «қайта» (08.12.2026) — bugun xato topilgan so'z yana so'ralyapti: bu javob takror, kun hisobiga va ballga kirmaydi (takror.js SOZ.qattiq) */
     /* 08.12.2026: javob — variant tanlash (sozV, pastda). Ikkala «Биламан» tekshiruvida (7 va 21 kunlik) 6 variant, ўрганяпманda 4.
        «Мустаҳкамга чиқади» (21 kun) «Арабчаси?» — variantsiz: harflardan yig'ish (sozY, pastda; takror.js karta() izohi) */
-    var Y = x.gr === 'm' && t === 'u' && E.yigish ? E.yigish(cur) : null;
+    var Y = (x.gr === 'm' || x.gr === 'r') && t === 'u' && E.yigish ? E.yigish(cur) : null;
     if (Y) { sorov = r.tur === 'fel' ? 'Мозийсини йиғинг' : 'Арабчасини йиғинг'; sozY(bosh_, kartaH(true), Y, yon, n, t); return; }
-    var V = x.V || (E.variant ? E.variant(cur, x.gr === 'm' || x.gr === 'g' ? 6 : 4) : null);   /* x.V — belgi tekshiruvida tayyor (E.tekshir, 6 variant) */   /* E.variant yo'q — telefonda takror.js ning eski nusxasi qolgan (sw.js fayllarni alohida yangilaydi) */
+    var V = x.V || (E.variant ? E.variant(cur, x.gr === 'm' || x.gr === 'g' || x.gr === 'r' ? 6 : 4) : null);   /* x.V — belgi tekshiruvida tayyor (E.tekshir, 6 variant) */   /* E.variant yo'q — telefonda takror.js ning eski nusxasi qolgan (sw.js fayllarni alohida yangilaydi) */
     if (V) { sozV(bosh_, kartaH(true), V, yon, n, t); return; }
     app.innerHTML = bosh_ + kartaH(false);              /* variant topilmasa (butun lug'at bilan bo'lmaydi) yoki takror.js eski bo'lsa — avvalgidek o'zini baholash */
     tugma('<button class="tq-b tq-b1" id="ko">Кўрсатиш</button>');

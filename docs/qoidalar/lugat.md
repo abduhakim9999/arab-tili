@@ -42,7 +42,7 @@ Ko'plik to'liq yoziladi (kitobdagi «..ُونَ» kengaytiriladi).
 
 ## 3. Ma'no
 - **Matndagi ma'no** birinchi turadi va katta yoziladi (qaysi ma'no «matndagi» — 3b algoritmi). Katta lug'atlardagi boshqa muhim ma'nolar (`y`) uning tagida kichik va kulrang bo'ladi. Ma'no bittadan ko'p bo'lsa, raqamlanadi.
-- Ot `ال`siz, fe'l «-моқ» bilan yoziladi. Takror kartasida — gapdagi shaklda (4b); gapsiz testda moziy («-ди», `lugat-moziy.json`).
+- Ot `ال`siz, fe'l «-моқ» bilan yoziladi. Takror kartasida: «Матндаги маъноси?» — gapdagi shaklda; «Арабчаси?» va «Мозийсини йиғинг» — moziyda («-ди», `lugat-moziy.json`) (4b).
 - Jar harfi bo'lsa, ma'no boshida uning o'zbekcha jufti turadi: «(...га)», «(...да)», «(...дан)», «(...ҳақида)», «(...учун)», «(...билан)».
   - Jar harfi o'zbekchada «-ни» bo'lib tushsa, «(...ни)» yoziladi: حَافَظَ عَلَى → «(...ни) сақламоқ».
   - Jar harfisiz fe'lda oddiy «-ни» va «-га» yozilmaydi.
@@ -140,7 +140,13 @@ Foydalanuvchi, 73-dars دَعَا va 74-dars عَنْ kartalari skrinshoti: «Ne
 3. Tepadagi qatorda gapdagi shakl **yashil** (moziy / muzore' / masdar; gapda amr bo'lsa — amr ham qatorga qo'shiladi).
 4. Fe'l ishlayotgan harf **sariq** — fe'l tagida, arabcha gapda va tarjimada («пархез**га**»). Gapda harf bo'lmasa — faqat fe'l tagida.
 5. Javobdan keyin tagida lug'atdagi «-моқ» shakli kichik kulrang.
-6. Lug'at («Луғат» yorlig'i, «Барча сўзлар»), «Арабчаси?» va «Эшитинг»da «-моқ» o'zgarmaydi. Ruschada ma'no — infinitiv, savol «Значение?»; yashil shakl — bor.
+6. **Gap — tepada va katta, fe'l shakllari — tagida kichik kulrang** (29.12.2026; foydalanuvchi, 13-dars ذَهَبَ kartasi skrinshoti: «Ba'zi joyda matndagi ma'no, lekin fe'l shakllari katta ko'rsatilib turibdi» → maket → «Hammasini to'g'irla»; 26.11.2026 dagi «tepada so'zning o'zi» tartibi bu kartada bekor). Savol gapdagi shaklni so'raydi (تَذْهَبُ — «борасан»), tepadagi katta يَذْهَبُ esa «у боради» edi. Gapdagi zamoni shakllar qatorida yashil bo'lib qoladi (fonsiz). Harf kartasida ham gap tepada. «Маъноси?» kartasida (gapsiz fe'l, ism) — so'zning o'zi katta, avvalgidek.
+7. Lug'at («Луғат» yorlig'i, «Барча сўзлар») va «Эшитинг»da «-моқ» o'zgarmaydi. Ruschada bu kartada ma'no — infinitiv, savol «Значение?», tartib avvalgidek; yashil shakl — bor.
+
+**«Арабчаси?» va «Мозийсини йиғинг»** (29.12.2026; foydalanuvchi, 13-dars اِسْتَيْقَظَ kartasi skrinshoti: «Moziysini so'ra deyapti, lekin masdar nega?» → maket → «Hammasini to'g'irla»; 24.12.2026 dagi «-моқ» o'rniga):
+1. Fe'l ma'nosi — **moziyda** («уйғонди»): so'raladigani ham, variantlar ham moziy. Matni — `lugat-moziy.json` (`mz`), har fe'lda bo'lishi shart (`variant_tekshir.js` 9-band). Ruschada ham o'tgan zamon.
+2. Gap tarjimasida fe'l o'tgan zamonda bo'lmasa («Қачон уйғонасан?») — yashil belgi faqat javobdan keyin: aks holda o'quvchi gapdagi shaklni yig'adi. Gapning o'zi turadi — ma'nosi yaqin fe'llarni («келтирди») shu ajratadi.
+3. «-моқ» shakli — javobdan keyin, tagida kichik kulrang.
 
 **Tarjima javobni yashirmasin:** javobdan keyin ko'rinadigan gap tarjimasida javobning o'zi turmasa (سَهْلاً «текис жой» — tarjimada «Хуш келибсиз») — `karta-gap.json` ga so'zma-so'zroq tarjima (4a). 24.12.2026 da 1140 dan ortiq karta (fe'l, ism, harf) shu bo'yicha ko'rib chiqildi, 24 tasi tuzatildi.
 

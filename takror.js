@@ -40,6 +40,7 @@
                       // kuni uning hamma yangi so'zi «Машқ»ga tushadi; avvalgi 10 / 15 / 20 va «Яна N та сўз» olib tashlandi)
     bildi: 3,         // «биламан»: turli kunlarda ketma-ket shuncha to'g'ri javob
     kutish: 7,        // «биламан»dan keyin «Такрор»da 1-tekshiruvgacha kun
+    mtak: 30,         // «Мустаҳкамни такрорлаш»: oxirgi javobdan shuncha kun o'tgach so'z yana navbatda (ixtiyoriy mashq)
     kutish2: 21,      // 1-tekshiruvdan keyin 2-tekshiruvgacha kun (to'g'ri → «мустаҳкам»)
     qattiq: 1797188400000   // 14.12.2026 00:00 (Toshkent, dushanba) — shu vaqtdan: xato qilingan kuni qayta topilgan javob o'sha kunga sanalmaydi (pastda birlik())
   };
@@ -60,37 +61,39 @@
      oz — 1: «биламан» o'quvchining o'z belgisidan («Биламан» tugmasi), hali birorta tekshiruvdan o'tmagan (08.12.2026: «Билган» reytingiga
      kirmaydi — tasdiq() pastda; 1-tekshiruvdan o'tsa, javoblar bilan topilsa yoki belgi tekshiruvida («w…b», tepada) to'g'ri topsa — 0);
      m1 — birinchi marta «мустаҳкам» bo'lgan javob vaqti, o1 — o'z belgisi 1-tekshiruvda birinchi tasdiqlangan vaqt (keyingi xatodan o'zgarmaydi — ball uchun);
+     mm — «мустаҳкам»ga har chiqqan vaqti (unutib, qayta chiqqani ham), mt — mustahkam bo'lgandan keyingi to'g'ri takrorlar soni;
+     b1 — javoblari bilan (3 kun) birinchi marta «биламан»ga chiqqan vaqt; tekshiruvda yiqilib 2/3 dan qaytgani (tus) — chiqish emas (29.12.2026, ball uchun);
      xk — oxirgi xato javob kuni (belgi tekshiruvi shu kuni sanalmaydi). */
   function birlik(evs, a, b, kun, cfg) {
     cfg = cfg || SOZ;
-    var x = { st: 'o', d: 0, k: null, g: 0, h: 0, m: 0, m1: 0, o1: 0, oz: 0, xk: null, ok: 0, no: 0, n: 0, t0: 0, lt: 0, lb: 0, bl: false };
+    var x = { st: 'o', d: 0, k: null, g: 0, h: 0, m: 0, m1: 0, mm: [], mt: 0, b1: 0, tus: 0, o1: 0, oz: 0, xk: null, ok: 0, no: 0, n: 0, t0: 0, lt: 0, lb: 0, bl: false };
     var e = (evs || []).slice(), i;
     if (b) e.push([null, +b || 1, 'B']);
     if (a) e.push([null, +a || 1, 'A']);
     e.sort(function (p, q) { return p[1] - q[1]; });
     for (i = 0; i < e.length; i++) {
       var t = e[i][1], v = e[i][2];
-      if (v === 'B') { x.d = 0; x.k = null; x.g = 0; x.h = 0; x.m = 0; x.oz = 0; x.bl = true; continue; }
+      if (v === 'B') { x.tus = 0; x.d = 0; x.k = null; x.g = 0; x.h = 0; x.m = 0; x.oz = 0; x.bl = true; continue; }
       if (v === 'A') { if (!x.g && !x.m) { x.g = t; x.h = 0; x.oz = 1; x.bl = false; } continue; }
       x.n++; if (!x.t0) x.t0 = t; x.lt = t; x.lb = v;
       if (v === 1) {
         x.no++; x.xk = kun(t);
-        if (x.g || x.m) { x.d = cfg.bildi - 1; x.k = kun(t); x.g = 0; x.h = 0; x.m = 0; x.oz = 0; }   // биламан/мустаҳкам → ўрганяпман 2/3
-        else { x.d = 0; x.k = t >= (cfg.qattiq || Infinity) ? kun(t) : null; }              // ўрганяпман → 0/3 (belgi bo'lsa — билмайман); qattiq dan: shu kun sanalmaydi
+        if (x.g || x.m) { x.tus = 1; x.d = cfg.bildi - 1; x.k = kun(t); x.g = 0; x.h = 0; x.m = 0; x.oz = 0; }   // биламан/мустаҳкам → ўрганяпман 2/3
+        else { x.tus = 0; x.d = 0; x.k = t >= (cfg.qattiq || Infinity) ? kun(t) : null; }              // ўрганяпман → 0/3 (belgi bo'lsa — билмайман); qattiq dan: shu kun sanalmaydi
         continue;
       }
       x.ok++; x.bl = false;
-      if (x.m) continue;
+      if (x.m) { x.mt++; continue; }   /* mt — mustahkam bo'lgandan keyingi to'g'ri takrorlar soni (karta turi navbati uchun) */
       if (x.g) {
         if (!x.h) {
           if (kun(t) >= kun(x.g) + cfg.kutish) { if (e.some(function (q) { return q[2] === 'A' && q[1] === x.g; }) && !x.o1) x.o1 = t; x.h = t; x.oz = 0; }
           else if (x.oz && /[ab]$/.test(e[i][0] || '') && kun(t) !== x.xk) x.oz = 0;   /* belgi tekshiruvi (b — ✓ bosilganda, a — «Бугунги машқ»da; 28.12.2026) — «Билган»ga darhol */
         }
-        else if (kun(t) >= kun(x.h) + cfg.kutish2) { x.m = t; if (!x.m1) x.m1 = t; }
+        else if (kun(t) >= kun(x.h) + cfg.kutish2) { x.m = t; x.mt = 0; x.mm.push(t); if (!x.m1) x.m1 = t; }   /* mm — «мустаҳкам»ga har chiqqan vaqti (qayta chiqqani ham — ball uchun) */
         continue;
       }
       var dk = kun(t); if (dk !== x.k) { x.k = dk; x.d++; }
-      if (x.d >= cfg.bildi) { x.g = t; x.h = 0; x.oz = 0; }
+      if (x.d >= cfg.bildi) { x.g = t; x.h = 0; x.oz = 0; if (!x.b1 && !x.tus) x.b1 = t; }
     }
     x.st = x.m ? 'm' : x.g ? 'g' : x.bl && !x.d ? 'b' : 'o';
     return x;
@@ -475,7 +478,7 @@ function yarat(o) {
        bugun xato topilgani — oxirida yana), yangilari — hammasi, chegarasiz (26.11.2026; avval «Йўл»/belgi xatolari — u). «Такрор»: биламан
        bo'lganiga KUTISH kun (1-tekshiruv) yoki 1-tekshiruvga KUTISH2 kun (2-tekshiruv) to'lganlari. Мустаҳкам — hech qayerda. */
     function holat(t) {
-      var bug = kun(t), L1 = [], L2 = [], YW = [], YQ = [], T = [], yW = 0, yQ = 0, nT = 0;
+      var bug = kun(t), L1 = [], L2 = [], YW = [], YQ = [], T = [], R = [], mJ = 0, nR = 0, yW = 0, yQ = 0, nT = 0;
       UL.forEach(function (u) {
         var x = hol(u.nk); u.x = x;
         /* bugun birinchi marta so'ralgan = bugungi yangi (savol chegarasi va «2 so'zga 1 savol» uchun). 26.11.2026: «Биламан» deb oldin belgilangan so'z (7 kunlik
@@ -483,21 +486,26 @@ function yarat(o) {
         var bA = u.w ? bel(u.nk.slice(1)) : null;
         u.yb = !!(x.t0 && kun(x.t0) === bug && !(bA && bA.a && +bA.a < x.t0));   /* bugungi yangi — «Янги сўзлар» guruhida qoladi (guruhi()) */
         if (u.yb) { if (u.w) yW++; else yQ++; }
-        if (x.st === 'm') return;
+        if (x.st === 'm') {                                  /* «Мустаҳкамни такрорлаш» navbati: oxirgi javobidan mtak kun o'tganlari */
+          if (!u.w || u.n.q) return;
+          mJ++; var qr = kun(x.lt) + soz.mtak - bug;
+          if (qr <= 0) R.push(u); else if (!nR || qr < nR) nR = qr;
+          return;
+        }
         if (x.st === 'g') { var q = muddat(x, kun, soz) - bug; if (q <= 0) T.push(u); else if (!nT || q < nT) nT = q; return; }
         if (!x.n) { (u.w ? YW : YQ).push(u); return; }
         if (kun(x.lt) < bug) L1.push(u);
         else if (x.lb === 1) L2.push(u);                    // bugun xato topilgan — navbat oxirida yana
       });
       var vq = function (a, b) { return a.x.lt - b.x.lt; };
-      L1.sort(vq); L2.sort(vq);
+      L1.sort(vq); L2.sort(vq); R.sort(vq);   /* R — eng uzoq so'ralmagani birinchi */
       /* 26.11.2026 (foydalanuvchi: «birinchi … mustahkamga chiqadigan so'zlar, keyin bilaman, oxiri o'rganyapman»): 2-tekshiruv (x.h —
          to'g'ri topilsa мустаҳкам) 1-tekshiruvdan (7 kunlik) oldin */
       T.sort(function (a, b) { return (b.x.h ? 1 : 0) - (a.x.h ? 1 : 0) || muddat(a.x, kun, soz) - muddat(b.x, kun, soz) || a.x.g - b.x.g; });
       YW.sort(function (a, b) { return b.u - a.u; }); YQ.sort(function (a, b) { return b.u - a.u; });   // xatolar birinchi (sort barqaror)
       /* yangi so'zlarga kunlik chegara yo'q (26.11.2026): darsi o'tilganlarning hammasi bugun — eng oxirida (L1 → YW → L2) */
       YQ = YQ.slice(0, Math.max(0, soz.yangiQ - yQ));
-      return { bug: bug, L1: L1, L2: L2, YW: YW, YQ: YQ, T: T, yW: yW, yQ: yQ, nT: nT };   /* nT — keyingi «Такрор»gacha kun (0 — «биламан» so'z yo'q) */
+      return { bug: bug, L1: L1, L2: L2, YW: YW, YQ: YQ, T: T, yW: yW, yQ: yQ, nT: nT, R: R, mJ: mJ, nR: nR };   /* nT — keyingi «Такрор»gacha kun (0 — «биламан» so'z yo'q) */
     }
 
     /* birlikning bugungi kartasi: «Ўрганиш»da kun sayin almashadi (arabcha → ma'no, ma'no → arabcha, ovoz, shakl — borlari);
@@ -514,6 +522,7 @@ function yarat(o) {
        Jurnal va karta raqamlari o'zgarmadi (yig'ish ham — w‹id›u). O'zi «Биламан» bosgan so'z ham shu bilan ikkala yo'nalishdan o'tadi. */
     function karta(u, rej) {
       if (!u.w) return u.k.q;
+      if (rej === 'r') return u.x.mt % 2 ? (u.k.u || u.k.o || u.k.a) : u.k.a;   /* mustahkam takrori: bir gal «Маъноси?» (gapi bilan), keyingi gal «Арабчаси?» (harflardan) */
       if (rej === 't') return u.x.h ? (u.k.u || u.k.o || u.k.a) : u.k.a;
       var bor = ['a', 'o', 'u', 's'].filter(function (t) { return u.k[t]; });
       return u.k[bor[Math.min(u.x.d, bor.length - 1)]];   /* qiyini oxirida va undan keyin ham: kartasi ikkita (a, u) so'zda 3-kun ham «Арабчаси?»;
@@ -525,7 +534,8 @@ function yarat(o) {
     function navbatO(h) { return h.L1.concat(h.YW, h.YQ, h.L2); }
     function keyingi(t, rej) {
       var h = holat(t), oxirgi = J.length ? bKalit(J[J.length - 1][0]) : null, x = null;
-      if (rej === 't') x = tanla(h.T, oxirgi) || h.T[0];
+      if (rej === 'r') x = h.R[0];
+      else if (rej === 't') x = tanla(h.T, oxirgi) || h.T[0];
       else {
         x = tanla(h.L1, oxirgi);
         if (!x) {                                           // yangilar: ikki so'zdan keyin bitta mashq savoli
@@ -535,8 +545,8 @@ function yarat(o) {
         if (!x) x = tanla(h.L2, oxirgi) || h.L2[0];
       }
       if (!x) return null;
-      var o2 = rej === 't' ? h.T : navbatO(h);
-      return { k: karta(x, rej), u: x, yangi: !x.x.n && rej !== 't', qayta: !!(x.x.n && x.x.lb === 1 && kun(x.x.lt) === h.bug), qoldi: o2.length, gr: guruhi(x, rej) };   /* qayta — bugun xato topilgan so'z yana so'ralyapti (08.12.2026: kartada «қайта» yorlig'i) */   /* «янги» belgisi — «Биламан» tekshiruvida emas (26.11.2026) */
+      var o2 = rej === 'r' ? h.R : rej === 't' ? h.T : navbatO(h);
+      return { k: karta(x, rej), u: x, yangi: !x.x.n && rej !== 't' && rej !== 'r', qayta: !!(x.x.n && x.x.lb === 1 && kun(x.x.lt) === h.bug), qoldi: o2.length, gr: guruhi(x, rej) };   /* qayta — bugun xato topilgan so'z yana so'ralyapti (08.12.2026: kartada «қайта» yorlig'i) */   /* «янги» belgisi — «Биламан» tekshiruvida emas (26.11.2026) */
     }
 
     /* «N та» — birliklar: so'zlar va savollar soni */
@@ -546,7 +556,7 @@ function yarat(o) {
     /* 26.11.2026 (foydalanuvchi skrinshoti: tepada «5 / 20», guruhda «8 / 20»): bugun birinchi ko'rilgan so'z «Билмадим»dan keyin ham (L2 —
        oxirida yana) «Янги сўзлар»da qoladi — guruh sanog'i ham tepadagidek faqat tugagan so'zni sanaydi (avval xato topilgani 'o'ga o'tib,
        «Янги»dan bajarilgandek chiqib ketardi) */
-    function guruhi(u, rej) { return rej === 't' ? (u.x.h ? 'm' : 'g') : u.x.n && !u.yb ? 'o' : 'y'; }
+    function guruhi(u, rej) { return rej === 'r' ? 'r' : rej === 't' ? (u.x.h ? 'm' : 'g') : u.x.n && !u.yb ? 'o' : 'y'; }
     function bugun(t) {
       var h = holat(t), o_ = sanoq(navbatO(h)), t_ = sanoq(h.T), gr = { m: 0, g: 0, o: h.L1.length, y: h.YW.length + h.YQ.length };
       h.L2.forEach(function (u) { gr[u.yb ? 'y' : 'o']++; });
@@ -716,6 +726,8 @@ function yarat(o) {
       matnda: matnda,
       kartalar: K, jurnal: J, sozlama: soz,
       javob: function (id, bildi, ms, t) { var e = [id, t, bildi ? 3 : 1, Math.max(0, Math.min(60000, Math.round(ms || 0)))]; qosh(e); return e; },
+      /* «Мустаҳкамни такрорлаш»: n — navbatdagi so'zlar, j — jami mustahkam, nR — keyingisigacha kun */
+      musTak: function (t) { var h = holat(t); return { n: h.R.length, j: h.mJ, nR: h.nR }; },
       keyingi: keyingi, bugun: bugun, ertaga: ertaga, hisob: hisob, variant: variant,
       /* belgi tekshiruvi kartasi (08.12.2026; tepada): o'zi belgilagan, hali tekshirilmagan (oz), bugun xato qilinmagan so'z — «Биламан текшируви»
          (7 kunlik) kartasi — karta(u, 't'), 6 variant; bo'lmasa (kartasi yoki varianti yo'q) — null (belgi avvalgidek 7 kunlik tekshiruvni kutadi) */
@@ -782,11 +794,16 @@ function yarat(o) {
      o'tgan haftadagi kunlik o'rtachaning 70 foizi (300…1000), mukofot — maqsadning yarmi. OLV gacha bo'lgan kunlar eski qoidada qoladi
      (yongan olov o'chmaydi) — shuning uchun OLV doim JOYLANADIGAN kunning ertasi bo'lsin (src/build/ball_tekshir.js tekshiradi).
      Yozuvlar takror jurnalida (takror-j; baza.js bilan serverga — birlashtirish, tozalash, ruscha profil avvalgidek). */
+  /* 04.01.2027 DARAJA BALI BIR XIL (29.12.2026, ish/mustahkam-takror; foydalanuvchi: «Mustahkamda ko'p beryapti, ba'zilar oshib ketyapti … darajasi
+     oshganga alohida bir xil ball bo'lsa» → maket → «yaxshilab o'ylab qilaver»): DAR dan — «биламан»ga birinchi marta javoblari bilan chiqsa (b1) va
+     «мустаҳкам»ga har chiqqanda (mm — unutib qayta chiqqani ham) DARB (50); o'zi belgilagan so'z tekshiruvdan o'tsa — faqat javob bali (B). DAR gacha —
+     yuqoridagi TENG qoidasi (100 / 50). Mustahkam so'z takrorida (rejim 'r') daraja o'zgarmaydi — B. Tekshiruv — src/build/ball_tekshir.js */
   var REY = { TZ: 5 * 3600000, KUN_MAX: 200, TEZ: 700, BILDI: 3, YANGI: 5,
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
     QAT: SOZ.qattiq,                                       /* 14.12.2026 00:00 (Toshkent) — «Машқ» kartasida ham kunning birinchi javobi hal qiladi (yuqorida SOZ.qattiq izohi) */
     B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, SER: 200, SER_J: 100, SER_JG: 1798398000000, SER_B: 50,
     OLV: 1798484400000, OLV_H: 1799002800000, OLV_K: 0.7, OLV_MIN: 300, OLV_MAX: 1000,   /* kunlik olov maqsadi — o'quvchining o'tgan haftadagi o'rtachasidan (olovM()); OLV — boshlanish kuni (birinchi haftada hammaga OLV_MIN), OLV_H — shaxsiy maqsadli birinchi dushanba (04.01.2027) */
+    DAR: 1799002800000, DARB: 50,   /* 04.01.2027 00:00 (dushanba) dan: daraja oshsa — bir xil 50: «Биламан»ga birinchi marta, «Мустаҳкам»ga har chiqqanda; o'zi belgilagan so'z tekshiruvdan o'tsa — faqat javob bali */
     TENG: 1798398000000, MUS: 100, BOB2: 1000, KITOB2: 5000 };                       /* 28.12.2026 00:00 (Toshkent, dushanba) dan: takror savol ham B (10); so'z birinchi marta «мустаҳкам» — MUS; o'zi «Биламан» deb belgilagan so'z 7 kunlik tekshiruvdan o'tsa — BILAN */
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
@@ -825,8 +842,10 @@ function yarat(o) {
       otg = opt && opt.otgan, yak = opt && opt.yak, dan = boshi(opt), sz = (opt && opt.soz) || {}, EV = guruhla(j), Q = {};
     for (var u in EV) if (u.charAt(0) === 'w') {           /* so'zning birinchi «мустаҳкам» (m1) va o'z belgisi tasdiqlangan (o1) javobi */
       var bz = birlik(EV[u], (sz.a || {})[u.slice(1)], (sz.b || {})[u.slice(1)], tkun);
-      if (bz.o1 >= REY.TENG) Q[u + '|' + bz.o1] = 'o';
-      if (bz.m1 >= REY.TENG) Q[u + '|' + bz.m1] = 'm';
+      if (bz.o1 >= REY.TENG && bz.o1 < REY.DAR) Q[u + '|' + bz.o1] = 'o';
+      if (bz.m1 >= REY.TENG && bz.m1 < REY.DAR) Q[u + '|' + bz.m1] = 'm';
+      if (bz.b1 >= REY.DAR) Q[u + '|' + bz.b1] = 'G';
+      bz.mm.forEach(function (v) { if (v >= REY.DAR) Q[u + '|' + v] = 'M'; });
     }
     j.forEach(function (e) {
       var k = e[0], t = e[1], d = tkun(t), b = 0, eb = 0, ab = 0, dq = 0, tr = 'm', m = /^w(\d+)[auos]$/.exec(k);
@@ -834,10 +853,12 @@ function yarat(o) {
       if (m) {
         var x = W[m[1]] = W[m[1]] || { d: 0, k: null, bor: false };
         if (e[2] === 1) { x.d = 0; x.k = t >= REY.QAT ? d : null; }   /* QAT dan: xato qilingan kuni qayta topilgani kun sanalmaydi (birlik() kabi) */
-        else { if (d !== x.k) { x.k = d; x.d++; } if (x.d >= REY.BILDI && !x.bor) { x.bor = true; b += REY.BILAN; } }
+        else { if (d !== x.k) { x.k = d; x.d++; } if (x.d >= REY.BILDI && !x.bor && t < REY.DAR) { x.bor = true; b += REY.BILAN; } }
         var qz = Q['w' + m[1] + '|' + t];
         if (qz === 'o' && !x.bor) { x.bor = true; b += REY.BILAN; }
         if (qz === 'm') b += REY.MUS;
+        if (qz === 'M') b += REY.DARB;                     /* DAR dan: daraja oshsa bir xil ball */
+        if (qz === 'G' && !x.bor) { x.bor = true; b += REY.DARB; }
       }
       var k2 = k.slice(0, 2);
       if (k2 === 'xo') {                                    /* dars birinchi marta o'tildi */

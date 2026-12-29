@@ -178,3 +178,7 @@ javobdan 100 yo'q	19-mashq-reyting «Kunlik olov»: tinglash bilan ham yonadi, �
 «Биринчи уринишда: 	23-savollar «Natija oynasi»: birinchi urinish ekranda ko'rsatilmaydi (29.12.2026)
 «Машқ»га тушди kart	15-yol-soz-bazasi: so'zlar xabari — darsning natija oynasida (29.12.2026)
 Машққа тушди	15-yol-soz-bazasi: so'zlar xabari — darsning natija oynasida (29.12.2026)
+re:«Арабчаси\?» va «Эшитинг»da (— )?«-моқ»	lugat.md 4b: «Арабчаси?» va «Мозийсини йиғинг»da fe'l ma'nosi moziyda (29.12.2026)
+Бу сўзлар энди сўралмайди	14-takror-malumot «Мустаҳкамни такрорлаш»: mustahkam so'z ixtiyoriy mashqda 30 kunda bir so'raladi (29.12.2026)
+re:мустаҳкам\*?\*? \(boshqa hech qayerda so'ralmaydi	14-takror-malumot «Мустаҳкамни такрорлаш» (29.12.2026)
+tepada ingichka tasma `.lg-tp`	14-takror-malumot «Барча сўзлар»: tugmalar so'z tagida, har so'z alohida karta (29.12.2026)

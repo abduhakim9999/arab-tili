@@ -482,6 +482,7 @@
     ['#ysm.on', function (e) { if (window.yClose) yClose(); else e.classList.remove('on'); }],          /* sarf.html: shakl qanday yasalgani oynasi (03.12.2026) — jadval oynasidan oldin yopiladi */
     ['html:not(.kd) #sh.on', function (e) { e.classList.remove('on'); }],                                 /* dars: so'z / izoh oynasi (kompyuterda — panel, oyna emas: html.kd) */
     ['#tp.on', function (e) { var b = e.querySelector('.bk'); if (b) b.click(); }],                       /* sarf.html: tur oynasi (sarfi sag'ir; 02.12.2026) — jadval oynasi (#sh.on) undan oldin yopiladi */
+    ['#app.mq', function () { if (window.qchiq) qchiq(); }],                                              /* sarf.html: bob mashqi to'liq ekranda (29.12.2026) — ustidagi oynalar (#ysm, #sh, #tp) undan oldin yopiladi */
     ['#yp', ESC],                                                                                         /* yol.html: dars, imtihon, kitob oynasi */
     ['#bd.on', ESC],                                                                                      /* yol.html: boblar ro'yxati */
     ['.hpop.on', function (e) { e.classList.remove('on'); var q = document.querySelector('.dh .q'); if (q) q.classList.remove('on'); }],

@@ -8,6 +8,7 @@ Oxirgi joylash: v433 · 29.12.2026 12:13 · tayyor 6c8ab9659ad36066823c29cd4e31f
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
+| karta-gap | ishda | 29.12.2026 18:40 | Takror kartalari: «Матндаги маъноси?» — gap katta, fe'l shakllari kichik; «Мозийсини йиғинг» / «Арабчаси?» — ma'no moziyda | takror.html, docs/ | ochish: takror.html#karta=1880,1867 |
 | natija-oynasi | joylandi v433 | 29.12.2026 12:13 | Dars «Эъроб» natija oynasi: bitta qolip, katta tugmalar, so'zlar qatori; bosh sahifadagi «Луғатга тушди» oynasi olib tashlanadi | savol.js, shell.js, yol.html | ochish: 9.html#t3 |
 | xato-joyi | joylandi v433 | 29.12.2026 12:13 | Natijadagi xato bosilsa — darsning o'sha joyi shu oynaning o'zida ochiladi (dars «Эъроб»i, «Боб якуни», «Китоб якуни», «Хатолар устида ишлаш») | tg.js, yol.html, savol.js | ochish: 9.html#t3 |
 | yoriqnoma-natija | joylandi v433 | 29.12.2026 12:13 | «Эъроб» yo'riqnomasi: natija qadami yangi oynaga moslanadi (ovoz Farruh, rasmlar) | src/build/qollanma.py, qol/ | ochish: 9.html#t3 |

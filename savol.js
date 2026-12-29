@@ -490,7 +490,7 @@
     fetch('data/darslar.json').then(function (r) { return r.json(); }).then(function (d) {
       var s = d.s || [], i = s.map(function (x) { return x.n; }).indexOf(n), x = s[i + 1];
       if (!x || i < 0) return cb(null);
-      if (ru && x.n > 12) return cb(null);   /* ruscha faqat 1-kitob (1–12) */
+      if (ru && x.kitob !== 1) return cb(null);   /* ruscha — faqat 1-kitob (29.12.2026: avval 12-darsda to'xtab qolardi) */
       cb(ru + x.sahifa, x);
     }).catch(function () { cb(null); });
   }

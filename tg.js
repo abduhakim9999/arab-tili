@@ -37,7 +37,7 @@
   try { var _k = JSON.parse(localStorage.getItem('sozlama') || '{}').kor; if (_k === 'yorug' || _k === 'tungi') document.documentElement.setAttribute('data-theme', _k === 'tungi' ? 'dark' : 'light'); } catch (e) {}
   /* DARSNING O'SHA JOYI — oyna ichidagi sahifa (29.12.2026, foydalanuvchi: natijadagi «xatoni bossa darsdagi o'sha joyga kirib yana o'rganish … O'sha
      joyning o'zida bo'lganini nazarda tutyapman … ayniqsa bob imtihoni, yakuniy imtihonlarda»; docs/texnik/23-savollar.md «Darsning o'sha joyi»).
-     NN.html?joy=5-4 — DarsJoy.och (shu fayl oxirida) ochgan ramka: faqat dars matni, 5-gapga siljigan, 4-so'zi bosilgan (Таркиб va Таржима yoqiq).
+     NN.html?joy=5-4 — DarsJoy.och (shu fayl oxirida) ochgan ramka: faqat dars matni, 5-gapga siljigan, 4-so'zi bosilgan (Таркиб, Таржима va Ҳаракат yoqiq).
      Faqat ko'rish: telefonga hech narsa yozilmaydi (natija, joy, oxirgi dars, ball), Telegram, statistika va kirish bo'laklari ishlamaydi —
      ularni tashqi sahifa bajargan. Ramkadan tashqarida (?joy= havolasi) — oddiy dars sahifasi. */
   try {
@@ -45,18 +45,31 @@
     if (jm && jp !== window && jp.JOY_RAM === 1) {
       window.JOY = jm[1] + (jm[2] ? '-' + jm[2] : '');
       var jg = Storage.prototype.getItem;
-      Storage.prototype.getItem = function (k) { k = String(k); return /(^|:)fe-tour$/.test(k) ? '1' : /-qol$/.test(k) ? '2' : /(^|:)(ru-)?(dars\d+-holat|fe-pref)$/.test(k) ? null : jg.call(this, k); };
+      /* dars holatidan faqat harf kattaligi olinadi (joy, yorliq, savollar — yo'q) */
+      var harf = function (v) { try { var f = JSON.parse(v || '{}').fs; return f ? JSON.stringify({ fs: f }) : null; } catch (e) { return null; } };
+      Storage.prototype.getItem = function (k) { k = String(k); return /(^|:)fe-tour$/.test(k) ? '1' : /-qol$/.test(k) ? '2' : /(^|:)(ru-)?fe-pref$/.test(k) ? null : /(^|:)(ru-)?dars\d+-holat$/.test(k) ? harf(jg.call(this, k)) : jg.call(this, k); };
       Storage.prototype.setItem = Storage.prototype.removeItem = function () {};
       var jst = document.createElement('style');
-      jst.textContent = 'html.joy .tabs,html.joy .dh,html.joy .w>h1,html.joy .tgbar,html.joy .pbar,html.joy #lg,html.joy #fsth,html.joy #fsbub{display:none!important}html.joy{scroll-behavior:auto!important}' +
+      jst.textContent = 'html.joy .tabs,html.joy .dh,html.joy .w>h1,html.joy .tgbar,html.joy .pbar,html.joy #lg,html.joy #fsth,html.joy #fsbub{display:none!important}html.joy{scroll-behavior:auto!important}html.joy a.kb{display:none!important}' +
         'html.joy .ln.joy-ln{box-shadow:0 0 0 2px var(--ac),0 8px 24px rgba(20,30,25,.10)!important}';
       document.head.appendChild(jst); document.documentElement.classList.add('joy');
+      /* oyna ichida boshqa sahifaga o'tilmaydi (jadval, Сарф, «Татбиқ» havolalari — yopiq); Escape: so'z oynasi, bo'lmasa — butun oyna */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href],#sb .hk span'); if (!a || /^#/.test(a.getAttribute('href') || '')) return;
+        e.preventDefault(); e.stopPropagation();
+      }, true);
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var s = document.getElementById('sh'); if (s && s.classList.contains('on')) { s.classList.remove('on'); return; }
+        try { jp.DarsJoy.yop(); } catch (x) {}
+      });
       addEventListener('load', function () {
         var n = 0;
         (function bor() {
           var t = document.getElementById('tx'), e = t && t.querySelector('.ws span[data-i="' + window.JOY + '"]') || t && t.querySelector('.ws span[data-i^="' + jm[1] + '-"]');
           if ((!e || !window.T3) && ++n < 60) { setTimeout(bor, 100); return; }
           if (!e) { try { jp.DarsJoy.tayyor(); } catch (x) {} return; }
+          var hr = document.getElementById('tg'); if (hr && !hr.classList.contains('on')) hr.click();   /* «Ҳаракат» — xato ko'pincha so'z oxiri harakatida */
           if (!t.classList.contains('tartib')) document.getElementById('bl').click();
           if (t.classList.contains('hidetr')) document.getElementById('tt').click();
           setTimeout(function () {

@@ -748,14 +748,14 @@ def ssenariy(br, U, tema, ish, til):
     ol('e3', {'iz': '.qex + div', 'kei': '#qb button'})
     pg.click('#qb button'); pg.wait_for_timeout(400); javob(pg, False); pg.evaluate('scrollTo(0,0)')
     ol('exato', {'qf': '#qf', 'res': '.res', 'ok': '.ok', 'qkz': '#qkz', 'asos': '.qkb:nth-child(1)'})
-    oxirigacha(pg, '.qkd')                            # «Асосий» oxirigacha (xato savol darhol qayta so'raladi)
-    ol('easos', {'kd': '.qkd', 'dv': '.qkd ~ .qb button.pr'}, 1200)
-    pg.click('.qkd ~ .qb button.pr'); pg.wait_for_timeout(600); javob(pg, True)
+    oxirigacha(pg, '.nh[data-kart=asos]')                            # «Асосий» oxirigacha (xato savol darhol qayta so'raladi)
+    ol('easos', {'kd': '.nh h3', 'dv': '.na .nb.pr'}, 1200)
+    pg.click('.na .nb.pr'); pg.wait_for_timeout(600); javob(pg, True)
     pg.goto(U + TIL[til]['dars']); pg.wait_for_selector('#t3'); pg.wait_for_timeout(2000); pg.click('#t3')
-    ol('edavom', {'qbox': '.qbox', 'qb': '.qbox .qb'}, 1000)
-    pg.click('.qbox .qb button.pr'); pg.wait_for_timeout(600)
+    ol('edavom', {'qbox': '.qbox', 'qb': '.qbox .na'}, 1000)
+    pg.click('.qbox .na .nb.pr'); pg.wait_for_timeout(600)
     oxirigacha(pg, '.qkn2')                           # natija: «Кейинги дарс →»
-    ol('enat', {'sc': '.qsc', 'k1': '.qk1', 'kd': '.qkn2', 'qb': '.qbox .qb'}, 3200)   # tepadagi «… тугади ✓» bildirishnomasi o'tib ketsin
+    ol('enat', {'sc': '.nh p', 'k1': '.nq', 'kd': '.qkn2', 'qb': '.qbox .na'}, 3200)   # tepadagi «… тугади ✓» bildirishnomasi o'tib ketsin
     pg.goto(U + 'yol.html'); pg.wait_for_selector('.q-nav'); pg.wait_for_timeout(1500)
     pg.evaluate("document.querySelector('.y-li[data-i^=y]').scrollIntoView({block:'center'})")
     ol('ybosh', {'yli': '.y-li[data-i^=y]'}, 600)

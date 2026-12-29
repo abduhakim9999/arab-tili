@@ -498,6 +498,8 @@
   showRate(); state(); label();
   setTimeout(showRate, 600);
 
+  /* 29.12.2026: 🎧 va «?» — bir xil doira, bir chiziqda (`.lq` nomi «Луғат» qidiruv qatori bilan bir xil edi: 2px yuqoriga siljigan, ramkasi boshqa) */
+  (function () { var c = document.createElement('style'); c.textContent = '.dh .lq{position:static;margin:0 8px 0 0;padding:0;border:0;box-shadow:var(--sh);color:var(--tx)}'; document.head.appendChild(c); })();
   /* --- test natijasi: sanab chiqish va yulduzchalar --- */
   var p3 = document.getElementById('p3');
   if (p3 && window.MutationObserver) {
@@ -544,7 +546,7 @@
     q.className = 'q80' + (ok ? ' ok' : '');
     q.textContent = ok ? 'Дарс ўтилди ✓ Сўзлари «Луғат» бўлимига қўшилади.' : toliq ? 'Асосий саволларнинг ҳаммаси ечилса, дарс ўтилади ва сўзлари «Луғат» бўлимига қўшилади.' :
       '80% олсангиз, дарс ўтилади ва сўзлари «Луғат» бўлимига қўшилади.';
-    el.parentNode.insertBefore(q, el.nextSibling);
+    if (!(ok && el.closest('.qnt'))) el.parentNode.insertBefore(q, el.nextSibling);   /* yangi natija oynasida (savol.js natV) «Дарс ўтилди» va so'zlar qatori o'zida bor */
     /* BALL (26.11.2026; takror.js REY): dars birinchi marta 80% dan o'tsa — +100 (xo<dars>, darsga bir marta; ilgari o'tilgan bo'lsa — yo'q) */
     if (pr >= 80 && b < 80 && window.Ball) Ball.bonus('xo' + dn, 100, el, { i: 'dars', t: 'Дарс ўтилди!', s: dn + '-дарс' });   /* 28.11.2026: katta tabrik (tg.js katta) */
     otdiYoz(dn, pr, n, sn, R);
@@ -552,7 +554,7 @@
   /* 26.11.2026 (foydalanuvchi: «O'zi … mashq ishlangandan keyin tushishi kerak edi-ku», «tekshirib tuzat»): dars o'tilgani va so'zlari
      «Машқ»ga tushishi DARS SAHIFASINING O'ZIDA yoziladi — avval faqat bosh sahifa (yol.html yigish) yozardi: darsdan to'g'ri «Машқ»ga
      o'tilsa so'zlar tushmasdi, savollar o'zgargach (eski to'plam) natija umuman hisoblanmasdi. 80% bo'lsa: R.d[dars] (yol, yol-t) va W.s[dars]
-     (soz) — yol.html yigish() bilan bir xil; R.tu — bosh sahifadagi «Машқ»га тушди kartasi (yigish o'qib, o'chiradi). Ruscha — tg.js Profil */
+     (soz) — yol.html yigish() bilan bir xil; R.tu — bosh sahifa «Луғат» tugmasidagi sonni yangilasin (yol.html sonYangi; yigish o'qib, o'chiradi). Ruscha — tg.js Profil */
   function otdiYoz(dn, p, n, sn, R) {
     if (p < 80) return;
     var ls = localStorage, ky = sn ? 'yol-sinov' : 'yol', kb = sn ? 'soz-sinov' : 'soz', W = null, t = Date.now();

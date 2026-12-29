@@ -174,3 +174,7 @@ re:sarlavhasidagi ⓘ \(`#rhi`; `ball`	19-mashq-reyting ««Рейтинг» ⓘ
 бали «Эшитиш»дан ташқари	19-mashq-reyting «Kunlik olov»: tinglash bilan ham yonadi, «Эшитишсиз» yozuvi yo'q (28.12.2026)
 faqat tinglash bilan yonmaydi	19-mashq-reyting «Kunlik olov»: tinglash bilan ham yonadi, «Эшитишсиз» yozuvi yo'q (28.12.2026)
 javobdan 100 yo'q	19-mashq-reyting «Kunlik olov»: tinglash bilan ham yonadi, «Эшитишсиз» yozuvi yo'q (28.12.2026)
+«Ҳаммаси ечилди» + «Такрорлаш»	23-savollar «Natija oynasi»: «Дарс тугади!» (29.12.2026)
+«Биринчи уринишда: 	23-savollar «Natija oynasi»: birinchi urinish ekranda ko'rsatilmaydi (29.12.2026)
+«Машқ»га тушди kart	15-yol-soz-bazasi: so'zlar xabari — darsning natija oynasida (29.12.2026)
+Машққа тушди	15-yol-soz-bazasi: so'zlar xabari — darsning natija oynasida (29.12.2026)

@@ -3,7 +3,9 @@
 23.11.2026 (24.11.2026: claude.ai loyihasidan repoga ko'chirildi). Qoida kodda: `takror.js` (saytda — v334). Ilova ichidagi «Сўзлар ва поғоналар» ko'rsatmasi ham shunga moslangan — videoda uning chizmalaridan foydalanish mumkin. Video manbasi: repo `src/video/sozyoli/` (Farruh ovozi bilan tayyor, 1:50 — saytda v335, «Машқ» ⓘ; 27.11.2026: k2, k3a, k4 «Эъроб» va «Бугунги машқ» bilan qayta yozildi; 30.11.2026: k2 — «Асосий» hammasi, 2-sahna kartasi «Эъроб · Асосий», `tayyor-yoriqnoma-yangi`). Ochiq: videoning ruscha varianti yo'q (ruscha rejimda eski yo'riqnoma); video qoralamasida hali «ўрганяпман · N/3» yozuvi bor.
 
 ## 1. Qisqacha
-Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta savol bilan** «Мустаҳкам» bo'ladi va boshqa so'ralmaydi.
+Har so'z 4 pog'onadan o'tadi. O'quvchi xatosiz ishlasa, so'z **31 kunda, 5 ta savol bilan** «Мустаҳкам» bo'ladi va kunlik mashqda so'ralmaydi.
+
+> **29.12.2026 dan (`ish/mustahkam-takror`):** mustahkam so'z ixtiyoriy «Мустаҳкамни такрорлаш»da 30 kunda bir chiqadi (`docs/texnik/14-takror-malumot.md`). «Сўзлар ва поғоналар» ko'rsatmasi (`qol/mavzu.js`) va «Сўз йўли» videosining ovozi hali eskicha («бошқа сўралмайди») — qayta ovoz foydalanuvchi ruxsati bilan.
 
 ## 2. Pog'onalar
 

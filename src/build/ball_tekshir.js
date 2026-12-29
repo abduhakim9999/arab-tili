@@ -17,13 +17,21 @@ teng('savol: xato qilingan kuni qayta — 0', P([['xd1:s1', J4 + 1e6, 1], ['xd1:
 teng('savol: TENG gacha 10 + 3, keyin 10', P([['xd1:s1', D(2026, 12, 15, 9)], ['xd1:s1', D(2026, 12, 16, 9)], ['xd1:s1', D(2027, 1, 5, 9)]]), 23);
 // so'z
 const uch = [['w1o', D(2026, 12, 15, 9)], ['w1o', D(2026, 12, 16, 9)], ['w1o', D(2026, 12, 17, 9)], ['w1u', D(2026, 12, 24, 9)]];
-teng("so'z: 5 javob 50 + «Биламан» 50 + «Мустаҳкам» 100", P(uch.concat([['w1u', D(2027, 1, 14, 9)]])), 200);
-teng("so'z: keyin xato qilsa ham +100 joyida", P(uch.concat([['w1u', D(2027, 1, 14, 9)], ['w1u', D(2027, 1, 20, 9), 1]])), 200);
+// DAR (04.01.2027) gacha: «Мустаҳкам» 100, o'z belgisi tekshiruvdan o'tsa +50; DAR dan — daraja oshsa bir xil 50 (29.12.2026, `ish/mustahkam-takror`)
+const eski = [['w2o', D(2026, 12, 1, 9)], ['w2o', D(2026, 12, 2, 9)], ['w2o', D(2026, 12, 3, 9)], ['w2u', D(2026, 12, 10, 9)], ['w2u', D(2027, 1, 3, 9)]];
+teng("so'z: DAR gacha «Мустаҳкам» +100", P(eski), 200);
+teng("so'z: DAR dan 5 javob 50 + «Биламан» 50 + «Мустаҳкам» 50", P(uch.concat([['w1u', D(2027, 1, 14, 9)]])), 150);
+teng("so'z: keyin xato qilsa ham +50 joyida", P(uch.concat([['w1u', D(2027, 1, 14, 9)], ['w1u', D(2027, 1, 20, 9), 1]])), 150);
+const must = uch.concat([['w1u', D(2027, 1, 14, 9)]]);
+teng("so'z: mustahkam takrori — faqat +10", P(must.concat([['w1a', D(2027, 2, 14, 9)]])), 160);
+teng("so'z: unutib (2/3) ertasiga «Биламан» — +50 yo'q, qayta «Мустаҳкам» — +50", P(must.concat([['w1a', D(2027, 2, 14, 9), 1], ['w1u', D(2027, 2, 15, 9)], ['w1a', D(2027, 2, 22, 9)], ['w1u', D(2027, 3, 15, 9)]])), 230);
+teng("so'z: DAR dan yangi so'z «Биламан»ga chiqsa — +50", P([['w3o', D(2027, 1, 5, 9)], ['w3o', D(2027, 1, 6, 9)], ['w3o', D(2027, 1, 7, 9)]]), 80);
 teng("so'z: 28 dekabrgacha «Мустаҳкам» — +100 yo'q", P([['w1o', D(2026, 11, 26, 9)], ['w1o', D(2026, 11, 27, 9)], ['w1o', D(2026, 11, 28, 9)], ['w1u', D(2026, 12, 5, 9)], ['w1u', D(2026, 12, 27, 9)], ['w1u', D(2027, 1, 30, 9)]], {}, REY.DAN), 30);
 const oz = { soz: { a: { 1: D(2027, 1, 5, 9) } } };
 teng("o'zi belgilagan: belgining o'zi — 0", P([['w1b', D(2027, 1, 5, 9)]], oz), 0);
-teng("o'zi belgilagan: 7 kunlik +50, 21 kunlik +100", P([['w1u', D(2027, 1, 12, 9)], ['w1u', D(2027, 2, 2, 9)]], oz), 170);
-teng("o'zi belgilagan: «Биламан» +50 faqat bir marta", P([['w1u', D(2027, 1, 12, 9)], ['w1u', D(2027, 1, 13, 9), 1], ['w1o', D(2027, 1, 14, 9)], ['w1o', D(2027, 1, 15, 9)], ['w1o', D(2027, 1, 16, 9)]], oz), 90);
+teng("o'zi belgilagan: DAR dan 7 kunlik faqat +10, 21 kunlik «Мустаҳкам» +50", P([['w1u', D(2027, 1, 12, 9)], ['w1u', D(2027, 2, 2, 9)]], oz), 70);
+teng("o'zi belgilagan: tekshiruvda yiqilib qaytsa — «Биламан» +50 yo'q", P([['w1u', D(2027, 1, 12, 9), 1], ['w1o', D(2027, 1, 13, 9)]], oz), 10);
+teng("o'zi belgilagan: yiqilib qaytgach takror — har javob +10", P([['w1u', D(2027, 1, 12, 9)], ['w1u', D(2027, 1, 13, 9), 1], ['w1o', D(2027, 1, 14, 9)], ['w1o', D(2027, 1, 15, 9)], ['w1o', D(2027, 1, 16, 9)]], oz), 40);
 // imtihon (olov ham: 28.12 — eski +50, OLV dan — eng kam maqsadning yarmi)
 const S = REY.SER_B, S2 = REY.OLV_MIN / 2;
 teng('bob: haftada bir marta, keyingi hafta yana', P([['xyk1b1', J4 + 1e6], ['xyk1b1', J4 + 2e6], ['xyk1b1', J4 + 8 * 864e5]]), 2 * REY.BOB2 + S + S2);
@@ -69,11 +77,12 @@ teng('turlar: «Нимага қанча балл» guruhlari = ustun nomlari, ta
 // sahifa (tg.js) va server bilan bir xilligi
 const tg = fs.readFileSync(path.join(R, 'tg.js'), 'utf8'), son = n => +(new RegExp('\\b' + n + ' = (\\d+)').exec(tg.slice(tg.indexOf('var DAN = '))) || [])[1];
 teng('tg.js doimiylari = REY', ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN'].map(son), ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN'].map(n => REY[n]));
+teng('tg.js oynasi: DAR kuni va daraja bali REY bilan bir xil', [tg.includes('Date.now() >= ' + REY.DAR), tg.includes("DAR_ ? '+" + REY.DARB + "' : '+" + REY.MUS + "'")], [true, true]);
 teng('tg.js oynasi: +1000 / +5000 / +100', ["'+" + REY.BOB2 + "'", "'+" + REY.KITOB2 + "'", "'mus'"].every(x => tg.includes(x)), true);
 const yol = fs.readFileSync(path.join(R, 'yol.html'), 'utf8');
 teng('yol.html bonusi = REY', yol.includes('b.kitob ? ' + REY.KITOB2 + ' : ' + REY.BOB2 + ', null'), true);
 const d = { j: J([['w1u', D(2027, 1, 12, 9)], ['xyk1b1', D(2027, 1, 12, 10)], ['xyk1b2', D(2027, 1, 12, 11)]]), soz: { a: { 1: D(2027, 1, 5, 9) } }, yol: { y: { k1b1: { b: 85 }, k1b2: { b: 60 } } } };
-teng("server hisob(): o'z belgisi 60 + bob 1000 + olov 150", Rey.hisob(d, D(2027, 1, 13, 9)).h, 60 + REY.BOB2 + S2);
+teng("server hisob(): o'z belgisi 10 + bob 1000 + olov 150", Rey.hisob(d, D(2027, 1, 13, 9)).h, 10 + REY.BOB2 + S2);
 // «Рейтинг»: har kimning ball tarkibi (28.12.2026, `ish/reyting-tarkib`) — saqlash (yangila) va ro'yxat (api/reyting.js), soxta Redis bilan
 const DB = {}, H = k => (DB[k] = DB[k] || {}), sar = k => Object.keys(H(k)).sort((a, b) => H(k)[b] - H(k)[a] || (a < b ? 1 : -1));
 const BUY = {

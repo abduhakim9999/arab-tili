@@ -1139,8 +1139,8 @@ def ssenariy_gram(br, U, tema, ish, til):
     pg.goto(U + 'sarf.html#b1'); pg.wait_for_selector('#tbs'); pg.wait_for_timeout(400)
     pg.click('#tbs button[data-t=m]'); pg.wait_for_selector('#qst')
     ol('gsm', dict(T, go='#qst'))
-    pg.click('#qst'); pg.wait_for_selector('#tc .card.q')
-    ol('gsq', {'q': '#tc .card.q'}, 700)
+    pg.click('#qst'); pg.wait_for_selector('#tc .mz')
+    ol('gsq', {'q': '#tc .mzs'}, 700)
     pg.goto(U + 'sarf.html#d1'); pg.wait_for_timeout(1000)                 # 1-dars ochildi → bosh sahifada «Давом этиш: 1-дарс»
     pg.goto(U + 'sarf.html'); pg.wait_for_selector('#htb'); pg.wait_for_timeout(1000)
     assert 'Давом этиш' in pg.inner_text('.hgo'), 'Сарф: yashil tugma «Давом этиш» bo`lmadi'

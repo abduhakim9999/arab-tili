@@ -213,8 +213,8 @@ MAVZU = [
          "to'g'ri topmaguningizcha.",
        b=[("to'g'ri javobni", dict(t='ok', f='qf')), ('Tashvishlanmang', dict(t='asos', f='qkz'))]),
   dict(s='easos', t='kd', a='look',
-       c='«Асосий тугади ✓» — дарс ўтилди, сўзлари «Луғат»га тушди',
-       r='«Основной пройден ✓» — урок пройден, слова попали в «Словарь»',
+       c='«Асосий қисм тугади» — дарс ўтилди, сўзлари «Луғат»га тушди',
+       r='«Основная часть пройдена» — урок пройден, слова попали в «Словарь»',
        v="«Asosiy» savollarning hammasini yechib bo'lsangiz, «Asosiy tugadi» degan karta chiqadi. Bu dars o'tildi, uning so'zlari esa "
          "«Lug'at» bo'limiga tushdi degani. Shundan keyin «Mustahkamlash» va «Chuqur» savollarini davom ettirasiz.",
        b=[('Shundan keyin', dict(t='dv'))]),
@@ -225,11 +225,12 @@ MAVZU = [
          "Qaytib kirganingizda ilova so'raydi: to'xtagan joyingizdan davom etasizmi yoki boshidan boshlaysizmi.",
        b=[('Qaytib kirganingizda', dict(s='edavom', t='qb', f='qbox'))]),
   dict(s='enat', t='sc', a='look',
-       c='Охирида — натижа ва «Кейинги дарс →»',
-       r='В конце — итог и «Следующий урок →»',
-       v="Hamma savollar tugagach, natija chiqadi: nechta savolni to'g'ri topganingiz va birinchi urinishda qanchasi to'g'ri bo'lgani ko'rinadi. "
-         "Pastdagi tugma sizni keyingi darsga olib o'tadi.",
-       b=[('birinchi urinishda', dict(t='k1')), ('Pastdagi tugma', dict(t='kd', f='qb'))]),
+       c='Охирида — натижа ва «Кейинги дарс →». Хатони боссангиз, дарснинг ўша жойи очилади',
+       r='В конце — итог и «Следующий урок →». Нажмите на ошибку — откроется это место урока',
+       v="Hamma savollar tugagach, natija chiqadi: nechta savolni to'g'ri yechganingiz va darsning nechta yangi so'zi «Lug'at»ga qo'shilgani ko'rinadi. "
+         "Katta tugma sizni keyingi darsga olib o'tadi. Хато qolgan bo'lsa, uni bosing: darsning o'sha joyi shu yerning o'zida ochiladi.",
+       b=[("«Lug'at»ga", dict(t='nl')), ('Katta tugma', dict(t='kd')), ('Хато qolgan', dict(s='exr', t='nx')),
+          ('uni bosing', dict(s='exr', t='nx', a='tap', go='ejoy')), ("o'sha joyi", dict(s='ejoy', t='ln'))]),
   dict(s='ybosh', t='yli', a='tap', go='yak',
        c='Бобнинг ҳамма дарслари ўтилгач — «Боб якуни»: ҳамма саволлар аралаш, 80% — қабул',
        r='Когда пройдены все уроки главы — «Итог главы»: все вопросы вперемешку, 80% — зачёт',
@@ -748,14 +749,28 @@ def ssenariy(br, U, tema, ish, til):
     ol('e3', {'iz': '.qex + div', 'kei': '#qb button'})
     pg.click('#qb button'); pg.wait_for_timeout(400); javob(pg, False); pg.evaluate('scrollTo(0,0)')
     ol('exato', {'qf': '#qf', 'res': '.res', 'ok': '.ok', 'qkz': '#qkz', 'asos': '.qkb:nth-child(1)'})
-    oxirigacha(pg, '.qkd')                            # «Асосий» oxirigacha (xato savol darhol qayta so'raladi)
-    ol('easos', {'kd': '.qkd', 'dv': '.qkd ~ .qb button.pr'}, 1200)
-    pg.click('.qkd ~ .qb button.pr'); pg.wait_for_timeout(600); javob(pg, True)
+    oxirigacha(pg, '.nh[data-kart=asos]')                            # «Асосий» oxirigacha (xato savol darhol qayta so'raladi)
+    ol('easos', {'kd': '.nh h3', 'dv': '.na .nb.pr'}, 1200)
+    pg.click('.na .nb.pr'); pg.wait_for_timeout(600); javob(pg, True)
     pg.goto(U + TIL[til]['dars']); pg.wait_for_selector('#t3'); pg.wait_for_timeout(2000); pg.click('#t3')
-    ol('edavom', {'qbox': '.qbox', 'qb': '.qbox .qb'}, 1000)
-    pg.click('.qbox .qb button.pr'); pg.wait_for_timeout(600)
+    ol('edavom', {'qbox': '.qbox', 'qb': '.qbox .na'}, 1000)
+    pg.click('.qbox .na .nb.pr'); pg.wait_for_timeout(600)
     oxirigacha(pg, '.qkn2')                           # natija: «Кейинги дарс →»
-    ol('enat', {'sc': '.qsc', 'k1': '.qk1', 'kd': '.qkn2', 'qb': '.qbox .qb'}, 3200)   # tepadagi «… тугади ✓» bildirishnomasi o'tib ketsin
+    ol('enat', {'sc': '.nh p', 'nl': '.nl', 'kd': '.qkn2'}, 3200)   # tepadagi «… тугади ✓» bildirishnomasi o'tib ketsin
+    # 29.12.2026: xato bosilsa — darsning o'sha joyi (tg.js DarsJoy): «Такрорлаш»da bitta savol (3-1, خَالِدٌ) doim xato → «1 та хато қолди» → bosiladi
+    pg.click('.nt button'); pg.wait_for_timeout(500)
+    for _ in range(140):
+        if pg.query_selector('.nx'): break
+        b = pg.query_selector('#qb:not(.hide) button')
+        if b: b.click(); pg.wait_for_timeout(300); continue
+        javob(pg, pg.evaluate("() => { const q = QZ[qi]; return !(!q.t && q.l === 3 && q.w === 1); }"))
+    pg.evaluate('scrollTo(0,0)'); pg.evaluate("document.querySelector('.nx').scrollIntoView({block:'center'})")
+    ol('exr', {'nx': '.nx > div'}, 3200)
+    pg.click('.nx > div'); pg.wait_for_selector('.dj-r.ok', timeout=15000); pg.wait_for_timeout(1900)
+    fr = [f for f in pg.frames if 'joy=' in f.url][0]
+    q = fr.evaluate("() => { const r = document.querySelector('.joy-ln').getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }")   # ramka ichidagi gap — tashqi sahifaga belgi
+    pg.evaluate("(q) => { const f = document.querySelector('.dj-r iframe').getBoundingClientRect(), d = document.createElement('div'); d.id = 'qol-ln'; d.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;left:' + (f.left + q[0]) + 'px;top:' + (f.top + q[1]) + 'px;width:' + q[2] + 'px;height:' + q[3] + 'px'; document.body.appendChild(d); }", q)
+    ol('ejoy', {'ln': '#qol-ln'}, 300)
     pg.goto(U + 'yol.html'); pg.wait_for_selector('.q-nav'); pg.wait_for_timeout(1500)
     pg.evaluate("document.querySelector('.y-li[data-i^=y]').scrollIntoView({block:'center'})")
     ol('ybosh', {'yli': '.y-li[data-i^=y]'}, 600)

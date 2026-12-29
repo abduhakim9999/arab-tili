@@ -35,6 +35,57 @@
   } catch (e) {}
   /* ko'rinish: «Созламалар» → Кўриниш (yorug / tungi; avto — telefon sozlamasi). docs/texnik.md 16 */
   try { var _k = JSON.parse(localStorage.getItem('sozlama') || '{}').kor; if (_k === 'yorug' || _k === 'tungi') document.documentElement.setAttribute('data-theme', _k === 'tungi' ? 'dark' : 'light'); } catch (e) {}
+  /* DARSNING O'SHA JOYI — oyna ichidagi sahifa (29.12.2026, foydalanuvchi: natijadagi «xatoni bossa darsdagi o'sha joyga kirib yana o'rganish … O'sha
+     joyning o'zida bo'lganini nazarda tutyapman … ayniqsa bob imtihoni, yakuniy imtihonlarda»; docs/texnik/23-savollar.md «Darsning o'sha joyi»).
+     NN.html?joy=5-4 — DarsJoy.och (shu fayl oxirida) ochgan ramka: faqat dars matni, 5-gapga siljigan, 4-so'zi bosilgan (Таркиб, Таржима va Ҳаракат yoqiq).
+     Faqat ko'rish: telefonga hech narsa yozilmaydi (natija, joy, oxirgi dars, ball), Telegram, statistika va kirish bo'laklari ishlamaydi —
+     ularni tashqi sahifa bajargan. Ramkadan tashqarida (?joy= havolasi) — oddiy dars sahifasi. */
+  try {
+    var jm = /[?&]joy=(\d+)(?:-(\d+))?(?:&|$)/.exec(location.search), jp = window.parent;
+    if (jm && jp !== window && jp.JOY_RAM === 1) {
+      window.JOY = jm[1] + (jm[2] ? '-' + jm[2] : '');
+      var jg = Storage.prototype.getItem;
+      /* dars holatidan faqat harf kattaligi olinadi (joy, yorliq, savollar — yo'q) */
+      var harf = function (v) { try { var f = JSON.parse(v || '{}').fs; return f ? JSON.stringify({ fs: f }) : null; } catch (e) { return null; } };
+      Storage.prototype.getItem = function (k) { k = String(k); return /(^|:)fe-tour$/.test(k) ? '1' : /-qol$/.test(k) ? '2' : /(^|:)(ru-)?fe-pref$/.test(k) ? null : /(^|:)(ru-)?dars\d+-holat$/.test(k) ? harf(jg.call(this, k)) : jg.call(this, k); };
+      Storage.prototype.setItem = Storage.prototype.removeItem = function () {};
+      var jst = document.createElement('style');
+      jst.textContent = 'html.joy .tabs,html.joy .dh,html.joy .w>h1,html.joy .tgbar,html.joy .pbar,html.joy #lg,html.joy #fsth,html.joy #fsbub{display:none!important}html.joy{scroll-behavior:auto!important}html.joy a.kb{display:none!important}' +
+        'html.joy .ln.joy-ln{box-shadow:0 0 0 2px var(--ac),0 8px 24px rgba(20,30,25,.10)!important}';
+      document.head.appendChild(jst); document.documentElement.classList.add('joy');
+      /* oyna ichida boshqa sahifaga o'tilmaydi (jadval, Сарф, «Татбиқ» havolalari — yopiq); Escape: so'z oynasi, bo'lmasa — butun oyna */
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('a[href],#sb .hk span'); if (!a || /^#/.test(a.getAttribute('href') || '')) return;
+        e.preventDefault(); e.stopPropagation();
+      }, true);
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var s = document.getElementById('sh'); if (s && s.classList.contains('on')) { s.classList.remove('on'); return; }
+        try { jp.DarsJoy.yop(); } catch (x) {}
+      });
+      addEventListener('load', function () {
+        var n = 0;
+        (function bor() {
+          var t = document.getElementById('tx'), e = t && t.querySelector('.ws span[data-i="' + window.JOY + '"]') || t && t.querySelector('.ws span[data-i^="' + jm[1] + '-"]');
+          if ((!e || !window.T3) && ++n < 60) { setTimeout(bor, 100); return; }
+          if (!e) { try { jp.DarsJoy.tayyor(); } catch (x) {} return; }
+          var hr = document.getElementById('tg'); if (hr && !hr.classList.contains('on')) hr.click();   /* «Ҳаракат» — xato ko'pincha so'z oxiri harakatida */
+          if (!t.classList.contains('tartib')) document.getElementById('bl').click();
+          if (t.classList.contains('hidetr')) document.getElementById('tt').click();
+          setTimeout(function () {
+            e = t.querySelector('.ws span[data-i="' + window.JOY + '"]') || t.querySelector('.ws span[data-i^="' + jm[1] + '-"]');
+            var l = e.closest('.ln'); l.classList.add('joy-ln');
+            if (jm[2]) e.click();
+            /* izoh qatorlari ochilib bo'yi o'zgargach ham o'rtada tursin — barmoq bilan surilguncha */
+            var tegdi = 0, joyla = function () { if (!tegdi) l.scrollIntoView({ block: l.offsetHeight > innerHeight * .8 ? 'start' : 'center', behavior: 'instant' }); };
+            ['touchstart', 'wheel', 'pointerdown'].forEach(function (x) { addEventListener(x, function () { tegdi = 1; }, { once: true, passive: true, capture: true }); });
+            setTimeout(function () { joyla(); try { jp.DarsJoy.tayyor(); } catch (x) {} }, 350); setTimeout(joyla, 900); setTimeout(joyla, 1700);
+          }, 150);
+        })();
+      });
+      return;
+    }
+  } catch (e) {}
   /* KOMPYUTERDA KATTA KO'RINISH (05.12.2026, foydalanuvchi: «ba'zi foydalanuvchilar kompyuterda ishlatayotgan ekan, kompyuterda kichkina bo'lib
      qolayotgan ekan» → 1-variant: ustun kengroq, shrift va arabcha matn kattaroq, telefon o'zgarmaydi → «Qil»; docs/texnik/24-kompyuter.md).
      Keng ekranli kompyuterda sahifa o'z ichidagi ramkaga (#kz-ram, iframe) olinadi va ramka Z baravar kattalashtiriladi — brauzerdagi «Ctrl +»
@@ -425,6 +476,7 @@
     ['.qsl', function () { if (window.Qollanma) Qollanma.yop(); }, 1],
     ['#vo', function (e) { e.querySelector('.vo-x').click(); }],                                     /* yo'riqnoma videosi (Vid.och, shu faylning oxirida) */
     ['#bq-o', function (e) { e.querySelector('.bq-x').click(); }],                                   /* pastdan chiqadigan ball oynasi (Ball.oyna; 28.12.2026) — ikki qavat bo'lsa, avval ustidagisi */
+    ['#dj', function (e) { e.querySelector('.dj-x').click(); }],                                     /* darsning o'sha joyi (DarsJoy.och, shu faylning oxirida; 29.12.2026) */
     ['#lyd', function (e) { e.querySelector('.ly-x').click(); }],                                    /* dars «Луғат»: «Белгиланганларни ёдлаш» (shell.js; 06.12.2026) */
     ['.tour', function (e) { var x = e.querySelector('.tx'); if (x) x.click(); else e.remove(); }],   /* dars turi */
     ['#ysm.on', function (e) { if (window.yClose) yClose(); else e.classList.remove('on'); }],          /* sarf.html: shakl qanday yasalgani oynasi (03.12.2026) — jadval oynasidan oldin yopiladi */
@@ -824,7 +876,7 @@
    - olov(): bugun seriya sharti bajarilganda bir marta «Бугунги олов ёнди!» (takror.js kunlik; yuklanmagan bo'lsa — o'zi yuklaydi);
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
-  if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
+  if (window.KZ_RAM || window.JOY) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH»); JOY — faqat ko'rish (tepada) */
   var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000;   /* takror.js REY bilan bir xil */
   function eNarx(t) { return t >= ESH_DAN ? ESH_DAQ2 : ESH_DAQ; }   /* tinglash daqiqasi bali: 14.12.2026 dushanbadan — 20 (12.12.2026), oldin — 5 */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
@@ -1282,7 +1334,7 @@
    kq — «ko'rdi» belgisi: yo'q — hali ochilmagan, '1' — ochilgan, '2' — oxirigacha ko'rilgan (ⓘ yonidagi sariq nuqta .vd-nq yo'qoladi).
    Videolar hozircha faqat o'zbekcha (ruscha profilda — yo'q). Reja — docs/yoriqnoma-video-reja.md; texnika — docs/texnik.md 20. */
 (function () {
-  if (window.KZ_RAM) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH») */
+  if (window.KZ_RAM || window.JOY) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH»); JOY — faqat ko'rish (tepada) */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname);
   var R = {
     soz: { mp4: 'vsoz-d8687017.mp4', p: 'vsoz-be735e75.jpg', nom: 'Сўз йўли', iz: 'Сўз 4 поғонадан қандай ўтади', v: '1:58' },   /* 08.12.2026 kech: 6-sahna — ✓ dan keyin belgi tekshiruvi savoli (`ish/yoriqnoma-belgi`) */   /* 30.11.2026: 2-sahna — «Асосий» */
@@ -1364,4 +1416,50 @@
   });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('vo'); if (d && e.key === 'Escape') d.querySelector('.vo-x').click(); });
   window.Vid = { R: R, bor: bor, och: och, korgan: korgan, birMarta: birMarta, css: css };
+})();
+
+/* DARSNING O'SHA JOYI (29.12.2026; ichkarisi — shu fayl boshida, «?joy=»). DarsJoy.och({ u: '9.html', k: '5-4', n: 9, nom: 'Бомдод азони' }) — pastdan
+   chiqadigan oynada darsning aynan o'sha gapi, so'zi bosilgan holda; ✕, chetini bosish, Escape yoki «Орқага» yopadi, ostidagi sahifa joyida qoladi.
+   [data-dj="u|k|n|nom"] elementi bosilsa — o'zi ochiladi (savol.js, yol.html xatolar ro'yxati). */
+(function () {
+  if (window.KZ_RAM || window.JOY) return;
+  var D = null, old = '';
+  function css() {
+    if (document.getElementById('dj-css')) return;
+    var s = document.createElement('style'); s.id = 'dj-css';
+    s.textContent = '#dj{position:fixed;inset:0;z-index:9000;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,20,16,.45);animation:djf .2s}' +
+      '.dj-b{display:flex;flex-direction:column;width:100%;max-width:720px;height:88vh;height:88dvh;border-radius:22px 22px 0 0;overflow:hidden;background:var(--bg,#f7f5ef);animation:djs .28s cubic-bezier(.2,.8,.2,1)}' +
+      '.dj-h{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid var(--bd,#ebe6da);background:var(--cd,#fff)}.dj-h div{flex:1;min-width:0}' +
+      '.dj-h small{display:block;font-size:12.5px;color:var(--mu,#6b716c)}.dj-h b{display:block;font-size:16.5px;line-height:1.3;color:var(--tx,#1c1f1d);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+      '.dj-x{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:color-mix(in srgb,var(--mu,#6b716c) 12%,transparent);color:var(--mu,#6b716c);font:400 20px/44px system-ui,sans-serif;padding:0;cursor:pointer}' +
+      '.dj-r{position:relative;flex:1;min-height:0}.dj-r iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity .2s}.dj-r.ok iframe{opacity:1}' +
+      '.dj-r::before{content:"";position:absolute;left:50%;top:40%;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:3px solid var(--bd,#ebe6da);border-top-color:var(--ac,#0f7a4f);animation:dja .8s linear infinite}.dj-r.ok::before{display:none}' +
+      '@keyframes djf{from{opacity:0}}@keyframes djs{from{transform:translateY(100%)}}@keyframes dja{to{transform:rotate(1turn)}}' +
+      '@media (prefers-reduced-motion:reduce){#dj,.dj-b{animation:none}}@media (min-width:760px) and (min-height:700px){#dj{align-items:center}.dj-b{height:80vh;border-radius:22px}}' +
+      '[data-dj]{cursor:pointer}.dj-k{display:inline-flex;align-items:center;gap:5px;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--ac,#0f7a4f)}.dj-k svg{width:16px;height:16px}';
+    document.head.appendChild(s);
+  }
+  function yop() { if (!D) return; D.parentNode.removeChild(D); D = null; document.documentElement.style.overflow = old; }
+  function och(o) {
+    yop(); css(); window.JOY_RAM = 1;
+    D = document.createElement('div'); D.id = 'dj'; D.setAttribute('role', 'dialog'); D.setAttribute('aria-modal', 'true');
+    D.innerHTML = '<div class="dj-b"><div class="dj-h"><div><small></small><b></b></div><button type="button" class="dj-x" aria-label="Ёпиш">✕</button></div><div class="dj-r"><iframe allow="autoplay" title="Дарс"></iframe></div></div>';
+    D.querySelector('small').textContent = o.n + '-дарс · ' + String(o.k).split('-')[0] + '-гап'; D.querySelector('b').textContent = o.nom || '';
+    D.querySelector('iframe').src = o.u + (o.u.indexOf('?') < 0 ? '?' : '&') + 'joy=' + o.k;
+    D.querySelector('.dj-x').onclick = yop;
+    D.onclick = function (e) { if (e.target === D) yop(); };
+    document.body.appendChild(D); old = document.documentElement.style.overflow; document.documentElement.style.overflow = 'hidden';
+    setTimeout(tayyor, 9000);   /* ramka xabar bermasa ham ko'rinsin */
+  }
+  function tayyor() { if (D) D.querySelector('.dj-r').classList.add('ok'); }
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && D) { e.stopImmediatePropagation(); yop(); } }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Enter' && !D && e.target.matches && e.target.matches('[data-dj]')) e.target.click(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('[data-dj]'); if (!a) return;
+    var x = a.getAttribute('data-dj').split('|'); e.preventDefault(); och({ u: x[0], k: x[1], n: x[2], nom: x[3] });
+  });
+  css();
+  window.DarsJoy = { och: och, yop: yop, tayyor: tayyor,
+    /* «Дарсда кўриш» belgisi — bosiladigan element ichiga */
+    belgi: '<span class="dj-k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v14"/><path d="M12 6c-2-1.6-4.6-2-8-2v14c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V4c-3.4 0-6 .4-8 2z"/></svg>Дарсда кўриш</span>' };
 })();

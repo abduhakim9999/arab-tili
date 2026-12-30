@@ -9,6 +9,7 @@ Oxirgi joylash: v434 · 30.12.2026 00:07 · tayyor ea5958473d333ff353d63a2ebefdd
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
 | harf-tugma | ishda | 30.12.2026 07:57 | Takror «…йиғинг»: harflar ikkinchi qatori «Кейинги/Текшириш» tugmasi ostida qolmasin | takror.html | — |
+| eshitish-yozuv | ishda | 30.12.2026 08:00 | Dars 🎧 tugmasida va natija oynasida «+100/дақ» yozuvi (maket) | shell.js | — |
 | eshitish-100 | tayyor | 30.12.2026 07:59 | Эшитиш: 04.01.2027 dan daqiqasiga 100 ball; dars 🎧 yonida va natija oynasida yozuv | takror.js | ochish: reyting.html |
 | karta-gap | joylandi v434 | 30.12.2026 00:07 | Takror kartalari: «Матндаги маъноси?» — gap katta, fe'l shakllari kichik; «Мозийсини йиғинг» / «Арабчаси?» — ma'no moziyda | takror.html, docs/ | ochish: takror.html#karta=1880,y1867 |
 | sarf-savol | joylandi v434 | 30.12.2026 00:07 | Сарф: bob «Машқ»i yangi ko'rinishda (to'liq ekran, bo'sh katak, sababli izoh, natija) | sarf.html, src/sarf/, tg.js, qol/ | ochish: sarf.html#b1/m |

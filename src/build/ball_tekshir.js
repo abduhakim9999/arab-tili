@@ -47,10 +47,10 @@ teng('olov: OLV dan oldin 200 / +50', kl(n(2026, 12, 20, 25), 2026, 12, 20), [20
 if (birinchi) teng('olov: birinchi hafta 300 / +150', [kl(n(2027, 1, 3, 29), 2027, 1, 3), kl(n(2027, 1, 3, 30), 2027, 1, 3)], [[300, 150, 0, false], [300, 150, 0, true]]);
 teng("olov: o'rtacha 800 — 550 / +275", kl(n(2027, 1, 4, 90).concat(n(2027, 1, 6, 70), n(2027, 1, 11, 54)), 2027, 1, 11), [550, 275, 800, false]);
 teng("olov: o'rtacha 350 — eng kami 300", kl(n(2027, 1, 5, 35), 2027, 1, 12), [300, 150, 350, false]);
-teng("olov: o'rtacha 2200 — eng ko'pi 1000", kl(n(2027, 1, 5, 100, 60), 2027, 1, 12), [1000, 500, 2200, false]);
+teng("olov: o'rtacha 2200 — eng ko'pi 1000", kl(n(2027, 1, 5, 100, 12), 2027, 1, 12), [1000, 500, 2200, false]);
 teng("olov: bonuslar o'rtachaga kirmaydi", kl(n(2027, 1, 5, 80).concat([['xyK1', D(2027, 1, 5, 20)], ['xyk1b1', D(2027, 1, 7, 9)], ['xo5', D(2027, 1, 8, 9)]]), 2027, 1, 12)[2], 800);
 teng("olov: o'tgan hafta kirmagan — 300", kl(n(2027, 1, 5, 80), 2027, 1, 19), [300, 150, 0, false]);
-teng('olov: faqat tinglash bilan ham yonadi (28.12.2026 dan)', [kl([['xm', D(2027, 1, 12, 9), 0, 15]], 2027, 1, 12)[3], kl([['xm', D(2027, 1, 12, 9), 0, 14]], 2027, 1, 12)[3], kl([['xm', D(2026, 12, 28, 9), 0, 10]], 2026, 12, 28)[3]], [true, false, true]);
+teng('olov: faqat tinglash bilan ham yonadi (28.12.2026 dan)', [kl([['xm', D(2027, 1, 12, 9), 0, 3]], 2027, 1, 12)[3], kl([['xm', D(2027, 1, 12, 9), 0, 2]], 2027, 1, 12)[3], kl([['xm', D(2026, 12, 28, 9), 0, 10]], 2026, 12, 28)[3]], [true, false, true]);
 teng("olov: 28.12.2026 dan oldingi kunlar — eski shart (100 bali «Эшитиш»dan boshqa)", [kl([['xm', D(2026, 12, 27, 9), 0, 60]], 2026, 12, 27)[3], kl(n(2026, 12, 27, 10, 20), 2026, 12, 27)[3]], [false, true]);
 teng('olov: 7 kun qatori', (x => [x.hafta, x.bk])(T.kunlik(J(n(2027, 1, 11, 30).concat(n(2027, 1, 13, 30))), D(2027, 1, 13, 22))), [[1, 0, 1, 0, 0, 0, 0], 2]);
 /* OLV — joylanadigan kunning ertasi: bugun yonib bo'lgan olovlar o'chmasin. main'da hali yo'q bo'lsa tekshiriladi (deploy.sh joylashdan oldin chaqiradi) */
@@ -60,7 +60,8 @@ if (asl && !/\bOLV: \d/.test(asl)) {
   teng('olov: OLV — ertangi kun (takror.js REY.OLV: ' + er + ' qiling)', REY.OLV, er);
 }
 teng('tg.js: olov qatori', tgM().includes("'+" + REY.OLV_MIN / 2 + "'"), true); function tgM() { return fs.readFileSync(path.join(R, 'tg.js'), 'utf8'); }
-teng('tinglash: daqiqasi 20', P([['xm', J4 + 1e6, 0, 5]]), 100);
+const E3 = REY.ESH_DAN3;
+teng('tinglash: 04.01.2027 (dushanba) gacha daqiqasi 20, shu kundan 100', [T.haftaBoshi(E3), P([['xm', J4 + 1e6, 0, 5]]), P([['xm', E3 - 1000, 0, 5]]), P([['xm', E3, 0, 5]], E3)].map((x, i) => i ? x : x === E3), [true, 100, 100, 500 + REY.OLV_MIN / 2]);
 // jami = tarkib (tasodifiy jurnallar)
 let s = 7; const rn = n => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s % n; }; let farq = 0;
 for (let k = 0; k < 300; k++) {
@@ -76,7 +77,7 @@ const nomR = (/var TUR = (\[\[.*?\]\])/.exec(fs.readFileSync(path.join(R, 'reyti
 teng('turlar: «Нимага қанча балл» guruhlari = ustun nomlari, tartibi bir xil', ['Эъроб', 'Сарф', 'Якунлар', 'Луғат', 'Эшитиш', 'Олов'].map(x => { const a = nomR.indexOf("'" + x + "'"), b = nomT.indexOf("    ['" + x + "'],"), ok = a > 0 && b > oi; oi = b; return ok; }), [true, true, true, true, true, true]);
 // sahifa (tg.js) va server bilan bir xilligi
 const tg = fs.readFileSync(path.join(R, 'tg.js'), 'utf8'), son = n => +(new RegExp('\\b' + n + ' = (\\d+)').exec(tg.slice(tg.indexOf('var DAN = '))) || [])[1];
-teng('tg.js doimiylari = REY', ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN'].map(son), ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN'].map(n => REY[n]));
+teng('tg.js doimiylari = REY', ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN', 'ESH_DAQ3', 'ESH_DAN3'].map(son), ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN', 'ESH_DAQ3', 'ESH_DAN3'].map(n => REY[n]));
 teng('tg.js oynasi: DAR kuni va daraja bali REY bilan bir xil', [tg.includes('Date.now() >= ' + REY.DAR), tg.includes("DAR_ ? '+" + REY.DARB + "' : '+" + REY.MUS + "'")], [true, true]);
 teng('tg.js oynasi: +1000 / +5000 / +100', ["'+" + REY.BOB2 + "'", "'+" + REY.KITOB2 + "'", "'mus'"].every(x => tg.includes(x)), true);
 const yol = fs.readFileSync(path.join(R, 'yol.html'), 'utf8');
@@ -99,7 +100,7 @@ global.fetch = async (u, o) => ({ ok: true, json: async () => JSON.parse(o.body)
   const a = await sora({ kod: kod(3) }), jami = r => r.t && r.t[0] + r.t[1] + r.t[2] + r.t[3] + r.t[4] + r.t[6] === r.b;
   teng("server: 50 ta qatorning hammasida tarkib, yig'indisi = ball", [a.h.top.length, a.h.top.filter(jami).length], [50, 50]);
   teng("server: 50 dan pastdagi o'quvchi atrofida ham", [a.h.at.length, a.h.at.filter(jami).length, a.h.at.filter(r => r.men).length], [5, 5, 1]);
-  teng("server: tarkib turlari (60 savol, 1 so'z, 2 daqiqa, olov)", a.h.top[0].t, [600, 10, 40 * (hb >= REY.ESH_DAN ? 1 : 0.25), 0, t0 < REY.OLV ? 50 : 150, 2, 0]);
+  teng("server: tarkib turlari (60 savol, 1 so'z, 2 daqiqa, olov)", a.h.top[0].t, [600, 10, 2 * (hb >= E3 ? 100 : hb >= REY.ESH_DAN ? 20 : 5), 0, t0 < REY.OLV ? 50 : 150, 2, 0]);
   teng('server: «Сўзлар» qatorlarida tarkib yo‘q', a.b.top.concat(a.s.top).some(r => r.t), false);
   const r = await sora({ til: 'ru' }); teng('server: ruscha profil tarkibi alohida', r.h.top.map(x => x.t[0]), [30]);
   delete H(Rey.tk(hb))[Rey.id(kod(60))]; teng("server: hali hisoblanmagan o'quvchi — t yo'q, ro'yxat ishlaydi", (await sora({})).h.top[0].t, undefined);

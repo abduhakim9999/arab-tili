@@ -878,8 +878,8 @@
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
   if (window.KZ_RAM || window.JOY) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH»); JOY — faqat ko'rish (tepada) */
-  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000;   /* takror.js REY bilan bir xil */
-  function eNarx(t) { return t >= ESH_DAN ? ESH_DAQ2 : ESH_DAQ; }   /* tinglash daqiqasi bali: 14.12.2026 dushanbadan — 20 (12.12.2026), oldin — 5 */
+  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000, ESH_DAQ3 = 100, ESH_DAN3 = 1799002800000;   /* takror.js REY bilan bir xil */
+  function eNarx(t) { return t >= ESH_DAN3 ? ESH_DAQ3 : t >= ESH_DAN ? ESH_DAQ2 : ESH_DAQ; }   /* tinglash daqiqasi bali: 04.01.2027 dushanbadan — 100 (30.12.2026), 14.12.2026 dan — 20, oldin — 5 */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
     KO = SN ? 'ball-sinov-olov' : 'ball-olov';
   var LS = null; try { LS = window.localStorage; } catch (e) {}
@@ -1118,7 +1118,7 @@
      - tinglangan vaqt — audioning o'zi qancha oldinga surilgani (currentTime farqi ÷ tezlik; o'sha oraliqdagi soat vaqtidan oshmaydi —
        oldinga surib ball yig'ib bo'lmaydi). Kuzatuv: timeupdate, play/pause/seeking/ratechange, 5 s taymer, ilovaga qaytish — ekran o'chiq
        payt qaytganda to'liq qo'shiladi; orqaga surish (gapni takrorlash) — tinglangani sanalaveradi;
-     - har to'liq daqiqa — ESH_DAQ ball (14.12.2026 dan ESH_DAQ2 — 20, eNarx), kunlik chegara yo'q (06.12.2026 kech, foydalanuvchi: «300 lik limitni ol, ortiqcha narsa kerakmas,
+     - har to'liq daqiqa — ESH_DAQ ball (14.12.2026 dan 20, 04.01.2027 dan 100 — eNarx), kunlik chegara yo'q (06.12.2026 kech, foydalanuvchi: «300 lik limitni ol, ortiqcha narsa kerakmas,
        tushunarli bo'lsin»); qoldiq soniyalar keyingi audioga o'tadi, yarim kechada nolga tushadi;
      - jurnal yozuvi ['xm', oxirgi daqiqa vaqti, 0, daqiqalar] — 5 daqiqada bir yoki tinglash to'xtaganda (jurnal kichik tursin);
        ball-eshit = { k: kun, s: ms qoldiq, p: yozilmagan daqiqa, pt: oxirgi daqiqa vaqti };
@@ -1227,7 +1227,7 @@
     ['mus', DAR_ ? 'Сўз «Мустаҳкам»га чиқса' : 'Сўз «Мустаҳкам» бўлса', DAR_ ? 'Ҳар чиққанида, қайта чиқса ҳам' : '7 ва 21 кунлик текширувдан ўтса', DAR_ ? '+50' : '+100'],
     ['takror', 'Мустаҳкам сўз такрорланса', 'Ҳар сўз 30 кунда бир марта', '+10'],
     ['Эшитиш'],
-    ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN ? 'Душанба, 14 декабрдан. Ҳозирча — 5 балл' : '', '+20'],   /* 12.12.2026: 5 → 20 (ESH_DAN dan) */
+    ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN3 ? 'Душанба, 4 январдан. Ҳозирча — 20 балл' : '', '+100'],   /* 30.12.2026: 20 → 100 (ESH_DAN3 dan) */
     ['Олов'],
     ['olov', 'Кунлик мақсадга етилса', 'Мақсад — ўтган ҳафтадаги ўртачангизга қараб', '+150']
   ];
@@ -1326,7 +1326,7 @@
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
+  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, eNarx: eNarx, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:

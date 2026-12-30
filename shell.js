@@ -584,8 +584,19 @@
       return r;
     };
   })();
+  /* 🎧 tugmasida tinglash bali — «+100/дақ» (30.12.2026, ish/eshitish-yozuv; foydalanuvchi: «heckim eshitmayapti», «eshitish muhim» → «Qil»): narx — tg.js Ball.eNarx, 04.01.2027 gacha «+20» */
+  function ebl() {
+    var a = document.querySelector('.dh .lq'), n = window.Ball && Ball.eNarx && Ball.faol() ? Ball.eNarx(Date.now()) : 0; if (!a || !n) return;
+    var c = document.createElement('style');
+    c.textContent = '.dh .lq{position:relative}.dh .lq svg{transform:translateY(-4px)}.dh .lq .ebl{position:absolute;left:calc(50% + 3px);bottom:-9px;transform:translateX(-50%);height:17px;padding:0 5px;border-radius:9px;background:linear-gradient(180deg,#fffbe8,#ffe9a8);box-shadow:0 0 0 1px rgba(226,154,0,.55);' +
+      'color:#8a4f00;font:800 10px/17px system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}';
+    document.head.appendChild(c);
+    var b = document.createElement('span'); b.className = 'ebl'; b.textContent = '+' + n + '/дақ'; a.appendChild(b);
+    a.setAttribute('aria-label', 'Тинглаш, ҳар дақиқасига ' + n + ' балл');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ebl); else ebl();   /* 🎧 tugmasini sahifa shell.js dan keyin qo'shadi */
   if (au && window.Ball && /^dars\d+-holat$/.test((document.querySelector('script[data-key]') || { getAttribute: function () { return ''; } }).getAttribute('data-key') || '')) {
-    Ball.eshit(au);   /* dars audiosini tinglash ham «Эшитиш» bali (har daqiqa — 5, 06.12.2026; fiqh — yo'q) */
+    Ball.eshit(au);   /* dars audiosini tinglash ham «Эшитиш» bali (06.12.2026; narxi — Ball.eNarx; fiqh — yo'q) */
     /* bugungi tinglash bali — pleyer ustki chetida, darsda audio birinchi marta qo'yilgach (06.12.2026; tg.js Ball.eshitBelgi) */
     if (Ball.eshitBelgi) au.addEventListener('play', function bq() {
       au.removeEventListener('play', bq);

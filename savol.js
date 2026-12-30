@@ -83,6 +83,7 @@
       '.nl{display:flex;align-items:center;gap:12px;min-height:68px;padding:10px 14px;border-radius:16px;background:color-mix(in srgb,var(--ac) 7%,transparent);color:var(--tx);text-decoration:none}' +
       '.nl>svg{flex:none;width:24px;height:24px;color:var(--ac)}.nl>svg:last-child{width:18px;height:18px;color:var(--mu)}.nl div{flex:1;min-width:0}.nl b{display:block;font-size:15.5px;line-height:1.35;text-wrap:balance}' +
       '.nl small{display:block;margin-top:2px;font-size:13.5px;color:var(--mu)}' +
+      '.nl.ne{background:color-mix(in srgb,#f2b330 16%,transparent)}.nl.ne>svg:first-child{color:#d08a1d}.nl.ne small b{display:inline;font-size:inherit;white-space:nowrap;color:color-mix(in srgb,#dc8c00 78%,var(--tx))}' +
       '.na{display:flex;flex-direction:column;gap:10px}.nb{width:100%;min-height:58px;padding:8px 14px;border:1px solid var(--bd);border-radius:16px;background:var(--cd);color:var(--tx);font:inherit;font-size:16.5px;font-weight:600;line-height:1.3;cursor:pointer}' +
       '.nb.pr{border-color:var(--ac);background:var(--ac);color:var(--bg)}.nb small{display:block;font-size:13px;font-weight:400;opacity:.85}' +
       '.nt{display:flex;gap:8px}.nt>*{flex:1 1 0;min-width:0;min-height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px 4px;border:1px solid var(--bd);border-radius:16px;background:var(--cd);color:var(--tx);font:inherit;font-size:13.5px;line-height:1.2;text-align:center;text-decoration:none;cursor:pointer}' +
@@ -393,7 +394,7 @@
         var k = bz(kk(q)), o = get(k), d = T()[kk(q)] || {}, am = TRK[k], but = !!d.gap, w = but ? soz(q.l).map(function (x) { x = info(x); return x.v + x.pu; }).join(' ') : d.p || o.v, t = q.t ? iz(q) : am ? am[1] : '';
         return '<div' + (but ? ' class="but"' : '') + joy(q, but) + '><p>' + (t ? arw(boshsiz(t, w)) : mainLine(k)) + (window.DarsJoy ? '<br>' + DarsJoy.belgi : '') + '</p><span class="ar" lang="ar">' + w + '</span></div>';
       }).join('') + '</div>' : '') +
-      (otdi ? NL : '') + (ok && kd ? '<div class="na">' + kd + '</div>' : '') +
+      (otdi ? NL + eshL() : '') + (ok && kd ? '<div class="na">' + kd + '</div>' : '') +
       '<div class="nt">' + (ok ? '<button onclick="QTX.takror()">' + NI.qayta + 'Такрорлаш</button>' : '') +
         (QZ.length ? '<button onclick="qi=0;qshow()">' + NI.jav + 'Жавобларим</button>' : '') + '<a href="' + uy() + '">' + NI.uy + 'Бош саҳифа</a></div>');
     if (otdi) keyingi(function (u, x) {
@@ -406,8 +407,14 @@
   function sv(p) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>'; }
   var NI = { ok: sv('<path d="M5 12.5l4.5 4.5L19 7.5" stroke-width="3"/>'), qayta: sv('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.6h4.6"/>'),
     jav: sv('<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3.5 6l1.2 1.2L7 5M3.5 12l1.2 1.2L7 11M3.5 18l1.2 1.2L7 17"/>'), uy: sv('<path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-6h4v6"/>'),
+    esh: sv('<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/>'),
     lug: sv('<path d="M12 6v14"/><path d="M12 6c-2-1.6-4.6-2-8-2v14c3.4 0 6 .4 8 2 2-1.6 4.6-2 8-2V4c-3.4 0-6 .4-8 2z"/>'), ong: sv('<path d="M9 5l7 7-7 7"/>') };
   var NL = '<a class="nl" href="takror.html">' + NI.lug + '<div><b>Дарс сўзлари «Луғат»га қўшилди</b></div>' + NI.ong + '</a>';
+  /* «Энди эшитинг» qatori (30.12.2026, ish/eshitish-yozuv): dars o'tilgach — shu darsning «Эшитиш»iga; Эшитиш yo'q darsda (🎧 tugmasi yo'q) chiqmaydi. Narx — tg.js Ball.eNarx */
+  function eshL() {
+    var a = document.querySelector('.dh .lq'), n = window.Ball && Ball.eNarx && Ball.faol() ? Ball.eNarx(Date.now()) : 0;
+    return a && n ? '<a class="nl ne" href="' + a.getAttribute('href') + '">' + NI.esh + '<div><b>Энди дарсни эшитинг</b><small>Ҳар дақиқасига <b>+' + n + ' балл</b></small></div>' + NI.ong + '</a>' : '';
+  }
   function natV(h) { document.getElementById('p3').innerHTML = '<div class="qbox qnt">' + h + '</div>'; lugQoy(); }
   function natQ(B) {
     return '<div class="nq">' + QAV.map(function (nom, i) {
@@ -428,7 +435,7 @@
   }
   /* dars so'zlari «Луғат»da qaysi darajada (takror.js holatlar — «Луғат» bilan bir xil hisob) */
   function lugQoy() {
-    var e = document.querySelector('#p3 .nl'); if (!e) return;
+    var e = document.querySelector('#p3 .nl:not(.ne)'); if (!e) return;
     var m = location.pathname.match(/(\d+)\.html$/), n = m ? +m[1] : 0, J = function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null') || {}; } catch (x) { return {}; } };
     var T1 = window.Takror ? Promise.resolve() : new Promise(function (r) { var s = document.createElement('script'); s.src = 'takror.js'; s.onload = s.onerror = r; document.head.appendChild(s); });
     Promise.all([fetch('data/lugat.json').then(function (r) { return r.json(); }), T1]).then(function (a) {
@@ -463,7 +470,7 @@
   function asosKarta() {
     var B = hovuz(), A = B.filter(function (q) { return qv(q) === 1; }), n = A.length, nx = QZ[qi + 1], nom = nx ? qv(nx) : 0;
     natV('<div class="nh" data-kart="asos"><i>' + NI.ok + '</i><h3>Асосий қисм тугади</h3><p><span class="qsc" data-asos="' + n + '/' + n + '">' + n + ' / ' + n + '</span> савол тўғри ечилди</p><em>Дарс ўтилди ✓</em></div>' +
-      natQ(B) + NL + '<div class="na"><button class="nb pr" onclick="QTX.oldinga()">' + (nom === 2 ? 'Мустаҳкамлашга ўтиш →' : nom === 3 ? 'Чуқурга ўтиш →' : nx ? 'Давом этиш' : 'Натижа') + '</button></div>' +
+      natQ(B) + NL + eshL() + '<div class="na"><button class="nb pr" onclick="QTX.oldinga()">' + (nom === 2 ? 'Мустаҳкамлашга ўтиш →' : nom === 3 ? 'Чуқурга ўтиш →' : nx ? 'Давом этиш' : 'Натижа') + '</button></div>' +
       '<div class="nt bir"><a href="' + uy() + '">' + NI.uy + 'Бош саҳифа</a></div>');
     window.scrollTo(0, 0);
   }

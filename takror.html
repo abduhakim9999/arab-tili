@@ -250,7 +250,6 @@ body.tq-ses #app{overflow-x:clip}               /* 08.12.2026 (ish/karta-surish)
 .tq-yc{display:flex;justify-content:center;gap:6px;direction:rtl}   /* kataklar (30.12.2026): har harf alohida — bosib yoki surib almashtiriladi */
 .tq-yc button{position:relative;flex:0 1 44px;min-width:0;height:44px;padding:0;border-radius:10px;border:1.5px dashed var(--bd);border-color:color-mix(in srgb,var(--mu) 45%,transparent);background:transparent;color:var(--tx);font-size:25px;line-height:1;transition:border-color .12s,background-color .12s,transform .12s}
 .tq-yc button.f{border:0;background:color-mix(in srgb,var(--mu) 16%,transparent)}
-.tq-yc button.sel,.tq-yc button.f.sel{border:2px solid var(--ac);background:var(--tint);color:var(--ac)}
 .tq-yc button.ust,.tq-yc button.f.ust{border:2px solid var(--ac);background:var(--tint);transform:scale(1.1)}
 .tq-yc button.ora{transform:translateX(-7px)}.tq-yc button.orb{transform:translateX(7px)}
 .tq-yc button.ora::after{content:'';position:absolute;top:-6px;bottom:-6px;right:-12px;width:4px;border-radius:2px;background:var(--ac)}   /* ikki harf orasiga qo'yiladi */
@@ -262,7 +261,7 @@ body.tq-ses #app{overflow-x:clip}               /* 08.12.2026 (ish/karta-surish)
 .tq-ysh{position:fixed;z-index:60;left:0;top:0;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--ac);background:var(--cd);color:var(--ac);line-height:1;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .tq-yh{--g:8px;--k:7;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);direction:rtl;box-sizing:border-box;width:100%;max-width:calc(var(--k)*52px + (var(--k) - 1)*var(--g));margin:0 auto}   /* --k — bir qatorda nechta harf (sigY) */
 .tq-yh button{flex:none;width:calc((100% - (var(--k) - 1)*var(--g))/var(--k) - .02px);height:58px;padding:0;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:30px;line-height:1}
-.tq-yh button.ish{visibility:hidden}
+.tq-yh button.ish{opacity:.28;border-style:dashed;background:transparent}   /* javobda turgan harf — xira; bosilsa javobdan qaytadi */
 .tq-yh button:active:not(:disabled){transform:scale(.95)}
 .tq-yg.tg .tq-yh,.tq-yg.tg .tq-yc{opacity:.4}
 .tq-yg.ok .tq-yj{border-color:var(--tq-ok);background:var(--tq-okb)}
@@ -1970,8 +1969,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
        - harf bosilsa — javob qatoriga qo'shiladi (so'z ulanib, o'ngdan chapga yoziladi), toshi joyida bo'sh qoladi; ⌫ — oxirgisini qaytaradi;
          tagidagi kataklar — nechta harf kerakligi va har harf alohida; hamma harf qo'yilgach «Текшириш» ochiladi;
        - O'RTADAGI XATO HARFNI TUZATISH (30.12.2026, `ish/harf-tugma`; foydalanuvchi: «o'rtada bitta xato harf … o'chirib yana boshdan teradigan emas,
-         o'sha harfni o'zini almashtirsa bo'ladigan, surib qiladigan»): katak bosilsa — tanlanadi, keyingi bosilgan harf aynan o'sha joyga tushadi (eskisi
-         pastga qaytadi), ⌫ — faqat o'shani o'chiradi, qolganlari joyida. Surib: pastdagi harf katak ustiga — almashtiradi, ikki katak orasiga — orasiga
+         o'sha harfni o'zini almashtirsa bo'ladigan, surib qiladigan»): katakdagi harf (yoki pastdagi xirasi) bosilsa — pastga qaytadi, qolganlari
+         joyida, keyingi bosilgan harf aynan shu bo'sh katakka tushadi (31.12.2026; avval bosilsa «tanlanardi»); ⌫ — oxirgi harf. Surib: pastdagi harf katak ustiga — almashtiradi, ikki katak orasiga — orasiga
          kiradi (bo'sh katak qolgan bo'lsa); katakdagi harf boshqa katakka — o'rin almashadi, pastga — olib tashlanadi;
        - «Текшириш»: to'g'ri — javob qatorida so'z to'liq harakati bilan yashil; xato — qo'yilgani qizil, ostida to'g'risi yashil;
          «Билмадим» — to'g'risi ko'rsatiladi. Keyin karta o'zi aylanadi, «Кейинги» (to'g'ri javobda 1,5 s dan keyin o'zi) — sozV kabi;
@@ -1979,7 +1978,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
        - kompyuterda: arabcha harf tugmasi — o'sha harf toshi, Backspace — ⌫, Enter — «Текшириш» (keyin «Кейинги»). */
   var YO_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M17 9.5l-5 5M12 9.5l5 5"/></svg>';
   function sozY(bosh_, kh, Y, yon, n, t) {
-    var N = Y.harf.length, q = [], sel = -1;             /* q — kataklar: tosh raqami yoki null (bo'sh); sel — tanlangan katak */
+    var N = Y.harf.length, q = [];                       /* q — kataklar: tosh raqami yoki null (bo'sh) */
     for (var z = 0; z < N; z++) q.push(null);
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-yg" id="tqy">' +
       '<div class="tq-yj"><div class="tq-yw ar" lang="ar" dir="rtl" id="yw"></div><button class="tq-yo" id="yo" aria-label="Ўчириш" disabled>' + YO_SVG + '</button>' +
@@ -1996,36 +1995,38 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     function yangila() {
       var ox = N; while (ox && q[ox - 1] == null) ox--;                      /* o'rtadagi bo'sh joy ko'rinib turadi, oxiridagisi — yo'q */
       yw.innerHTML = q.slice(0, ox).map(function (i) { return i == null ? '<i class="tq-yb"></i>' : Y.tosh[i]; }).join('');
-      [].forEach.call(cz, function (c, i) { c.textContent = q[i] == null ? '' : Y.tosh[q[i]]; c.classList.toggle('f', q[i] != null); c.classList.toggle('sel', i === sel); });
-      [].forEach.call(tosh, function (b, i) { var k = q.indexOf(i) > -1; b.classList.toggle('ish', k); b.disabled = k; });
+      [].forEach.call(cz, function (c, i) { c.textContent = q[i] == null ? '' : Y.tosh[q[i]]; c.classList.toggle('f', q[i] != null); });
+      [].forEach.call(tosh, function (b, i) { var k = q.indexOf(i) > -1; b.classList.toggle('ish', k); });
       yo.disabled = !ox; tk.disabled = bosh1() > -1;
     }
-    function qoy(i, k) { q[k] = i; sel = -1; yangila(); }                    /* tosh i — k-katakka (turgani pastga qaytadi) */
+    function qoy(i, k) { q[k] = i; qoyildi = Date.now(); yangila(); }        /* tosh i — k-katakka (turgani pastga qaytadi) */
+    function qaytar(k) { q[k] = null; yangila(); }                           /* harf pastga qaytadi; joyi bo'sh qoladi, qolganlari surilmaydi — keyingi harf shu yerga */
     function orasiga(i, k) {                                                 /* k-katak oldiga: harflar eng yaqin bo'sh katak tomonga bittadan suriladi */
       var b = -1, x;
       for (x = 0; x < N; x++) if (q[x] == null && (b < 0 || Math.abs(x - k) < Math.abs(b - k))) b = x;
       if (b < 0) return;
-      q.splice(b, 1); q.splice(b < k ? k - 1 : k, 0, i); sel = -1; yangila();
+      q.splice(b, 1); q.splice(b < k ? k - 1 : k, 0, i); yangila();
     }
+    var qoyildi = 0;                                                         /* harfni ikki marta tez bosib yuborsa — darrov qaytib ketmasin */
     var surildi = 0;                                                         /* surishdan keyingi «bosish» o'tkazib yuboriladi */
     [].forEach.call(tosh, function (b, i) {
       b.onclick = function () {
-        if (tugadi || Date.now() - surildi < 350 || b.classList.contains('ish')) return;
-        var k = sel > -1 ? sel : bosh1();
+        if (tugadi || Date.now() - surildi < 350) return;
+        var k = q.indexOf(i);
+        if (k > -1) { if (Date.now() - qoyildi > 350) qaytar(k); return; }
+        k = bosh1();
         if (k < 0) { yc.classList.remove('sil'); yc.offsetWidth; yc.classList.add('sil'); return; }   /* joy yo'q — kataklar «qaysi biri?» deb qimirlaydi */
         qoy(i, k);
       };
       sur(b, i, -1);
     });
     [].forEach.call(cz, function (c, k) {
-      c.onclick = function () { if (tugadi || Date.now() - surildi < 350) return; sel = sel === k ? -1 : k; yangila(); };
+      c.onclick = function () { if (tugadi || Date.now() - surildi < 350 || q[k] == null) return; qaytar(k); };
       sur(c, -1, k);
     });
     yo.onclick = function () {
       if (tugadi) return;
-      if (sel > -1 && q[sel] != null) { q[sel] = null; yangila(); return; }   /* tanlangani o'chadi, joyi tanlanganicha qoladi — keyingi harf shu yerga */
-      for (var k = N - 1; k > -1; k--) if (q[k] != null) { q[k] = null; break; }
-      sel = -1; yangila();
+      for (var k = N - 1; k > -1; k--) if (q[k] != null) { qaytar(k); break; }
     };
     /* surish: el — tosh (i) yoki katak (k0). Nishon — barmoq ostidagi katak; ikki katak orasi (chetki 25%) — faqat pastdan olingan harf va bo'sh katak bor bo'lsa */
     function sur(el, i, k0) {
@@ -2049,8 +2050,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
         surildi = Date.now(); sh.remove(); sh = null; el.classList.remove('ket'); tosha();
         if (bekor || tugadi) return;
         if (k0 < 0) { if (nish) { if (nish.ora) orasiga(i, nish.k); else qoy(i, nish.k); } }
-        else if (nish) { var t = q[nish.k]; q[nish.k] = q[k0]; q[k0] = t; sel = -1; yangila(); }
-        else if (e.clientY - h * .65 > yc.getBoundingClientRect().bottom + 12) { q[k0] = null; sel = -1; yangila(); }
+        else if (nish) { var t = q[nish.k]; q[nish.k] = q[k0]; q[k0] = t; yangila(); }
+        else if (e.clientY - h * .65 > yc.getBoundingClientRect().bottom + 12) qaytar(k0);
       }
       function yur(e) {
         if (!sh) {
@@ -2077,7 +2078,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       if (tugadi || cur !== kart) return;
       tugadi = true;
       var bor = q.some(function (x) { return x != null; }), ok = !bm && bosh1() < 0 && yozuv() === Y.soz;
-      sel = -1; [].forEach.call(cz, function (c) { c.classList.remove('sel'); c.disabled = true; });
+      [].forEach.call(cz, function (c) { c.disabled = true; });
       [].forEach.call(tosh, function (b) { b.disabled = true; });
       yo.disabled = true;
       yg.classList.add('tg');
@@ -2216,7 +2217,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     if (yg && !yg.classList.contains('tg')) {           /* harflardan yig'ish (sozY): harf — o'sha tosh, Backspace — ⌫, Enter — «Текшириш» */
       if (e.key === 'Backspace') { e.preventDefault(); document.getElementById('yo').click(); return; }
       if (e.key === 'Enter') { e.preventDefault(); b = document.getElementById('tk'); if (b && !b.disabled) b.click(); return; }
-      if (e.key.length === 1) { b = [].filter.call(yg.querySelectorAll('#yh button'), function (y) { return !y.disabled && y.textContent === e.key; })[0]; if (b) { e.preventDefault(); b.click(); } }
+      if (e.key.length === 1) { b = [].filter.call(yg.querySelectorAll('#yh button'), function (y) { return !y.classList.contains('ish') && y.textContent === e.key; })[0]; if (b) { e.preventDefault(); b.click(); } }
       return;
     }
     if (kn && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); kn.click(); return; }

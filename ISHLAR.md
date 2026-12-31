@@ -8,6 +8,7 @@ Oxirgi joylash: v435 · 31.12.2026 10:32 · tayyor d61aaf4c4a4898487cc54728c7cb0
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
+| kopligi-karta | ishda | 31.12.2026 12:42 | «Арабчаси?» kartasi: ma'no ko'plikda bo'lsa javob va variantlar ham ko'plikda (101 عُلُومٌ …) | takror.js, takror.html, data/lugat.json, src/build/variant_tekshir.js | — |
 | eshitish-100 | joylandi v435 | 31.12.2026 10:32 | Эшитиш: 04.01.2027 dan daqiqasiga 100 ball; dars 🎧 yonida va natija oynasida yozuv | takror.js | ochish: reyting.html |
 | eshitish-yozuv | joylandi v435 | 31.12.2026 10:32 | Dars 🎧 tugmasida va natija oynasida «+100/дақ» yozuvi (maket) | shell.js | ochish: 9.html |
 | harf-tugma | joylandi v435 | 31.12.2026 10:32 | Takror «…йиғинг»: harflar ikkinchi qatori «Кейинги/Текшириш» tugmasi ostida qolmasin | takror.html | ochish: takror.html#karta=y315,y2377 |

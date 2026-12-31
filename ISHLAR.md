@@ -8,6 +8,7 @@ Oxirgi joylash: v434 · 30.12.2026 00:07 · tayyor ea5958473d333ff353d63a2ebefdd
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
+| belgi-qaytish | ishda | 31.12.2026 09:42 | «Билмайман» қайта босилса — сўз айнан олдинги даражасига | takror.html, yol.html, baza.js, shell.js | malumot; ochish: takror.html#lugat |
 | eshitish-100 | tayyor | 30.12.2026 07:59 | Эшитиш: 04.01.2027 dan daqiqasiga 100 ball; dars 🎧 yonida va natija oynasida yozuv | takror.js | ochish: reyting.html |
 | eshitish-yozuv | tayyor | 30.12.2026 10:06 | Dars 🎧 tugmasida va natija oynasida «+100/дақ» yozuvi (maket) | shell.js | ochish: 9.html |
 | harf-tugma | tayyor | 31.12.2026 09:31 | Takror «…йиғинг»: harflar ikkinchi qatori «Кейинги/Текшириш» tugmasi ostida qolmasin | takror.html | ochish: takror.html#karta=y315,y2377 |

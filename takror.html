@@ -708,11 +708,13 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   var QAYTA = false;                                   /* kartalarni qayta yig'ish kerak (mashqda «аниқ биламан» so'z xato topildi) */
   /* so'z belgilari: b — «Билмайман», a — «Биламан» (bosilgan vaqt; 7 kundan keyin «Такрор»da so'raladi — takror.js), k — eski «biladi deb
      o'tgan» (saralash, imtihon). Bitta so'zda b ustun. 23.11.2026 (foydalanuvchi: «Биламан»ni bossa — 7 kundan keyin so'raladi): qiymat — vaqt;
-     eski «1» lar va W.k — shu ochilishdagi vaqt bilan W.a ga ko'chiriladi (7 kundan keyin «Такрор»da tekshiriladi). */
+     eski «1» lar va W.k — shu ochilishdagi vaqt bilan W.a ga ko'chiriladi (7 kundan keyin «Такрор»da tekshiriladi).
+     31.12.2026 (ish/belgi-qaytish): b dan OLDINGI a o'chirilmaydi — hisobda b ustun (birlik() vaqt bo'yicha), b qaytarib olinsa so'z aynan oldingi
+     pog'onasiga qaytadi (o'zi belgilab 7 / 21 kunlik tekshiruvdan o'tgani ham). Shu juftlik: wOl (yol.html ham), baza.js sozQ, shell.js. */
   function wOl() {
     try { W = JSON.parse(L(KB) || '{}') || {}; } catch (e) { W = {}; } W.v = 1; W.b = W.b || {}; W.k = W.k || {}; W.s = W.s || {}; W.a = W.a || {};
     var i, ozg = false, t = hozir();
-    for (i in W.a) if (W.b[i]) { delete W.a[i]; ozg = true; } else if (W.a[i] === 1 || W.a[i] === true) { W.a[i] = t; ozg = true; }
+    for (i in W.a) if (W.b[i] && !(+W.a[i] > 1 && +W.b[i] > +W.a[i])) { delete W.a[i]; ozg = true; } else if (W.a[i] === 1 || W.a[i] === true) { W.a[i] = t; ozg = true; }
     for (i in W.k) { if (!W.b[i] && !W.a[i]) W.a[i] = t; delete W.k[i]; ozg = true; }
     if (ozg && D) wYoz();
   }
@@ -793,7 +795,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   /* o'rganilgan so'z «билмайман» belgisidan o'zi chiqadi */
   function tozala() {
     var o = false, id;
-    for (id in W.b) { var st = E.soz(id).st; if (st === 'g' || st === 'm') { delete W.b[id]; o = true; } }
+    for (id in W.b) { var st = E.soz(id).st; if (st === 'g' || st === 'm') { delete W.b[id]; delete W.a[id]; o = true; } }   /* a — b dan oldingi eski belgi: yangidan o'rganildi, hisob javoblardan */
     if (o) wYoz();
   }
   /* «Биламан» so'zi «Такрор»da necha kundan keyin so'raladi (0 — bugun; 1-tekshiruv — KUT, 2-si — KUT2 kun) */
@@ -1110,8 +1112,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     /* 23.11.2026 (foydalanuvchi): ✓ «Биламан» — so'z «биламан»ga, ostida «N кундан кейин «Такрор»да сўралади»; 🔖 «Билмайман» — istalgan
        pog'onadan (мустаҳкам ham) «билмайман»ga, yo'l boshidan. ✓ faqat hali bilinmagan so'zda (билмайман, ўрганяпман).
        31.12.2026 (ish/bilaman-tugma; foydalanuvchi: «bilaman qatorida ham bilaman yozug'i ko'rinib turibdi-da, shu kerakmi … bilmaymanni bosib
-       orqaga qaytarish mumkin-ku»): «Биламан»dagi so'zda ✓ yo'q (o'zi belgilaganida ham). Qaytarish — 🔖 ikki marta (belgi qo'yiladi, olinadi):
-       so'z jurnalidagi oldingi pog'onasiga qaytadi, natijasi ✓ ni qayta bosish bilan bir xil edi.
+       orqaga qaytarish mumkin-ku»): «Биламан»dagi so'zda ✓ yo'q (o'zi belgilaganida ham). Adashib 🔖 bosilsa — qayta bosish
+       so'zni aynan oldingi pog'onasiga qaytaradi (wOl izohi).
        «Биламан»ga o'tgani chiziqdan bilinsin: o'zi belgilagan so'zda ham uchala chiziq yashil (avval kulrang / sariq qolardi, belgi — to'la ko'k tugma edi) */
     /* 26.11.2026 (foydalanuvchi: «fe'llarda moziy, muzore', masdar yozilish kerak … katta kitoblardek», masdari ikkita bo'lsa — ikkalasi):
        fe'l qatori — moziy – muzore' – masdar (amrsiz; ko'makchi masdardan keyin, kitobdagidek); ma'no «-моқ»da qoladi */
@@ -1151,6 +1153,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
        yangi holatni ko'rsatadi (tugma, chiziqlar, kun), lekin boshqa guruhga ko'chmaydi, filtrdan chiqmaydi; ketma-ket belgilash qulay,
        adashib bosilgani ko'z oldida. Yangi tartib — ro'yxat qayta ochilganda yoki filtr (daraja, guruh, tur) almashganda (QOT tozalanadi).
        Qidiruv yozilganda — o'rni saqlanadi. muzla() — belgi o'zgarishidan OLDIN, faqat birinchi marta (eski o'rni) */
+    var OLD = lugat.OLD || (lugat.OLD = {});   /* ustidan yana «Билмайман» bosilgan, avval ham belgilanib qayta o'rganilayotgan so'z: oldingi {a, b} */
     function muzla(id) {
       if (QOT[id]) return;
       for (var i = 0; i < MT_.length; i++) if (String(MT_[i].r.id) === String(id)) {
@@ -1198,7 +1201,8 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
         muzla(id);                                      /* 22.12.2026: so'z ro'yxatdagi joyida qoladi (yuqorida QOT) */
         var yangiA = false, eskiB = { a: W.a[id], b: W.b[id], k: W.k[id] };
         if (ab) { W.a[id] = hozir(); delete W.b[id]; delete W.k[id]; yangiA = true; tst = '«Бугунги машқ»да сўралади';   /* 27.11.2026: «Такрор» bo'limi «Бугунги машқ»ga birlashgan */ }
-        else if (E.soz(id).st === 'b') delete W.b[id]; else { W.b[id] = hozir(); delete W.k[id]; delete W.a[id]; tst = '«Ўрганиш»га қўшилди'; }
+        else if (E.soz(id).st === 'b') { delete W.b[id]; if (OLD[id]) { W.b[id] = OLD[id].b; if (OLD[id].a) W.a[id] = OLD[id].a; delete OLD[id]; } }   /* 31.12.2026: adashib bosilgani — aynan oldingi pog'onaga (a saqlanib turadi — wOl izohi) */
+        else { if (W.b[id]) { OLD[id] = eskiB; delete W.a[id]; } else delete OLD[id]; W.b[id] = hozir(); delete W.k[id]; tst = '«Ўрганиш»га қўшилди'; }
         wYoz(); qur();                                  /* belgi navbatni o'zgartiradi (билмайман — «Ўрганиш»da birinchi, биламан — 7 kundan keyin «Такрор») */
         if (yangiA && tekBoshla(id, eskiB)) return;    /* 08.12.2026: «Биламан» — bitta variantli savol (yuqorida «BELGI TEKSHIRUVI»); savol bo'lmasa — so'z «Бугунги машқ»da tekshiriladi */
         if (yangiA && E.soz(id).xk === E.kun(hozir())) tst = 'Бугун бу сўзда хато бўлди — эртага «Бугунги машқ»да сўралади';

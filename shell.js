@@ -1068,7 +1068,7 @@ document.addEventListener('click', function (e) {
         b.onclick = function (e) {
           e.stopPropagation();
           var W = ol();
-          if (W.b[id]) delete W.b[id]; else { W.b[id] = Date.now(); delete W.k[id]; if (W.a) delete W.a[id]; }   /* qiymat — bosilgan vaqt (takror.js: shundan keyin «билмайман») */
+          if (W.b[id]) delete W.b[id]; else { W.b[id] = Date.now(); delete W.k[id]; }   /* qiymat — bosilgan vaqt (takror.js: shundan keyin «билмайман»); eski W.a qoladi — qaytarib olinsa oldingi pog'onasiga (takror.html wOl, 31.12.2026) */
           W.t = Date.now();
           try { localStorage.setItem(KB, JSON.stringify(W)); } catch (x) {}
           b.setAttribute('aria-pressed', W.b[id] ? 'true' : 'false');
@@ -1609,7 +1609,7 @@ document.addEventListener('click', function (e) {
     var yoz = function () { b.setAttribute('aria-pressed', W.b[r.id] ? 'true' : 'false'); b.innerHTML = BM + '<span>Билмайман</span>'; };
     b.onclick = function (e) {
       e.stopPropagation(); W = ol();
-      if (W.b[r.id]) delete W.b[r.id]; else { W.b[r.id] = Date.now(); delete W.k[r.id]; if (W.a) delete W.a[r.id]; }   /* 22.11.2026: qaytarib olish «биламан» qilmaydi; 23.11: qiymat — bosilgan vaqt */
+      if (W.b[r.id]) delete W.b[r.id]; else { W.b[r.id] = Date.now(); delete W.k[r.id]; }   /* 22.11.2026: qaytarib olish «биламан» qilmaydi (avval «биламан» bo'lgani — qaytadi, 31.12.2026: eski W.a qoladi); 23.11: qiymat — bosilgan vaqt */
       W.t = Date.now();
       try { localStorage.setItem(KB, JSON.stringify(W)); } catch (x) {}
       yoz();

@@ -139,7 +139,8 @@ JS = """() => {
     return {k: k, l: +p[0], w: +p[1], t: d.t, s: QTX.savol(qq),
             o: o.map(function(x){ return x.w; }), ok: o.map(function(x){ return x.k || ''; }),
             to: o.map(function(x){ return !!x.ok; }).indexOf(true), iz: QTX.iz(qq), v: get(b).v, x: d.x || '', bq: QTX.bq ? QTX.bq(qq) : 0,
-            p: d.p || '', pj: d.p ? QTX.qismJoy(String(get(b).v).replace(/<[^>]*>/g, ''), d.p, b) : -1, qv: QTX.qv ? QTX.qv(qq) : 1, yt: d.yt ? 1 : 0, bt: d.gap ? 1 : 0};
+            p: d.p || '', pj: d.p ? QTX.qismJoy(String(get(b).v).replace(/<[^>]*>/g, ''), d.p, b) : -1, qv: QTX.qv ? QTX.qv(qq) : 1, yt: d.yt ? 1 : 0, bt: d.gap ? 1 : 0,
+            br: (d.br || []).map(function(x){ var kx = p[0] + '-' + x[0]; return x[1] ? [x[0], x[1], QTX.qismJoy(String(get(kx).v).replace(/<[^>]*>/g, ''), x[1], kx)] : [x[0]]; })};
   });
   return {lines: lines, q: q, t: t, kir: !!TU._kir};
 }"""
@@ -576,6 +577,8 @@ def main():
                 r['p'] = q['p']
                 if ln['w'][q['w']][0].count(q['p']) > 1:   # harf so'zda bir necha marta — o'rni (savol.js qismJoy; yol.html qismT, 27.12.2026)
                     r['pj'] = q['pj']
+            if q.get('br'):                         # javob bir necha so'zniki — sherik so'zlar ham belgilanadi (31.12.2026; yol.html qatorT)
+                r['br'] = q['br']
             if P.get('kir'):
                 r['qv'] = q.get('qv') or 1
             if ln['sp']:

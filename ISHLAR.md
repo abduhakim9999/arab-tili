@@ -7,7 +7,7 @@ Oxirgi joylash: v436 · 31.12.2026 17:46 · tayyor 3d0db78cb7bcd471eb7652cfb5280
 
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
-| tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
+| tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | ochish: 3.html#g6 |
 | ikki-soz | ishda | 31.12.2026 20:18 | «Эъроб» tarjima savollari: javob ikki so'zniki, belgi bitta so'zda (16-dars إِلَى أَيْنَ) — hamma darslar + tekshiruv | savol.js | ochish: 16.html#t3 |
 | kopligi-karta | joylandi v436 | 31.12.2026 17:46 | «Арабчаси?» kartasi: ma'no ko'plikda bo'lsa javob va variantlar ham ko'plikda (101 عُلُومٌ …) | takror.js, takror.html, data/lugat.json, src/build/variant_tekshir.js | ochish: takror.html#karta=u2157,u826 |
 | oxirgi-soz | joylandi v436 | 31.12.2026 17:46 | «Бошлаш»: bugungi mashqda bitta so'z qolsa va u oxirgi javob berilgani bo'lsa — mashq ochiladi | takror.js | ochish: takror.html#karta=u2157 |

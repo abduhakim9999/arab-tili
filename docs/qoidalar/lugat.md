@@ -154,6 +154,15 @@ Foydalanuvchi, 73-dars دَعَا va 74-dars عَنْ kartalari skrinshoti: «Ne
 
 **Qayerda:** `src/build/karta-shakl.json` (kodlar fayl boshida) → `ajrat.py`. Yangi darsda `ajrat.py` to'xtab, qaysi so'zligini aytadi: shakl kodi yo'q, gapdagi shakli aniqlanmadi, harf tarjimada belgilanmagan yoki ko'p ma'noli harf / fe'l gapsiz. Har kod gap va ustoz tarjimasiga qarab, o'ylab qo'yiladi.
 
+## 4c. Takror kartasi — savol va javob soni bir xil: birlik yoki ko'plik (31.12.2026)
+Foydalanuvchi, 101-dars عِلْمٌ kartasi skrinshoti («Арабчаси?» — «(кўплиги) табиий фанлар», to'g'ri javob عِلْمٌ, variantlar ham birlikda) → taklif → «Hammasini tuzat».
+
+- **Lug'atda:** ma'no so'zning faqat ko'pligiga tegishli bo'lsa, yozuv «(кўплиги) …» bilan boshlanadi va ko'pligi (`jam`) yozilgan bo'ladi: عِلْمٌ ج عُلُومٌ «(кўплиги) табиий фанлар». Belgisiz «…лар» yozilmaydi.
+- **«Арабчаси?» va harflardan yig'ish:** ma'no ko'plikda — javob ham, hamma variant ham ko'plikda (عُلُومٌ، عَوَاصِمُ، مَعْلُومَاتٌ); aks holda hammasi birlikda.
+- **Son izohi savolda va variantda yozilmaydi** («Маъноси?»da ham — faqat to'g'ri javobda turib, uni bildirib qo'yardi): «(кўплиги) табиий фанлар» → «табиий фанлар», «бола, гўдак; (кўплиги) фарзандлар» → «бола, гўдак», «адабиёт (кўплиги: тил-адабиёт)» → «адабиёт». «Маъноси?»da to'g'ri javob ko'plikda bo'lsa, variantlarning ko'pi ham ko'plikda.
+- **O'zgarmaydi:** javobdan keyin kartada birligi ham, ko'pligi ham; «Маъноси?» orqasida va «Луғат»da to'liq yozuv («(кўплиги) …»).
+- **Tekshiruv:** `variant_tekshir.js` 10-band (har «joyla»da majburiy). Birlikdagi so'zning ma'nosi o'zi «…лар» bo'lsa (3 أَهْلٌ «яқинлар» — jamlovchi ot), shu fayldagi `BIRLAR` ga sababi bilan yoziladi.
+
 ## 5. Ranglar
 | Rang | Nima |
 |---|---|

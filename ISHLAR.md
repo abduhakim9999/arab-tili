@@ -8,6 +8,7 @@ Oxirgi joylash: v435 · 31.12.2026 10:32 · tayyor d61aaf4c4a4898487cc54728c7cb0
 | Ish | Holat | Sana | Nima | Fayllar | Belgi |
 |---|---|---|---|---|---|
 | tarjima-3 | ishda | 28.12.2026 13:48 | 3-dars: so'zma-so'z ma'no va Синхрон («Таркиб» ichida) | 3.html | — |
+| ball-sinx | ishda | 31.12.2026 17:19 | Рейтинг: o'z bali va boshqalar ko'radigan ball bir xil bo'lsin (yuborish, birlashtirishda imtihon natijasi) | baza.js, tg.js, reyting.html, yol.html, shell.js, sarf.html | malumot; ochish: reyting.html |
 | kopligi-karta | tayyor | 31.12.2026 12:57 | «Арабчаси?» kartasi: ma'no ko'plikda bo'lsa javob va variantlar ham ko'plikda (101 عُلُومٌ …) | takror.js, takror.html, data/lugat.json, src/build/variant_tekshir.js | ochish: takror.html#karta=u2157,u826 |
 | oxirgi-soz | tayyor | 31.12.2026 17:11 | «Бошлаш»: bugungi mashqda bitta so'z qolsa va u oxirgi javob berilgani bo'lsa — mashq ochiladi | takror.js | ochish: takror.html#karta=u2157 |
 | eshitish-100 | joylandi v435 | 31.12.2026 10:32 | Эшитиш: 04.01.2027 dan daqiqasiga 100 ball; dars 🎧 yonida va natija oynasida yozuv | takror.js | ochish: reyting.html |

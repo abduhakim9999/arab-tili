@@ -20,6 +20,8 @@
 //      savolda va variantda son izohi («(кўплиги)», «(бирлиги)») yo'q; ma'no ko'plikda bo'lsa («(кўплиги) …») — «Арабчаси?» javobi, hamma varianti va yig'iladigan
 //      so'z ko'plik shakli, aks holda — birlik; ko'pligi bor so'zning ma'nosi belgisiz «…лар» bo'lib qolmagan (BIRLAR — istisno, sababi bilan);
 //      so'zning o'zi boshqa so'zning ko'pligi bo'lsa — ma'nosi ham ko'plikda.
+//  11. (31.12.2026, `ish/oxirgi-soz`; bitta so'z qolib, u oxirgi javob berilgani bo'lsa «Бошлаш» hech narsa ochmasdi) NAVBAT: «N та сўз» deb turgan ekan,
+//      keyingi karta doim bor, xatolari ham shu kuni tugaydi — 1–3 so'z bilan 45 kunlik tasodifiy mashq × 180 marta.
 // Ma'lumot uchun (exit ga ta'sir qilmaydi): varianti to'liq chiqmagan kartalar soni; gapida so'z biror ibora ichida turgan kartalar.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -137,6 +139,23 @@ L.filter(r => r.tur === 'fel' && r.d < 70).forEach(r => {
   const v = RUV[r.d] && RUV[r.d][String(r.kn)];
   if (v && v.m && !(v.mz && v.mz.length)) xato.push(r.d + '-dars ' + r.ar + " — ruscha o'tgan zamon ma'nosi (mz) yo'q: src/ru/d" + String(r.d).padStart(2, '0') + '.json voc["' + r.kn + '"]');
 });
+// 11: navbat
+const NV = new Set(), KUN = 864e5, T0 = Date.UTC(2026, 11, 1, 5), NS = L.filter(r => r.tur === 'soz' && !r.ay && !r.asl).slice(0, 200);
+for (let m = 0; m < 180; m++) {
+  const lug = Array.from({ length: m % 3 + 1 }, (_, i) => NS[(m * 7 + i * 31) % NS.length]);
+  const Q = T.yarat({ lugat: lug, barcha: lug, mashq: [], darslar: DD, faol: [...new Set(lug.map(r => r.d))], jurnal: [], ustun: [], ustunSoz: [], belgi: () => ({}) });
+  for (let k = 0; k < 45; k++) {
+    if (rnd() < .2) continue;                                                       // kirmagan kuni
+    let t = T0 + k * KUN, n = 0;
+    while (Q.bugun(t).jami) {
+      const x = Q.keyingi(t, 't') || Q.keyingi(t, 'o');
+      if (!x) { NV.add("navbat: «" + Q.bugun(t).jami + " та сўз» bor, keyingi karta yo'q (" + lug.length + " so'z)"); break; }
+      if (++n > 60) { NV.add("navbat tugamayapti (" + lug.length + " so'z)"); break; }
+      Q.javob(x.k.id, n > 20 || rnd() < .75, 2000, t += 5000);
+    }
+  }
+}
+NV.forEach(x => xato.push(x));
 xato.forEach(x => console.log('XATO  ' + x));
 console.log('kartalar: ' + K.length + ', variant chaqiruvi: ' + jami + ' (har karta 4 va 6 variant × ' + MARTA + ')');
 const kk = Object.keys(kam);

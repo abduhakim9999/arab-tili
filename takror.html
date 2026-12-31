@@ -785,7 +785,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     AKT = {};                                           /* 22.11.2026: faol darsdagi eski so'z (`ay`) — o'sha yozuv ham «mening so'zlarim»da */
     D.l.forEach(function (r) { if (r.ay && FAOL.indexOf(r.d) > -1) AKT[r.ay] = 1; });
     QAYTA = false;
-    if (KRT) { j = []; D.d.forEach(function (d) { if (FAOL.indexOf(d.n) < 0) FAOL.push(d.n); }); KRT.forEach(function (w, i) { (KRY[w] ? [40, 39, 38, 31] : KRU[w] ? [1] : [30, 29, 28]).forEach(function (d) { j.push(['w' + w + 'a', Date.now() - d * 864e5 + i, 3, 3000]); }); }); j.push(['x', Date.now(), 3, 3000]); }   /* 7 kunlik tekshiruv — «Маъноси?» */
+    if (KRT) { j = []; D.d.forEach(function (d) { if (FAOL.indexOf(d.n) < 0) FAOL.push(d.n); }); KRT.forEach(function (w, i) { (KRY[w] ? [40, 39, 38, 31] : KRU[w] ? [1] : [30, 29, 28]).forEach(function (d) { j.push(['w' + w + 'a', Date.now() - d * 864e5 + i, 3, 3000]); }); }); }   /* 7 kunlik tekshiruv — «Маъноси?» */
     E = Takror.yarat({ shakl: shaklTuri, lugat: KRT ? D.l.filter(function (r) { return KRT.indexOf(r.id) > -1; }) : D.l, barcha: D.l, mashq: [], darslar: D.d, faol: FAOL, jurnal: j, ustun: [],   /* 26.11.2026: grammatika savollari — dars «Эъроб»ида va «Боб якуни»da (yol.html); bu yerda faqat so'z */ ustunSoz: usz,
       belgi: function (id) { return { a: W.a[id], b: W.b[id] }; } });
     tozala();

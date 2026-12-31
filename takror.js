@@ -553,7 +553,7 @@ function yarat(o) {
           if (h.YQ.length && (!h.YW.length || (h.yQ + 1) * 2 <= h.yW)) x = h.YQ[0];
           else x = h.YW[0];
         }
-        if (!x) x = tanla(h.L2, oxirgi) || h.L2[0];
+        if (!x) x = tanla(h.L2, oxirgi) || h.L2[0] || h.L1[0];   /* L1[0] — faqat o'sha oxirgi so'z qolgan bo'lsa ham chiqadi (31.12.2026, `ish/oxirgi-soz`: kecha eng oxirida javob berilgan bitta so'z qolsa, «Бошлаш» hech narsa ochmasdi) */
       }
       if (!x) return null;
       var o2 = rej === 'r' ? h.R : rej === 't' ? h.T : navbatO(h);

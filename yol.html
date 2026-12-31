@@ -479,7 +479,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     });
   }
   function ol() { try { R = JSON.parse(L(KY) || '{}') || {}; } catch (e) { R = {}; } R.v = 1; R.d = R.d || {}; R.e = R.e || {}; wOl(); }
-  function wOl() { try { W = JSON.parse(L(KB) || '{}') || {}; } catch (e) { W = {}; } W.v = 1; W.b = W.b || {}; W.k = W.k || {}; W.s = W.s || {}; W.a = W.a || {}; for (var i in W.a) if (W.b[i]) delete W.a[i]; KOR = null; }   /* a — «аниқ биламан» (takror.html «Луғат»da qo'yiladi); b ustun */
+  function wOl() { try { W = JSON.parse(L(KB) || '{}') || {}; } catch (e) { W = {}; } W.v = 1; W.b = W.b || {}; W.k = W.k || {}; W.s = W.s || {}; W.a = W.a || {}; for (var i in W.a) if (W.b[i] && !(+W.a[i] > 1 && +W.b[i] > +W.a[i])) delete W.a[i]; KOR = null; }   /* a — «аниқ биламан» (takror.html «Луғат»da qo'yiladi); b ustun, undan oldingi a saqlanadi (takror.html wOl, 31.12.2026) */
   function wYoz() { W.t = Date.now(); var a = W.a, bor = false, i; for (i in a) { bor = true; break; } if (!bor) delete W.a; LS(KB, JSON.stringify(W)); W.a = a || {}; }   /* t — baza.js birlashtirishi uchun (qaysi nusxa yangi); bo'sh «a» yozilmaydi */
   function hozir() { return Date.now() + (SINOV ? (+L('takror-sinov-kun') || 0) * 86400000 : 0); }   /* sinovda «+1 кун» siljishi bilan (takror.html dagi kabi) */
   function jurnalOl() { try { return (JSON.parse(L(KJ) || '{}').j) || []; } catch (e) { return []; } }

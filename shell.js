@@ -584,8 +584,19 @@
       return r;
     };
   })();
+  /* 🎧 tugmasida tinglash bali — «+100/дақ» (30.12.2026, ish/eshitish-yozuv; foydalanuvchi: «heckim eshitmayapti», «eshitish muhim» → «Qil»): narx — tg.js Ball.eNarx, 04.01.2027 gacha «+20» */
+  function ebl() {
+    var a = document.querySelector('.dh .lq'), n = window.Ball && Ball.eNarx && Ball.faol() ? Ball.eNarx(Date.now()) : 0; if (!a || !n) return;
+    var c = document.createElement('style');
+    c.textContent = '.dh .lq{position:relative}.dh .lq svg{transform:translateY(-4px)}.dh .lq .ebl{position:absolute;left:calc(50% + 3px);bottom:-9px;transform:translateX(-50%);height:17px;padding:0 5px;border-radius:9px;background:linear-gradient(180deg,#fffbe8,#ffe9a8);box-shadow:0 0 0 1px rgba(226,154,0,.55);' +
+      'color:#8a4f00;font:800 10px/17px system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}';
+    document.head.appendChild(c);
+    var b = document.createElement('span'); b.className = 'ebl'; b.textContent = '+' + n + '/дақ'; a.appendChild(b);
+    a.setAttribute('aria-label', 'Тинглаш, ҳар дақиқасига ' + n + ' балл');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', ebl); else ebl();   /* 🎧 tugmasini sahifa shell.js dan keyin qo'shadi */
   if (au && window.Ball && /^dars\d+-holat$/.test((document.querySelector('script[data-key]') || { getAttribute: function () { return ''; } }).getAttribute('data-key') || '')) {
-    Ball.eshit(au);   /* dars audiosini tinglash ham «Эшитиш» bali (har daqiqa — 5, 06.12.2026; fiqh — yo'q) */
+    Ball.eshit(au);   /* dars audiosini tinglash ham «Эшитиш» bali (06.12.2026; narxi — Ball.eNarx; fiqh — yo'q) */
     /* bugungi tinglash bali — pleyer ustki chetida, darsda audio birinchi marta qo'yilgach (06.12.2026; tg.js Ball.eshitBelgi) */
     if (Ball.eshitBelgi) au.addEventListener('play', function bq() {
       au.removeEventListener('play', bq);
@@ -1057,7 +1068,7 @@ document.addEventListener('click', function (e) {
         b.onclick = function (e) {
           e.stopPropagation();
           var W = ol();
-          if (W.b[id]) delete W.b[id]; else { W.b[id] = Date.now(); delete W.k[id]; if (W.a) delete W.a[id]; }   /* qiymat — bosilgan vaqt (takror.js: shundan keyin «билмайман») */
+          if (W.b[id]) delete W.b[id]; else { W.b[id] = Date.now(); delete W.k[id]; }   /* qiymat — bosilgan vaqt (takror.js: shundan keyin «билмайман»); eski W.a qoladi — qaytarib olinsa oldingi pog'onasiga (takror.html wOl, 31.12.2026) */
           W.t = Date.now();
           try { localStorage.setItem(KB, JSON.stringify(W)); } catch (x) {}
           b.setAttribute('aria-pressed', W.b[id] ? 'true' : 'false');
@@ -1598,7 +1609,7 @@ document.addEventListener('click', function (e) {
     var yoz = function () { b.setAttribute('aria-pressed', W.b[r.id] ? 'true' : 'false'); b.innerHTML = BM + '<span>Билмайман</span>'; };
     b.onclick = function (e) {
       e.stopPropagation(); W = ol();
-      if (W.b[r.id]) delete W.b[r.id]; else { W.b[r.id] = Date.now(); delete W.k[r.id]; if (W.a) delete W.a[r.id]; }   /* 22.11.2026: qaytarib olish «биламан» qilmaydi; 23.11: qiymat — bosilgan vaqt */
+      if (W.b[r.id]) delete W.b[r.id]; else { W.b[r.id] = Date.now(); delete W.k[r.id]; }   /* 22.11.2026: qaytarib olish «биламан» qilmaydi (avval «биламан» bo'lgani — qaytadi, 31.12.2026: eski W.a qoladi); 23.11: qiymat — bosilgan vaqt */
       W.t = Date.now();
       try { localStorage.setItem(KB, JSON.stringify(W)); } catch (x) {}
       yoz();

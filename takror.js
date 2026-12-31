@@ -781,6 +781,8 @@ function yarat(o) {
      12.12.2026 «ЭШИТИШ» — HAR DAQIQA 20 (foydalanuvchi: «Eshitishga ko'proq bal bersin» → variantlar → «Daqiqasiga 20 ball» →
      himoyasiz variant «1» — takror tinglash ham, kunlik chegara ham yo'q): ESH_DAN (14.12.2026 00:00, dushanba) dan keyingi xm yozuvlari —
      har daqiqa ESH_DAQ2 (20); undan oldingilari — ESH_DAQ (5) (hafta o'rtasida reyting aralashmasin, REY.QAT kabi).
+     30.12.2026 «ЭШИТИШ» — HAR DAQIQA 100 (ish/eshitish-100; foydalanuvchi: «Eshitishga 100 ball berish kere heckim eshitmayapti», «Baribir kopaytirish kerak
+     eshitish muhim» → «Qil»): ESH_DAN3 (04.01.2027 00:00, dushanba) dan keyingi xm yozuvlari — ESH_DAQ3 (100); oldingilari — 20 / 5. Narx — eshNarx(t).
      28.12.2026 TENG BALL (foydalanuvchi: «hammasini bir xil qilgan yaxshi, chunki birinchi qilib olganlar hammadan o'tib ketyapti va oldin
      darslarni o'tib bo'lganlar qolib ketyapti», «Боб якуни va Китоб якуни juda qiyin … ko'proq ball berish kerak» → maket → «Ha»):
      TENG (28.12.2026 00:00, dushanba — shu hafta boshi; foydalanuvchi: «hozirdan yangi sistema ishlasin») dan —
@@ -801,10 +803,11 @@ function yarat(o) {
   var REY = { TZ: 5 * 3600000, KUN_MAX: 200, TEZ: 700, BILDI: 3, YANGI: 5,
     DAN: 1795978800000,                                    /* 30.11.2026 00:00 (Toshkent) — yangi qoida shu haftadan */
     QAT: SOZ.qattiq,                                       /* 14.12.2026 00:00 (Toshkent) — «Машқ» kartasida ham kunning birinchi javobi hal qiladi (yuqorida SOZ.qattiq izohi) */
-    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, SER: 200, SER_J: 100, SER_JG: 1798398000000, SER_B: 50,
+    B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, ESH_DAQ3: 100, ESH_DAN3: 1799002800000, SER: 200, SER_J: 100, SER_JG: 1798398000000, SER_B: 50,
     OLV: 1798484400000, OLV_H: 1799002800000, OLV_K: 0.7, OLV_MIN: 300, OLV_MAX: 1000,   /* kunlik olov maqsadi — o'quvchining o'tgan haftadagi o'rtachasidan (olovM()); OLV — boshlanish kuni (birinchi haftada hammaga OLV_MIN), OLV_H — shaxsiy maqsadli birinchi dushanba (04.01.2027) */
     DAR: 1799002800000, DARB: 50,   /* 04.01.2027 00:00 (dushanba) dan: daraja oshsa — bir xil 50: «Биламан»ga birinchi marta, «Мустаҳкам»ga har chiqqanda; o'zi belgilagan so'z tekshiruvdan o'tsa — faqat javob bali */
     TENG: 1798398000000, MUS: 100, BOB2: 1000, KITOB2: 5000 };                       /* 28.12.2026 00:00 (Toshkent, dushanba) dan: takror savol ham B (10); so'z birinchi marta «мустаҳкам» — MUS; o'zi «Биламан» deb belgilagan so'z 7 kunlik tekshiruvdan o'tsa — BILAN */
+  function eshNarx(t) { return t >= REY.ESH_DAN3 ? REY.ESH_DAQ3 : t >= REY.ESH_DAN ? REY.ESH_DAQ2 : REY.ESH_DAQ; }   /* tinglash daqiqasi bali (tg.js eNarx bilan bir xil) */
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
   function saralangan(jurnal) {
@@ -868,10 +871,10 @@ function yarat(o) {
         var kl = k.slice(2); tr = 'b';
         var tn = t >= REY.TENG, kb2 = tn ? kl + '|' + haftaBoshi(t) : kl, ki = kl.charAt(0) === 'K';   /* TENG dan — har imtihon haftasiga bir marta */
         if (!xy[kb2]) { xy[kb2] = 1; if (!yak || yak(kl)) b += tn ? (ki ? REY.KITOB2 : REY.BOB2) : ki ? REY.KITOB : REY.BOB; }
-      } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10, kuniga 20 ta), xm — N daqiqa (har biri 5, ESH_DAN dan 20; chegarasiz) */
+      } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10, kuniga 20 ta), xm — N daqiqa (har biri eshNarx(t): 5 → 20 → 100; chegarasiz) */
         tr = 'e';
         if (k === 'xe') { if ((ec[d] || 0) < REY.ESH_MAX) { ec[d] = (ec[d] || 0) + 1; eb = REY.ESH; dq = 5; } }
-        else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = (t >= REY.ESH_DAN ? REY.ESH_DAQ2 : REY.ESH_DAQ) * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5); ESH_DAN dan — 20 (12.12.2026) */
+        else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = eshNarx(t) * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5) */
         b += eb;
       } else if (savolmi(k)) {                              /* savol: kunning birinchi javobi; birinchi marta — B, keyin — TAK (28.11.2026) */
         tr = k2 === 'xs' ? 'f' : 's';

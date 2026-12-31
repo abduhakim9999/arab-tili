@@ -720,7 +720,7 @@ def ssenariy(br, U, tema, ish, til):
     ol('lugatab', {'ts': '#lts', 'bm': '.lg-l .lg-r .lg-bm', 'row': '.lg-l .lg-r', 'hbg': '.lg-hb[data-h="g"]'}, 600)
     pg.wait_for_timeout(4300)
     # yana bir so'z ✓ → savolda to'g'ri javob (keyingi ekranlarda «Биламан» sonlari uchun; 28.12.2026 gacha bu yerda «Текшириш» qatori ham olinardi)
-    pg.evaluate('scrollTo(0,0)'); pg.locator('.lg-l .lg-r .lg-ab[aria-pressed="false"]').nth(1).click(); pg.wait_for_selector('#tqv button')   # nth(1): 1-qator — mashqda «Билмадим» bosilgan so'z (bugun xato bo'lgan so'zga savol chiqmaydi; ro'yxat tartibi 22.12.2026 dan qotadi)
+    pg.evaluate('scrollTo(0,0)'); pg.locator('.lg-l .lg-r .lg-ab').nth(1).click(); pg.wait_for_selector('#tqv button')   # «Биламан»dagi so'zda bu tugma yo'q (31.12.2026); nth(1): 1-qator — mashqda «Билмадим» bosilgan so'z (bugun xato bo'lgan so'zga savol chiqmaydi; ro'yxat tartibi 22.12.2026 dan qotadi)
     assert pg.evaluate(TOGRI_BOS), 'Луғат: belgi tekshiruvida to`g`ri variant topilmadi (2-so`z)'
     pg.wait_for_selector('#kn'); pg.click('#kn'); pg.wait_for_timeout(4300); pg.evaluate('scrollTo(0,0)')
     ol('lugat2', {'sonlar': '*.lg-hb', 'q': '#lq', 'tur': '.lg-ch', 'fel': '.lg-ch button[data-t="f"]', 'hbo': '.lg-hb[data-h="o"]'})

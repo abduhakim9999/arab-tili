@@ -82,7 +82,8 @@
     for (id in (n.s || {})) o.s[id] = Math.max(o.s[id] || 0, n.s[id]);
     function hol(x, i) { return (x.b || {})[i] ? 'b' : (x.a || {})[i] ? 'a' : (x.k || {})[i] ? 'k' : ''; }
     [e, n].forEach(function (x) { ['b', 'a', 'k'].forEach(function (g) { for (var i in (x[g] || {})) ids[i] = 1; }); });
-    for (id in ids) { var hn = hol(n, id), x = hn ? n : e, g = hn || hol(e, id); o[g][id] = x[g][id] === true ? 1 : x[g][id]; }
+    for (id in ids) { var hn = hol(n, id), x = hn ? n : e, g = hn || hol(e, id); o[g][id] = x[g][id] === true ? 1 : x[g][id];
+      if (g === 'b' && +(x.a || {})[id] > 1 && +x.b[id] > +x.a[id]) o.a[id] = x.a[id]; }   /* b dan oldingi a ham saqlanadi: «Билмайман» qaytarib olinsa so'z oldingi pog'onasiga qaytadi (takror.html wOl, 31.12.2026) */
     if (!Object.keys(o.a).length) delete o.a;          /* belgi yo'q bo'lsa hujjat avvalgidek qoladi (ortiqcha qayta yozish bo'lmasin) */
     return o;
   }

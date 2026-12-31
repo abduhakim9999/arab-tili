@@ -550,6 +550,7 @@
     /* BALL (26.11.2026; takror.js REY): dars birinchi marta 80% dan o'tsa — +100 (xo<dars>, darsga bir marta; ilgari o'tilgan bo'lsa — yo'q) */
     if (pr >= 80 && b < 80 && window.Ball) Ball.bonus('xo' + dn, 100, el, { i: 'dars', t: 'Дарс ўтилди!', s: dn + '-дарс' });   /* 28.11.2026: katta tabrik (tg.js katta) */
     otdiYoz(dn, pr, n, sn, R);
+    if (window.Ball && Ball.yubor) Ball.yubor(1500);   /* 31.12.2026: dars natijasi va bali serverga darhol — «Рейтинг»da hammada bir xil ko'rinsin (tg.js yubor) */
   }
   /* 26.11.2026 (foydalanuvchi: «O'zi … mashq ishlangandan keyin tushishi kerak edi-ku», «tekshirib tuzat»): dars o'tilgani va so'zlari
      «Машқ»ga tushishi DARS SAHIFASINING O'ZIDA yoziladi — avval faqat bosh sahifa (yol.html yigish) yozardi: darsdan to'g'ri «Машқ»ga

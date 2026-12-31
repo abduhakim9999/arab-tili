@@ -29,7 +29,7 @@
   var XOM = window.Profil && window.Profil.xom;         /* haqiqiy kalitlar bilan — ikkala profil («…» va «ru-…») bir vaqtda o'qiladi */
   function PR() { return window.Profil ? window.Profil.p() : ''; }      /* joriy profil oldi: '' | 'ru-' */
   var YOZ = 3 * 60000, OQ = 10 * 60000;                 /* yozish va o'qish oralig'i (Vercel Blob bepul: oyiga 2 000 yozish, 10 000 o'qish) */
-  var ichki = false, band = false, tm = null, tingl = [];
+  var ichki = false, band = false, tm = null, tingl = [], ozN = 0;
   var JIM = !!window.BAZA_JIM;                          /* dars sahifasidagi kirish oynasi (tg.js) yuklaganda: o'zi sinxronlamaydi, faqat kirish */
 
   function L(k) { try { return XOM ? XOM.ol(LSs, k) : LSs.getItem(k); } catch (e) { return null; } }
@@ -47,7 +47,9 @@
     Storage.prototype.setItem = function (k, v) { set0.call(this, k, v); if (!ichki && this === LSs && KEYS[k]) iflos(); };
     Storage.prototype.removeItem = function (k) { rem0.call(this, k); if (!ichki && this === LSs && KEYS[k]) iflos(); };
   } catch (e) {}
-  function iflos() { if (!L('baza-oz')) S('baza-oz', String(Date.now())); rejala(); }
+  /* yuborish paytida yozilgan natijani payqash (sinx): shu sahifadagi o'zgarishlar soni + jurnal va yo'l izi (dars sahifasida setItem o'ralmaydi — JIM) */
+  function izi() { return [ozN, (L('takror-j') || '').length, (L('ru-takror-j') || '').length, L('yol-t'), L('ru-yol-t')].join('|'); }
+  function iflos() { ozN++; if (!L('baza-oz')) S('baza-oz', String(Date.now())); rejala(); }
   function rejala() {                                   /* birinchi yuborilmagan o'zgarishdan YOZ o'tgach yoziladi */
     var oz = +L('baza-oz') || 0; if (!oz) return;
     clearTimeout(tm); tm = setTimeout(function () { sinx(); }, Math.max(1500, oz + YOZ - Date.now()));
@@ -93,7 +95,31 @@
       o[g] = o[g] || {};
       for (var id in (e[g] || {})) { var x = e[g][id], y = o[g][id]; if (!y) o[g][id] = x; else if ((x.b || 0) > (y.b || 0)) y.b = x.b; }
     });
+    /* «Боб якуни» / «Китоб якуни» natijasi (y) ham ikkala nusxadan (31.12.2026, ish/ball-sinx): avval faqat yangi yozilgan nusxadagisi qolardi —
+       ikkinchi qurilma dars o'tsa, birinchisida topshirilgan imtihon va uning 1000 / 5000 bali tushib ketardi. Har imtihonda — keyingi topshirilgani,
+       foizi — eng yaxshisi; xb (o'sha imtihon xatolari) — natijasi olingan nusxadan; xd (dars xatolari) — yo'g'i to'ldiriladi */
+    var k, p, q;
+    for (k in (e.y || {})) {
+      p = e.y[k]; q = (o.y = o.y || {})[k];
+      if (!q || (p.t || 0) > (q.t || 0)) {
+        o.y[k] = JSON.parse(JSON.stringify(p));
+        if (q && (q.b || 0) > (p.b || 0)) o.y[k].b = q.b;
+        if (e.xb && e.xb[k]) (o.xb = o.xb || {})[k] = e.xb[k];
+      } else if ((p.b || 0) > (q.b || 0)) q.b = p.b;
+    }
+    ['xd', 'xb'].forEach(function (g) { for (var i in (e[g] || {})) if (!(o[g] = o[g] || {})[i]) o[g][i] = e[g][i]; });
     return o;
+  }
+  /* 31.12.2026 gacha birlashtirishda tushib qolgan imtihonlar jurnaldan tiklanadi: xy<kalit> yozuvi faqat 80% dan o'tilganda yoziladi (yol.html
+     yakNatija), shuning uchun natijasi yo'q yoki pasti bo'lsa — kamida 80. Aniq foizi noma'lum (n yo'q — «Охирги натижа» oynasi ochilmaydi) */
+  function yakTikla(yol, j) {
+    j.forEach(function (e) {
+      if (!/^xy./.test(e[0])) return;
+      var kl = e[0].slice(2), Y, x;
+      yol = yol || { v: 1, d: {}, e: {} }; Y = yol.y = yol.y || {}; x = Y[kl];
+      if (!x) Y[kl] = { b: 80, s: 80, t: e[1] }; else if (!(x.b >= 80)) x.b = 80;
+    });
+    return yol;
   }
   function birlashP(a, b, G) {                          /* bitta profil. a — mahalliy, b — serverdagi (bo'lmasa null); G — ls kalitlari */
     if (!b || b.v !== 1) return a;
@@ -109,6 +135,7 @@
     var ya = A && A.yol, yb = B && B.yol;
     if (ya && yb) { var an = (A.yolT || 0) >= (B.yolT || 0); o.yol = an ? yolQ(ya, yb) : yolQ(yb, ya); o.yolT = Math.max(A.yolT || 0, B.yolT || 0); }
     else { o.yol = ya || yb || null; o.yolT = ya ? A.yolT || 0 : yb ? B.yolT || 0 : 0; }
+    o.yol = yakTikla(o.yol === (b && b.yol) && o.yol ? JSON.parse(JSON.stringify(o.yol)) : o.yol, j);   /* serverdagi nusxa o'zgarmasin — teng() farqni ko'rsin */
     var xm = {}, x = [];
     [A && A.xato, B && B.xato].forEach(function (xs) { (xs || []).forEach(function (i) { if (!xm[i]) { xm[i] = 1; x.push(i); } }); });
     o.xato = x;
@@ -242,7 +269,8 @@
   function sinx(cb) {
     if (band) { if (cb) cb(false); return; }
     band = true; clearTimeout(tm);
-    var tugat = function (ok, ozg) { band = false; if (ok) { S('baza-t', String(Date.now())); S('baza-oz', null); } xabar({ ok: ok, ozgardi: !!ozg }); if (cb) cb(ok, !!ozg); };
+    var n0 = null;                                      /* 31.12.2026: serverga ketayotgan paytda yozilgan javob bu yuborishga kirmagan — belgisi qoladi, keyingisida ketadi */
+    var tugat = function (ok, ozg) { band = false; if (ok) { S('baza-t', String(Date.now())); if (n0 === izi()) S('baza-oz', null); else { S('baza-oz', String(Date.now())); rejala(); } } xabar({ ok: ok, ozgardi: !!ozg }); if (cb) cb(ok, !!ozg); };
     kodOl(function (kod) {
       tgIsm();
       var lo = lokal();
@@ -253,6 +281,7 @@
       }
       so(kod, 'ol').then(function (j) {
         var lo2 = lokal(), bir = birlash(lo2, j.d), ozg = qoy(bir);
+        n0 = izi();
         if (teng(bir, j.d) || !bormi(bir)) { tugat(true, ozg); tgYubor(kod); return; }
         return so(kod, 'yoz', bir).then(function () { tugat(true, ozg); tgYubor(kod); });
       }).catch(function () { tugat(false, false); });

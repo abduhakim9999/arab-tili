@@ -104,5 +104,21 @@ global.fetch = async (u, o) => ({ ok: true, json: async () => JSON.parse(o.body)
   teng('server: «Сўзлар» qatorlarida tarkib yo‘q', a.b.top.concat(a.s.top).some(r => r.t), false);
   const r = await sora({ til: 'ru' }); teng('server: ruscha profil tarkibi alohida', r.h.top.map(x => x.t[0]), [30]);
   delete H(Rey.tk(hb))[Rey.id(kod(60))]; teng("server: hali hisoblanmagan o'quvchi — t yo'q, ro'yxat ishlaydi", (await sora({})).h.top[0].t, undefined);
-  console.log(xato ? 'XATO: ' + xato : 'HAMMASI TO‘G‘RI'); process.exit(xato ? 1 : 0);
+  /* baza.js birlashtirishi (31.12.2026, ish/ball-sinx): ikki qurilma nusxasi birlashganda «Боб якуни» / «Китоб якуни» natijasi va bali yo'qolmaydi */
+(function () {
+  const s = fs.readFileSync(path.join(R, 'baza.js'), 'utf8'), q = (a, b) => s.slice(s.indexOf('  function ' + a + '('), s.indexOf('  function ' + b + '('));
+  const m = new Function('GEN', 'PGEN', q('kanon', 'xabar') + q('bormiP', 'bormi') + q('sozQ', 'qoyP') + ';return { birlash: birlash, teng: teng };')(/^x$/, /^x$/);
+  const C = o => JSON.parse(JSON.stringify(o)), H = o => C(Object.assign({ v: 1, r: 0, j: [], yol: null, yolT: 0, soz: null, xato: [], ls: {} }, o)), t = J4 + 36e5;
+  const b = d => T.ball(d.j, J4, 0, { otgan: n => ((d.yol.d || {})[n] || {}).b >= 80, yak: k => ((d.yol.y || {})[k] || {}).b >= 80 });
+  const j = [['xyK1', t, 0], ['xyk1b1', t + 1e3, 0]], y = { K1: { b: 85, s: 85, t: t, n: 300, tg: 255 }, k1b1: { b: 90, s: 90, t: t + 1e3, n: 50, tg: 45 } };
+  const A = H({ j: j, yol: { v: 1, d: { 1: { b: 90 } }, e: {}, y: y, xb: { k1b1: [] } }, yolT: t }), B = H({ yol: { v: 1, d: { 2: { b: 81 } }, e: {} }, yolT: t + 9e5 });
+  const jami = REY.KITOB2 + REY.BOB2 + REY.SER_B, o = m.birlash(C(B), C(A));
+  teng("birlashtirish: ikkinchi qurilma yangiroq bo'lsa ham imtihon qoladi", [b(o), b(m.birlash(C(A), C(B))), o.yol.y, o.yol.d[2].b], [jami, jami, y, 81]);
+  const q2 = m.birlash(H({ yol: { v: 1, d: {}, e: {}, y: { k1b1: { b: 60, s: 60, t: t + 5e6 } }, xb: { k1b1: ['s1'] } }, yolT: t + 9e6 }), C(A)).yol;
+  teng('birlashtirish: natija — keyingi topshirilgani, foizi — eng yaxshisi', [q2.y.k1b1.b, q2.y.k1b1.s, q2.xb.k1b1], [90, 60, ['s1']]);
+  const D0 = H({ j: j, yol: { v: 1, d: {}, e: {} }, yolT: t }), D1 = C(D0), d = m.birlash(C(D0), D1);
+  teng("birlashtirish: yo'qolgan imtihon jurnaldan tiklanadi va serverga yoziladi", [b(D0), b(d), m.teng(d, D1), m.teng(m.birlash(C(d), C(d)), d)], [0, jami, false, true]);
+  teng('birlashtirish: tozalangach qaytmaydi', (x => [x.j.length, !!(x.yol && x.yol.y)])(m.birlash(H({ r: t + 1e7 }), C(D0))), [0, false]);
+})();
+console.log(xato ? 'XATO: ' + xato : 'HAMMASI TO‘G‘RI'); process.exit(xato ? 1 : 0);
 })().catch(e => { console.log('XATO', e); process.exit(1); });

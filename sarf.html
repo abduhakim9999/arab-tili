@@ -1317,7 +1317,7 @@ function qShakl(q){var v=q.v;return q.ty=='tur'?P(v.T.mm[0],v.r):q.ty=='siga'||q
 function qJavob(q){var v=q.v;return q.ty=='tur'?qNom(v.t)[1]:q.ty=='siga'||q.ty=='build'?A(SIGA[q.sk][0])+' — '+SIGA[q.sk][1]:q.ty=='mu'?A(P(v.T.mm[0],v.r))+' нинг музорийси':A(P(v.T.rm[0],v.r))+' нинг амри'}
 function qres(el){
   var n=Q.qs.length,pc=Math.round(Q.ok*100/n),p=ST[CUR.id]=ST[CUR.id]||{},M=Q.mis;$('#app').classList.add('mq');
-  if(!Q.qy&&(p.best==null||pc>p.best))p.best=pc;save();
+  if(!Q.qy&&(p.best==null||pc>p.best))p.best=pc;save();if(window.Ball&&Ball.yubor)Ball.yubor(1500);   /* 31.12.2026: ball serverga darhol (tg.js yubor) */
   el.innerHTML='<div class="mzr"><div class="r1"><i>'+(M.length?pc+'%':'✓')+'</i><h3>'+(M.length?'Машқ тугади':'Ҳаммаси тўғри!')+'</h3><p>'+n+' та саволдан '+Q.ok+' таси тўғри</p>'+qkat()+'</div>'+
     (M.length?'<div class="r2"><h4>Хатоларингиз</h4>'+M.map(function(q){return '<div><p><b>'+qJavob(q)+'</b><small>'+qIzoh(q)[0]+'</small></p><span class="ar">'+qShakl(q)+'</span></div>'}).join('')+'</div>':'')+
     '<div class="r3">'+(M.length?'<button class="sbtn full" id="qq">'+(M.length>1?M.length+' та хатони':'Хатони')+' қайта ечиш</button>':'')+'<button class="sbtn full'+(M.length?' ln':'')+'" id="qa">Янги 10 савол</button><button class="sbtn full ln" id="qb">Бобга қайтиш</button></div></div>';

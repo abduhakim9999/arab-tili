@@ -423,10 +423,20 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:
         SERV = { hb: j.hb, h: j.h, s: j.s, b: j.b };
         try { localStorage.setItem(KK, JSON.stringify({ t: Date.now(), d: SERV })); } catch (e) {}
         chiz();
+        var m = men(); if (kod && m.hb === j.hb && m.h !== (j.h.b || 0)) tengla(0);
       }).catch(function () {});
   }
+  /* 31.12.2026 (foydalanuvchi: «Nega odamni o'ziga boshqacha ball, boshqalarda boshqacha ball ko'rsatyapti» → «To'g'irla»): o'z qatori — telefondagi
+     natijadan, boshqalar esa uni serverdagi bilan ko'radi. Ikkalasi har xil bo'lsa (yuborilmagan javoblar yoki ikkinchi qurilmada yig'ilgan ball) —
+     kutmasdan sinxronlanadi: telefondagisi serverga ketadi, serverdagisi shu yerga keladi. Sahifa ochilganda bir marta (ilovaga qaytganda — yana) */
+  var tlg = 0;
+  function tengla(n) {
+    if (!window.Baza || !Baza.sinx || (tlg && !n)) return;
+    tlg = 1;
+    Baza.sinx(function (ok, ozg) { if (ok) { if (ozg) chiz(); } else if (n < 2) setTimeout(function () { tengla(n + 1); }, 4000); });   /* false — sinxron allaqachon ketyapti yoki internet uzildi */
+  }
   ol();
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) ol(); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { tlg = 0; ol(); } });
   document.addEventListener('tgready', function () { if (!kirgan && kirdimi()) { kirgan = true; olT = 0; chiz(); ol(); } });   /* 19.12.2026 */
   /* ⓘ — «Нимага қанча балл» oynasi ([data-bq]; 28.12.2026, foydalanuvchi: «nimaga qancha bal reytingni ichida ko'ringan yaxshi emasmi» → maket → «Ha»; 26.11.2026 dan
      beri «Баллар ва рейтинг» videosi ochilardi — endi video oyna ichidagi «Видео» tugmasida). Ruschada ham. Oyna bir marta ochilmaguncha ⓘ yonida sariq nuqta (Ball.BQK).

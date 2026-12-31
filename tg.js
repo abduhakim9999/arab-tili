@@ -891,7 +891,23 @@
   function qosh(e) {
     if (!LS) return;
     try { var j = ol(); j.push(e); LS.setItem(KJ, JSON.stringify({ v: 1, j: j })); if (!LS.getItem('baza-oz')) LS.setItem('baza-oz', String(Date.now())); } catch (x) {}
+    if (!window.Baza && !YZ) { YZ = 1; setTimeout(function () { bazaOl(function () {}); }, 3000); }
   }
+  /* NATIJANI SERVERGA DARHOL YUBORISH (31.12.2026, ish/ball-sinx; foydalanuvchi: «Nega odamni o'ziga boshqacha ball, boshqalarda boshqacha ball
+     ko'rsatyapti» → «To'g'irla»): dars, Сарф, Эшитиш sahifalarida baza.js yo'q — ball bosh sahifa ochilguncha telefonda qolardi. Endi: mashq
+     natijasi chiqqanda (shell.js natija80, sarf.html qres, yol.html yakNatija) — yubor(); shu sahifadan chiqilganda / ilova yopilganda — oxirgi
+     yuborishdan 3 daqiqa o'tgan bo'lsa (baza.js YOZ kabi). Har javobda yuborilmaydi — ombor chegarasi (Upstash). baza.js bu yerda «jim»
+     (BAZA_JIM) — o'zi kuzatmaydi, faqat chaqirilganda yuboradi; ko'rish va sinov sahifalarida ishlamaydi */
+  var YZ = 0;
+  function bazaOl(cb) {
+    if (window.Baza) return cb();
+    if (SN || window.KORISH) return;
+    window.BAZA_JIM = 1;
+    var s = document.createElement('script'); s.src = ASOS + 'baza.js'; s.onload = function () { if (window.Baza) cb(); }; document.head.appendChild(s);
+  }
+  function yubHoz() { if (L('baza-oz')) bazaOl(function () { try { Baza.sinx(); } catch (e) {} }); }
+  function yubor(ms) { setTimeout(yubHoz, ms || 0); }
+  document.addEventListener('visibilitychange', function () { if (YZ && document.hidden && Date.now() - (+L('baza-t') || 0) > 3 * 60000) yubHoz(); });
   /* yangi qoida kuchga kirganmi (30.11.2026); ko'rish va sinov manzillarida — hozirdan («+10» ko'rinsin) */
   function faol() { return Date.now() >= DAN || !/(^|\.)nurut-tolib\.vercel\.app$/.test(location.hostname); }
   /* yangi qoidagacha necha kun (Toshkent kuni bilan; 0 — kuchda) */
@@ -1326,7 +1342,7 @@
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, eNarx: eNarx, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
+  window.Ball = { yoz: yoz, bonus: bonus, yubor: yubor, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, eNarx: eNarx, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:

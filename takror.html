@@ -249,8 +249,10 @@ body.tq-ses #app{overflow-x:clip}               /* 08.12.2026 (ish/karta-surish)
 .tq-yo:disabled{opacity:.3}
 .tq-yc{display:flex;justify-content:center;gap:6px;direction:rtl}   /* kataklar (30.12.2026): har harf alohida — bosib yoki surib almashtiriladi */
 .tq-yc button{position:relative;flex:0 1 44px;min-width:0;height:44px;padding:0;border-radius:10px;border:1.5px dashed var(--bd);border-color:color-mix(in srgb,var(--mu) 45%,transparent);background:transparent;color:var(--tx);font-size:25px;line-height:1;transition:border-color .12s,background-color .12s,transform .12s}
-.tq-yc button.f{border:0;background:color-mix(in srgb,var(--mu) 16%,transparent)}
-.tq-yc button.ust,.tq-yc button.f.ust{border:2px solid var(--ac);background:var(--tint);transform:scale(1.1)}
+.tq-yc button b{position:absolute;inset:-1.5px;display:flex;align-items:center;justify-content:center;border-radius:10px;font-weight:400;pointer-events:none;background:var(--cd);background:color-mix(in srgb,var(--mu) 16%,var(--cd))}   /* harfning o'zi — uchib keladi, katak (uzuq hoshiya) joyida turadi */
+.tq-yc button.ust b{background:var(--tint);box-shadow:inset 0 0 0 2px var(--ac)}
+.tq-uch{z-index:5;will-change:transform}
+.tq-yc button.ust{border:2px solid var(--ac);background:var(--tint);transform:scale(1.1)}
 .tq-yc button.ora{transform:translateX(-7px)}.tq-yc button.orb{transform:translateX(7px)}
 .tq-yc button.ora::after{content:'';position:absolute;top:-6px;bottom:-6px;right:-12px;width:4px;border-radius:2px;background:var(--ac)}   /* ikki harf orasiga qo'yiladi */
 .tq-yc.sil button{animation:tqyc .35s}
@@ -260,8 +262,9 @@ body.tq-ses #app{overflow-x:clip}               /* 08.12.2026 (ish/karta-surish)
 .tq-yb{display:inline-block;width:.55em;height:0;border-bottom:2px dashed var(--mu);opacity:.6;margin:0 .08em;vertical-align:baseline}   /* so'z ichidagi bo'sh joy */
 .tq-ysh{position:fixed;z-index:60;left:0;top:0;display:flex;align-items:center;justify-content:center;border-radius:12px;border:2px solid var(--ac);background:var(--cd);color:var(--ac);line-height:1;pointer-events:none;box-shadow:0 8px 22px rgba(0,0,0,.35)}
 .tq-yh{--g:8px;--k:7;display:flex;flex-wrap:wrap;justify-content:center;gap:var(--g);direction:rtl;box-sizing:border-box;width:100%;max-width:calc(var(--k)*52px + (var(--k) - 1)*var(--g));margin:0 auto}   /* --k — bir qatorda nechta harf (sigY) */
-.tq-yh button{flex:none;width:calc((100% - (var(--k) - 1)*var(--g))/var(--k) - .02px);height:58px;padding:0;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:30px;line-height:1}
-.tq-yh button.ish{opacity:.28;border-style:dashed;background:transparent}   /* javobda turgan harf — xira; bosilsa javobdan qaytadi */
+.tq-yh button{flex:none;width:calc((100% - (var(--k) - 1)*var(--g))/var(--k) - .02px);position:relative;height:58px;padding:0;border:0;background:none;color:var(--tx);font-size:30px;line-height:1}
+.tq-yh button b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:12px;border:1px solid var(--bd);background:var(--cd);font-weight:400;pointer-events:none}   /* uchadigani — ichidagi harf; bosiladigan joy qimirlamaydi */
+.tq-yh button.ish b{opacity:.28;border-style:dashed;background:transparent}   /* javobda turgan harf — xira; bosilsa javobdan qaytadi */
 .tq-yh button:active:not(:disabled){transform:scale(.95)}
 .tq-yg.tg .tq-yh,.tq-yg.tg .tq-yc{opacity:.4}
 .tq-yg.ok .tq-yj{border-color:var(--tq-ok);background:var(--tq-okb)}
@@ -1987,7 +1990,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-yg" id="tqy">' +
       '<div class="tq-yj"><div class="tq-yw ar" lang="ar" dir="rtl" id="yw"></div><button class="tq-yo" id="yo" aria-label="Ўчириш" disabled>' + YO_SVG + '</button>' +
       '<div class="tq-yc" id="yc">' + q.map(function (x, i) { return '<button class="ar" lang="ar" data-k="' + i + '" aria-label="ҳарф"></button>'; }).join('') + '</div></div>' +
-      '<div class="tq-yh" id="yh">' + Y.tosh.map(function (h, i) { return '<button class="ar" lang="ar" data-n="' + i + '">' + h + '</button>'; }).join('') + '</div></div></div>';
+      '<div class="tq-yh" id="yh">' + Y.tosh.map(function (h, i) { return '<button class="ar" lang="ar" data-n="' + i + '"><b>' + h + '</b></button>'; }).join('') + '</div></div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмадим</button><button class="tq-b tq-b1" id="tk" disabled>Текшириш</button>', true);
     sigdir(); sigY(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { sigdir(); sigY(); });
     var kk = document.getElementById('kk'), yg = document.getElementById('tqy'), kw = kk.parentNode, yw = document.getElementById('yw'),
@@ -1999,17 +2002,36 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     function yangila() {
       var ox = N; while (ox && q[ox - 1] == null) ox--;                      /* o'rtadagi bo'sh joy ko'rinib turadi, oxiridagisi — yo'q */
       yw.innerHTML = q.slice(0, ox).map(function (i) { return i == null ? '<i class="tq-yb"></i>' : Y.tosh[i]; }).join('');
-      [].forEach.call(cz, function (c, i) { c.textContent = q[i] == null ? '' : Y.tosh[q[i]]; c.classList.toggle('f', q[i] != null); });
+      [].forEach.call(cz, function (c, i) { var t = q[i] == null ? '' : Y.tosh[q[i]]; if (c.textContent !== t || !t) c.innerHTML = t ? '<b>' + t + '</b>' : ''; c.classList.toggle('f', !!t); });
       [].forEach.call(tosh, function (b, i) { var k = q.indexOf(i) > -1; b.classList.toggle('ish', k); });
       yo.disabled = !ox; tk.disabled = bosh1() > -1;
     }
-    function qoy(i, k) { q[k] = i; qoyildi = Date.now(); yangila(); }        /* tosh i — k-katakka (turgani pastga qaytadi) */
-    function qaytar(k) { q[k] = null; yangila(); }                           /* harf pastga qaytadi; joyi bo'sh qoladi, qolganlari surilmaydi — keyingi harf shu yerga */
-    function orasiga(i, k) {                                                 /* k-katak oldiga: harflar eng yaqin bo'sh katak tomonga bittadan suriladi */
+    /* HARF UCHADI (31.12.2026, `ish/harf-uchish`; foydalanuvchi: «bosilganda sal motion qo'shib bir-biriga o'tayotgandek»): o'zgarishdan oldin har harfning
+       ekrandagi joyi olinadi, keyin joyi o'zgargan harf eski joyidan yangisiga 0,2 s da siljiydi. Faqat transform (Web Animations) — sahifa qayta terilmaydi;
+       bosish kutmaydi: holat (q) darrov o'zgaradi, harf yo'lda bo'lsa keyingi harakat o'sha turgan joyidan boshlanadi. Harakat o'chirilgan telefonda — yo'q. */
+    var UCH = 200, uchmas = !document.body.animate || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+    function elem(i) { var k = q.indexOf(i); return (k > -1 ? cz[k] : tosh[i]).firstChild; }
+    function uch(e, r) {                                                     /* e — harf, r — qayerdan */
+      if (uchmas || !e || !r) return;
+      if (e.getAnimations) e.getAnimations().forEach(function (a) { if (a.id === 'uch') a.cancel(); });
+      var y = e.getBoundingClientRect(), dx = r.left + r.width / 2 - y.left - y.width / 2, dy = r.top + r.height / 2 - y.top - y.height / 2;
+      if (!y.width || (Math.abs(dx) < 1 && Math.abs(dy) < 1)) return;
+      e.classList.add('tq-uch');
+      var a = e.animate([{ transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + (r.width / y.width) + ')' }, { transform: 'none' }], { duration: UCH, easing: 'cubic-bezier(.25,.8,.3,1)' });
+      a.id = 'uch'; a.onfinish = a.oncancel = function () { if (!e.getAnimations || !e.getAnimations().some(function (x) { return x.id === 'uch' && x !== a; })) e.classList.remove('tq-uch'); };
+    }
+    function koch(f, i0, r0) {                                               /* f — holatni o'zgartiradi; i0, r0 — barmoqdagi harf va uning joyi (surishdan keyin) */
+      var j = uchmas ? [] : [].map.call(tosh, function (b, i) { return [q.indexOf(i), i === i0 ? r0 : elem(i).getBoundingClientRect()]; });
+      f(); yangila();
+      j.forEach(function (x, i) { if (i === i0 || q.indexOf(i) !== x[0]) uch(elem(i), x[1]); });
+    }
+    function qoy(i, k, r) { qoyildi = Date.now(); koch(function () { q[k] = i; }, r ? i : -1, r); }   /* tosh i — k-katakka (turgani pastga qaytadi) */
+    function qaytar(k, r) { koch(function () { q[k] = null; }, r ? q[k] : -1, r); }                /* harf pastga qaytadi; joyi bo'sh qoladi, qolganlari surilmaydi — keyingi harf shu yerga */
+    function orasiga(i, k, r) {                                              /* k-katak oldiga: harflar eng yaqin bo'sh katak tomonga bittadan suriladi */
       var b = -1, x;
       for (x = 0; x < N; x++) if (q[x] == null && (b < 0 || Math.abs(x - k) < Math.abs(b - k))) b = x;
       if (b < 0) return;
-      q.splice(b, 1); q.splice(b < k ? k - 1 : k, 0, i); yangila();
+      koch(function () { q.splice(b, 1); q.splice(b < k ? k - 1 : k, 0, i); }, i, r);
     }
     var qoyildi = 0;                                                         /* harfni ikki marta tez bosib yuborsa — darrov qaytib ketmasin */
     var surildi = 0;                                                         /* surishdan keyingi «bosish» o'tkazib yuboriladi */
@@ -2051,11 +2073,14 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       function tugat(e, bekor) {
         el.removeEventListener('pointermove', yur); el.removeEventListener('pointerup', qoyv); el.removeEventListener('pointercancel', bek);
         if (!sh) return;
+        var r = sh.getBoundingClientRect(), i1 = k0 < 0 ? i : q[k0];
         surildi = Date.now(); sh.remove(); sh = null; el.classList.remove('ket'); tosha();
-        if (bekor || tugadi) return;
-        if (k0 < 0) { if (nish) { if (nish.ora) orasiga(i, nish.k); else qoy(i, nish.k); } }
-        else if (nish) { var t = q[nish.k]; q[nish.k] = q[k0]; q[k0] = t; yangila(); }
-        else if (e.clientY - h * .65 > yc.getBoundingClientRect().bottom + 12) qaytar(k0);
+        if (tugadi) return;
+        if (bekor) uch(elem(i1), r);
+        else if (k0 < 0 && nish) { if (nish.ora) orasiga(i, nish.k, r); else qoy(i, nish.k, r); }
+        else if (nish) koch(function () { var t = q[nish.k]; q[nish.k] = q[k0]; q[k0] = t; }, i1, r);
+        else if (k0 > -1 && e.clientY - h * .65 > yc.getBoundingClientRect().bottom + 12) qaytar(k0, r);
+        else uch(elem(i1), r);                                               /* nishonga tushmadi — joyiga qaytadi */
       }
       function yur(e) {
         if (!sh) {

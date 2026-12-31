@@ -16,6 +16,10 @@
 //      so'ralgan so'z ma'nosi bilan ichma-ich emas; gapli fe'l — kodsiz emas (src/build/karta-shakl.json);
 //   8. ma'nosi bir nechta harf / fe'l gapsiz so'ralmaydi; variantda harf turi yozuvi («(жар ҳарфи)») yo'q (docs/qoidalar/lugat.md 4b).
 //   9. (29.12.2026, `ish/karta-gap`) fe'lning «Арабчаси?» / «Мозийсини йиғинг» kartasida ma'no moziyda: `mz` bor va «-моқ» / «-маслик» qolmagan (lugat.md 4b).
+//  10. (31.12.2026, `ish/kopligi-karta`; 101-dars عِلْمٌ: savol «(кўплиги) табиий фанлар», javob birlikda — عِلْمٌ → «Hammasini tuzat»; lugat.md 4c) SON MOS:
+//      savolda va variantda son izohi («(кўплиги)», «(бирлиги)») yo'q; ma'no ko'plikda bo'lsa («(кўплиги) …») — «Арабчаси?» javobi, hamma varianti va yig'iladigan
+//      so'z ko'plik shakli, aks holda — birlik; ko'pligi bor so'zning ma'nosi belgisiz «…лар» bo'lib qolmagan (BIRLAR — istisno, sababi bilan);
+//      so'zning o'zi boshqa so'zning ko'pligi bo'lsa — ma'nosi ham ko'plikda.
 // Ma'lumot uchun (exit ga ta'sir qilmaydi): varianti to'liq chiqmagan kartalar soni; gapida so'z biror ibora ichida turgan kartalar.
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -45,6 +49,9 @@ function manolar(rs) {   // oilaning hamma ma'no bo'laklari — so'zlarga
 }
 const olmosh = r => r.tur === 'zamir' || (r.tur === 'soz' && T.vMatn(r) && /^(мен|сен|у|биз|сиз|сизлар|улар|улар иккови|сиз иккингиз)\b/.test(T.vMatn(r).replace(/^\d+\.\s*/, '')));
 
+const SONIZ = /\((кўплиги|бирлиги)\s*[):]/i, kopBosh = r => /^\s*(\d+\.\s*)?\(кўплиги\)/i.test(((r.uzA || r.km || r.uz) || [])[0] || '') && !!(r.jam && r.jam.length);
+const BIRLAR = { 56: "أَهْلٌ «яқинлар» — jamlovchi ot: birligining o'zi shu ma'noda (ko'pligi أَهْلُونَ)", 1818: 'دُولَارٌ «доллар» — «-лар» so\'zning o\'zida' };
+
 // --- kartalar ---
 const faol = [...new Set(L.map(r => r.d))];
 const E = T.yarat({ lugat: L, barcha: L, mashq: [], darslar: DD, faol, jurnal: [], ustun: [], ustunSoz: [], belgi: () => ({}) });
@@ -66,7 +73,11 @@ K.forEach(c => {
       if (!V) { kam[c.id] = 'variant yo\'q'; return; }
       if (V.ops.length < soni) kam[c.id] = V.ops.length + '/' + soni;
       if (V.ops.filter(x => x === r).length !== 1 || V.ops[V.i] !== r) { yoz(c, "to'g'ri javob bitta emas"); return; }
-      const mt = V.ops.map((x, i) => arab ? x.ar : (V.mt ? V.mt[i] : T.vMatn(x)));
+      const mt = V.ops.map((x, i) => arab ? (V.ar ? V.ar[i] : x.ar) : (V.mt ? V.mt[i] : T.vMatn(x)));
+      mt.forEach(t => { if (SONIZ.test(t)) yoz(c, "variantda son izohi: " + t); });
+      if (arab) V.ops.forEach((x, i) => {
+        if (kopBosh(r) ? !(x.jam || []).includes(mt[i]) : mt[i] !== x.ar) yoz(c, "«Арабчаси?»: variant soni savolga mos emas (" + (kopBosh(r) ? "ko'plik" : 'birlik') + ' kerak) — ' + mt[i]);
+      });
       if (new Set(mt.map(t => t.replace(/\s+/g, ' ').trim())).size !== mt.length) yoz(c, 'ikki variant bir xil: ' + mt.join(' | '));
       const qs = mt.map(t => bolaklar(t).map(sozlar).filter(x => x.length));
       V.ops.forEach((x, i) => {
@@ -103,6 +114,21 @@ K.filter(c => c.tur === 'u' && c.n.r.tur === 'fel').forEach(c => {
   const m = c.n.r.mz || [];
   if (!m.length) yoz(c, "«Арабчаси?»: moziy ma'nosi (mz) yo'q — src/build/lugat-moziy.json");
   else if (/(моқ|маслик)(?![\u0400-\u04FF])/i.test(m.join('; '))) yoz(c, "«Арабчаси?»: ma'no moziyda emas — " + m.join('; '));
+});
+// 10: son mosligi — savol matni, yig'iladigan so'z, belgilanmagan ko'plik ma'nosi
+const JAMI = {}; L.forEach(r => (r.jam || []).forEach(j => { (JAMI[j] = JAMI[j] || []).push(r); }));
+K.forEach(c => {
+  const r = c.n.r, m0 = ((r.km || r.uz) || [])[0] || '', b = bolaklar(m0), kop = b.length > 0 && b.every(x => /лар$/.test(x));
+  if (r.tur !== 'soz') return;
+  if (SONIZ.test(T.vMatn(r)) || c.n.m.some(x => (x.km || x.mz || x.uz).some(u => SONIZ.test(T.sonM(u))))) yoz(c, "savolda son izohi qolgan");
+  if (kop && r.jam && r.jam.length && !kopBosh(r) && !BIRLAR[r.id]) yoz(c, "ma'no ko'plikda, so'z birlikda — lug'atda «(кўплиги) …» deb belgilanmagan (yoki BIRLAR ga sababi bilan)");
+  if (/^\s*(\d+\.\s*)?\(кўплиги\)/i.test(m0) && !(r.jam && r.jam.length)) yoz(c, "«(кўплиги)» — lekin ko'plik shakli (jam) yozilmagan");
+  if (JAMI[r.ar] && !JAMI[r.ar].includes(r) && !kop) yoz(c, "so'z " + JAMI[r.ar][0].ar + " ning ko'pligi, ma'nosi birlikda");
+  if (c.tur === 'u') {
+    const jv = kopBosh(r) ? r.jam[0] : r.ar, y = E.yigish(c, rnd);
+    if (T.arM(r) !== jv) yoz(c, "«Арабчаси?» javobi savol soniga mos emas: " + T.arM(r));
+    if (y && y.soz !== T.yigSoz(jv)) yoz(c, "yig'iladigan so'z savol soniga mos emas: " + y.soz);
+  }
 });
 // 9 (ruscha): ruschasi bor darsda (1-kitob) fe'lning ruscha o'tgan zamoni ham yozilgan — bo'lmasa karta ruschada infinitiv bilan chiqadi
 const RUV = {};

@@ -1636,9 +1636,12 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
   function qsoz(x) {                                   /* qavsdan tashqaridagi so'zlar (harfi bor bo'laklar) */
     return x.replace(/\([^()]*\)/g, ' ').toLowerCase().split(/\s+/).map(function (w) { return w.replace(/[^a-zа-яёўқғҳ]/g, ''); }).filter(function (w) { return w; });
   }
-  function manolar(n, ph, mas, mt) {                   /* mt — fe'lning matndagi shakli (24.12.2026, Takror.shaklM): lug'at ma'nosi o'rniga */                       /* mas — fe'l kartasi: ma'no masdar shaklida («-моқ»; 26.11.2026, pastda) */                            /* ph — fe'lning harfi bor: ma'nodagi «..га» / «(...ни)» o'sha rangda (har variant qatorida) */
+  /* 31.12.2026 (`ish/kopligi-karta`; foydalanuvchi, 101-dars عِلْمٌ: savol «(кўплиги) табиий фанлар», javob birlikda): «Арабчаси?» savolida son izohi yo'q
+     (yk — Takror.sonM), javob — Takror.arM: ma'no ko'plikda bo'lsa ko'plik shakli (lugat.md 4c). «Маъноси?» orqasida yozuv to'liq turadi */
+  function javobAr(r) { return Takror.arM ? Takror.arM(r) : r.ar; }
+  function manolar(n, ph, mas, mt, yk) {                   /* mt — fe'lning matndagi shakli (24.12.2026, Takror.shaklM): lug'at ma'nosi o'rniga */                       /* mas — fe'l kartasi: ma'no masdar shaklida («-моқ»; 26.11.2026, pastda) */                            /* ph — fe'lning harfi bor: ma'nodagi «..га» / «(...ни)» o'sha rangda (har variant qatorida) */
     var a = [], bor = !ph;
-    if (mt) a = mt.split(RAQ); else n.m.forEach(function (r) { (mas ? r.uz : r.km || r.mz || r.uz).forEach(function (u) { u.split(RAQ).forEach(function (p) { a.push(p); }); }); });
+    if (mt) a = mt.split(RAQ); else n.m.forEach(function (r) { (mas ? r.uz : r.km || r.mz || r.uz).forEach(function (u) { (yk && Takror.sonM ? Takror.sonM(u) : u).split(RAQ).forEach(function (p) { a.push(p); }); }); });
     if (a.length === 1) a[0] = a[0].replace(/^\d+\.\s*/, '');
     var M = '⁣';   /* ko'rinmas belgi — ruscha qatlam bo'lingan ma'noni o'girmaydi (trBelgi kabi) */
     return '<div class="tq-m">' + a.map(function (p) {
@@ -1863,7 +1866,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     var gA = s ? '<div class="tq-gp ar" lang="ar" dir="rtl">' + gapW(s, p) + '</div>' : '', gB = s && s.tr ? '<div class="tq-gt">' + (s.xm ? trAniq(r, s.tr, s.xm, q) : trHtml(r, s.tr, q)) + '</div>' : '';
     /* 26.11.2026 (foydalanuvchi: «fe'lning uch shakli berilgandan keyin -моқ bilan qo'yilishi kerak. Masdar ma'nosi»): fe'l kartasida ma'no — «-моқ»
        (uz; ruschada — infinitiv), 18.11 dagi o'tgan zamon (mz) o'rniga; gap tarjimasidagi belgi mz bo'yicha qoladi */
-    var so = sozQator(r, 0, t === 'a' && s ? r.fs : null) + silaB(p), mzk = t === 'u' && r.tur === 'fel' && !!r.mz, ma = ms || mzk ? manolar(n, q, !mzk, ms) + '<div class="tq-lm">' + manolar(n, 0, true) + '</div>' : manolar(n, q, r.tur === 'fel'), pA, pB, sA, sB;
+    var so = sozQator(r, 0, t === 'a' && s ? r.fs : null) + silaB(p), mzk = t === 'u' && r.tur === 'fel' && !!r.mz, ma = ms || mzk ? manolar(n, q, !mzk, ms) + '<div class="tq-lm">' + manolar(n, 0, true) + '</div>' : manolar(n, q, r.tur === 'fel', '', t === 'u'), pA, pB, sA, sB;
     if (t === 'o') { pA = ''; pB = gA + gB; sA = '<button class="tq-pl" id="pl" aria-label="Тинглаш">▶</button>'; sB = so + '<div class="tq-sx" aria-hidden="true"></div>' + ma; }
     else { pA = gA; pB = gB || (t === 'a' ? gA : ''); sA = so; sB = ma; }   /* qo'shimcha misol yo'q — gap bitta (21.11, 23.11.2026) */
     var pan = s ? '<div class="tq-gx' + (s.a.length > 140 ? ' tq-gu' : '') + (pA ? '' : ' tq-a0') + (pB ? '' : ' tq-b0') + '">' + qat(pA, pB) +
@@ -1930,7 +1933,7 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
     /* Variantlar qutisi — id «tqv» (08.12.2026 gacha «vo» edi: tg.js da «vo» — yo'riqnoma videosi oynasi; «orqaga» bosilganda tg.js variantlarni
        video deb yopmoqchi bo'lib xato berar, mashg'ulot yopilmay, keyingi bosish darslarga chiqarardi — foydalanuvchi: «chiqishni bossam darslarga chiqyapti») */
     app.innerHTML = bosh_ + '<div class="tq-kw">' + kh + '<div class="tq-o tq-vo' + (k2 ? ' k2' : '') + '" id="tqv">' + V.ops.map(function (o, i) {
-      return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(o.ar) + '</b>' : '<span class="uz">\u2063' + jinsV(mt[i]) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
+      return '<button data-n="' + i + '">' + (V.arab ? '<b class="ar" lang="ar">' + esc(V.ar ? V.ar[i] : o.ar) + '</b>' : '<span class="uz">\u2063' + jinsV(mt[i]) + '</span>') + '</button>';   /* \u2063 — ruscha rejimda ma'no tayyor ruscha (ru.js o'girmaydi; 08.12.2026) */
     }).join('') + '</div></div>';
     tugma('<button class="tq-b tq-bx" id="bm">Билмадим</button>');
     sigdir(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(sigdir);
@@ -2111,9 +2114,9 @@ document.write('<script src="' + SN + 'takror.js"><\/script>');   /* 23.11.2026:
       [].forEach.call(tosh, function (b) { b.disabled = true; });
       yo.disabled = true;
       yg.classList.add('tg');
-      if (ok) { yw.textContent = n.r.ar; yg.classList.add('ok'); }
-      else if (bor) { yg.classList.add('no'); yg.querySelector('.tq-yj').insertAdjacentHTML('afterend', '<div class="tq-yt ar" lang="ar" dir="rtl">' + esc(n.r.ar) + '</div>'); }
-      else { yw.textContent = n.r.ar; yg.classList.add('bm'); }
+      if (ok) { yw.textContent = javobAr(n.r); yg.classList.add('ok'); }
+      else if (bor) { yg.classList.add('no'); yg.querySelector('.tq-yj').insertAdjacentHTML('afterend', '<div class="tq-yt ar" lang="ar" dir="rtl">' + esc(javobAr(n.r)) + '</div>'); }
+      else { yw.textContent = javobAr(n.r); yg.classList.add('bm'); }
       bYoz(cur.id, ok);
       if (ok && !n.q) tozala();                         /* keyingi ma'no kartasi (n.q) so'z holatiga tegmaydi */
       saqla();

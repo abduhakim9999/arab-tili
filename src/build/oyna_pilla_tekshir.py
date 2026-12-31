@@ -157,12 +157,35 @@ for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
             if not re.search('сифати|маҳзуф сифат|маҳзуф ҳол|хабар', d):
                 X.append('XATO %s-dars %s-%s: yashirin %s — vazifasi tanilmadi («%s»), ma\'nosi bo\'sh qoladi: tarkib izohini qolipga keltir yoki `ym` ga yoz' % (n, L, e[0], t, d[:70]))
 
+# 3a) yashirin kainun xabar, mubtadosi أَنَا / أَنْتَ / نَحْنُ … — «(-ман)», «(-сан)» … bo'lsin (31.12.2026: 102-dars 13-gap وَأَنْتَ فِي بَيْتِكَ da «(-дир)» chiqib qolgan edi).
+#     Kod shaxsni faqat tarkib izohi «أَنَا нинг маҳзуф хабари» desa biladi; izohda mubtado aytilmagan bo'lsa — `ym` ga yoziladi.
+SHAXS = {'انا': '(-ман)', 'انت': '(-сан)', 'نحن': '(-миз)', 'انتم': '(-сиз)', 'انتن': '(-сиз)'}
+def yal(w): return re.sub('[\u064b-\u0652\u0670]', '', w).replace('أ', 'ا').replace('ٱ', 'ا')
+for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
+    n = os.path.basename(f)[:-5]
+    h = os.path.join(R, n + '.html')
+    if not os.path.exists(h): continue
+    s = open(h, encoding='utf-8').read(); I = irbt(s); ym = json.load(open(f, encoding='utf-8')).get('ym') or {}
+    MB = {}   # gap → [(so'z indeksi, olmosh yoki '')] — mubtadolar
+    for k, v in I.items():
+        if isinstance(v, dict) and re.search('(^|\\+|\u200b)мубтадо', str(v.get('s') or '')):
+            q = [yal(x[0]) for x in v.get('k') or [] if x[0] and 'мубтадо' in x[1]]
+            g, _, w = k.partition('-'); MB.setdefault(g, []).append((int(w), q[0] if q and q[0] in SHAXS else ''))
+    for L, E in tkg(s).items():
+        for e in E or []:
+            if len(e) < 4 or e[3] != 's' or 'хабар' not in str(e[2]) or 'нинг маҳзуф хабари' in str(e[2]): continue
+            if not re.match('(كائن|موجود|مستقر)', yal(tq(re.sub('маҳзуф мубтадо ' + AR, '', str(e[2]))))): continue
+            m = sorted(MB.get(str(L), [])); i = int(e[0])
+            c = [x for x in m if x[0] > i][:1] if 'муқаддам' in str(e[2]) else [x for x in m if x[0] < i][-1:]
+            if c and c[0][1] and ym.get('%s-%s' % (L, i)) != SHAXS[c[0][1]]:
+                X.append('XATO %s-dars %s-%s: yashirin xabar mubtadosi — olmosh, tagida «%s» bo\'lsin (`ym`)' % (n, L, i, SHAXS[c[0][1]]))
+
 # 4) kesimlik qo'shimchasi — chiziqcha bilan va o'z tagida (16.12.2026, foydalanuvchi: «o'zini tagida turgani qolavergani yaxshi» → «ha shunday»):
 #    `ym` da «(дир)», «(ман)» … chiziqchasiz yozilsa — XATO («(-дир)»; «(бор)», «(мавжуд)», «(бўлсин)» — to'liq so'z, chiziqchasiz).
 # 5) «Маъноси» (ustoz tarjimasi, `TR`) — muqobil qavsdan bittasi, ЎЗ ovozi o'qigani qoladi (docs/qoidalar/tarjima.md 4 «Маъноси»):
 #    tarjima tizimi o'tgan darsda so'zga yopishgan muqobil qavs («Аҳволинг(из)», «Ўзинг(из)нинг») — XATO (16.12.2026, 1-dars).
 KESIM = re.compile(r'^\((дир|ман|сан|миз|сиз|дирлар)\)$')
-YOP = re.compile(r'[А-Яа-яЁёЎўҚқҒғҲҳ]\((?:из|лар|ингиз|нгиз)\)')
+YOP = re.compile(r'[А-Яа-яЁёЎўҚқҒғҲҳ]\((?:из|сиз|лар|ингиз|нгиз|мз|мн)\)')
 for f in sorted(glob.glob(os.path.join(R, 'src/build/sinxron/*.json'))):
     n = os.path.basename(f)[:-5]
     for k, v in (json.load(open(f, encoding='utf-8')).get('ym') or {}).items():

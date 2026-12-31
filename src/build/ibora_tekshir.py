@@ -92,6 +92,7 @@ def main():
                             alm[(gi, i + k)] = ('ва ' if vav and p[-1].strip().startswith('ва ') else '') + kut
                     s = SZ.get(str(gi))
                     if s and i + k < len(s) and s[i + k] != '+':
+                        kut = ib.get('sz', ib['soz'])[k]   # so'zma-so'z shakli lug'atdagidan farq qilsa — «sz» (31.12.2026)
                         kt, bt = toza(kut), toza(s[i + k])
                         if '|' in bt and '|' not in kt:   # «ҳарф|қолгани»: ibora so'zi harfsiz — qolgani solishtiriladi
                             bt = bt.partition('|')[2] if vav else bt

@@ -160,7 +160,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-l em{font-style:normal;letter-spacing:.04em;color:var(--ac);background:var(--tint);border-radius:6px;padding:1px 7px}
 .y-g{font-size:30px;line-height:1.9;text-align:center;margin:14px 0 2px}
 .y-g.og{font-size:22px;color:var(--mu);margin:10px 0 -8px}
-.y-g .t{background:var(--tint);color:var(--ac);border-radius:8px;padding:0 6px}.y-g .t.tp{padding:0;border-radius:4px}
+.y-g .t{background:var(--tint);color:var(--ac);border-radius:8px;padding:0 6px}.y-g .t.tp{padding:0;border-radius:4px}.y-g .t{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .y-g .hk{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:10px;text-decoration-thickness:2px}
 .y-tr{text-align:center;font-size:14.5px;color:var(--mu);margin:0 0 14px}
 .y-o{display:grid;gap:8px}
@@ -338,7 +338,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-dr.zf i b{background:#d97706}
 .y-yx{border-top:1px solid var(--bd);padding:10px 0 4px;font-size:14px;line-height:1.55}
 .y-nt .st{display:flex;justify-content:center;gap:4px;margin-top:10px}.y-nt .st svg{width:26px;height:26px}
-.y-yx .ar{font-size:21px}.y-yx .t{background:var(--tint);color:var(--ac);border-radius:6px;padding:0 4px}
+.y-yx .ar{font-size:21px}.y-yx .t{background:var(--tint);color:var(--ac);border-radius:6px;padding:0 4px}.y-yx .t.tp{padding:0}
 .y-sp a{color:var(--ac);font-weight:600}.y-yx em{font-style:normal;font-size:12.5px;color:var(--mu)}
 /* imtihon: «Бошидан бошлаш» tasdig'i, saqlangan natija — sana, urinishlar, tuzatilgan xatolar (29.11.2026) */
 .y-b.y-ha,.y-b.y-ha svg{border-color:var(--y-no);color:var(--y-no)}
@@ -1377,10 +1377,15 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
         j1 = ul(a, p), j2 = ul(p, c);
     return esc(a) + (j1 ? z : '') + '<span class="t tp">' + (j1 ? z : '') + esc(p) + (j2 ? z : '') + '</span>' + (j2 ? z : '') + esc(c);
   }
-  function qatorT(ws, ti, cand, ochiq, part, pj) {
+  function qatorT(ws, ti, cand, ochiq, part, pj, br) {   /* br — javob bir necha so'zniki bo'lsa sherik so'zlar ham belgilanadi: [[so'z, qism, o'rni]] (31.12.2026; savol.js qator bilan bir xil) */
+    var m = {}, och = false;
+    if (ti >= 0) { m[ti] = [part, pj]; (br || []).forEach(function (x) { m[x[0]] = [x[1], x[2]]; }); }
     return ws.map(function (w, j) {
-      var i = cand ? cand.indexOf(j) : -1, qp = j === ti && part ? qismT(w[0], part, pj) : null;
-      return '<span' + (j === ti && !qp ? ' class="t"' : i >= 0 ? ' class="qw" data-n="' + i + '"' : '') + '>' + (qp || esc(w[0])) + '</span>' + esc(w[1].replace('?', '؟'));
+      var i = cand ? cand.indexOf(j) : -1, b = m[j], qp = b && b[0] ? qismT(w[0], b[0], b[1]) : null, but = b && !qp, yon = but && m[j + 1] && !m[j + 1][0], h = '';
+      if (but && yon && !och) { h += '<span class="t">'; och = true; }
+      h += '<span' + (but && !och ? ' class="t"' : i >= 0 ? ' class="qw" data-n="' + i + '"' : '') + '>' + (qp || esc(w[0])) + '</span>';
+      if (och && !yon) { h += '</span>'; och = false; }
+      return h + esc(w[1].replace('?', '؟'));
     }).join(' ');
   }
   function yakSavol() {
@@ -1410,7 +1415,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       else po = yakTartib(k, q.o.length, q.to);                                  /* «Ҳолати?» / «Нима учун?» / «Бўш жой» — variantlar aralash */
       if (tur === 'b') gap = q.gap.map(function (w, j) { return j === q.w ? ['……', w[1]] : w; });   /* bo'sh joy */
       if (q.bt) ti = -1;                                                         /* «Гапнинг тўғри таржимаси» — so'z belgilanmaydi (05.12.2026) */
-      h = bosh + '<div class="y-g ar" lang="ar">' + qatorT(gap, ti, cand, false, tur === 'b' || tur === 'x' || tur === 'f' || q.bt ? null : q.p, q.pj) + '</div>' + (q.tr ? '<div class="y-tr">' + esc(q.tr) + '</div>' : '') +
+      h = bosh + '<div class="y-g ar" lang="ar">' + qatorT(gap, ti, cand, false, tur === 'b' || tur === 'x' || tur === 'f' || q.bt ? null : q.p, q.pj, q.br) + '</div>' + (q.tr ? '<div class="y-tr">' + esc(q.tr) + '</div>' : '') +
         (TAPT[tur] ? '' : '<div class="y-o">' + po.map(function (i, n) { return '<button data-n="' + n + '"><span class="uz">' + mix(q.o[i]) + '</span></button>'; }).join('') + '</div>');
     }
     app.innerHTML = '<div class="y-in">' + imBosh() + '<section class="y-c y-k">' + h + '<div class="y-s" id="qs" aria-live="polite"></div></section></div>';
@@ -1487,7 +1492,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
         var q = m[x[0]]; if (!q) return;
         var tu = x[0][0] === 't' ? q.t : '', tj = tu && tu !== 'x' ? q.o[q.to] : q.gap[q.w][0], ar = !tu || !!TAPT[tu] || (/[؀-ۿ]/.test(tj) && !/[Ѐ-ӿ]/.test(tj));
         h += '<div class="y-yx"' + joyA(q) + '><em>' + q.d + '-дарс · ' + (tu ? TURN[tu] : 'Ҳаракати?') + '</em>' + (eski && !ok && !qol[x[0]] ? '<b class="y-tzb">' + IC.ok + 'Тузатилди</b>' : '') +
-          '<div class="ar" lang="ar">' + qatorT(q.gap, q.w, null, true) + '</div>' +
+          '<div class="ar" lang="ar">' + qatorT(q.gap, q.w, null, true, tu === 'v' || tu === 'h' || tu === 's' ? q.p : null, q.pj, q.br) + '</div>' +
           '<span class="no">Сиз: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(x[1]) + '</bdi>' : mix(x[1])) + '</span> · <span class="ok">Тўғриси: ' + (ar ? '<bdi class="ar" lang="ar">' + esc(tj) + '</bdi>' : mix(tj)) + '</span>' +
           '<div class="iz">' + mix(q.sabab || q.iz || '') + '</div>' + (window.DarsJoy ? DarsJoy.belgi : '') + '</div>';
       });

@@ -11,7 +11,8 @@
    28.11.2026 («Zanjir, qism va kirishlar», docs/texnik/23-savollar.md):
      kalit «qator-so'z~n» — shu so'zga yana savol (bir so'zga bir necha savol, har biri boshqa narsani so'raydi);
      p — so'zning faqat shu qismi belgilanadi (وَالِدِي → «ي»); qv — qavat 1 «Асосий», 2 «Мустаҳкамлаш», 3 «Чуқур»;
-     z — zanjir nomi (bir xil z li savollar ketma-ket, bir kirishda chiqadi).
+     z — zanjir nomi (bir xil z li savollar ketma-ket, bir kirishda chiqadi);
+     br — [[so'z, "qism"], …]: javob bir necha so'zniki bo'lsa (إِلَى أَيْنَ — «қаерга»), sherik so'zlar ham belgilanadi (31.12.2026).
      `QTUR._kir` bo'lsa (savol-tuzatish.json → "kir"): dars savollari — bitta yo'l (29.11.2026, foydalanuvchi tanlovi «B»):
      bo'limlar ketma-ket (Асосий → Мустаҳкамлаш → Чуқур), oxirida shu yo'lda xato qilinganlar bir marta qayta; istalgan joyda
      to'xtab, keyin davom etadi; tepada bitta 3 rangli chiziq; javoblar tarixi S.q.k da ({«kalit:tur»: 1/0}); izoh to'g'ri javobda ham, o'zi o'tmaydi.
@@ -55,7 +56,7 @@
       '.qs .qw{cursor:pointer;border-bottom:2px dashed var(--bd);border-radius:6px;padding:0 3px}' +
       '.qs .qw.ok{background:rgba(22,163,74,.2);border-bottom-color:#16a34a}.qs .qw.no{background:rgba(220,38,38,.18);border-bottom-color:#dc2626}' +
       '.qs .qbl{display:inline-block;min-width:3.2em;border-bottom:2px dashed var(--ac);border-radius:0}.qs .qbl.ok{min-width:0;border:0;color:#16a34a}' +
-      '.qs .qt.qp{padding:0;border-radius:4px}' +
+      '.qs .qt.qp{padding:0;border-radius:4px}.qs .qt{-webkit-box-decoration-break:clone;box-decoration-break:clone}' +
       '.qkz{flex:1;min-width:0;display:flex;gap:0;justify-content:center}.qkb b{padding:0 3px}' +
       '.qkb .qkt,.qkb .qkf{border-radius:0}.qkb:first-child .qkt,.qkb:first-child .qkf{border-radius:5px 0 0 5px}.qkb:last-child .qkt{border-radius:0 5px 5px 0}' +
       '.qkb:last-child .qkf{border-radius:0 5px 5px 0}.qkb:first-child:last-child .qkt,.qkb:first-child:last-child .qkf{border-radius:5px}.qkb+.qkb .qkt{border-left:2px solid var(--cd,#fff)}' +
@@ -239,14 +240,30 @@
     }
     return 'Белгиланган сўз нима учун шундай?';
   }
-  function qator(l, tw, cls, tap, alm, part) {
-    var h = '';
+  /* belgilanadigan so'zlar: {so'z: "qism" | 1}. Javob bir necha so'zniki bo'lsa (d.br, 31.12.2026; foydalanuvchi, 16-dars إِلَى أَيْنَ — «қаерга»:
+     faqat أَيْنَ belgilangan edi) — hammasi; yonma-yon turgan butun so'zlar bitta yaxlit belgi bo'ladi */
+  function belgilar(tw, part, br) {
+    var m = {};
+    if (tw >= 0) { m[tw] = part || 1; (br || []).forEach(function (x) { m[x[0]] = x[1] || 1; }); }
+    return m;
+  }
+  function qator(l, tw, cls, tap, alm, part, br) {
+    var h = '', m = belgilar(tw, part, br), och = false;
     soz(l).forEach(function (w, j) {
       var x = info(w), k = l + '-' + j, i = tap ? tap.indexOf(k) : -1, v = alm && alm[j] != null ? alm[j] : x.v,
-          qp = j === tw && part ? qism(v, part, k) : null;
-      h += '<span data-q="' + k + '"' + (j === tw && !qp ? ' class="qt"' : (i >= 0 ? ' class="qw" data-x="' + i + '" onclick="qans(this)"' : '')) + '>' + (qp || v) + '</span>' + x.pu + ' ';
+          qp = typeof m[j] === 'string' ? qism(v, m[j], k) : null, but = m[j] && !qp, yon = but && m[j + 1] === 1;
+      if (but && yon && !och) { h += '<span class="qt">'; och = true; }
+      h += '<span data-q="' + k + '"' + (but && !och ? ' class="qt"' : (i >= 0 ? ' class="qw" data-x="' + i + '" onclick="qans(this)"' : '')) + '>' + (qp || v) + '</span>';
+      if (och && !yon) { h += '</span>'; och = false; }
+      h += x.pu + ' ';
     });
     return '<div class="qs' + (cls ? ' ' + cls : '') + '">' + h + '</div>';
+  }
+  /* birga belgilangan so'zlar — natijadagi xatolar ro'yxati uchun: «إِلَى أَيْنَ», oralig'i bo'lsa «كَانَ … يَسْكُنُ» */
+  function ibora(q, d) {
+    var m = belgilar(q.w, d.p, d.br), ol = -1, s = '';
+    soz(q.l).forEach(function (w, j) { if (!m[j]) return; s += (ol < 0 ? '' : j - ol > 1 ? ' … ' : ' ') + (m[j] === 1 ? info(w).v : m[j]); ol = j; });
+    return s;
   }
   function show() {
     var q = QZ[qi], l = q.l, d = T()[kk(q)] || {}, tap = TAP[q.t] ? q.o.map(function (x) { return x.k; }) : null, ctx = '', tg = '', tw = q.w, alm = null;
@@ -267,7 +284,7 @@
     var tr = d.yt ? '' : TR[l].map(function (t) { return t[0]; }).join(' ');   /* yt — таржима саволи: гап таржимаси жавобни очмасин */
     var nv = '<div class="qnv"><button onclick="qgo(-1)"' + (qi == 0 ? ' disabled' : '') + '>‹</button><span class="qhd"><span>Савол ' + (qi + 1) + ' / ' + QZ.length + '</span><span>Тўғри: ' + qsc + '</span></span><button onclick="qgo(1)">›</button></div>';
     document.getElementById('p3').innerHTML = '<div class="qbox">' + (kirmi() ? nav() : nv) + '<div class="qsv">' + savol(q) + '</div>' +
-      ctx + qator(l, tw, '', tap, alm, q.t === 'b' || q.t === 'x' || q.t === 'f' ? null : d.p) + '<div class="qtr">' + tr + '</div>' + tg +
+      ctx + qator(l, tw, '', tap, alm, q.t === 'b' || q.t === 'x' || q.t === 'f' ? null : d.p, d.br) + '<div class="qtr">' + tr + '</div>' + tg +
       '<div class="qf" id="qf"></div><div class="qb hide" id="qb"><button class="pr" onclick="qgo(1)">' + (qi == QZ.length - 1 ? 'Натижа' : 'Кейинги') + '</button></div></div>';
     if (q.ch != null) fb(q);
   }
@@ -391,7 +408,7 @@
         '<p><span class="qsc" data-asos="' + asos + '">' + tog + ' / ' + B.length + '</span> савол тўғри ечилди</p>' + (otdi && !ok ? '<em>Дарс ўтилди ✓</em>' : '') + '</div>' + natQ(B) +
       (ok ? '' : '<div class="na"><button class="nb pr" onclick="qstart()">' + (yoq ? 'Давом этиш' : 'Хатоларни қайта ечиш') + '</button>' + kd + '</div>') +
       (mis.length ? '<div class="nx"><h4>Хато қилинган сўзлар</h4>' + mis.map(function (q) {
-        var k = bz(kk(q)), o = get(k), d = T()[kk(q)] || {}, am = TRK[k], but = !!d.gap, w = but ? soz(q.l).map(function (x) { x = info(x); return x.v + x.pu; }).join(' ') : d.p || o.v, t = q.t ? iz(q) : am ? am[1] : '';
+        var k = bz(kk(q)), o = get(k), d = T()[kk(q)] || {}, am = TRK[k], but = !!d.gap, w = but ? soz(q.l).map(function (x) { x = info(x); return x.v + x.pu; }).join(' ') : d.br ? ibora(q, d) : d.p || o.v, t = q.t ? iz(q) : am ? am[1] : '';
         return '<div' + (but ? ' class="but"' : '') + joy(q, but) + '><p>' + (t ? arw(boshsiz(t, w)) : mainLine(k)) + (window.DarsJoy ? '<br>' + DarsJoy.belgi : '') + '</p><span class="ar" lang="ar">' + w + '</span></div>';
       }).join('') + '</div>' : '') +
       (otdi ? NL + eshL() : '') + (ok && kd ? '<div class="na">' + kd + '</div>' : '') +

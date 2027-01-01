@@ -26,6 +26,11 @@ noto'g'ri variantlardan biri ham tahlilga ko'ra to'g'ri bo'lib qolmaydimi:
       harf bo'yalgan harfning o'zi. XATO, `mos_ok` bilan O'CHIRILMAYDI;
   6g. KO'MAKCHI (28.12.2026, 89-dars بَعْدَ أَنْ يُنْهِيَ: javob «тугатишидан» edi) — بَعْدَ (أَنْ) dan keyingi so'zning tarjima
       javobi «-ганидан», قَبْلَ (أَنْ) dan keyingisiniki «-ишидан» (docs/qoidalar/tarjima.md 7). XATO, `mos_ok` bilan O'CHIRILMAYDI;
+  6d. SHERIK (31.12.2026, 16-dars إِلَى أَيْنَ: belgi faqat أَيْنَ da, javob «Қаерга» — ikki so'zniki edi) — javobda belgilanmagan
+      so'zning ma'nosi bo'lmasin: jar harfi («-га, -да, -дан»), инкор (لَا، لَمْ), كَانَ («…арди»), الَّذِي yoki мавсуф («…диган»),
+      أَنْ («…ишни»), إِذَا («…са»), sanoq soni, so'zning o'zidagi olmosh; izoh «X билан бирга», «кейинида X келгани учун» desa — X ham.
+      Bor bo'lsa — o'sha so'z ham belgilanadi (`br`). «Белгиланган сўзлар / шибҳи жумла / бирикма» — belgi ham ko'p so'zda.
+      XATO, `mos_ok` bilan O'CHIRILMAYDI (faqat izohdan topilgani — `yolgiz`: sababi bilan);
   7. izoh — so'z bilan boshlanadi va tahlilga zid holat aytmaydi.
 XATO — tuzatiladi; SHUBHA — Claude o'ylab hal qiladi (to'g'ri bo'lsa `savol-tuzatish.json` → `mos_ok` ga sababi bilan).
 """
@@ -206,6 +211,60 @@ def qism_orni(t, w, e, pj):
     return out
 
 
+KELISHIK = re.compile(r'(га|қа|ка|да|дан|ни|нинг|гача)$')
+INKOR = re.compile(r'(ма|май|мас|маган|мади|маса|манг|маслик)(диган|ди|ди[мкн]г?|й?миз|й?сиз|й?сан|ман|дингиз|дилар|син|нг)?$')
+INKOR_S = {'لا', 'لم', 'لن', 'ما', 'ليس', 'لما'}
+OLMOSH = re.compile(r'(им|инг|имиз|ингиз)(ни|нинг|га|да|дан|лар)?$')
+MAVSUL = {'الذي', 'التي', 'الذين', 'اللاتي', 'اللذان', 'اللتان', 'من', 'ما'}
+
+
+def sherik(t, li, wi, W, e):
+    """javob faqat belgilangan so'z(lar)nikimi (6d). Qaytaradi: (qat'iy, izohdan) — xato matnlari ro'yxatlari."""
+    q, y = [], []; s = low(t.get('s') or ''); j = low(t.get('j') or ''); iz = t.get('iz') or ''; p = t.get('p'); br = t.get('br') or []
+    L = W[li]; bir = lambda x: re.sub(r'^[وف](?=..)', '', plain(x)); K = e.get('k', [])
+    toliq = [x for x in br if len(x) < 2 or not x[1]]
+    for x in br:
+        if not (0 <= x[0] < len(L)): q.append('SHERIK: br %s — qatorda bunday so\'z yo\'q' % x)
+        elif x[0] == wi: q.append('SHERIK: br da so\'zning o\'zi')
+        elif len(x) > 1 and x[1] and x[1] not in L[x[0]]: q.append('SHERIK: br «%s» — %s ichida yo\'q' % (x[1], L[x[0]]))
+    if br and t['t'] not in ('v', 'h', 's'): q.append('SHERIK: br faqat belgili savolda (v, h, s)')
+    if q: return q, y
+    # savol matni ↔ belgi soni
+    if br and re.search(r'белгиланган (сўз|феъл|ҳарф)(нинг|ни)? ', s): q.append('SHERIK: %d ta so\'z belgilangan, savolda birlik («%s»)' % (len(br) + 1, t.get('s')))
+    ichki = [plain(x[0]) for x in K if x[0]]                                           # so'zning o'zidagi bo'laklar: بِ، لِ، سَ، ي …
+    if not br and re.search(r'белгиланган сўзлар', s): q.append('SHERIK: savolda «сўзлар», belgi bitta so\'zda')
+    if re.search(r'белгиланган (шибҳи жумла|жар ва мажрур|бирикма|ибора|жумла)', s) or 'бирикмаси' in s:
+        if not br and (p or len(ichki) < 2 or 'белгиланган жумла' in s): q.append('SHERIK: savol birikma haqida, belgi bitta so\'zda')
+    if not ('таржима' in s or 'маъноси' in s or 'қандай маъно' in s): return q, y
+    bel = {bir(L[x[0]]) if len(x) < 2 or not x[1] else plain(x[1]) for x in br}       # sherik so'zlar
+    ozi = {plain(p)} if p else set(ichki) | {bir(L[wi])}
+    if p: ozi |= {a for a in ichki if a in plain(p)}
+    hamma = bel | ozi
+    a0 = low(ktext(e, p)); a_ = a0 + ' ' + low(iz)
+    jt = re.sub(r'\([^)]*\)', '', j.split('«')[1] if '«' in j else j).strip('« ».…!?')    # «Ўтган замон: «топмадим»» → топмадим
+    ws = re.findall(r'[а-яўқғҳ]+', jt); ox = ws[-1] if ws else ''
+    fel = 'феъли' in low(next((x[1] for x in K if x[0] and (not p or qism(x[0], p))), '')); muz = fel and 'музорий' in a0
+    oldi = [bir(x) for x in L[max(0, wi - 1):wi]]
+    if 'мажрур' in low(K[0][1] if K else '')[:40] and oldi and oldi[0].replace('ى', 'ي') in JARH and KELISHIK.search(ox) and oldi[0] not in bel:
+        q.append('SHERIK: «%s» — qo\'shimcha %s niki, u belgilanmagan' % (t.get('j'), L[wi - 1]))
+    if fel:
+        if oldi and oldi[0] in INKOR_S | {'ان', 'كي'} and oldi[0] not in bel: q.append('SHERIK: fe\'l oldidagi %s belgilanmagan — tarjimada fe\'l bilan bitta so\'z' % L[wi - 1])
+        if INKOR.search(ox) or ox in ('эди', 'эдилар') and len(ws) > 1 and ws[-2].endswith('мас') or any(w.endswith(('майдиган', 'маган')) for w in ws):
+            if not hamma & INKOR_S: q.append('SHERIK: javobda инкор bor, لَا / لَمْ belgilanmagan')
+        if muz and re.search(r'(рди|рдим|рдинг|рдик|рдилар|рдингиз)$|\bэди', jt) and not {x[:3] for x in hamma} & {'كان'}: (q if any(bir(x)[:3] == 'كان' for x in L[:wi]) else y).append('SHERIK: «%s» — ўтган замон كَانَ дан, u belgilanmagan' % t.get('j'))
+        if re.search(r'(диган|ган)\b', jt) and re.search(r'сила|сифат', a_) and not (bel & MAVSUL or toliq): q.append('SHERIK: «%s» — сифатдош الَّذِي / мавсуфдан, u belgilanmagan' % t.get('j'))
+        if re.search(r'(иш|иши|ишни|ишга|ишлари|ишларини|ганидан|ишидан)\b', jt) and muz and not hamma & {'ان', 'ما', 'ل', 'كي', 'لان'}: q.append('SHERIK: «%s» — масдар маъноси أَنْ дан, u belgilanmagan' % t.get('j'))
+        if re.search(r'са(м|нг|к|лар|нгиз)?$', ox) and ox != 'нарса' and 'агар' not in s and not hamma & {'اذا', 'ان', 'لو'}: q.append('SHERIK: «%s» — шарт إِذَا / إِنْ дан, u belgilanmagan' % t.get('j'))
+    if any(z in a_ for z in ('санаб ўтилган', 'сондан кейин')) and wi - 1 not in [x[0] for x in br]: q.append('SHERIK: sanoq soni (%s) belgilanmagan — birlik / ko\'plik shundan' % L[wi - 1])
+    if p and not fel and any(OLMOSH.search(w) for w in ws) and any('замир' in low(x[1]) and x[0] and not qism(x[0], p) and plain(x[0]) not in plain(p) for x in K): q.append('SHERIK: «%s» — egalik qo\'shimchasi so\'zning belgilanmagan qismidan' % t.get('j'))
+    # izohning o'zi sherik so'zni aytsa: «X билан бирга», «кейинида X келгани», «X дан кейин», «олдидаги X»
+    for m in re.finditer(r'(?:(олдида|олдидаги|олдидан|кейинида|кейинги|кейинидаги)\s+(' + AR + r'(?:\s+' + AR + r')*))|((' + AR + r')\s+(?:билан бирга|дан кейин))', iz):
+        for x in re.findall(AR, m.group(2) or m.group(4)):
+            px = bir(x); joy = [i for i, z in enumerate(L) if i != wi and (bir(z) == px or (len(px) == 1 and plain(z)[:1] == px) or (len(px) > 1 and plain(z) == px))]
+            if joy and px not in hamma and not any(i in [b[0] for b in br] for i in joy): y.append('SHERIK: izoh «%s» deydi, %s belgilanmagan' % (m.group(0).strip(), x))
+    return q, y
+
+
 def tekshir(n, tz, mashq, chiq=True):
     W, IRB, TR = dars(n)
     xato, shubha, ok = [], [], 0
@@ -247,12 +306,14 @@ def tekshir(n, tz, mashq, chiq=True):
         # 6b. belgi, javob va izoh — bitta so'z (hamma turda, birinchi bo'lib; mos_ok o'chirmaydi)
         for m in belgi(t, w, W[li][wi - 1] if wi else '', e): X(k, m)
         for m in qism_orni(t, w, e, QJOY.get((n, k))): X(k, m)   # 6v
+        a6, b6 = sherik(t, li, wi, W, e)                         # 6d
+        for m in a6 + ([] if t.get('yolgiz') else b6): X(k, m)
         # 6g. «кейин» / «олдин» ga mos shakl
         if 'таржима' in s or 'маъноси' in s:
             old = [plain(x).lstrip('وف') for x in W[li][max(0, wi - 2):wi]]
             for z, km in (('بعد', 'кейин'), ('قبل', 'олдин')):
                 if old and (old[-1] == z or (len(old) == 2 and old[0] == z and old[1] in ('ان', 'ما'))):
-                    for a, b, m in komakchi(j.strip('« ».') + ' ' + km): X(k, 'ko\'makchi: javob «%s %s» → «%s» (%s)' % (a, km, b, m))
+                    for a, b, m in komakchi(j.strip('« ».') + ('' if km in j else ' ' + km)): X(k, 'ko\'makchi: javob «%s %s» → «%s» (%s)' % (a, km, b, m))
         if t['t'] == 'v' and 'вазифаси' in s:
             first = low(e.get('k', [['', '']])[0][1]) if not t.get('p') else kt
             nom = [low(x) for x in VZ.get(e.get('s', ''), [])]
@@ -262,12 +323,14 @@ def tekshir(n, tz, mashq, chiq=True):
             for x in o:
                 if x != j and x.split(' (')[0] in first.split(',')[0]: X(k, 'vazifa: noto\'g\'ri variant «%s» ham tahlilda' % x)
         elif t['t'] == 'v' and 'таржима' in s:
-            parts = [low(c[0]) for c in (TR[li] if li < len(TR) else []) if wi in c[1]]
+            sh_ = [wi] + [x[0] for x in t.get('br') or []]          # birga belgilangan so'zlar (31.12.2026)
+            parts = [low(c[0]) for c in (TR[li] if li < len(TR) else []) if any(z in c[1] for z in sh_)]
             p = ' '.join(parts)
             if not p: S(k, 'tarjima: so\'z TR da topilmadi')
             else:
                 cl = lambda x: re.sub(r'[^а-яўқғҳ0-9 ]', '', x)
-                if cl(j) not in cl(p) and not re.match(r'^\d', p): S(k, 'tarjima: «%s» bo\'lakda yo\'q («%s»)' % (j, p))
+                bor = cl(j) in cl(p) or bool(t.get('br')) and all(z in cl(p) for z in cl(j).split())     # «шуғулланадиган … хобби» — orada boshqa so'z bo'lishi mumkin
+                if not bor and not re.match(r'^\d', p): S(k, 'tarjima: «%s» bo\'lakda yo\'q («%s»)' % (j, p))
                 for x in o:
                     if x != j and re.search(r'(^|\s)' + re.escape(cl(x)) + r'($|\s)', cl(p)): X(k, 'tarjima: noto\'g\'ri «%s» ham bo\'lakda' % x)
         elif t['t'] == 's':

@@ -1,5 +1,5 @@
 {
- "_izoh": "Tayyor iboralarning so'zma-so'z ma'nosi — hamma darslarda bir xil (docs/qoidalar/tarjima.md 4; 08.12.2026, foydalanuvchi: «Bundan keyin bo'lmaydimi bunday xato» → «Qil» → «Yana yaxshilab tekshirib to'g'risini qil»). «re» — harakatsiz arabcha so'zlar (regex; boshida و/ف bo'lsa ham topiladi), «soz» — har so'z tagidagi ma'no; «*…» — oldida olmosh bo'ladi («сени мукофотласин»), arabchada و bo'lsa «ва …» ham to'g'ri (lug'at qatorida); «ҳарф|қолгани» — boshidagi وَ / فَـ so'zma-so'zda alohida pillada (09.12.2026), lug'at qatorida ikkalasi qo'shilgan holda («сизга ҳам») to'g'ri. Tekshiruv — src/build/ibora_tekshir.py (tekshir_data.py ichida, har «joyla»da).",
+ "_izoh": "Tayyor iboralarning so'zma-so'z ma'nosi — hamma darslarda bir xil (docs/qoidalar/tarjima.md 4; 08.12.2026, foydalanuvchi: «Bundan keyin bo'lmaydimi bunday xato» → «Qil» → «Yana yaxshilab tekshirib to'g'risini qil»). «re» — harakatsiz arabcha so'zlar (regex; boshida و/ف bo'lsa ham topiladi), «soz» — har so'z tagidagi ma'no; «*…» — oldida olmosh bo'ladi («сени мукофотласин»), arabchada و bo'lsa «ва …» ham to'g'ri (lug'at qatorida); «ҳарф|қолгани» — boshidagi وَ / فَـ so'zma-so'zda alohida pillada (09.12.2026), lug'at qatorida ikkalasi qo'shilgan holda («сизга ҳам») to'g'ri. «sz» (ixtiyoriy) — so'zma-so'z pilladagi shakl lug'atdagidan farq qilsa (qo'shimcha bilan; 31.12.2026, 3-dars). Tekshiruv — src/build/ibora_tekshir.py (tekshir_data.py ichida, har «joyla»da).",
  "iboralar": [
   {"ar": "مَا شَاءَ اللَّهُ", "re": ["ما", "شاء", "الله"], "soz": ["нарса", "хоҳлаган", "Аллоҳ"], "izoh": "мавсул ўқилиши: (هَذَا) مَا شَاءَ اللَّهُ — «Бу — Аллоҳ хоҳлаган нарса»; шартия ўқилиши — таҳлилда «Бошқа фикр»"},
   {"ar": "إِنْ شَاءَ اللَّهُ", "re": ["ان", "شاء", "الله"], "soz": ["агар", "хоҳласа", "Аллоҳ"]},
@@ -9,7 +9,7 @@
   {"ar": "وَعَلَيْكُمُ السَّلَامُ", "re": ["وعليكم", "السلام"], "soz": ["ҳам|сизга", "омонлик"]},
   {"ar": "صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ", "re": ["صلى", "الله", "عليه", "وسلم"], "soz": ["шарафли қилсин", "Аллоҳ", "у зотни", "ва|омон қилсин"], "izoh": "Аллоҳнинг салавоти — раҳмати ва шараф бериши; Аллоҳга нисбатан «салавот айтсин» дейилмайди"},
   {"ar": "قَالَ اللَّهُ تَعَالَى", "re": ["قال", "الله", "تعالى"], "soz": ["айтди", "Аллоҳ", "таоло (олий бўлди)"]},
-  {"ar": "أَهْلًا وَسَهْلًا", "re": ["اهلا", "وسهلا"], "soz": ["яқинлар (кўч. хуш келибсиз)", "ва текис жой"]},
+  {"ar": "أَهْلًا وَسَهْلًا", "re": ["اهلا", "وسهلا"], "soz": ["яқинлар (кўч. хуш келибсиз)", "ва текис жой"], "sz": ["яқинларга", "ва|текис жойга"], "izoh": "мафъулун биҳ — яширин феъллар (جِئْتَ «келдинг», وَطِئْتَ «босдинг») сабаб «-га»: «яқинлар олдига келдинг, текис жойга қадам босдинг»; луғатда — «яқинлар», «текис жой»"},
   {"ar": "مَعَ السَّلَامَةِ", "re": ["مع", "السلامة"], "soz": ["билан", "саломатлик, омонлик"]},
   {"ar": "فِي أَمَانِ اللَّهِ", "re": ["في", "امان", "الله"], "soz": ["-да", "омонлик, ҳимоя", "Аллоҳ"]},
   {"ar": "اَللَّهُ أَكْبَرُ", "re": ["الله", "اكبر"], "soz": ["Аллоҳ", "улуғ"]},

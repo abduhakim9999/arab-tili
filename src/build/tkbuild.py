@@ -173,7 +173,7 @@ async def one(t):
     async with sem:
         for _ in range(4):
             try:
-                await edge_tts.Communicate(t, VOICE, rate=RATE).save(fn[t] + '.mp3'); return
+                await edge_tts.Communicate(t, VOICE, rate=RATE, proxy=os.environ.get('HTTPS_PROXY') or None).save(fn[t] + '.mp3'); return
             except Exception as e: err = e; await asyncio.sleep(2)
         raise err
 async def allv(): await asyncio.gather(*[one(t) for t in texts])

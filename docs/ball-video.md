@@ -2,6 +2,8 @@
 
 26.11.2026. Qoida kodda: `takror.js` (`REY`, `kunBallari`, `kunlik`), `tg.js` (`Ball`), server `api/_rey.js`; hujjati — `docs/texnik/19-mashq-reyting.md`. Turkum rejasi — `docs/yoriqnoma-video-reja.md` (7-video). Holat: **Farruh ovozi bilan tayyor** (26.11.2026, foydalanuvchi: «Ovozichi endi»; 1:43; 26.11.2026 kech foydalanuvchi eshitib «hammasini joyla» dedi — `q` olib tashlandi, saytda). Oldin: ovozsiz qoralama (foydalanuvchi matnga «qil» dedi; o'sha kuni 13:37 dagi joylashdan keyin moslandi — dars «Машқ»i endi «Эъроб», so'z kartasi ikki tomonli, «Бугунги машқ» faqat so'z) — `src/video/ball/`, 1:49; keyingi qadam — izohlar, so'ng Farruh ovozi (ruxsat bilan).
 
+**Qayta yasashdan oldin (02.01.2027):** ball qoidasi 04.01.2027 dan haftalik — dars 500, «Боб якуни» 2000, «Китоб якуни» 10 000 / 20 000, tinglash daqiqasi 100; pastdagi raqamlar eski. Amaldagisi — `docs/texnik/19-mashq-reyting.md` «Haftalik ball».
+
 ## 1. Qisqacha
 
 Qancha ko'p shug'ullansa — shuncha ko'p ball.

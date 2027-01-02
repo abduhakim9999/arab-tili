@@ -96,6 +96,11 @@ const yol = fs.readFileSync(path.join(R, 'yol.html'), 'utf8');
 teng('yol.html bonusi = REY', yol.includes("hft() ? Ball.hBal('xy' + kl) : b.kitob ? " + REY.KITOB2 + ' : ' + REY.BOB2 + ', null'), true);
 const d = { j: J([['w1u', D(2027, 1, 12, 9)], ['xyk1b1', D(2027, 1, 12, 10)], ['xyk1b2', D(2027, 1, 12, 11)]]), soz: { a: { 1: D(2027, 1, 5, 9) } }, yol: { y: { k1b1: { b: 85 }, k1b2: { b: 60 } } } };
 teng("server hisob(): o'z belgisi 10 + bob 2000 + olov 150", Rey.hisob(d, D(2027, 1, 13, 9)).h, 10 + REY.BOB3 + S2);
+teng('server hisob(): dars 500 — faqat «Асосий»si yechilgan (yol.d b ≥ 80) darsga', [100, 0].map(b => Rey.hisob({ j: J([['xh7', HF + 1e6]]), yol: { d: { 7: { b: b } } } }, HF + 2e6).h), [REY.DARS + S2, 0]);
+{ // yakun javobi (xi) savol statistikasida o'sha savolning o'zi bo'lib sanaladi (api/_stat.js)
+  const st = fs.readFileSync(path.join(R, 'api/_stat.js'), 'utf8'), f = new Function('Ombor', 'require', st.replace(/^const \w+ = require.*$/gm, '').replace(/module\.exports[\s\S]*$/, '') + ';return hisobla;')({}, require);
+  teng('statistika: xi → xd', Object.values(f([['xi7:5-4', HF + 1e6, 3, 2000], ['xd7:5-4', HF + 2e6, 1, 2000]], 0, HF + 3e6).Q)[0], { 'xd7:5-4|j': 2, 'xd7:5-4|t': 1, 'xd7:5-4|b': 1, 'xd7:5-4|bt': 1 });
+}
 // «Рейтинг»: har kimning ball tarkibi (28.12.2026, `ish/reyting-tarkib`) — saqlash (yangila) va ro'yxat (api/reyting.js), soxta Redis bilan
 const DB = {}, H = k => (DB[k] = DB[k] || {}), sar = k => Object.keys(H(k)).sort((a, b) => H(k)[b] - H(k)[a] || (a < b ? 1 : -1));
 const BUY = {

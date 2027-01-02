@@ -299,7 +299,7 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-li em{font-style:normal;font-size:14px;font-weight:700;color:var(--mu);display:flex;align-items:center;gap:4px;flex-shrink:0;font-variant-numeric:tabular-nums}
 .y-li em svg{width:18px;height:18px}
 .y-li em.ok{color:var(--y-ok)}
-.y-li .k{position:relative}.y-li .y-hb{position:absolute;right:10px;bottom:9px;height:18px;padding:0 7px;border-radius:9px;font-size:11px;line-height:18px}.y-li em:has(+.y-hb){transform:translateY(-11px)}
+.y-li .k{position:relative}.y-li .y-hbl{position:absolute;right:10px;bottom:9px;height:18px;padding:0 7px;border-radius:9px;font-size:11px;line-height:18px}.y-li em:has(+.y-hbl){transform:translateY(-11px)}
 .y-l .qhb{margin-left:auto;letter-spacing:0}
 /* ruscha rejim: tarjimasi hali yo'q dars / imtihon — «Тез орада» (14.11.2026) */
 .y-li.tz{opacity:.6}.y-md.tz{filter:grayscale(.75);opacity:.6}
@@ -1318,7 +1318,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
   /* haftalik ball belgisi (02.01.2027, ish/ball-hafta; maket — foydalanuvchi: «Hop»; tg.js Ball.hBel): shu hafta olinmagan — sariq «+500» / «+2000» / «+10 000»,
      olingan — yashil «500 ✓»; dushanba hammasi yana sariq. «100%» — dars to'liq yechilganda (KTOL), faqat «Асосий» tugagan bo'lsa — ✓ */
   function hft() { return !!(window.Ball && Ball.hft && Ball.hft()); }
-  function hball(k) { return hft() ? Ball.hBel(k, 'y-hb') : ''; }
+  function hball(k) { return hft() ? Ball.hBel(k, 'y-hbl') : ''; }
   /* «Китоб якуни» qatori — kitobning oxirgi bobi panelidan keyin, kitob rangidagi alohida panelda */
   function yakKitob(k) {
     var q = yakQator('K' + k.n); if (!q) return '';
@@ -1549,7 +1549,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       app.innerHTML = yakNatijaH(kl, R.y[kl], false);
       /* BALL (28.11.2026: «Боб якуни» +200, «Китоб якуни» +500 — birinchi marta qabul bo'lganda; 28.12.2026 dan (REY.TENG) +1000 / +5000, har imtihon
          haftasiga bir marta — foydalanuvchi, 28.12.2026: «juda qiyin, ko'p vaqt ketadi … ko'proq ball berish kerak»; takror.js REY, server — api/_rey.js yakOt).
-         Shu haftada olingan bo'lsa — Ball.bonus o'zi bermaydi */
+         04.01.2027 dan — 2000, 10 000 / 20 000 (tg.js hBal, «Haftalik ball»). Shu haftada olingan bo'lsa — Ball.bonus o'zi bermaydi */
       if (ok && window.Ball && Ball.bonus) setTimeout(function () {
         try { Ball.bonus('xy' + kl, hft() ? Ball.hBal('xy' + kl) : b.kitob ? 5000 : 1000, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
       }, 450);

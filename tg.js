@@ -971,9 +971,9 @@
     var F = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', ZM = 'radial-gradient(circle at 34% 28%,#fff6c2,#f9c935 46%,#dc9a08)';
     s.textContent =
       /* kichik: 3D tanga aylanib sakraydi, yonida «+10» — fonsiz, javob matnini yopmaydi */
-      /* haftalik ball belgisi (02.01.2027): savol oynasi tepasida (savol.js nav, yol.html yakSavol) va bosh sahifa qatorlarida (.y-hb — yol.html) */
-      '.qhb,.y-hb{display:inline-block;box-sizing:border-box;height:20px;padding:0 8px;border-radius:10px;background:linear-gradient(180deg,#fffbe8,#ffe9a8);box-shadow:0 0 0 1px rgba(226,154,0,.55);color:#8a4f00;' +
-      'font:800 12px/20px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}.qhb.ol,.y-hb.ol{background:rgba(22,163,74,.13);box-shadow:none;color:var(--y-ok,#15803d)}' +
+      /* haftalik ball belgisi (02.01.2027): savol oynasi tepasida (savol.js nav, yol.html yakSavol) va bosh sahifa qatorlarida (.y-hbl — yol.html) */
+      '.qhb,.y-hbl{display:inline-block;box-sizing:border-box;height:20px;padding:0 8px;border-radius:10px;background:linear-gradient(180deg,#fffbe8,#ffe9a8);box-shadow:0 0 0 1px rgba(226,154,0,.55);color:#8a4f00;' +
+      'font:800 12px/20px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}.qhb.ol,.y-hbl.ol{background:rgba(22,163,74,.13);box-shadow:none;color:var(--y-ok,#15803d)}' +
       'html[data-theme="dark"] .qhb.ol{color:#4ade80}@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .qhb.ol{color:#4ade80}}' +
       '.bu-t{position:absolute;left:0;top:0;margin:-14px}' +
       '.bu{position:fixed;z-index:2147483000;pointer-events:none;width:0;height:0}' +
@@ -1309,7 +1309,7 @@
     olov: qsv('<g transform="translate(-1.75 -.76) scale(1.1)"><path d="M12.4 2.6c.5 2.9-.9 4.5-2.5 6.3-1.5 1.7-3 3.5-3 6.1a5.6 5.6 0 0 0 11.2 0c0-2.1-.9-3.7-2-5-.3 1.2-.9 2-1.9 2.5.6-3-.1-6.8-1.8-9.9z" fill="#ffb648"/>' +
       '<path d="M12 19.6a2.7 2.7 0 0 1-2.7-2.7c0-1.3.9-2.2 1.7-3.1.3.7.8 1.1 1.4 1.3.2-.8.1-1.6-.1-2.4 1.4 1 2.4 2.4 2.4 4.2a2.7 2.7 0 0 1-2.7 2.7z" stroke="none"/></g>')
   };
-  var QE = ['Хато ёки жуда тез (0,7 сониядан тез) жавоб — 0 балл, минус йўқ.', (HFT_ ? 'Сарф саволи кунига бир марта ҳисобланади.' : 'Савол кунига бир марта ҳисобланади.') + ' Хато топилган куни қайта ечилса — балл йўқ, эртасига бор.',
+  var QE = ['Хато ёки жуда тез (0,7 сониядан тез) жавоб — 0 балл, минус йўқ.', HFT_ ? 'Сарф саволи кунига бир марта ҳисобланади. Хато топилган куни қайта ечилса — балл йўқ, эртасига бор.' : 'Савол кунига бир марта ҳисобланади. Хато топилган куни қайта ечилса — балл йўқ, эртасига бор.',
     HFT_ ? 'Ҳар душанба 00:00 да «Ҳафта» рейтинги янгиланади, дарс ва якунлар яна балл беради.' : '«Ҳафта» рейтинги ҳар душанба 00:00 да янгиланади.'];
   function qcss() {
     if (document.getElementById('bq-css')) return;

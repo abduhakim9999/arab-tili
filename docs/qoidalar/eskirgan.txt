@@ -186,3 +186,5 @@ re:мустаҳкам\*?\*? \(boshqa hech qayerda so'ralmaydi	14-takror-malumot 
 tepada ingichka tasma `.lg-tp`	14-takror-malumot «Барча сўзлар»: tugmalar so'z tagida, har so'z alohida karta (29.12.2026)
 re:va o'zi bosganini qaytari(sh|b olish)	14-takror-malumot «Биламан»dagi so'zda ✓ tugmasi yo'q; qaytarish — 🔖 ikki marta (31.12.2026)
 re:✓ ni qaytarib olish — faqat	14-takror-malumot «Биламан»dagi so'zda ✓ tugmasi yo'q (31.12.2026)
+dars birinchi marta 80% dan o'tsa — +100	19-mashq-reyting «Haftalik ball»: dars to'liq yechilsa 500, haftasiga bir marta (04.01.2027)
+«Боб якуни» 1000, «Китоб якуни» 5000	19-mashq-reyting «Haftalik ball»: 2000, 10 000 / 20 000 (04.01.2027)

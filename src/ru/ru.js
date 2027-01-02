@@ -59,6 +59,14 @@
           if (r.g && r.g.tr != null && w[3]) r.g.tr = w[3];   /* takror kartasidagi dars gapi tarjimasi (19.11.2026) */
           if (r.g && r.g.tm) { delete r.g.tm; if (r.g.k != null || !w[3]) delete r.g.tr; }   /* o'zbekcha karta tarjimasi (karta-gap.json, 08.12.2026) — ruschada o'z tarjimasi */
         });
+        var A = window.RU_A || {}, BY = {};   /* bosh yozuvi 2-kitobda (ruschasi yo'q) so'z — o'rniga ruscha darsdagi yozuvi: ma'no, misol, gap, dars raqami; id bosh yozuvniki (build.py ru_bosh(), 02.01.2027) */
+        (j.s || []).forEach(function (r) { BY[r.id] = r; });
+        j.s = (j.s || []).map(function (r) {
+          var m = BY[A[r.id]], o = {}, k; if (!m) return r;
+          for (k in m) if (k !== 'ay' && k !== 'asl') o[k] = m[k];
+          o.id = r.id; o.tk = r.tk; if (r.asl) o.asl = r.asl;
+          return o;
+        });
       },
       mashq: function (j) { (j.s || []).concat(j.t || []).forEach(function (q) { if (RQ[q.id] != null) q.tr = RQ[q.id]; }); }   /* t — turli savollar (26.11.2026) */
     };

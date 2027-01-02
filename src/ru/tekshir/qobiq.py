@@ -37,6 +37,7 @@ L = json.load(open(os.path.join(ROOT, 'data/lugat.json'), encoding='utf-8'))['s'
 M = json.load(open(os.path.join(ROOT, 'data/mashq.json'), encoding='utf-8'))['s']
 DS = json.load(open(os.path.join(ROOT, 'data/darslar.json'), encoding='utf-8'))['s']
 HAMMA = [d['n'] for d in DS]
+RUDARS = sorted(int(m.group(1)) for m in (re.match(r'ru(\d+)\.html$', f) for f in os.listdir(ROOT)) if m)   # ruschasi bor darslar
 now = int(time.time() * 1000)
 ids1 = [r['id'] for r in L if r['d'] in (1, 2) and r.get('tk')]
 SEED = {
@@ -165,6 +166,11 @@ with sync_playwright() as p:
     och('takror.html'); scan('takror')
     bos('[data-yo]'); pg.wait_for_timeout(400); scan('takror-yoriq'); pg.keyboard.press('Escape')   # 23.11.2026: «Машқ»da bitta ⓘ (sarlavha yonida)
     och('takror.html#lugat'); scan('takror-lugat')
+    if not UZREJ:   # 02.01.2027: ruschasi bor darsning so'zi 2-kitobdagi bosh yozuvga bog'langan bo'lsa (`ay`), ruscha «Словарь»da o'zbekcha chiqardi (مَا شَاءَ اللَّهُ) — build.py ru_bosh()
+        for e in pg.evaluate("""async()=>{const j=await (await fetch('data/lugat.json')).json(),R=new Set(%s),a={};
+          j.s.forEach(r=>{if(r.ay&&R.has(r.d))a[r.ay]=1});
+          return j.s.filter(r=>(R.has(r.d)||a[r.id])&&!r.uzA).map(r=>r.id+' ('+r.d+'-dars) '+r.ar+' — '+r.uz.join('; '))}""" % json.dumps(RUDARS)):
+            ERR.append('takror.html#lugat: ruscha ma\'no yo\'q: ' + e)
     for sel in ('[data-t]', '[data-h]'):
         n = pg.evaluate("s=>document.querySelectorAll(s).length", sel)
         for k in range(n):

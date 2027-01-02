@@ -1,0 +1,8 @@
+flow L3oLpQzifAJ4I8JPAtII (02.01.2027; jami 807 kredit: ovozlar 496, Scribe 230, bob rasmi 81)
+hdr/U6ar PCtZk7Ucao0iR25MET4z (oxiri 2.46 s da qirqilgan — mk_h19.py)
+hdr/H19ar ES50O9rMF9pbM50zKwbX
+align/out/c19.scribe HmRhwRuJ38e3SZyN6NTe
+listen/b19/B6uz cJ0U0Yo6fKHd1bktLNXM
+listen/b19/H19uz v9mYoTqt50HdFXpWozpX
+listen/u19/u01..u12 nWq9YtHzPmw1tATh1KKD yzaUk33x75LbdNXTgVD8 Uf3YlbWdlXePe8ZJn70p Ow8RMNYtUuYNIk4inW1x hRALvDdntrQ7gycIBvVL od2mP7klNltbeyJXbIg6 9rP7rJyqKHNaiUQfy93Y fhfrNWVgFnZqY6tLYjik 6otMPdZvkjsRqhjBmiad sgVPjy3s6XCO6BwuMGyp 6Z1O7ASL9jYbx9dULkdj HEVHk2gd2sfSQUX83vh5
+fon/k-namoz IK4Il8jtdzlGS0dB3oyN

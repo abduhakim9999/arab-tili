@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Соат</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="shell.css">
+<script>/* Til (14.11.2026): ruscha rejimda — ruscha qatlam (qobiq.js dagi kabi; docs/texnik.md 12) */
+(function(){try{if(localStorage.getItem("til")==="ru"&&!window.RU_DICT){var SN=/\/sinov-[^\/]*$/.test(location.pathname)?"sinov-":"";window.TIL="ru";document.documentElement.lang="ru";document.write('<script src="'+SN+'ru-index.js"><\/script><script src="'+SN+'ru.js"><\/script>')}}catch(e){}})()</script>
+<script src="tg.js" data-key="soat-holat" data-home="./"></script>
+<script src="soat-data.js"></script>
+<!-- «Соат» бўлими (08.12.2026; docs/texnik/27-soat.md): соатни тўлиқ ўргатиш — 7 даража (ҳаммаси очиқ), ҳар бирида «Ўрган» ва «Машқ», якуний имтиҳон.
+     Кириш: «Грамматика» (qoidalar.html), бош саҳифада 15-дарс остидаги карта, 14/15-дарс луғатидаги тугма (#d1, #d2). Ҳолат — «soat-holat» (baza.js GEN).
+     Матн икки тилда (T(уз, ру)) — ru.js луғатисиз. Овоз — soat/<md5>.mp3 (Hamed; src/build/soat_ovoz.js). -->
+<style>
+@font-face{font-family:"DarsNaskh";src:url(naskh.woff)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+.w{max-width:560px;margin:0 auto;padding:12px 16px 56px}
+.top{display:flex;align-items:center;gap:12px;margin:4px 0 14px}
+.top a{width:44px;height:44px;border-radius:12px;background:var(--cd);border:1px solid var(--bd);color:var(--tx);text-decoration:none;font-size:24px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.top small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ac)}
+.top h1{font-size:22px;line-height:1.25;margin:0}
+.ar{font-family:"DarsNaskh","Noto Naskh Arabic",serif;direction:rtl;font-weight:400}
+.c{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:14px;margin:0 0 12px;box-shadow:var(--sh)}
+/* бош: ҳозирги вақт */
+.hz{display:flex;align-items:center;gap:14px}
+.hz svg{flex:none;width:92px;height:92px}
+.hz .t{flex:1;min-width:0}
+.hz small{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--mu)}
+.hz .ar{font-size:24px;line-height:1.6;display:block}
+.hz .uz{font-size:13px;color:var(--mu)}
+/* даражалар рўйхати */
+.dr{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--cd);border:1px solid var(--bd);border-radius:16px;margin:0 0 8px;color:inherit;text-decoration:none;box-shadow:var(--sh)}
+.dr:active{transform:scale(.99)}
+.dr .no{flex:none;width:36px;height:36px;border-radius:11px;background:var(--tint);color:var(--ac);font-weight:800;display:flex;align-items:center;justify-content:center}
+.dr .no.ok{background:var(--ac);color:var(--cd)}
+.dr .t{flex:1;min-width:0}
+.dr .t b{display:block;font-size:16px;line-height:1.3}
+.dr .t .ar{display:block;font-size:19px;line-height:1.5;color:var(--mu);text-align:left}
+.dr .t small{font-size:12px;color:var(--mu)}
+.dr .tg{flex:none;font-size:11.5px;font-weight:700;padding:3px 8px;border-radius:999px;background:var(--bg);color:var(--mu);white-space:nowrap}
+.dr .tg.k{background:#E3F2EA;color:#0A5236}
+.dr .pc{flex:none;font-size:13px;font-weight:700;color:var(--ac)}
+.imt .no{background:#FDECC8;color:#8A5A00}
+.gq{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--mu);margin:18px 2px 8px;text-transform:uppercase}
+/* даража ичида */
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;background:var(--cd);border:1px solid var(--bd);border-radius:14px;margin:0 0 14px;position:sticky;top:6px;z-index:5;box-shadow:var(--sh)}
+.tabs button{height:44px;border:0;border-radius:10px;background:transparent;color:var(--mu);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--tint);color:var(--ac);font-weight:700}
+.kr h2{font-size:17px;margin:0 0 4px;line-height:1.4}
+.kr p{font-size:14px;line-height:1.6;color:var(--mu);margin:0 0 8px}
+.kr p .ar{font-size:1.25em;color:var(--tx)}
+.x{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--bd);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.x:first-of-type{border-top:0}
+.x .pl{flex:none;width:34px;height:34px;border-radius:50%;background:var(--tint);color:var(--ac);display:flex;align-items:center;justify-content:center}
+.x .pl svg{width:14px;height:14px}
+.x.yoq .pl{visibility:hidden}
+.x .tx{flex:1;min-width:0;text-align:right}
+.x .tx .ar{display:block;font-size:24px;line-height:1.65}
+.x .tx small{display:block;font-size:13px;color:var(--mu);text-align:right}
+.x.on .tx .ar{color:var(--ac)}
+.x .ar b{font-weight:400;color:#c2410c}
+.x .nm{font-size:12px;font-weight:700;color:var(--mu);margin-left:6px}
+.kr .sh{display:flex;justify-content:center;margin:4px 0 8px}
+.kr .sh svg{width:130px;height:130px}
+/* жадваллар */
+.jd{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.jd button{border:1px solid var(--bd);background:var(--bg);color:var(--tx);border-radius:12px;padding:6px 4px;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+.jd button svg{width:46px;height:46px}
+.jd button .ar{font-size:17px;line-height:1.5}
+.jd button small{font-size:11.5px;color:var(--mu)}
+.jd button.on{border-color:var(--ac);background:var(--tint)}
+.jd.k2{grid-template-columns:repeat(2,1fr)}
+.qj{width:100%;border-collapse:collapse;font-size:14px}
+.qj td{padding:6px 4px;border-top:1px solid var(--bd)}
+.qj td.r{text-align:right}
+.qj .ar{font-size:19px}
+.qj tr:first-child td{border-top:0}
+.qj i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+/* машқ */
+.bar{height:8px;border-radius:4px;background:var(--bd);overflow:hidden;margin:0 0 14px}
+.bar i{display:block;height:100%;background:var(--ac);transition:width .25s}
+.sv{min-height:60vh}
+.sv .so{font-size:14px;color:var(--mu);margin:0 0 10px;text-align:center}
+.sv .pr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:0 0 16px}
+.sv .pr svg.yuz{width:170px;height:170px}
+.sv .pr .ar{font-size:28px;line-height:1.7;text-align:center}
+.sv .pr .dg{font-size:44px;font-weight:800;letter-spacing:.04em;font-variant-numeric:tabular-nums;padding:6px 18px;border-radius:14px;background:#0f172a;color:#5eead4}
+.sv .pr .uzp{font-size:20px;font-weight:700;text-align:center}
+.sv .pr .snd{width:64px;height:64px;border-radius:50%;border:0;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.sv .pr .snd svg{width:26px;height:26px}
+.vr{display:grid;gap:8px}
+.vr.yuzlar{grid-template-columns:1fr 1fr}
+.vr button{border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:14px;padding:10px 12px;font:inherit;font-size:16px;cursor:pointer;min-height:52px;-webkit-tap-highlight-color:transparent}
+.vr button .ar{font-size:22px;line-height:1.6;display:block}
+.vr button svg{width:110px;height:110px;display:block;margin:0 auto}
+.vr button.ok{border-color:#16a34a;background:#E7F6EC}
+.vr button.no{border-color:#dc2626;background:#FDECEC}
+.vr button:disabled{cursor:default}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vr button.ok{background:rgba(22,163,74,.18)}:root:not([data-theme="light"]) .vr button.no{background:rgba(220,38,38,.18)}:root:not([data-theme="light"]) .dr .tg.k{background:rgba(15,122,79,.25);color:#8fe0b8}}
+:root[data-theme="dark"] .vr button.ok{background:rgba(22,163,74,.18)}:root[data-theme="dark"] .vr button.no{background:rgba(220,38,38,.18)}:root[data-theme="dark"] .dr .tg.k{background:rgba(15,122,79,.25);color:#8fe0b8}
+.st{display:flex;flex-direction:column;gap:8px;align-items:center}
+.st .rw{display:flex;align-items:center;gap:12px}
+.st .rw span{width:84px;font-size:14px;color:var(--mu);text-align:right}
+.st .rw b{width:44px;text-align:center;font-size:22px;font-variant-numeric:tabular-nums}
+.st .rw button{width:48px;height:48px;border-radius:12px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font-size:24px;cursor:pointer}
+.ty{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;direction:rtl;margin:0 0 12px}
+.ty button{border:1.5px solid var(--bd);background:var(--cd);color:var(--tx);border-radius:12px;padding:4px 12px;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:22px;line-height:1.6;cursor:pointer}
+.ty button[disabled]{opacity:.25}
+.yig{min-height:62px;border:2px dashed var(--bd);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-content:center;direction:rtl;margin:0 0 12px}
+.yig.ok{border-color:#16a34a;border-style:solid}.yig.no{border-color:#dc2626;border-style:solid}
+.yig button{border:0;background:var(--tint);color:var(--tx);border-radius:10px;padding:4px 10px;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:22px;line-height:1.6;cursor:pointer}
+.iz{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--bd)}
+.iz.ok{border-color:#16a34a}.iz.no{border-color:#dc2626}
+.iz b{display:block;font-size:15px;margin:0 0 4px}
+.iz .ar{font-size:22px;line-height:1.6;display:block;text-align:right;cursor:pointer}
+.iz small{display:block;font-size:13px;color:var(--mu);text-align:right}
+.bt{display:block;width:100%;height:52px;border:0;border-radius:14px;background:var(--ac);color:#fff;font:inherit;font-size:16px;font-weight:700;margin:14px 0 0;cursor:pointer}
+.bt.ik{background:var(--cd);color:var(--ac);border:1.5px solid var(--ac)}
+.bt[disabled]{opacity:.45}
+.nt{text-align:center;padding:20px 0}
+.nt .pc{font-size:56px;font-weight:800;color:var(--ac);line-height:1.1}
+.nt p{color:var(--mu);margin:6px 0 0}
+.suh .x .nm{flex:none;width:56px;font-family:"DarsNaskh","Noto Naskh Arabic",serif;font-size:15px;text-align:center;margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="w">
+<div class="top"><a href="qoidalar.html" id="bk" aria-label="Орқага">‹</a><div><small id="tk">ГРАММАТИКА</small><h1 id="th">Соат</h1></div></div>
+<div id="app"></div>
+</div>
+<script>
+(function () {
+  var S = window.SOAT, RU = window.TIL === 'ru', KEY = 'soat-holat';
+  function T(u, r) { return RU && r != null ? r : u; }
+  function J() { try { return JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { return {}; } }
+  function saqla(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
+  var app = document.getElementById('app'), bk = document.getElementById('bk'), th = document.getElementById('th'), tk = document.getElementById('tk');
+  var PL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  var SP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function arb(t) { return esc(t).replace(/[؀-ۿ][؀-ۿً-ْ\s،؟.]*[؀-ۿً-ْ؟]/g, function (w) { return '<span class="ar" lang="ar">' + w + '</span>'; }); }
+
+  /* --- овоз --- */
+  var AU = null;
+  function bor(t) { return !!S.OV[t]; }
+  function ijro(t, el) {
+    var f = S.OV[t]; if (!f) return;
+    try { if (AU) AU.pause(); AU = new Audio('soat/' + f + '.mp3'); AU.play().catch(function () {}); } catch (e) {}
+    if (el) { el.classList.add('on'); AU.onended = AU.onpause = function () { el.classList.remove('on'); }; }
+  }
+
+  /* --- соат юзи (SVG) --- */
+  function yuz(h, m, o) {
+    o = o || {};
+    var a = ((h % 12) + m / 60) * 30, b = m * 6, s = '<svg class="yuz" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="var(--cd)" stroke="var(--tx)" stroke-width="3"/>';
+    for (var i = 0; i < 60; i++) {
+      var r1 = i % 5 ? 51 : 47, an = i * 6 * Math.PI / 180;
+      s += '<line x1="' + (60 + r1 * Math.sin(an)).toFixed(1) + '" y1="' + (60 - r1 * Math.cos(an)).toFixed(1) + '" x2="' + (60 + 54 * Math.sin(an)).toFixed(1) + '" y2="' + (60 - 54 * Math.cos(an)).toFixed(1) +
+        '" stroke="var(--mu)" stroke-width="' + (i % 5 ? 1 : 2.2) + '"/>';
+    }
+    if (!o.raqsiz) for (var n = 1; n <= 12; n++) { var an2 = n * 30 * Math.PI / 180; s += '<text x="' + (60 + 38 * Math.sin(an2)).toFixed(1) + '" y="' + (60 - 38 * Math.cos(an2) + 4.5).toFixed(1) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--tx)" font-family="system-ui,sans-serif">' + n + '</text>'; }
+    if (o.kun != null) s += '<text x="60" y="84" text-anchor="middle" font-size="10" fill="var(--mu)" font-family="system-ui,sans-serif">' + o.kun + '</text>';
+    s += '<line x1="60" y1="60" x2="' + (60 + 27 * Math.sin(a * Math.PI / 180)).toFixed(1) + '" y2="' + (60 - 27 * Math.cos(a * Math.PI / 180)).toFixed(1) + '" stroke="var(--tx)" stroke-width="5" stroke-linecap="round"/>';
+    s += '<line x1="60" y1="60" x2="' + (60 + 42 * Math.sin(b * Math.PI / 180)).toFixed(1) + '" y2="' + (60 - 42 * Math.cos(b * Math.PI / 180)).toFixed(1) + '" stroke="var(--ac)" stroke-width="3.2" stroke-linecap="round"/>';
+    return s + '<circle cx="60" cy="60" r="4" fill="var(--ac)"/></svg>';
+  }
+  function raq(h, m) { return h + ':' + S.pad(m); }
+  function uzv(h, m) { return T('Соат ', '') + raq(h, m); }
+
+  /* --- мисол қатори --- */
+  function qator(x, cls) {
+    var b = bor(x[0]);
+    return '<div class="x' + (b ? '' : ' yoq') + (cls ? ' ' + cls : '') + '" data-t="' + esc(x[0]) + '"><span class="pl">' + PL + '</span><span class="tx"><span class="ar" lang="ar">' + esc(x[0]) + '</span><small>' + esc(T(x[1], x[2])) + '</small></span></div>';
+  }
+  function ulash(root) {
+    [].forEach.call(root.querySelectorAll('[data-t]'), function (el) { el.onclick = function () { ijro(el.getAttribute('data-t'), el); }; });
+  }
+
+  /* --- бош саҳифа --- */
+  function bosh() {
+    th.textContent = T('Соат', 'Часы'); tk.textContent = T('ГРАММАТИКА', 'ГРАММАТИКА');
+    var REF = ''; try { REF = sessionStorage.getItem('soat-ref') || ''; } catch (e) {}
+    bk.href = REF || 'qoidalar.html'; bk.onclick = null;
+    var H = J(), d = new Date(), h = d.getHours(), mn = d.getMinutes(), m5 = Math.round(mn / 5) * 5, hh = h;
+    if (m5 === 60) { m5 = 0; hh = (h + 1) % 24; }
+    var s12 = hh % 12 || 12, q = S.qismi(hh)[0], v = S.vaqt(s12, m5, { q: q });
+    var h1 = '<div class="c hz">' + yuz(hh, m5) + '<span class="t"><small>' + T('ҲОЗИР ТАХМИНАН', 'СЕЙЧАС ПРИМЕРНО') + '</small><span class="ar" lang="ar">' + esc(v.ar) + '</span><span class="uz">' +
+      raq(hh, m5) + ' · ' + T(S.QISM[q][1], S.QISM[q][2]) + '</span></span></div>';
+    h1 += '<div class="gq">' + T('Даражалар — истаганини танланг', 'Уровни — выберите любой') + '</div>';
+    S.D.forEach(function (L, i) {
+      var r = (H.d || {})[i + 1], ok = r && r.b >= 80;
+      h1 += '<a class="dr" href="#d' + (i + 1) + '"><span class="no' + (ok ? ' ok' : '') + '">' + (ok ? '✓' : i + 1) + '</span><span class="t"><b>' + T(L.n, L.r) + '</b><span class="ar" lang="ar">' + L.a + '</span></span>' +
+        (r ? '<span class="pc">' + r.b + '%</span>' : '') + '<span class="tg' + (L.k ? ' k' : '') + '">' + (L.k ? T(L.k, L.kr) : T('қўшимча', 'доп.')) + '</span></a>';
+    });
+    var im = H.imt;
+    h1 += '<a class="dr imt" href="#imt"><span class="no">★</span><span class="t"><b>' + T('Соат имтиҳони', 'Экзамен по часам') + '</b><small>' + T('20 савол · ҳамма даражадан', '20 вопросов · из всех уровней') + '</small></span>' +
+      (im ? '<span class="pc">' + im.b + '%</span>' : '') + '</a>';
+    app.innerHTML = h1;
+  }
+
+  /* --- даража: Ўрган --- */
+  function jadval(t) {
+    var h = '';
+    if (t === 'soat') {
+      h = '<div class="jd">';
+      for (var s = 1; s <= 12; s++) { var a = S.vaqt(s, 0).ar; h += '<button type="button" data-t="' + esc(a) + '">' + yuz(s, 0, { raqsiz: 1 }) + '<span class="ar" lang="ar">' + esc(S.tartib(s)) + '</span><small>' + s + ':00</small></button>'; }
+      return h + '</div>';
+    }
+    if (t === 'qism') {
+      var C = ['#F2B544', '#5B9BD5', '#C2410C', '#334155'];
+      h = '<table class="qj">';
+      for (var hh = 0; hh < 24; hh++) {
+        var q = S.qismi(hh), s2 = hh % 12 || 12, a2 = S.vaqt(s2, 0, { q: q[0] }).ar;
+        h += '<tr data-t="' + esc(a2) + '"><td>' + S.pad(hh) + ':00</td><td><i style="background:' + C[q[0]] + '"></i>' + T(S.QISM[q[0]][1], S.QISM[q[0]][2]) + (q[1] >= 0 ? ' / ' + T(S.QISM[q[1]][1], S.QISM[q[1]][2]) : '') +
+          '</td><td class="r"><span class="ar" lang="ar">' + esc(S.tartib(s2) + ' ' + S.QISM[q[0]][0]) + '</span></td></tr>';
+      }
+      return h + '</table>';
+    }
+    if (t === 'kasr' || t === 'besh') {
+      var M = t === 'kasr' ? [0, 15, 20, 30, 40, 45] : [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+      h = '<div class="jd k2">';
+      M.forEach(function (m) { var v = S.vaqt(3, m); h += '<button type="button" data-t="' + esc(v.ar) + '">' + yuz(3, m, { raqsiz: 1 }) + '<small>' + raq(3, m) + '</small><span class="ar" lang="ar">' + esc(v.ar.replace('اَلسَّاعَةُ ', '')) + '</span></button>'; });
+      return h + '</div>';
+    }
+    if (t === 'muddat') return S.MUD.map(function (x) { return qator(x); }).join('');
+    if (t === 'namoz') return S.NAMOZ.map(function (n) {
+      return '<div class="x' + (bor(n[5]) ? '' : ' yoq') + '" data-t="' + esc(n[5]) + '"><span class="pl">' + PL + '</span><span class="tx"><span class="ar" lang="ar">' + esc(n[5]) + '</span><small>' + T(n[1], n[2]) + ' — ' + raq(n[3], n[4]) + '</small></span></div>';
+    }).join('');
+    return '';
+  }
+  function organ(i) {
+    var L = S.D[i], h = '';
+    L.K.forEach(function (k) {
+      h += '<div class="c kr"><h2>' + arb(T(k.s, k.sr)) + '</h2>' + (T(k.p, k.pr) ? '<p>' + arb(T(k.p, k.pr)) + '</p>' : '');
+      if (k.soat) h += '<div class="sh">' + yuz(k.soat[0], k.soat[1]) + '</div>';
+      if (k.jad) h += jadval(k.jad);
+      if (k.x === 'KUN') h += S.KUN.map(function (x) { return qator(x); }).join('');
+      else if (k.x === 'SUH') h += '<div class="suh">' + S.SUH.map(function (x) {
+        return '<div class="x' + (bor(x[1]) ? '' : ' yoq') + '" data-t="' + esc(x[1]) + '"><span class="pl">' + PL + '</span><span class="tx"><span class="ar" lang="ar">' + esc(x[1]) + '</span><small>' + esc(T(x[2], x[3])) + '</small></span><span class="nm ar" lang="ar">' + x[0] + '</span></div>';
+      }).join('') + '</div>';
+      else if (k.x) h += k.x.map(function (x) { return qator(x); }).join('');
+      h += '</div>';
+    });
+    h += '<button class="bt" type="button" id="omq">' + T('Машққа ўтиш', 'К упражнениям') + '</button>';
+    return h;
+  }
+  function daraja(i, tab) {
+    var L = S.D[i];
+    th.textContent = T(L.n, L.r); tk.textContent = (i + 1) + T('-ДАРАЖА', '-Й УРОВЕНЬ');
+    bk.href = '#'; bk.onclick = null;
+    var o = J(); o.o = i + 1; saqla(o);
+    app.innerHTML = '<div class="tabs"><button type="button" id="tO">' + T('Ўрган', 'Изучить') + '</button><button type="button" id="tM">' + T('Машқ', 'Упражнения') + '</button></div><div id="ich"></div>';
+    var ich = document.getElementById('ich'), tO = document.getElementById('tO'), tM = document.getElementById('tM');
+    function kor(t) {
+      tO.classList.toggle('on', t === 'o'); tM.classList.toggle('on', t === 'm');
+      if (t === 'o') { ich.innerHTML = organ(i); ulash(ich); document.getElementById('omq').onclick = function () { location.replace('#d' + (i + 1) + 'm'); }; }
+      else mashq(ich, savollar(i, 10), function (pc) { var o2 = J(); o2.d = o2.d || {}; var r = o2.d[i + 1] || { b: 0, n: 0 }; r.n++; r.b = Math.max(r.b, pc); o2.d[i + 1] = r; saqla(o2); }, i);
+      window.scrollTo(0, 0);
+    }
+    tO.onclick = function () { location.replace('#d' + (i + 1)); };
+    tM.onclick = function () { location.replace('#d' + (i + 1) + 'm'); };
+    kor(tab);
+  }
+
+  /* --- машқ: савол ясаш --- */
+  function rnd(n) { return Math.floor(Math.random() * n); }
+  function ar(a) { return a[rnd(a.length)]; }
+  function aralash(a) { a = a.slice(); for (var i = a.length - 1; i > 0; i--) { var j = rnd(i + 1), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  var MIN = { 0: [0], 2: [0, 15, 20, 30, 40, 45], 3: [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] };
+  function vaqtTop(lv) {                                  /* [s, d] */
+    if (lv === 4) return ar(S.RAQ);
+    var M = MIN[lv] || [0]; return [1 + rnd(12), ar(lv === 0 ? [0] : M.filter(function (m) { return lv === 3 ? true : m !== 0 || Math.random() < .2; }))];
+  }
+  function matn(s, d, lv) { return S.vaqt(s, d, lv === 4 ? { raq: 1 } : {}).ar; }
+  function yaqin(s, d, lv, n) {                             /* чалғитувчи вақтлар */
+    var u = {}, r = []; u[s + ':' + d] = 1;
+    var M = lv === 4 ? null : (MIN[lv] || [0]);
+    for (var k = 0; r.length < n && k < 200; k++) {
+      var s2 = s, d2 = d, w = rnd(3);
+      if (w === 0 || (M && M.length === 1)) s2 = (s + (rnd(2) ? 1 : -1) * (1 + rnd(2)) + 11) % 12 + 1;
+      else if (M) d2 = ar(M);
+      else d2 = Math.min(59, Math.max(1, d + (rnd(2) ? 1 : -1) * (1 + rnd(9))));
+      if (w === 2 && M) s2 = s % 12 + 1;
+      if (lv === 4 && d2 % 5 === 0) d2 = d2 === 59 ? 58 : d2 + 1;
+      var key = s2 + ':' + d2; if (u[key]) continue; u[key] = 1; r.push([s2, d2]);
+    }
+    return r;
+  }
+  function ovozli(lv) {                                   /* шу даражада овози бор вақт */
+    for (var k = 0; k < 50; k++) { var v = vaqtTop(lv), t = matn(v[0], v[1], lv); if (bor(t)) return v; }
+    return vaqtTop(lv);
+  }
+  /* савол турлари: {t, so (сўров), pr (HTML), vr: [{h, ok, t}], tip: 'vr'|'set'|'yig', ...} */
+  function sA(lv) {                                       /* соат юзи → арабчаси */
+    var v = vaqtTop(lv), ok = matn(v[0], v[1], lv);
+    var vr = [{ a: ok, ok: 1 }].concat(yaqin(v[0], v[1], lv, 3).map(function (x) { return { a: matn(x[0], x[1], lv) }; }));
+    return { so: T('Соат неччи? Арабчасини танланг', 'Который час? Выберите по-арабски'), pr: lv === 4 ? '<div class="dg">' + raq(v[0], v[1]) + '</div>' : yuz(v[0], v[1]),
+      vr: aralash(vr).map(function (x) { return { h: '<span class="ar" lang="ar">' + esc(x.a) + '</span>', ok: x.ok } ; }), oz: ok, uz: uzv(v[0], v[1]) };
+  }
+  function sB(lv) {                                       /* арабчаси → соат юзи */
+    var v = ovozli(lv), ok = matn(v[0], v[1], lv);
+    var vr = [{ v: v, ok: 1 }].concat(yaqin(v[0], v[1], lv, 3).map(function (x) { return { v: x }; }));
+    return { so: T('Қайси соат?', 'Какие часы?'), pr: '<span class="ar" lang="ar">' + esc(ok) + '</span>', avto: ok, yuzlar: 1,
+      vr: aralash(vr).map(function (x) { return { h: yuz(x.v[0], x.v[1]), ok: x.ok }; }), oz: ok, uz: uzv(v[0], v[1]) };
+  }
+  function sC(lv) {                                       /* арабчаси → соатни қўйиш */
+    var v = ovozli(lv), ok = matn(v[0], v[1], lv);
+    return { so: T('Соатни қўйинг', 'Поставьте время'), pr: '<span class="ar" lang="ar">' + esc(ok) + '</span>', avto: ok, tip: 'set', v: v, qadam: lv === 0 ? 0 : 5, oz: ok, uz: uzv(v[0], v[1]) };
+  }
+  function sD(lv) {                                       /* эшитиб топ */
+    var v = ovozli(lv), ok = matn(v[0], v[1], lv); if (!bor(ok)) return sA(lv);
+    var vr = [{ v: v, ok: 1 }].concat(yaqin(v[0], v[1], lv, 3).map(function (x) { return { v: x }; }));
+    return { so: T('Эшитинг ва вақтни топинг', 'Послушайте и найдите время'), pr: '<button class="snd" type="button" data-t="' + esc(ok) + '">' + SP + '</button>', avto: ok,
+      vr: aralash(vr).map(function (x) { return { h: '<b style="font-size:20px">' + raq(x.v[0], x.v[1]) + '</b>', ok: x.ok }; }), oz: ok, uz: uzv(v[0], v[1]) };
+  }
+  function sG() {                                         /* ҳаракат: «...да» */
+    var s = 1 + rnd(10), w = rnd(2), ask = w ? 'فِي السَّاعَةِ' : 'اَلسَّاعَةَ', k = w ? 'j' : 'n';
+    if (rnd(3) === 0) { ask = 'اَلسَّاعَةُ'; k = 'r'; }
+    var ok = S.tartib(s, k), vr = ['r', 'j', 'n'].map(function (kk) { return { a: S.tartib(s, kk), ok: kk === k }; });
+    var uz = k === 'r' ? T('Соат ' + S.UZ[s] + ' бўлди', s + ' часов') : T('Соат ' + S.UZ[s] + 'да', 'В ' + s + ' часов');
+    return { so: T('Бўш жойга тўғри шаклни қўйинг', 'Вставьте правильную форму'), pr: '<span class="ar" lang="ar">' + ask + ' …</span><div class="so" style="margin:0">' + uz + '</div>',
+      vr: aralash(vr).map(function (x) { return { h: '<span class="ar" lang="ar">' + x.a + '</span>', ok: x.ok }; }), oz: ask + ' ' + ok, uz: uz };
+  }
+  function soat24() { var h; do { h = rnd(24); } while (S.qismi(h)[1] >= 0); return h; }
+  function sE() {                                         /* 24 соатлик → куннинг қисми */
+    var h = soat24(), q = S.qismi(h)[0];
+    return { so: T('Куннинг қайси қисми?', 'Какая часть суток?'), pr: '<div class="dg">' + S.pad(h) + ':00</div>',
+      vr: [0, 1, 2, 3].map(function (x) { return { h: '<span class="ar" lang="ar">' + S.QISM[x][0] + '</span><small style="color:var(--mu)">' + T(S.QISM[x][1], S.QISM[x][2]) + '</small>', ok: x === q }; }),
+      oz: S.vaqt(h % 12 || 12, 0, { q: q }).ar, uz: S.pad(h) + ':00' };
+  }
+  function sF() {                                         /* 24 соатлик → тўлиқ арабчаси */
+    var h = soat24(), q = S.qismi(h)[0], s = h % 12 || 12, ok = S.vaqt(s, 0, { q: q }).ar, u = {}, vr = [{ a: ok, ok: 1 }]; u[ok] = 1;
+    while (vr.length < 4) { var q2 = rnd(4), s2 = rnd(2) ? s : (s + rnd(3) + 9) % 12 + 1, a = S.vaqt(s2, 0, { q: q2 }).ar; if (!u[a]) { u[a] = 1; vr.push({ a: a }); } }
+    return { so: T('Арабчасини танланг', 'Выберите по-арабски'), pr: '<div class="dg">' + S.pad(h) + ':00</div>',
+      vr: aralash(vr).map(function (x) { return { h: '<span class="ar" lang="ar">' + esc(x.a) + '</span>', ok: x.ok }; }), oz: ok, uz: S.pad(h) + ':00' };
+  }
+  function sL2() {                                        /* 2-даража: эшитиб 24 соатликни топ */
+    var h = soat24(), q = S.qismi(h)[0], s = h % 12 || 12, ok = S.vaqt(s, 0, { q: q }).ar, u = {}, vr = [{ h: h, ok: 1 }]; u[h] = 1;
+    [s % 12 + (q < 2 ? 12 : 0), (h + 12) % 24, (h + 1) % 24, (h + 23) % 24].forEach(function (x) { if (vr.length < 4 && !u[x]) { u[x] = 1; vr.push({ h: x }); } });
+    return { so: T('Эшитинг ва вақтни топинг', 'Послушайте и найдите время'), pr: '<button class="snd" type="button" data-t="' + esc(ok) + '">' + SP + '</button>', avto: ok,
+      vr: aralash(vr).map(function (x) { return { h: '<b style="font-size:20px">' + S.pad(x.h) + ':00</b>', ok: x.ok }; }), oz: ok, uz: S.pad(h) + ':00' };
+  }
+  function sH(lv) {                                       /* сўзлардан йиғиш */
+    var v = vaqtTop(lv === 0 ? 2 : lv), ok = matn(v[0], v[1], lv), w = ok.split(' ');
+    var y = yaqin(v[0], v[1], lv, 1)[0], qo = matn(y[0], y[1], lv).split(' ').filter(function (x) { return w.indexOf(x) < 0; }).slice(0, 2);
+    return { so: T('Сўзлардан йиғинг', 'Составьте из слов'), pr: lv === 4 ? '<div class="dg">' + raq(v[0], v[1]) + '</div>' : yuz(v[0], v[1]), tip: 'yig', w: w, qo: qo, oz: ok, uz: uzv(v[0], v[1]) };
+  }
+  function vrMatn(pool, i0, f, g) {                       /* ҳовуздан 4 вариант */
+    var ix = [i0], u = {}; u[i0] = 1;
+    for (var k = 0; ix.length < Math.min(4, pool.length) && k < 99; k++) { var j = rnd(pool.length); if (!u[j]) { u[j] = 1; ix.push(j); } }
+    return aralash(ix).map(function (j) { return { h: g(pool[j]), ok: j === i0 }; });
+  }
+  function ARH(t) { return '<span class="ar" lang="ar">' + esc(t) + '</span>'; }
+  function sI() {                                         /* вақт ёки давомийлик */
+    var s = 2 + rnd(9), dur = S.MUD[s - 1], vt = S.vaqt(s, 0).ar, w = rnd(2);
+    var pool = [vt, dur[0], S.tartib(s), S.MUD[(s % 9) + 2][0]];
+    var ok = w ? dur[0] : vt, uz = w ? T(dur[1] + ' (давомийлик)', dur[2] + ' (длительность)') : T('Соат ' + S.UZ[s] + ' (вақт)', s + ' часов (время)');
+    var u = {}, P = pool.filter(function (x) { if (u[x]) return false; u[x] = 1; return true; });
+    return { so: T('Арабчасини танланг', 'Выберите по-арабски'), pr: '<div class="uzp">' + uz + '</div>', vr: aralash(P).map(function (x) { return { h: ARH(x), ok: x === ok }; }), oz: ok, uz: uz };
+  }
+  function sJ(pool) {                                     /* ўзбекчаси → арабчаси */
+    var i0 = rnd(pool.length), x = pool[i0];
+    return { so: T('Арабчасини танланг', 'Выберите по-арабски'), pr: '<div class="uzp">' + esc(T(x[1], x[2])) + '</div>', vr: vrMatn(pool, i0, 0, function (y) { return ARH(y[0]); }), oz: x[0], uz: T(x[1], x[2]) };
+  }
+  function sK(pool) {                                     /* арабчаси → ўзбекчаси */
+    var i0 = rnd(pool.length), x = pool[i0];
+    return { so: T('Маъносини танланг', 'Выберите перевод'), pr: ARH(x[0]), avto: x[0], vr: vrMatn(pool, i0, 0, function (y) { return esc(T(y[1], y[2])); }), oz: x[0], uz: T(x[1], x[2]) };
+  }
+  function sN() {                                         /* намоз жадвали */
+    var i0 = rnd(S.NAMOZ.length), n = S.NAMOZ[i0], pool = S.NAMOZ.map(function (x) { return x; });
+    return { so: T(n[1] + ' намози соат неччида?', 'Во сколько ' + n[2] + '?'), pr: '<div class="uzp">' + raq(n[3], n[4]) + '</div>',
+      vr: vrMatn(pool, i0, 0, function (y) { return ARH(y[5]); }), oz: n[5], uz: T(n[1], n[2]) + ' — ' + raq(n[3], n[4]) };
+  }
+  function sS() {                                         /* суҳбат: савол → жавоб */
+    var p = [[0, 1], [2, 3], [4, 5]][rnd(3)], q = S.SUH[p[0]], a = S.SUH[p[1]], pool = [S.SUH[1], S.SUH[3], S.SUH[5], [0, 'اَلسَّاعَةُ الثَّامِنَةُ وَالرُّبْعُ']];
+    return { so: T('Жавобни топинг', 'Найдите ответ'), pr: ARH(q[1]) + '<div class="so" style="margin:0">' + esc(T(q[2], q[3])) + '</div>', avto: q[1],
+      vr: aralash(pool).map(function (y) { return { h: ARH(y[1]), ok: y === a }; }), oz: a[1], uz: T(a[2], a[3]) };
+  }
+  var MISOL2 = S.D[1].K[2].x.concat(S.D[1].K[4].x), MISOL6 = S.D[5].K[3].x.concat(S.D[5].K[2].x), KUN = S.KUN;
+  var TUR = [
+    [sA, sA, sA, sB, sB, sC, sC, sD, sG, sG],
+    [sE, sE, sE, sF, sF, sF, sL2, sL2, function () { return sK(MISOL2); }, function () { return sJ(MISOL2); }],
+    [sA, sA, sA, sB, sB, sC, sC, sD, sH, sH],
+    [sA, sA, sA, sB, sB, sC, sC, sD, sH, sH],
+    [sA, sA, sA, sA, sD, sD, sD, sH, sH, sH],
+    [sI, sI, sI, sI, sI, function () { return sJ(MISOL6); }, function () { return sJ(MISOL6); }, function () { return sJ(MISOL6); }, function () { return sK(S.MUD); }, function () { return sK(S.MUD); }],
+    [function () { return sJ(KUN); }, function () { return sJ(KUN); }, function () { return sJ(KUN); }, function () { return sK(KUN); }, function () { return sK(KUN); }, function () { return sK(KUN); }, sN, sN, sS, sS]
+  ];
+  function savollar(lv, n) {
+    if (lv === 'imt') { var r = []; for (var i = 0; i < 6; i++) aralash(TUR[i]).slice(0, 3).forEach(function (f) { r.push(f(i)); }); aralash(TUR[6]).slice(0, 2).forEach(function (f) { r.push(f(6)); }); return aralash(r); }
+    return aralash(TUR[lv]).slice(0, n).map(function (f) { return f(lv); });
+  }
+
+  /* --- машқ: кўрсатиш --- */
+  function mashq(ich, Q, tugadi, lv) {
+    var i = 0, togri = 0, jami = Q.length, qayta = [], birinchi = true;
+    function chiz() {
+      if (i >= Q.length) {
+        if (qayta.length) { Q = Q.concat(qayta); qayta = []; birinchi = false; return chiz(); }
+        var pc = Math.round(togri * 100 / jami); tugadi(pc);
+        ich.innerHTML = '<div class="c nt"><div class="pc">' + pc + '%</div><p>' + T('Биринчи уринишда тўғри: ', 'Верно с первой попытки: ') + togri + ' / ' + jami + '</p>' +
+          '<p>' + (pc >= 80 ? T('Яхши! Кейинги даражага ўтсангиз бўлади.', 'Хорошо! Можно переходить дальше.') : T('Яна бир марта машқ қилинг.', 'Попробуйте ещё раз.')) + '</p></div>' +
+          '<button class="bt" type="button" id="yana">' + T('Яна машқ', 'Ещё раз') + '</button><a class="bt ik" href="#" style="display:flex;align-items:center;justify-content:center;text-decoration:none">' + T('Даражалар', 'Уровни') + '</a>';
+        document.getElementById('yana').onclick = function () { mashq(ich, lv === 'imt' ? savollar('imt') : savollar(lv, 10), tugadi, lv); };
+        return;
+      }
+      var q = Q[i], h = '<div class="bar"><i style="width:' + Math.round(Math.min(i, jami) * 100 / jami) + '%"></i></div><div class="sv"><div class="so">' + esc(q.so) + '</div><div class="pr">' + q.pr + '</div>';
+      if (q.tip === 'set') h += '<div class="pr" id="qy">' + yuz(12, 0) + '</div><div class="st"><div class="rw"><span>' + T('Соат', 'Час') + '</span><button type="button" data-k="s-">−</button><b id="vs">12</b><button type="button" data-k="s+">+</button></div>' +
+        (q.qadam ? '<div class="rw"><span>' + T('Дақиқа', 'Минуты') + '</span><button type="button" data-k="d-">−</button><b id="vd">00</b><button type="button" data-k="d+">+</button></div>' : '') + '</div><button class="bt" type="button" id="tek">' + T('Текшириш', 'Проверить') + '</button>';
+      else if (q.tip === 'yig') h += '<div class="yig" id="yg"></div><div class="ty" id="ty"></div><button class="bt" type="button" id="tek" disabled>' + T('Текшириш', 'Проверить') + '</button>';
+      else h += '<div class="vr' + (q.yuzlar ? ' yuzlar' : '') + '">' + q.vr.map(function (x, k) { return '<button type="button" data-i="' + k + '">' + x.h + '</button>'; }).join('') + '</div>';
+      h += '<div id="iz"></div></div>';
+      ich.innerHTML = h; ulash(ich);
+      if (q.avto) setTimeout(function () { ijro(q.avto); }, 250);
+      function natija(ok) {
+        if (ok && birinchi) togri++;
+        if (!ok) qayta.push(q);
+        var iz = document.getElementById('iz');
+        iz.innerHTML = '<div class="iz ' + (ok ? 'ok' : 'no') + '"><b>' + (ok ? T('Тўғри!', 'Верно!') : T('Тўғри жавоб:', 'Правильный ответ:')) + '</b><span class="ar" lang="ar" data-t="' + esc(q.oz) + '">' + esc(q.oz) + '</span><small>' + esc(q.uz) + '</small></div>' +
+          '<button class="bt" type="button" id="dv">' + T('Давом этиш', 'Дальше') + '</button>';
+        ulash(iz); if (bor(q.oz) && !q.avto) ijro(q.oz); else if (bor(q.oz) && !ok) ijro(q.oz);
+        document.getElementById('dv').onclick = function () { i++; chiz(); window.scrollTo(0, 0); };
+        document.getElementById('dv').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+      if (q.tip === 'set') {
+        var vs = 12, vd = 0, qy = document.getElementById('qy');
+        function yan() { qy.innerHTML = yuz(vs, vd); document.getElementById('vs').textContent = vs; var e = document.getElementById('vd'); if (e) e.textContent = S.pad(vd); }
+        [].forEach.call(ich.querySelectorAll('[data-k]'), function (b) { b.onclick = function () {
+          var k = b.getAttribute('data-k');
+          if (k === 's+') vs = vs % 12 + 1; else if (k === 's-') vs = (vs + 10) % 12 + 1;
+          else if (k === 'd+') vd = (vd + q.qadam) % 60; else vd = (vd + 60 - q.qadam) % 60;
+          yan();
+        }; });
+        document.getElementById('tek').onclick = function () {
+          this.disabled = true; [].forEach.call(ich.querySelectorAll('[data-k]'), function (b) { b.disabled = true; });
+          var ok = vs === q.v[0] && vd === q.v[1]; if (!ok) qy.insertAdjacentHTML('beforeend', yuz(q.v[0], q.v[1]));
+          natija(ok);
+        };
+      } else if (q.tip === 'yig') {
+        var ty = document.getElementById('ty'), yg = document.getElementById('yg'), tek = document.getElementById('tek');
+        var T0 = aralash(q.w.concat(q.qo)), tan = [];
+        function chz() {
+          ty.innerHTML = T0.map(function (w, k) { return '<button type="button" data-j="' + k + '"' + (tan.indexOf(k) >= 0 ? ' disabled' : '') + '>' + esc(w) + '</button>'; }).join('');
+          yg.innerHTML = tan.map(function (k, n) { return '<button type="button" data-n="' + n + '">' + esc(T0[k]) + '</button>'; }).join('');
+          tek.disabled = !tan.length;
+          [].forEach.call(ty.querySelectorAll('[data-j]'), function (b) { b.onclick = function () { tan.push(+b.getAttribute('data-j')); chz(); }; });
+          [].forEach.call(yg.querySelectorAll('[data-n]'), function (b) { b.onclick = function () { tan.splice(+b.getAttribute('data-n'), 1); chz(); }; });
+        }
+        chz();
+        tek.onclick = function () {
+          var ok = tan.map(function (k) { return T0[k]; }).join(' ') === q.w.join(' ');
+          tek.disabled = true; yg.classList.add(ok ? 'ok' : 'no'); [].forEach.call(ich.querySelectorAll('.ty button,.yig button'), function (b) { b.disabled = true; b.onclick = null; });
+          natija(ok);
+        };
+      } else {
+        [].forEach.call(ich.querySelectorAll('.vr button'), function (b) { b.onclick = function () {
+          var x = q.vr[+b.getAttribute('data-i')];
+          [].forEach.call(ich.querySelectorAll('.vr button'), function (c) { c.disabled = true; if (q.vr[+c.getAttribute('data-i')].ok) c.classList.add('ok'); });
+          if (!x.ok) b.classList.add('no');
+          natija(!!x.ok);
+        }; });
+      }
+    }
+    chiz();
+  }
+  function imtihon() {
+    th.textContent = T('Соат имтиҳони', 'Экзамен по часам'); tk.textContent = T('СОАТ', 'ЧАСЫ'); bk.href = '#';
+    app.innerHTML = '<div id="ich"></div>';
+    mashq(document.getElementById('ich'), savollar('imt'), function (pc) { var o = J(); o.imt = { b: Math.max((o.imt || {}).b || 0, pc) }; saqla(o); }, 'imt');
+  }
+
+  /* --- йўналиш: #d1 (Ўрган), #d1m (Машқ), #imt --- */
+  /* дарсдан кирилса (14/15-дарс луғати) — «‹» ўша дарсга қайтади; бошқа саҳифадан кирилса — «Грамматика» */
+  try { var RF = document.referrer || ''; if (/\/(ru)?\d+\.html/.test(RF)) sessionStorage.setItem('soat-ref', RF.split('#')[0]); else if (RF && !/soat\.html/.test(RF)) sessionStorage.removeItem('soat-ref'); } catch (e) {}
+  function yol() {
+    var m = location.hash.match(/^#d([1-7])(m?)$/);
+    if (AU) try { AU.pause(); } catch (e) {}
+    if (m) daraja(+m[1] - 1, m[2] ? 'm' : 'o');
+    else if (location.hash === '#imt') imtihon();
+    else bosh();
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', yol);
+  yol();
+})();
+</script>
+</body>
+</html>

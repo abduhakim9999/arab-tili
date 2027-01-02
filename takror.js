@@ -810,6 +810,14 @@ function yarat(o) {
      o'tgan haftadagi kunlik o'rtachaning 70 foizi (300…1000), mukofot — maqsadning yarmi. OLV gacha bo'lgan kunlar eski qoidada qoladi
      (yongan olov o'chmaydi) — shuning uchun OLV doim JOYLANADIGAN kunning ertasi bo'lsin (src/build/ball_tekshir.js tekshiradi).
      Yozuvlar takror jurnalida (takror-j; baza.js bilan serverga — birlashtirish, tozalash, ruscha profil avvalgidek). */
+  /* 04.01.2027 HAFTALIK BALL (02.01.2027, ish/ball-hafta; foydalanuvchi: «1 ta dars 200, 1 vahda yakuniga 1000, 1 kitob yakuniga 10 000, haftada 1 martaga»,
+     «ballarni esa 100 bo'lganda beradigan qilsak-chi?», «unda 80 qoladi» → hisob va maket → «Hop»): HFT (04.01.2027 00:00, dushanba) dan —
+     - «Эъроб» darsi: hamma savoli yechilib, xatolari ham tuzatilsa — DARS (500): yozuv xh<dars> (tg.js darsYech), har dars HAFTASIGA bir marta;
+       har savolga +10 va «дарс ўтилди» +100 (xo) yo'q — oldin bitta darsni har kuni yodaki bosib, haftasiga o'n minglab ball yig'ish mumkin edi;
+     - «Боб якуни» — BOB3 (2000), «Китоб якуни» — KITOB3 (1-kitob 10 000, 2-kitob 20 000 — 841 savol; keyingi kitoblar ham 20 000): 80% dan
+       o'tsa, haftasiga bir marta; yakundagi javoblarga (xi…) alohida ball yo'q va ular dars balini ham bermaydi;
+     - dars bali kunlik olov o'rtachasiga kiradi (oldingi savol ballari o'rnida), yakunlarniki — avvalgidek kirmaydi;
+     - Сарф, «Луғат», «Эшитиш» — o'zgarmadi. */
   /* 04.01.2027 DARAJA BALI BIR XIL (29.12.2026, ish/mustahkam-takror; foydalanuvchi: «Mustahkamda ko'p beryapti, ba'zilar oshib ketyapti … darajasi
      oshganga alohida bir xil ball bo'lsa» → maket → «yaxshilab o'ylab qilaver»): DAR dan — «биламан»ga birinchi marta javoblari bilan chiqsa (b1) va
      «мустаҳкам»ga har chiqqanda (mm — unutib qayta chiqqani ham) DARB (50); o'zi belgilagan so'z tekshiruvdan o'tsa — faqat javob bali (B). DAR gacha —
@@ -820,7 +828,10 @@ function yarat(o) {
     B: 10, TAK: 3, BILAN: 50, OTDI: 100, BOB: 200, KITOB: 500, ESH: 10, ESH_MAX: 20, ESH_DAQ: 5, ESH_DAQ2: 20, ESH_DAN: 1797188400000, ESH_DAQ3: 100, ESH_DAN3: 1799002800000, SER: 200, SER_J: 100, SER_JG: 1798398000000, SER_B: 50,
     OLV: 1798484400000, OLV_H: 1799002800000, OLV_K: 0.7, OLV_MIN: 300, OLV_MAX: 1000,   /* kunlik olov maqsadi — o'quvchining o'tgan haftadagi o'rtachasidan (olovM()); OLV — boshlanish kuni (birinchi haftada hammaga OLV_MIN), OLV_H — shaxsiy maqsadli birinchi dushanba (04.01.2027) */
     DAR: 1799002800000, DARB: 50,   /* 04.01.2027 00:00 (dushanba) dan: daraja oshsa — bir xil 50: «Биламан»ga birinchi marta, «Мустаҳкам»ga har chiqqanda; o'zi belgilagan so'z tekshiruvdan o'tsa — faqat javob bali */
+    HFT: 1799002800000, DARS: 500, BOB3: 2000, KITOB3: { 1: 10000, 2: 20000 },   /* 04.01.2027 00:00 (dushanba) dan: «Эъроб» — dars to'liq yechilsa (xh<dars>) 500, «Боб якуни» 2000, «Китоб якуни» 10 000 / 20 000, har biri haftasiga bir marta; har savolga alohida ball yo'q (yuqorida «HAFTALIK BALL») */
     TENG: 1798398000000, MUS: 100, BOB2: 1000, KITOB2: 5000 };                       /* 28.12.2026 00:00 (Toshkent, dushanba) dan: takror savol ham B (10); so'z birinchi marta «мустаҳкам» — MUS; o'zi «Биламан» deb belgilagan so'z 7 kunlik tekshiruvdan o'tsa — BILAN */
+  if (typeof window !== 'undefined' && window.KORISH) REY.HFT = Math.min(REY.HFT, haftaBoshi(Date.now()));   /* github.io ko'rish sahifasi — yangi qoida hozirdan ko'rinsin (tg.js HFT bilan bir xil) */
+  function kitobB(kl) { return REY.KITOB3[kl.slice(1)] || REY.KITOB3[2]; }
   function eshNarx(t) { return t >= REY.ESH_DAN3 ? REY.ESH_DAQ3 : t >= REY.ESH_DAN ? REY.ESH_DAQ2 : REY.ESH_DAQ; }   /* tinglash daqiqasi bali (tg.js eNarx bilan bir xil) */
   function tkun(t) { return Math.floor((t + REY.TZ) / 86400000); }
   function haftaBoshi(t) { var d = tkun(t); return (d - ((d + 3) % 7)) * 86400000 - REY.TZ; }   /* 01.01.1970 — payshanba */
@@ -853,7 +864,7 @@ function yarat(o) {
      e — «Эшитиш», b — dars/bob/kitob bonusi) */
   function boshi(opt) { return opt && opt.dan != null ? opt.dan : REY.DAN; }
   function tez(e) { return e[3] != null && e[3] > 0 && e[3] < REY.TEZ; }
-  function savolmi(k) { var c = k.charAt(1); return k.charAt(0) === 'x' && (c === 'd' || c === 's'); }   /* xd — dars/bob/kitob savoli, xs — Сарф */
+  function savolmi(k) { var c = k.charAt(1); return k.charAt(0) === 'x' && (c === 'd' || c === 'i' || c === 's'); }   /* xd — dars savoli (HFT gacha bob/kitob yakuniniki ham), xi — bob/kitob yakuni va «Хатолар устида ишлаш» savoli (HFT dan), xs — Сарф */
   function kunHisob(jurnal, opt) {
     var j = saralangan(jurnal), kb = {}, W = {}, xo = {}, xy = {}, ec = {}, K = {}, E = {}, C = {}, M = {}, A = {}, O = null, sb = {}, st = {},
       otg = opt && opt.otgan, yak = opt && opt.yak, dan = boshi(opt), sz = (opt && opt.soz) || {}, EV = guruhla(j), Q = {};
@@ -880,17 +891,21 @@ function yarat(o) {
       var k2 = k.slice(0, 2);
       if (k2 === 'xo') {                                    /* dars birinchi marta o'tildi */
         var n = k.slice(2); tr = 's';
-        if (!xo[n]) { xo[n] = 1; if (!otg || otg(n)) b += REY.OTDI; }
+        if (!xo[n] && t < REY.HFT) { xo[n] = 1; if (!otg || otg(n)) b += REY.OTDI; }
+      } else if (k2 === 'xh') {                             /* HFT dan: darsning hamma savoli yechildi, xatolari ham tuzatildi — har dars haftasiga bir marta (02.01.2027) */
+        var hn = k.slice(2), hk = hn + '|' + haftaBoshi(t); tr = 's';
+        if (!xo[hk] && t >= REY.HFT) { xo[hk] = 1; if (!otg || otg(hn)) { ab = REY.DARS; b += ab; } }
       } else if (k2 === 'xy') {                             /* «Боб якуни» / «Китоб якуни» birinchi marta o'tildi (28.11.2026) */
         var kl = k.slice(2); tr = 'b';
         var tn = t >= REY.TENG, kb2 = tn ? kl + '|' + haftaBoshi(t) : kl, ki = kl.charAt(0) === 'K';   /* TENG dan — har imtihon haftasiga bir marta */
-        if (!xy[kb2]) { xy[kb2] = 1; if (!yak || yak(kl)) b += tn ? (ki ? REY.KITOB2 : REY.BOB2) : ki ? REY.KITOB : REY.BOB; }
+        if (!xy[kb2]) { xy[kb2] = 1; if (!yak || yak(kl)) b += t >= REY.HFT ? (ki ? kitobB(kl) : REY.BOB3) : tn ? (ki ? REY.KITOB2 : REY.BOB2) : ki ? REY.KITOB : REY.BOB; }
       } else if (k === 'xe' || k === 'xm') {                /* tinglash: xe — eski 5 daqiqa (10, kuniga 20 ta), xm — N daqiqa (har biri eshNarx(t): 5 → 20 → 100; chegarasiz) */
         tr = 'e';
         if (k === 'xe') { if ((ec[d] || 0) < REY.ESH_MAX) { ec[d] = (ec[d] || 0) + 1; eb = REY.ESH; dq = 5; } }
         else { dq = Math.max(1, Math.min(60, Math.floor(+e[3]) || 1)); eb = eshNarx(t) * dq; }   /* 60 — bitta yozuvdagi daqiqa (odatda ≤ 5) */
         b += eb;
-      } else if (savolmi(k)) {                              /* savol: kunning birinchi javobi; birinchi marta — B, keyin — TAK (28.11.2026) */
+      } else if (savolmi(k)) {                              /* savol: kunning birinchi javobi; birinchi marta — B, keyin — TAK (28.11.2026); HFT dan faqat Сарф — «Эъроб» va yakun javobiga alohida ball yo'q */
+        if (k2 !== 'xs' && t >= REY.HFT) return;
         tr = k2 === 'xs' ? 'f' : 's';
         if (!sb[k + '|' + d]) {
           sb[k + '|' + d] = 1;
@@ -938,7 +953,7 @@ function yarat(o) {
   }
   /* «Рейтинг» → «Ҳафта»dagi o'z ball tarkibi (06.12.2026, foydalanuvchi: «reytingga kirgan paytda nimadan qanaqa ball olgani ko'rinsin …
      oxirgi marta qancha olganini» → «Qil»): oraliq (DAN dan keyingi qismi) bo'yicha — ball() bilan bir xil hisob, turlarga bo'lingan.
-     → { jami, s («Эъроб»: xd javoblari va «дарс ўтилди» +100; bob/kitob yakunidagi javoblar ham — savollar o'shaniki), f (Сарф: xs), b («Якунлар»: bob/kitob yakuni mukofoti), m («Луғат»), e («Эшитиш»), o (olov), daq (tinglangan daqiqa), bugun (seriya bonusi bilan),
+     → { jami, s («Эъроб»: HFT dan xh — dars to'liq yechildi; oldin xd javoblari va «дарс ўтилди» +100), f (Сарф: xs), b («Якунлар»: bob/kitob yakuni mukofoti), m («Луғат»), e («Эшитиш»), o (olov), daq (tinglangan daqiqa), bugun (seriya bonusi bilan),
      oxir: [vaqt, ball, tur] | null — oxirgi ball (oraliqdan qat'i nazar) } */
   function tafsil(jurnal, dan, gacha, opt, t) {
     var H = kunHisob(jurnal, opt ? { otgan: opt.otgan, yak: opt.yak, soz: opt.soz } : null);

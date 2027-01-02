@@ -547,8 +547,9 @@
     q.textContent = ok ? 'Дарс ўтилди ✓ Сўзлари «Луғат» бўлимига қўшилади.' : toliq ? 'Асосий саволларнинг ҳаммаси ечилса, дарс ўтилади ва сўзлари «Луғат» бўлимига қўшилади.' :
       '80% олсангиз, дарс ўтилади ва сўзлари «Луғат» бўлимига қўшилади.';
     if (!(ok && el.closest('.qnt'))) el.parentNode.insertBefore(q, el.nextSibling);   /* yangi natija oynasida (savol.js natV) «Дарс ўтилди» va so'zlar qatori o'zida bor */
-    /* BALL (26.11.2026; takror.js REY): dars birinchi marta 80% dan o'tsa — +100 (xo<dars>, darsga bir marta; ilgari o'tilgan bo'lsa — yo'q) */
-    if (pr >= 80 && b < 80 && window.Ball) Ball.bonus('xo' + dn, 100, el, { i: 'dars', t: 'Дарс ўтилди!', s: dn + '-дарс' });   /* 28.11.2026: katta tabrik (tg.js katta) */
+    /* BALL (26.11.2026; takror.js REY): dars birinchi marta 80% dan o'tsa — +100 (xo<dars>, darsga bir marta; ilgari o'tilgan bo'lsa — yo'q). 04.01.2027 dan bekor —
+       dars to'liq yechilganda 500 (savol.js dtugadi, tg.js darsYech) */
+    if (pr >= 80 && b < 80 && window.Ball && !(Ball.hft && Ball.hft())) Ball.bonus('xo' + dn, 100, el, { i: 'dars', t: 'Дарс ўтилди!', s: dn + '-дарс' });   /* 28.11.2026: katta tabrik (tg.js katta) */
     otdiYoz(dn, pr, n, sn, R);
     if (window.Ball && Ball.yubor) Ball.yubor(1500);   /* 31.12.2026: dars natijasi va bali serverga darhol — «Рейтинг»da hammada bir xil ko'rinsin (tg.js yubor) */
   }
@@ -573,7 +574,7 @@
     } catch (e) {}
   }
   /* BALL (26.11.2026, foydalanuvchi: «qancha ko'p shug'ullansa, shuncha ball»): dars «Машқ»idagi har javob takror jurnaliga —
-     xd<dars>:<savol> (tg.js Ball.yoz; to'g'ri — 10 ball, bitta savol kuniga bir marta). Savol kodi dars sahifasining o'zida (qans/qshow). */
+     xd<dars>:<savol> (tg.js Ball.yoz; 04.01.2027 gacha to'g'ri — 10 ball, endi ball dars to'liq yechilganda). Savol kodi dars sahifasining o'zida (qans/qshow). */
   (function () {
     var sc = document.querySelector('script[data-key]'), dn = sc ? +(((sc.getAttribute('data-key') || '').match(/^dars(\d+)-holat$/) || [0, 0])[1]) : 0;
     if (!dn || !window.Ball || typeof window.qans !== 'function' || typeof window.qshow !== 'function') return;
@@ -582,6 +583,7 @@
     window.qans = function (b) {
       var q = window.QZ && window.QZ[window.qi], yangi = !!q && q.ch == null, r = q0.apply(this, arguments);
       if (yangi && q.ch != null) Ball.yoz('xd' + dn + ':' + (q.k || q.l + '-' + q.w), !!q.ok, Date.now() - t0, b);   /* q.k — «qator-so'z~n» (bir so'zga bir necha savol, 28.11.2026) */
+      if (yangi && q.ok && window.QTX && QTX.dtugadi) QTX.dtugadi(dn);   /* dars to'liq yechildimi — haftalik 500 (02.01.2027) */
       return r;
     };
   })();

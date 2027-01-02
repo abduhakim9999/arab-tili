@@ -299,6 +299,8 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--y-tl);outline-offse
 .y-li em{font-style:normal;font-size:14px;font-weight:700;color:var(--mu);display:flex;align-items:center;gap:4px;flex-shrink:0;font-variant-numeric:tabular-nums}
 .y-li em svg{width:18px;height:18px}
 .y-li em.ok{color:var(--y-ok)}
+.y-li .k{position:relative}.y-li .y-hb{position:absolute;right:10px;bottom:9px;height:18px;padding:0 7px;border-radius:9px;font-size:11px;line-height:18px}.y-li em:has(+.y-hb){transform:translateY(-11px)}
+.y-l .qhb{margin-left:auto;letter-spacing:0}
 /* ruscha rejim: tarjimasi hali yo'q dars / imtihon — «Тез орада» (14.11.2026) */
 .y-li.tz{opacity:.6}.y-md.tz{filter:grayscale(.75);opacity:.6}
 .y-li em.tz{font-size:12px;color:var(--ac);white-space:nowrap}
@@ -415,7 +417,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     k2b9: { r: '#368A8F', kr: 'k-dunyo', uz: 'Дунё — кичик қишлоқ' }
   };
   var app = document.getElementById('app'), bar = document.getElementById('bar'), sh = document.getElementById('sh'), sb = document.getElementById('sb'), cta = document.getElementById('cta');
-  var D = null, R = null, Q = {}, QTU = {}, MTU = [], QMX = null, KIR = [], KQ = {}, IK = {}, TUZ = null, P = null, KT = 0, SZ = {};
+  var D = null, R = null, Q = {}, QTU = {}, MTU = [], QMX = null, KIR = [], KQ = {}, KTOL = {}, IK = {}, TUZ = null, P = null, KT = 0, SZ = {};
   var W = null, KOR = null;                           /* W — so'z bazasi belgilari; KOR — jurnalda javobi bor so'zlar */
   var LG = {}, LV = {};                               /* LG[dars] — sinovga kiradigan so'zlar (lugat.json, tk); LV[dars] — lug'at ovozi fayli */
   var au = document.getElementById('au'), auF = '', auT = null;
@@ -525,7 +527,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       if (KIR.indexOf(d.n) >= 0) {
         var Hk = S.q.k || {}, bank = (Q[d.n] || []).map(function (q) { return [q, q.k + ':r', 's']; })
           .concat((QTU[d.n] || []).map(function (q) { return [q, q.k + ':' + q.t, 't']; }));
-        KQ[d.n] = bank.every(function (b) { return Hk[b[1]] != null; });
+        KQ[d.n] = bank.every(function (b) { return Hk[b[1]] != null; }); KTOL[d.n] = bank.length > 0 && bank.every(function (b) { return Hk[b[1]] === 1; });   /* KTOL — hammasi to'g'ri topilgan (100%) */
         bank.forEach(function (b) {
           var h = Hk[b[1]];
           if (h === 0) { if (b[2] === 's') xx.push(b[0].id); xe.push(b[2] + b[0].id); }
@@ -769,7 +771,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       h += '<button class="y-li' + (H.hz === 'd' + d.n ? ' hz' : '') + (qf ? ' qf' : '') + (u.tez ? ' tz' : '') + ch(di) + '" data-i="d' + d.n + '" aria-label="' + d.n + '-дарс: ' + esc(d.uz) + (u.ot ? ', ўтилган' : u.tez ? ', тез орада' : qf ? ', навбати келмаган' : '') + '">' +
         (ik ? '<span class="ic" style="background:' + ik.l + '"><svg viewBox="0 0 64 64" aria-hidden="true">' + ik.s + '</svg></span>' : '<span class="ic">' + d.n + '</span>') +
         '<span class="k"><span class="t"><b>' + d.n + '. ' + esc(d.uz) + '</b><span class="ar" lang="ar">' + esc(d.ar) + '</span>' + '' + '</span>' +
-        (u.ot ? '<em class="ok">' + (r && !u.imt ? r.b + '%' : '') + IC.ok + '</em>' : u.tez ? '<em class="tz">тез орада</em>' : qf ? '' : r ? '<em>' + r.s + '%</em>' : '<em>' + IC.ong + '</em>') + '</span></button>';
+        (u.ot ? '<em class="ok">' + (r && !u.imt ? (KIR.indexOf(d.n) < 0 || !hft() ? r.b + '%' : KTOL[d.n] ? '100%' : '') : '') + IC.ok + '</em>' : u.tez ? '<em class="tz">тез орада</em>' : qf ? '' : r ? '<em>' + r.s + '%</em>' : '<em>' + IC.ong + '</em>') + (u.tez || qf ? '' : hball('xh' + d.n)) + '</span></button>';
     });
     var imt = function (t, i, x, c) {
       return '<button class="y-li' + (H.hz === i ? ' hz' : '') + (!x.ot && !x.op ? ' qf' : '') + (x.tez ? ' tz' : '') + (c || '') + '" data-i="' + i + '"><span class="ic q">' + (t === 'b' ? IC.qalqon : IC.kubok) + '</span>' +
@@ -1311,8 +1313,12 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     else if (y.x) m = 'Аввал ' + y.x + ' та хатони тузатинг';
     else m = y.n + ' савол · ' + YAK + '% — қабул';
     return '<button class="y-li' + qf + '" data-i="y' + kl + '"><span class="ic q">' + (t.kitob ? IC.kubok : IC.qalqon) + '</span><span class="k"><span class="t"><b>' + yakNom(kl) + '</b>' +
-      '<span class="m">' + m + '</span></span>' + (y.r ? '<em' + (y.r.b >= YAK ? ' class="ok"' : '') + '>' + y.r.b + '%' + (y.r.b >= YAK ? IC.ok : '') + '</em>' : '<em>' + IC.ong + '</em>') + '</span></button>';
+      '<span class="m">' + m + '</span></span>' + (y.r ? '<em' + (y.r.b >= YAK ? ' class="ok"' : '') + '>' + y.r.b + '%' + (y.r.b >= YAK ? IC.ok : '') + '</em>' : '<em>' + IC.ong + '</em>') + (qf ? '' : hball('xy' + kl)) + '</span></button>';
   }
+  /* haftalik ball belgisi (02.01.2027, ish/ball-hafta; maket — foydalanuvchi: «Hop»; tg.js Ball.hBel): shu hafta olinmagan — sariq «+500» / «+2000» / «+10 000»,
+     olingan — yashil «500 ✓»; dushanba hammasi yana sariq. «100%» — dars to'liq yechilganda (KTOL), faqat «Асосий» tugagan bo'lsa — ✓ */
+  function hft() { return !!(window.Ball && Ball.hft && Ball.hft()); }
+  function hball(k) { return hft() ? Ball.hBel(k, 'y-hb') : ''; }
   /* «Китоб якуни» qatori — kitobning oxirgi bobi panelidan keyin, kitob rangidagi alohida panelda */
   function yakKitob(k) {
     var q = yakQator('K' + k.n); if (!q) return '';
@@ -1393,7 +1399,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
     if (IM.i >= IM.s.length) { yakNatija(); return; }
     var k = IM.s[IM.i], q = qmap()[k], tur = k[0] === 't' ? q.t : 'e', bajarildi = false, h, ops = null, cand = null, po = null;
     var nom = IM.yak === 'x' ? 'Хатолар устида ишлаш' : yakNom(IM.kalit);
-    var bosh = '<div class="y-l"><span>' + nom + '</span><em>' + q.d + '-дарс' + (IM.qy[IM.i] ? ' · қайта' : '') + '</em></div>' +
+    var bosh = '<div class="y-l"><span>' + nom + '</span><em>' + q.d + '-дарс' + (IM.qy[IM.i] ? ' · қайта' : '') + '</em>' + (IM.yak === 'y' && hft() ? Ball.hBel('xy' + IM.kalit) : '') + '</div>' +
       '<div class="y-q">' + (tur === 'e' ? 'Белгиланган сўз қандай ўқилади?' : esc(q.s)) + '</div>';   /* savol — tepada, katta (26.11.2026) */
     if (tur === 'e') {
       var ql = +q.k.split('-')[0], togri = q.gap[q.w][0], hk = q.hk || [-1, -1];
@@ -1450,7 +1456,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
       IM.n++; if (ok) IM.tog++; else IM.xato.push([k, javob]);
       var r = IM.dr[q.d] = IM.dr[q.d] || [0, 0]; r[0]++; if (ok) r[1]++;
     }
-    try { if (window.Ball && birinchi) Ball.yoz('xd' + q.d + ':' + q.k, ok, Date.now() - IM.t0, el); } catch (e) {}
+    try { if (window.Ball && birinchi) Ball.yoz((hft() ? 'xi' : 'xd') + q.d + ':' + q.k, ok, Date.now() - IM.t0, el); } catch (e) {}
     if (IM.yak === 'x') { if (ok) yakTuzatildi(k, IM.kalit); else { IM.s.push(k); IM.qy[IM.s.length - 1] = 1; } }   /* xato — shu mashg'ulot oxirida yana */
     sado(ok);
     IM.i++;
@@ -1545,7 +1551,7 @@ html.kq .y-sh{align-items:center}html.kq .y-sb{border-radius:26px}
          haftasiga bir marta — foydalanuvchi, 28.12.2026: «juda qiyin, ko'p vaqt ketadi … ko'proq ball berish kerak»; takror.js REY, server — api/_rey.js yakOt).
          Shu haftada olingan bo'lsa — Ball.bonus o'zi bermaydi */
       if (ok && window.Ball && Ball.bonus) setTimeout(function () {
-        try { Ball.bonus('xy' + kl, b.kitob ? 5000 : 1000, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
+        try { Ball.bonus('xy' + kl, hft() ? Ball.hBal('xy' + kl) : b.kitob ? 5000 : 1000, null, { i: b.kitob ? 'kitob' : 'bob', t: b.kitob ? '«Китоб якуни» қабул қилинди!' : '«Боб якуни» қабул қилинди!', s: p + '% тўғри' }); } catch (e) {}
       }, 450);
       tugma(ok ? '<button class="y-b y-b1" id="yq2">Йўлга қайтиш</button>' : '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button class="y-b" id="yq2">Йўлга қайтиш</button><button class="y-b y-b1" id="yn">Хатоларни тузатиш · ' + IM.xato.length + '</button></div>');
       var yn = document.getElementById('yn'); if (yn) yn.onclick = function () { yakBosh(kl, 'x'); };

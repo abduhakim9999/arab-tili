@@ -14,7 +14,18 @@ teng('TENG — dushanba 28.12.2026 00:00', [T.haftaBoshi(J4), J4], [J4, D(2026, 
 teng('savol: yangi 10 + ertasiga 10', P([['xd1:s1', J4 + 1e6], ['xd1:s1', J4 + 9e7]]), 20);
 teng('savol: bir kunda bir marta', P([['xd1:s1', J4 + 1e6], ['xd1:s1', J4 + 2e6]]), 10);
 teng('savol: xato qilingan kuni qayta — 0', P([['xd1:s1', J4 + 1e6, 1], ['xd1:s1', J4 + 2e6]]), 0);
-teng('savol: TENG gacha 10 + 3, keyin 10', P([['xd1:s1', D(2026, 12, 15, 9)], ['xd1:s1', D(2026, 12, 16, 9)], ['xd1:s1', D(2027, 1, 5, 9)]]), 23);
+teng('savol: TENG gacha 10 + 3, keyin 10', P([['xd1:s1', D(2026, 12, 15, 9)], ['xd1:s1', D(2026, 12, 16, 9)], ['xd1:s1', D(2027, 1, 2, 9)]]), 23);
+// HAFTALIK BALL (04.01.2027 dan; 02.01.2027, `ish/ball-hafta`): dars to'liq — 500, yakunlar 2000 / 10 000 / 20 000, haftasiga bir marta; javobning o'zi — 0 (Сарф — 10)
+const HF = REY.HFT, H7 = 7 * 864e5, hp = (q, o) => T.tafsil(J(q), HF, 0, o || {}), sof = x => x.jami - x.o;
+teng('haftalik: HFT — dushanba 04.01.2027 00:00', [HF, T.haftaBoshi(HF)], [D(2027, 1, 4, 0), HF]);
+teng("haftalik: «Эъроб» va yakun javobi — 0, Сарф — 10", sof(hp([['xd1:3-1', HF + 1e6], ['xi1:3-1', HF + 2e6], ['xs1', HF + 3e6]])), 10);
+teng('haftalik: dars 500, shu hafta ikkinchisi — yo‘q, keyingi hafta — yana', [sof(hp([['xh7', HF + 1e6], ['xh7', HF + 2e8]])), sof(hp([['xh7', HF + 1e6], ['xh7', HF + H7 + 1e6]])), sof(hp([['xh7', HF + 1e6], ['xh8', HF + 2e6]]))], [500, 1000, 1000]);
+teng("haftalik: 04.01 dan oldin xh — 0, «дарс ўтилди» +100 — keyin yo'q", [P([['xh7', HF - 1e6]]), P([['xo7', HF - 1e6]]), sof(hp([['xo7', HF + 1e6]]))], [0, 100, 0]);
+teng("haftalik: dars o'tilmagan (serverda) — 0", sof(hp([['xh7', HF + 1e6]], { otgan: () => false })), 0);
+teng('haftalik: bob 2000, 1-kitob 10 000, 2-kitob 20 000, 3-kitob 20 000', ['xyk1b1', 'xyK1', 'xyK2', 'xyK3'].map(k => hp([[k, HF + 1e6]]).b), [2000, 10000, 20000, 20000]);
+teng('haftalik: yakun ham haftasiga bir marta', [hp([['xyK1', HF + 1e6], ['xyK1', HF + 3e8]]).b, hp([['xyK1', HF + 1e6], ['xyK1', HF + H7 + 1e6]]).b], [10000, 20000]);
+teng('haftalik: turlar — dars «Эъроб»da, yakun «Якунлар»da', (x => [x.s, x.f, x.b])(hp([['xh7', HF + 1e6], ['xyk1b2', HF + 2e6], ['xs1', HF + 3e6]])), [500, 10, 2000]);
+teng("haftalik: dars bali olov o'rtachasiga kiradi, yakunniki — yo'q", T.kunlik(J([['xh1', D(2027, 1, 5, 9)], ['xh2', D(2027, 1, 5, 10)], ['xyK1', D(2027, 1, 5, 11)]]), D(2027, 1, 12, 9)).orta, 1000);
 // so'z
 const uch = [['w1o', D(2026, 12, 15, 9)], ['w1o', D(2026, 12, 16, 9)], ['w1o', D(2026, 12, 17, 9)], ['w1u', D(2026, 12, 24, 9)]];
 // DAR (04.01.2027) gacha: «Мустаҳкам» 100, o'z belgisi tekshiruvdan o'tsa +50; DAR dan — daraja oshsa bir xil 50 (29.12.2026, `ish/mustahkam-takror`)
@@ -34,12 +45,12 @@ teng("o'zi belgilagan: tekshiruvda yiqilib qaytsa — «Биламан» +50 yo'
 teng("o'zi belgilagan: yiqilib qaytgach takror — har javob +10", P([['w1u', D(2027, 1, 12, 9)], ['w1u', D(2027, 1, 13, 9), 1], ['w1o', D(2027, 1, 14, 9)], ['w1o', D(2027, 1, 15, 9)], ['w1o', D(2027, 1, 16, 9)]], oz), 40);
 // imtihon (olov ham: 28.12 — eski +50, OLV dan — eng kam maqsadning yarmi)
 const S = REY.SER_B, S2 = REY.OLV_MIN / 2;
-teng('bob: haftada bir marta, keyingi hafta yana', P([['xyk1b1', J4 + 1e6], ['xyk1b1', J4 + 2e6], ['xyk1b1', J4 + 8 * 864e5]]), 2 * REY.BOB2 + S + S2);
+teng('bob: haftada bir marta, keyingi hafta yana', P([['xyk1b1', J4 + 1e6], ['xyk1b1', J4 + 2e6], ['xyk1b1', J4 + 8 * 864e5]]), REY.BOB2 + REY.BOB3 + S + S2);
 teng('bob: 28 dekabrgacha olgan — keyin ham oladi', P([['xyk1b1', D(2026, 12, 20, 9)], ['xyk1b1', J4 + 1e6]]), REY.BOB + S + REY.BOB2 + S);
 teng('kitob: 5000', P([['xyK1', J4 + 1e6]]), REY.KITOB2 + S);
 teng("bob: natija 80% dan past — yo'q", P([['xyk1b1', J4 + 1e6]], { yak: () => false }), 0);
 // kunlik olov — shaxsiy maqsad (28.12.2026; takror.js olovM): n(kun, savol soni, tinglash daqiqasi)
-const n = (y, m, k, s, e) => Array.from({ length: s }, (_, i) => ['xd9:' + y + m + k + '-' + i, D(y, m, k, 9) + i * 4000]).concat(e ? [['xm', D(y, m, k, 12), 0, e]] : []);
+const n = (y, m, k, s, e) => Array.from({ length: s }, (_, i) => ['xs9:' + y + m + k + '-' + i,   /* Сарф savoli — 04.01.2027 dan keyin ham har javobi 10 */ D(y, m, k, 9) + i * 4000]).concat(e ? [['xm', D(y, m, k, 12), 0, e]] : []);
 const kl = (q, y, m, k) => { const x = T.kunlik(J(q), D(y, m, k, 22)); return [x.chegara, x.mukofot, x.orta, x.ok]; };
 const birinchi = REY.OLV < REY.OLV_H;                                          // birinchi hafta 04.01.2027 gacha boshlansa
 teng('olov: OLV va OLV_H — kun boshi, OLV_H — dushanba', [(REY.OLV + REY.TZ) % 864e5, T.haftaBoshi(REY.OLV_H)], [0, REY.OLV_H]);
@@ -65,7 +76,7 @@ teng('tinglash: 04.01.2027 (dushanba) gacha daqiqasi 20, shu kundan 100', [T.haf
 // jami = tarkib (tasodifiy jurnallar)
 let s = 7; const rn = n => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s % n; }; let farq = 0;
 for (let k = 0; k < 300; k++) {
-  const q = []; for (let i = 0; i < 120; i++) q.push([['xd1:s' + rn(9), 'xs' + rn(9), 'w' + rn(6) + 'auos'[rn(4)], 'w' + rn(6) + 'b', 'q' + rn(5), 'xm', 'xo' + rn(3), 'xyk1b' + rn(2), 'xyK1'][rn(9)], D(2026, 12, 1, 8) + rn(60 * 1440) * 6e4, rn(4) ? 3 : 1, 300 + rn(4000)]);
+  const q = []; for (let i = 0; i < 120; i++) q.push([['xd1:s' + rn(9), 'xs' + rn(9), 'w' + rn(6) + 'auos'[rn(4)], 'w' + rn(6) + 'b', 'q' + rn(5), 'xm', 'xo' + rn(3), 'xyk1b' + rn(2), 'xyK1', 'xh' + rn(3), 'xi1:s' + rn(9)][rn(11)], D(2026, 12, 1, 8) + rn(60 * 1440) * 6e4, rn(4) ? 3 : 1, 300 + rn(4000)]);
   const h = T.haftaBoshi(D(2026, 12, 1, 8) + rn(60) * 864e5), o = { soz: { a: { 1: D(2026, 12, 20, 9), 2: D(2027, 1, 1, 9) } } };
   const a = T.ball(q, h, h + 7 * 864e5, o), t = T.tafsil(q, h, h + 7 * 864e5, o);
   if (a !== t.jami || t.jami !== t.s + t.f + t.m + t.e + t.b + t.o) farq++;
@@ -77,13 +88,14 @@ const nomR = (/var TUR = (\[\[.*?\]\])/.exec(fs.readFileSync(path.join(R, 'reyti
 teng('turlar: «Нимага қанча балл» guruhlari = ustun nomlari, tartibi bir xil', ['Эъроб', 'Сарф', 'Якунлар', 'Луғат', 'Эшитиш', 'Олов'].map(x => { const a = nomR.indexOf("'" + x + "'"), b = nomT.indexOf("    ['" + x + "'],"), ok = a > 0 && b > oi; oi = b; return ok; }), [true, true, true, true, true, true]);
 // sahifa (tg.js) va server bilan bir xilligi
 const tg = fs.readFileSync(path.join(R, 'tg.js'), 'utf8'), son = n => +(new RegExp('\\b' + n + ' = (\\d+)').exec(tg.slice(tg.indexOf('var DAN = '))) || [])[1];
-teng('tg.js doimiylari = REY', ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN', 'ESH_DAQ3', 'ESH_DAN3'].map(son), ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN', 'ESH_DAQ3', 'ESH_DAN3'].map(n => REY[n]));
+teng('tg.js doimiylari = REY', ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN', 'ESH_DAQ3', 'ESH_DAN3', 'HFT', 'DARS', 'BOB3'].map(son), ['DAN', 'B', 'ESH_DAQ2', 'ESH_DAN', 'ESH_DAQ3', 'ESH_DAN3', 'HFT', 'DARS', 'BOB3'].map(n => REY[n]));
+teng('tg.js KITOB3 = REY', new Function('return ' + (/KITOB3 = (\{[^}]*\})/.exec(tg) || [])[1])(), REY.KITOB3);
 teng('tg.js oynasi: DAR kuni va daraja bali REY bilan bir xil', [tg.includes('Date.now() >= ' + REY.DAR), tg.includes("DAR_ ? '+" + REY.DARB + "' : '+" + REY.MUS + "'")], [true, true]);
 teng('tg.js oynasi: +1000 / +5000 / +100', ["'+" + REY.BOB2 + "'", "'+" + REY.KITOB2 + "'", "'mus'"].every(x => tg.includes(x)), true);
 const yol = fs.readFileSync(path.join(R, 'yol.html'), 'utf8');
-teng('yol.html bonusi = REY', yol.includes('b.kitob ? ' + REY.KITOB2 + ' : ' + REY.BOB2 + ', null'), true);
+teng('yol.html bonusi = REY', yol.includes("hft() ? Ball.hBal('xy' + kl) : b.kitob ? " + REY.KITOB2 + ' : ' + REY.BOB2 + ', null'), true);
 const d = { j: J([['w1u', D(2027, 1, 12, 9)], ['xyk1b1', D(2027, 1, 12, 10)], ['xyk1b2', D(2027, 1, 12, 11)]]), soz: { a: { 1: D(2027, 1, 5, 9) } }, yol: { y: { k1b1: { b: 85 }, k1b2: { b: 60 } } } };
-teng("server hisob(): o'z belgisi 10 + bob 1000 + olov 150", Rey.hisob(d, D(2027, 1, 13, 9)).h, 10 + REY.BOB2 + S2);
+teng("server hisob(): o'z belgisi 10 + bob 2000 + olov 150", Rey.hisob(d, D(2027, 1, 13, 9)).h, 10 + REY.BOB3 + S2);
 // «Рейтинг»: har kimning ball tarkibi (28.12.2026, `ish/reyting-tarkib`) — saqlash (yangila) va ro'yxat (api/reyting.js), soxta Redis bilan
 const DB = {}, H = k => (DB[k] = DB[k] || {}), sar = k => Object.keys(H(k)).sort((a, b) => H(k)[b] - H(k)[a] || (a < b ? 1 : -1));
 const BUY = {

@@ -22,7 +22,7 @@ const Ombor = require('./_ombor.js');
 const STAT_DAN = Date.UTC(2026, 10, 26, 19);            // 27.11.2026 00:00 (Toshkent) — yangi savollar (yangi turlar, 2–4-tekshiruv) shundan
 const BOSH = Date.UTC(2026, 9, 1);                      // bundan eski vaqtli yozuv — xato soat (sayt 10.2026 da ochilgan)
 const TZ = 5 * 3600000;
-const KALIT = /^xd\d{1,3}:\d{1,3}-\d{1,3}(~\d{1,2})?$/;
+const KALIT = /^x[di]\d{1,3}:\d{1,3}-\d{1,3}(~\d{1,2})?$/;
 const KO_P = 4000;                                       // bitta saqlashda ko'pi bilan shuncha yozuv (qolgani — keyingi saqlashda)
 
 function kun(t) { return new Date(t + TZ).toISOString().slice(0, 10); }
@@ -31,10 +31,11 @@ function sid(kod) { return Ombor.xesh('baza', kod).slice(0, 20); }
 
 // jurnal → hali sanalmagan (vaqti > oxir) xd yozuvlari: {Q: {kun: {maydon: son}}, oxir: yangi oxir}
 function hisobla(j, oxir, hozir) {
+  // xi — «Боб якуни» / «Китоб якуни» va xatolar ustida ishlash javobi (04.01.2027 dan alohida kalit, takror.js «HAFTALIK BALL») — savol hisobida o'sha savolning o'zi
   const xd = (Array.isArray(j) ? j : []).filter(function (e) {
     return Array.isArray(e) && typeof e[0] === 'string' && KALIT.test(e[0]) && typeof e[1] === 'number' &&
       e[1] >= STAT_DAN && e[1] <= hozir + 300000 && (e[2] === 3 || e[2] === 1);
-  }).sort(function (a, b) { return a[1] - b[1]; });
+  }).map(function (e) { return e[0].charAt(1) === 'i' ? ['xd' + e[0].slice(2), e[1], e[2]] : e; }).sort(function (a, b) { return a[1] - b[1]; });
   const kor = {}, Q = {};
   let yangi = oxir, n = 0;
   xd.forEach(function (e) {
@@ -50,13 +51,13 @@ function hisobla(j, oxir, hozir) {
   return { Q: Q, oxir: yangi };
 }
 
-// jurnal kaliti → bo'lim biti (xo — dars o'tildi, xy — imtihon: javoblar bilan birga keladi, o'zi sanalmaydi)
+// jurnal kaliti → bo'lim biti (xo — dars o'tildi, xh — dars to'liq yechildi, xy — imtihon: javoblar bilan birga keladi, o'zi sanalmaydi)
 function bit(k) {
   const a = k.slice(0, 2);
-  if (a === 'xd') return 2;
+  if (a === 'xd' || a === 'xi') return 2;
   if (a === 'xs') return 4;
   if (k === 'xe' || k === 'xm') return 8;
-  if (a === 'xo' || a === 'xy') return 0;
+  if (a === 'xo' || a === 'xh' || a === 'xy') return 0;
   return /^w\d+[auosb]$/.test(k) ? 1 : 16;   // b — belgi tekshiruvi (08.12.2026 kech; takror.js)
 }
 function otilgan(y) {                                    // yol.d → 80% dan o'tilgan darslar raqami

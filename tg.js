@@ -878,7 +878,8 @@
    - qoida(): «Баллар» oynasi — nimaga qancha ball; yangi qoidagacha necha kun qolgani (qoldi()); [data-bq] bosilsa ochiladi. */
 (function () {
   if (window.KZ_RAM || window.JOY) return;   /* kompyuterdagi tashqi ramka — sahifa ichkarida (yuqoridagi «KOMPYUTERDA KATTA KO'RINISH»); JOY — faqat ko'rish (tepada) */
-  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000, ESH_DAQ3 = 100, ESH_DAN3 = 1799002800000;   /* takror.js REY bilan bir xil */
+  var DAN = 1795978800000, TZ = 5 * 3600000, TEZ = 700, B = 10, ESH = 10, ESH_MAX = 20, ESH_DAQ = 5, ESH_DAQ2 = 20, ESH_DAN = 1797188400000, ESH_DAQ3 = 100, ESH_DAN3 = 1799002800000,
+    HFT = 1799002800000, DARS = 500, BOB3 = 2000, KITOB3 = { 1: 10000, 2: 20000 };   /* takror.js REY bilan bir xil */
   function eNarx(t) { return t >= ESH_DAN3 ? ESH_DAQ3 : t >= ESH_DAN ? ESH_DAQ2 : ESH_DAQ; }   /* tinglash daqiqasi bali: 04.01.2027 dushanbadan — 100 (30.12.2026), 14.12.2026 dan — 20, oldin — 5 */
   var SN = /\/sinov-[^\/]*$/.test(location.pathname), KJ = SN ? 'takror-sinov-j' : 'takror-j', KE = SN ? 'ball-sinov-eshit' : 'ball-eshit',
     KO = SN ? 'ball-sinov-olov' : 'ball-olov';
@@ -887,6 +888,15 @@
   function S(k, v) { try { if (LS) LS.setItem(k, v); } catch (e) {} }
   function kun(t) { return Math.floor((t + TZ) / 864e5); }
   function esc(x) { return String(x == null ? '' : x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  /* HAFTALIK BALL (02.01.2027, ish/ball-hafta; qoida — takror.js «HAFTALIK BALL»): HFT dan dars (xh<dars>) va yakunlar (xy<kalit>) balli haftasiga bir marta.
+     hft() — kuchga kirganmi; hafta(k) — shu hafta olinganmi; hBal(k) — necha ball; hBel(k, sinf) — belgi: sariq «+500» (olinmagan) yoki yashil «500 ✓» */
+  function hb(t) { var d = kun(t); return (d - ((d + 3) % 7)) * 864e5 - TZ; }
+  if (window.KORISH) HFT = Math.min(HFT, hb(Date.now()));
+  function hft() { return Date.now() >= HFT; }
+  function hafta(k) { var t0 = Math.max(HFT, hb(Date.now())); return ol().some(function (e) { return e && e[0] === k && e[1] >= t0; }); }
+  function hBal(k) { return k.slice(0, 2) === 'xh' ? DARS : k.charAt(2) === 'K' ? KITOB3[k.slice(3)] || KITOB3[2] : BOB3; }
+  function ming(n) { return n > 9999 ? String(n).replace(/(\d)(?=(\d{3})+$)/g, '$1\u00A0') : String(n); }
+  function hBel(k, c) { if (!hft()) return ''; var o = hafta(k), n = ming(hBal(k)); css(); return '<span class="' + (c || 'qhb') + (o ? ' ol' : '') + '">' + (o ? n + ' ✓' : '+' + n) + '</span>'; }
   function ol() { try { return (JSON.parse(LS.getItem(KJ) || '{}') || {}).j || []; } catch (e) { return []; } }
   function qosh(e) {
     if (!LS) return;
@@ -913,11 +923,11 @@
   /* yangi qoidagacha necha kun (Toshkent kuni bilan; 0 — kuchda) */
   function qoldi() { var t = Date.now(); return t >= DAN ? 0 : Math.max(1, kun(DAN) - kun(t)); }
   function tezmi(ms) { return ms > 0 && ms < TEZ; }
-  function savolmi(k) { return /^x[ds]/.test(k); }
+  function savolmi(k) { return /^x[dis]/.test(k); }
   /* shu TO'G'RI javob qancha ball beradi (takror.js kunHisob bilan bir xil; j — yangi yozuvdan oldingi jurnal):
      savol — bugun bu savolga javob berilgan bo'lsa 0, aks holda B; boshqasi — bugun hali ball bermagan bo'lsa B */
   function olsa(j, k, ms, t) {
-    if (tezmi(ms)) return 0;
+    if (tezmi(ms) || (/^x[di]/.test(k) && (t || Date.now()) >= HFT)) return 0;   /* «Эъроб» va yakun javobi — HFT dan alohida ball yo'q (darsYech, yakNatija) */
     var d = kun(t || Date.now()), x = (j || []).filter(function (e) { return e && e[0] === k && typeof e[1] === 'number'; }).sort(function (a, b) { return a[1] - b[1]; }), i;
     if (!savolmi(k)) { for (i = 0; i < x.length; i++) if (x[i][2] === 3 && kun(x[i][1]) === d && !tezmi(x[i][3])) return 0; return B; }
     var kd = {};
@@ -961,6 +971,11 @@
     var F = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif', ZM = 'radial-gradient(circle at 34% 28%,#fff6c2,#f9c935 46%,#dc9a08)';
     s.textContent =
       /* kichik: 3D tanga aylanib sakraydi, yonida «+10» — fonsiz, javob matnini yopmaydi */
+      /* haftalik ball belgisi (02.01.2027): savol oynasi tepasida (savol.js nav, yol.html yakSavol) va bosh sahifa qatorlarida (.y-hb — yol.html) */
+      '.qhb,.y-hb{display:inline-block;box-sizing:border-box;height:20px;padding:0 8px;border-radius:10px;background:linear-gradient(180deg,#fffbe8,#ffe9a8);box-shadow:0 0 0 1px rgba(226,154,0,.55);color:#8a4f00;' +
+      'font:800 12px/20px system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}.qhb.ol,.y-hb.ol{background:rgba(22,163,74,.13);box-shadow:none;color:var(--y-ok,#15803d)}' +
+      'html[data-theme="dark"] .qhb.ol{color:#4ade80}@media (prefers-color-scheme:dark){html:not([data-theme="light"]) .qhb.ol{color:#4ade80}}' +
+      '.bu-t{position:absolute;left:0;top:0;margin:-14px}' +
       '.bu{position:fixed;z-index:2147483000;pointer-events:none;width:0;height:0}' +
       '.bu-p{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;font:900 23px/1 ' + F + ';color:#e07f00;white-space:nowrap;font-variant-numeric:tabular-nums;' +
       'text-shadow:0 0 3px #fff,0 0 3px #fff,2px 0 0 #fff,-2px 0 0 #fff,0 2px 0 #fff,0 -2px 0 #fff,1.5px 1.5px 0 #fff,-1.5px 1.5px 0 #fff,1.5px -1.5px 0 #fff,-1.5px -1.5px 0 #fff,0 5px 10px rgba(120,70,0,.35);transform:translate(-50%,-50%);animation:buP 1s forwards}' +
@@ -1033,6 +1048,24 @@
       setTimeout(function () { if (d.parentNode) d.parentNode.removeChild(d); }, 1100);
     }, 300);
   }
+  /* HFT dan «Эъроб» / yakun savoli: javobga alohida ball yo'q — tanga raqamsiz, tepadagi sariq «+500» belgisiga uchib tushadi (belgi yo'q yoki shu hafta
+     olingan bo'lsa — hech narsa) */
+  function tangaga(el) {
+    var q = document.querySelector('.qhb:not(.ol)'), r = el && el.getBoundingClientRect ? el.getBoundingClientRect() : null, p, x, y;
+    if (!q || !faol() || kam() || !q.animate || !(p = q.getBoundingClientRect()).width) return;
+    css();
+    if (r && r.width) { x = r.left + r.width / 2; y = r.top + r.height / 2; } else if (XY) { x = XY[0]; y = XY[1]; } else return;
+    rasm('tanga', function (bor) {
+      var d = document.createElement('div'), dx = p.left + p.width / 2 - x, dy = p.top + p.height / 2 - y;
+      d.className = 'bu'; d.setAttribute('aria-hidden', 'true'); d.style.left = x + 'px'; d.style.top = y + 'px';
+      d.innerHTML = '<span class="bu-c bu-t' + (bor ? ' r3">' : '">' + TANGA) + '</span>';
+      document.body.appendChild(d);
+      var a = d.animate([{ transform: 'translate(0,0) scale(.5)', opacity: 0 }, { transform: 'translate(0,-34px) scale(1.15)', opacity: 1, offset: .25 },
+        { transform: 'translate(' + dx * .6 + 'px,' + (dy * .6 - 30) + 'px) scale(1)', opacity: 1, offset: .65 }, { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.5)', opacity: .9 }], { duration: 620, easing: 'cubic-bezier(.4,0,.5,1)' }),
+        ol_ = function () { if (!d.parentNode) return; d.parentNode.removeChild(d); var z = document.querySelector('.qhb:not(.ol)'); if (z) z.animate([{ scale: '1' }, { scale: '1.22' }, { scale: '1' }], { duration: 260 }); };
+      a.onfinish = ol_; setTimeout(ol_, 900); hapt(0);
+    }, 300);
+  }
   /* katta bonus — o'rtada 3D belgi (o.i: dars | bob | kitob | olov), nurlar, son 0 dan sanaladi, konfetti; o.t — sarlavha, o.s — ostidagi yozuv.
      Bir nechtasi bo'lsa — navbat bilan; bosilsa yoki 2,6–3,6 s dan keyin (kattasi uzoqroq) yopiladi */
   var NAV = [], BAND = false;
@@ -1052,12 +1085,12 @@
     if (!km) for (i = 0; i < [0, 24, 40, 70][dj]; i++) h += '<i class="bt-q" style="left:' + Math.round(3 + Math.random() * 94) + '%;--x:' + Math.round(Math.random() * 120 - 60) + 'px;--r:' + Math.round(Math.random() * 1080 - 540) +
       'deg;--d:' + (1.1 + Math.random() * 0.9).toFixed(2) + 's;--k:' + (Math.random() * 0.35).toFixed(2) + 's;background:' + RANG[i % RANG.length] + '"></i>';
     d.className = 'bt d' + dj + (bi === 'olov' ? ' ol' : ''); d.setAttribute('role', 'status'); d.setAttribute('aria-live', 'polite');
-    d.innerHTML = h + '<div class="bt-w"><div class="bt-nur"></div><div class="bt-k"><div class="bt-m">' + (!bor ? '<s>' + IKON[bi] + '</s>' : bi === 'olov' ? '<div class="bt-g"><i class="o"></i><span><i></i></span><i class="o f"></i></div>' : '<i class="' + bi + '"></i>') + '</div><b class="bt-n">+' + (km ? n : 0) + '</b>' +
+    d.innerHTML = h + '<div class="bt-w"><div class="bt-nur"></div><div class="bt-k"><div class="bt-m">' + (!bor ? '<s>' + IKON[bi] + '</s>' : bi === 'olov' ? '<div class="bt-g"><i class="o"></i><span><i></i></span><i class="o f"></i></div>' : '<i class="' + bi + '"></i>') + '</div><b class="bt-n">+' + (km ? ming(n) : 0) + '</b>' +
       '<span class="bt-t">' + esc(o.t || '') + '</span>' + (o.s ? '<small class="bt-s">' + esc(o.s).replace('🔥', '<img src="' + ASOS + BELGI.olovk + '" alt="🔥">') + '</small>' : '') + '</div></div>';
     document.body.appendChild(d); hapt(1);
     if (!km) {
       var nb = d.querySelector('.bt-n'), t0 = 0;
-      var f = function (ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 700); nb.textContent = '+' + Math.round(n * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); };
+      var f = function (ts) { if (!t0) t0 = ts; var p = Math.min(1, (ts - t0) / 700); nb.textContent = '+' + ming(Math.round(n * (1 - Math.pow(1 - p, 3)))); if (p < 1) requestAnimationFrame(f); };
       setTimeout(function () { requestAnimationFrame(f); }, 200);
     }
     var tm, yop = function () {
@@ -1112,11 +1145,24 @@
     var t = Date.now(), b = ok ? olsa(ol(), k, ms, t) : 0;
     qosh([k, t, ok ? 3 : 1, Math.max(0, Math.min(60000, Math.round(ms || 0)))]);
     if (b) { uch(b, el); olov(); }
+    else if (ok && hft() && /^x[di]/.test(k) && !tezmi(ms)) tangaga(el);
     return b;
+  }
+  /* darsning hamma savoli yechildi va xatolari tuzatildi (savol.js dtugadi — oxirgi javobda chaqiradi): shu hafta hali olinmagan bo'lsa xh<dars> yoziladi.
+     K — dars savollari kalitlari («qator-so'z~n»). Qayta yechishda oxirgi xh dan beri HAR savolga to'g'ri javob bo'lsin (eski javoblarni ko'rib chiqish,
+     bitta xatoni tuzatish — hisob emas). bir — dars umrida birinchi marta to'liq tugadi (javoblarning bir qismi oldingi haftalarda bo'lishi mumkin) */
+  function darsYech(n, K, bir) {
+    var kh = 'xh' + n, kd = 'xd' + n + ':', S = {}, avval = false;
+    if (!hft() || !K.length || hafta(kh)) return false;
+    ol().filter(function (e) { return e && typeof e[1] === 'number' && e[1] >= HFT && (e[0] === kh || String(e[0]).indexOf(kd) === 0); }).sort(function (a, b) { return a[1] - b[1]; })
+      .forEach(function (e) { if (e[0] === kh) { S = {}; avval = true; } else S[e[0].slice(kd.length)] = e[2] === 3; });
+    if (!K.every(function (k) { return S[k]; }) && !(bir && !avval)) return false;
+    qosh([kh, Date.now(), 0]);
+    return true;
   }
   /* takror.js kunlik uchun: so'z belgilari («Биламан» — 7 kunlik tekshiruvdan o'tsa +50) va DAN gacha — sinov */
   function kOpt(t) { var w = null; try { w = JSON.parse(LS.getItem(SN ? 'soz-sinov' : 'soz') || 'null'); } catch (e) {} return { soz: w, dan: t >= DAN ? null : 0 }; }
-  /* bonus (xo<dars> — dars birinchi marta o'tildi; xy<kalit> — bob/kitob imtihoni 80%): jurnalda bo'lsa — yozilmaydi; xy — har haftada bir marta.
+  /* bonus (xo<dars> — dars birinchi marta o'tildi, HFT gacha; xy<kalit> — bob/kitob imtihoni 80%): jurnalda bo'lsa — yozilmaydi; xy — har haftada bir marta.
      o — katta tabrik matni ({ i, t, s }; bo'lmasa — kichik «+N») */
   function bonus(k, n, el, o) {
     var j = ol(), t = Date.now(), d = kun(t), h0 = k.slice(0, 2) === 'xy' ? d - ((d + 3) % 7) : -Infinity;   /* hafta boshi — dushanba (takror.js haftaBoshi) */
@@ -1228,15 +1274,19 @@
      28.12.2026 (foydalanuvchi: «har birisini o'ziga mos nom bilan nomlash kerak» → maket → «Ha»): guruh nomi va tartibi — «Рейтинг»dagi ustunlar bilan bir xil (reyting.html TUR).
      Qator: [belgi kaliti, sarlavha, sharti, ball, sinf] */
   var DAR_ = Date.now() >= 1799002800000;   /* 04.01.2027 00:00 — daraja bali bir xil 50 (takror.js REY.DAR) */
+  var HFT_ = hft(), RU_ = document.documentElement.lang === 'ru' || window.TIL === 'ru';   /* 04.01.2027 dan — haftalik ball; ruschada faqat 1-kitob */
   var QR = [
     ['Эъроб'],
-    ['savol', 'Тўғри жавоб', 'Янги ва такрор савол, якунлардагиси ҳам', '+10'],
-    ['dars', 'Дарс ўтилса', '«Асосий» қисми тўлиқ ёки 80%', '+100'],
+    !HFT_ && ['savol', 'Тўғри жавоб', 'Янги ва такрор савол, якунлардагиси ҳам', '+10'],
+    !HFT_ && ['dars', 'Дарс ўтилса', '«Асосий» қисми тўлиқ ёки 80%', '+100'],
+    HFT_ && ['dars', 'Дарс 100% ечилса', 'Хатолари ҳам тузатилса, ҳафтасига бир марта', '+' + DARS],
     ['Сарф'],
     ['savol', 'Тўғри жавоб', 'Янги ва такрор савол', '+10'],
     ['Якунлар'],
-    ['bob', '«Боб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+1000'],
-    ['kitob', '«Китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+5000'],
+    ['bob', '«Боб якуни»', '80% дан ўтса, ҳафтасига бир марта', HFT_ ? '+' + BOB3 : '+1000'],
+    !HFT_ && ['kitob', '«Китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+5000'],
+    HFT_ && ['kitob', '«1-китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+' + ming(KITOB3[1])],
+    HFT_ && !RU_ && ['kitob', '«2-китоб якуни»', '80% дан ўтса, ҳафтасига бир марта', '+' + ming(KITOB3[2])],
     ['Луғат'],   /* 08.12.2026: pastki tugma «Машқ» → «Луғат» */
     ['mashq', 'Тўғри топилган сўз', 'Куннинг биринчи жавобида', '+10'],   /* 08.12.2026: xato qilingan kuni qayta topilgani ball bermaydi (takror.js REY.QAT — 14.12.2026 dan) */
     ['soz', 'Сўз «Биламан»га чиқса', DAR_ ? 'Ҳар сўзга бир марта' : '', '+50'],
@@ -1246,7 +1296,7 @@
     ['eshit', 'Ҳар дақиқа тинглаш', Date.now() < ESH_DAN3 ? 'Душанба, 4 январдан. Ҳозирча — 20 балл' : '', '+100'],   /* 30.12.2026: 20 → 100 (ESH_DAN3 dan) */
     ['Олов'],
     ['olov', 'Кунлик мақсадга етилса', 'Мақсад — ўтган ҳафтадаги ўртачангизга қараб', '+150']
-  ];
+  ].filter(function (r) { return r; });
   /* belgilar — hammasi bitta uslubda: oq to'ldirish, qator rangidagi chiziq (currentColor) */
   function qsv(d) { return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="#fff" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; }
   function qik(k) { return IKON[k].replace(/#b86e00/g, 'currentColor').replace(/stroke="#fff" stroke-width="1.6"/g, 'stroke="currentColor" stroke-width="1.3"'); }
@@ -1259,8 +1309,8 @@
     olov: qsv('<g transform="translate(-1.75 -.76) scale(1.1)"><path d="M12.4 2.6c.5 2.9-.9 4.5-2.5 6.3-1.5 1.7-3 3.5-3 6.1a5.6 5.6 0 0 0 11.2 0c0-2.1-.9-3.7-2-5-.3 1.2-.9 2-1.9 2.5.6-3-.1-6.8-1.8-9.9z" fill="#ffb648"/>' +
       '<path d="M12 19.6a2.7 2.7 0 0 1-2.7-2.7c0-1.3.9-2.2 1.7-3.1.3.7.8 1.1 1.4 1.3.2-.8.1-1.6-.1-2.4 1.4 1 2.4 2.4 2.4 4.2a2.7 2.7 0 0 1-2.7 2.7z" stroke="none"/></g>')
   };
-  var QE = ['Хато ёки жуда тез (0,7 сониядан тез) жавоб — 0 балл, минус йўқ.', 'Савол кунига бир марта ҳисобланади. Хато топилган куни қайта ечилса — балл йўқ, эртасига бор.',
-    '«Ҳафта» рейтинги ҳар душанба 00:00 да янгиланади.'];
+  var QE = ['Хато ёки жуда тез (0,7 сониядан тез) жавоб — 0 балл, минус йўқ.', (HFT_ ? 'Сарф саволи кунига бир марта ҳисобланади.' : 'Савол кунига бир марта ҳисобланади.') + ' Хато топилган куни қайта ечилса — балл йўқ, эртасига бор.',
+    HFT_ ? 'Ҳар душанба 00:00 да «Ҳафта» рейтинги янгиланади, дарс ва якунлар яна балл беради.' : '«Ҳафта» рейтинги ҳар душанба 00:00 да янгиланади.'];
   function qcss() {
     if (document.getElementById('bq-css')) return;
     var s = document.createElement('style'); s.id = 'bq-css';
@@ -1342,7 +1392,7 @@
   }
   document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-bq]'); if (b) { e.preventDefault(); qoida(); } });
   document.addEventListener('keydown', function (e) { var d = document.getElementById('bq-o'); if (d && e.key === 'Escape') d.querySelector('.bq-x').click(); });
-  window.Ball = { yoz: yoz, bonus: bonus, yubor: yubor, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, eNarx: eNarx, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
+  window.Ball = { hft: hft, hafta: hafta, hBal: hBal, hBel: hBel, darsYech: darsYech, yoz: yoz, bonus: bonus, yubor: yubor, eshit: eshit, eshitBelgi: eshitBelgi, eshBugun: eshBugun, eNarx: eNarx, uch: uch, katta: katta, toast: toast, olov: olov, olsa: olsa, faol: faol, qoldi: qoldi, qoida: qoida, BQK: BQK, oyna: oyna, B: B, DAN: DAN };
 })();
 
 /* VIDEO YO'RIQNOMA (26.11.2026; foydalanuvchi: «har bir joyda o'zini ko'rsatadigan videosi bo'lgani yaxshimi yo hammasini bir joyda?» → Claude:

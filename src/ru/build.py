@@ -294,7 +294,7 @@ def build(n, out):
 
 
 def ru_data(ready):
-    """RU_W: so'z id -> [ma'nolar, misollar tarjimasi]; RU_Q: mashq id -> gap tarjimasi.
+    """RU_W: so'z id -> [ma'nolar, misollar tarjimasi]; RU_Q: mashq id -> gap tarjimasi; RU_A — ru_bosh().
     Manba: data/lugat.json, data/mashq.json (ajrat.py) + dNN.json (voc, tr). Repo ildizidan ishga tushiriladi."""
     W, Q = {}, {}
     L = json.load(open('data/lugat.json', encoding='utf-8'))['s']
@@ -316,7 +316,21 @@ def ru_data(ready):
             i = int(str(q.get('k', '-')).split('-')[0] or -1) if q['d'] == n and not q.get('yt') else -1   # yt — tarjima javobni ochmasin (05.12.2026)
             if 0 <= i < len(tr):
                 Q[q['id']] = ' '.join(c[0] for c in tr[i]).replace(' ,', ',')
-    return W, Q
+    return W, Q, ru_bosh(L, ready, W)
+
+
+def ru_bosh(L, ready, W):
+    """RU_A: bosh yozuv id -> ruschasi bor darsdagi yozuv id (02.01.2027, foydalanuvchi: مَا شَاءَ اللَّهُ ruscha «Словарь»da o'zbekcha).
+    1-kitob so'zi 2-kitobdagi yozuvga bog'langan bo'lsa (`ay`), «Луғат» va takror o'sha bosh yozuvni ko'rsatadi, uning darsi esa ruschada yo'q.
+    ru.js ruscha rejimda bosh yozuv o'rniga birinchi ruscha darsdagi yozuvni qo'yadi (id bosh yozuvniki — natija o'zgarmaydi)."""
+    BY, A = {r['id']: r for r in L}, {}
+    for r in sorted((r for r in L if r['d'] in ready and r.get('ay')), key=lambda r: r['d']):
+        t = BY[r['ay']]
+        if t['d'] not in ready and t['id'] not in A:
+            if not (W.get(r['id']) or [[]])[0]:
+                sys.exit('d%02d.json voc %s: ruscha ma`no yo`q (%s)' % (r['d'], r['kn'], r['ar']))
+            A[t['id']] = r['id']
+    return A
 
 
 def build_index(out, extra=()):
@@ -328,9 +342,9 @@ def build_index(out, extra=()):
     ready = [n for n in has if n in extra or os.path.exists(os.path.join(out, 'ru%d.html' % n))]
     files = ['lugat-umumiy.txt', 'lugat-qoida.txt', 'lugat-bosh.txt', 'lugat-qobiq.txt'] + ['d%02d.txt' % n for n in ready]
     D = make_dict([os.path.join(HERE, f) for f in files])
-    W, Q = ru_data(ready)
+    W, Q, A = ru_data(ready)
     js = ('/* src/ru/build.py --index yasaydi — qo\'lda o\'zgartirilmaydi */\nwindow.RU_LESSONS=' + J(ready) + ';\nwindow.RU_DICT=' + J(D) +
-          ';\nwindow.RU_W=' + J(W) + ';\nwindow.RU_Q=' + J(Q) + ';\n')
+          ';\nwindow.RU_W=' + J(W) + ';\nwindow.RU_A=' + J(A) + ';\nwindow.RU_Q=' + J(Q) + ';\n')
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, 'ru-index.js'), 'w', encoding='utf-8').write(js)
     open(os.path.join(out, 'ru.js'), 'w', encoding='utf-8').write(open(os.path.join(HERE, 'ru.js'), encoding='utf-8').read())
